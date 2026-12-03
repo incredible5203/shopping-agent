@@ -1,4 +1,8 @@
-"""Import only our generated candidates and exercise their real final gates."""
+"""Exercise the unchanged mixed control's historical internal final gates.
+
+Independent-family entrypoint contracts live in test_independent_family_contracts.
+These tests intentionally retain the original control's implementation API.
+"""
 
 import copy
 import importlib.util
@@ -10,7 +14,7 @@ from test_mining_runtime import QUERY, TOOLS, plan, record, observe, buy
 from test_submission_artifacts import PRIVATE, build
 
 
-@pytest.fixture(params=list(build.FAMILIES))
+@pytest.fixture(params=["mixed_adaptive"])
 def candidate(request):
     family = request.param
     path = PRIVATE / "miners" / build.FAMILIES[family]["directory"] / "agent.py"

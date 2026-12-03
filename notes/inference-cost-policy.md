@@ -1,7 +1,7 @@
 # Non-thinking inference cost policy
 
 Date: 2026-12-03. This records the user's cost preference as a requirement for
-the shared runtime, alongside the
+the miner implementations, alongside the
 [Wesley round-two decisions](wesley-round2-decisions.md). It is a selected
 development policy, not a measured claim that thinking is always less useful
 for every model or task.
@@ -27,10 +27,11 @@ not change the runtime or establish measured performance or savings.
 
 ## Current configuration and implementation boundary
 
-The [Ken-inspired routing update](ken-model-routing-update.md) implements
-explicit OpenRouter model-specific off controls in all three rebuilt candidates.
-The default OpenRouter policy uses Haiku 5.5 for ordinary planning/actions,
-Sonnet 5 for bounded shopper-reply/plan repair, and GPT-6 Luna for fallback.
+The [Ken-inspired routing update](ken-model-routing-update.md) introduced
+explicit OpenRouter model-specific off controls. The independent single/multi
+replacements retain the same approved roles: Haiku 5.5 for ordinary extraction,
+Sonnet 5 for bounded shopper-reply interpretation, and GPT-6 Luna for fallback.
+The preserved mixed control retains its earlier planning/repair implementation.
 Sonnet 5.5 is excluded. Specialist attempts are capped at two per episode
 and suppressed during finishing or after unknown cost. OpenRouter is the only
 supported provider. Other provider settings and legacy model IDs stop before
@@ -52,7 +53,28 @@ does not currently inject a thinking control and preserves other allowed
 request fields. An SDK-style `extra_body` object is not automatically
 flattened here; the runtime writes the actual wire contract directly.
 
-Acceptance requirements for this and subsequent shared-code updates:
+The independent replacements ignore the harness reference variable
+`SANDBOX_MODEL` when selecting models. Their optional explicit pin is
+`ORO_MINER_MODEL_PIN`; an unsupported value stops before client construction,
+and an approved pin cannot silently fall back to another model. The unchanged
+mixed control still uses its older `SANDBOX_MODEL` contract and retains the
+documented default-practice configuration defect. The upstream sandbox does
+not automatically forward the new pin; setting a host environment variable
+alone is not evidence that a validator run received it. Default role selection
+does not require a pin.
+
+The replacements distinguish successful missing-cost responses, definite
+request rejection and indeterminate dispatched failures. Valid reported costs
+are accumulated even on rejected responses. Unknown billing stays unknown;
+successful missing receipts and dispatched uncertainty conservatively suppress
+specialist escalation. Every Sonnet HTTP attempt consumes its two-attempt
+allowance. Compatibility quarantine is scoped to the task/request shape;
+served-model or observed-thinking violations remain model-wide. Controls are
+never stripped to recover from rejection. Actual token/cost/timing metadata
+and content hashes support later measurement; synthetic zero-cost receipts
+in tests are not measured provider costs.
+
+Acceptance requirements for subsequent updates:
 
 1. Verify the actual selected provider/model and the local proxy's accepted
    and forwarded controls. Use the supported non-thinking setting or a
@@ -70,10 +92,13 @@ Acceptance requirements for this and subsequent shared-code updates:
    Do not report unobserved reasoning usage or cost savings as measured data.
 5. Add offline request-capture checks for planner, actor, interpretation and
    recovery paths. Verify that retries preserve the non-thinking setting.
-   Rebuild all three bundles and retain the existing source-size and
-   frozen-baseline checks.
+   Rebuild the changed independent families and retain the existing source-size,
+   frozen-baseline and exact mixed-control preservation checks. Rebuilding mixed
+   requires a separately identified version outside this refactor.
 
 No paid inference, provider experiment, practice evaluation or live submission
 was performed for the routing update. Performance, latency and monetary savings
 remain unmeasured. Historical winner sources and frozen v1 baselines are
-unchanged; current candidates were rebuilt and remain development candidates.
+unchanged. The two replacements remain development candidates; mixed's current
+artifact, child registry and README are byte-for-byte unchanged. See the
+[implementation and validation record](independent-family-remediation.md).

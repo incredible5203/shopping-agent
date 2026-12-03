@@ -2,18 +2,22 @@
 
 Verified on December 3, 2026. These are instructions for an operator; no
 registration, credential connection, submission or paid evaluation was run.
-The inspected host has `btcli` **9.23.2** and does not have `oro` installed.
+The original inspection found `btcli` **9.23.2** and no `oro` executable.
+An operator subsequently created `.venv-oro-cli`; this refactor does not inspect
+or change its credentials or installation. Check the activated CLI version
+before following version-specific commands.
 
 ## Deployment decision before paying registration costs
 
-**Do not submit the three current family bundles under three hotkeys.** ORO
-compares structural similarity across hotkeys, including hotkeys owned by the
-same coldkey. It also restricts shared unpublished code and prompts. Cosmetic
-edits, model substitutions and configuration changes do not establish
-meaningfully different logic. See the official
+The December 3 code-requirements review found that ORO compares structural
+similarity across hotkeys, including hotkeys owned by the same coldkey, and
+restricts shared unpublished code and prompts. Cosmetic edits, model
+substitutions and configuration changes do not establish meaningfully
+different logic. See the official
 [code requirements](https://oroagents.com/docs/miners/code-requirements).
 
-Our three bundles share their implementation and prompts. Parsing each with
+**Pre-refactor snapshot:** the three bundles at commit `9fff25e` shared their
+implementation and prompts. Parsing each with
 Python 3.12, replacing only the top-level `BUILD_FAMILY` value with
 `"<family>"`, and hashing `ast.dump(tree, include_attributes=False)` gives the
 same SHA-256 for all three:
@@ -25,18 +29,25 @@ b5e0529e4cdd5606d94d2500c1e79b7db5373c72d68ed0c7bef2fa43798adeea
 The family selector activates different priorities, so this is not a claim
 that their behavior is identical. It is concrete evidence of shared structure,
 not a reproduction of the server detector or a prediction of its decision.
-Keep the three families as development alternatives. Initially choose one
-candidate on one hotkey; later updates can use that same hotkey. Separate
-hotkeys need meaningfully distinct implementations before multi-hotkey
-submission. Publishing the first bundle does not waive structural checks.
+The single and multi replacements now use independent state-machine and
+candidate-table implementations, with separate extraction protocols. Mixed
+remains byte-for-byte unchanged. Their current structural hashes and exact
+sizes are in the [delivery report](strategy-delivery-validation.json), and
+the [implementation record](independent-family-remediation.md) documents
+behavioral validation and limits. The historical equal hash above no longer
+describes the replacements. Different local hashes are not server integrity
+clearance. The current task performs no registration or submission.
 
 The requested mapping is provisional, not clearance to submit all three:
 
-| Hotkey in `emerald` | Development family | Current candidate | UTF-8 bytes |
-| --- | --- | --- | ---: |
-| `hot1` | Single-attribute precision | `miners/01_single_precision/agent.py` | 272,014 |
-| `hot2` | Multi-attribute optimization | `miners/02_multi_optimizer/agent.py` | 272,013 |
-| `hot3` | Mixed adaptive strategy | `miners/03_mixed_adaptive/agent.py` | 272,012 |
+| Hotkey in `emerald` | Development family | Current candidate |
+| --- | --- | --- |
+| `hot1` | Single-attribute precision | `miners/01_single_precision/agent.py` |
+| `hot2` | Multi-attribute optimization | `miners/02_multi_optimizer/agent.py` |
+| `hot3` | Mixed adaptive strategy | `miners/03_mixed_adaptive/agent.py` |
+
+Use the [current registry](../miners/registry.json) for exact UTF-8 byte counts
+and hashes; the builder enforces less than 900,000 bytes for every artifact.
 
 The `hot1` example below is an illustration, not evidence that the single
 family performs best. Any one family can instead be selected on that hotkey.
@@ -70,7 +81,7 @@ the executable is absent from PATH. Source:
 ## 2. Register the hotkeys on-chain with the installed btcli 9.23.2
 
 Run only the registrations you intend to use. Start with `hot1` while the
-other implementations remain shared. Skip keys already registered on SN15.
+other implementations await independent evaluation. Skip keys already registered on SN15.
 Each new registration charges the `emerald` coldkey independently. The price
 floats; review the CLI's current quote and transaction confirmation rather
 than assuming a fixed amount or that three registrations cost the same.
@@ -83,8 +94,7 @@ btcli subnets register --netuid 15 \
 ```
 
 If you still intend to reserve the other registrations, these are their v9
-commands. They do not make the current shared bundles suitable for separate
-hotkeys:
+commands. Registration does not establish code integrity acceptance:
 
 ```bash
 btcli subnets register --netuid 15 \
@@ -178,10 +188,11 @@ oro submit \
   --base-url https://api.oroagents.com
 ```
 
-For a future distinct implementation, replace `--wallet-hotkey`,
+For another independently reviewed implementation, replace `--wallet-hotkey`,
 `--agent-name` and `--agent-file` together. Suggested names are
 `oro-multi-optimizer` and `oro-mixed-adaptive`. Do not batch-submit the current
-three bundles. Wallet authentication is handled by the CLI's hotkey signing.
+three bundles as part of this local refactor. Wallet authentication is handled
+by the CLI's hotkey signing.
 
 Save the returned version UUID and `Next allowed at`. `ACCEPTED` is submission
 admission, not qualification or race selection. The cooldown is **18 hours

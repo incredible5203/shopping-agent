@@ -1,0 +1,51 @@
+{
+  "valid": true,
+  "full_suite": {
+    "passed": 1070,
+    "failed": 0,
+    "skipped": 0
+  },
+  "generated_entrypoint_subset": {
+    "passed": 211
+  },
+  "source_and_artifact_hashes_unchanged_after_tests": true,
+  "preserved_paths_unchanged_against_parent": [
+    "miners/03_mixed_adaptive",
+    "miners/baselines.json",
+    "miners/01_single_precision/baselines",
+    "miners/02_multi_optimizer/baselines",
+    "winners/agents",
+    "winners/research/raw-leaders"
+  ],
+  "public_checkout_unchanged": true,
+  "archive_validator": {
+    "command": "python3 winners/verify_archive.py",
+    "exit_code": 0,
+    "result": {
+      "versions": 181,
+      "downloaded_bytes": 70832652,
+      "race_records": 232,
+      "race_statuses": {
+        "RACE_COMPLETE": 227,
+        "CANCELLED": 5
+      },
+      "top_events": 175,
+      "source_findings": 918,
+      "manual_findings": 46,
+      "local_links_checked": 14667,
+      "source_executed": false,
+      "released_feedback_episodes": 180
+    }
+  },
+  "research_validator": {
+    "command": "python3 winners/research/validate_strategy_research.py",
+    "exit_code": 0,
+    "result": "232 race joins, 227 released progress matrices, 180 run-score reconstructions, 30 public request annotations and Destroyer source provenance verified."
+  },
+  "delivery_validator": {
+    "command": "python3 verify_strategy_delivery.py",
+    "exit_code": 0,
+    "report": "notes/strategy-delivery-validation.json"
+  },
+  "scope": "Offline checks only. No paid inference, live practice, wallet action, submission, performance equivalence claim or server integrity clearance."
+}

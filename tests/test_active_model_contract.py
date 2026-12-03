@@ -1,5 +1,6 @@
-"""Exercise approved-model boundaries with local, adversarial proxy replies.
+"""Exercise preserved common-runtime boundaries and all bundles' static policy.
 
+The independent replacements have separate entrypoint and model-request tests.
 No provider, archived agent, credentials or paid inference is involved.
 """
 

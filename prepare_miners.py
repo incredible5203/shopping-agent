@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import ast
+import argparse
 import hashlib
 import json
 import re
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -15,6 +17,12 @@ APPROVED_MODEL_ROLES = {
     "SPECIALIST": "anthropic/claude-sonnet-5",
     "FALLBACK": "openai/gpt-6-luna",
 }
+IMPLEMENTATIONS = {
+    "single_precision": {"id": "single_precision.verification_fsm.v2", "kind": "independent", "sources": ["implementations/single_precision/agent.py"]},
+    "multi_optimizer": {"id": "multi_optimizer.constraint_table.v2", "kind": "independent", "sources": ["implementations/multi_optimizer/agent.py"]},
+    "mixed_adaptive": {"id": "mixed_adaptive.preserved_round3", "kind": "preserved", "manifest": "miners/refactor-control.json"},
+}
+LEGACY_MODULES = ("profile_support.py", "strategy_engine.py", "clarification.py", "decision_support.py", "mining_runtime.py")
 FAMILIES = {
     'single_precision': {'directory': '01_single_precision', 'title': 'Single-attribute precision', 'bases': ['06ab8109-0710-7746-8000-ecd14be745d1', '06aa2d6f-df02-7958-8000-680be7bc9809'], 'donors': ['C.RONALDO: observation-driven retrieval', 'hioro: per-attribute verification'], 'enhancements': ['Preserve every hard constraint independently from ranking', 'Runtime fields and source provenance', 'Three initial samples with verification priority']},
     'multi_optimizer': {'directory': '02_multi_optimizer', 'title': 'Multi-attribute optimization', 'bases': ['06abd4ae-ccb0-7c12-8000-e2827802cc51', '06ab8109-0710-7746-8000-ecd14be745d1'], 'donors': ['Destroyer: constraint, ranking and evidence stages', 'C.RONALDO: retrieval coverage'], 'enhancements': ['Request-derived lexicographic and Pareto objectives', 'Unknown units remain unresolved', 'Exact basket arithmetic and scoped payable evidence', 'Four initial samples with comparison priority']},
@@ -96,7 +104,7 @@ def preflight_source(source: bytes, limit: int = MAX_SOURCE_BYTES) -> dict:
             allowed = module == "os" and all(a.name in {"getenv", "environ"} for a in node.names) or module in {"os.path", "urllib.parse"}
             if module.split(".")[0] in prohibited and not allowed:
                 raise ValueError("unsupported agent import-from")
-            if module in {"profile_support", "strategy_engine", "clarification", "decision_support", "mining_runtime"}:
+            if module in {"profile_support", "strategy_engine", "clarification", "decision_support", "mining_runtime"} or module.startswith("implementations"):
                 raise ValueError("submission still depends on private workspace modules")
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in {"eval", "exec", "__import__", "open"}:
             raise ValueError("unsupported dynamic-code/file call")
@@ -110,9 +118,10 @@ def preflight_source(source: bytes, limit: int = MAX_SOURCE_BYTES) -> dict:
     return {"bytes": len(source), "sha256": hashlib.sha256(source).hexdigest(), "safety_limit_bytes": limit, "headroom_bytes": limit-len(source), "utf8": True, "syntax": True, "single_entry_point": True, "local_static_checks": True, "server_acceptance_guaranteed": False}
 
 
-def bundle(family: str) -> bytes:
+def legacy_bundle(family: str) -> bytes:
+    """Rebuild the original common engine for preservation-fixture checks only."""
     nodes = []
-    for filename in ("profile_support.py", "strategy_engine.py", "clarification.py", "decision_support.py", "mining_runtime.py"):
+    for filename in LEGACY_MODULES:
         tree = ast.parse((ROOT / filename).read_text())
         for node in tree.body:
             if isinstance(node, ast.ImportFrom) and (node.module == "__future__" or node.module in {"profile_support", "strategy_engine", "clarification", "decision_support"}):
@@ -126,6 +135,63 @@ def bundle(family: str) -> bytes:
             nodes.append(node)
     header = '"""Private ORO submission. Runtime-derived evidence; no archived agent imports."""\nfrom __future__ import annotations\nBUILD_FAMILY = ' + repr(family) + "\n"
     return (header + ast.unparse(ast.Module(body=nodes, type_ignores=[])) + "\n").encode("utf-8")
+
+
+def recorded_file(path: Path) -> dict:
+    payload = path.read_bytes()
+    return {"path": str(path.relative_to(ROOT)), "bytes": len(payload), "sha256": hashlib.sha256(payload).hexdigest()}
+
+
+def preserved_control(family: str) -> dict:
+    """Bind the unchanged control and its metadata to actual committed bytes."""
+    spec = IMPLEMENTATIONS[family]
+    manifest_path = ROOT / spec["manifest"]
+    record = json.loads(manifest_path.read_text(encoding="utf-8"))
+    commit = record.get("source_commit", "")
+    if record.get("schema_version") != 1 or record.get("family") != family or not re.fullmatch(r"[0-9a-f]{40}", commit):
+        raise ValueError("invalid preserved control identity")
+    expected = {f"miners/{FAMILIES[family]['directory']}/{name}" for name in ("agent.py", "registry.json", "README.md")}
+    if {row.get("path") for row in record.get("files", [])} != expected:
+        raise ValueError("preserved control file set is invalid")
+    for row in record["files"]:
+        path = ROOT / row["path"]
+        if path.is_symlink() or not path.resolve().is_relative_to(ROOT.resolve()) or recorded_file(path) != row:
+            raise ValueError("preserved control was modified: " + row["path"])
+        stored = subprocess.run(["git", "cat-file", "blob", commit + ":" + row["path"]], cwd=ROOT, capture_output=True, check=False)
+        if stored.returncode or stored.stdout != path.read_bytes():
+            raise ValueError("preserved control differs from its committed identity")
+    return record
+
+
+def implementation_metadata(family: str) -> dict:
+    spec = IMPLEMENTATIONS[family]
+    if spec["kind"] == "preserved":
+        control = preserved_control(family)
+        return {"id": spec["id"], "kind": spec["kind"], "manifest": spec["manifest"], "source_commit": control["source_commit"]}
+    return {"id": spec["id"], "kind": spec["kind"], "sources": [recorded_file(ROOT / name) for name in spec.get("sources", LEGACY_MODULES)]}
+
+
+def bundle(family: str) -> bytes:
+    spec = IMPLEMENTATIONS[family]
+    if spec["kind"] == "preserved":
+        control = preserved_control(family)
+        path = next(row["path"] for row in control["files"] if row["path"].endswith("/agent.py"))
+        return (ROOT / path).read_bytes()
+    if spec["kind"] == "legacy_modules":
+        return legacy_bundle(family)
+    if spec["kind"] != "independent" or len(spec["sources"]) != 1:
+        raise ValueError("unsupported family source recipe")
+    path = ROOT / spec["sources"][0]
+    if path.is_symlink() or not path.resolve().is_relative_to(ROOT.resolve()):
+        raise ValueError("implementation source must be local")
+    payload = path.read_bytes()
+    tree = ast.parse(payload.decode("utf-8", errors="strict"))
+    policies = [ast.literal_eval(node.value) for node in tree.body if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "BUILD_FAMILY" for t in node.targets)]
+    if policies != [family]:
+        raise ValueError("independent implementation has the wrong family")
+    if any(isinstance(node, ast.ClassDef) and node.name in {"LivePlan", "StrategyEngine", "DecisionEvidence"} for node in ast.walk(tree)):
+        raise ValueError("independent implementation still embeds the common runtime")
+    return payload
 
 
 def load_development_baselines() -> dict[str, dict]:
@@ -204,8 +270,61 @@ offline checks do not certify server acceptance or race performance.
 """
 
 
-def main():
+def render_independent_readme(spec, baseline, source, role, implementation):
+    mechanism = "verification state machine" if implementation["id"].startswith("single_precision") else "candidate-table constraint and optimization engine"
+    return f"""# {spec['title']}
+
+Current implementation: **`{implementation['id']}`**, an independent {mechanism}.
+The standalone submission candidate is [agent.py](agent.py): **{len(source):,}
+UTF-8 bytes**, strictly below 900,000. Status: `{role}`.
+
+The designated development base remains **`{baseline['baseline_id']}`**;
+[baselines/v1/agent.py](baselines/v1/agent.py) retains its original bytes and
+SHA-256 `{baseline['sha256']}`. This update reimplements its behavioral
+requirements; it does not promote or overwrite the frozen base.
+
+Source provenance and exact hashes are in [registry.json](registry.json).
+Edit the independent source under `implementations/`, then rebuild this family:
+
+```bash
+python3 prepare_miners.py --families {baseline['family']}
+python3 verify_strategy_delivery.py
+```
+
+The mixed adaptive artifact and its metadata are preserved by
+[refactor-control.json](../refactor-control.json). The selected-family builder
+does not rewrite that control. Each replacement has its own state, scheduling,
+inference protocol and terminal checks; it does not embed the old common engine.
+
+OpenRouter only; approved Haiku 5.5, Sonnet 5 and GPT-6 Luna roles, thinking OFF.
+`ORO_MINER_MODEL_PIN` is the explicit approved-model pin for this implementation.
+The reference agent's `SANDBOX_MODEL` does not select this miner's models.
+Unsupported explicit miner pins/providers stop before calls. The preserved
+mixed control retains its earlier configuration contract and known defects.
+
+See the [round-three plan](../../notes/wesley-round3-decisions.md) and
+[implementation and validation record](../../notes/independent-family-remediation.md)
+for behavioral coverage, measurements and limitations. Offline checks do not
+establish race performance, multi-hotkey originality clearance or server
+acceptance. No live submission or automatic baseline promotion is implied.
+"""
+
+
+def main(families: list[str] | None = None):
+    selected = list(families) if families is not None else [family for family in FAMILIES if IMPLEMENTATIONS[family]["kind"] != "preserved"]
+    if not selected or len(set(selected)) != len(selected) or any(family not in FAMILIES for family in selected):
+        raise ValueError("select distinct supported families")
+    if any(IMPLEMENTATIONS[family]["kind"] == "preserved" for family in selected):
+        raise ValueError("the mixed refactor control is preserved; it cannot be rebuilt")
     development_baselines = load_development_baselines()
+    # Verify controls before preparing any selected output. A shared-source
+    # update cannot accidentally rewrite or silently bless a modified control.
+    for family in FAMILIES:
+        if IMPLEMENTATIONS[family]["kind"] == "preserved":
+            preserved_control(family)
+    registry_path = ROOT / "miners/registry.json"
+    prior = json.loads(registry_path.read_text(encoding="utf-8")) if registry_path.exists() else {}
+    entries = {row["family"]: row for row in prior.get("entries", [])}
     original = json.loads((ROOT / "winners/manifest.json").read_text())
     sources = {r["agent_version_id"]: {"path": f"winners/agents/{r['agent_version_id']}/agent.py", "sha256": r["sha256"], "name": r["agent_name"]} for r in original["agents"]}
     extra_path = ROOT / "winners/research/additional-source-manifest.json"
@@ -213,27 +332,61 @@ def main():
         for r in json.loads(extra_path.read_text())["records"]:
             if r.get("download_status") == "downloaded":
                 sources[r["agent_version_id"]] = {"path": f"winners/research/raw-leaders/{r['agent_version_id']}/agent.py", "sha256": r["sha256"], "name": r["agent_name"]}
-    records = []
     prepared = {}
-    for family in FAMILIES:
+    for family in selected:
         source = bundle(family)
-        prepared[family] = (source, preflight_source(source), validate_model_contract(source))
-    for family, spec in FAMILIES.items():
+        preflight = preflight_source(source)
+        implementation = implementation_metadata(family)
+        if implementation["kind"] == "independent" and implementation["sources"][0]["sha256"] != preflight["sha256"]:
+            raise ValueError("implementation changed while preparing the build: " + family)
+        prepared[family] = (source, preflight, validate_model_contract(source), implementation)
+    for family in set(FAMILIES) - set(selected):
+        existing = entries.get(family)
+        folder = ROOT / "miners" / FAMILIES[family]["directory"]
+        if existing is None or json.loads((folder / "registry.json").read_text()) != existing:
+            raise ValueError("unselected family registry is missing or inconsistent: " + family)
+        if IMPLEMENTATIONS[family]["kind"] != "preserved":
+            if existing.get("implementation") != implementation_metadata(family) or (folder / "agent.py").read_bytes() != bundle(family):
+                raise ValueError("unselected implementation changed; include it in the build: " + family)
+    outputs = {}
+    for family in selected:
+        spec = FAMILIES[family]
         folder = ROOT / "miners" / spec["directory"]
-        folder.mkdir(parents=True, exist_ok=True)
-        source, preflight, model_contract = prepared[family]
-        (folder / "agent.py").write_bytes(source)
+        source, preflight, model_contract, implementation = prepared[family]
         bases = [{"version": version, **sources[version]} for version in spec["bases"]]
         baseline = development_baselines[family]
         role = "development_baseline" if preflight["sha256"] == baseline["sha256"] else "development_candidate"
         enhancements = spec["enhancements"] + COMMON_ENHANCEMENTS
         record = {"family": family, "title": spec["title"], "artifact": str((folder / 'agent.py').relative_to(ROOT)), "role": role, "development_baseline": baseline, "derivation": "Reviewed winner mechanisms independently reimplemented; original winner files are preserved as research baselines. This is not a literal source fork or a measured performance descendant.", "baseline_sources_role": "historical_research_donors", "baseline_sources": bases, "feature_sources": FEATURE_SOURCES, "mechanisms": spec["donors"], "enhancements": enhancements, "inference_policy": model_contract, "preflight": preflight, "practice_evaluated": False, "submitted": False}
-        (folder / "registry.json").write_text(json.dumps(record, indent=2, ensure_ascii=False)+"\n")
-        (folder / "README.md").write_text(render_readme(spec, baseline, source, role, enhancements), encoding="utf-8")
-        records.append(record)
+        record["implementation"] = implementation
+        if implementation["kind"] == "independent":
+            record["inference_configuration"] = {"pin_environment": "ORO_MINER_MODEL_PIN", "reference_model_environment_ignored": True}
+            record["enhancements"] = ["Independent " + implementation["id"], "Observed store profiling and per-item evidence", "Hard conditions, objectives and duties remain separate", "Current payable costs, revisions and fresh approval", "Approved non-thinking model roles and bounded recovery"]
+            readme = render_independent_readme(spec, baseline, source, role, implementation)
+        else:
+            readme = render_readme(spec, baseline, source, role, enhancements)
+        entries[family] = record
+        outputs[folder / "agent.py"] = source
+        outputs[folder / "registry.json"] = (json.dumps(record, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+        outputs[folder / "README.md"] = readme.encode("utf-8")
+    if set(entries) != set(FAMILIES):
+        raise ValueError("all unselected families need existing registry records")
+    combined = {**prior, "strategy_count": len(entries), "development_baseline_registry": "miners/baselines.json", "source_size_policy": "UTF-8 byte length strictly below 900000, no encoding/compression/exec packing", "entries": [entries[family] for family in FAMILIES], "implementations": {family: implementation_metadata(family) for family in FAMILIES}}
+    outputs[registry_path] = (json.dumps(combined, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+    for family, (_, _, _, implementation) in prepared.items():
+        if implementation_metadata(family) != implementation:
+            raise ValueError("implementation changed while preparing the build: " + family)
+    # All selected sources, contracts, metadata and rendered outputs have been
+    # prepared successfully before any current candidate is changed.
+    for path, payload in outputs.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(payload)
+    for family, (source, preflight, _, _) in prepared.items():
         print(f"{family}: {len(source):,} bytes, headroom {preflight['headroom_bytes']:,}")
-    (ROOT / "miners/registry.json").write_text(json.dumps({"strategy_count": len(records), "development_baseline_registry": "miners/baselines.json", "source_size_policy": "UTF-8 byte length strictly below 900000, no encoding/compression/exec packing", "entries": records}, indent=2, ensure_ascii=False)+"\n")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--families", nargs="+", choices=list(FAMILIES), help="Build only selected independent families; the mixed control is immutable.")
+    arguments = parser.parse_args()
+    main(arguments.families)

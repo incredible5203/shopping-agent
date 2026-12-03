@@ -43,21 +43,11 @@
     "hioro: per-attribute verification"
   ],
   "enhancements": [
-    "Preserve every hard constraint independently from ranking",
-    "Runtime fields and source provenance",
-    "Three initial samples with verification priority",
-    "Observed-field clarification with per-property answer provenance",
-    "Current item, SKU, quantity and payable-cost eligibility",
-    "Persistent revisions, explicit field binding and semantic uncertainty",
-    "Positive product-kind membership and discovered inventory coverage",
-    "Separate hard-exclusion and optimality evidence",
-    "Objective-specific dominance, final-total and bounded joint search",
-    "Canonical requirement/procedure fingerprints and exact approval snapshots",
-    "Atomic critical patches with field-specific repair diagnostics",
-    "Dependency-aware queues, bounded inference and identical-envelope recovery",
-    "Ken-inspired Haiku director, bounded non-thinking Sonnet 5 specialist and Luna recovery",
-    "Explicit OpenRouter thinking controls and actual usage telemetry",
-    "Context limits and record-only latency telemetry; no measured performance claim"
+    "Independent single_precision.verification_fsm.v2",
+    "Observed store profiling and per-item evidence",
+    "Hard conditions, objectives and duties remain separate",
+    "Current payable costs, revisions and fresh approval",
+    "Approved non-thinking model roles and bounded recovery"
   ],
   "inference_policy": {
     "provider": "openrouter",
@@ -80,10 +70,10 @@
     "model_override": "approved_roles_only"
   },
   "preflight": {
-    "bytes": 272014,
-    "sha256": "cf598f5eda83654b428a47d4d4f78fb5ef828199adb4786ee8c4538070688ac0",
+    "bytes": 119033,
+    "sha256": "d4c6b2e66f922a80a68a66a89c6039067e6c19d868ad89083d1c203ed528e4be",
     "safety_limit_bytes": 900000,
-    "headroom_bytes": 627986,
+    "headroom_bytes": 780967,
     "utf8": true,
     "syntax": true,
     "single_entry_point": true,
@@ -91,5 +81,20 @@
     "server_acceptance_guaranteed": false
   },
   "practice_evaluated": false,
-  "submitted": false
+  "submitted": false,
+  "implementation": {
+    "id": "single_precision.verification_fsm.v2",
+    "kind": "independent",
+    "sources": [
+      {
+        "path": "implementations/single_precision/agent.py",
+        "bytes": 119033,
+        "sha256": "d4c6b2e66f922a80a68a66a89c6039067e6c19d868ad89083d1c203ed528e4be"
+      }
+    ]
+  },
+  "inference_configuration": {
+    "pin_environment": "ORO_MINER_MODEL_PIN",
+    "reference_model_environment_ignored": true
+  }
 }

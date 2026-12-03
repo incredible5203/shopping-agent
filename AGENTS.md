@@ -38,6 +38,13 @@ Use only `anthropic/claude-haiku-5.5`, `anthropic/claude-sonnet-5` and
 Do not retain other model overrides, compatibility aliases or special cases.
 Validate the model contract on every generated submission before delivery.
 
+Independent single/multi implementations use `ORO_MINER_MODEL_PIN` for an
+explicit approved-model pin. The upstream reference agent's `SANDBOX_MODEL`
+does not select their models, regardless of its value. Unsupported explicit
+miner pins/providers still stop before calls. The unchanged mixed control
+retains its older `SANDBOX_MODEL` contract; do not silently claim its local
+configuration defect is fixed.
+
 Use non-thinking inference for miner planning, action selection, reply
 interpretation and recovery. The user selected this default to control cost.
 Do not automatically enable thinking or switch to a reasoning-only model for
@@ -61,12 +68,24 @@ All subsequent family updates start from these miners. Historical winners
 remain research donors and do not replace the designated development bases.
 See `notes/development-baselines-ko.md` for the update workflow.
 
-Build the three self-contained submission candidates with
-`python3 prepare_miners.py`; their exact source provenance, hashes and byte
-counts are in `miners/registry.json`. Their functional basis and conflict
-analysis are in `notes/strategy-families-ko.md`. Shared code lives in
-`profile_support.py`, `strategy_engine.py`, `clarification.py`, `decision_support.py` and
-`mining_runtime.py`. Current outputs are experimental development candidates
+Build the independent single/multi candidates with `python3 prepare_miners.py`
+or select `--families single_precision` / `--families multi_optimizer`.
+Their exact source provenance, implementation identities, hashes and byte
+counts are in `miners/registry.json`. Each independent implementation lives
+under `implementations/<family>/agent.py`; its standalone source is the
+reproducible build input. Do not copy the large legacy engine or its full
+planner prompt into a replacement. Shared behavioral fixtures are allowed.
+
+The current mixed artifact, registry and README are an unchanged refactor
+control bound to committed bytes by `miners/refactor-control.json`. The builder
+verifies them and refuses to rebuild them. Preserve them exactly during the
+two specialist replacements. A later mixed functional repair needs a separate
+version identity; it is not part of the current two-family update. Legacy
+common modules `profile_support.py`, `strategy_engine.py`, `clarification.py`,
+`decision_support.py` and `mining_runtime.py` remain regression inputs for the
+preserved control. Functional basis and historical conflict analysis remain
+in `notes/strategy-families-ko.md`; current changes and limits are recorded in
+`notes/independent-family-remediation.md`. Current outputs are experimental development candidates
 derived from the unchanged frozen v1 files, not automatically promoted bases.
 `agent.py` is the earlier regression baseline, not the current submission file.
 Its fixed domain routes must not enter the new candidates.
@@ -81,8 +100,8 @@ functional policy; branches use current shopper and store evidence.
 
 Hard requirements, optimization objectives and procedural duties must remain
 separate. No warning count, deadline fallback or sampled store profile may
-relax a hard constraint. Every terminal path must use the common cart and
-procedure gates. Quantity, requirement or relevant evidence changes invalidate
+relax a hard constraint. Every terminal path must use its implementation's
+cart and procedure gates under the same behavioral contract. Quantity, requirement or relevant evidence changes invalidate
 repeatable approval; older observations must not clear stale state.
 
 Use the child audit at `winners/notes/child-hidden-needs-ko.md` as scoped
@@ -110,14 +129,14 @@ price changes. Detailed scope and the three-family/zero-extra recommendation
 are in `notes/competition-requirements-and-variants-ko.md`.
 
 Enforce a strict UTF-8 source size below 900,000 bytes before packaging. Do not
-use compression, encoding, exec/eval or dead padding to fit. Rebuild after any
-shared-source change, then run `python3 verify_strategy_delivery.py`. Its
+use compression, encoding, exec/eval or dead padding to fit. Rebuild the changed
+independent families, then run `python3 verify_strategy_delivery.py`. Its
 local checks do not certify server acceptance or race performance.
 
 For each update, retain its `development_baseline` identity and compare the
-candidate with that family's frozen v1. Develop the shared source modules,
+candidate with that family's frozen v1. Develop the independent source,
 then rebuild the current family artifacts; never edit a generated bundle as
-the sole source change. Shared changes require regression checks across all
-three families. Record functional changes, conflicts, validation and source
+the sole source change. Run behavioral contracts against both replacements
+and preservation checks against mixed. Record functional changes, conflicts, validation and source
 size. A changed artifact is a development candidate, not an automatically
 promoted or measured improvement over its baseline.

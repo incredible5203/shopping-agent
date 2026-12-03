@@ -7,6 +7,7 @@ A success report is written only after every check passes.
 """
 from __future__ import annotations
 
+import ast
 import hashlib
 import json
 import subprocess
@@ -49,6 +50,20 @@ def source_info(path: Path) -> dict[str, Any]:
     require(path.is_file(), f"missing file: {path.relative_to(ROOT)}")
     payload = path.read_bytes()
     return {"path": str(path.relative_to(ROOT)), "sha256": hashlib.sha256(payload).hexdigest(), "bytes": len(payload), "line_count": len(payload.splitlines())}
+
+
+def structure_info(payload: bytes) -> dict[str, Any]:
+    """Detect an accidental return to one bundle with only a family flag changed.
+
+    This is not a substitute for ORO's integrity review or a similarity score.
+    Behavioral and provenance reviews remain separate acceptance conditions.
+    """
+    tree = ast.parse(payload.decode("utf-8", errors="strict"))
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(isinstance(target, ast.Name) and target.id == "BUILD_FAMILY" for target in node.targets):
+            node.value = ast.Constant(value="<family>")
+    normalized = ast.dump(tree, include_attributes=False).encode("utf-8")
+    return {"normalized_ast_sha256": hashlib.sha256(normalized).hexdigest(), "classes": sorted(node.name for node in tree.body if isinstance(node, ast.ClassDef)), "functions": sorted(node.name for node in tree.body if isinstance(node, ast.FunctionDef)), "server_integrity_acceptance_guaranteed": False}
 
 
 def verify() -> dict[str, Any]:
@@ -183,6 +198,10 @@ def verify() -> dict[str, Any]:
     directories = {p.name for p in (ROOT / "miners").iterdir() if p.is_dir() and p.name != "__pycache__" and not p.name.startswith(".")}
     require(directories == expected_directories, f"miners directory set is not exactly the three family folders: {sorted(directories)}")
     require(prepare_miners.MAX_SOURCE_BYTES == 900_000, "builder safety limit differs from the delivery contract")
+    implementations = {family: prepare_miners.implementation_metadata(family) for family in EXPECTED_FAMILIES}
+    require(registry.get("implementations") == implementations, "implementation source manifests differ from the current sources")
+    control = prepare_miners.preserved_control("mixed_adaptive")
+    load(ROOT / prepare_miners.IMPLEMENTATIONS["mixed_adaptive"]["manifest"])
     artifacts = []
     development_sources = []
     feature_sources = {}
@@ -198,6 +217,13 @@ def verify() -> dict[str, Any]:
         require(entry.get("inference_policy") == model_contract, f"model contract differs from the current approved roles: {family}")
         require(preflight == entry.get("preflight"), f"stored preflight/hash is stale for {family}; rebuild with prepare_miners.py")
         require(prepare_miners.bundle(family) == payload, f"artifact differs from the current source bundle for {family}; rebuild with prepare_miners.py")
+        implementation = implementations[family]
+        if implementation["kind"] == "independent":
+            require(entry.get("implementation") == implementation, f"independent source provenance is stale: {family}")
+            require(entry.get("inference_configuration") == {"pin_environment": "ORO_MINER_MODEL_PIN", "reference_model_environment_ignored": True}, f"independent inference configuration is stale: {family}")
+            for source in implementation["sources"]:
+                item = info(ROOT / source["path"])
+                inputs[item["path"]] = item["sha256"]
         require(load(path.with_name("registry.json")) == entry, f"per-family registry differs from aggregate registry: {family}")
         development = development_baselines[family]
         require(entry.get("development_baseline") == development, f"development baseline identity is stale: {family}")
@@ -230,8 +256,9 @@ def verify() -> dict[str, Any]:
             provenance = originals.get(version) or raw_by_id.get(version)
             require(bool(provenance) and provenance.get("sha256") == item["sha256"], f"baseline is not bound to a known immutable/download manifest: {version}")
             baseline_sources[version] = {"agent_version_id": version, **item}
-        artifacts.append({"family": family, "path": str(path.relative_to(ROOT)), **preflight, "role": entry["role"], "development_baseline_id": development["baseline_id"], "baseline_versions": [base["version"] for base in baselines]})
+        artifacts.append({"family": family, "path": str(path.relative_to(ROOT)), **preflight, "role": entry["role"], "implementation": implementation, "structure": structure_info(payload), "development_baseline_id": development["baseline_id"], "baseline_versions": [base["version"] for base in baselines]})
     require(len({artifact["sha256"] for artifact in artifacts}) == 3, "submission artifacts are byte-identical across families")
+    require(len({artifact["structure"]["normalized_ast_sha256"] for artifact in artifacts}) == 3, "family implementations differ only by a selector or text formatting")
     for name in ("profile_support.py", "strategy_engine.py", "clarification.py", "decision_support.py", "mining_runtime.py", "prepare_miners.py", "verify_strategy_delivery.py"):
         item = info(ROOT / name)
         inputs[item["path"]] = item["sha256"]
@@ -243,6 +270,7 @@ def verify() -> dict[str, Any]:
         "stats": {"prepared_families": 3, "designated_development_baselines": len(development_sources), "artifact_bytes": sum(a["bytes"] for a in artifacts), "strict_artifact_limit_bytes": 900_000, "original_archive_versions": 181, "raw_leader_versions": 277, "raw_leader_statuses": statuses, "verified_raw_leader_sources": len(archived_sources), "additional_source_analyses": len(analyses), "distinct_baseline_sources": len(baseline_sources), "snapshot_races": 232, "race_taxonomy_coverage": coverage, "public_qualifying_requests": 30, "public_visible_attribute_counts": public["counts"], "public_prepared_strategy_counts": public["strategy_counts"]},
         "input_sha256": dict(sorted(inputs.items())),
         "artifacts": sorted(artifacts, key=lambda a: a["family"]),
+        "preserved_refactor_control": control,
         "baseline_sources": sorted(baseline_sources.values(), key=lambda s: s["agent_version_id"]),
         "development_baselines": sorted(development_sources, key=lambda s: s["family"]),
         "feature_sources": sorted(feature_sources.values(), key=lambda s: s["version"]),

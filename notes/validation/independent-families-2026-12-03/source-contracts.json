@@ -1,0 +1,2500 @@
+{
+  "recorded_at_utc": "2026-12-03T20:58:35.768339+00:00",
+  "scope": "Independent source entrypoints plus unchanged mixed artifact; scripted offline model/store replies only.",
+  "command": "PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q tests/test_independent_family_contracts.py --basetemp /tmp/oro-independent-source-contracts -o junit_family=xunit1 --junitxml notes/validation/independent-families-2026-12-03/source-contracts.xml --tb=short",
+  "result": "187 passed in 6.90s",
+  "counts": {
+    "tests": 187,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "files": [
+    {
+      "path": "tests/test_independent_family_contracts.py",
+      "bytes": 75531,
+      "sha256": "132ef1b5cd2cff4889bf10b84626966d616235b3bcea8573dec81d873097ca7f"
+    },
+    {
+      "path": "implementations/single_precision/agent.py",
+      "bytes": 111718,
+      "sha256": "9678cceead9896fa8a1cafdda93a2e63f90b08639d99baae67a6db34eb804434"
+    },
+    {
+      "path": "implementations/multi_optimizer/agent.py",
+      "bytes": 108808,
+      "sha256": "52d9152d54d37f3a2d71a24e7d55cd042b8a453f6a8a97355290e68c8549c888"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/agent.py",
+      "bytes": 272012,
+      "sha256": "71e26ed46429e72c15c760314adb71fcd1c7466208fa5a94daa3edc67abd4394"
+    }
+  ],
+  "limitations": [
+    "No live inference, network evaluation, paid execution, wallet operation or winner archive execution.",
+    "Model responses are supplied correctly by protocol adapters; this verifies runtime behavior, not model extraction quality or race scores.",
+    "Call counts and environment steps are deterministic proxies only; no claimed dollar saving, latency improvement or score improvement.",
+    "Future external price changes remain outside local control; source tests cover supplied current quotes, actual store events, revisions and local validity rules.",
+    "The store-profile scenario runs two separate worlds; repeated metric properties preserve both traces."
+  ],
+  "scenarios": [
+    {
+      "name": "test_plain_named_kind_purchase_reaches_real_entrypoint[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.097,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "6",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 6}"
+      }
+    },
+    {
+      "name": "test_plain_named_kind_purchase_reaches_real_entrypoint[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.032,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "3",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 3}"
+      }
+    },
+    {
+      "name": "test_quantity_is_preserved_in_purchase_and_affordability[single_precision-2]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.031,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "6",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 6}"
+      }
+    },
+    {
+      "name": "test_quantity_is_preserved_in_purchase_and_affordability[single_precision-3]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.028,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "6",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 6}"
+      }
+    },
+    {
+      "name": "test_quantity_is_preserved_in_purchase_and_affordability[multi_optimizer-2]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.03,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "3",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 3}"
+      }
+    },
+    {
+      "name": "test_quantity_is_preserved_in_purchase_and_affordability[multi_optimizer-3]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.03,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "3",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 3}"
+      }
+    },
+    {
+      "name": "test_hard_budget_stock_attribute_and_money_unit_failures_never_purchase[single_precision-change0]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.03,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "4",
+        "environment_steps": "2",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 4}"
+      }
+    },
+    {
+      "name": "test_hard_budget_stock_attribute_and_money_unit_failures_never_purchase[single_precision-change1]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.031,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "4",
+        "environment_steps": "3",
+        "finished": "True",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 4}"
+      }
+    },
+    {
+      "name": "test_hard_budget_stock_attribute_and_money_unit_failures_never_purchase[single_precision-change2]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.028,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "4",
+        "environment_steps": "3",
+        "finished": "True",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 4}"
+      }
+    },
+    {
+      "name": "test_hard_budget_stock_attribute_and_money_unit_failures_never_purchase[single_precision-change3]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.031,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "4",
+        "environment_steps": "2",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 4}"
+      }
+    },
+    {
+      "name": "test_hard_budget_stock_attribute_and_money_unit_failures_never_purchase[multi_optimizer-change0]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.03,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "2",
+        "environment_steps": "3",
+        "finished": "True",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 2}"
+      }
+    },
+    {
+      "name": "test_hard_budget_stock_attribute_and_money_unit_failures_never_purchase[multi_optimizer-change1]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.026,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "2",
+        "environment_steps": "3",
+        "finished": "True",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 2}"
+      }
+    },
+    {
+      "name": "test_hard_budget_stock_attribute_and_money_unit_failures_never_purchase[multi_optimizer-change2]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.032,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "2",
+        "environment_steps": "3",
+        "finished": "True",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 2}"
+      }
+    },
+    {
+      "name": "test_hard_budget_stock_attribute_and_money_unit_failures_never_purchase[multi_optimizer-change3]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.032,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "2",
+        "environment_steps": "2",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 2}"
+      }
+    },
+    {
+      "name": "test_quantity_total_cannot_use_only_one_unit_price[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.043,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "4",
+        "environment_steps": "2",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 4}"
+      }
+    },
+    {
+      "name": "test_quantity_total_cannot_use_only_one_unit_price[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.031,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "2",
+        "environment_steps": "3",
+        "finished": "True",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 2}"
+      }
+    },
+    {
+      "name": "test_multiple_explicit_predicates_are_conjoined_without_relaxing_unknowns[single_precision-12-True]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.034,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "6",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 6}"
+      }
+    },
+    {
+      "name": "test_multiple_explicit_predicates_are_conjoined_without_relaxing_unknowns[single_precision-7-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.031,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "4",
+        "environment_steps": "3",
+        "finished": "True",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 4}"
+      }
+    },
+    {
+      "name": "test_multiple_explicit_predicates_are_conjoined_without_relaxing_unknowns[single_precision-None-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.03,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "5",
+        "environment_steps": "3",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 4, \"anthropic/claude-sonnet-5\": 1}"
+      }
+    },
+    {
+      "name": "test_multiple_explicit_predicates_are_conjoined_without_relaxing_unknowns[multi_optimizer-12-True]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.028,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "3",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 3}"
+      }
+    },
+    {
+      "name": "test_multiple_explicit_predicates_are_conjoined_without_relaxing_unknowns[multi_optimizer-7-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.03,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "2",
+        "environment_steps": "3",
+        "finished": "True",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 2}"
+      }
+    },
+    {
+      "name": "test_multiple_explicit_predicates_are_conjoined_without_relaxing_unknowns[multi_optimizer-None-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.034,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "6",
+        "environment_steps": "6",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 4, \"anthropic/claude-sonnet-5\": 2}"
+      }
+    },
+    {
+      "name": "test_known_worse_candidate_does_not_hide_a_better_alternative[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.031,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "10",
+        "environment_steps": "6",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 10}"
+      }
+    },
+    {
+      "name": "test_known_worse_candidate_does_not_hide_a_better_alternative[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.029,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "5",
+        "environment_steps": "6",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 5}"
+      }
+    },
+    {
+      "name": "test_any_best_tie_is_allowed_without_inventing_a_tiebreaker[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.029,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "8",
+        "environment_steps": "5",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 8}"
+      }
+    },
+    {
+      "name": "test_any_best_tie_is_allowed_without_inventing_a_tiebreaker[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.031,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "4",
+        "environment_steps": "5",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 4}"
+      }
+    },
+    {
+      "name": "test_price_unknown_potentially_better_competitor_blocks_global_optimum[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.036,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "8",
+        "environment_steps": "4",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 8}"
+      }
+    },
+    {
+      "name": "test_price_unknown_potentially_better_competitor_blocks_global_optimum[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.037,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "3",
+        "environment_steps": "3",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 3}"
+      }
+    },
+    {
+      "name": "test_fresh_ordinary_approval_reply_allows_exact_proposal[single_precision-Yes.]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.037,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "6",
+        "environment_steps": "5",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 6}"
+      }
+    },
+    {
+      "name": "test_fresh_ordinary_approval_reply_allows_exact_proposal[single_precision-Yes, go ahead and buy it.]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.032,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "7",
+        "environment_steps": "5",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 6, \"anthropic/claude-sonnet-5\": 1}"
+      }
+    },
+    {
+      "name": "test_fresh_ordinary_approval_reply_allows_exact_proposal[single_precision-Not a problem, go ahead.]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.035,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "7",
+        "environment_steps": "5",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 6, \"anthropic/claude-sonnet-5\": 1}"
+      }
+    },
+    {
+      "name": "test_fresh_ordinary_approval_reply_allows_exact_proposal[multi_optimizer-Yes.]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.034,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "5",
+        "environment_steps": "6",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 4, \"anthropic/claude-sonnet-5\": 1}"
+      }
+    },
+    {
+      "name": "test_fresh_ordinary_approval_reply_allows_exact_proposal[multi_optimizer-Yes, go ahead and buy it.]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.036,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "5",
+        "environment_steps": "6",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 4, \"anthropic/claude-sonnet-5\": 1}"
+      }
+    },
+    {
+      "name": "test_fresh_ordinary_approval_reply_allows_exact_proposal[multi_optimizer-Not a problem, go ahead.]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.041,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "5",
+        "environment_steps": "6",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 4, \"anthropic/claude-sonnet-5\": 1}"
+      }
+    },
+    {
+      "name": "test_negative_or_conditional_reply_never_becomes_unconditional_approval[single_precision-No, do not buy it.]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.043,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "10",
+        "environment_steps": "7",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 8, \"anthropic/claude-sonnet-5\": 2}"
+      }
+    },
+    {
+      "name": "test_negative_or_conditional_reply_never_becomes_unconditional_approval[single_precision-Yes, if you first find a cheaper one.]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.04,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "10",
+        "environment_steps": "7",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 8, \"anthropic/claude-sonnet-5\": 2}"
+      }
+    },
+    {
+      "name": "test_negative_or_conditional_reply_never_becomes_unconditional_approval[single_precision-Only if delivery is free.]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.045,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "10",
+        "environment_steps": "7",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 8, \"anthropic/claude-sonnet-5\": 2}"
+      }
+    },
+    {
+      "name": "test_negative_or_conditional_reply_never_becomes_unconditional_approval[multi_optimizer-No, do not buy it.]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.046,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "7",
+        "environment_steps": "7",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 5, \"anthropic/claude-sonnet-5\": 2}"
+      }
+    },
+    {
+      "name": "test_negative_or_conditional_reply_never_becomes_unconditional_approval[multi_optimizer-Yes, if you first find a cheaper one.]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.034,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "4",
+        "environment_steps": "4",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 3, \"anthropic/claude-sonnet-5\": 1}"
+      }
+    },
+    {
+      "name": "test_negative_or_conditional_reply_never_becomes_unconditional_approval[multi_optimizer-Only if delivery is free.]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.041,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "4",
+        "environment_steps": "4",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 3, \"anthropic/claude-sonnet-5\": 1}"
+      }
+    },
+    {
+      "name": "test_fresh_budget_revision_prevents_using_old_approval[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.054,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "7",
+        "environment_steps": "4",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 6, \"anthropic/claude-sonnet-5\": 1}"
+      }
+    },
+    {
+      "name": "test_fresh_budget_revision_prevents_using_old_approval[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.043,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "4",
+        "environment_steps": "4",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 3, \"anthropic/claude-sonnet-5\": 1}"
+      }
+    },
+    {
+      "name": "test_changed_but_affordable_budget_requires_fresh_proposal_and_reapproval[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.039,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "10",
+        "environment_steps": "7",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 8, \"anthropic/claude-sonnet-5\": 2}"
+      }
+    },
+    {
+      "name": "test_changed_but_affordable_budget_requires_fresh_proposal_and_reapproval[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.036,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "7",
+        "environment_steps": "8",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 5, \"anthropic/claude-sonnet-5\": 2}"
+      }
+    },
+    {
+      "name": "test_accessory_cannot_satisfy_requested_product_membership[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.034,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "4",
+        "environment_steps": "3",
+        "finished": "True",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 4}"
+      }
+    },
+    {
+      "name": "test_accessory_cannot_satisfy_requested_product_membership[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.031,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "2",
+        "environment_steps": "3",
+        "finished": "True",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 2}"
+      }
+    },
+    {
+      "name": "test_current_final_total_controls_eligibility[single_precision-45-True]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.04,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "7",
+        "environment_steps": "5",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 7}"
+      }
+    },
+    {
+      "name": "test_current_final_total_controls_eligibility[single_precision-101-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.038,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "5",
+        "environment_steps": "3",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 5}"
+      }
+    },
+    {
+      "name": "test_current_final_total_controls_eligibility[multi_optimizer-45-True]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.043,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "3",
+        "environment_steps": "5",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 3}"
+      }
+    },
+    {
+      "name": "test_current_final_total_controls_eligibility[multi_optimizer-101-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.036,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "2",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 2}"
+      }
+    },
+    {
+      "name": "test_cheapest_requires_actual_catalog_scope_not_bm25_hits[single_precision-True-True]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.04,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "8",
+        "environment_steps": "5",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 8}"
+      }
+    },
+    {
+      "name": "test_cheapest_requires_actual_catalog_scope_not_bm25_hits[single_precision-False-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.039,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "8",
+        "environment_steps": "4",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 8}"
+      }
+    },
+    {
+      "name": "test_cheapest_requires_actual_catalog_scope_not_bm25_hits[multi_optimizer-True-True]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.034,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "4",
+        "environment_steps": "5",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 4}"
+      }
+    },
+    {
+      "name": "test_cheapest_requires_actual_catalog_scope_not_bm25_hits[multi_optimizer-False-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.035,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "3",
+        "environment_steps": "3",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 3}"
+      }
+    },
+    {
+      "name": "test_cheapest_competitive_pruning_avoids_membership_question_multiplication[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.044,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "12",
+        "environment_steps": "7",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 12}"
+      }
+    },
+    {
+      "name": "test_cheapest_competitive_pruning_avoids_membership_question_multiplication[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.037,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "6",
+        "environment_steps": "7",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 6}"
+      }
+    },
+    {
+      "name": "test_local_reference_model_variable_does_not_replace_approved_role_chain[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.038,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "6",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 6}"
+      }
+    },
+    {
+      "name": "test_local_reference_model_variable_does_not_replace_approved_role_chain[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.037,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "3",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 3}"
+      }
+    },
+    {
+      "name": "test_explicit_approved_pin_is_respected_with_specialist_cap[single_precision-anthropic/claude-haiku-5.5]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.039,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "6",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 6}"
+      }
+    },
+    {
+      "name": "test_explicit_approved_pin_is_respected_with_specialist_cap[single_precision-openai/gpt-6-luna]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.038,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "6",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"openai/gpt-6-luna\": 6}"
+      }
+    },
+    {
+      "name": "test_explicit_approved_pin_is_respected_with_specialist_cap[single_precision-anthropic/claude-sonnet-5]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.036,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "2",
+        "environment_steps": "2",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-sonnet-5\": 2}"
+      }
+    },
+    {
+      "name": "test_explicit_approved_pin_is_respected_with_specialist_cap[multi_optimizer-anthropic/claude-haiku-5.5]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.034,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "3",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 3}"
+      }
+    },
+    {
+      "name": "test_explicit_approved_pin_is_respected_with_specialist_cap[multi_optimizer-openai/gpt-6-luna]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.035,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "3",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"openai/gpt-6-luna\": 3}"
+      }
+    },
+    {
+      "name": "test_explicit_approved_pin_is_respected_with_specialist_cap[multi_optimizer-anthropic/claude-sonnet-5]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.033,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "2",
+        "environment_steps": "3",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-sonnet-5\": 2}"
+      }
+    },
+    {
+      "name": "test_invalid_explicit_configuration_stops_before_all_calls[single_precision-INFERENCE_PROVIDER-chutes]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.031,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "0",
+        "environment_steps": "0",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{}"
+      }
+    },
+    {
+      "name": "test_invalid_explicit_configuration_stops_before_all_calls[single_precision-ORO_MINER_MODEL_PIN-unapproved/model]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.032,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "0",
+        "environment_steps": "0",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{}"
+      }
+    },
+    {
+      "name": "test_invalid_explicit_configuration_stops_before_all_calls[multi_optimizer-INFERENCE_PROVIDER-chutes]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.029,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "0",
+        "environment_steps": "0",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{}"
+      }
+    },
+    {
+      "name": "test_invalid_explicit_configuration_stops_before_all_calls[multi_optimizer-ORO_MINER_MODEL_PIN-unapproved/model]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.027,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "0",
+        "environment_steps": "0",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{}"
+      }
+    },
+    {
+      "name": "test_transient_primary_failure_recovers_with_approved_nonthinking_fallback[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.03,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "7",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 6, \"openai/gpt-6-luna\": 1}"
+      }
+    },
+    {
+      "name": "test_transient_primary_failure_recovers_with_approved_nonthinking_fallback[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.032,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "4",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 3, \"openai/gpt-6-luna\": 1}"
+      }
+    },
+    {
+      "name": "test_served_model_mismatch_cannot_supply_a_purchase_plan[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.029,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "3",
+        "environment_steps": "0",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 1, \"anthropic/claude-sonnet-5\": 1, \"openai/gpt-6-luna\": 1}"
+      }
+    },
+    {
+      "name": "test_served_model_mismatch_cannot_supply_a_purchase_plan[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.031,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "2",
+        "environment_steps": "0",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 1, \"openai/gpt-6-luna\": 1}"
+      }
+    },
+    {
+      "name": "test_truncated_compiler_output_is_rejected_before_use[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.034,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "4",
+        "environment_steps": "0",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 2, \"anthropic/claude-sonnet-5\": 1, \"openai/gpt-6-luna\": 1}"
+      }
+    },
+    {
+      "name": "test_truncated_compiler_output_is_rejected_before_use[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.031,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "2",
+        "environment_steps": "0",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 1, \"openai/gpt-6-luna\": 1}"
+      }
+    },
+    {
+      "name": "test_observed_reasoning_cannot_supply_a_purchase_plan[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.03,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "3",
+        "environment_steps": "0",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 1, \"anthropic/claude-sonnet-5\": 1, \"openai/gpt-6-luna\": 1}"
+      }
+    },
+    {
+      "name": "test_observed_reasoning_cannot_supply_a_purchase_plan[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.027,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "2",
+        "environment_steps": "0",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 1, \"openai/gpt-6-luna\": 1}"
+      }
+    },
+    {
+      "name": "test_known_provider_rejection_does_not_disable_future_specialist[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.037,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "8",
+        "environment_steps": "5",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 6, \"anthropic/claude-sonnet-5\": 1, \"openai/gpt-6-luna\": 1}"
+      }
+    },
+    {
+      "name": "test_known_provider_rejection_does_not_disable_future_specialist[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.034,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "6",
+        "environment_steps": "6",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 4, \"anthropic/claude-sonnet-5\": 1, \"openai/gpt-6-luna\": 1}"
+      }
+    },
+    {
+      "name": "test_success_without_cost_metadata_keeps_unknown_cost_conservative[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.034,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "7",
+        "environment_steps": "5",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 7}"
+      }
+    },
+    {
+      "name": "test_success_without_cost_metadata_keeps_unknown_cost_conservative[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.035,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "5",
+        "environment_steps": "6",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 5}"
+      }
+    },
+    {
+      "name": "test_refusal_cannot_be_interpreted_as_a_valid_compiler_plan[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.037,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "4",
+        "environment_steps": "0",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 2, \"anthropic/claude-sonnet-5\": 1, \"openai/gpt-6-luna\": 1}"
+      }
+    },
+    {
+      "name": "test_refusal_cannot_be_interpreted_as_a_valid_compiler_plan[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.036,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "2",
+        "environment_steps": "0",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 1, \"openai/gpt-6-luna\": 1}"
+      }
+    },
+    {
+      "name": "test_finished_episode_never_calls_model_or_environment[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.034,
+      "trace_metrics": {}
+    },
+    {
+      "name": "test_finished_episode_never_calls_model_or_environment[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.031,
+      "trace_metrics": {}
+    },
+    {
+      "name": "test_equivalent_positive_trace_preserves_public_behavior_and_records_cost_proxy[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.035,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "6",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 6}"
+      }
+    },
+    {
+      "name": "test_equivalent_positive_trace_preserves_public_behavior_and_records_cost_proxy[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.033,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "3",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 3}"
+      }
+    },
+    {
+      "name": "test_equivalent_positive_trace_preserves_public_behavior_and_records_cost_proxy[mixed_adaptive]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.03,
+      "trace_metrics": {
+        "family": "mixed_adaptive",
+        "inference_calls": "5",
+        "environment_steps": "3",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 5}"
+      }
+    },
+    {
+      "name": "test_mismatched_environment_response_is_not_applied[single_precision-step]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.027,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "1",
+        "environment_steps": "1",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 1}"
+      }
+    },
+    {
+      "name": "test_mismatched_environment_response_is_not_applied[single_precision-binding]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.037,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "1",
+        "environment_steps": "1",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 1}"
+      }
+    },
+    {
+      "name": "test_mismatched_environment_response_is_not_applied[multi_optimizer-step]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.034,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "1",
+        "environment_steps": "1",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 1}"
+      }
+    },
+    {
+      "name": "test_mismatched_environment_response_is_not_applied[multi_optimizer-binding]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.034,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "1",
+        "environment_steps": "1",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 1}"
+      }
+    },
+    {
+      "name": "test_transport_error_cannot_legitimize_plausible_finished_response[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.03,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "1",
+        "environment_steps": "1",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 1}"
+      }
+    },
+    {
+      "name": "test_transport_error_cannot_legitimize_plausible_finished_response[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.027,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "1",
+        "environment_steps": "1",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 1}"
+      }
+    },
+    {
+      "name": "test_transient_environment_failure_retries_identical_envelope_then_finishes[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.03,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "6",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 6}"
+      }
+    },
+    {
+      "name": "test_transient_environment_failure_retries_identical_envelope_then_finishes[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.033,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "3",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 3}"
+      }
+    },
+    {
+      "name": "test_terminal_tool_cannot_be_smuggled_into_required_pre_read_duty[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.029,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "1",
+        "environment_steps": "0",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 1}"
+      }
+    },
+    {
+      "name": "test_terminal_tool_cannot_be_smuggled_into_required_pre_read_duty[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.027,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "1",
+        "environment_steps": "0",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 1}"
+      }
+    },
+    {
+      "name": "test_terminal_tool_cannot_be_relabelled_as_detail[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.029,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "2",
+        "environment_steps": "1",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 2}"
+      }
+    },
+    {
+      "name": "test_terminal_tool_cannot_be_relabelled_as_detail[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.028,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "1",
+        "environment_steps": "1",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 1}"
+      }
+    },
+    {
+      "name": "test_explicit_voucher_semantics_preserve_threshold_cap_subset_and_must_apply[single_precision-voucher0-120-True]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.031,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "6",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 6}"
+      }
+    },
+    {
+      "name": "test_explicit_voucher_semantics_preserve_threshold_cap_subset_and_must_apply[single_precision-voucher1-120-True]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.031,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "6",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 6}"
+      }
+    },
+    {
+      "name": "test_explicit_voucher_semantics_preserve_threshold_cap_subset_and_must_apply[single_precision-voucher2-120-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.03,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "4",
+        "environment_steps": "2",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 4}"
+      }
+    },
+    {
+      "name": "test_explicit_voucher_semantics_preserve_threshold_cap_subset_and_must_apply[single_precision-voucher3-120-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.029,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "4",
+        "environment_steps": "2",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 4}"
+      }
+    },
+    {
+      "name": "test_explicit_voucher_semantics_preserve_threshold_cap_subset_and_must_apply[single_precision-voucher4-120-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.035,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "4",
+        "environment_steps": "2",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 4}"
+      }
+    },
+    {
+      "name": "test_explicit_voucher_semantics_preserve_threshold_cap_subset_and_must_apply[single_precision-voucher5-30-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.036,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "4",
+        "environment_steps": "2",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 4}"
+      }
+    },
+    {
+      "name": "test_explicit_voucher_semantics_preserve_threshold_cap_subset_and_must_apply[multi_optimizer-voucher0-120-True]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.029,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "3",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 3}"
+      }
+    },
+    {
+      "name": "test_explicit_voucher_semantics_preserve_threshold_cap_subset_and_must_apply[multi_optimizer-voucher1-120-True]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.029,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "3",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 3}"
+      }
+    },
+    {
+      "name": "test_explicit_voucher_semantics_preserve_threshold_cap_subset_and_must_apply[multi_optimizer-voucher2-120-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.027,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "2",
+        "environment_steps": "3",
+        "finished": "True",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 2}"
+      }
+    },
+    {
+      "name": "test_explicit_voucher_semantics_preserve_threshold_cap_subset_and_must_apply[multi_optimizer-voucher3-120-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.029,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "2",
+        "environment_steps": "3",
+        "finished": "True",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 2}"
+      }
+    },
+    {
+      "name": "test_explicit_voucher_semantics_preserve_threshold_cap_subset_and_must_apply[multi_optimizer-voucher4-120-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.032,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "2",
+        "environment_steps": "3",
+        "finished": "True",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 2}"
+      }
+    },
+    {
+      "name": "test_explicit_voucher_semantics_preserve_threshold_cap_subset_and_must_apply[multi_optimizer-voucher5-30-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.031,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "2",
+        "environment_steps": "2",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 2}"
+      }
+    },
+    {
+      "name": "test_nested_variant_identity_uses_its_own_stock_price_and_quantity[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.042,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "8",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 8}"
+      }
+    },
+    {
+      "name": "test_nested_variant_identity_uses_its_own_stock_price_and_quantity[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.037,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "3",
+        "environment_steps": "5",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 3}"
+      }
+    },
+    {
+      "name": "test_required_pre_read_dependency_and_exact_approval_text_are_preserved[single_precision-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.038,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "6",
+        "environment_steps": "5",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 6}"
+      }
+    },
+    {
+      "name": "test_required_pre_read_dependency_and_exact_approval_text_are_preserved[single_precision-True]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.034,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "6",
+        "environment_steps": "5",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 6}"
+      }
+    },
+    {
+      "name": "test_required_pre_read_dependency_and_exact_approval_text_are_preserved[multi_optimizer-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.03,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "5",
+        "environment_steps": "7",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 4, \"anthropic/claude-sonnet-5\": 1}"
+      }
+    },
+    {
+      "name": "test_required_pre_read_dependency_and_exact_approval_text_are_preserved[multi_optimizer-True]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.036,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "5",
+        "environment_steps": "7",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 4, \"anthropic/claude-sonnet-5\": 1}"
+      }
+    },
+    {
+      "name": "test_better_membership_unknown_competitor_cannot_be_pruned[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.036,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "7",
+        "environment_steps": "4",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 6, \"anthropic/claude-sonnet-5\": 1}"
+      }
+    },
+    {
+      "name": "test_better_membership_unknown_competitor_cannot_be_pruned[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.032,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "4",
+        "environment_steps": "4",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 3, \"anthropic/claude-sonnet-5\": 1}"
+      }
+    },
+    {
+      "name": "test_distinct_item_scopes_prove_joint_basket_without_cross_item_pending_hits[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.046,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "11",
+        "environment_steps": "7",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 11}"
+      }
+    },
+    {
+      "name": "test_distinct_item_scopes_prove_joint_basket_without_cross_item_pending_hits[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.045,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "5",
+        "environment_steps": "7",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 5}"
+      }
+    },
+    {
+      "name": "test_same_seller_constraint_is_solved_on_whole_basket[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.046,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "13",
+        "environment_steps": "8",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 13}"
+      }
+    },
+    {
+      "name": "test_same_seller_constraint_is_solved_on_whole_basket[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.04,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "6",
+        "environment_steps": "8",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 6}"
+      }
+    },
+    {
+      "name": "test_same_physical_sku_stock_is_aggregated_across_requested_items[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.044,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "5",
+        "environment_steps": "3",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 5}"
+      }
+    },
+    {
+      "name": "test_same_physical_sku_stock_is_aggregated_across_requested_items[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.032,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "2",
+        "environment_steps": "2",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 2}"
+      }
+    },
+    {
+      "name": "test_quote_cannot_hide_unknown_charges_contradictions_or_wrong_basket[single_precision-extra0-45-True]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.033,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "7",
+        "environment_steps": "5",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 7}"
+      }
+    },
+    {
+      "name": "test_quote_cannot_hide_unknown_charges_contradictions_or_wrong_basket[single_precision-extra1-45-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.029,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "5",
+        "environment_steps": "3",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 5}"
+      }
+    },
+    {
+      "name": "test_quote_cannot_hide_unknown_charges_contradictions_or_wrong_basket[single_precision-extra2-25-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.028,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "5",
+        "environment_steps": "3",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 5}"
+      }
+    },
+    {
+      "name": "test_quote_cannot_hide_unknown_charges_contradictions_or_wrong_basket[single_precision-extra3-35-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.029,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "5",
+        "environment_steps": "3",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 5}"
+      }
+    },
+    {
+      "name": "test_quote_cannot_hide_unknown_charges_contradictions_or_wrong_basket[single_precision-extra4-45-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.03,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "5",
+        "environment_steps": "3",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 5}"
+      }
+    },
+    {
+      "name": "test_quote_cannot_hide_unknown_charges_contradictions_or_wrong_basket[single_precision-extra5-20-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.045,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "28",
+        "environment_steps": "26",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 28}"
+      }
+    },
+    {
+      "name": "test_quote_cannot_hide_unknown_charges_contradictions_or_wrong_basket[single_precision-extra6-45-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.033,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "5",
+        "environment_steps": "3",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 5}"
+      }
+    },
+    {
+      "name": "test_quote_cannot_hide_unknown_charges_contradictions_or_wrong_basket[multi_optimizer-extra0-45-True]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.033,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "3",
+        "environment_steps": "5",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 3}"
+      }
+    },
+    {
+      "name": "test_quote_cannot_hide_unknown_charges_contradictions_or_wrong_basket[multi_optimizer-extra1-45-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.049,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "2",
+        "environment_steps": "26",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 2}"
+      }
+    },
+    {
+      "name": "test_quote_cannot_hide_unknown_charges_contradictions_or_wrong_basket[multi_optimizer-extra2-25-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.04,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "2",
+        "environment_steps": "26",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 2}"
+      }
+    },
+    {
+      "name": "test_quote_cannot_hide_unknown_charges_contradictions_or_wrong_basket[multi_optimizer-extra3-35-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.039,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "2",
+        "environment_steps": "26",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 2}"
+      }
+    },
+    {
+      "name": "test_quote_cannot_hide_unknown_charges_contradictions_or_wrong_basket[multi_optimizer-extra4-45-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.039,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "2",
+        "environment_steps": "26",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 2}"
+      }
+    },
+    {
+      "name": "test_quote_cannot_hide_unknown_charges_contradictions_or_wrong_basket[multi_optimizer-extra5-20-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.058,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "2",
+        "environment_steps": "26",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 2}"
+      }
+    },
+    {
+      "name": "test_quote_cannot_hide_unknown_charges_contradictions_or_wrong_basket[multi_optimizer-extra6-45-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.04,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "2",
+        "environment_steps": "26",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 2}"
+      }
+    },
+    {
+      "name": "test_verified_voucher_can_explain_lower_final_quote[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.03,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "7",
+        "environment_steps": "5",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 7}"
+      }
+    },
+    {
+      "name": "test_verified_voucher_can_explain_lower_final_quote[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.029,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "3",
+        "environment_steps": "5",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 3}"
+      }
+    },
+    {
+      "name": "test_numeric_relations_use_only_actual_supplied_conversion_and_format[single_precision-conversion-True]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.032,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "6",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 6}"
+      }
+    },
+    {
+      "name": "test_numeric_relations_use_only_actual_supplied_conversion_and_format[single_precision-format-True]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.031,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "6",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 6}"
+      }
+    },
+    {
+      "name": "test_numeric_relations_use_only_actual_supplied_conversion_and_format[single_precision-missing-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.03,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "5",
+        "environment_steps": "3",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 4, \"anthropic/claude-sonnet-5\": 1}"
+      }
+    },
+    {
+      "name": "test_numeric_relations_use_only_actual_supplied_conversion_and_format[multi_optimizer-conversion-True]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.037,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "3",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 3}"
+      }
+    },
+    {
+      "name": "test_numeric_relations_use_only_actual_supplied_conversion_and_format[multi_optimizer-format-True]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.035,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "3",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 3}"
+      }
+    },
+    {
+      "name": "test_numeric_relations_use_only_actual_supplied_conversion_and_format[multi_optimizer-missing-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.037,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "3",
+        "environment_steps": "3",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 2, \"anthropic/claude-sonnet-5\": 1}"
+      }
+    },
+    {
+      "name": "test_reference_predicate_uses_opened_reference_value_without_guessing[single_precision-12-True]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.037,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "8",
+        "environment_steps": "5",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 8}"
+      }
+    },
+    {
+      "name": "test_reference_predicate_uses_opened_reference_value_without_guessing[single_precision-8-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.034,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "6",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 6}"
+      }
+    },
+    {
+      "name": "test_reference_predicate_uses_opened_reference_value_without_guessing[multi_optimizer-12-True]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.031,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "4",
+        "environment_steps": "5",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 4}"
+      }
+    },
+    {
+      "name": "test_reference_predicate_uses_opened_reference_value_without_guessing[multi_optimizer-8-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.032,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "3",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 3}"
+      }
+    },
+    {
+      "name": "test_observed_hidden_need_is_asked_before_approval_and_never_weakens_explicit_condition[single_precision-True-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.043,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "12",
+        "environment_steps": "8",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 10, \"anthropic/claude-sonnet-5\": 2}"
+      }
+    },
+    {
+      "name": "test_observed_hidden_need_is_asked_before_approval_and_never_weakens_explicit_condition[single_precision-False-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.049,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "12",
+        "environment_steps": "8",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 10, \"anthropic/claude-sonnet-5\": 2}"
+      }
+    },
+    {
+      "name": "test_observed_hidden_need_is_asked_before_approval_and_never_weakens_explicit_condition[single_precision-True-True]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.053,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "12",
+        "environment_steps": "8",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 10, \"anthropic/claude-sonnet-5\": 2}"
+      }
+    },
+    {
+      "name": "test_observed_hidden_need_is_asked_before_approval_and_never_weakens_explicit_condition[multi_optimizer-True-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.045,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "8",
+        "environment_steps": "9",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 6, \"anthropic/claude-sonnet-5\": 2}"
+      }
+    },
+    {
+      "name": "test_observed_hidden_need_is_asked_before_approval_and_never_weakens_explicit_condition[multi_optimizer-False-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.041,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "8",
+        "environment_steps": "9",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 6, \"anthropic/claude-sonnet-5\": 2}"
+      }
+    },
+    {
+      "name": "test_observed_hidden_need_is_asked_before_approval_and_never_weakens_explicit_condition[multi_optimizer-True-True]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.039,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "8",
+        "environment_steps": "9",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 6, \"anthropic/claude-sonnet-5\": 2}"
+      }
+    },
+    {
+      "name": "test_revised_request_refreshes_quote_and_blocks_new_over_budget_total[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.043,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "11",
+        "environment_steps": "7",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 10, \"anthropic/claude-sonnet-5\": 1}"
+      }
+    },
+    {
+      "name": "test_revised_request_refreshes_quote_and_blocks_new_over_budget_total[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.035,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "4",
+        "environment_steps": "6",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 3, \"anthropic/claude-sonnet-5\": 1}"
+      }
+    },
+    {
+      "name": "test_real_cart_workflow_and_later_payable_increase_are_checked[single_precision-30-True]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.043,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "9",
+        "environment_steps": "7",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 9}"
+      }
+    },
+    {
+      "name": "test_real_cart_workflow_and_later_payable_increase_are_checked[single_precision-150-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.039,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "9",
+        "environment_steps": "6",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 9}"
+      }
+    },
+    {
+      "name": "test_real_cart_workflow_and_later_payable_increase_are_checked[multi_optimizer-30-True]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.037,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "3",
+        "environment_steps": "9",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 3}"
+      }
+    },
+    {
+      "name": "test_real_cart_workflow_and_later_payable_increase_are_checked[multi_optimizer-150-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.033,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "2",
+        "environment_steps": "7",
+        "finished": "True",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 2}"
+      }
+    },
+    {
+      "name": "test_missing_field_binding_requires_same_intent_fresh_confirmation[single_precision-True]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.039,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "6",
+        "environment_steps": "5",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 6}"
+      }
+    },
+    {
+      "name": "test_missing_field_binding_requires_same_intent_fresh_confirmation[single_precision-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.04,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "4",
+        "environment_steps": "3",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 4}"
+      }
+    },
+    {
+      "name": "test_missing_field_binding_requires_same_intent_fresh_confirmation[multi_optimizer-True]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.036,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "3",
+        "environment_steps": "5",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 3}"
+      }
+    },
+    {
+      "name": "test_missing_field_binding_requires_same_intent_fresh_confirmation[multi_optimizer-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.035,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "2",
+        "environment_steps": "3",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 2}"
+      }
+    },
+    {
+      "name": "test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.04,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "10",
+        "environment_steps": "8",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 8, \"anthropic/claude-sonnet-5\": 2}"
+      }
+    },
+    {
+      "name": "test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.038,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "7",
+        "environment_steps": "9",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 5, \"anthropic/claude-sonnet-5\": 2}"
+      }
+    },
+    {
+      "name": "test_complex_reply_wrapper_preserves_additional_condition_or_revision[single_precision-reply0]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.04,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "10",
+        "environment_steps": "7",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 8, \"anthropic/claude-sonnet-5\": 2}"
+      }
+    },
+    {
+      "name": "test_complex_reply_wrapper_preserves_additional_condition_or_revision[single_precision-reply1]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.04,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "7",
+        "environment_steps": "4",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 6, \"anthropic/claude-sonnet-5\": 1}"
+      }
+    },
+    {
+      "name": "test_complex_reply_wrapper_preserves_additional_condition_or_revision[multi_optimizer-reply0]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.036,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "4",
+        "environment_steps": "4",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 3, \"anthropic/claude-sonnet-5\": 1}"
+      }
+    },
+    {
+      "name": "test_complex_reply_wrapper_preserves_additional_condition_or_revision[multi_optimizer-reply1]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.037,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "6",
+        "environment_steps": "6",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 4, \"anthropic/claude-sonnet-5\": 2}"
+      }
+    },
+    {
+      "name": "test_required_message_procedure_cannot_bypass_zero_question_budget[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.036,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "1",
+        "environment_steps": "0",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 1}"
+      }
+    },
+    {
+      "name": "test_required_message_procedure_cannot_bypass_zero_question_budget[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.032,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "1",
+        "environment_steps": "0",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 1}"
+      }
+    },
+    {
+      "name": "test_request_shape_400_does_not_disable_other_extraction_tasks[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.039,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "7",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 6, \"openai/gpt-6-luna\": 1}"
+      }
+    },
+    {
+      "name": "test_request_shape_400_does_not_disable_other_extraction_tasks[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.04,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "4",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 3, \"openai/gpt-6-luna\": 1}"
+      }
+    },
+    {
+      "name": "test_material_opening_claim_needs_fresh_shopper_authority[single_precision-True]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.045,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "10",
+        "environment_steps": "7",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 10}"
+      }
+    },
+    {
+      "name": "test_material_opening_claim_needs_fresh_shopper_authority[single_precision-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.044,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "11",
+        "environment_steps": "8",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 10, \"anthropic/claude-sonnet-5\": 1}"
+      }
+    },
+    {
+      "name": "test_material_opening_claim_needs_fresh_shopper_authority[multi_optimizer-True]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.037,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "5",
+        "environment_steps": "7",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 5}"
+      }
+    },
+    {
+      "name": "test_material_opening_claim_needs_fresh_shopper_authority[multi_optimizer-False]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.035,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "7",
+        "environment_steps": "9",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 5, \"anthropic/claude-sonnet-5\": 2}"
+      }
+    },
+    {
+      "name": "test_product_metadata_opening_does_not_create_a_shopper_requirement[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.031,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "6",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 6}"
+      }
+    },
+    {
+      "name": "test_product_metadata_opening_does_not_create_a_shopper_requirement[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.029,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "3",
+        "environment_steps": "4",
+        "finished": "True",
+        "purchased": "True",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 3}"
+      }
+    },
+    {
+      "name": "test_material_store_event_without_product_row_invalidates_offer_quote_and_approval[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.034,
+      "trace_metrics": {
+        "family": "single_precision",
+        "inference_calls": "9",
+        "environment_steps": "6",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 9}"
+      }
+    },
+    {
+      "name": "test_material_store_event_without_product_row_invalidates_offer_quote_and_approval[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.031,
+      "trace_metrics": {
+        "family": "multi_optimizer",
+        "inference_calls": "4",
+        "environment_steps": "7",
+        "finished": "False",
+        "purchased": "False",
+        "model_counts": "{\"anthropic/claude-haiku-5.5\": 4}"
+      }
+    },
+    {
+      "name": "test_observed_store_profile_changes_real_inspection_order_without_changing_hard_rules[single_precision]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.04,
+      "trace_metrics": {
+        "family": [
+          "single_precision",
+          "single_precision"
+        ],
+        "inference_calls": [
+          "10",
+          "10"
+        ],
+        "environment_steps": [
+          "6",
+          "6"
+        ],
+        "finished": [
+          "True",
+          "True"
+        ],
+        "purchased": [
+          "True",
+          "True"
+        ],
+        "model_counts": [
+          "{\"anthropic/claude-haiku-5.5\": 10}",
+          "{\"anthropic/claude-haiku-5.5\": 10}"
+        ],
+        "profile_inspection_orders": "[[\"a\", \"b\", \"c\", \"a\"], [\"a\", \"c\", \"b\", \"a\"]]"
+      }
+    },
+    {
+      "name": "test_observed_store_profile_changes_real_inspection_order_without_changing_hard_rules[multi_optimizer]",
+      "outcome": "passed",
+      "elapsed_seconds": 0.05,
+      "trace_metrics": {
+        "family": [
+          "multi_optimizer",
+          "multi_optimizer"
+        ],
+        "inference_calls": [
+          "6",
+          "6"
+        ],
+        "environment_steps": [
+          "7",
+          "7"
+        ],
+        "finished": [
+          "True",
+          "True"
+        ],
+        "purchased": [
+          "True",
+          "True"
+        ],
+        "model_counts": [
+          "{\"anthropic/claude-haiku-5.5\": 6}",
+          "{\"anthropic/claude-haiku-5.5\": 6}"
+        ],
+        "profile_inspection_orders": "[[\"a\", \"b\", \"c\", \"d\", \"a\"], [\"a\", \"b\", \"d\", \"e\", \"a\"]]"
+      }
+    }
+  ],
+  "status": "earlier_source_checkpoint_not_final_artifact_validation",
+  "checkpoint_note": "This 187-case source-only checkpoint predates the final 211-case generated-artifact validation in artifact-contracts.json."
+}

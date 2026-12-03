@@ -93,6 +93,9 @@ def isolated_baseline_build(tmp_path, monkeypatch):
     for name in ("winners/manifest.json", "winners/research/additional-source-manifest.json"):
         write(name, (PRIVATE / name).read_bytes())
     monkeypatch.setattr(build, "ROOT", tmp_path)
+    # This preservation-only fixture deliberately uses the historical recipe.
+    # Production replacements use independent manifests and are tested below.
+    monkeypatch.setattr(build, "IMPLEMENTATIONS", {family: {"id": family + ".fixture", "kind": "legacy_modules", "sources": list(build.LEGACY_MODULES)} for family in build.FAMILIES})
     # This fixture isolates preservation of legacy v1 bytes. Its obsolete
     # inference policy is not a current delivery candidate; current-bundle
     # model contracts are tested independently against the real validator.
