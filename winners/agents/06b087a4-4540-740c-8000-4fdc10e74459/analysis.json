@@ -1,0 +1,254 @@
+{
+  "agent_version_id": "06b087a4-4540-740c-8000-4fdc10e74459",
+  "status": "static_review",
+  "sha256": "e6194ebe2f44a93a8aa699577cfe40cf329af726e0f48a68416c06ed1f2a26d6",
+  "line_count": 15836,
+  "function_definitions": 1000,
+  "class_definitions": 13,
+  "entry_line": 15745,
+  "models": {
+    "anthropic/claude-haiku-5.5": 8,
+    "anthropic/claude-sonnet-5.5": 9,
+    "openai/gpt-6-luna": 10
+  },
+  "routes": {
+    "/inference/chat/completions": 11235,
+    "/environment/call": 11265
+  },
+  "broad_exception_handlers": 14,
+  "simple_broad_exception_fallbacks": 9,
+  "duplicate_function_names": {
+    "__init__": 4,
+    "labels": 2,
+    "category_key": 2,
+    "more_pages": 2,
+    "fill_facts": 2,
+    "message_args": 2,
+    "send": 2,
+    "take_heard": 2,
+    "spoken": 2,
+    "show": 2,
+    "run": 2,
+    "rank": 3,
+    "fits": 2
+  },
+  "manual_finding_count": 0,
+  "findings": [
+    {
+      "title": "Bounded evidence can hide decisive details",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "SHOW_CHARS = 450",
+          "line": 21
+        },
+        {
+          "symbol": "PAGE_ATTR_CHARS = 700",
+          "line": 34
+        },
+        {
+          "symbol": "PAGE_REST_CHARS = 300",
+          "line": 35
+        },
+        {
+          "symbol": "HUNT_VALUE_CHARS = 30",
+          "line": 52
+        },
+        {
+          "symbol": "TITLE_CHARS = 200",
+          "line": 61
+        },
+        {
+          "symbol": "TEXT_CHARS = 3000",
+          "line": 62
+        },
+        {
+          "symbol": "G1_SHORT_CHARS = 120",
+          "line": 820
+        },
+        {
+          "symbol": "G2_SHORT_CHARS = 2",
+          "line": 1550
+        }
+      ],
+      "risk": "The source configures fixed truncation limits. Long titles, compatibility tables, reference chains or a late change can fall beyond the retained prefix. A model can then accept an apparent match or decline without the decisive fact. The constants establish this risk surface; their presence alone does not establish an incorrect truncation in an executed path.",
+      "improvement": "Retain required fields and provenance separately from display text; preserve the exact constraint-bearing span and change events. Test a valid product whose required value occurs beyond each configured prefix.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Fixed spending and timing policies need live calibration",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "SPEND_SOFT = 0.055",
+          "line": 13
+        },
+        {
+          "symbol": "SPEND_HARD = 0.078",
+          "line": 14
+        }
+      ],
+      "risk": "Static numeric budget/deadline settings can become too restrictive when inference prices, latency, request length or store-call cost changes. Spending limits here are agent policy, not proof of the evaluator's current allowance. A cutoff can strand a mostly solved cart or leave too little time for a required approval and finishing call.",
+      "improvement": "Separate observed remaining steps, time and inference balance. Reserve the actual finishing procedure first and allocate the rest from measured latency and the number of requested items; test slow inference and a multi-step checkout.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Literal model choices create an availability dependency",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "anthropic/claude-haiku-5.5",
+          "line": 8
+        },
+        {
+          "symbol": "anthropic/claude-sonnet-5.5",
+          "line": 9
+        },
+        {
+          "symbol": "openai/gpt-6-luna",
+          "line": 10
+        }
+      ],
+      "risk": "Model names are embedded in the source. Provider renaming, allowlist changes, unavailable structured/tool output, or outage can invalidate the configured route. A name appearing here does not prove it is active or currently unsupported; fallback and provider mapping must be checked along the selected entry path.",
+      "improvement": "Choose only currently permitted models through explicit provider mapping, bound retry time, and exercise an unavailable primary model with an independently working fallback.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Waits compete with the finite episode deadline",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "call_model",
+          "line": 11233
+        },
+        {
+          "symbol": "act",
+          "line": 11261
+        },
+        {
+          "symbol": "read_request",
+          "line": 11359
+        },
+        {
+          "symbol": "think",
+          "line": 11214
+        },
+        {
+          "symbol": "turns",
+          "line": 14846
+        }
+      ],
+      "risk": "The implementation contains explicit sleeping calls. Repeated retries or throttling can spend the remaining wall-clock budget while leaving the environment step counter unchanged. Whether this happens depends on the surrounding timeout/deadline checks, so verify the active wrapper rather than adding up all sleep sites.",
+      "improvement": "Cap every wait and request timeout by the remaining episode time minus a finish reserve; simulate repeated 429/timeouts and check an eventual valid finish.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Broad exception fallbacks can erase the distinction between failure and evidence",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "agent_main",
+          "line": 15748
+        },
+        {
+          "symbol": "agent_main",
+          "line": 15752
+        },
+        {
+          "symbol": "agent_main",
+          "line": 15757
+        },
+        {
+          "symbol": "_g9_compare_room",
+          "line": 15808
+        },
+        {
+          "symbol": "g3_car_open",
+          "line": 4395
+        },
+        {
+          "symbol": "g3_car_open",
+          "line": 4412
+        },
+        {
+          "symbol": "g3_car_picks",
+          "line": 4489
+        },
+        {
+          "symbol": "_g9_offer_tool",
+          "line": 15828
+        }
+      ],
+      "risk": "These handlers catch broad failures and include pass or a simple return. This is a concrete review surface for parse, retrieval and model errors being turned into missing data or success-shaped defaults. Some may intentionally be optional telemetry; each must be traced before calling it a functional bug.",
+      "improvement": "Represent unknown, invalid and empty-valid responses separately. Preserve typed errors in the decision ledger, retry transient failures within budget, and test malformed observations before allowing purchase or decline.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Randomized exploration needs reproducible traces",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "think",
+          "line": 11214
+        }
+      ],
+      "risk": "Calls to Python's random module can change sampling, tie selection or retry behavior between identical tasks. These sites may be harmless jitter; if they choose products or questions, a weak sample can produce a different store interpretation and make failures difficult to reproduce.",
+      "improvement": "Log decisions and seeds in local experiments, distinguish retry jitter from search randomness, and evaluate several seeds for genuinely stochastic exploration.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Late method replacement complicates the effective strategy",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "Cairn.compare_room",
+          "line": 15814
+        },
+        {
+          "symbol": "Cairn.offer_tool",
+          "line": 15834
+        }
+      ],
+      "risk": "The file assigns functions onto named objects after their definition. Earlier versions of a method may no longer control behavior. Reading the first definition can miss changed schema parsing, cart checks or fallback logic, and shared caches may outlive the assumptions under which they were filled.",
+      "improvement": "Resolve the final class hierarchy and all replacement assignments before porting a method. Exercise the effective entry point; consolidate replacements into explicit implementations when developing our miner.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Store adaptation must be tied to the sampled products and its uncertainty",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "_attr_block",
+          "line": 232
+        },
+        {
+          "symbol": "g1_probe",
+          "line": 1062
+        },
+        {
+          "symbol": "__getattr__",
+          "line": 14986
+        },
+        {
+          "symbol": "__setattr__",
+          "line": 14989
+        },
+        {
+          "symbol": "interview",
+          "line": 15287
+        },
+        {
+          "symbol": "question",
+          "line": 15429
+        },
+        {
+          "symbol": "list_question",
+          "line": 15433
+        }
+      ],
+      "risk": "The cited functions expose product/schema/question adaptation surfaces. Function names locate candidate logic, not proof of an explicit domain classifier. Verify which opened products contribute, whether common metadata such as currency is excluded, and whether a homogeneous first page can suppress a rare but mandatory compatibility or safety field.",
+      "improvement": "Collect a small, diverse set of opened products; maintain per-category attribute prevalence with source IDs, an unknown/mixed state and confidence. Re-profile on conflicting evidence. Let the profile prioritize search and questions without overriding explicit shopper requirements.",
+      "review_kind": "automated_static_triage"
+    }
+  ]
+}

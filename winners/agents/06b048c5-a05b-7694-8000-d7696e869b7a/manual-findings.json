@@ -1,0 +1,70 @@
+{
+  "review_type": "Manual static inspection only; code was not executed. Conditional failures have not been attributed to recorded episodes. These findings apply to this exact archived source only.",
+  "findings": [
+    {
+      "title": "Pagination cache aliases every integer filter with the same textual query",
+      "evidence": [
+        {
+          "symbol": "_G9Gap.g9_mark",
+          "line": 16330
+        },
+        {
+          "symbol": "_G9Gap.g9_note",
+          "line": 16334
+        },
+        {
+          "symbol": "_G9Gap.g9_gap",
+          "line": 16346
+        },
+        {
+          "symbol": "Cairn.act",
+          "line": 11764
+        },
+        {
+          "symbol": "Cairn.run_calls",
+          "line": 14893
+        }
+      ],
+      "risk": "The late attached g9_mark removes all non-boolean integer arguments rather than only the pagination field. Consequently searches with different integer price ceilings, limits or numeric filters share one (tool,mark) next-page state. g9_gap can rewrite a requested integer page using the prior filtered search next value. The source invokes the attached methods from result handling and dispatch, so this is not an unused helper.",
+      "improvement": "Key pagination state by all normalized arguments except the exact learned page/cursor field; invalidate on any filter change and preserve token type/scope.",
+      "priority": "high"
+    },
+    {
+      "title": "Failed first shape inference is permanently cached for the tool",
+      "evidence": [
+        {
+          "symbol": "Cairn.read_shape",
+          "line": 12213
+        }
+      ],
+      "risk": "The concrete Cairn method writes shapes[name]=None before requesting row labels and returns the cached None on every future response if the first parse is invalid. It requires >=2 rows and assigns global first-wins price/stock fields.",
+      "improvement": "Retry bounded failed guesses on new evidence, support sparse one-row results and scope schema roles by tool/mode/response signature.",
+      "priority": "high"
+    },
+    {
+      "title": "Category selection can identify a constant metadata field as product category",
+      "evidence": [
+        {
+          "symbol": "Cairn.category_key",
+          "line": 12115
+        }
+      ],
+      "risk": "The concrete method permits every short string column, requires 80% row coverage and <=40 values, ranks all-tool enum overlap then fewer distinct values, and does not require positive semantic evidence. Homogeneous early pages can therefore select currency, availability or seller.",
+      "improvement": "Infer category separately from metadata and record uncertainty; sample diverse few products, retain unknown/mixed families and avoid hard category pruning when evidence is weak.",
+      "priority": "high"
+    },
+    {
+      "title": "Cart reviewer caches before validation and has no strict true requirement",
+      "evidence": [
+        {
+          "symbol": "Cairn.check_cart",
+          "line": 13977
+        }
+      ],
+      "risk": "The concrete method marks the ID/version key checked before a model call and returns no blocking message if the reply is absent or does not carry ok:false. Missing ok is not an affirmative review. This does not establish that other deterministic checks allow an invalid order.",
+      "improvement": "Use typed review results and key validated caches by full quantities, requirement and offer evidence revision.",
+      "priority": "high"
+    }
+  ],
+  "source_sha256": "72fb71e1444c08acef9a29554cb508a61f1fab46355b26c3a2627c4a7f0757b0"
+}

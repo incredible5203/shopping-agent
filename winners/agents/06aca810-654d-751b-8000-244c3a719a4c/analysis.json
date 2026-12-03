@@ -1,0 +1,95 @@
+{
+  "agent_version_id": "06aca810-654d-751b-8000-244c3a719a4c",
+  "status": "static_review",
+  "sha256": "c2c88551f424567abdd6aee0d760fd0ab2a8bb7c3c4a546384587025faaab438",
+  "line_count": 4168,
+  "function_definitions": 227,
+  "class_definitions": 10,
+  "entry_line": 4148,
+  "models": {
+    "openai/gpt-6-luna": 14,
+    "moonshotai/Kimi-K2.6-TEE": 11,
+    "z-ai/glm-5.2": 11,
+    "moonshotai/kimi-k2.6": 11
+  },
+  "routes": {
+    "/environment/call": 613,
+    "/inference/chat/completions": 488
+  },
+  "broad_exception_handlers": 2,
+  "simple_broad_exception_fallbacks": 0,
+  "duplicate_function_names": {
+    "__init__": 4,
+    "build": 4,
+    "position": 3
+  },
+  "manual_finding_count": 0,
+  "findings": [
+    {
+      "title": "Literal model choices create an availability dependency",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "openai/gpt-6-luna",
+          "line": 14
+        },
+        {
+          "symbol": "moonshotai/Kimi-K2.6-TEE",
+          "line": 11
+        },
+        {
+          "symbol": "z-ai/glm-5.2",
+          "line": 11
+        },
+        {
+          "symbol": "moonshotai/kimi-k2.6",
+          "line": 11
+        }
+      ],
+      "risk": "Model names are embedded in the source. Provider renaming, allowlist changes, unavailable structured/tool output, or outage can invalidate the configured route. A name appearing here does not prove it is active or currently unsupported; fallback and provider mapping must be checked along the selected entry path.",
+      "improvement": "Choose only currently permitted models through explicit provider mapping, bound retry time, and exercise an unavailable primary model with an independently working fallback.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Store adaptation must be tied to the sampled products and its uncertainty",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "variant_probe_searches",
+          "line": 1103
+        },
+        {
+          "symbol": "question_limit",
+          "line": 1569
+        },
+        {
+          "symbol": "clean_attribute",
+          "line": 1645
+        },
+        {
+          "symbol": "fact_attribute",
+          "line": 1701
+        },
+        {
+          "symbol": "shelf_attribute_rank",
+          "line": 1735
+        },
+        {
+          "symbol": "amount_attribute",
+          "line": 1905
+        },
+        {
+          "symbol": "question_text",
+          "line": 1987
+        },
+        {
+          "symbol": "purpose_question",
+          "line": 2079
+        }
+      ],
+      "risk": "The cited functions expose product/schema/question adaptation surfaces. Function names locate candidate logic, not proof of an explicit domain classifier. Verify which opened products contribute, whether common metadata such as currency is excluded, and whether a homogeneous first page can suppress a rare but mandatory compatibility or safety field.",
+      "improvement": "Collect a small, diverse set of opened products; maintain per-category attribute prevalence with source IDs, an unknown/mixed state and confidence. Re-profile on conflicting evidence. Let the profile prioritize search and questions without overriding explicit shopper requirements.",
+      "review_kind": "automated_static_triage"
+    }
+  ]
+}

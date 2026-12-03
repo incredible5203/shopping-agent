@@ -1,0 +1,74 @@
+{
+  "review_kind": "manual_static_control_flow_review",
+  "agent_version_id": "06abd4ae-ccb0-7c12-8000-e2827802cc51",
+  "source_sha256": "0b6acea9898912da9d7a3b71123085ea799dde789c10e779a7bc3dce0fec68ca",
+  "source_path": "research/raw-leaders/06abd4ae-ccb0-7c12-8000-e2827802cc51/agent.py",
+  "source_executed": false,
+  "observed_performance_source": "research/raw-leader-progress/6078f096-781e-4c8f-8b5d-b9046ebe0d19--06abd4ae-ccb0-7c12-8000-e2827802cc51.json",
+  "performance_attribution_limit": "Family results support measured strengths. No ablation establishes that an individual function caused victory. Static findings are conditional failure mechanisms, not observed hidden-task failure rates.",
+  "findings": [
+    {
+      "id": "hardcoded_colour_and_price_policy",
+      "evidence_lines": [
+        50,
+        57,
+        883,
+        1544,
+        1577
+      ],
+      "risk": "Prior race outcomes become fixed colour exclusions and a PHP 10 price floor.",
+      "improvement": "Derive admissibility only from the current request, shopper replies and observed product options."
+    },
+    {
+      "id": "non_numeric_requirement_revisions_ignored",
+      "evidence_lines": [
+        569,
+        575
+      ],
+      "risk": "New shopper constraints without digits are marked absorbed without rebuilding the requirement record.",
+      "improvement": "Detect semantic changes to requirements, exclusions, preferences and procedure; invalidate affected decisions."
+    },
+    {
+      "id": "fabricated_event_plan",
+      "evidence_lines": [
+        757,
+        859,
+        1135,
+        1172,
+        1188,
+        1312
+      ],
+      "risk": "First choice is excluded and future instructions assert a sellout, price increase or requirement revision regardless of observed event.",
+      "improvement": "Use observed state transitions; retain the initial choice when still eligible and optimal."
+    },
+    {
+      "id": "verification_is_one_objection",
+      "evidence_lines": [
+        934,
+        956
+      ],
+      "risk": "The second model proposal and fallback can select a candidate with pass=False.",
+      "improvement": "Hard contradictions must permanently remove eligibility until new resolving evidence arrives."
+    },
+    {
+      "id": "unknown_live_state_is_accepted",
+      "evidence_lines": [
+        743,
+        749,
+        757,
+        774
+      ],
+      "risk": "Missing stock or price is treated as acceptable in usability and orderability.",
+      "improvement": "Use tri-state knowledge and require positive live-state evidence at the terminal gate."
+    },
+    {
+      "id": "unconditional_order_close_bypasses_gate",
+      "evidence_lines": [
+        816,
+        833
+      ],
+      "risk": "Final close sends a cart order without finish/orderable; fallback can choose a search row.",
+      "improvement": "Apply one terminal gate to normal, timeout and exception paths; preserve correct decline."
+    }
+  ]
+}

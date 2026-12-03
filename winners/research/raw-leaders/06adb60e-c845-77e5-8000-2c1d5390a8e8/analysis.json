@@ -1,0 +1,74 @@
+{
+  "agent_version_id": "06adb60e-c845-77e5-8000-2c1d5390a8e8",
+  "status": "static_review",
+  "sha256": "653d47f1abb4570dc14d26ac76e694d16c70c866df0de0af5a829a883c941adf",
+  "line_count": 2009,
+  "function_definitions": 99,
+  "class_definitions": 8,
+  "entry_line": 1995,
+  "models": {
+    "anthropic/claude-haiku-5.5": 23,
+    "openai/gpt-6-luna": 24,
+    "anthropic/claude-sonnet-5.5": 25
+  },
+  "routes": {
+    "/inference/chat/completions": 975,
+    "/environment/call": 999
+  },
+  "broad_exception_handlers": 2,
+  "simple_broad_exception_fallbacks": 0,
+  "duplicate_function_names": {
+    "__init__": 7,
+    "walk": 8
+  },
+  "manual_finding_count": 0,
+  "findings": [
+    {
+      "title": "Bounded evidence can hide decisive details",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "OBS_CAP = 16000",
+          "line": 20
+        }
+      ],
+      "risk": "The source configures fixed truncation limits. Long titles, compatibility tables, reference chains or a late change can fall beyond the retained prefix. A model can then accept an apparent match or decline without the decisive fact. The constants establish this risk surface; their presence alone does not establish an incorrect truncation in an executed path.",
+      "improvement": "Retain required fields and provenance separately from display text; preserve the exact constraint-bearing span and change events. Test a valid product whose required value occurs beyond each configured prefix.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Literal model choices create an availability dependency",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "anthropic/claude-haiku-5.5",
+          "line": 23
+        },
+        {
+          "symbol": "openai/gpt-6-luna",
+          "line": 24
+        },
+        {
+          "symbol": "anthropic/claude-sonnet-5.5",
+          "line": 25
+        }
+      ],
+      "risk": "Model names are embedded in the source. Provider renaming, allowlist changes, unavailable structured/tool output, or outage can invalidate the configured route. A name appearing here does not prove it is active or currently unsupported; fallback and provider mapping must be checked along the selected entry path.",
+      "improvement": "Choose only currently permitted models through explicit provider mapping, bound retry time, and exercise an unavailable primary model with an independently working fallback.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Store adaptation must be tied to the sampled products and its uncertainty",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "pose_question",
+          "line": 1273
+        }
+      ],
+      "risk": "The cited functions expose product/schema/question adaptation surfaces. Function names locate candidate logic, not proof of an explicit domain classifier. Verify which opened products contribute, whether common metadata such as currency is excluded, and whether a homogeneous first page can suppress a rare but mandatory compatibility or safety field.",
+      "improvement": "Collect a small, diverse set of opened products; maintain per-category attribute prevalence with source IDs, an unknown/mixed state and confidence. Re-profile on conflicting evidence. Let the profile prioritize search and questions without overriding explicit shopper requirements.",
+      "review_kind": "automated_static_triage"
+    }
+  ]
+}

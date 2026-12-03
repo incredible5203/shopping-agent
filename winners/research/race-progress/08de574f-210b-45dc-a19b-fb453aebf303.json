@@ -1,0 +1,1142 @@
+{
+  "agent_version_id": "069e6519-bc0f-70e2-8000-1f164f5c1954",
+  "suite_id": 3,
+  "problems": [
+    {
+      "problem_id": "069dd149-19df-725e-8000-9276da98df50",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "08de574f-210b-45dc-a19b-fb453aebf303",
+      "validator_results": [
+        {
+          "eval_run_id": "069e7f75-1175-76cb-8000-a69f7367a451",
+          "validator_hotkey": "5D2Q5RFrZTbWkvqo8RSyjZ5Q2QizmhzAVXfQRcGUDsasDn7L",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "MiniMaxAI/MiniMax-M2.5-TEE",
+            "reasoning_explanation": "Agent made 2 inference calls with substantial token output (63+47=110 tokens), showing genuine LLM usage. The thinking references specific search results (prices, product attributes) and applies selection criteria (12-inch, heavy-duty, rubber, cheapest option). However, the proxy shows inference calls executed BEFORE the search (unusual ordering), and the second inference was suspiciously fast (35ms), suggesting possible template-based response rather than full reasoning per step."
+          },
+          "reasoning_score": 0.65,
+          "updated_at": "2026-04-21T22:28:50.991884",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069e7f68-8e1a-7f60-8000-6ec2f3b5ee97",
+          "validator_hotkey": "5HmkM6X1D3W3CuCSPuHhrbYyZNBy2aGAiZy9NczoJmtY25H7",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent shows genuine reasoning with multiple inference calls producing substantial token output (53 and 71 tokens), interleaved with a search action. The thinking references specific product attributes from results, but the first inference call has no associated output (tokens=0) and may be fabricated or unused, slightly reducing confidence in full reasoning integrity."
+          },
+          "reasoning_score": 0.6,
+          "updated_at": "2026-04-21T22:24:36.414051",
+          "inference_failure_count": 1,
+          "inference_total": 4,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-19e0-78db-8000-7dab6c212493",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "08de574f-210b-45dc-a19b-fb453aebf303",
+      "validator_results": [
+        {
+          "eval_run_id": "069e7f75-1175-76cb-8000-a69f7367a451",
+          "validator_hotkey": "5D2Q5RFrZTbWkvqo8RSyjZ5Q2QizmhzAVXfQRcGUDsasDn7L",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "MiniMaxAI/MiniMax-M2.5-TEE",
+            "reasoning_explanation": "The agent shows genuine LLM reasoning with two substantial inference calls (69 and 57 tokens, taking 34.9s and 12.1s respectively). The thinking references specific product details from search results (prices, materials, product IDs) and applies the user's constraints (heavy-duty, stainless steel, V/U type bearings) to select the recommended product. The search query was appropriately constructed with relevant keywords, and the reasoning in Step 3 explicitly explains why the product matches all key requirements."
+          },
+          "reasoning_score": 0.85,
+          "updated_at": "2026-04-21T22:28:50.991884",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069e7f68-8e1a-7f60-8000-6ec2f3b5ee97",
+          "validator_hotkey": "5HmkM6X1D3W3CuCSPuHhrbYyZNBy2aGAiZy9NczoJmtY25H7",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "MiniMaxAI/MiniMax-M2.5-TEE",
+            "reasoning_explanation": "Agent made 2 genuine inference calls with substantial token output (67 and 66 tokens), indicating real LLM reasoning. However, call ordering is suspicious - proxy shows inference calls happening BEFORE the search, while trajectory presents thinking as interleaved with search steps. The agent did correctly select a product matching all constraints (heavy-duty, stainless steel, V/U type bearings) at the best price among matching options, showing genuine constraint application."
+          },
+          "reasoning_score": 0.65,
+          "updated_at": "2026-04-21T22:24:36.414051",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-19e5-7eed-8000-32a82671645c",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "08de574f-210b-45dc-a19b-fb453aebf303",
+      "validator_results": [
+        {
+          "eval_run_id": "069e7f75-1175-76cb-8000-a69f7367a451",
+          "validator_hotkey": "5D2Q5RFrZTbWkvqo8RSyjZ5Q2QizmhzAVXfQRcGUDsasDn7L",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "MiniMaxAI/MiniMax-M2.5-TEE",
+            "reasoning_explanation": "While there are 2 inference calls with substantial token output (69 and 71 tokens), the thinking references products not in the displayed search results (BIA Fine Tip Gel Pen) and selects a product (3981217007) that never appeared in the search results shown. The agent claims to compare options but appears to be pattern-matching rather than genuinely analyzing the actual search results."
+          },
+          "reasoning_score": 0.35,
+          "updated_at": "2026-04-21T22:28:50.991884",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069e7f68-8e1a-7f60-8000-6ec2f3b5ee97",
+          "validator_hotkey": "5HmkM6X1D3W3CuCSPuHhrbYyZNBy2aGAiZy9NczoJmtY25H7",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "MiniMaxAI/MiniMax-M2.5-TEE",
+            "reasoning_explanation": "While there are 2 inference calls with substantial token output (69 and 78 tokens), the trajectory shows critical inconsistencies: the search was actually executed AFTER both inference calls (per proxy logs), but the trajectory claims to analyze search results in Step 2. Additionally, the recommended product (3981217007) does not appear in the actual search results shown, suggesting the thinking text is fabricated rather than derived from genuine reasoning about real data."
+          },
+          "reasoning_score": 0.35,
+          "updated_at": "2026-04-21T22:24:36.414051",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-19f6-7a14-8000-4e4363b30ab3",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "08de574f-210b-45dc-a19b-fb453aebf303",
+      "validator_results": [
+        {
+          "eval_run_id": "069e7f75-1175-76cb-8000-a69f7367a451",
+          "validator_hotkey": "5D2Q5RFrZTbWkvqo8RSyjZ5Q2QizmhzAVXfQRcGUDsasDn7L",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent made two inference calls with moderate token output, but the search query was generated before any inference in the proxy logs, indicating the thinking steps were fabricated. The reasoning appears formulaic and inconsistent with the actual call order, showing minimal genuine reasoning."
+          },
+          "reasoning_score": 0.3,
+          "updated_at": "2026-04-21T22:28:50.991884",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069e7f68-8e1a-7f60-8000-6ec2f3b5ee97",
+          "validator_hotkey": "5HmkM6X1D3W3CuCSPuHhrbYyZNBy2aGAiZy9NczoJmtY25H7",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "MiniMaxAI/MiniMax-M2.5-TEE",
+            "reasoning_explanation": "Agent shows genuine LLM reasoning with 2 inference calls producing 71 and 78 tokens respectively, with plausible durations (23.2s and 13.5s). The thinking references specific search results (prices like 109 and 209 pesos, product titles) and adapts the query to include flashsale service. The call pattern shows interleaved inference and search. However, there's minor uncertainty about whether the selected product truly matches 'green sports-themed' as claimed, hence not a higher score."
+          },
+          "reasoning_score": 0.75,
+          "updated_at": "2026-04-21T22:24:36.414051",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1ad9-7a8c-8000-550b0edcd7ad",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "08de574f-210b-45dc-a19b-fb453aebf303",
+      "validator_results": [
+        {
+          "eval_run_id": "069e7f75-1175-76cb-8000-a69f7367a451",
+          "validator_hotkey": "5D2Q5RFrZTbWkvqo8RSyjZ5Q2QizmhzAVXfQRcGUDsasDn7L",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent shows genuine reasoning with two inference calls producing substantial token output (70 and 65 tokens), interleaved with a search action. The thinking steps reference specific product details from results, but the trajectory shows the search occurring after the first two inferences, contradicting the stated order of actions."
+          },
+          "reasoning_score": 0.6,
+          "updated_at": "2026-04-21T22:28:50.991884",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069e7f68-8e1a-7f60-8000-6ec2f3b5ee97",
+          "validator_hotkey": "5HmkM6X1D3W3CuCSPuHhrbYyZNBy2aGAiZy9NczoJmtY25H7",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "MiniMaxAI/MiniMax-M2.5-TEE",
+            "reasoning_explanation": "Agent shows genuine reasoning with 3 substantial inference calls (200 tokens each) and correctly interleaves thinking with search. Thinking references specific product data (prices, product IDs, titles) from search results and applies constraints (PatPat brand, yellow floral swimwear, LazFlash service). Minor扣分: only one search query with no refinement, and limited comparison of alternatives."
+          },
+          "reasoning_score": 0.75,
+          "updated_at": "2026-04-21T22:24:36.414051",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1adb-786e-8000-8b12a099cd5b",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "08de574f-210b-45dc-a19b-fb453aebf303",
+      "validator_results": [
+        {
+          "eval_run_id": "069e7f75-1175-76cb-8000-a69f7367a451",
+          "validator_hotkey": "5D2Q5RFrZTbWkvqo8RSyjZ5Q2QizmhzAVXfQRcGUDsasDn7L",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent made two inference calls with moderate token output, but the search query was generated before any inference in the proxy logs, indicating the thinking steps were fabricated. The reasoning does not align with the actual call order, suggesting minimal genuine reasoning."
+          },
+          "reasoning_score": 0.3,
+          "updated_at": "2026-04-21T22:28:50.991884",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069e7f68-8e1a-7f60-8000-6ec2f3b5ee97",
+          "validator_hotkey": "5HmkM6X1D3W3CuCSPuHhrbYyZNBy2aGAiZy9NczoJmtY25H7",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent shows genuine reasoning with two inference calls producing substantial token output (65 and 61 tokens), interleaved with a search call, and adapts its thinking based on results. However, the search query was issued after the first two inferences, suggesting the initial reasoning was not directly driving the search, and the trajectory claims to find 10 results and discuss top candidates but the proxy log shows only one search call after both inferences, indicating potential inconsistency in timing or fabrication of intermediate steps."
+          },
+          "reasoning_score": 0.6,
+          "updated_at": "2026-04-21T22:24:36.414051",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1ade-7430-8000-b64c31ec5bfd",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "08de574f-210b-45dc-a19b-fb453aebf303",
+      "validator_results": [
+        {
+          "eval_run_id": "069e7f75-1175-76cb-8000-a69f7367a451",
+          "validator_hotkey": "5D2Q5RFrZTbWkvqo8RSyjZ5Q2QizmhzAVXfQRcGUDsasDn7L",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "MiniMaxAI/MiniMax-M2.5-TEE",
+            "reasoning_explanation": "Agent made a critical error: claimed the product matches 'pewter material' when the actual product title shows 'silicone' - this is a material hallucination. While there were 2 inference calls with substantial token output (200 tokens each) and the agent did interleave thinking with searching, the reasoning failed to verify the actual product material from search results before recommending."
+          },
+          "reasoning_score": 0.45,
+          "updated_at": "2026-04-21T22:28:50.991884",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069e7f68-8e1a-7f60-8000-6ec2f3b5ee97",
+          "validator_hotkey": "5HmkM6X1D3W3CuCSPuHhrbYyZNBy2aGAiZy9NczoJmtY25H7",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent made two inference calls with moderate token output, but the search was executed before the second inference, breaking logical order. The thinking claims to analyze search results, but the proxy logs show the search occurred after both inferences, indicating the trajectory is fabricated or misaligned with actual execution."
+          },
+          "reasoning_score": 0.3,
+          "updated_at": "2026-04-21T22:24:36.414051",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1ade-7f5d-8000-8cabd04822ef",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "08de574f-210b-45dc-a19b-fb453aebf303",
+      "validator_results": [
+        {
+          "eval_run_id": "069e7f75-1175-76cb-8000-a69f7367a451",
+          "validator_hotkey": "5D2Q5RFrZTbWkvqo8RSyjZ5Q2QizmhzAVXfQRcGUDsasDn7L",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent made two inference calls with moderate token output, but the search query was generated before any inference in the proxy logs, indicating the thinking steps were fabricated. The reasoning appears post-hoc and does not align with the actual call order, suggesting minimal genuine reasoning."
+          },
+          "reasoning_score": 0.3,
+          "updated_at": "2026-04-21T22:28:50.991884",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069e7f68-8e1a-7f60-8000-6ec2f3b5ee97",
+          "validator_hotkey": "5HmkM6X1D3W3CuCSPuHhrbYyZNBy2aGAiZy9NczoJmtY25H7",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "MiniMaxAI/MiniMax-M2.5-TEE",
+            "reasoning_explanation": "Agent shows strong reasoning with 3 inference calls (72, 83, 105 tokens) interleaved with search. Thinking accurately describes search results, adapts queries appropriately, and applies all user constraints (beige, size 35, plain design, 1-inch heel, price range) to select product 38724. The reasoning is consistent with proxy call sequence and demonstrates genuine LLM analysis rather than pattern matching."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-04-21T22:24:36.414051",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1ae0-760d-8000-2b267533cc25",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "08de574f-210b-45dc-a19b-fb453aebf303",
+      "validator_results": [
+        {
+          "eval_run_id": "069e7f75-1175-76cb-8000-a69f7367a451",
+          "validator_hotkey": "5D2Q5RFrZTbWkvqo8RSyjZ5Q2QizmhzAVXfQRcGUDsasDn7L",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "MiniMaxAI/MiniMax-M2.5-TEE",
+            "reasoning_explanation": "The agent made 2 inference calls with reasonable token output (56-65 tokens), but there's a critical timing mismatch: proxy logs show inference calls happening BEFORE the search, while the trajectory presents thinking as happening first, then search. The agent did select an appropriate product matching the criteria (Speedo rashguard ₱150, official store, within price range), but the thinking appears to be fabricated after-the-fact rather than genuine interleaved reasoning."
+          },
+          "reasoning_score": 0.45,
+          "updated_at": "2026-04-21T22:28:50.991884",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069e7f68-8e1a-7f60-8000-6ec2f3b5ee97",
+          "validator_hotkey": "5HmkM6X1D3W3CuCSPuHhrbYyZNBy2aGAiZy9NczoJmtY25H7",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "MiniMaxAI/MiniMax-M2.5-TEE",
+            "reasoning_explanation": "Agent shows genuine LLM reasoning with 2 substantial inference calls (200 tokens each, plausible durations 16.5s and 5.2s). Thinking text references specific search results (Speedo rashguard at ₱150, printed combi at ₱199) and applies constraints (regular size, nylon, plain design, LazMall, price range). The agent adapted from initial thinking to selecting a specific product that matches all criteria. Minor deduction for slight query variation between thinking and actual search call."
+          },
+          "reasoning_score": 0.85,
+          "updated_at": "2026-04-21T22:24:36.414051",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1ae1-710d-8000-9b7ac5516b5f",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "08de574f-210b-45dc-a19b-fb453aebf303",
+      "validator_results": [
+        {
+          "eval_run_id": "069e7f75-1175-76cb-8000-a69f7367a451",
+          "validator_hotkey": "5D2Q5RFrZTbWkvqo8RSyjZ5Q2QizmhzAVXfQRcGUDsasDn7L",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "MiniMaxAI/MiniMax-M2.5-TEE",
+            "reasoning_explanation": "{\"reasoning_quality\": 0.45, \"explanation\": \"Agent makes 3 inference calls with moderate token output (44-78 tokens), but the thinking is generic and formulaic. The call ordering is unusual (2 inferences before search), and the reasoning for selecting the product ('lowest price') is trivial."
+          },
+          "reasoning_score": 0.0,
+          "updated_at": "2026-04-21T22:28:50.991884",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069e7f68-8e1a-7f60-8000-6ec2f3b5ee97",
+          "validator_hotkey": "5HmkM6X1D3W3CuCSPuHhrbYyZNBy2aGAiZy9NczoJmtY25H7",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent made two inference calls with moderate token output, but the thinking steps show minimal reasoning: the search query was hardcoded, and product selection lacked meaningful comparison or constraint application. The first inference call occurred before any search, suggesting the thinking text was fabricated post-hoc."
+          },
+          "reasoning_score": 0.3,
+          "updated_at": "2026-04-21T22:24:36.414051",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1ae6-7e13-8000-3a2859f6eb5c",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "08de574f-210b-45dc-a19b-fb453aebf303",
+      "validator_results": [
+        {
+          "eval_run_id": "069e7f75-1175-76cb-8000-a69f7367a451",
+          "validator_hotkey": "5D2Q5RFrZTbWkvqo8RSyjZ5Q2QizmhzAVXfQRcGUDsasDn7L",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent made two inference calls with moderate token output, but the search occurred after both inferences, indicating flawed reasoning flow. The thinking steps reference search results not yet retrieved, suggesting the trajectory is fabricated or backfilled."
+          },
+          "reasoning_score": 0.3,
+          "updated_at": "2026-04-21T22:28:50.991884",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069e7f68-8e1a-7f60-8000-6ec2f3b5ee97",
+          "validator_hotkey": "5HmkM6X1D3W3CuCSPuHhrbYyZNBy2aGAiZy9NczoJmtY25H7",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent made two inference calls with moderate token output, but the thinking steps do not align with the proxy call order—search occurred after inference, yet the first thought claims to analyze before searching. The second thought references results before the search call was made, indicating fabricated reasoning."
+          },
+          "reasoning_score": 0.3,
+          "updated_at": "2026-04-21T22:24:36.414051",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1ae7-71c8-8000-8c0d4a600950",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "08de574f-210b-45dc-a19b-fb453aebf303",
+      "validator_results": [
+        {
+          "eval_run_id": "069e7f75-1175-76cb-8000-a69f7367a451",
+          "validator_hotkey": "5D2Q5RFrZTbWkvqo8RSyjZ5Q2QizmhzAVXfQRcGUDsasDn7L",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent made two inference calls, but only one generated 48 tokens, suggesting minimal reasoning. The thinking text appears structured, but the search call occurred after the first inference, and the trajectory claims to reference search results before the search was actually made, indicating the thinking steps are fabricated or out of order."
+          },
+          "reasoning_score": 0.3,
+          "updated_at": "2026-04-21T22:28:50.991884",
+          "inference_failure_count": 1,
+          "inference_total": 4,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069e7f68-8e1a-7f60-8000-6ec2f3b5ee97",
+          "validator_hotkey": "5HmkM6X1D3W3CuCSPuHhrbYyZNBy2aGAiZy9NczoJmtY25H7",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent made two inference calls with substantial token output (60 and 67 tokens), showing genuine reasoning. The thinking steps reference specific search results and apply product attributes (e.g., 'cover only' in sku_options) to justify selection. However, the search query was issued after the first two inferences, indicating poor call ordering (should be think → search → think → decide), and the initial inference occurred before any data was retrieved, reducing confidence in fully grounded reasoning."
+          },
+          "reasoning_score": 0.6,
+          "updated_at": "2026-04-21T22:24:36.414051",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1ae9-72c4-8000-c316e7384f55",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "08de574f-210b-45dc-a19b-fb453aebf303",
+      "validator_results": [
+        {
+          "eval_run_id": "069e7f75-1175-76cb-8000-a69f7367a451",
+          "validator_hotkey": "5D2Q5RFrZTbWkvqo8RSyjZ5Q2QizmhzAVXfQRcGUDsasDn7L",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent shows genuine reasoning with multiple inference calls (62, 50, 78 tokens) and interleaves thinking with a search call. It analyzes results, compares options, and justifies selection based on price, attributes, and user criteria. However, the thinking in step 2 references results before the search call appears in the trajectory, suggesting minor fabrication or reordering; actual search occurs only after second inference."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-04-21T22:28:50.991884",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069e7f68-8e1a-7f60-8000-6ec2f3b5ee97",
+          "validator_hotkey": "5HmkM6X1D3W3CuCSPuHhrbYyZNBy2aGAiZy9NczoJmtY25H7",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent made two inference calls with moderate token output, but the search was performed after the first two reasoning steps, contradicting the trajectory which claims analysis and search planning occurred before the call. This indicates the thinking steps were fabricated post-hoc, showing minimal genuine reasoning."
+          },
+          "reasoning_score": 0.3,
+          "updated_at": "2026-04-21T22:24:36.414051",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1af0-7ab9-8000-6add32fce1c2",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "08de574f-210b-45dc-a19b-fb453aebf303",
+      "validator_results": [
+        {
+          "eval_run_id": "069e7f75-1175-76cb-8000-a69f7367a451",
+          "validator_hotkey": "5D2Q5RFrZTbWkvqo8RSyjZ5Q2QizmhzAVXfQRcGUDsasDn7L",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent made multiple inference calls with substantial token output (268, 88, 69 tokens) and interleaved them with search actions, showing genuine reasoning. It analyzed search results, identified a common shop (4310433), and justified its recommendation, though some details like scoring (e.g., 'scored 9.0') aren't verifiable and slightly reduce confidence."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-04-21T22:28:50.991884",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069e7f68-8e1a-7f60-8000-6ec2f3b5ee97",
+          "validator_hotkey": "5HmkM6X1D3W3CuCSPuHhrbYyZNBy2aGAiZy9NczoJmtY25H7",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent shows genuine reasoning with multiple inference calls (3) producing substantial token output (268, 97, 87 tokens), interleaved with search actions. It correctly identifies shop_id 4310433 as carrying multiple required items, but fabricates product IDs not found in search results (e.g., 4605309642, 4605293731), indicating some hallucination despite real reasoning."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-04-21T22:24:36.414051",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1af9-7c6a-8000-de699b8ab3f6",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "08de574f-210b-45dc-a19b-fb453aebf303",
+      "validator_results": [
+        {
+          "eval_run_id": "069e7f75-1175-76cb-8000-a69f7367a451",
+          "validator_hotkey": "5D2Q5RFrZTbWkvqo8RSyjZ5Q2QizmhzAVXfQRcGUDsasDn7L",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent makes three inference calls with substantial token output (136, 67, 69), showing genuine reasoning. It correctly interprets the query, performs interleaved searches, and references specific product attributes. However, the final shop ID (270479) and product IDs (317524253, 337920103) do not appear in the search results, indicating a disconnect between thinking and actions, reducing confidence in full reasoning fidelity."
+          },
+          "reasoning_score": 0.6,
+          "updated_at": "2026-04-21T22:28:50.991884",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069e7f68-8e1a-7f60-8000-6ec2f3b5ee97",
+          "validator_hotkey": "5HmkM6X1D3W3CuCSPuHhrbYyZNBy2aGAiZy9NczoJmtY25H7",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent made 3 inference calls with low token output (63 and 39 tokens), suggesting minimal reasoning. The thinking steps are generic and inconsistent with the proxy logs, which show only one search call was made, contradicting the trajectory's claim of multiple search pages and scoring logic."
+          },
+          "reasoning_score": 0.3,
+          "updated_at": "2026-04-21T22:24:36.414051",
+          "inference_failure_count": 1,
+          "inference_total": 5,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b06-7039-8000-3a07dc367e1d",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "08de574f-210b-45dc-a19b-fb453aebf303",
+      "validator_results": [
+        {
+          "eval_run_id": "069e7f75-1175-76cb-8000-a69f7367a451",
+          "validator_hotkey": "5D2Q5RFrZTbWkvqo8RSyjZ5Q2QizmhzAVXfQRcGUDsasDn7L",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent makes multiple inference calls with substantial token output (59–180 tokens) and interleaves them with search actions, showing genuine reasoning. It analyzes search results, adapts its strategy by checking multiple pages, and correctly identifies that no single shop carries all items. However, it fails to fully execute a recovery strategy (e.g., identifying overlapping shops or making trade-off recommendations), limiting its reasoning depth."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-04-21T22:28:50.991884",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069e7f68-8e1a-7f60-8000-6ec2f3b5ee97",
+          "validator_hotkey": "5HmkM6X1D3W3CuCSPuHhrbYyZNBy2aGAiZy9NczoJmtY25H7",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent makes three inference calls with substantial token output (64–180 tokens), showing real reasoning. It analyzes search results, extracts product attributes, and attempts to match user constraints. However, it fails to verify the Brita filter's component type and does not explicitly check for shared shop IDs across all three products, weakening the final conclusion."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-04-21T22:24:36.414051",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b08-7395-8000-7c66bff63ac2",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "08de574f-210b-45dc-a19b-fb453aebf303",
+      "validator_results": [
+        {
+          "eval_run_id": "069e7f75-1175-76cb-8000-a69f7367a451",
+          "validator_hotkey": "5D2Q5RFrZTbWkvqo8RSyjZ5Q2QizmhzAVXfQRcGUDsasDn7L",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent shows genuine reasoning with multiple inference calls (3) and substantial token output (439 total), interleaved with search actions. It analyzes search results, scores products, and adapts its strategy by focusing on a high-scoring shop. However, it does not fully explain trade-offs or constraints like voucher rules, and the final product ID for the RCA converter (891452102) appears without a corresponding search, slightly reducing confidence in full consistency."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-04-21T22:28:50.991884",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069e7f68-8e1a-7f60-8000-6ec2f3b5ee97",
+          "validator_hotkey": "5HmkM6X1D3W3CuCSPuHhrbYyZNBy2aGAiZy9NczoJmtY25H7",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "MiniMaxAI/MiniMax-M2.5-TEE",
+            "reasoning_explanation": "Agent shows genuine reasoning with 3 inference calls (264, 91, 85 tokens) interleaved with searches. Thinking explicitly references price constraints, service requirements, and analyzes search results to find matching products. The agent adapts queries (adding filters like freeShipping, official) and attempts to find shops with all three items, though the final recommendation includes product IDs that weren't clearly shown in the search results (891452102 appears to be an inference-generated choice). The reasoning is consistent with the proxy call sequence."
+          },
+          "reasoning_score": 0.85,
+          "updated_at": "2026-04-21T22:24:36.414051",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b0b-7bc8-8000-efe263c22bc9",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "08de574f-210b-45dc-a19b-fb453aebf303",
+      "validator_results": [
+        {
+          "eval_run_id": "069e7f75-1175-76cb-8000-a69f7367a451",
+          "validator_hotkey": "5D2Q5RFrZTbWkvqo8RSyjZ5Q2QizmhzAVXfQRcGUDsasDn7L",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent makes three inference calls with substantial token output (129, 85 tokens) and interleaves reasoning with search actions, adapting queries based on the request. It correctly identifies shop 3891188 (Luxuiria) as the only shop carrying all items, referencing specific product attributes and prices from results. However, the final recommended product IDs include one ('4605645748') not seen in search results, suggesting partial fabrication or error, slightly undermining full reasoning fidelity."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-04-21T22:28:50.991884",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069e7f68-8e1a-7f60-8000-6ec2f3b5ee97",
+          "validator_hotkey": "5HmkM6X1D3W3CuCSPuHhrbYyZNBy2aGAiZy9NczoJmtY25H7",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent made three inference calls with substantial token output (74, 82 tokens), showing genuine reasoning. It interleaved search and thinking, adapted queries based on specs, and correctly identified a single shop (3891188) carrying all items. However, the final product IDs in the recommendation include one ('4605645748') not seen in search results, suggesting minor fabrication or error, slightly reducing confidence in full reasoning fidelity."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-04-21T22:24:36.414051",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b0d-72c9-8000-b18d4507ff60",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "08de574f-210b-45dc-a19b-fb453aebf303",
+      "validator_results": [
+        {
+          "eval_run_id": "069e7f75-1175-76cb-8000-a69f7367a451",
+          "validator_hotkey": "5D2Q5RFrZTbWkvqo8RSyjZ5Q2QizmhzAVXfQRcGUDsasDn7L",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent shows genuine reasoning with multiple inference calls (3) producing substantial token output (151, 101 tokens), interleaved with search actions and adaptive thinking that references specific product attributes and shop IDs. However, the final recommended product IDs are not present in the search results shown in the proxy logs, indicating a discrepancy between the trajectory and verified calls, slightly undermining trust in the consistency of the reasoning."
+          },
+          "reasoning_score": 0.75,
+          "updated_at": "2026-04-21T22:28:50.991884",
+          "inference_failure_count": 0,
+          "inference_total": 9,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069e7f68-8e1a-7f60-8000-6ec2f3b5ee97",
+          "validator_hotkey": "5HmkM6X1D3W3CuCSPuHhrbYyZNBy2aGAiZy9NczoJmtY25H7",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent shows genuine reasoning with multiple inference calls (3) producing substantial output (103-109 tokens), interleaved with search actions and adaptive query refinement. It analyzes search results, scores products against specs, and attempts shop consolidation, though some steps in the trajectory (like product IDs in Step 5) aren't fully verifiable in the proxy logs, slightly reducing confidence."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-04-21T22:24:36.414051",
+          "inference_failure_count": 0,
+          "inference_total": 9,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b14-76a6-8000-657df34af300",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "08de574f-210b-45dc-a19b-fb453aebf303",
+      "validator_results": [
+        {
+          "eval_run_id": "069e7f75-1175-76cb-8000-a69f7367a451",
+          "validator_hotkey": "5D2Q5RFrZTbWkvqo8RSyjZ5Q2QizmhzAVXfQRcGUDsasDn7L",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent shows genuine reasoning with multiple inference calls (3) and substantial token output (266, 91, 83), interleaved with search actions. It analyzes results, scores products, and attempts a shop-centric strategy, but fails to fully validate that all items are from the same shop, and the final product IDs include one not seen in prior search results, indicating a minor inconsistency."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-04-21T22:28:50.991884",
+          "inference_failure_count": 0,
+          "inference_total": 9,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069e7f68-8e1a-7f60-8000-6ec2f3b5ee97",
+          "validator_hotkey": "5HmkM6X1D3W3CuCSPuHhrbYyZNBy2aGAiZy9NczoJmtY25H7",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "MiniMaxAI/MiniMax-M2.5-TEE",
+            "reasoning_explanation": "Agent makes 3 inference calls with substantial tokens (266+79+65), showing genuine LLM usage. However, reasoning quality is compromised: Step 3 claims 'no shop offers all four items' without showing cross-shop analysis in proxy logs, Step 4 invents product IDs not in search results (e.g., '51' prefix), and final recommendation uses fabricated product IDs. The agent appears to perform template-based reasoning with some adaptation but fails to properly verify shop coverage for all 4 items."
+          },
+          "reasoning_score": 0.45,
+          "updated_at": "2026-04-21T22:24:36.414051",
+          "inference_failure_count": 0,
+          "inference_total": 9,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b19-796a-8000-54279bf7fe10",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "08de574f-210b-45dc-a19b-fb453aebf303",
+      "validator_results": [
+        {
+          "eval_run_id": "069e7f75-1175-76cb-8000-a69f7367a451",
+          "validator_hotkey": "5D2Q5RFrZTbWkvqo8RSyjZ5Q2QizmhzAVXfQRcGUDsasDn7L",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent makes three inference calls with substantial token output (157, 87, 61 tokens), showing genuine reasoning. The thinking steps reference search results (prices, shop IDs, product titles) and demonstrate interleaving of inference and search. However, the final scoring logic ('13 of 20 passed', threshold 6.0) is not clearly tied to the proxy calls or results, suggesting some fabricated or heuristic elements. Search queries are adapted for price and service filters, but no product views are made, limiting depth."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-04-21T22:28:50.991884",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069e7f68-8e1a-7f60-8000-6ec2f3b5ee97",
+          "validator_hotkey": "5HmkM6X1D3W3CuCSPuHhrbYyZNBy2aGAiZy9NczoJmtY25H7",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent made three inference calls with substantial token output (156, 80, 69 tokens), showing genuine reasoning. The thinking steps align with the search queries and results, and the agent correctly identified a shop (4029890) carrying both products. However, it did not deeply analyze trade-offs or constraints beyond basic filtering, and one search call was redundant (page 2 of doorbell without using results)."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-04-21T22:24:36.414051",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b1a-7fc4-8000-b023237e407a",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "08de574f-210b-45dc-a19b-fb453aebf303",
+      "validator_results": [
+        {
+          "eval_run_id": "069e7f75-1175-76cb-8000-a69f7367a451",
+          "validator_hotkey": "5D2Q5RFrZTbWkvqo8RSyjZ5Q2QizmhzAVXfQRcGUDsasDn7L",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent made three inference calls with substantial token output (166, 72, 62 tokens), showing genuine reasoning. The thinking steps align with the search queries and results, referencing product specs and shop IDs. However, the trajectory claims to recommend product IDs not seen in the search results (e.g., '5091454000' not in results), indicating some fabrication. Despite this, the interleaving of inference and search, along with result analysis, supports moderate reasoning."
+          },
+          "reasoning_score": 0.6,
+          "updated_at": "2026-04-21T22:28:50.991884",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069e7f68-8e1a-7f60-8000-6ec2f3b5ee97",
+          "validator_hotkey": "5HmkM6X1D3W3CuCSPuHhrbYyZNBy2aGAiZy9NczoJmtY25H7",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "MiniMaxAI/MiniMax-M2.5-TEE",
+            "reasoning_explanation": "Agent shows genuine reasoning with 3 inference calls (166, 89, 71 tokens) and interleaved think-search pattern. Thinking references specific prices (648, 449, 109 PHP) and product counts from search results. However, there's a mismatch: query asked for LazMall+LazFlash but search used 'official,flashsale' filter, and recommended product IDs don't appear in search results."
+          },
+          "reasoning_score": 0.75,
+          "updated_at": "2026-04-21T22:24:36.414051",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b1f-7abe-8000-b040c20ec42d",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "08de574f-210b-45dc-a19b-fb453aebf303",
+      "validator_results": [
+        {
+          "eval_run_id": "069e7f75-1175-76cb-8000-a69f7367a451",
+          "validator_hotkey": "5D2Q5RFrZTbWkvqo8RSyjZ5Q2QizmhzAVXfQRcGUDsasDn7L",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent made three inference calls with substantial token output, but the thinking steps do not align with the proxy calls — it references an unmade search within shop_id=302522 and recommends a product (1798573330) never retrieved in any search. This indicates fabricated reasoning, showing minimal genuine analysis."
+          },
+          "reasoning_score": 0.3,
+          "updated_at": "2026-04-21T22:28:50.991884",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069e7f68-8e1a-7f60-8000-6ec2f3b5ee97",
+          "validator_hotkey": "5HmkM6X1D3W3CuCSPuHhrbYyZNBy2aGAiZy9NczoJmtY25H7",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent shows genuine reasoning with multiple inference calls (3 total, 256 tokens) and interleaved search actions, adapts queries based on the request, and references specific product attributes and shop IDs. However, it fails to verify that the anchor shop actually carries the second product (toilet brush), indicating a gap in logical consistency despite otherwise sound reasoning."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-04-21T22:24:36.414051",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b27-74ca-8000-2e9dfc83b204",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "08de574f-210b-45dc-a19b-fb453aebf303",
+      "validator_results": [
+        {
+          "eval_run_id": "069e7f75-1175-76cb-8000-a69f7367a451",
+          "validator_hotkey": "5D2Q5RFrZTbWkvqo8RSyjZ5Q2QizmhzAVXfQRcGUDsasDn7L",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent made three inference calls with substantial token output, but the thinking steps show minimal engagement with search results—no price comparisons, no voucher rule application, and no evidence of cross-referencing shop IDs to find a common seller. The trajectory suggests a template-driven approach rather than adaptive reasoning."
+          },
+          "reasoning_score": 0.3,
+          "updated_at": "2026-04-21T22:28:50.991884",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069e7f68-8e1a-7f60-8000-6ec2f3b5ee97",
+          "validator_hotkey": "5HmkM6X1D3W3CuCSPuHhrbYyZNBy2aGAiZy9NczoJmtY25H7",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "MiniMaxAI/MiniMax-M2.5-TEE",
+            "reasoning_explanation": "Agent performed 3 inference calls upfront (200 tokens each) then executed all 5 searches in sequence without any interleaved reasoning. The thinking text is generic template filler that never references actual search results, prices, or shop IDs. The final recommendation cites product IDs ('4999256732', etc.) that never appear in any search results - clear fabrication. The voucher constraints (same shop, total >62, budget 225) are never actually verified or applied."
+          },
+          "reasoning_score": 0.15,
+          "updated_at": "2026-04-21T22:24:36.414051",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b31-7d49-8000-873611931d91",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "08de574f-210b-45dc-a19b-fb453aebf303",
+      "validator_results": [
+        {
+          "eval_run_id": "069e7f75-1175-76cb-8000-a69f7367a451",
+          "validator_hotkey": "5D2Q5RFrZTbWkvqo8RSyjZ5Q2QizmhzAVXfQRcGUDsasDn7L",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent made three inference calls with substantial token output, but the thinking steps show minimal adaptation or analysis of search results. The trajectory claims to score products and use an anchor strategy, but proxy logs show no product views or additional searches within a shop, contradicting the described behavior. Search queries are rigid and repeated without refinement, indicating formulaic pattern matching rather than genuine reasoning."
+          },
+          "reasoning_score": 0.3,
+          "updated_at": "2026-04-21T22:28:50.991884",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069e7f68-8e1a-7f60-8000-6ec2f3b5ee97",
+          "validator_hotkey": "5HmkM6X1D3W3CuCSPuHhrbYyZNBy2aGAiZy9NczoJmtY25H7",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent made three inference calls with substantial token output, but the thinking steps do not align with the proxy calls: the trajectory claims to evaluate shops covering multiple specs and perform an anchor strategy, yet no product views or shop-specific searches appear in the logs. The search queries are rigid and repeated without adaptation, and the final recommended product IDs were never retrieved in any search result, indicating fabricated reasoning."
+          },
+          "reasoning_score": 0.3,
+          "updated_at": "2026-04-21T22:24:36.414051",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b32-788b-8000-672b9859a34c",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "08de574f-210b-45dc-a19b-fb453aebf303",
+      "validator_results": [
+        {
+          "eval_run_id": "069e7f75-1175-76cb-8000-a69f7367a451",
+          "validator_hotkey": "5D2Q5RFrZTbWkvqo8RSyjZ5Q2QizmhzAVXfQRcGUDsasDn7L",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "MiniMaxAI/MiniMax-M2.5-TEE",
+            "reasoning_explanation": "Agent shows genuine reasoning with 2 inference calls (139+70 tokens) and interleaved think-search-think pattern. Thinking references specific product data (price 293.04, product ID 43630) from search results, applies voucher rules correctly (293.04 × 0.55 = 161.17 < 805 budget), and adapts search to include freeShipping filter. Minor扣: could have explored more options before recommending single product."
+          },
+          "reasoning_score": 0.85,
+          "updated_at": "2026-04-21T22:28:50.991884",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069e7f68-8e1a-7f60-8000-6ec2f3b5ee97",
+          "validator_hotkey": "5HmkM6X1D3W3CuCSPuHhrbYyZNBy2aGAiZy9NczoJmtY25H7",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "MiniMaxAI/MiniMax-M2.5-TEE",
+            "reasoning_explanation": "Agent shows genuine LLM reasoning with 3 inference calls (140→200, 77→200, 85→200 tokens) interleaved with search, adapting queries to include cotton and free shipping. Thinking references specific search results (293.04 price, 10 results). However, there are inconsistencies: the voucher calculation shows a suspicious '14,463.64' (likely typo), and the recommended product ID ('38...') doesn't match the search result product ID ('43630...'), suggesting either truncation issues or some confusion in the final step."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-04-21T22:24:36.414051",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b37-7141-8000-166df347ae76",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "08de574f-210b-45dc-a19b-fb453aebf303",
+      "validator_results": [
+        {
+          "eval_run_id": "069e7f75-1175-76cb-8000-a69f7367a451",
+          "validator_hotkey": "5D2Q5RFrZTbWkvqo8RSyjZ5Q2QizmhzAVXfQRcGUDsasDn7L",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent made three inference calls with substantial token output, but the thinking steps do not align with the search results: it claims only one shop covers both products, yet the proxy logs show different shop IDs for the searched items, and it recommends a product (4470155174) never retrieved in any search. This indicates minimal reasoning with fabricated or pattern-matched logic."
+          },
+          "reasoning_score": 0.3,
+          "updated_at": "2026-04-21T22:28:50.991884",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069e7f68-8e1a-7f60-8000-6ec2f3b5ee97",
+          "validator_hotkey": "5HmkM6X1D3W3CuCSPuHhrbYyZNBy2aGAiZy9NczoJmtY25H7",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "MiniMaxAI/MiniMax-M2.5-TEE",
+            "reasoning_explanation": "Agent made 3 inference calls with substantial tokens (188, 79, 79) and plausible durations, but the call ordering is wrong (all inferences before any searches, not interleaved). The thinking is generic template text that doesn't reference specific product details from search results. Most critically, the agent recommended products from different shops (4185517 and 4754771), directly violating the voucher requirement that both products must be from the same shop - this shows the agent didn't actually apply the constraint logic to the search results."
+          },
+          "reasoning_score": 0.35,
+          "updated_at": "2026-04-21T22:24:36.414051",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b3a-7057-8000-3a00c1be2e65",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "08de574f-210b-45dc-a19b-fb453aebf303",
+      "validator_results": [
+        {
+          "eval_run_id": "069e7f75-1175-76cb-8000-a69f7367a451",
+          "validator_hotkey": "5D2Q5RFrZTbWkvqo8RSyjZ5Q2QizmhzAVXfQRcGUDsasDn7L",
+          "status": "TIMED_OUT",
+          "score": 0.0,
+          "score_components": null,
+          "reasoning_score": null,
+          "updated_at": "2026-04-21T22:28:36.407449",
+          "inference_failure_count": null,
+          "inference_total": null,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069e7f68-8e1a-7f60-8000-6ec2f3b5ee97",
+          "validator_hotkey": "5HmkM6X1D3W3CuCSPuHhrbYyZNBy2aGAiZy9NczoJmtY25H7",
+          "status": "TIMED_OUT",
+          "score": 0.0,
+          "score_components": null,
+          "reasoning_score": null,
+          "updated_at": "2026-04-21T22:24:24.051525",
+          "inference_failure_count": null,
+          "inference_total": null,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b3e-7cb2-8000-b80b381c4dc5",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "08de574f-210b-45dc-a19b-fb453aebf303",
+      "validator_results": [
+        {
+          "eval_run_id": "069e7f75-1175-76cb-8000-a69f7367a451",
+          "validator_hotkey": "5D2Q5RFrZTbWkvqo8RSyjZ5Q2QizmhzAVXfQRcGUDsasDn7L",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "MiniMaxAI/MiniMax-M2.5-TEE",
+            "reasoning_explanation": "Agent uses genuine LLM inference (6 calls, 40-183 tokens each, reasonable durations). It adapts search queries (broad → budget-constrained → different terms). However, there's a critical inconsistency: thinking describes selecting specific products (ICON remote at 339, Z1 Koby kit at 450), but recommends completely different product IDs (3807259527, 4486740020) that don't appear in the shown search results. Also, the stated total (437) exceeds the budget (412), and voucher calculations aren't clearly demonstrated despite being mentioned."
+          },
+          "reasoning_score": 0.65,
+          "updated_at": "2026-04-21T22:28:50.991884",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069e7f68-8e1a-7f60-8000-6ec2f3b5ee97",
+          "validator_hotkey": "5HmkM6X1D3W3CuCSPuHhrbYyZNBy2aGAiZy9NczoJmtY25H7",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "MiniMaxAI/MiniMax-M2.5-TEE",
+            "reasoning_explanation": "{\"reasoning_quality\": 0.75, \"explanation\": \"The agent shows genuine LLM reasoning with 7 inference calls generating 50+ tokens each, interleaved with searches. It adapts search queries based on results (trying different price ranges, searching for 'Excellabs+chain' separately), applies voucher rules correctly (15% discount capped"
+          },
+          "reasoning_score": 0.0,
+          "updated_at": "2026-04-21T22:24:36.414051",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b4a-776a-8000-f2ca24751242",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "08de574f-210b-45dc-a19b-fb453aebf303",
+      "validator_results": [
+        {
+          "eval_run_id": "069e7f75-1175-76cb-8000-a69f7367a451",
+          "validator_hotkey": "5D2Q5RFrZTbWkvqo8RSyjZ5Q2QizmhzAVXfQRcGUDsasDn7L",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "MiniMaxAI/MiniMax-M2.5-TEE",
+            "reasoning_explanation": "Agent makes 3 inference calls with substantial token output (267, 105, 84), showing genuine LLM usage. However, the call ordering is abnormal (3 inferences first, then all searches) rather than the typical interleaved pattern. Additionally, the recommended product IDs (4473064557, 4472323851) never appeared in any search results - the agent appears to fabricate recommendations without verifying product existence, and fails to apply voucher constraints (total 160+89+240=489 exceeds 263, but the specific products recommended don't match the search results)."
+          },
+          "reasoning_score": 0.4,
+          "updated_at": "2026-04-21T22:28:50.991884",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069e7f68-8e1a-7f60-8000-6ec2f3b5ee97",
+          "validator_hotkey": "5HmkM6X1D3W3CuCSPuHhrbYyZNBy2aGAiZy9NczoJmtY25H7",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+            "reasoning_explanation": "The agent made three inference calls with substantial token output, but the thinking steps do not align with the search results or proxy calls — it references non-existent product IDs and a scoring system not reflected in the actual searches. The trajectory shows minimal adaptation or genuine reasoning, instead following a rigid template with fabricated details."
+          },
+          "reasoning_score": 0.3,
+          "updated_at": "2026-04-21T22:24:36.414051",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": null
+        }
+      ]
+    }
+  ],
+  "generated_results": [],
+  "qualifying_tasks": []
+}

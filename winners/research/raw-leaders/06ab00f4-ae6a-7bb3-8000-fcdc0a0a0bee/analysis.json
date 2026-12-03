@@ -1,0 +1,91 @@
+{
+  "agent_version_id": "06ab00f4-ae6a-7bb3-8000-fcdc0a0a0bee",
+  "status": "static_review",
+  "sha256": "54cf2d3e796e486dff9b9a49ab3851a4e03cdaf4b08ce37c2941414b78a081cd",
+  "line_count": 1526,
+  "function_definitions": 89,
+  "class_definitions": 2,
+  "entry_line": 1513,
+  "models": {
+    "z-ai/glm-5.2": 16,
+    "openai/gpt-oss-120b": 16,
+    "moonshotai/kimi-k2.6": 16,
+    "openai/gpt-oss-120b-TEE": 17,
+    "moonshotai/Kimi-K2.6-TEE": 17
+  },
+  "routes": {
+    "/inference/chat/completions": 418,
+    "/environment/call": 716
+  },
+  "broad_exception_handlers": 5,
+  "simple_broad_exception_fallbacks": 3,
+  "duplicate_function_names": {
+    "__init__": 2
+  },
+  "manual_finding_count": 0,
+  "findings": [
+    {
+      "title": "Literal model choices create an availability dependency",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "z-ai/glm-5.2",
+          "line": 16
+        },
+        {
+          "symbol": "openai/gpt-oss-120b",
+          "line": 16
+        },
+        {
+          "symbol": "moonshotai/kimi-k2.6",
+          "line": 16
+        },
+        {
+          "symbol": "openai/gpt-oss-120b-TEE",
+          "line": 17
+        },
+        {
+          "symbol": "moonshotai/Kimi-K2.6-TEE",
+          "line": 17
+        }
+      ],
+      "risk": "Model names are embedded in the source. Provider renaming, allowlist changes, unavailable structured/tool output, or outage can invalidate the configured route. A name appearing here does not prove it is active or currently unsupported; fallback and provider mapping must be checked along the selected entry path.",
+      "improvement": "Choose only currently permitted models through explicit provider mapping, bound retry time, and exercise an unavailable primary model with an independently working fallback.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Waits compete with the finite episode deadline",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "send",
+          "line": 719
+        }
+      ],
+      "risk": "The implementation contains explicit sleeping calls. Repeated retries or throttling can spend the remaining wall-clock budget while leaving the environment step counter unchanged. Whether this happens depends on the surrounding timeout/deadline checks, so verify the active wrapper rather than adding up all sleep sites.",
+      "improvement": "Cap every wait and request timeout by the remaining episode time minus a finish reserve; simulate repeated 429/timeouts and check an eventual valid finish.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Broad exception fallbacks can erase the distinction between failure and evidence",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "last_resort",
+          "line": 1509
+        },
+        {
+          "symbol": "last_resort",
+          "line": 1501
+        },
+        {
+          "symbol": "agent_main",
+          "line": 1521
+        }
+      ],
+      "risk": "These handlers catch broad failures and include pass or a simple return. This is a concrete review surface for parse, retrieval and model errors being turned into missing data or success-shaped defaults. Some may intentionally be optional telemetry; each must be traced before calling it a functional bug.",
+      "improvement": "Represent unknown, invalid and empty-valid responses separately. Preserve typed errors in the decision ledger, retry transient failures within budget, and test malformed observations before allowing purchase or decline.",
+      "review_kind": "automated_static_triage"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "review_method": "Manual static control-flow review; downloaded source was not imported or executed; scenarios are conditional counterexamples, not observed race failures.",
+  "agent_version_id": "06abf83a-e4b3-76e0-8000-cd9c842d9dbf",
+  "source_sha256": "bd6430ff63d28e49e2829534068604144f1419549ede33ee58f5e38dae0e9029",
+  "findings": [
+    {
+      "title": "Judge verification errors remain advisory after retry or near deadline",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "Judge.verify",
+          "line": 1635
+        },
+        {
+          "symbol": "Judge.decide",
+          "line": 1662
+        },
+        {
+          "symbol": "Judge.decide",
+          "line": 1668
+        },
+        {
+          "symbol": "Judge.decide",
+          "line": 1669
+        }
+      ],
+      "risk": "verify returns a candidate key together with a contradiction message. decide can still return that key when too late to retry, when retry fails, or when the second answer repeats the contradiction, because the second problem value is discarded.",
+      "scenario": "The requested capacity is 2L, selected SKU options say 1L, and verify detects the clash. A second model answer chooses the same SKU or the clock is near wrap-up; the key is still adopted and can be carted.",
+      "improvement": "Make deterministic contradictions disqualify the candidate. A repair attempt may propose a new candidate but cannot bypass a failed constraint check."
+    },
+    {
+      "title": "No-fit model decisions can become first-candidate purchases",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "Reader.candidates",
+          "line": 1529
+        },
+        {
+          "symbol": "Reader.candidates",
+          "line": 1537
+        },
+        {
+          "symbol": "Judge.fallback_key",
+          "line": 1682
+        },
+        {
+          "symbol": "Judge.choose",
+          "line": 1696
+        },
+        {
+          "symbol": "Judge.choose",
+          "line": 1710
+        }
+      ],
+      "risk": "Candidate construction enforces stock/budget/shortlist and sorts numeric evidence rather than filtering all hard requirements. After limited no-fit research, a missing judge winner falls back to the first on-shelf candidate, even if the answer says none_fit.",
+      "scenario": "All available 2L-category listings are actually 1L variants. The judge reports none_fit and omits winner; no wider result appears, so fallback chooses the first 1L candidate and checkout proceeds.",
+      "improvement": "Keep discovery candidates separate from proven feasible choices. Preserve an explicit no-fit outcome and use the world's supported failure/decline procedure rather than converting it into a purchase."
+    },
+    {
+      "title": "Last-resort checkout retries unorderable cart items without required justification",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "Checkout.bare_order",
+          "line": 1805
+        },
+        {
+          "symbol": "Checkout.bare_order",
+          "line": 1809
+        },
+        {
+          "symbol": "agent_main",
+          "line": 1954
+        }
+      ],
+      "risk": "bare_order appends all cart entries after the orderable ones, then submits product_id and SKU only. On the exception path it can try known out-of-stock/over-budget items and omit a request-required explanation.",
+      "scenario": "An internal error occurs after the only cart item sells out. Normal close fails, bare_order retries that stale item with no claims and can consume the last available step.",
+      "improvement": "Use one verified terminal-action routine across normal and exception paths. Never weaken known constraints or procedural obligations when recovering from an internal error."
+    }
+  ]
+}

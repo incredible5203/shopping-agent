@@ -1,0 +1,229 @@
+{
+  "agent_version_id": "06a60b52-9217-7970-8000-1c34ca5f9201",
+  "status": "static_review",
+  "sha256": "c4265fd139381673369bdeb3611bfd313980ae468cd0ddae6369bb41eaa59a19",
+  "line_count": 8784,
+  "function_definitions": 482,
+  "class_definitions": 48,
+  "entry_line": 121,
+  "models": {
+    "deepseek-ai/DeepSeek-V3.1-TEE": 2127,
+    "deepseek-ai/DeepSeek-V3-0324-TEE": 2127,
+    "google/gemma-4-31B-turbo-TEE": 2127,
+    "deepseek/deepseek-v3.2": 2128,
+    "google/gemma-4-31b-it": 2128,
+    "deepseek/deepseek-chat-v3.1": 2128,
+    "moonshotai/Kimi-K2.6-TEE": 3362,
+    "moonshotai/Kimi-K2.5-TEE": 3362,
+    "deepseek-ai/DeepSeek-V3.2-TEE": 3363,
+    "deepseek-ai/DeepSeek-R1-0528-TEE": 3363,
+    "Qwen/Qwen3.5-397B-A17B-TEE": 3364,
+    "Qwen/Qwen3-32B-TEE": 3364
+  },
+  "routes": {
+    "/search/find_product": 1756,
+    "/inference/chat/completions": 595,
+    "/search/view_product_information": 2115
+  },
+  "broad_exception_handlers": 38,
+  "simple_broad_exception_fallbacks": 14,
+  "duplicate_function_names": {
+    "__init__": 13,
+    "decide_club_e32cae": 3,
+    "search": 2,
+    "view": 2,
+    "submit": 2,
+    "finish": 2,
+    "promptfy": 2,
+    "from_json": 2,
+    "__hash__": 3,
+    "__eq__": 3,
+    "cause_baby_8b57e1": 2,
+    "log": 2,
+    "run": 9,
+    "__solve_knapsack__": 3,
+    "crumble_ginger_45a1fb": 2,
+    "__proc__": 2,
+    "consider_build_37f9a2": 2
+  },
+  "manual_finding_count": 0,
+  "findings": [
+    {
+      "title": "Literal model choices create an availability dependency",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "deepseek-ai/DeepSeek-V3.1-TEE",
+          "line": 2127
+        },
+        {
+          "symbol": "deepseek-ai/DeepSeek-V3-0324-TEE",
+          "line": 2127
+        },
+        {
+          "symbol": "google/gemma-4-31B-turbo-TEE",
+          "line": 2127
+        },
+        {
+          "symbol": "deepseek/deepseek-v3.2",
+          "line": 2128
+        },
+        {
+          "symbol": "google/gemma-4-31b-it",
+          "line": 2128
+        },
+        {
+          "symbol": "deepseek/deepseek-chat-v3.1",
+          "line": 2128
+        },
+        {
+          "symbol": "moonshotai/Kimi-K2.6-TEE",
+          "line": 3362
+        },
+        {
+          "symbol": "moonshotai/Kimi-K2.5-TEE",
+          "line": 3362
+        }
+      ],
+      "risk": "Model names are embedded in the source. Provider renaming, allowlist changes, unavailable structured/tool output, or outage can invalidate the configured route. A name appearing here does not prove it is active or currently unsupported; fallback and provider mapping must be checked along the selected entry path.",
+      "improvement": "Choose only currently permitted models through explicit provider mapping, bound retry time, and exercise an unavailable primary model with an independently working fallback.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Waits compete with the finite episode deadline",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "charge_during_96f182",
+          "line": 517
+        },
+        {
+          "symbol": "bounce_cram_b147b9",
+          "line": 1887
+        },
+        {
+          "symbol": "cruise_core_a07b86",
+          "line": 2016
+        },
+        {
+          "symbol": "charge_during_96f182",
+          "line": 529
+        },
+        {
+          "symbol": "cruise_core_a07b86",
+          "line": 2028
+        },
+        {
+          "symbol": "search",
+          "line": 3448
+        },
+        {
+          "symbol": "view",
+          "line": 3474
+        }
+      ],
+      "risk": "The implementation contains explicit sleeping calls. Repeated retries or throttling can spend the remaining wall-clock budget while leaving the environment step counter unchanged. Whether this happens depends on the surrounding timeout/deadline checks, so verify the active wrapper rather than adding up all sleep sites.",
+      "improvement": "Cap every wait and request timeout by the remaining episode time minus a finish reserve; simulate repeated 429/timeouts and check an eventual valid finish.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Broad exception fallbacks can erase the distinction between failure and evidence",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "essence_alt_quiet_probe",
+          "line": 47
+        },
+        {
+          "symbol": "captain_alt_model_choose",
+          "line": 602
+        },
+        {
+          "symbol": "flat_enrich_listings",
+          "line": 2065
+        },
+        {
+          "symbol": "cruel_safe_score",
+          "line": 2567
+        },
+        {
+          "symbol": "culture_wnd_pipe_weigh_multi",
+          "line": 1715
+        },
+        {
+          "symbol": "promptfy_price",
+          "line": 3665
+        },
+        {
+          "symbol": "fan_pipe_weigh_multi",
+          "line": 5239
+        },
+        {
+          "symbol": "follow_flame_c522ad",
+          "line": 6288
+        }
+      ],
+      "risk": "These handlers catch broad failures and include pass or a simple return. This is a concrete review surface for parse, retrieval and model errors being turned into missing data or success-shaped defaults. Some may intentionally be optional telemetry; each must be traced before calling it a functional bug.",
+      "improvement": "Represent unknown, invalid and empty-valid responses separately. Preserve typed errors in the decision ledger, retry transient failures within budget, and test malformed observations before allowing purchase or decline.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Direct service routes bind this version to the historical interface",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "/search/find_product",
+          "line": 1756
+        },
+        {
+          "symbol": "/search/view_product_information",
+          "line": 2115
+        }
+      ],
+      "risk": "The source references shopping/search service endpoints outside the current environment-call route. This can be correct for its original legacy competition, but those paths are not a portable strategy for generated worlds that publish their own tools. Merely containing the route does not establish that the current entry point calls it.",
+      "improvement": "Retain this winner as an era-specific baseline. New development must read policy_view.tools and send only schema-valid actions through the current binding.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Store adaptation must be tied to the sampled products and its uncertainty",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "essence_alt_quiet_probe",
+          "line": 41
+        },
+        {
+          "symbol": "dial_alt_probe_product",
+          "line": 625
+        },
+        {
+          "symbol": "fame_alt_probe_shop",
+          "line": 644
+        },
+        {
+          "symbol": "example_alt_probe_voucher",
+          "line": 1688
+        },
+        {
+          "symbol": "blast_attr_score",
+          "line": 2202
+        },
+        {
+          "symbol": "elder_case_attr_score",
+          "line": 2215
+        },
+        {
+          "symbol": "curtain_probe_edges",
+          "line": 2981
+        },
+        {
+          "symbol": "because_probe_edges_base",
+          "line": 2984
+        }
+      ],
+      "risk": "The cited functions expose product/schema/question adaptation surfaces. Function names locate candidate logic, not proof of an explicit domain classifier. Verify which opened products contribute, whether common metadata such as currency is excluded, and whether a homogeneous first page can suppress a rare but mandatory compatibility or safety field.",
+      "improvement": "Collect a small, diverse set of opened products; maintain per-category attribute prevalence with source IDs, an unknown/mixed state and confidence. Re-profile on conflicting evidence. Let the profile prioritize search and questions without overriding explicit shopper requirements.",
+      "review_kind": "automated_static_triage"
+    }
+  ]
+}

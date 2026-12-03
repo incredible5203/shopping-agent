@@ -1,0 +1,89 @@
+{
+  "agent_version_id": "06ad37d9-0fdd-7cc1-8000-d76ef41bce29",
+  "status": "static_review",
+  "sha256": "dff498829a6f159c8d90189b5782724cc0a25655d206ee14b711efbc7991a984",
+  "line_count": 6596,
+  "function_definitions": 300,
+  "class_definitions": 3,
+  "entry_line": 6583,
+  "models": {
+    "deepseek/deepseek-v4.1-flash": 33,
+    "z-ai/glm-5.2": 33
+  },
+  "routes": {
+    "/environment/call": 554,
+    "/inference/chat/completions": 408
+  },
+  "broad_exception_handlers": 9,
+  "simple_broad_exception_fallbacks": 0,
+  "duplicate_function_names": {
+    "__init__": 3,
+    "seconds_remaining": 2,
+    "says": 2,
+    "places": 2,
+    "number": 2,
+    "foreign": 2
+  },
+  "manual_finding_count": 0,
+  "findings": [
+    {
+      "title": "Fixed spending and timing policies need live calibration",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "SPEND_CAP_USD = 0.05",
+          "line": 34
+        }
+      ],
+      "risk": "Static numeric budget/deadline settings can become too restrictive when inference prices, latency, request length or store-call cost changes. Spending limits here are agent policy, not proof of the evaluator's current allowance. A cutoff can strand a mostly solved cart or leave too little time for a required approval and finishing call.",
+      "improvement": "Separate observed remaining steps, time and inference balance. Reserve the actual finishing procedure first and allocate the rest from measured latency and the number of requested items; test slow inference and a multi-step checkout.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Literal model choices create an availability dependency",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "deepseek/deepseek-v4.1-flash",
+          "line": 33
+        },
+        {
+          "symbol": "z-ai/glm-5.2",
+          "line": 33
+        }
+      ],
+      "risk": "Model names are embedded in the source. Provider renaming, allowlist changes, unavailable structured/tool output, or outage can invalidate the configured route. A name appearing here does not prove it is active or currently unsupported; fallback and provider mapping must be checked along the selected entry path.",
+      "improvement": "Choose only currently permitted models through explicit provider mapping, bound retry time, and exercise an unavailable primary model with an independently working fallback.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Store adaptation must be tied to the sampled products and its uncertainty",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "next_question",
+          "line": 1148
+        },
+        {
+          "symbol": "use_question_again",
+          "line": 1191
+        },
+        {
+          "symbol": "use_question_left",
+          "line": 1196
+        },
+        {
+          "symbol": "use_question",
+          "line": 1201
+        },
+        {
+          "symbol": "probe",
+          "line": 2827
+        }
+      ],
+      "risk": "The cited functions expose product/schema/question adaptation surfaces. Function names locate candidate logic, not proof of an explicit domain classifier. Verify which opened products contribute, whether common metadata such as currency is excluded, and whether a homogeneous first page can suppress a rare but mandatory compatibility or safety field.",
+      "improvement": "Collect a small, diverse set of opened products; maintain per-category attribute prevalence with source IDs, an unknown/mixed state and confidence. Re-profile on conflicting evidence. Let the profile prioritize search and questions without overriding explicit shopper requirements.",
+      "review_kind": "automated_static_triage"
+    }
+  ]
+}

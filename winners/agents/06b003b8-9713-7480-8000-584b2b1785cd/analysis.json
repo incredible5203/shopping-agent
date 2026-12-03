@@ -1,0 +1,292 @@
+{
+  "agent_version_id": "06b003b8-9713-7480-8000-584b2b1785cd",
+  "status": "static_review",
+  "sha256": "d89807e6e75bb4785a7056d044474768418081b058f8655e964ffe94f436e15c",
+  "line_count": 11685,
+  "function_definitions": 474,
+  "class_definitions": 21,
+  "entry_line": 11668,
+  "models": {
+    "anthropic/claude-haiku-5.5": 9,
+    "anthropic/claude-sonnet-5.5": 10,
+    "openai/gpt-6-luna": 11
+  },
+  "routes": {
+    "/inference/chat/completions": 1772,
+    "/environment/call": 1829
+  },
+  "broad_exception_handlers": 22,
+  "simple_broad_exception_fallbacks": 7,
+  "duplicate_function_names": {
+    "__init__": 3,
+    "fjord_room": 2,
+    "grove_groups_item": 2,
+    "umber_shape_read": 2,
+    "lumen_page_auto": 2,
+    "nectar_hunt_item": 2,
+    "umber_opening": 2,
+    "quill_single_widen": 2,
+    "lumen_faults_fit": 2,
+    "cedar_faults_line": 2,
+    "onyx_check_cart": 2,
+    "maple_trail": 2,
+    "delta_rows_shop": 2,
+    "birch_finder_link": 2,
+    "umber_reread": 2,
+    "nectar_hint_swap": 3,
+    "amber_cart_complete": 2,
+    "quill_offered": 2,
+    "nectar_run": 3,
+    "yarrow_dispatch": 2,
+    "cedar_finish": 2,
+    "zephyr_walk": 3,
+    "grove_ok": 2,
+    "key": 3,
+    "indigo_kind": 2,
+    "ember_rank": 2
+  },
+  "manual_finding_count": 3,
+  "findings": [
+    {
+      "title": "Category selection can mistake constant metadata for product type",
+      "evidence": [
+        {
+          "symbol": "WILLOW_E2.birch_key_cat",
+          "line": 2862
+        },
+        {
+          "symbol": "MapleEpisode",
+          "line": 11664
+        }
+      ],
+      "risk": "The active inherited method ranks short string columns with 80% coverage and <=40 distinct values by all-schema enum overlap then low cardinality; zero enum overlap is accepted. A constant currency, stock label or seller can beat a real category. The final MapleEpisode base list has no overriding birch_key_cat.",
+      "improvement": "Use scoped semantic roles, diverse few-product evidence and confidence, retaining unknown-category candidates.",
+      "priority": "high",
+      "review_kind": "manual_static_review"
+    },
+    {
+      "title": "Active shape parser caches first model failure permanently",
+      "evidence": [
+        {
+          "symbol": "JUNIPER_G3A.umber_shape_read",
+          "line": 8026
+        },
+        {
+          "symbol": "MapleEpisode",
+          "line": 11664
+        }
+      ],
+      "risk": "The effective JUNIPER_G3A override, rather than older WILLOW_E2 method, writes cedar_shapes[tool]=None before inference and returns it on later attempts. Invalid row labeling therefore prevents recovery; fewer than two rows never qualify. Price/stock keys are global first-wins values.",
+      "improvement": "Separate unresolved/retryable failures from learned schemas, retry on contradictory/new data and scope roles by mode and response signature.",
+      "priority": "high",
+      "review_kind": "manual_static_review"
+    },
+    {
+      "title": "Active cart-review override accepts missing ok and caches before inference",
+      "evidence": [
+        {
+          "symbol": "ZEPHYR_G5A.onyx_check_cart",
+          "line": 9945
+        },
+        {
+          "symbol": "MapleEpisode",
+          "line": 11664
+        }
+      ],
+      "risk": "The effective ZEPHYR_G5A override adds the sorted-ID/version key to thorn_checked before inference; absent response or any parsed JSON without ok:false returns no blocking problem. The key omits quantities. This is a reviewer-level risk, not proof that all checkout guards fail.",
+      "improvement": "Require typed pass/fail/unknown, cache only validated results, and include quantities and evidence revisions in the cache key.",
+      "priority": "high",
+      "review_kind": "manual_static_review"
+    },
+    {
+      "title": "Bounded evidence can hide decisive details",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "YARROW_CLIP_ROW = 450",
+          "line": 38
+        },
+        {
+          "symbol": "SABLE_CLIP_TEXT = 3000",
+          "line": 39
+        },
+        {
+          "symbol": "JUNIPER_CLIP_ATTR_PAGE = 700",
+          "line": 42
+        },
+        {
+          "symbol": "HERON_CLIP_REST_PAGE = 300",
+          "line": 43
+        },
+        {
+          "symbol": "DELTA_LIMIT_TITLE = 200",
+          "line": 44
+        },
+        {
+          "symbol": "ZEPHYR_LIMIT_TAG = 20000",
+          "line": 145
+        }
+      ],
+      "risk": "The source configures fixed truncation limits. Long titles, compatibility tables, reference chains or a late change can fall beyond the retained prefix. A model can then accept an apparent match or decline without the decisive fact. The constants establish this risk surface; their presence alone does not establish an incorrect truncation in an executed path.",
+      "improvement": "Retain required fields and provenance separately from display text; preserve the exact constraint-bearing span and change events. Test a valid product whose required value occurs beyond each configured prefix.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Fixed spending and timing policies need live calibration",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "AMBER_SOFT = 0.05",
+          "line": 15
+        },
+        {
+          "symbol": "RAVEN_HARD = 0.072",
+          "line": 16
+        },
+        {
+          "symbol": "KESTREL_DEADLINE_BRIEF = 120",
+          "line": 18
+        },
+        {
+          "symbol": "AMBER_LEN_EPISODE = 300",
+          "line": 24
+        },
+        {
+          "symbol": "YARROW_DEADLINE_INTERVIEW = 165",
+          "line": 27
+        },
+        {
+          "symbol": "BIRCH_DEADLINE_Q_LATE = 190",
+          "line": 28
+        },
+        {
+          "symbol": "THORN_DEADLINE_HUNT = 200",
+          "line": 30
+        },
+        {
+          "symbol": "KESTREL_DEADLINE_QUESTION = 210",
+          "line": 32
+        }
+      ],
+      "risk": "Static numeric budget/deadline settings can become too restrictive when inference prices, latency, request length or store-call cost changes. Spending limits here are agent policy, not proof of the evaluator's current allowance. A cutoff can strand a mostly solved cart or leave too little time for a required approval and finishing call.",
+      "improvement": "Separate observed remaining steps, time and inference balance. Reserve the actual finishing procedure first and allocate the rest from measured latency and the number of requested items; test slow inference and a multi-step checkout.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Literal model choices create an availability dependency",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "anthropic/claude-haiku-5.5",
+          "line": 9
+        },
+        {
+          "symbol": "anthropic/claude-sonnet-5.5",
+          "line": 10
+        },
+        {
+          "symbol": "openai/gpt-6-luna",
+          "line": 11
+        }
+      ],
+      "risk": "Model names are embedded in the source. Provider renaming, allowlist changes, unavailable structured/tool output, or outage can invalidate the configured route. A name appearing here does not prove it is active or currently unsupported; fallback and provider mapping must be checked along the selected entry path.",
+      "improvement": "Choose only currently permitted models through explicit provider mapping, bound retry time, and exercise an unavailable primary model with an independently working fallback.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Waits compete with the finite episode deadline",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "pebble_env",
+          "line": 1825
+        },
+        {
+          "symbol": "ember_brief_read",
+          "line": 1953
+        },
+        {
+          "symbol": "lumen_once_think",
+          "line": 1741
+        },
+        {
+          "symbol": "raven_loop_turn",
+          "line": 7418
+        }
+      ],
+      "risk": "The implementation contains explicit sleeping calls. Repeated retries or throttling can spend the remaining wall-clock budget while leaving the environment step counter unchanged. Whether this happens depends on the surrounding timeout/deadline checks, so verify the active wrapper rather than adding up all sleep sites.",
+      "improvement": "Cap every wait and request timeout by the remaining episode time minus a finish reserve; simulate repeated 429/timeouts and check an eventual valid finish.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Broad exception fallbacks can erase the distinction between failure and evidence",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "agent_main",
+          "line": 11671
+        },
+        {
+          "symbol": "w30_one_path",
+          "line": 2388
+        },
+        {
+          "symbol": "quill_drop_match",
+          "line": 5290
+        },
+        {
+          "symbol": "quill_drops_fold",
+          "line": 5305
+        },
+        {
+          "symbol": "cedar_label_narrower",
+          "line": 6222
+        },
+        {
+          "symbol": "vale_cap_said",
+          "line": 7266
+        },
+        {
+          "symbol": "vale_cmp_sized",
+          "line": 7275
+        }
+      ],
+      "risk": "These handlers catch broad failures and include pass or a simple return. This is a concrete review surface for parse, retrieval and model errors being turned into missing data or success-shaped defaults. Some may intentionally be optional telemetry; each must be traced before calling it a functional bug.",
+      "improvement": "Represent unknown, invalid and empty-valid responses separately. Preserve typed errors in the decision ledger, retry transient failures within budget, and test malformed observations before allowing purchase or decline.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Store adaptation must be tied to the sampled products and its uncertainty",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "w30_world",
+          "line": 2307
+        },
+        {
+          "symbol": "birch_key_cat",
+          "line": 2862
+        },
+        {
+          "symbol": "umber_shape_read",
+          "line": 3126
+        },
+        {
+          "symbol": "lumen_interview",
+          "line": 4380
+        },
+        {
+          "symbol": "cedar_question_late",
+          "line": 4429
+        },
+        {
+          "symbol": "umber_shape_read",
+          "line": 8026
+        }
+      ],
+      "risk": "The cited functions expose product/schema/question adaptation surfaces. Function names locate candidate logic, not proof of an explicit domain classifier. Verify which opened products contribute, whether common metadata such as currency is excluded, and whether a homogeneous first page can suppress a rare but mandatory compatibility or safety field.",
+      "improvement": "Collect a small, diverse set of opened products; maintain per-category attribute prevalence with source IDs, an unknown/mixed state and confidence. Re-profile on conflicting evidence. Let the profile prioritize search and questions without overriding explicit shopper requirements.",
+      "review_kind": "automated_static_triage"
+    }
+  ]
+}

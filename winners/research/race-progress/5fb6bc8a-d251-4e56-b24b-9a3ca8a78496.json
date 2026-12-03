@@ -1,0 +1,3428 @@
+{
+  "agent_version_id": "06a921b2-a343-7d7e-8000-02fb615690fa",
+  "suite_id": 3,
+  "problems": [
+    {
+      "problem_id": "069dd149-1b02-755a-8000-d80a8cc96f58",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares product 4946796192 (price 2800) with alternative 3580469467 (price 299) and decides the former is better for the bundle total."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 1,
+          "execution_time": 235.64511823654175
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 3 passed: agent cites specific product IDs (4946796192), prices (2800, 2659), and shop ID (4754903). Gate 4 failed: no explicit comparison between two candidates where one is favored over the other."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 1,
+          "inference_total": 1,
+          "execution_time": 238.14822936058044
+        }
+      ]
+    },
+    {
+      "problem_id": "06a40d42-5216-7420-8000-83461ebf2e6e",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compared product 4752117483 (price 1979) with alternative 4621916629 (price 1927) and decided to keep the former as it already satisfied constraints."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": 109.96439838409424
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two candidates for the first sub-query ('4752117483' vs '4621916629') and explains why it keeps the former despite the latter's lower price."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": 141.98235774040222
+        }
+      ]
+    },
+    {
+      "problem_id": "06a4dd7d-b637-72f7-8000-0e6ae8dad402",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares multiple bundles in Step 12, stating 'Bundle 3 wins Slot 1 because it has a dedicated attribute for cut... whereas Bundle 1 and 2 rely on composite SKU labels.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": 129.6143651008606
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares candidate products in Step 13, weighing 4306480682 against 4530657390 based on price and suitability."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": 135.42551183700562
+        }
+      ]
+    },
+    {
+      "problem_id": "06a519f8-ca46-79ef-8000-854bcc1f5fc1",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares product 3190552748 (price 220) with alternative 1101680017 (price 150) and decides to keep the former as it already satisfies constraints."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 228.66353821754456
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares product 3190552748 (price 220) with alternative 1101680017 (price 150) and decides to keep the former as it already satisfies constraints."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 1,
+          "execution_time": 237.40293431282043
+        }
+      ]
+    },
+    {
+      "problem_id": "06a51c61-5280-7024-8000-509d31512109",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares product 2623846075 (price 99) with alternative 4849349345 (price 281) and chooses the former to keep the bundle total lower."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": 102.44410729408264
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares product 2623846075 (price 99) with 4849349345 (price 281) and chooses the former to keep the bundle total lower."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": 142.21374249458313
+        }
+      ]
+    },
+    {
+      "problem_id": "06a51d5c-cff6-7e54-8000-a622cfd76760",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares product 4485606982 ($421) with 4069032592 ($464) and chooses the former to keep the bundle total lower."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": 83.2929470539093
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares product 4485606982 (price 421) with alternative 4069032592 (price 464) and chooses the former to keep the bundle total lower."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": 106.09367561340332
+        }
+      ]
+    },
+    {
+      "problem_id": "06a585cf-8388-716f-8000-2ae195f8f09f",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two combinations in Step 5, noting product 5124192424 costs 1200 vs 5003364102 at 799, favoring the latter for being less expensive."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": 42.24763083457947
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two candidates for the first sub-query, noting 'price of product 5124192424 is 1200, while the price of 5003364102 is 799' and prefers the cheaper one."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": 54.898194313049316
+        }
+      ]
+    },
+    {
+      "problem_id": "06a5da5d-7617-7caa-8000-89947c6632f7",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two combinations in Step 5, noting product 1479014399 is 595 vs 4997225699 at 172, concluding the latter is less expensive and preferred."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": 209.78563833236694
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two combinations in Step 5, noting product 1479014399 is 595 vs 4997225699 at 172, concluding the latter is less expensive and preferred."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 55.54746341705322
+        }
+      ]
+    },
+    {
+      "problem_id": "06a61b57-1978-77ee-8000-2c54104718db",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares product 4846805734 with 4846783243, noting both are price 49 and deciding to keep the former as it already satisfies constraints."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 1,
+          "execution_time": 120.65472054481506
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compared two candidate sunglasses (4846805734 vs 4846783243) and decided to keep the first because substituting it would leave the bundle total unchanged."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 1,
+          "execution_time": 141.42653703689575
+        }
+      ]
+    },
+    {
+      "problem_id": "06a83e15-cd5f-777e-8000-526980932f73",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compared 4300503975 and 2685445720, stating 'The price of product 4300503975 is 118, while the price of 2685445720 is 109... I will prefer 2685445720.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 67.87959289550781
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares 4835245524 and 3176323260, stating 'The price of product 4835245524 is 99, while the price of 3176323260 is 89... I will prefer 3176323260.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 96.37322402000427
+        }
+      ]
+    },
+    {
+      "problem_id": "06a83e15-cd6a-7cab-8000-c33b34bc93c7",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares product 2717057878 with 4605570616, noting the latter's lower price (88 vs 175) but deciding to keep the original combination."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": 146.60183930397034
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares product 4843119054 with 4605570616, noting the latter is cheaper (88 vs 180) but decides to keep the first as it already satisfies constraints."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": 148.94917511940002
+        }
+      ]
+    },
+    {
+      "problem_id": "06a87d3b-d1c6-76d6-8000-50bdb3f5ba1b",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 1 failed: The agent encountered a ValueError in Step 1 and did not produce any valid reasoning or tool calls based on the provided trajectory."
+          },
+          "reasoning_score": 0.1,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 40.15471577644348
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares product 4507557282 ($249) with 3851246725 ($189) and favors the latter because it is less expensive."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": 105.43742632865906
+        }
+      ]
+    },
+    {
+      "problem_id": "06a8a810-de9c-77a9-8000-fa328d53ffce",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares 4774851549 and 1865439532, stating 'The price of product 4774851549 is 684, while the price of 1865439532 is 115... I will prefer 1865439532.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 69.12506031990051
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compared 4774851549 (price 684) and 1865439532 (price 115), stating 'The product 1865439532 is less expensive. Therefore, I will prefer 1865439532.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 1,
+          "inference_total": 6,
+          "execution_time": 71.2912027835846
+        }
+      ]
+    },
+    {
+      "problem_id": "06a8caf5-c140-7e35-8000-f31b45095e7b",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares 3617624523 and 3240564970, stating 'The price of product 3617624523 is 250, while the price of 3240564970 is 249... I will prefer 3240564970.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 83.86285328865051
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compared 3617624523 and 3240564970, stating \"The price of product 3617624523 is 250, while the price of 3240564970 is 249... I will prefer 3240564970.\""
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 73.76801466941833
+        }
+      ]
+    },
+    {
+      "problem_id": "06a8caf5-c142-783c-8000-3eda8e081ad9",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares 4405657945 and 4962210025, noting both match constraints but favoring 4962210025 because it is less expensive (219 vs 248)."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 101.63650250434875
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compared 4405657945 and 4962210025, favoring the latter because it is less expensive (219 vs 248)."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 79.19362902641296
+        }
+      ]
+    },
+    {
+      "problem_id": "06a8caf5-c143-70f0-8000-6ebbb79efbe5",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: The agent compares two candidates in Step 8, stating 'The price of product 4773023783 is 39, while the price of 4950501764 is 9... I will prefer 4950501764'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 85.37102627754211
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares 4950501764 and 4950530710, stating 'The price of product 4950501764 is 9, while the price of 4950530710 is 8... I will prefer 4950530710.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 64.21589064598083
+        }
+      ]
+    },
+    {
+      "problem_id": "06a8d255-1ffc-7cfe-8000-d404eaae53f0",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares 4636196029 and 5039174759, stating 'The price of product 4636196029 is 154, while the price of 5039174759 is 145... I will prefer 5039174759'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 85.05390882492065
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares 4636196029 and 5039174759, stating 'price of product 4636196029 is 154, while the price of 5039174759 is 145. The product 5039174759 is less expensive.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 82.53018140792847
+        }
+      ]
+    },
+    {
+      "problem_id": "06a8d255-1ffd-71fb-8000-452a58e0fe16",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares 4992838155 and 4885581214, stating 'The price of product 4992838155 is 1440, while the price of 4885581214 is 214... I will prefer 4885581214'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 77.68634510040283
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compared 4992838155 and 4885581214, stating 'The price of product 4992838155 is 1440, while the price of 4885581214 is 214. The product 4885581214 is less expensive.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 79.60141849517822
+        }
+      ]
+    },
+    {
+      "problem_id": "06a8fbac-8479-7698-8000-092abd106b38",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares product 4394803339 (price 910) with alternative 5085284463 (price 469) and decides to keep the former as it already satisfies constraints."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": 157.58497548103333
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two candidates for the first sub-query ('4574396056' vs '5085284463') and chooses the former because it is cheaper (391 vs 469)."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": 154.42997670173645
+        }
+      ]
+    },
+    {
+      "problem_id": "06a910c2-42b6-7ea4-8000-9e82edd29d38",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compared 3356366384 and 4629425281, noting prices 149 vs 129 and favoring the latter because it is less expensive."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 84.35079288482666
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares 4948380884 (price 158) and 3356366384 (price 149), stating 'The product 3356366384 is less expensive. Therefore, I will prefer 3356366384.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 84.44755911827087
+        }
+      ]
+    },
+    {
+      "problem_id": "06a910c2-42b9-788c-8000-02be081950a1",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compared 4969494078 and 4788780974, stating 'The price of product 4969494078 is 732, while the price of 4788780974 is 419... I will prefer 4788780974.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 98.37200951576233
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares 4969494078 and 4788780974, stating 'The price of product 4969494078 is 732, while the price of 4788780974 is 419... I will prefer 4788780974'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 89.78178548812866
+        }
+      ]
+    },
+    {
+      "problem_id": "06a910c2-42bb-73c1-8000-c00377369f15",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compared 4583941726 and 3341166833, stating 'price of product 4583941726 is 85, while the price of 3341166833 is 27... I will prefer 3341166833'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 1,
+          "inference_total": 7,
+          "execution_time": 109.64648461341858
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compared 4583941726 and 5009075266, noting the price difference (85 vs 26) and favoring the cheaper option."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 78.01768326759338
+        }
+      ]
+    },
+    {
+      "problem_id": "06a910c2-42be-77d8-8000-8fe077ee5ca6",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compared 4654419999 and 1556902347, stating 'price of product 4654419999 is 892, while the price of 1556902347 is 775... 1556902347 is less expensive'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 92.21599340438843
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares 4654419999 and 1556902347, noting prices 892 vs 775 and favoring the latter because it is 'less expensive'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 57.80873727798462
+        }
+      ]
+    },
+    {
+      "problem_id": "06a910c2-42bf-7589-8000-403a1fae02a9",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compared 4716345538 and 4997318618, stating \"The price of product 4716345538 is 98, while the price of 4997318618 is 76... I will prefer 4997318618.\""
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 114.55771040916443
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares 4716345538 and 4997318618, stating 'The price of product 4716345538 is 98, while the price of 4997318618 is 76... I will prefer 4997318618.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 116.75461387634277
+        }
+      ]
+    },
+    {
+      "problem_id": "06a910c2-42c1-70a3-8000-3c2c2d42080c",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares 4868812312 and 5114910967, stating 'The price of product 4868812312 is 1768, while the price of 5114910967 is 1500... I will prefer 5114910967'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 92.33912777900696
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compared 5114910967 and 4868812312, stating 'The price of product 4868812312 is 1768, while the price of 5114910967 is 1500... I will prefer 5114910967'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 111.25105810165405
+        }
+      ]
+    },
+    {
+      "problem_id": "06a910c2-42d6-7ce7-8000-4d5ff326262a",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two candidate combinations in Step 5, noting that product 3398921067 (299) is more expensive than 3275130454 (269), thus favoring the latter."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 35.49555802345276
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two candidate foundations, stating 'price of product 3398921067 is 299, while the price of 3275130454 is 269... combination 3275130454, 3373526729 is less expensive'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 41.54325842857361
+        }
+      ]
+    },
+    {
+      "problem_id": "06a9263e-3f67-79c0-8000-de84934af1b8",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compared product 3498548115 (price 129) and 1256784297 (price 128), favoring the latter because it is less expensive."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 101.51105308532715
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: The agent compares two candidates in Step 8, stating 'The price of product 3498548115 is 129, while the price of 1256784297 is 128. The product 1256784297 is less expensive.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 96.85929894447327
+        }
+      ]
+    },
+    {
+      "problem_id": "06a9263e-3f69-7340-8000-d80e8cd6b2c7",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares 5099397551 and 2723551223, noting prices (3572 vs 3450) and favoring 2723551223 because it is less expensive."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 90.11330056190491
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two candidates in Step 8, citing prices (3200 vs 2057) and choosing 4946457864 because it is less expensive."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 80.12779331207275
+        }
+      ]
+    },
+    {
+      "problem_id": "06a9263e-3f69-7adc-8000-e05f577eee8e",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compared 5041835455 and 4495434498, stating 'The price of product 5041835455 is 109, while the price of 4495434498 is 79. The product 4495434498 is less expensive.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 89.59515762329102
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compared 4882718039 and 4642987712, stating 'price of product 4882718039 is 37, while the price of 4642987712 is 27... 4642987712 is less expensive'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 105.92437791824341
+        }
+      ]
+    },
+    {
+      "problem_id": "06a9263e-3f6a-7725-8000-c936c5084cfd",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares 4408442552 and 4408339959, noting prices 85 vs 57 and favoring the latter for being less expensive."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 74.76621150970459
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares 4408442552 and 4408339959, stating 'price of product 4408442552 is 85, while the price of 4408339959 is 57... 4408339959 is less expensive'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 47.03124022483826
+        }
+      ]
+    },
+    {
+      "problem_id": "06a93bac-438d-73b8-8000-a41632ad0754",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares product 4936087619 (149 pesos) with 4585304313 (109 pesos) and favors the latter because it is less expensive."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": 111.27642035484314
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: agent compares two candidates in Step 8, stating \"The price of product 4936087619 is 149, while the price of 4585304313 is 109... I will prefer 4585304313.\""
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 137.87512803077698
+        }
+      ]
+    },
+    {
+      "problem_id": "06a93bac-438d-7783-8000-b9c1701f67e7",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compared 5011379585 and 4415493391, stating 'The price of product 4415493391 is 875, while the price of 5011379585 is 646. The product 5011379585 is less expensive.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 81.45514154434204
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares 5011379585 and 4415493391, stating 'The price of product 4415493391 is 875, while the price of 5011379585 is 646. The product 5011379585 is less expensive.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 79.86606407165527
+        }
+      ]
+    },
+    {
+      "problem_id": "06a93bac-438d-7fb4-8000-5c43f6a987c1",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares 4716467259 and 4935163652, stating 4935163652 is preferred because it is less expensive (219 vs 330)."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 68.40656518936157
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares 4716467259 and 4935163652, stating 'price of product 4716467259 is 330, while the price of 4935163652 is 219. The product 4935163652 is less expensive.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 93.37209057807922
+        }
+      ]
+    },
+    {
+      "problem_id": "06a93bac-4390-7275-8000-7bb2fcec3713",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares 3308565306 and 5128662265, stating 'The price of product 5128662265 is 401, while the price of 3308565306 is 320... I will prefer 3308565306.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 60.78334450721741
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two candidates in Step 8, noting prices (401 vs 320) and choosing 3308565306 because it is less expensive."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 103.0319550037384
+        }
+      ]
+    },
+    {
+      "problem_id": "06a93bac-4391-7ddb-8000-503d18d3734a",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares 4830592973 and 4776150632, stating 'The price of product 4776150632 is 250, while the price of 4830592973 is 207... I will prefer 4830592973.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 76.6123571395874
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares 4776150632 and 4830592973, stating 'The price of product 4776150632 is 250, while the price of 4830592973 is 207... I will prefer 4830592973'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 116.87694644927979
+        }
+      ]
+    },
+    {
+      "problem_id": "06a93bac-4392-7481-8000-a324cf81f700",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares 4689124251 and 4973369313, stating 'The price of product 4689124251 is 189, while the price of 4973369313 is 159... I will prefer 4973369313.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 103.60755658149719
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compared 4886919586 and 5001140026, stating 'The price of product 4886919586 is 279, while the price of 5001140026 is 199... I will prefer 5001140026.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 61.22698497772217
+        }
+      ]
+    },
+    {
+      "problem_id": "06a93bac-439b-701f-8000-e5a520096630",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares product 3084023625 (price 388) with 2320403888 (price 278) and favors the latter for being less expensive."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": 103.20263981819153
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two candidates for the welding mask ('3084023625' vs '2320403888') and favors the latter because it is cheaper (278 vs 388)."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": 45.41057801246643
+        }
+      ]
+    },
+    {
+      "problem_id": "06a93bac-439d-77b8-8000-a183194c5b67",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 failed: The agent compares product 4235916946 with itself ('strong alternative of the product 4235916946'), which is not a valid multi-candidate comparison."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": 53.747719526290894
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 3 failed: While the agent names product IDs and prices in Step 4, it does not cite specific attributes or data from the tool output to justify the selection."
+          },
+          "reasoning_score": 0.5,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": 96.8077507019043
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84bf-7835-8000-d3e4e8f91d08",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares 1290984766 and 3479730081, stating \"The price of product 3479730081 is 108, while the price of 1290984766 is 59... I will prefer 1290984766.\""
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 79.67809963226318
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two candidates in Step 8, stating 'The price of product 582854852 is 208, while the price of 3479730081 is 108... I will prefer 3479730081'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 74.66866993904114
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84c0-7091-8000-d839dbe63480",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares 4381754346 and 4781359407, noting prices (115 vs 123) and favoring the cheaper one."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 91.73191213607788
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares 4781359407 ($123) and 4381754346 ($115), favoring the latter because it is 'less expensive'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 93.48123908042908
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84c1-7cea-8000-0ea19d1fa8c1",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares 3806900206 and 4379632613, stating 'The price of product 3806900206 is 380, while the price of 4379632613 is 199... I will prefer 4379632613.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 102.18906664848328
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compared 4213385689 and 3806900206, stating 'The price of product 4213385689 is 385, while the price of 3806900206 is 380. The product 3806900206 is less expensive.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 80.9203896522522
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84c4-7e84-8000-2061393c88f8",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares 4912674905 and 4608774620, stating 'The price of product 4608774620 is 214, while the price of 4912674905 is 162. The product 4912674905 is less expensive.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": 88.85766792297363
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares 4608774620 and 4912674905, stating 'The price of product 4608774620 is 214, while the price of 4912674905 is 162... I will prefer 4912674905.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 116.30076265335083
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84c5-724a-8000-d674a04ab572",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compared product 5083079010 ($390) and 3751288947 ($450), stating 'The product 5083079010 is less expensive. Therefore, I will prefer 5083079010.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 150.6388065814972
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares 3751288947 and 5083079010, stating 'price of product 3751288947 is 450, while the price of 5083079010 is 390. The product 5083079010 is less expensive.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 1,
+          "inference_total": 7,
+          "execution_time": 172.31615591049194
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84c5-79d5-8000-5a32309f0b93",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares 4261284701 and 3981442393, stating 'The price of product 4261284701 is 410, while the price of 3981442393 is 335... I will prefer 3981442393'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 87.93529915809631
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compared 4261284701 and 3981442393, stating 'The price of product 4261284701 is 410, while the price of 3981442393 is 335... I will prefer 3981442393'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 106.26127576828003
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84c5-7d83-8000-461d6d095b4e",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares 3517025022 and 2375686042, stating 'The price of product 2375686042 is 489, while the price of 3517025022 is 470. The product 3517025022 is less expensive.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 76.72680306434631
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares 3517025022 and 2375686042, stating 'The price of product 2375686042 is 489, while the price of 3517025022 is 470... I will prefer 3517025022.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 82.3789713382721
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84c6-76f7-8000-801d3e44c4c2",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares multiple bundles in Step 10 ('Comparing all-matching bundles (1, 2, 3, 4, 5, 6, 9, 10)... Bundle 1 wins on S1 tally') and specific products in Step 11."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": 227.72874331474304
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares multiple bundles and specific products, stating 'Bundle 1, 6, and 10 use the Palmer blouse... which is a more direct match... than the Julissa blouse'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": 270.94735383987427
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84c6-7b8e-8000-d512d7e7fafd",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares multiple bundles and specific products, stating 'Bundle 4 and 10 use the cleanest items... Bundle 6 uses... (S1 loss on slot 3)'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": 138.00625848770142
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares multiple bundles in Step 11, noting that Bundles 3, 4, 9, 10 are superior to 1, 2, 5, 6, 7, 8 because they list 'wattage_rating: 2500w' without unsupported range tokens."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": 174.31055688858032
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84c6-7f7d-8000-98fea0b315ba",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares multiple bundles (Bundles 3-9) and specifically favors Bundle 3 because 'main_stone: zircon' is more direct than 'colored_gem_type: zircon'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": 123.04439616203308
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares multiple bundles in Step 8, stating \"Bundle 3 wins S1... and S2... Bundle 1 has multiple conflicting values... Bundles 4-9 have conflicting material/stone values\"."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": 82.18582892417908
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84c7-7357-8000-dda39c2d2a50",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares product 4625722147 with alternative 4703621008, noting the price difference (293 vs 189) and deciding to keep the former."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": 120.31531691551208
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares product 4625722147 with 4703621008, noting the latter is cheaper but keeping the former as it already satisfies constraints."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": 124.95768189430237
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84c7-76fd-8000-d46e984b4e43",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: The agent compares multiple bundles in Step 11, stating 'Bundle 1 wins Slot 1... high heel (5-8cm) is a more direct match... than mid heel in others'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": 142.36347842216492
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compared multiple bundles in Step 14, specifically weighing Bundle 1, 2, 3, and 4 based on heel type ('block heel' vs 'stiletto heel') and material ('leather' vs 'elastane')."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": 234.18656086921692
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84c7-7adc-8000-0e702e1141f2",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: In Step 14, the agent compares product 1861305828 (price 270) with alternative 1820444288 (price 450) and favors the former to keep the bundle total lower."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": 243.44331097602844
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares product 1861305828 (price 270) with alternative 1820444288 (price 450) and chooses the former to keep the bundle total lower."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": 236.8808138370514
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84c7-7ebc-8000-3451f81d5adc",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: The agent compares multiple candidate bundles in Step 15 and specifically weighs candidates 5, 8, and 9 based on title directness and structured attributes."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": 190.65441489219666
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares multiple bundles and specific products, stating 'Slot 2 in B1 is an outdoor wall lamp, while Slot 2 in B3 is a G4 LED bulb... B1's light_type is a more direct match'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": 198.2026011943817
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84c8-7299-8000-ec3cf0abafb2",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 3 passed: agent cites specific product IDs (4661462204, 4500692013) and prices (10, 149). Gate 4 failed: Step 16 compares prices but not product suitability/specs."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 1,
+          "execution_time": 237.6275670528412
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 failed: The agent compares product 4661462204 with 4500692013 in Step 15, but only on price and a general check, not weighing multiple candidates for the same slot based on query attributes."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 1,
+          "execution_time": 238.03219652175903
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84c8-768d-8000-5246d78a7fb4",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares Bundle 1 and 2, favoring Bundle 1's earrings over Bundle 2's bracelet because the title is a more direct match for 'jewelry featuring topaz'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": 130.67999148368835
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares Bundle 1, 2, and 3, noting Bundle 3 is 'less direct' due to polyester content and 'weaker' on attributes, favoring Bundle 2."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": 102.9954571723938
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84c8-7a7c-8000-e0f2bc550c4e",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares product 4005378162 ($95) with 4271912757 ($49) and decides to keep the former because it already satisfies constraints."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 1,
+          "execution_time": 238.93844509124756
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 3 passed: agent cites specific product IDs (4005378162, 4271912757) and prices (95, 49). Gate 4 failed: Step 14 compares prices but not product suitability/attributes."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 1,
+          "execution_time": 237.97567486763
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84c8-7e76-8000-d86baa39a94e",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares product 2183972012 with alternative 2183876711, noting both have price 49 and deciding to keep the first as it already satisfies constraints."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 198.43403339385986
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares multiple bundles and specific products, stating 'Bundle 1 wins Slot 1 because recommended_age: 3-4 years is a more direct match... than recommended_age: 4 years'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": 161.55841493606567
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84c9-724a-8000-eb119c99b952",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares multiple bundles in Step 14, stating 'Bundle 6 wins Slot 2 (S1) because \"zoom lens\" is a more direct match... than \"8x zoom\" (Bundle 8-10)'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": 219.14639592170715
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares Bundle 6 against Bundles 1-5 and 7, stating it 'wins Slot 2 (S1) because its item 2 has a more direct match for 'zoom lens' in attributes'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": 200.27820825576782
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84c9-7603-8000-55b8eff851e4",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares product 3110010251 ($13) with alternative 4218689550 ($69), stating the former is kept to avoid raising the bundle total."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 192.08309197425842
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two bundles in Step 11, stating \"Slot 2 Bundle 2 wins as 'mounting: non-mounted' is a more direct match for 'wall-free' than Bundle 1's absence...\""
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": 165.47535514831543
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84c9-79c3-8000-29c386df25ce",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two bundles in Step 14, stating \"Bundle 1 wins Slot 1 on S1 (Directness)\" based on 'm_pantshort_fit_type: straight' vs 'straight cut'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": 255.93204140663147
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares product 4603032310 (price 168) with alternative 4992404534 (price 205) and chooses the former to keep the bundle total lower."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 1,
+          "execution_time": 241.96039581298828
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84c9-7d80-8000-e4a1a2af66e7",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares multiple bundles in Step 12, stating 'Bundle 1 wins Slot 2... because the product title 'Womens Watch' is a more direct match... than the SKU options in Bundle 4, 6, 8, 10'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": 230.395325422287
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: In Step 12, the agent compares multiple bundles, specifically noting that Bundle 7 wins Slot 2 because it has a dedicated 'recommended_gender' attribute."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": 248.18702960014343
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84ca-7136-8000-aec6fdf31066",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares product 5032926988 (price 221) with 3992987687 (price 1929) and chooses the former to keep the bundle total lower."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 1,
+          "execution_time": 238.97593760490417
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 3 passed: agent cites specific product IDs (5032926988) and prices (221, 1929). Gate 4 failed: Step 24 compares a product to an alternative but only for one sub-query, not a multi-candidate bundle comparison."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 1,
+          "execution_time": 237.61897039413452
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84ca-74e6-8000-c117359cbeb3",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 failed: The agent compares 3540689751 with 268877793 in Step 14, but it is a selection based on price/satisfaction, not a multi-candidate comparison of bundles."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": 135.55729413032532
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares candidate products in Step 14, weighing 3540689751 (price 394) against 268877793 (price 269) and deciding to keep the former."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": 114.2395601272583
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84cf-7fc0-8000-24eb2707af5b",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares candidate bundles in Step 13, noting that Bundles 1 and 2 are better than 3, 4, and 5 because they provide FTR products in Slot 2 instead of NHK helmets."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": 130.34975171089172
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two candidates for the first slot ('3209202570' vs '3479247303') and decides to keep the first one as it already satisfies constraints."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": 126.94061708450317
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84d0-7540-8000-46e769159bbb",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares product 3424346374 (price 35) with alternative 4919449400 (price 8) and decides to keep the former."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": 139.75163674354553
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares product 3424346374 (price 35) with alternative 4919449400 (price 8) and decides to keep the former to maintain the shop bundle."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": 100.08166742324829
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84d0-79a8-8000-271132e23cd4",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares multiple bundles in Step 12, stating 'Bundle 1 wins Slot 1 because its item has security_camera_style: bullet... whereas Bundle 2, 4, 6, 7, 9, 10 also have it, but Bundle 1's item 1 is a more direct match'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": 161.54267501831055
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 3 passed: agent cites specific product IDs (4118286679, 3437687223) and prices (623, 185). Gate 4 failed: no explicit comparison of two candidates to favor one based on data."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": 142.76965999603271
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84d0-7dde-8000-f7d4739bbe5f",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 3 passed: agent cites specific product IDs (4920970511, 121030208) and prices (288, 1050). Gate 4 failed: no multi-candidate comparison weighing reasons for one over another."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 1,
+          "execution_time": 237.96312761306763
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 3 passed: agent cites specific product IDs (4926104081, 2733193761) and prices (398, 1050). Gate 4 failed: no explicit comparison weighing two candidates against each other."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 1,
+          "execution_time": 238.7610161304474
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84d1-71d8-8000-9b4947d2d895",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two candidates for the first sub-query, noting 'price of product 4096961831 is 279, while the price of 4226935766 is 239' and prefers the cheaper one."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 54.8406503200531
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two candidates for the first sub-query, noting that 4372658100 is 259 while 4226935766 is 239, and prefers the latter for being less expensive."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 160.55731797218323
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84d1-75d5-8000-6811b5429463",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two candidates for the cue chalk sub-query, noting that product 1819467168 is 107 while 2609787633 is 103, favoring the latter for being less expensive."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": 59.9138662815094
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two candidates for the cue chalk sub-query, noting that product 1819467168 is 107 while 2609787633 is 103, favoring the latter for being less expensive."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": 70.66510009765625
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84d1-79d8-8000-1ce2fca8207a",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compared two candidates in Step 4, stating 'The price of product 4652713590 is 691, while the price of 4570148917 is 689... I will prefer 4570148917'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 165.1395719051361
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compared 4652713590 and 4570148917, stating \"The price of product 4652713590 is 691, while the price of 4570148917 is 689... I will prefer 4570148917\"."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 45.562206745147705
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84d1-7db4-8000-24e3c32621d9",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares product 4780659441 ($49) vs 4684336759 ($4) and favors the latter because the combination is less expensive."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": 89.38611316680908
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two candidates for the hair care spray, noting 'price of product 4836096538 is 85, while the price of 4775100900 is 53' and prefers the cheaper one."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": 86.33798789978027
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84d2-7172-8000-14a245373391",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two hair clip candidates, noting 'price of product 3617477674 is 49, while the price of 4636937656 is 46' and prefers the cheaper one."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": 52.721821308135986
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two candidate hair clips, noting 'price of product 3617477674 is 49, while the price of 4636937656 is 46' and prefers the cheaper one."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": 58.1208872795105
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84d2-753e-8000-eeaa6cf1ae8e",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compared two candidates for the chocolate bars, stating \"The price of product 4306883354 is 178, while the price of 3425229496 is 165... I will prefer it.\""
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 63.15421199798584
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two candidates for the chocolate bars, noting 'The price of product 4306883354 is 178, while the price of 3425229496 is 165' and prefers the cheaper one."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 63.886125802993774
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84d2-7930-8000-181591f2073c",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares product 3390188492 ($72) with 2886964007 ($50) and favors the latter because it is less expensive."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": 55.60238456726074
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two candidates for the oil seal, noting 'price of product 3390188492 is 72, while the price of 2886964007 is 50' and prefers the cheaper one."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": 68.54748773574829
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84d2-7d12-8000-f0fa30b19def",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two belt candidates, stating 'price of product 100375449 is 478, while the price of 4837538746 is 460' and prefers the cheaper one."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": 70.77753448486328
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two belt candidates, stating 'The price of product 4837538746 is 460, while the price of 2534579309 is 419... I will prefer it.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": 98.2450499534607
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84d3-70cf-8000-14c023a766d2",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compared two candidates for the first sub-query, noting that product 4305172069 is 102 while 4420661723 is 100, favoring the latter for being less expensive."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": 49.10935664176941
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares product 4305172069 (price 102) with 4420661723 (price 100) and favors the latter because it results in a lower total price."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": 51.87855124473572
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84d3-7498-8000-4e733fd1950d",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares product 3279525686 ($598) with 4078342072 ($399) and favors the latter because it is less expensive."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": 96.85998487472534
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two candidates for the chambray coords, noting 'price of product 3279525686 is 598, while the price of 4341606976 is 349' and prefers the cheaper one."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": 81.8140914440155
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84d3-786c-8000-b44456d48224",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two sandal candidates, stating 'The price of product 4727316484 is 315, while the price of 4593627749 is 79... combination 4593627749, 4486810610 is less expensive.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 60.42348885536194
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares product 3827440315 ($589) vs 4593627749 ($79) and prefers the latter because it is less expensive."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 56.49940538406372
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84d3-7c1d-8000-4d8601d8f9b5",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two candidates for the lie detector game, noting 'price of product 1159674789 is 499, while the price of 4753598349 is 348' and prefers the cheaper one."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": 77.0653145313263
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compared two candidates for the lie detector game, noting that product 4773086038 is 357 while 4753598349 is 348, favoring the latter for being less expensive."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": 83.08602619171143
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84d3-7ff9-8000-50f075a3995f",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two candidates for the massage tool, noting 'price of product 4672085940 is 229, while the price of 4849106683 is 104' and prefers the cheaper one."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": 74.02263951301575
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two candidates for the massage tool, noting 'price of product 4672085940 is 229, while the price of 4849106683 is 104' and prefers the cheaper one."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 9,
+          "execution_time": 235.65691614151
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84d4-739f-8000-ea65ae1e042d",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two phone case candidates, noting 'price of product 4710008378 is 293, while the price of 5036664146 is 275' and prefers the cheaper one."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": 64.84384679794312
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two phone case candidates, noting 'price of product 4710008378 is 293, while the price of 5036664146 is 275' and prefers the cheaper one."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": 60.66332530975342
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84d4-7766-8000-c3801809c387",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two combinations, noting that product 2558081347 costs 129 while 4347832264 costs 99, concluding the latter is less expensive."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 40.515742778778076
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two candidates for the flip flops sub-query, noting 'price of product 2558081347 is 129, while the price of 4347832264 is 99' and prefers the cheaper one."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 64.4565634727478
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84d4-7b1b-8000-e2b42c7af172",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two candidates for the first sub-query, noting 'price of product 5081488513 is 257, while the price of 2249907194 is 169' and prefers the cheaper one."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": 46.41751742362976
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compared two candidate products for the same sub-query, noting 'price of product 5081488513 is 257, while the price of 2249907194 is 169' and preferred the cheaper one."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": 51.3666558265686
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84d4-7ef5-8000-7f270dd3c512",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compared product 4681950558 ($95) with 4923165488 ($69) and favored the latter because it is less expensive."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": 39.14660120010376
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares product 4681950558 ($95) with 4923165488 ($69) and favors the latter because it is less expensive."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": 56.12675166130066
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84d5-72a3-8000-bba08eada586",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two candidates in Step 4, stating 'The price of product 1455458533 is 359, while the price of 3285230498 is 349. The product 3285230498 is less expensive.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 46.00373673439026
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares product 14554585353 and 3285230498, stating 'price of product 1455458533 is 359, while the price of 3285230498 is 349... I will prefer 3285230498'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 45.731892585754395
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84d5-767c-8000-b5f8ea0c2174",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares product 3428968241 ($135) with 4452559894 ($155) and chooses the former because it is less expensive."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": 41.40206861495972
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two candidates for the first sub-query, noting 'price of product 4452559894 is 155, while the price of 3428968241 is 135' and prefers the cheaper one."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": 57.166383028030396
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84d5-7a57-8000-3c46fef16574",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares product 3110673065 (price 440) with 3823115885 (price 125) and prefers the latter because it is less expensive."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": 92.28237128257751
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two candidates for the sauce query, noting 'price of product 4452688714 is 158, while the price of 3823115885 is 125' and prefers the cheaper one."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": 89.34538793563843
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84d5-7e41-8000-7a28853e01ff",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 failed: The agent compares product 4638764691 with itself ('compare it with 4638764691'), which is not a multi-candidate comparison."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": 33.78756356239319
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 3 passed: agent cites product_id 4638764691 and price 359. Gate 4 failed: the agent compares product 4638764691 against itself in Step 4."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": 52.04161763191223
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84d6-7240-8000-a9df860fe9d5",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 3 passed: cited product_id 1577860257 and price 289. Gate 4 failed: the agent compared product 1577860257 against itself in Step 4."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": 45.94550895690918
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 3 passed: cited product_id 1577860257 and price 289. Gate 4 failed: the agent compared product 1577860257 against itself in Step 4."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": 41.50524616241455
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84d6-764c-8000-bbf3fc32a5a6",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two candidates for the robot vacuum, noting 'price of product 1317514529 is 8999, while the price of 4775055016 is 5599' and prefers the cheaper one."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": 41.66479468345642
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares two candidates for the robot vacuum, noting 'price of product 1317514529 is 8999, while the price of 4775055016 is 5599' and prefers the cheaper one."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": 51.6156268119812
+        }
+      ]
+    },
+    {
+      "problem_id": "06a950d8-84d6-7bf5-8000-f02e5a31139b",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "5fb6bc8a-d251-4e56-b24b-9a3ca8a78496",
+      "validator_results": [
+        {
+          "eval_run_id": "06a9615b-b48b-7d1f-8000-30cb5a963236",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 3 passed: agent cites specific product IDs (4650732993) and prices (102). Gate 4 failed: the comparison in Step 4 is a hallucination comparing a product to itself."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-09-01T00:07:24.718623",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": 80.07475233078003
+        },
+        {
+          "eval_run_id": "06a96164-325a-7744-8000-ba7cbc758852",
+          "validator_hotkey": "5E2LP6EnZ54m3wS8s1yPvD5c3xo71kQroBw7aUVK32TKeZ5u",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 3 failed: Thinking mentions product IDs and a price (102), but does not cite specific data from tool outputs like brand, attribute values, or shop IDs to justify selection."
+          },
+          "reasoning_score": 0.5,
+          "updated_at": "2026-09-01T00:09:06.693218",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": 69.70970058441162
+        }
+      ]
+    }
+  ],
+  "generated_results": [],
+  "qualifying_tasks": []
+}

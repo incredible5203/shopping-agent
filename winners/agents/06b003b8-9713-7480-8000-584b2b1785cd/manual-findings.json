@@ -1,0 +1,54 @@
+{
+  "review_type": "Manual static inspection only; code was not executed. Conditional failures have not been attributed to recorded episodes. These findings apply to this exact archived source only.",
+  "findings": [
+    {
+      "title": "Category selection can mistake constant metadata for product type",
+      "evidence": [
+        {
+          "symbol": "WILLOW_E2.birch_key_cat",
+          "line": 2862
+        },
+        {
+          "symbol": "MapleEpisode",
+          "line": 11664
+        }
+      ],
+      "risk": "The active inherited method ranks short string columns with 80% coverage and <=40 distinct values by all-schema enum overlap then low cardinality; zero enum overlap is accepted. A constant currency, stock label or seller can beat a real category. The final MapleEpisode base list has no overriding birch_key_cat.",
+      "improvement": "Use scoped semantic roles, diverse few-product evidence and confidence, retaining unknown-category candidates.",
+      "priority": "high"
+    },
+    {
+      "title": "Active shape parser caches first model failure permanently",
+      "evidence": [
+        {
+          "symbol": "JUNIPER_G3A.umber_shape_read",
+          "line": 8026
+        },
+        {
+          "symbol": "MapleEpisode",
+          "line": 11664
+        }
+      ],
+      "risk": "The effective JUNIPER_G3A override, rather than older WILLOW_E2 method, writes cedar_shapes[tool]=None before inference and returns it on later attempts. Invalid row labeling therefore prevents recovery; fewer than two rows never qualify. Price/stock keys are global first-wins values.",
+      "improvement": "Separate unresolved/retryable failures from learned schemas, retry on contradictory/new data and scope roles by mode and response signature.",
+      "priority": "high"
+    },
+    {
+      "title": "Active cart-review override accepts missing ok and caches before inference",
+      "evidence": [
+        {
+          "symbol": "ZEPHYR_G5A.onyx_check_cart",
+          "line": 9945
+        },
+        {
+          "symbol": "MapleEpisode",
+          "line": 11664
+        }
+      ],
+      "risk": "The effective ZEPHYR_G5A override adds the sorted-ID/version key to thorn_checked before inference; absent response or any parsed JSON without ok:false returns no blocking problem. The key omits quantities. This is a reviewer-level risk, not proof that all checkout guards fail.",
+      "improvement": "Require typed pass/fail/unknown, cache only validated results, and include quantities and evidence revisions in the cache key.",
+      "priority": "high"
+    }
+  ],
+  "source_sha256": "d89807e6e75bb4785a7056d044474768418081b058f8655e964ffe94f436e15c"
+}

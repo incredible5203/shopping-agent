@@ -1,0 +1,381 @@
+{
+  "agent_version_id": "06a784ee-820f-71f8-8000-54bb5dbdb53d",
+  "status": "static_review",
+  "sha256": "49d035c40ff2401e738610964fa0726579992062580871b395a346154cf7601d",
+  "line_count": 11606,
+  "function_definitions": 630,
+  "class_definitions": 92,
+  "entry_line": 11575,
+  "models": {
+    "moonshotai/Kimi-K2.6-TEE": 968,
+    "deepseek-ai/DeepSeek-V3.2-TEE": 968,
+    "deepseek-ai/DeepSeek-V3.1-TEE": 968,
+    "Qwen/Qwen3.5-397B-A17B-TEE": 968,
+    "deepseek-ai/DeepSeek-V3-0324-TEE": 969,
+    "deepseek-ai/DeepSeek-R1-0528-TEE": 969,
+    "Qwen/Qwen3-32B-TEE": 970,
+    "google/gemma-4-31B-turbo-TEE": 970,
+    "deepseek/deepseek-v3.2": 3572,
+    "google/gemma-4-31b-it": 3574,
+    "deepseek/deepseek-chat-v3.1": 3576,
+    "moonshotai/Kimi-K2.5-TEE": 4353,
+    "deepseek/deepseek-chat-v3-0324": 4361,
+    "openai/gpt-oss-120b": 4362,
+    "moonshotai/kimi-k2.5": 4362,
+    "qwen/qwen3-32b": 4362
+  },
+  "routes": {
+    "/search/find_product": 3627,
+    "/search/view_product_information": 3630,
+    "/inference/chat/completions": 3271
+  },
+  "broad_exception_handlers": 229,
+  "simple_broad_exception_fallbacks": 180,
+  "duplicate_function_names": {
+    "terminate": 3,
+    "search": 2,
+    "view": 2,
+    "submit": 4,
+    "finish": 2,
+    "promptfy": 2,
+    "from_json": 4,
+    "to_json": 3,
+    "__convert_from__": 2,
+    "__convert_to__": 2,
+    "get_favor_range": 3,
+    "is_favor_cost": 3,
+    "__hash__": 10,
+    "__eq__": 11,
+    "__init__": 19,
+    "parse_json": 3,
+    "print_json": 3,
+    "get_choice_combs": 3,
+    "extract_number": 3,
+    "safe_div": 3,
+    "trigger_llm": 3,
+    "normalize_str": 3,
+    "promptfy_price": 3,
+    "numerify_price": 3,
+    "stringfy_price": 3,
+    "__merge__": 2,
+    "query": 3,
+    "log": 2,
+    "step": 3,
+    "add_tool_result": 3,
+    "step_on_build": 3,
+    "step_on_shop_plan": 3,
+    "step_on_shop_batch": 3,
+    "step_on_shop_fallback": 3,
+    "step_on_platform": 3,
+    "step_on_select": 3,
+    "step_on_compare": 3,
+    "step_on_submit": 3,
+    "run": 9,
+    "__weigh__": 2,
+    "__select__": 2,
+    "__search__": 2,
+    "__find_and_view__": 2,
+    "__get_alt_str__": 2,
+    "__init_watch__": 2,
+    "__check_watch__": 2,
+    "__proc_shop_batches__": 2,
+    "__get_shop_map__": 2,
+    "__plan_shop__": 2,
+    "__ext_search__": 2,
+    "__get_knapsack_maps__": 2,
+    "__proc_knapsack_map__": 2,
+    "__proc_solmap__": 2,
+    "__find_filtered_combo__": 2,
+    "__solve_knapsack__": 3,
+    "get_dialog": 3,
+    "explain": 2,
+    "update_shop": 2,
+    "update_price": 2,
+    "update_kw": 2,
+    "update_q": 2,
+    "to_prompt": 2,
+    "clone_from": 2,
+    "extract_attr": 2,
+    "normalize": 2,
+    "update_confidence": 2,
+    "update_with_sibling": 2,
+    "ensure_number": 2,
+    "extract_bool": 2,
+    "get_spell_variations": 2,
+    "is_kw_in": 2,
+    "is_valid_attr": 2,
+    "compact_kw": 2,
+    "is_prod_only": 2,
+    "get_vouchered_cost": 2,
+    "active_inference_provider": 2,
+    "default_llm_priorities": 2,
+    "get_llm_priorities": 2,
+    "get_role_llm_priorities": 2,
+    "arm_deadline": 2,
+    "time_left": 2,
+    "out_of_time": 2,
+    "find_products": 2,
+    "view_products": 2,
+    "add": 2,
+    "find": 2,
+    "is_stop_in": 2,
+    "is_stop": 2,
+    "is_frozen": 2,
+    "dump": 2,
+    "print": 2,
+    "label_to_service": 2,
+    "service_to_label": 2,
+    "extract_decompose_response": 2,
+    "extract_select_response": 2,
+    "extract_kw_response": 2,
+    "extract_filter_response": 2,
+    "step_on_search": 2,
+    "step_on_filter": 2,
+    "_build_hint_text": 2,
+    "_estimate_min_items": 2,
+    "_kw_signature": 2,
+    "_kw_core_terms": 2,
+    "_has_type_keyword": 2,
+    "_price_is_valid": 2,
+    "_intent_has_spend_leak": 2,
+    "_keyword_value_is_noisy": 2,
+    "_count_audit_flags": 2,
+    "_validate_query_info": 2,
+    "classify_task": 2,
+    "decompose_query": 2,
+    "build_query_info": 2,
+    "prepare_context": 2,
+    "review_query_info": 2,
+    "_identify_task_type": 2,
+    "_identify_task_type_regex": 2,
+    "_parse_voucher_clause": 2,
+    "_check_review_triggers": 2,
+    "_build_review_prompt": 2,
+    "_apply_review_fixes": 2,
+    "is_nullish": 2,
+    "coerce_float": 2,
+    "coerce_int": 2,
+    "sanitize_price_range": 2,
+    "sanitize_product_id": 2,
+    "sanitize_service_csv": 2,
+    "clamp_listing_price": 2,
+    "parse_comma_prices": 2,
+    "empty_dict_if_null": 2,
+    "empty_list_if_null": 2,
+    "parse_price_bounds": 2,
+    "normalize_price_from_query": 2,
+    "fuzzy_tolerance": 2,
+    "clip_price_band": 2,
+    "widen_price_range": 2,
+    "price_fits_range": 2,
+    "classify_price_boundary": 2,
+    "price_fit_score_adjustment": 2,
+    "voucher_window_status": 2,
+    "extend_top_n_on_tie": 2,
+    "base_temperature": 2,
+    "for_attempt": 2,
+    "for_judge_pass": 2,
+    "model_chain_for_role": 2,
+    "vote_product_id": 2,
+    "merge_model_json_votes": 2,
+    "vote_select_index": 2,
+    "self_consistency_pick": 2,
+    "should_run_self_consistency": 2,
+    "aggregate_batch_scores": 2,
+    "cycle_models_until_json": 2,
+    "find_product_with_fallback": 2,
+    "build_regex_hints": 2,
+    "audit_listing_against_spec": 2,
+    "_solve_knapsack": 2,
+    "__parse_services__": 2,
+    "__parse_keywords__": 2,
+    "__parse_price__": 2,
+    "__get_id__": 2,
+    "__get_cand_vs__": 2,
+    "__dry_run__": 2,
+    "__pre_compute__": 2,
+    "__get_key_bonus__": 2,
+    "__is_valid__": 2
+  },
+  "manual_finding_count": 0,
+  "findings": [
+    {
+      "title": "Literal model choices create an availability dependency",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "moonshotai/Kimi-K2.6-TEE",
+          "line": 968
+        },
+        {
+          "symbol": "deepseek-ai/DeepSeek-V3.2-TEE",
+          "line": 968
+        },
+        {
+          "symbol": "deepseek-ai/DeepSeek-V3.1-TEE",
+          "line": 968
+        },
+        {
+          "symbol": "Qwen/Qwen3.5-397B-A17B-TEE",
+          "line": 968
+        },
+        {
+          "symbol": "deepseek-ai/DeepSeek-V3-0324-TEE",
+          "line": 969
+        },
+        {
+          "symbol": "deepseek-ai/DeepSeek-R1-0528-TEE",
+          "line": 969
+        },
+        {
+          "symbol": "Qwen/Qwen3-32B-TEE",
+          "line": 970
+        },
+        {
+          "symbol": "google/gemma-4-31B-turbo-TEE",
+          "line": 970
+        }
+      ],
+      "risk": "Model names are embedded in the source. Provider renaming, allowlist changes, unavailable structured/tool output, or outage can invalidate the configured route. A name appearing here does not prove it is active or currently unsupported; fallback and provider mapping must be checked along the selected entry path.",
+      "improvement": "Choose only currently permitted models through explicit provider mapping, bound retry time, and exercise an unavailable primary model with an independently working fallback.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Waits compete with the finite episode deadline",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "invoke_registered_sandbox_tool_with_retry",
+          "line": 3220
+        },
+        {
+          "symbol": "call_api",
+          "line": 3429
+        },
+        {
+          "symbol": "search",
+          "line": 1058
+        },
+        {
+          "symbol": "view",
+          "line": 1084
+        },
+        {
+          "symbol": "invoke_registered_sandbox_tool_with_retry",
+          "line": 3232
+        },
+        {
+          "symbol": "call_api",
+          "line": 3441
+        },
+        {
+          "symbol": "find_products",
+          "line": 4547
+        },
+        {
+          "symbol": "view_products",
+          "line": 4568
+        }
+      ],
+      "risk": "The implementation contains explicit sleeping calls. Repeated retries or throttling can spend the remaining wall-clock budget while leaving the environment step counter unchanged. Whether this happens depends on the surrounding timeout/deadline checks, so verify the active wrapper rather than adding up all sleep sites.",
+      "improvement": "Cap every wait and request timeout by the remaining episode time minus a finish reserve; simulate repeated 429/timeouts and check an eventual valid finish.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Broad exception fallbacks can erase the distinction between failure and evidence",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "LP__alt_quiet_probe",
+          "line": 2760
+        },
+        {
+          "symbol": "LP__alt_model_choose",
+          "line": 3290
+        },
+        {
+          "symbol": "LP__enrich_listings",
+          "line": 3478
+        },
+        {
+          "symbol": "V_resolve_engine_cls",
+          "line": 7902
+        },
+        {
+          "symbol": "V_cast_model",
+          "line": 8252
+        },
+        {
+          "symbol": "_bind_harness_tool",
+          "line": 11331
+        },
+        {
+          "symbol": "_bind_harness_tool",
+          "line": 11339
+        },
+        {
+          "symbol": "_combo_route",
+          "line": 11420
+        }
+      ],
+      "risk": "These handlers catch broad failures and include pass or a simple return. This is a concrete review surface for parse, retrieval and model errors being turned into missing data or success-shaped defaults. Some may intentionally be optional telemetry; each must be traced before calling it a functional bug.",
+      "improvement": "Represent unknown, invalid and empty-valid responses separately. Preserve typed errors in the decision ledger, retry transient failures within budget, and test malformed observations before allowing purchase or decline.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Direct service routes bind this version to the historical interface",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "/search/find_product",
+          "line": 3627
+        },
+        {
+          "symbol": "/search/view_product_information",
+          "line": 3630
+        }
+      ],
+      "risk": "The source references shopping/search service endpoints outside the current environment-call route. This can be correct for its original legacy competition, but those paths are not a portable strategy for generated worlds that publish their own tools. Merely containing the route does not establish that the current entry point calls it.",
+      "improvement": "Retain this winner as an era-specific baseline. New development must read policy_view.tools and send only schema-valid actions through the current binding.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Late method replacement complicates the effective strategy",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "QueryPipeline._identify_task_type",
+          "line": 11510
+        },
+        {
+          "symbol": "V_QueryPipeline._identify_task_type",
+          "line": 11551
+        }
+      ],
+      "risk": "The file assigns functions onto named objects after their definition. Earlier versions of a method may no longer control behavior. Reading the first definition can miss changed schema parsing, cart checks or fallback logic, and shared caches may outlive the assumptions under which they were filled.",
+      "improvement": "Resolve the final class hierarchy and all replacement assignments before porting a method. Exercise the effective entry point; consolidate replacements into explicit implementations when developing our miner.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Store adaptation must be tied to the sampled products and its uncertainty",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "LP__alt_quiet_probe",
+          "line": 2754
+        },
+        {
+          "symbol": "LP__alt_probe_product",
+          "line": 3313
+        },
+        {
+          "symbol": "_probe",
+          "line": 3324
+        }
+      ],
+      "risk": "The cited functions expose product/schema/question adaptation surfaces. Function names locate candidate logic, not proof of an explicit domain classifier. Verify which opened products contribute, whether common metadata such as currency is excluded, and whether a homogeneous first page can suppress a rare but mandatory compatibility or safety field.",
+      "improvement": "Collect a small, diverse set of opened products; maintain per-category attribute prevalence with source IDs, an unknown/mixed state and confidence. Re-profile on conflicting evidence. Let the profile prioritize search and questions without overriding explicit shopper requirements.",
+      "review_kind": "automated_static_triage"
+    }
+  ]
+}

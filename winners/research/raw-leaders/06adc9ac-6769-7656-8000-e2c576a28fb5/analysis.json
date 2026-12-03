@@ -1,0 +1,64 @@
+{
+  "agent_version_id": "06adc9ac-6769-7656-8000-e2c576a28fb5",
+  "status": "static_review",
+  "sha256": "edfaf519a745b0a6709a55916d3d6c648343ddd91b0b00a8ab369d57d375c898",
+  "line_count": 1861,
+  "function_definitions": 134,
+  "class_definitions": 23,
+  "entry_line": 1847,
+  "models": {
+    "anthropic/claude-haiku-5.5": 12,
+    "openai/gpt-6-luna": 13,
+    "anthropic/claude-sonnet-5.5": 14
+  },
+  "routes": {
+    "/inference/chat/completions": 560,
+    "/environment/call": 580
+  },
+  "broad_exception_handlers": 2,
+  "simple_broad_exception_fallbacks": 0,
+  "duplicate_function_names": {
+    "__init__": 15,
+    "steps_left": 2,
+    "absorb": 2,
+    "run": 2,
+    "on_dict": 3
+  },
+  "manual_finding_count": 0,
+  "findings": [
+    {
+      "title": "Literal model choices create an availability dependency",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "anthropic/claude-haiku-5.5",
+          "line": 12
+        },
+        {
+          "symbol": "openai/gpt-6-luna",
+          "line": 13
+        },
+        {
+          "symbol": "anthropic/claude-sonnet-5.5",
+          "line": 14
+        }
+      ],
+      "risk": "Model names are embedded in the source. Provider renaming, allowlist changes, unavailable structured/tool output, or outage can invalidate the configured route. A name appearing here does not prove it is active or currently unsupported; fallback and provider mapping must be checked along the selected entry path.",
+      "improvement": "Choose only currently permitted models through explicit provider mapping, bound retry time, and exercise an unavailable primary model with an independently working fallback.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Store adaptation must be tied to the sampled products and its uncertainty",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "plan_questions",
+          "line": 1121
+        }
+      ],
+      "risk": "The cited functions expose product/schema/question adaptation surfaces. Function names locate candidate logic, not proof of an explicit domain classifier. Verify which opened products contribute, whether common metadata such as currency is excluded, and whether a homogeneous first page can suppress a rare but mandatory compatibility or safety field.",
+      "improvement": "Collect a small, diverse set of opened products; maintain per-category attribute prevalence with source IDs, an unknown/mixed state and confidence. Re-profile on conflicting evidence. Let the profile prioritize search and questions without overriding explicit shopper requirements.",
+      "review_kind": "automated_static_triage"
+    }
+  ]
+}

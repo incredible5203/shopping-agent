@@ -1,0 +1,108 @@
+{
+  "agent_version_id": "069cd647-e051-7a2e-8000-6fba7f394157",
+  "status": "static_review",
+  "sha256": "55501f822ffeaeb810d50bd59a0f0e77edece801709a332940088946093a6059",
+  "line_count": 854,
+  "function_definitions": 42,
+  "class_definitions": 0,
+  "entry_line": 818,
+  "models": {},
+  "routes": {
+    "/inference/chat/completions": 518,
+    "/search/find_product": 100,
+    "/search/view_product_information": 179
+  },
+  "broad_exception_handlers": 3,
+  "simple_broad_exception_fallbacks": 0,
+  "duplicate_function_names": {},
+  "manual_finding_count": 3,
+  "findings": [
+    {
+      "title": "Voucher handling never evaluates the actual discount or basket total",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "_handle_voucher_search",
+          "line": 795
+        },
+        {
+          "symbol": "_handle_voucher_search",
+          "line": 807
+        },
+        {
+          "symbol": "_handle_voucher_search",
+          "line": 815
+        }
+      ],
+      "risk": "The voucher path searches items without price filters, picks relevance-weighted candidates with a small cheaper-item preference, and immediately recommends them. It does not evaluate voucher threshold, fixed/percentage discount, cap, eligible subtotal or final basket budget.",
+      "scenario": "Budget 100, minimum spend 150 and fixed discount 20; selected items total 150, so final cost 130 violates the budget. The implemented path has no arithmetic gate to reject it.",
+      "improvement": "Parse voucher rules into a typed record, compute eligible totals and discount exactly, and search or optimize until the complete basket is feasible before recommending.",
+      "review_kind": "manual_static_review"
+    },
+    {
+      "title": "Failed common-shop discovery becomes a cross-seller recommendation",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "_handle_same_shop_search",
+          "line": 777
+        },
+        {
+          "symbol": "_handle_same_shop_search",
+          "line": 783
+        },
+        {
+          "symbol": "_handle_same_shop_search",
+          "line": 792
+        }
+      ],
+      "risk": "If the same-shop tool fails, the fallback independently chooses each requested product and then finalizes without checking seller identity. The fallback can violate the defining Shop requirement and also shop-scoped voucher eligibility.",
+      "scenario": "Only sellerA carries the first item and sellerB carries the second. The join correctly fails, but independent fallback recommends both as a successful completed shop request.",
+      "improvement": "Maintain seller identity as an invariant across fallback. Continue common-shop discovery or report failure instead of replacing the join constraint with independent searches.",
+      "review_kind": "manual_static_review"
+    },
+    {
+      "title": "Additive relevance can select a product with a known hard mismatch",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "_score_product_relevance",
+          "line": 242
+        },
+        {
+          "symbol": "_score_product_relevance",
+          "line": 270
+        },
+        {
+          "symbol": "_select_best_product",
+          "line": 312
+        },
+        {
+          "symbol": "_select_best_product",
+          "line": 322
+        }
+      ],
+      "risk": "The score awards matching query words in titles, facts and variant pools but does not disqualify contradictory required attributes. max(final_score) can choose a verbose, partially matching listing over a concise fully compliant one.",
+      "scenario": "A black item repeats many use-case and brand terms while the shorter red listing meets the mandatory red color. Extra lexical matches can outweigh the one missing color because there is no hard-constraint eligibility stage.",
+      "improvement": "First build a per-requirement proof for a concrete product/SKU, reject explicit contradictions and unresolved mandatory facts, then rank only eligible choices.",
+      "review_kind": "manual_static_review"
+    },
+    {
+      "title": "Direct service routes bind this version to the historical interface",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "/search/find_product",
+          "line": 100
+        },
+        {
+          "symbol": "/search/view_product_information",
+          "line": 179
+        }
+      ],
+      "risk": "The source references shopping/search service endpoints outside the current environment-call route. This can be correct for its original legacy competition, but those paths are not a portable strategy for generated worlds that publish their own tools. Merely containing the route does not establish that the current entry point calls it.",
+      "improvement": "Retain this winner as an era-specific baseline. New development must read policy_view.tools and send only schema-valid actions through the current binding.",
+      "review_kind": "automated_static_triage"
+    }
+  ]
+}

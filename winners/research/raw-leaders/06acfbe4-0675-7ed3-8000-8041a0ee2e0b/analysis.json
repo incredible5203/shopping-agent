@@ -1,0 +1,126 @@
+{
+  "agent_version_id": "06acfbe4-0675-7ed3-8000-8041a0ee2e0b",
+  "status": "static_review",
+  "sha256": "b99e81da51ab6b6bd0df7427db8ddf7edc53b80049c90c892c188d85c02edb88",
+  "line_count": 6489,
+  "function_definitions": 390,
+  "class_definitions": 16,
+  "entry_line": 6476,
+  "models": {
+    "moonshotai/Kimi-K2.6-TEE": 358
+  },
+  "routes": {
+    "/inference/chat/completions": 360,
+    "/environment/call": 362
+  },
+  "broad_exception_handlers": 20,
+  "simple_broad_exception_fallbacks": 6,
+  "duplicate_function_names": {
+    "__init__": 10,
+    "key": 2,
+    "run": 7
+  },
+  "manual_finding_count": 0,
+  "findings": [
+    {
+      "title": "Fixed spending and timing policies need live calibration",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "SPEND_CAP = 0.05",
+          "line": 67
+        }
+      ],
+      "risk": "Static numeric budget/deadline settings can become too restrictive when inference prices, latency, request length or store-call cost changes. Spending limits here are agent policy, not proof of the evaluator's current allowance. A cutoff can strand a mostly solved cart or leave too little time for a required approval and finishing call.",
+      "improvement": "Separate observed remaining steps, time and inference balance. Reserve the actual finishing procedure first and allocate the rest from measured latency and the number of requested items; test slow inference and a multi-step checkout.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Literal model choices create an availability dependency",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "moonshotai/Kimi-K2.6-TEE",
+          "line": 358
+        }
+      ],
+      "risk": "Model names are embedded in the source. Provider renaming, allowlist changes, unavailable structured/tool output, or outage can invalidate the configured route. A name appearing here does not prove it is active or currently unsupported; fallback and provider mapping must be checked along the selected entry path.",
+      "improvement": "Choose only currently permitted models through explicit provider mapping, bound retry time, and exercise an unavailable primary model with an independently working fallback.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Broad exception fallbacks can erase the distinction between failure and evidence",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "extract_args",
+          "line": 422
+        },
+        {
+          "symbol": "guarded",
+          "line": 6402
+        },
+        {
+          "symbol": "norm_list",
+          "line": 409
+        },
+        {
+          "symbol": "extract_args",
+          "line": 446
+        },
+        {
+          "symbol": "_charge",
+          "line": 501
+        },
+        {
+          "symbol": "_absorb",
+          "line": 631
+        }
+      ],
+      "risk": "These handlers catch broad failures and include pass or a simple return. This is a concrete review surface for parse, retrieval and model errors being turned into missing data or success-shaped defaults. Some may intentionally be optional telemetry; each must be traced before calling it a functional bug.",
+      "improvement": "Represent unknown, invalid and empty-valid responses separately. Preserve typed errors in the decision ledger, retry transient failures within budget, and test malformed observations before allowing purchase or decline.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Store adaptation must be tied to the sampled products and its uncertainty",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "use_question",
+          "line": 1740
+        },
+        {
+          "symbol": "reask_question",
+          "line": 1752
+        },
+        {
+          "symbol": "property_question",
+          "line": 1870
+        },
+        {
+          "symbol": "ordinary_question",
+          "line": 1905
+        },
+        {
+          "symbol": "choose_question",
+          "line": 1950
+        },
+        {
+          "symbol": "put_question",
+          "line": 1971
+        },
+        {
+          "symbol": "probe_pick",
+          "line": 5881
+        },
+        {
+          "symbol": "cart_probe",
+          "line": 5887
+        }
+      ],
+      "risk": "The cited functions expose product/schema/question adaptation surfaces. Function names locate candidate logic, not proof of an explicit domain classifier. Verify which opened products contribute, whether common metadata such as currency is excluded, and whether a homogeneous first page can suppress a rare but mandatory compatibility or safety field.",
+      "improvement": "Collect a small, diverse set of opened products; maintain per-category attribute prevalence with source IDs, an unknown/mixed state and confidence. Re-profile on conflicting evidence. Let the profile prioritize search and questions without overriding explicit shopper requirements.",
+      "review_kind": "automated_static_triage"
+    }
+  ]
+}

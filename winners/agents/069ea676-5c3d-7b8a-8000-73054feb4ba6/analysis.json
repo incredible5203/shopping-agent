@@ -1,0 +1,94 @@
+{
+  "agent_version_id": "069ea676-5c3d-7b8a-8000-73054feb4ba6",
+  "status": "static_review",
+  "sha256": "fcd45ae554d3a89a1aad73d3a994e4d1f916df0320b40123d4ff84590b956fdc",
+  "line_count": 3594,
+  "function_definitions": 74,
+  "class_definitions": 5,
+  "entry_line": 3551,
+  "models": {
+    "openai/gpt-oss-120b-TEE": 57,
+    "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE": 61
+  },
+  "routes": {
+    "/search/find_product": 597,
+    "/search/view_product_information": 610,
+    "/inference/chat/completions": 2042
+  },
+  "broad_exception_handlers": 6,
+  "simple_broad_exception_fallbacks": 0,
+  "duplicate_function_names": {
+    "__init__": 4
+  },
+  "manual_finding_count": 0,
+  "findings": [
+    {
+      "title": "Literal model choices create an availability dependency",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "openai/gpt-oss-120b-TEE",
+          "line": 57
+        },
+        {
+          "symbol": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+          "line": 61
+        }
+      ],
+      "risk": "Model names are embedded in the source. Provider renaming, allowlist changes, unavailable structured/tool output, or outage can invalidate the configured route. A name appearing here does not prove it is active or currently unsupported; fallback and provider mapping must be checked along the selected entry path.",
+      "improvement": "Choose only currently permitted models through explicit provider mapping, bound retry time, and exercise an unavailable primary model with an independently working fallback.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Waits compete with the finite episode deadline",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "safe_tool_call",
+          "line": 542
+        },
+        {
+          "symbol": "acquire",
+          "line": 512
+        },
+        {
+          "symbol": "safe_tool_call",
+          "line": 562
+        }
+      ],
+      "risk": "The implementation contains explicit sleeping calls. Repeated retries or throttling can spend the remaining wall-clock budget while leaving the environment step counter unchanged. Whether this happens depends on the surrounding timeout/deadline checks, so verify the active wrapper rather than adding up all sleep sites.",
+      "improvement": "Cap every wait and request timeout by the remaining episode time minus a finish reserve; simulate repeated 429/timeouts and check an eventual valid finish.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Direct service routes bind this version to the historical interface",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "/search/find_product",
+          "line": 597
+        },
+        {
+          "symbol": "/search/view_product_information",
+          "line": 610
+        }
+      ],
+      "risk": "The source references shopping/search service endpoints outside the current environment-call route. This can be correct for its original legacy competition, but those paths are not a portable strategy for generated worlds that publish their own tools. Merely containing the route does not establish that the current entry point calls it.",
+      "improvement": "Retain this winner as an era-specific baseline. New development must read policy_view.tools and send only schema-valid actions through the current binding.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Store adaptation must be tied to the sampled products and its uncertainty",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "probe_max_prices",
+          "line": 2827
+        }
+      ],
+      "risk": "The cited functions expose product/schema/question adaptation surfaces. Function names locate candidate logic, not proof of an explicit domain classifier. Verify which opened products contribute, whether common metadata such as currency is excluded, and whether a homogeneous first page can suppress a rare but mandatory compatibility or safety field.",
+      "improvement": "Collect a small, diverse set of opened products; maintain per-category attribute prevalence with source IDs, an unknown/mixed state and confidence. Re-profile on conflicting evidence. Let the profile prioritize search and questions without overriding explicit shopper requirements.",
+      "review_kind": "automated_static_triage"
+    }
+  ]
+}

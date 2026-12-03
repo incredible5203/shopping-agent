@@ -1,0 +1,103 @@
+{
+  "agent_version_id": "06ace74a-2461-7dcd-8000-6a9059f53774",
+  "status": "static_review",
+  "sha256": "355093875dae19b8d2d41139bfccc7ad4ddf6adfee96b309f8d891331c55b1e3",
+  "line_count": 2364,
+  "function_definitions": 136,
+  "class_definitions": 2,
+  "entry_line": 2362,
+  "models": {
+    "google/gemini-3.8-flash": 8,
+    "moonshotai/kimi-k2.6": 8,
+    "google/gemini-3.5-flash-lite": 9
+  },
+  "routes": {
+    "/environment/call": 346,
+    "/inference/chat/completions": 309
+  },
+  "broad_exception_handlers": 4,
+  "simple_broad_exception_fallbacks": 1,
+  "duplicate_function_names": {
+    "__init__": 2,
+    "run": 3
+  },
+  "manual_finding_count": 0,
+  "findings": [
+    {
+      "title": "Fixed spending and timing policies need live calibration",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "SPEND_CAP = 0.08",
+          "line": 13
+        }
+      ],
+      "risk": "Static numeric budget/deadline settings can become too restrictive when inference prices, latency, request length or store-call cost changes. Spending limits here are agent policy, not proof of the evaluator's current allowance. A cutoff can strand a mostly solved cart or leave too little time for a required approval and finishing call.",
+      "improvement": "Separate observed remaining steps, time and inference balance. Reserve the actual finishing procedure first and allocate the rest from measured latency and the number of requested items; test slow inference and a multi-step checkout.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Literal model choices create an availability dependency",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "google/gemini-3.8-flash",
+          "line": 8
+        },
+        {
+          "symbol": "moonshotai/kimi-k2.6",
+          "line": 8
+        },
+        {
+          "symbol": "google/gemini-3.5-flash-lite",
+          "line": 9
+        }
+      ],
+      "risk": "Model names are embedded in the source. Provider renaming, allowlist changes, unavailable structured/tool output, or outage can invalidate the configured route. A name appearing here does not prove it is active or currently unsupported; fallback and provider mapping must be checked along the selected entry path.",
+      "improvement": "Choose only currently permitted models through explicit provider mapping, bound retry time, and exercise an unavailable primary model with an independently working fallback.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Broad exception fallbacks can erase the distinction between failure and evidence",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "order",
+          "line": 2304
+        }
+      ],
+      "risk": "These handlers catch broad failures and include pass or a simple return. This is a concrete review surface for parse, retrieval and model errors being turned into missing data or success-shaped defaults. Some may intentionally be optional telemetry; each must be traced before calling it a functional bug.",
+      "improvement": "Represent unknown, invalid and empty-valid responses separately. Preserve typed errors in the decision ledger, retry transient failures within budget, and test malformed observations before allowing purchase or decline.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Store adaptation must be tied to the sampled products and its uncertainty",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "probe_calls",
+          "line": 1615
+        },
+        {
+          "symbol": "question",
+          "line": 1648
+        },
+        {
+          "symbol": "purpose_question",
+          "line": 1669
+        },
+        {
+          "symbol": "property_question",
+          "line": 1692
+        },
+        {
+          "symbol": "pending_questions",
+          "line": 1900
+        }
+      ],
+      "risk": "The cited functions expose product/schema/question adaptation surfaces. Function names locate candidate logic, not proof of an explicit domain classifier. Verify which opened products contribute, whether common metadata such as currency is excluded, and whether a homogeneous first page can suppress a rare but mandatory compatibility or safety field.",
+      "improvement": "Collect a small, diverse set of opened products; maintain per-category attribute prevalence with source IDs, an unknown/mixed state and confidence. Re-profile on conflicting evidence. Let the profile prioritize search and questions without overriding explicit shopper requirements.",
+      "review_kind": "automated_static_triage"
+    }
+  ]
+}

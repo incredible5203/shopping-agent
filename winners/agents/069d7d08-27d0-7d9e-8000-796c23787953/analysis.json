@@ -1,0 +1,86 @@
+{
+  "agent_version_id": "069d7d08-27d0-7d9e-8000-796c23787953",
+  "status": "static_review",
+  "sha256": "ae535bdd3121940abc27a70454c8cdf8fc40af76fd53dd1886488366f9d74542",
+  "line_count": 2041,
+  "function_definitions": 60,
+  "class_definitions": 0,
+  "entry_line": 2011,
+  "models": {
+    "deepseek-ai/DeepSeek-V3.1-Terminus-TEE": 52,
+    "deepseek-ai/DeepSeek-V3.1-TEE": 53,
+    "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE": 55
+  },
+  "routes": {
+    "/search/find_product": 470,
+    "/inference/chat/completions": 1463,
+    "/search/view_product_information": 919
+  },
+  "broad_exception_handlers": 5,
+  "simple_broad_exception_fallbacks": 0,
+  "duplicate_function_names": {
+    "_final_score": 2
+  },
+  "manual_finding_count": 0,
+  "findings": [
+    {
+      "title": "Literal model choices create an availability dependency",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "deepseek-ai/DeepSeek-V3.1-Terminus-TEE",
+          "line": 52
+        },
+        {
+          "symbol": "deepseek-ai/DeepSeek-V3.1-TEE",
+          "line": 53
+        },
+        {
+          "symbol": "Qwen/Qwen3-235B-A22B-Instruct-2507-TEE",
+          "line": 55
+        }
+      ],
+      "risk": "Model names are embedded in the source. Provider renaming, allowlist changes, unavailable structured/tool output, or outage can invalidate the configured route. A name appearing here does not prove it is active or currently unsupported; fallback and provider mapping must be checked along the selected entry path.",
+      "improvement": "Choose only currently permitted models through explicit provider mapping, bound retry time, and exercise an unavailable primary model with an independently working fallback.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Waits compete with the finite episode deadline",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "_wait_for_oro_request_slot",
+          "line": 408
+        },
+        {
+          "symbol": "safe_tool_call",
+          "line": 422
+        },
+        {
+          "symbol": "safe_tool_call",
+          "line": 440
+        }
+      ],
+      "risk": "The implementation contains explicit sleeping calls. Repeated retries or throttling can spend the remaining wall-clock budget while leaving the environment step counter unchanged. Whether this happens depends on the surrounding timeout/deadline checks, so verify the active wrapper rather than adding up all sleep sites.",
+      "improvement": "Cap every wait and request timeout by the remaining episode time minus a finish reserve; simulate repeated 429/timeouts and check an eventual valid finish.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Direct service routes bind this version to the historical interface",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "/search/find_product",
+          "line": 470
+        },
+        {
+          "symbol": "/search/view_product_information",
+          "line": 919
+        }
+      ],
+      "risk": "The source references shopping/search service endpoints outside the current environment-call route. This can be correct for its original legacy competition, but those paths are not a portable strategy for generated worlds that publish their own tools. Merely containing the route does not establish that the current entry point calls it.",
+      "improvement": "Retain this winner as an era-specific baseline. New development must read policy_view.tools and send only schema-valid actions through the current binding.",
+      "review_kind": "automated_static_triage"
+    }
+  ]
+}

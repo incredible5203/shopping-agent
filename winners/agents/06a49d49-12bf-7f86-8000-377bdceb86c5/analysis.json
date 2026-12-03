@@ -1,0 +1,257 @@
+{
+  "agent_version_id": "06a49d49-12bf-7f86-8000-377bdceb86c5",
+  "status": "static_review",
+  "sha256": "4011d839603484aa010c81a2d594effc0ce5fda809754d306fa85eb272a10d4d",
+  "line_count": 6954,
+  "function_definitions": 296,
+  "class_definitions": 48,
+  "entry_line": 6918,
+  "models": {
+    "Qwen/Qwen3.5-397B-A17B-TEE": 1051,
+    "deepseek-ai/DeepSeek-V3.2-TEE": 1053,
+    "deepseek-ai/DeepSeek-V3.1-TEE": 1053,
+    "deepseek-ai/DeepSeek-V3-0324-TEE": 1053,
+    "deepseek-ai/DeepSeek-R1-0528-TEE": 1053,
+    "google/gemma-4-31B-turbo-TEE": 1054,
+    "Qwen/Qwen3-32B-TEE": 1054,
+    "deepseek/deepseek-v3.2": 1057,
+    "deepseek/deepseek-chat-v3.1": 1057,
+    "deepseek/deepseek-chat-v3-0324": 1057,
+    "google/gemma-4-31b-it": 1058,
+    "openai/gpt-oss-120b": 1058,
+    "moonshotai/kimi-k2.5": 1058,
+    "qwen/qwen3-32b": 1058
+  },
+  "routes": {
+    "/search/find_product": 30,
+    "/search/view_product_information": 36,
+    "/inference/chat/completions": 1125
+  },
+  "broad_exception_handlers": 22,
+  "simple_broad_exception_fallbacks": 3,
+  "duplicate_function_names": {
+    "terminate": 3,
+    "label_to_service": 2,
+    "service_to_label": 2,
+    "extract_decompose_response": 2,
+    "extract_select_response": 2,
+    "extract_kw_response": 2,
+    "extract_filter_response": 2,
+    "explain": 2,
+    "from_json": 2,
+    "to_json": 2,
+    "__convert_from__": 2,
+    "__convert_to__": 2,
+    "__hash__": 6,
+    "__eq__": 6,
+    "update_shop": 2,
+    "update_price": 2,
+    "update_kw": 2,
+    "update_q": 2,
+    "to_prompt": 2,
+    "clone_from": 2,
+    "extract_attr": 2,
+    "normalize": 2,
+    "update_confidence": 2,
+    "update_with_sibling": 2,
+    "extract_number": 2,
+    "ensure_number": 2,
+    "extract_bool": 2,
+    "print_json": 2,
+    "normalize_str": 2,
+    "get_choice_combs": 2,
+    "parse_json": 2,
+    "trigger_llm": 2,
+    "find_products": 2,
+    "view_products": 2,
+    "submit": 2,
+    "get_llm_priorities": 2,
+    "get_spell_variations": 2,
+    "is_kw_in": 2,
+    "is_valid_attr": 2,
+    "compact_kw": 2,
+    "get_vouchered_cost": 2,
+    "get_favor_range": 2,
+    "is_prod_only": 2,
+    "promptfy_price": 2,
+    "numerify_price": 2,
+    "stringfy_price": 2,
+    "__init__": 10,
+    "add": 2,
+    "find": 2,
+    "is_stop_in": 2,
+    "is_stop": 2,
+    "is_frozen": 2,
+    "dump": 2,
+    "print": 2,
+    "step": 2,
+    "add_tool_result": 2,
+    "step_on_build": 2,
+    "step_on_search": 2,
+    "step_on_shop_plan": 2,
+    "step_on_shop_batch": 2,
+    "step_on_shop_fallback": 2,
+    "step_on_platform": 2,
+    "step_on_select": 2,
+    "step_on_compare": 2,
+    "step_on_submit": 2,
+    "run": 7,
+    "__search__": 2,
+    "__weigh__": 2,
+    "__select__": 2,
+    "__filter__": 2,
+    "__find_and_view__": 2,
+    "__basic_check__": 2,
+    "__weigh_product__": 2,
+    "__check_with_pool__": 2,
+    "__get_kw_var__": 2,
+    "__get_sos__": 2,
+    "__get_prod_str__": 2,
+    "__prune_by_score__": 2,
+    "__create_filter_prompt__": 2,
+    "__get_alt_str__": 2,
+    "__init_watch__": 2,
+    "__check_watch__": 2,
+    "__ext_search__": 2,
+    "__solve_knapsack__": 3,
+    "get_dialog": 2,
+    "__a_classify__": 2,
+    "__a_decompose__": 2,
+    "__a_build__": 3,
+    "__a_review__": 3,
+    "__identify_challenge__": 2,
+    "__parse_voucher__": 2,
+    "__check_review_needed__": 2,
+    "__create_review_prompt__": 2,
+    "__fix_by_llm_review__": 2,
+    "__a_finalize__": 2,
+    "__parse_services__": 2,
+    "__parse_keywords__": 2,
+    "__parse_price__": 2,
+    "__get_cand_vs__": 2,
+    "__dry_run__": 2,
+    "__pre_compute__": 2,
+    "__get_key_bonus__": 2,
+    "__is_valid__": 2,
+    "__get_id__": 2
+  },
+  "manual_finding_count": 0,
+  "findings": [
+    {
+      "title": "Literal model choices create an availability dependency",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "Qwen/Qwen3.5-397B-A17B-TEE",
+          "line": 1051
+        },
+        {
+          "symbol": "deepseek-ai/DeepSeek-V3.2-TEE",
+          "line": 1053
+        },
+        {
+          "symbol": "deepseek-ai/DeepSeek-V3.1-TEE",
+          "line": 1053
+        },
+        {
+          "symbol": "deepseek-ai/DeepSeek-V3-0324-TEE",
+          "line": 1053
+        },
+        {
+          "symbol": "deepseek-ai/DeepSeek-R1-0528-TEE",
+          "line": 1053
+        },
+        {
+          "symbol": "google/gemma-4-31B-turbo-TEE",
+          "line": 1054
+        },
+        {
+          "symbol": "Qwen/Qwen3-32B-TEE",
+          "line": 1054
+        },
+        {
+          "symbol": "deepseek/deepseek-v3.2",
+          "line": 1057
+        }
+      ],
+      "risk": "Model names are embedded in the source. Provider renaming, allowlist changes, unavailable structured/tool output, or outage can invalidate the configured route. A name appearing here does not prove it is active or currently unsupported; fallback and provider mapping must be checked along the selected entry path.",
+      "improvement": "Choose only currently permitted models through explicit provider mapping, bound retry time, and exercise an unavailable primary model with an independently working fallback.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Waits compete with the finite episode deadline",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "T__respect_tool_gap",
+          "line": 3653
+        },
+        {
+          "symbol": "acquire",
+          "line": 3701
+        },
+        {
+          "symbol": "find_products",
+          "line": 1221
+        },
+        {
+          "symbol": "view_products",
+          "line": 1250
+        },
+        {
+          "symbol": "find_products",
+          "line": 4942
+        },
+        {
+          "symbol": "view_products",
+          "line": 4968
+        },
+        {
+          "symbol": "trigger_llm",
+          "line": 1133
+        }
+      ],
+      "risk": "The implementation contains explicit sleeping calls. Repeated retries or throttling can spend the remaining wall-clock budget while leaving the environment step counter unchanged. Whether this happens depends on the surrounding timeout/deadline checks, so verify the active wrapper rather than adding up all sleep sites.",
+      "improvement": "Cap every wait and request timeout by the remaining episode time minus a finish reserve; simulate repeated 429/timeouts and check an eventual valid finish.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Broad exception fallbacks can erase the distinction between failure and evidence",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "T__log_pipeline_event",
+          "line": 3647
+        },
+        {
+          "symbol": "promptfy_price",
+          "line": 1498
+        },
+        {
+          "symbol": "promptfy_price",
+          "line": 5243
+        }
+      ],
+      "risk": "These handlers catch broad failures and include pass or a simple return. This is a concrete review surface for parse, retrieval and model errors being turned into missing data or success-shaped defaults. Some may intentionally be optional telemetry; each must be traced before calling it a functional bug.",
+      "improvement": "Represent unknown, invalid and empty-valid responses separately. Preserve typed errors in the decision ledger, retry transient failures within budget, and test malformed observations before allowing purchase or decline.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Direct service routes bind this version to the historical interface",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "/search/find_product",
+          "line": 30
+        },
+        {
+          "symbol": "/search/view_product_information",
+          "line": 36
+        }
+      ],
+      "risk": "The source references shopping/search service endpoints outside the current environment-call route. This can be correct for its original legacy competition, but those paths are not a portable strategy for generated worlds that publish their own tools. Merely containing the route does not establish that the current entry point calls it.",
+      "improvement": "Retain this winner as an era-specific baseline. New development must read policy_view.tools and send only schema-valid actions through the current binding.",
+      "review_kind": "automated_static_triage"
+    }
+  ]
+}

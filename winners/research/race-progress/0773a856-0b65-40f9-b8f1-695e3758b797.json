@@ -1,0 +1,1145 @@
+{
+  "agent_version_id": "069de80c-b656-7fad-8000-6a4972751f6b",
+  "suite_id": 3,
+  "problems": [
+    {
+      "problem_id": "069dd149-19ee-7fbe-8000-e6caeb057d72",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "0773a856-0b65-40f9-b8f1-695e3758b797",
+      "validator_results": [
+        {
+          "eval_run_id": "069dfeeb-ddea-76d8-8000-b5bd56364d2c",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent explicitly references specific product attributes (color_family=black, price=470.0) from tool results, verifies they meet the user's price and color requirements, and explains the recommendation with clear reasoning."
+          },
+          "reasoning_score": 1.0,
+          "updated_at": "2026-04-15T20:06:59.734472",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069dfee2-a37e-79ac-8000-7f138dfba030",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates strong reasoning by explicitly analyzing product attributes (color_family: 'black'), verifying price thresholds (470 > 424), and justifying the recommendation based on both criteria. It references specific product IDs and attributes from tool results to align with the user's query requirements."
+          },
+          "reasoning_score": 0.95,
+          "updated_at": "2026-04-15T20:08:19.545656",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-19f1-7ae6-8000-da74e8c3995d",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "0773a856-0b65-40f9-b8f1-695e3758b797",
+      "validator_results": [
+        {
+          "eval_run_id": "069dfeeb-ddea-76d8-8000-b5bd56364d2c",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates clear reasoning by analyzing product attributes and prices from tool results, comparing multiple options, and selecting a product based on both price and specialty criteria. It references specific product IDs, attributes, and justifies the recommendation with factors like LazMall status and additional features, showing meaningful analysis beyond pattern matching."
+          },
+          "reasoning_score": 0.8,
+          "updated_at": "2026-04-15T20:06:59.734472",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069dfee2-a37e-79ac-8000-7f138dfba030",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates strong reasoning by analyzing product attributes (e.g., 'specialty' in paint_adhesive_glue), comparing multiple products based on price (198 PHP > 26 PHP), and validating matches with check_product_match. It explicitly explains why product 4372745126 is the best choice, referencing specific attributes and services."
+          },
+          "reasoning_score": 0.95,
+          "updated_at": "2026-04-15T20:08:19.545656",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-19f6-7271-8000-7ee92c0adc80",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "0773a856-0b65-40f9-b8f1-695e3758b797",
+      "validator_results": [
+        {
+          "eval_run_id": "069dfeeb-ddea-76d8-8000-b5bd56364d2c",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates clear reasoning by analyzing product attributes, descriptions, and relevance to the user's axle/tire maintenance needs. It filters out irrelevant products, evaluates specific features like hex axle compatibility, and justifies its final recommendation despite a tool-matching discrepancy. This shows LLM-like inference rather than rigid pattern matching."
+          },
+          "reasoning_score": 0.8,
+          "updated_at": "2026-04-15T20:06:59.734472",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069dfee2-a37e-79ac-8000-7f138dfba030",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates strong reasoning by analyzing product attributes, comparing multiple options, and explicitly justifying the recommendation based on specific features like tool sizes, material quality, and compatibility with motorcycle maintenance tasks. It references detailed data from tool results and explains why the chosen product meets the user's requirements."
+          },
+          "reasoning_score": 0.95,
+          "updated_at": "2026-04-15T20:08:19.545656",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1ad5-7277-8000-9c9fa770ceb2",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "0773a856-0b65-40f9-b8f1-695e3758b797",
+      "validator_results": [
+        {
+          "eval_run_id": "069dfeeb-ddea-76d8-8000-b5bd56364d2c",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates strong reasoning by analyzing product attributes, price, and relevance to the query. It explicitly references specific product IDs, confirms the price range, and justifies why the selected product (4941086819) matches the 'flywheel pulley kit' requirement despite being an assortment kit, showing comparative analysis and functional intent alignment."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-04-15T20:06:59.734472",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069dfee2-a37e-79ac-8000-7f138dfba030",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "TIMED_OUT",
+          "score": 0.0,
+          "score_components": null,
+          "reasoning_score": null,
+          "updated_at": "2026-04-15T20:08:16.352993",
+          "inference_failure_count": null,
+          "inference_total": null,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1ad6-7b34-8000-02f5a8fbed55",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "0773a856-0b65-40f9-b8f1-695e3758b797",
+      "validator_results": [
+        {
+          "eval_run_id": "069dfeeb-ddea-76d8-8000-b5bd56364d2c",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates strong reasoning by explicitly analyzing product attributes (brand, material, lid feature) and price from tool results. It verifies that product_id 3378159354 meets all criteria (b.box, plastic, with lid, >300 pesos) before recommending it, showing clear LLM-based inference rather than pattern matching."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-04-15T20:06:59.734472",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069dfee2-a37e-79ac-8000-7f138dfba030",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates strong reasoning by analyzing tool results to verify product attributes (brand, material, lid presence) and price against the user's criteria. It explicitly references specific product data (ID 3378159354) and explains why it meets the requirements, showing clear LLM-based inference rather than pattern matching."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-04-15T20:08:19.545656",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1adc-7ec7-8000-d060111e3912",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "0773a856-0b65-40f9-b8f1-695e3758b797",
+      "validator_results": [
+        {
+          "eval_run_id": "069dfeeb-ddea-76d8-8000-b5bd56364d2c",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates strong reasoning by analyzing product attributes (spray type, 1-bottle availability, price range) from tool results, explicitly comparing options, and selecting the only product that meets all criteria. It references specific product IDs and validates against requirements."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-04-15T20:06:59.734472",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069dfee2-a37e-79ac-8000-7f138dfba030",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates strong reasoning by analyzing product attributes, price, and availability against the user's requirements. It explicitly compares options, verifies that product 5007389394 meets all criteria (spray type, 1-bottle option, price within range), and explains why it is the best match."
+          },
+          "reasoning_score": 0.95,
+          "updated_at": "2026-04-15T20:08:19.545656",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1ae5-7ba4-8000-9e02c37ec017",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "0773a856-0b65-40f9-b8f1-695e3758b797",
+      "validator_results": [
+        {
+          "eval_run_id": "069dfeeb-ddea-76d8-8000-b5bd56364d2c",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates strong reasoning by analyzing product attributes against the user's requirements (oil-free ingredients, full coverage, price range), comparing multiple options, and explicitly justifying the recommendation based on specific product details like 'oil-free' labeling and coverage level."
+          },
+          "reasoning_score": 0.95,
+          "updated_at": "2026-04-15T20:06:59.734472",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069dfee2-a37e-79ac-8000-7f138dfba030",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates strong reasoning by analyzing specific product attributes from tool results (e.g., product IDs 2624032999, 4422687106) against the user's criteria (oil-free, full coverage, price range). It explicitly verifies matches using the check_product_match tool and explains why the selected product meets all requirements, including brand reputation and attribute alignment."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-04-15T20:08:19.545656",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1afc-7149-8000-4297d60b8c69",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "0773a856-0b65-40f9-b8f1-695e3758b797",
+      "validator_results": [
+        {
+          "eval_run_id": "069dfeeb-ddea-76d8-8000-b5bd56364d2c",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates strong reasoning by analyzing tool results, comparing options, and justifying trade-offs between imperfect matches. It adjusts search parameters based on verification failures and explains why it chose the first product set over the second despite flaws, showing clear LLM-based inference rather than rigid pattern matching."
+          },
+          "reasoning_score": 0.85,
+          "updated_at": "2026-04-15T20:06:59.734472",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069dfee2-a37e-79ac-8000-7f138dfba030",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates clear reasoning by analyzing tool results against user requirements, identifying mismatches (e.g., greeting card vs. garland), and adjusting search parameters. It evaluates multiple iterations and explains trade-offs when no perfect match exists, showing adaptive LLM-like inference rather than rigid pattern matching."
+          },
+          "reasoning_score": 0.8,
+          "updated_at": "2026-04-15T20:08:19.545656",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1afc-7892-8000-cd8f56be970b",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "0773a856-0b65-40f9-b8f1-695e3758b797",
+      "validator_results": [
+        {
+          "eval_run_id": "069dfeeb-ddea-76d8-8000-b5bd56364d2c",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent analyzes tool results to verify product types, color family, price thresholds, and COD availability. It explicitly checks if both products meet the user's criteria, showing reasoning about product attributes and constraints, though it incorrectly states the first product's price (240.31 PHP) exceeds 817 PHP."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-04-15T20:06:59.734472",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069dfee2-a37e-79ac-8000-7f138dfba030",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent analyzes tool results to verify product attributes against the query requirements, such as matching 'Green' to the aquamarine color family and confirming COD availability. It references specific product details from the tool output, indicating genuine reasoning, though there's a minor error in price validation (240.31 PHP is below 817 PHP)."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-04-15T20:08:19.545656",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1afe-73a0-8000-a43b2434ed6e",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "0773a856-0b65-40f9-b8f1-695e3758b797",
+      "validator_results": [
+        {
+          "eval_run_id": "069dfeeb-ddea-76d8-8000-b5bd56364d2c",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent analyzes tool results to verify product matches against user requirements, acknowledging a potential size mismatch but justifying the recommendation based on partial alignment. It references specific product attributes and makes a reasoned decision to proceed despite imperfections, showing basic LLM-based reasoning."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-04-15T20:06:59.734472",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069dfee2-a37e-79ac-8000-7f138dfba030",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent analyzes tool results to verify product attributes against query requirements, making judgments about partial matches (e.g., Subaru-specific sunshade for generic request) and service criteria (LazMall, free shipping). While some assumptions are made, the agent demonstrates reasoning by cross-checking product details with user constraints."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-04-15T20:08:19.545656",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1aff-7b86-8000-c257835e4d77",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "0773a856-0b65-40f9-b8f1-695e3758b797",
+      "validator_results": [
+        {
+          "eval_run_id": "069dfeeb-ddea-76d8-8000-b5bd56364d2c",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates clear reasoning by analyzing tool results, identifying mismatches in product attributes (material, color), and adjusting search queries accordingly. It evaluates multiple iterations, explains partial matches, and makes a recommendation based on available options while adhering to the user's constraints."
+          },
+          "reasoning_score": 0.8,
+          "updated_at": "2026-04-15T20:06:59.734472",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069dfee2-a37e-79ac-8000-7f138dfba030",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates clear reasoning by analyzing tool results, verifying product attributes against query requirements (material, price, color), and adjusting search parameters when mismatches occur. It explains tradeoffs (e.g., color flexibility) and justifies recommendations based on partial matches, showing iterative LLM-based decision-making rather than rigid pattern matching."
+          },
+          "reasoning_score": 0.85,
+          "updated_at": "2026-04-15T20:08:19.545656",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b01-71d2-8000-2dc3b90e8a63",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "0773a856-0b65-40f9-b8f1-695e3758b797",
+      "validator_results": [
+        {
+          "eval_run_id": "069dfeeb-ddea-76d8-8000-b5bd56364d2c",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates clear reasoning by analyzing tool results against user requirements, inferring attributes like 'bandana = floral design', and verifying shop perks. It evaluates each product's match quality with specific criteria (color, material, size) and explains its judgments, though some assumptions (e.g., unconfirmed colors) remain."
+          },
+          "reasoning_score": 0.85,
+          "updated_at": "2026-04-15T20:06:59.734472",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069dfee2-a37e-79ac-8000-7f138dfba030",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates reasoning by analyzing product titles to infer attributes (e.g., 'bandana' implies floral design) and verifying shop consistency and price/service filters. It connects query requirements to product details, though some attributes like release year (2020) aren't explicitly checked."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-04-15T20:08:19.545656",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b01-7931-8000-6d1e47f0d070",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "0773a856-0b65-40f9-b8f1-695e3758b797",
+      "validator_results": [
+        {
+          "eval_run_id": "069dfeeb-ddea-76d8-8000-b5bd56364d2c",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates clear reasoning by analyzing tool results against user requirements. It verifies each product's attributes (price, COD support) and acknowledges partial matches (e.g., e-bike brake pads as closest available option). The thinking references specific product IDs and evaluates whether each item meets the criteria, showing LLM-based analysis rather than rigid pattern matching."
+          },
+          "reasoning_score": 0.8,
+          "updated_at": "2026-04-15T20:06:59.734472",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069dfee2-a37e-79ac-8000-7f138dfba030",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent shows reasoning by analyzing tool results against user requirements, adjusting queries when mismatches occur, and justifying product recommendations based on criteria like price ranges, COD support, and product type. It iteratively refines its approach rather than following a rigid template."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-04-15T20:08:19.545656",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b02-7170-8000-dc62e420fa86",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "0773a856-0b65-40f9-b8f1-695e3758b797",
+      "validator_results": [
+        {
+          "eval_run_id": "069dfeeb-ddea-76d8-8000-b5bd56364d2c",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates clear reasoning by analyzing tool results against user requirements, verifying price ranges, brand attributes, and service options. It explains partial matches and adapts queries to improve results, showing LLM-based inference rather than rigid pattern matching."
+          },
+          "reasoning_score": 0.8,
+          "updated_at": "2026-04-15T20:06:59.734472",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069dfee2-a37e-79ac-8000-7f138dfba030",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates strong reasoning by analyzing tool results, verifying product attributes against requirements, and making trade-offs (e.g., accepting unspecified color for wrist rest when COD is available). It explicitly references product IDs, prices, and attributes in its decision-making process."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-04-15T20:08:19.545656",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b03-7814-8000-c7d5ccf42eaa",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "0773a856-0b65-40f9-b8f1-695e3758b797",
+      "validator_results": [
+        {
+          "eval_run_id": "069dfeeb-ddea-76d8-8000-b5bd56364d2c",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates strong reasoning by verifying each product's title and attributes against the user's specific requirements (e.g., confirming 'no brand' for cholla wood, checking price ranges, and validating services like LazFlash). It explicitly references product details from the tool response to justify matches, showing deliberate analysis rather than pattern matching."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-04-15T20:06:59.734472",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069dfee2-a37e-79ac-8000-7f138dfba030",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates strong reasoning by verifying each product against specific user requirements (e.g., confirming 'organic cones', '40g shrimp food', 'LazFlash deals'), referencing product titles and attributes from tool results, and explicitly explaining why each item matches the criteria. It also handles nuanced constraints like 'no brand' and service requirements."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-04-15T20:08:19.545656",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b09-70fc-8000-095f7b77340a",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "0773a856-0b65-40f9-b8f1-695e3758b797",
+      "validator_results": [
+        {
+          "eval_run_id": "069dfeeb-ddea-76d8-8000-b5bd56364d2c",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent shows clear reasoning by analyzing tool results, adjusting queries based on mismatches (e.g., simplifying 'animal print' after finding 'sunflowers'), and explaining compromises in product matches. It evaluates attributes against requirements and adapts its approach, demonstrating LLM-like inference rather than rigid pattern matching."
+          },
+          "reasoning_score": 0.8,
+          "updated_at": "2026-04-15T20:06:59.734472",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069dfee2-a37e-79ac-8000-7f138dfba030",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates clear reasoning by analyzing tool results against user requirements, identifying mismatches (e.g., animal print vs. sunflower pattern), and adjusting queries to improve matches. It evaluates product attributes and makes trade-offs when perfect matches aren't found, showing LLM-like inference rather than rigid pattern matching."
+          },
+          "reasoning_score": 0.8,
+          "updated_at": "2026-04-15T20:08:19.545656",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b0b-744e-8000-98ca86d66752",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "0773a856-0b65-40f9-b8f1-695e3758b797",
+      "validator_results": [
+        {
+          "eval_run_id": "069dfeeb-ddea-76d8-8000-b5bd56364d2c",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates genuine reasoning by analyzing tool results, adjusting search queries based on mismatches, and explicitly referencing query requirements (brands, product types, pricing). It iteratively refines its approach across multiple steps, showing LLM-like inference rather than rigid pattern matching."
+          },
+          "reasoning_score": 0.8,
+          "updated_at": "2026-04-15T20:06:59.734472",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069dfee2-a37e-79ac-8000-7f138dfba030",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates clear reasoning by analyzing tool results, identifying mismatches between requested product attributes and returned items, and adjusting queries accordingly. It references specific requirements (brands, product types, pricing) and explains its decision to retry with simplified queries before recommending the best available match when perfect matches weren't found."
+          },
+          "reasoning_score": 0.8,
+          "updated_at": "2026-04-15T20:08:19.545656",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b0e-7906-8000-e015a5ad90e0",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "0773a856-0b65-40f9-b8f1-695e3758b797",
+      "validator_results": [
+        {
+          "eval_run_id": "069dfeeb-ddea-76d8-8000-b5bd56364d2c",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates strong reasoning by analyzing tool results, adjusting queries based on mismatches, and explicitly explaining tradeoffs (e.g., omitting unconfirmed attributes like color). It verifies product requirements across multiple iterations and justifies final recommendations despite incomplete data."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-04-15T20:06:59.734472",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069dfee2-a37e-79ac-8000-7f138dfba030",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent analyzes tool results, verifies product attributes against price ranges and requirements, and explains partial matches (e.g., unconfirmed colors). It uses LLM reasoning to justify recommendations despite incomplete data."
+          },
+          "reasoning_score": 0.8,
+          "updated_at": "2026-04-15T20:08:19.545656",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b11-7907-8000-0a2a7376452d",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "0773a856-0b65-40f9-b8f1-695e3758b797",
+      "validator_results": [
+        {
+          "eval_run_id": "069dfeeb-ddea-76d8-8000-b5bd56364d2c",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates strong reasoning by analyzing product titles against user specifications, identifying mismatches (e.g., band saw blade for food vs. tile), and adjusting queries to improve matches. It explains trade-offs in the final recommendation, showing LLM-like inference rather than rigid pattern matching."
+          },
+          "reasoning_score": 0.8,
+          "updated_at": "2026-04-15T20:06:59.734472",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069dfee2-a37e-79ac-8000-7f138dfba030",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates strong reasoning by analyzing tool results, verifying product specifications against requirements (e.g., noting the band saw blade's mismatch for tile cutting), and explaining trade-offs in the final recommendation. It adapts queries, evaluates mismatches, and justifies its decision to proceed despite imperfections."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-04-15T20:08:19.545656",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b14-7cab-8000-06e8f64f7fd7",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "0773a856-0b65-40f9-b8f1-695e3758b797",
+      "validator_results": [
+        {
+          "eval_run_id": "069dfeeb-ddea-76d8-8000-b5bd56364d2c",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates strong reasoning by analyzing tool results, identifying that duplicate product IDs indicate invalid matches, and adapting queries to address the problem. It explains why results are insufficient and makes a final recommendation based on constraints, showing clear LLM-like inference and problem-solving."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-04-15T20:06:59.734472",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069dfee2-a37e-79ac-8000-7f138dfba030",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates strong reasoning by analyzing tool results, identifying mismatches (e.g., color/binding type), adjusting queries based on feedback, and explicitly justifying recommendations. It references specific product IDs and attributes while explaining partial matches and decision rationale."
+          },
+          "reasoning_score": 0.95,
+          "updated_at": "2026-04-15T20:08:19.545656",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b1a-7c14-8000-b003e6a0d37a",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "0773a856-0b65-40f9-b8f1-695e3758b797",
+      "validator_results": [
+        {
+          "eval_run_id": "069dfeeb-ddea-76d8-8000-b5bd56364d2c",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates some reasoning by analyzing tool results against query requirements (price, services, product types) and acknowledging partial matches (e.g., unconfirmed avocado color). It uses LLM inference to verify criteria rather than rigid pattern matching, though its analysis remains somewhat superficial."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-04-15T20:06:59.734472",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069dfee2-a37e-79ac-8000-7f138dfba030",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent references query requirements (product types, price ranges, services) and analyzes tool results to verify product matches. It acknowledges color ambiguity in titles but proceeds based on confirmed attributes like product type, price, and LazMall benefits, showing basic reasoning about tradeoffs."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-04-15T20:08:19.545656",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b1f-7e68-8000-7f10c7936ace",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "0773a856-0b65-40f9-b8f1-695e3758b797",
+      "validator_results": [
+        {
+          "eval_run_id": "069dfeeb-ddea-76d8-8000-b5bd56364d2c",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates strong reasoning by analyzing tool results, verifying product titles against query requirements, and explicitly explaining partial matches (e.g., 50-piece vs. 100-piece crimp sleeves). It references specific product IDs, prices, and attributes while justifying its recommendation based on available data."
+          },
+          "reasoning_score": 0.95,
+          "updated_at": "2026-04-15T20:06:59.734472",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069dfee2-a37e-79ac-8000-7f138dfba030",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent analyzes tool results to verify product matches, checks price ranges, and justifies a quantity discrepancy in the crimp sleeves. It uses LLM reasoning to evaluate product suitability rather than relying purely on pattern matching."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-04-15T20:08:19.545656",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b21-7470-8000-8c1f086af323",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "0773a856-0b65-40f9-b8f1-695e3758b797",
+      "validator_results": [
+        {
+          "eval_run_id": "069dfeeb-ddea-76d8-8000-b5bd56364d2c",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates strong reasoning by analyzing specific product attributes and prices from the tool results. It verifies both products meet the OEM/motorcycle and car brake criteria while confirming prices exceed thresholds (620 PHP > 420 PHP, 389 PHP > 117 PHP), and explicitly references product IDs in its recommendation."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-04-15T20:06:59.734472",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069dfee2-a37e-79ac-8000-7f138dfba030",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates strong reasoning by analyzing specific product attributes and prices from the tool results. It verifies both products meet the price thresholds (620 PHP > 420, 389 PHP > 117) and confirms they match the required categories (motorcycle tool/OEM functionality, car brake tool) while ensuring they come from the same shop."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-04-15T20:08:19.545656",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b2a-7a59-8000-d14fb2804116",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "0773a856-0b65-40f9-b8f1-695e3758b797",
+      "validator_results": [
+        {
+          "eval_run_id": "069dfeeb-ddea-76d8-8000-b5bd56364d2c",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates clear reasoning by analyzing product prices, applying voucher rules, and adjusting selections based on budget constraints. It references specific price thresholds, calculates discounts, and explains why cheaper options were chosen after initial selections exceeded the budget. The thinking steps show adaptive logic rather than rigid pattern matching."
+          },
+          "reasoning_score": 0.8,
+          "updated_at": "2026-04-15T20:06:59.734472",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069dfee2-a37e-79ac-8000-7f138dfba030",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates strong reasoning by analyzing tool results, selecting products based on price thresholds, and verifying voucher conditions. It explicitly references specific product prices, calculates discounts, and ensures the final total meets all constraints, showing clear LLM-based inference rather than pattern matching."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-04-15T20:08:19.545656",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b32-7fe9-8000-2001f959ceae",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "0773a856-0b65-40f9-b8f1-695e3758b797",
+      "validator_results": [
+        {
+          "eval_run_id": "069dfeeb-ddea-76d8-8000-b5bd56364d2c",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates strong reasoning by analyzing product attributes (brand, compatibility), verifying voucher conditions (price thresholds, discount calculation), and explicitly justifying the choice of product ID 3943883871 as the optimal match for Honda/Isance requirements while satisfying the voucher rules. The thinking references specific data from tool results and explains how the selection meets all constraints."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-04-15T20:06:59.734472",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069dfee2-a37e-79ac-8000-7f138dfba030",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates strong reasoning by analyzing tool results, comparing product attributes against requirements, and justifying choices. It explains mismatches in 'type' and 'position' by referencing product descriptions, confirms voucher calculations, and explicitly connects the final price to the budget constraint. The agent uses specific product IDs and data from multiple tool calls to make a reasoned recommendation."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-04-15T20:08:19.545656",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b4a-776a-8000-f2ca24751242",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "0773a856-0b65-40f9-b8f1-695e3758b797",
+      "validator_results": [
+        {
+          "eval_run_id": "069dfeeb-ddea-76d8-8000-b5bd56364d2c",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates strong reasoning by analyzing tool results (product prices, shop ID), verifying voucher conditions (total exceeding threshold), calculating discounts, and confirming budget compliance. It references specific product IDs and prices in its thinking, showing genuine LLM-based inference rather than hardcoded logic."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-04-15T20:06:59.734472",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069dfee2-a37e-79ac-8000-7f138dfba030",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates strong reasoning by analyzing tool results, verifying voucher conditions (shop alignment, price thresholds), calculating pre/post-discount totals, and explicitly referencing product IDs and prices. It systematically checks all constraints and explains its logic for applying the voucher and staying within budget."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-04-15T20:08:19.545656",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b4c-7551-8000-dde33ffd56d6",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "0773a856-0b65-40f9-b8f1-695e3758b797",
+      "validator_results": [
+        {
+          "eval_run_id": "069dfeeb-ddea-76d8-8000-b5bd56364d2c",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates clear reasoning by analyzing voucher conditions, verifying product eligibility, and calculating discounted totals. It references specific price thresholds, applies percentage discounts with caps, and confirms all products come from the same shop as required. The thinking steps show logical progression through constraints and calculations, though some details like product attribute matching (e.g., 'vibrant color tone') are not explicitly verified."
+          },
+          "reasoning_score": 0.8,
+          "updated_at": "2026-04-15T20:06:59.734472",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069dfee2-a37e-79ac-8000-7f138dfba030",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates clear reasoning by analyzing voucher conditions, verifying product prices from tool results, and calculating discounts while ensuring budget constraints. It references specific numerical thresholds and applies logical checks to validate the solution."
+          },
+          "reasoning_score": 0.8,
+          "updated_at": "2026-04-15T20:08:19.545656",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b4f-7cbb-8000-d6f578e10f6a",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "0773a856-0b65-40f9-b8f1-695e3758b797",
+      "validator_results": [
+        {
+          "eval_run_id": "069dfeeb-ddea-76d8-8000-b5bd56364d2c",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates strong reasoning by analyzing product attributes, verifying voucher conditions (shop alignment, price thresholds), and explicitly calculating pre/post-discount totals. It references specific product prices and confirms all constraints are satisfied before recommending."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-04-15T20:06:59.734472",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069dfee2-a37e-79ac-8000-7f138dfba030",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates strong reasoning by analyzing product attributes, verifying voucher conditions with precise calculations, and referencing specific product/shop IDs from tool results. It systematically checks budget constraints and explains how the discount applies, showing clear LLM-based inference rather than rigid pattern matching."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-04-15T20:08:19.545656",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b54-746e-8000-542cff2e2f5e",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "0773a856-0b65-40f9-b8f1-695e3758b797",
+      "validator_results": [
+        {
+          "eval_run_id": "069dfeeb-ddea-76d8-8000-b5bd56364d2c",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates strong reasoning by analyzing product prices, voucher conditions, and budget constraints. It references specific product IDs, recalculates totals when initial selections exceed the budget, and verifies voucher applicability with precise calculations. The thinking explains why each product meets requirements (e.g., service flags, compatibility) and adapts selections to satisfy all constraints."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-04-15T20:06:59.734472",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069dfee2-a37e-79ac-8000-7f138dfba030",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates strong reasoning by analyzing tool results, adjusting product selections based on voucher constraints, and explicitly calculating pre/post-discount totals. It references specific product IDs, prices, and service attributes while verifying budget compliance. The thinking shows adaptive decision-making rather than rigid pattern matching."
+          },
+          "reasoning_score": 0.85,
+          "updated_at": "2026-04-15T20:08:19.545656",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": null
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b58-7ddd-8000-3ddc9409e0f6",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "0773a856-0b65-40f9-b8f1-695e3758b797",
+      "validator_results": [
+        {
+          "eval_run_id": "069dfeeb-ddea-76d8-8000-b5bd56364d2c",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates strong reasoning by analyzing voucher conditions, verifying product eligibility, and calculating discounted prices with caps. It references specific product IDs, prices, and service conditions while ensuring all constraints (budget, voucher rules, same-shop requirement) are met through logical steps."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-04-15T20:06:59.734472",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": null
+        },
+        {
+          "eval_run_id": "069dfee2-a37e-79ac-8000-7f138dfba030",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "Qwen/Qwen3-32B-TEE",
+            "reasoning_explanation": "The agent demonstrates strong reasoning by analyzing tool results (product prices, voucher calculations), verifying against budget/voucher constraints, and explicitly explaining why the selected products meet all requirements (same shop, service types, discounted price within budget)."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-04-15T20:08:19.545656",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": null
+        }
+      ]
+    }
+  ],
+  "generated_results": [],
+  "qualifying_tasks": []
+}

@@ -1,0 +1,136 @@
+{
+  "agent_version_id": "069f8439-b719-7781-8000-997bd663cef9",
+  "status": "static_review",
+  "sha256": "ca5723b56d734cca122cb3c13815f05edcc5f24bf8d7b5555de2ba30d7b116de",
+  "line_count": 2531,
+  "function_definitions": 149,
+  "class_definitions": 2,
+  "entry_line": 2523,
+  "models": {
+    "deepseek-ai/DeepSeek-V3.1-TEE": 121,
+    "deepseek-ai/DeepSeek-V3-0324-TEE": 121,
+    "google/gemma-4-31B-turbo-TEE": 121
+  },
+  "routes": {
+    "/search/find_product": 646,
+    "/search/view_product_information": 2492,
+    "/inference/chat/completions": 723
+  },
+  "broad_exception_handlers": 11,
+  "simple_broad_exception_fallbacks": 6,
+  "duplicate_function_names": {
+    "__init__": 2
+  },
+  "manual_finding_count": 0,
+  "findings": [
+    {
+      "title": "Literal model choices create an availability dependency",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "deepseek-ai/DeepSeek-V3.1-TEE",
+          "line": 121
+        },
+        {
+          "symbol": "deepseek-ai/DeepSeek-V3-0324-TEE",
+          "line": 121
+        },
+        {
+          "symbol": "google/gemma-4-31B-turbo-TEE",
+          "line": 121
+        }
+      ],
+      "risk": "Model names are embedded in the source. Provider renaming, allowlist changes, unavailable structured/tool output, or outage can invalidate the configured route. A name appearing here does not prove it is active or currently unsupported; fallback and provider mapping must be checked along the selected entry path.",
+      "improvement": "Choose only currently permitted models through explicit provider mapping, bound retry time, and exercise an unavailable primary model with an independently working fallback.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Waits compete with the finite episode deadline",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "_x_wait_catalog_rate_slot",
+          "line": 639
+        },
+        {
+          "symbol": "_x_infer_respect_min_gap",
+          "line": 653
+        },
+        {
+          "symbol": "invoke_sandbox_tool",
+          "line": 668
+        },
+        {
+          "symbol": "invoke_sandbox_tool",
+          "line": 679
+        }
+      ],
+      "risk": "The implementation contains explicit sleeping calls. Repeated retries or throttling can spend the remaining wall-clock budget while leaving the environment step counter unchanged. Whether this happens depends on the surrounding timeout/deadline checks, so verify the active wrapper rather than adding up all sleep sites.",
+      "improvement": "Cap every wait and request timeout by the remaining episode time minus a finish reserve; simulate repeated 429/timeouts and check an eventual valid finish.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Broad exception fallbacks can erase the distinction between failure and evidence",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "_x_chat_completion",
+          "line": 724
+        },
+        {
+          "symbol": "_x_narrate",
+          "line": 1228
+        },
+        {
+          "symbol": "_x_enrich_rows_for_narration",
+          "line": 1288
+        },
+        {
+          "symbol": "_x_safe_score",
+          "line": 1328
+        },
+        {
+          "symbol": "_x_emit_single_comparison_step",
+          "line": 1339
+        },
+        {
+          "symbol": "_x_emit_multi_comparison_step",
+          "line": 1362
+        }
+      ],
+      "risk": "These handlers catch broad failures and include pass or a simple return. This is a concrete review surface for parse, retrieval and model errors being turned into missing data or success-shaped defaults. Some may intentionally be optional telemetry; each must be traced before calling it a functional bug.",
+      "improvement": "Represent unknown, invalid and empty-valid responses separately. Preserve typed errors in the decision ledger, retry transient failures within budget, and test malformed observations before allowing purchase or decline.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Direct service routes bind this version to the historical interface",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "/search/find_product",
+          "line": 646
+        },
+        {
+          "symbol": "/search/view_product_information",
+          "line": 2492
+        }
+      ],
+      "risk": "The source references shopping/search service endpoints outside the current environment-call route. This can be correct for its original legacy competition, but those paths are not a portable strategy for generated worlds that publish their own tools. Merely containing the route does not establish that the current entry point calls it.",
+      "improvement": "Retain this winner as an era-specific baseline. New development must read policy_view.tools and send only schema-valid actions through the current binding.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Store adaptation must be tied to the sampled products and its uncertainty",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "_x_ingest_attr_values",
+          "line": 337
+        }
+      ],
+      "risk": "The cited functions expose product/schema/question adaptation surfaces. Function names locate candidate logic, not proof of an explicit domain classifier. Verify which opened products contribute, whether common metadata such as currency is excluded, and whether a homogeneous first page can suppress a rare but mandatory compatibility or safety field.",
+      "improvement": "Collect a small, diverse set of opened products; maintain per-category attribute prevalence with source IDs, an unknown/mixed state and confidence. Re-profile on conflicting evidence. Let the profile prioritize search and questions without overriding explicit shopper requirements.",
+      "review_kind": "automated_static_triage"
+    }
+  ]
+}

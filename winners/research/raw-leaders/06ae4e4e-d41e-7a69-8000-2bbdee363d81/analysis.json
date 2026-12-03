@@ -1,0 +1,163 @@
+{
+  "agent_version_id": "06ae4e4e-d41e-7a69-8000-2bbdee363d81",
+  "status": "static_review",
+  "sha256": "ad5558fe6b142ba29ee4c8a4d9da52caa6edb9d23414aa932f994d76c8c9105e",
+  "line_count": 15793,
+  "function_definitions": 1565,
+  "class_definitions": 17,
+  "entry_line": 15781,
+  "models": {
+    "anthropic/claude-haiku-5.5": 7,
+    "anthropic/claude-sonnet-5.5": 7,
+    "openai/gpt-6-luna": 7
+  },
+  "routes": {
+    "/inference/chat/completions": 1138,
+    "/environment/call": 1232
+  },
+  "broad_exception_handlers": 118,
+  "simple_broad_exception_fallbacks": 65,
+  "duplicate_function_names": {
+    "covers": 2,
+    "rule": 2,
+    "execute": 2,
+    "__init__": 16,
+    "run": 3,
+    "send": 2,
+    "refused": 2,
+    "booked": 2,
+    "usable": 2,
+    "price": 2,
+    "take": 6,
+    "look": 2,
+    "rank": 3,
+    "swapped": 2,
+    "visit": 8,
+    "scan": 2,
+    "ours": 4,
+    "fresh": 2,
+    "probe": 2,
+    "bounded": 2,
+    "note": 4,
+    "pieces": 2
+  },
+  "manual_finding_count": 0,
+  "findings": [
+    {
+      "title": "Bounded evidence can hide decisive details",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "_SMB_CLIP_DEPTH = 8",
+          "line": 306
+        }
+      ],
+      "risk": "The source configures fixed truncation limits. Long titles, compatibility tables, reference chains or a late change can fall beyond the retained prefix. A model can then accept an apparent match or decline without the decisive fact. The constants establish this risk surface; their presence alone does not establish an incorrect truncation in an executed path.",
+      "improvement": "Retain required fields and provenance separately from display text; preserve the exact constraint-bearing span and change events. Test a valid product whose required value occurs beyond each configured prefix.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Literal model choices create an availability dependency",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "anthropic/claude-haiku-5.5",
+          "line": 7
+        },
+        {
+          "symbol": "anthropic/claude-sonnet-5.5",
+          "line": 7
+        },
+        {
+          "symbol": "openai/gpt-6-luna",
+          "line": 7
+        }
+      ],
+      "risk": "Model names are embedded in the source. Provider renaming, allowlist changes, unavailable structured/tool output, or outage can invalidate the configured route. A name appearing here does not prove it is active or currently unsupported; fallback and provider mapping must be checked along the selected entry path.",
+      "improvement": "Choose only currently permitted models through explicit provider mapping, bound retry time, and exercise an unavailable primary model with an independently working fallback.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Broad exception fallbacks can erase the distinction between failure and evidence",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "one_prop_hint",
+          "line": 686
+        },
+        {
+          "symbol": "lead_value",
+          "line": 705
+        },
+        {
+          "symbol": "ref_figs",
+          "line": 799
+        },
+        {
+          "symbol": "ref_parse",
+          "line": 861
+        },
+        {
+          "symbol": "ref_span",
+          "line": 889
+        },
+        {
+          "symbol": "drop_named",
+          "line": 1810
+        },
+        {
+          "symbol": "pinned",
+          "line": 1901
+        },
+        {
+          "symbol": "_sme_hear_meta",
+          "line": 1956
+        }
+      ],
+      "risk": "These handlers catch broad failures and include pass or a simple return. This is a concrete review surface for parse, retrieval and model errors being turned into missing data or success-shaped defaults. Some may intentionally be optional telemetry; each must be traced before calling it a functional bug.",
+      "improvement": "Represent unknown, invalid and empty-valid responses separately. Preserve typed errors in the decision ledger, retry transient failures within budget, and test malformed observations before allowing purchase or decline.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Store adaptation must be tied to the sampled products and its uncertainty",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "_smf_samples",
+          "line": 2774
+        },
+        {
+          "symbol": "_smf_shared_samples",
+          "line": 2927
+        },
+        {
+          "symbol": "product_question",
+          "line": 4426
+        },
+        {
+          "symbol": "_sml_quotes_sample",
+          "line": 6380
+        },
+        {
+          "symbol": "_smo_probe_reqs",
+          "line": 9086
+        },
+        {
+          "symbol": "_smo_probe_ran",
+          "line": 9092
+        },
+        {
+          "symbol": "value_probe",
+          "line": 9099
+        },
+        {
+          "symbol": "probe",
+          "line": 4767
+        }
+      ],
+      "risk": "The cited functions expose product/schema/question adaptation surfaces. Function names locate candidate logic, not proof of an explicit domain classifier. Verify which opened products contribute, whether common metadata such as currency is excluded, and whether a homogeneous first page can suppress a rare but mandatory compatibility or safety field.",
+      "improvement": "Collect a small, diverse set of opened products; maintain per-category attribute prevalence with source IDs, an unknown/mixed state and confidence. Re-profile on conflicting evidence. Let the profile prioritize search and questions without overriding explicit shopper requirements.",
+      "review_kind": "automated_static_triage"
+    }
+  ]
+}

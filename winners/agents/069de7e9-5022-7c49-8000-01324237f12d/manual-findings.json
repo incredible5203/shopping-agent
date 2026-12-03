@@ -1,0 +1,74 @@
+{
+  "review_method": "Manual static control-flow review; downloaded source was not imported or executed; scenarios are conditional counterexamples, not observed race failures.",
+  "agent_version_id": "069de7e9-5022-7c49-8000-01324237f12d",
+  "source_sha256": "45f91bf6755ac28116756756869396e7ca222d44e4c8f98be9462cbc1558c768",
+  "findings": [
+    {
+      "title": "Product matching can erase an explicit attribute conflict",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "check_product_match",
+          "line": 188
+        },
+        {
+          "symbol": "check_product_match",
+          "line": 202
+        },
+        {
+          "symbol": "check_product_match",
+          "line": 206
+        }
+      ],
+      "risk": "After an exact attribute fails, the matcher searches the union of every attribute, all variant options, and descriptions for the requested value. A value from an unrelated field or another variant can turn a known mismatch into matched=true.",
+      "scenario": "The request requires color=blue. The listing says color=black, while its model name or description includes blue. The global fallback finds blue and accepts the color despite the explicit black fact.",
+      "improvement": "Keep requirements associated with their fields and the selected SKU. Treat contradictory explicit facts as rejection, and use documented aliases only when the target field is absent."
+    },
+    {
+      "title": "Same-shop discovery silently relaxes mandatory filters",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "_find_product_rows_for_same_shop_spec",
+          "line": 247
+        },
+        {
+          "symbol": "_find_product_rows_for_same_shop_spec",
+          "line": 257
+        },
+        {
+          "symbol": "find_products_in_same_shop._attempt",
+          "line": 324
+        },
+        {
+          "symbol": "find_products_in_same_shop._attempt",
+          "line": 329
+        }
+      ],
+      "risk": "Search retries remove service filters; shortened-query branches also omit price. A partial-shop completion omits the spec's service argument. The join returns found=true after one title-overlap choice per spec, without restoring relaxed requirements.",
+      "scenario": "A common seller has both requested items, but one is not COD eligible. The initial COD search is empty, the service-free retry returns it, and the same-shop tool reports success.",
+      "improvement": "Separate candidate discovery from eligibility. Retain all original constraints through every retry, then verify every selected listing and common seller before reporting success."
+    },
+    {
+      "title": "Emergency finalization confuses observed candidates with a verified solution",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "_note_pids",
+          "line": 660
+        },
+        {
+          "symbol": "_dispatch_tools",
+          "line": 860
+        },
+        {
+          "symbol": "_finalise",
+          "line": 960
+        }
+      ],
+      "risk": "If the model never recommends, Product tasks use the first seen ID while Shop/Voucher tasks recommend every seen ID. The candidate accumulator includes search results, not a validated one-item-per-requirement basket.",
+      "scenario": "Two searches return ten alternatives each from different sellers. A model timeout sends all twenty IDs as a shop/voucher recommendation, with extra products, incompatible sellers and an unverified total.",
+      "improvement": "Store complete validated selections separately from discovery results. Finalization may use only a currently verified selection or an explicit failure outcome."
+    }
+  ]
+}

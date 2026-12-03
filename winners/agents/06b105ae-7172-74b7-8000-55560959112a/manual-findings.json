@@ -1,0 +1,179 @@
+{
+  "review_type": "manual static source review; winner code not executed",
+  "note": "../../notes/2026-12-03-REIGN.md",
+  "findings": [
+    {
+      "title": "Category inference can select constant metadata instead of product category",
+      "evidence": [
+        {
+          "symbol": "WILLOW_E2.amber_labels_enum",
+          "line": 2895
+        },
+        {
+          "symbol": "WILLOW_E2.birch_key_cat",
+          "line": 2914
+        },
+        {
+          "symbol": "WILLOW_E6.grove_owner",
+          "line": 5025
+        }
+      ],
+      "risk": "Observed algorithm considers all short string columns with 80% coverage and <=40 distinct values, scores overlap against every tool's string enums then lower cardinality, and allows zero enum overlap. A constant currency, stock or seller column can outrank category; true categories above 40 values are discarded. Downstream hard ownership filtering can suppress valid candidates. This is a static counterexample risk, not an attributed race failure.",
+      "improvement": "Infer distinct semantic roles from scoped schema evidence and diverse few-product samples; retain competing category hypotheses with confidence and keep unknown-category candidates eligible.",
+      "priority": "high"
+    },
+    {
+      "title": "Failed first result-shape inference is permanently cached",
+      "evidence": [
+        {
+          "symbol": "JUNIPER_G3A.umber_shape_read",
+          "line": 7955
+        }
+      ],
+      "risk": "The active method caches None before the model call, returns None on invalid labeling, and returns the cached value for every later observation of that tool. A transient first parse failure prevents recovery. Arrays with fewer than two rows never qualify. Tool-only shape scope and first-wins global price/stock keys also do not represent mode-specific schemas.",
+      "improvement": "Use deterministic structural parsing first; retry failed guesses on new evidence with bounded attempts; support one-row responses; scope field roles to tool/mode/response signature and invalidate on contradiction.",
+      "priority": "high"
+    },
+    {
+      "title": "Search planners give contradictory advice after ANY-word discovery",
+      "evidence": [
+        {
+          "symbol": "PEBBLE_PROMPT_CHAIN",
+          "line": 361
+        },
+        {
+          "symbol": "BIRCH_E1.w30_world",
+          "line": 2326
+        },
+        {
+          "symbol": "BIRCH_E1.w30_after_search",
+          "line": 2643
+        },
+        {
+          "symbol": "ReadOn.readon_after",
+          "line": 13302
+        }
+      ],
+      "risk": "The source learns ANY/ALL behavior, but the fixed reference-chain prompt asserts every word is required and the active ReadOn wide-result message advises adding words to reduce matches. Adding words can broaden ANY-word results. The exact runtime effect depends on whether the branch is reached and how the model responds.",
+      "improvement": "Pass one confidence-bearing search profile to opening, ordinary search, chain lookup, cheapest search and page planners; generate advice conditional on known ANY/ALL/unknown semantics.",
+      "priority": "high"
+    },
+    {
+      "title": "Integer price-floor caps skip cheaper fractional-price candidates",
+      "evidence": [
+        {
+          "symbol": "FloorSweep.floor_sweep",
+          "line": 13117
+        },
+        {
+          "symbol": "FloorSweep.floor_offer",
+          "line": 13162
+        },
+        {
+          "symbol": "FloorSweep.floor_walk",
+          "line": 13213
+        }
+      ],
+      "risk": "The active sweep uses int(price) for fractional prices and int(price)-1 for whole prices, and skips lines below 2. At 10.80 a cap of 10 excludes a feasible cheaper 10.50 product from this search. Other search paths may still discover it, so this is not proof of an incorrect final order.",
+      "improvement": "Preserve decimal money precision; query a supported cap that covers every value below the current price and locally filter strict cheaper candidates. Record completeness separately from finding some cheaper rows.",
+      "priority": "high"
+    },
+    {
+      "title": "Price ordering and price amount inference are stronger claims than the sample proves",
+      "evidence": [
+        {
+          "symbol": "WILLOW_E2.lumen_price",
+          "line": 3099
+        },
+        {
+          "symbol": "WILLOW_E2.juniper_sorted_price",
+          "line": 3231
+        },
+        {
+          "symbol": "JUNIPER_G3A.lumen_page_auto",
+          "line": 7999
+        },
+        {
+          "symbol": "FJORD_G6B.umber_key_money",
+          "line": 11374
+        }
+      ],
+      "risk": "A price object yields its first numeric field; monetary fallback requires three distinct values across >=3 rows. A single three-row nondecreasing page is treated as price sorted and can suppress auto-pagination for cheapest tasks. Object field order and one-page monotonicity do not establish money semantics or global result order.",
+      "improvement": "Identify amount, currency and pack basis explicitly; carry price-field and ordering confidence; validate sorting across page boundaries and continue targeted coverage when global order is unknown.",
+      "priority": "medium"
+    },
+    {
+      "title": "LLM cart review accepts missing verdicts and caches before validation",
+      "evidence": [
+        {
+          "symbol": "ZEPHYR_G5A.onyx_check_cart",
+          "line": 9867
+        }
+      ],
+      "risk": "The active reviewer marks IDs+version checked before inference, returns no blocking issue for no parsed response, and treats every JSON object lacking ok:false as accepted, including {}. Its key omits quantities and direct evidence revisions. Other deterministic guards mitigate some cases; the reviewer itself is not a strict affirmative validation.",
+      "improvement": "Require a typed true/false/unknown verdict; cache only validated results and key by quantities, requirement revision and evidence/price/availability revision; verify unknown cases with deterministic invariants.",
+      "priority": "high"
+    },
+    {
+      "title": "Schema coercion can truncate fractional integer strings",
+      "evidence": [
+        {
+          "symbol": "amber_shape",
+          "line": 997
+        }
+      ],
+      "risk": "Numeric-string coercion uses int(float(value)) when the requested type is integer without proving the source string is integral. A fractional quantity or cap can silently change. The custom validator also omits composition, const, pattern, uniqueness and several numeric keywords; maxLength truncation can alter message/query meaning.",
+      "improvement": "Perform lossless coercion only and use complete JSON Schema validation for tool arguments; return a typed validation error instead of silently changing a decision value.",
+      "priority": "medium"
+    },
+    {
+      "title": "Question selection overweights field prevalence in a potentially biased early sample",
+      "evidence": [
+        {
+          "symbol": "WILLOW_PROMPT_PLAN",
+          "line": 318
+        },
+        {
+          "symbol": "WILLOW_E2.amber_table_key",
+          "line": 2958
+        },
+        {
+          "symbol": "WILLOW_E6.willow_plan",
+          "line": 5060
+        },
+        {
+          "symbol": "YARROW_E4.pebble_ask_to_ready",
+          "line": 4336
+        }
+      ],
+      "risk": "The table filters long/free-text fields and the ranking promotes high-coverage keys, while fixed story mappings and five-word/multipart label filtering can miss rare decisive constraints. Automatic opening sampling is disabled for single-item jobs; adjacent early products may not represent the store. Hidden-preference discovery is therefore coupled to sampling bias.",
+      "improvement": "Sample diverse few products, distinguish frequency from information gain, preserve full attribute paths and exact labels, and combine family signals, explicit hints, candidate partitioning and hard-constraint risk in question selection.",
+      "priority": "high"
+    },
+    {
+      "title": "Nominal spend ceiling is not an all-path limit and missing cost is uncounted",
+      "evidence": [
+        {
+          "symbol": "BIRCH_E1.fjord_room",
+          "line": 1581
+        },
+        {
+          "symbol": "BIRCH_E1.lumen_once_think",
+          "line": 1712
+        },
+        {
+          "symbol": "BIRCH_E1.delta_call_one",
+          "line": 1757
+        },
+        {
+          "symbol": "KESTREL_E9.nectar_run",
+          "line": 7262
+        }
+      ],
+      "risk": "Episode time is hardcoded at 300 seconds with fixed branch cutoffs. Cost increments only when a successful response includes numeric usage.cost; retry attempts occur inside one outer-call counter increment. Finishing loops can use 0.072+0.01 and then +0.02 caps. These observations establish accounting/limit assumptions, not proof of excess billing in any recorded run.",
+      "improvement": "Maintain authoritative runtime budgets, reserve estimated request cost and closeout steps/time, bound retries by remaining budget, and distinguish missing usage from zero cost.",
+      "priority": "medium"
+    }
+  ],
+  "source_sha256": "83e6908e9bf4b25032b8486d5f79ea58e90014dbf43e6f256b3a6c76d3319a30"
+}

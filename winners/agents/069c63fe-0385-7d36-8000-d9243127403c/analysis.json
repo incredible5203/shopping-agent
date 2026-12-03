@@ -1,0 +1,119 @@
+{
+  "agent_version_id": "069c63fe-0385-7d36-8000-d9243127403c",
+  "status": "static_review",
+  "sha256": "ffb135c67330fbbdefae3c60637240c58cbd3187632b93b58675df2fa8a3b1f8",
+  "line_count": 1107,
+  "function_definitions": 22,
+  "class_definitions": 0,
+  "entry_line": 854,
+  "models": {
+    "deepseek-ai/DeepSeek-V3.2-TEE": 873
+  },
+  "routes": {
+    "/search/find_product": 76,
+    "/search/view_product_information": 110,
+    "/inference/chat/completions": 840
+  },
+  "broad_exception_handlers": 1,
+  "simple_broad_exception_fallbacks": 0,
+  "duplicate_function_names": {},
+  "manual_finding_count": 3,
+  "findings": [
+    {
+      "title": "Shop discovery skips page two precisely when page one is crowded",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "find_products_in_same_shop",
+          "line": 281
+        },
+        {
+          "symbol": "find_products_in_same_shop",
+          "line": 283
+        },
+        {
+          "symbol": "find_products_in_same_shop",
+          "line": 312
+        }
+      ],
+      "risk": "The only extra first-product page is fetched when len(first_results)<12. With at least 12 results, discovery is limited to the first page even when all those sellers lack other requested items.",
+      "scenario": "Page one has 12 popular sellers that only carry the first product. The sole common seller is on page two, which is not read, so this helper cannot discover the feasible shop.",
+      "improvement": "Use a bounded coverage-aware expansion policy that fetches further pages when no complete shop has been found, regardless of how crowded the first page is.",
+      "review_kind": "manual_static_review"
+    },
+    {
+      "title": "Non-first shop items lose required service filters",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "find_products_in_same_shop",
+          "line": 317
+        },
+        {
+          "symbol": "find_products_in_same_shop",
+          "line": 320
+        },
+        {
+          "symbol": "find_products_in_same_shop",
+          "line": 347
+        }
+      ],
+      "risk": "The per-spec lookup after the first product omits spec.service entirely and accepts results[0]. A common seller match therefore does not prove required COD, free shipping, flash sale or official-store conditions.",
+      "scenario": "The second item must have a flash sale, but only a non-sale listing exists at the candidate shop. The helper returns it as found because service was not passed or rechecked.",
+      "improvement": "Preserve service constraints in all lookup and fallback paths, then validate them together with price and attributes before accepting the selected item.",
+      "review_kind": "manual_static_review"
+    },
+    {
+      "title": "Common-shop success relies on the first result after query shortening",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "find_products_in_same_shop",
+          "line": 332
+        },
+        {
+          "symbol": "find_products_in_same_shop",
+          "line": 340
+        },
+        {
+          "symbol": "find_products_in_same_shop",
+          "line": 347
+        }
+      ],
+      "risk": "When the full query returns nothing, the helper shortens it to two words and then one. It selects the first result without an eligibility test against the original attributes, so a loose lexical hit can satisfy a missing requirement slot.",
+      "scenario": "The requested second item is a red cotton bucket hat. Full search is empty, the shortened hat search returns a black polyester hat, and the helper reports a complete shop.",
+      "improvement": "Record relaxation only as candidate discovery. Reapply the full original specification to every returned listing before adding it to the common-shop solution.",
+      "review_kind": "manual_static_review"
+    },
+    {
+      "title": "Literal model choices create an availability dependency",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "deepseek-ai/DeepSeek-V3.2-TEE",
+          "line": 873
+        }
+      ],
+      "risk": "Model names are embedded in the source. Provider renaming, allowlist changes, unavailable structured/tool output, or outage can invalidate the configured route. A name appearing here does not prove it is active or currently unsupported; fallback and provider mapping must be checked along the selected entry path.",
+      "improvement": "Choose only currently permitted models through explicit provider mapping, bound retry time, and exercise an unavailable primary model with an independently working fallback.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Direct service routes bind this version to the historical interface",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "/search/find_product",
+          "line": 76
+        },
+        {
+          "symbol": "/search/view_product_information",
+          "line": 110
+        }
+      ],
+      "risk": "The source references shopping/search service endpoints outside the current environment-call route. This can be correct for its original legacy competition, but those paths are not a portable strategy for generated worlds that publish their own tools. Merely containing the route does not establish that the current entry point calls it.",
+      "improvement": "Retain this winner as an era-specific baseline. New development must read policy_view.tools and send only schema-valid actions through the current binding.",
+      "review_kind": "automated_static_triage"
+    }
+  ]
+}

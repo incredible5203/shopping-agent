@@ -1,0 +1,1897 @@
+{
+  "schema_version": "oro.episode_feedback.v1",
+  "episode_result_id": "7a25bbb1-e2b3-4cb4-beda-7c9f6ffeba6e",
+  "task_id": "t-76f672186f",
+  "query": null,
+  "family": "world",
+  "phase": "RACE",
+  "outcome": "completed",
+  "passed": false,
+  "paid_reward": 0.0,
+  "step_count": 22,
+  "tool_call_count": 22,
+  "search_call_count": 0,
+  "termination_code": "declined",
+  "interaction": [
+    {
+      "step_index": 1,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "1",
+          "tool_name": "HuntListings",
+          "args": {
+            "MethodType": "freetext",
+            "Needle": "magnetite business laptops"
+          },
+          "observation": {
+            "continue_with": 2,
+            "num_hits_number": 200,
+            "rows_list": [
+              {
+                "brand": "Savexko",
+                "id": "p-1802e1b457c2",
+                "in_stock": true,
+                "offer_sold_by": "Ralendor",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4810. Also sold as Nero 481. A powerful 16-core processor desktop with 32GB RAM, 1TB SSD, and W11 Pro FHD display for demanding tasks and gaming.",
+                "title": "Savexko Pro Max 16 Core Ultra 5 235H 32GB RAM 1TB SSD W11 Pro FHD Magnetite",
+                "value": 277899
+              },
+              {
+                "brand": "Savexko",
+                "id": "p-1d491f9d3ec1",
+                "in_stock": true,
+                "offer_sold_by": "Ritordor",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4810. Also sold as Nero 481. A 14 inch AI-powered notebook with Intel Core Ultra 7, Full HD Plus display, and up to 21.2 hours battery life for extended productivity.",
+                "title": "Savexko Pro 14 Premium PA14250 14\" Copilot+ PC Notebook - Full HD Plus - 60 Hz - Intel Core Ultra 7 266V - vPro Technology - 16 GB - 512 GB SSD - English (US) Keyboard - Magnetite",
+                "value": 187399
+              },
+              {
+                "brand": "Savexko",
+                "id": "p-4c0c91f9bd7b",
+                "in_stock": true,
+                "offer_sold_by": "Ralendor",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4840. Also sold as Tasi 484.",
+                "title": "Savexko Pro Max 18 Plus Core Ultra 5 245HX 64GB RAM 512GB SSD W11 Pro QHD Magnetite",
+                "value": 448799
+              },
+              {
+                "brand": "Savexko",
+                "id": "p-4da0aade0eda",
+                "in_stock": true,
+                "offer_sold_by": "Satorzen",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 1150. Also sold as Tordra 115.",
+                "title": "Savexko Pro Max 16 Plus Core Ultra 5 245HX 16GB RAM 512GB SSD W11 Pro FHD Magnetite",
+                "value": 308399
+              },
+              {
+                "brand": null,
+                "id": "p-83f3e0721915",
+                "in_stock": true,
+                "offer_sold_by": "Vodorno",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4810. Also sold as Nero 481. A 16 inch AI-capable notebook with Intel Core 5, Full HD Plus display, and 16 GB RAM for efficient productivity and immersive visuals.",
+                "title": "C8G51 Dell Pro 16 PC16250 16\" Notebook - Full HD Plus - 60 Hz - Intel Core 5 120U - vPro Technology - 16 GB - 256 GB SSD - English (US) Keyboard - Magnetite",
+                "value": 117299
+              },
+              {
+                "brand": null,
+                "id": "p-857ed4d52a88",
+                "in_stock": true,
+                "offer_sold_by": "Saqisa",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4830. Also sold as Lupex 483. A lightweight 14 inch AI-powered notebook with Intel Core Ultra 5, Full HD Plus display, and up to 21.2 hours battery life for seamless productivity.",
+                "title": "H0M9C Dell Pro 14 Premium PA14250 14\" Copilot+ PC Notebook - Full HD Plus - 60 Hz - Intel Core Ultra 5 236V - vPro Technology - 16 GB - 512 GB SSD - English (US) Keyboard - Magnetite",
+                "value": 248880
+              },
+              {
+                "brand": "Savexko",
+                "id": "p-94ed5a703594",
+                "in_stock": true,
+                "offer_sold_by": "Qirasa",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4870. Also sold as Lulin 487.",
+                "title": "Savexko Pro Max 16 Core Ultra 9 285H 64GB RAM 512GB SSD W11 Pro FHD Magnetite",
+                "value": 268999
+              },
+              {
+                "brand": "Savexko",
+                "id": "p-b1f38e86c1d8",
+                "in_stock": true,
+                "offer_sold_by": "Luluri",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 1130. Also sold as Qusen 113.",
+                "title": "Savexko Pro Max 16 Plus Core Ultra 7 265HX 32GB RAM 1TB SSD W11 Pro FHD Magnetite",
+                "value": 641599
+              }
+            ]
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 2,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "2",
+          "tool_name": "HuntListings",
+          "args": {
+            "MethodType": "freetext",
+            "Needle": "RAM"
+          },
+          "observation": {
+            "continue_with": 2,
+            "num_hits_number": 200,
+            "rows_list": [
+              {
+                "brand": null,
+                "id": "p-a3148eb2f314",
+                "in_stock": true,
+                "offer_sold_by": "Raanshira",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 1150. Also sold as Tordra 115. A lightweight, touchscreen business laptop with 64GB RAM, Wi-Fi 6E, and fast charging for seamless work and mobility.",
+                "title": "HP 2024 Newest Business Laptop,15.6\" Touchscreen",
+                "value": 102699
+              },
+              {
+                "brand": null,
+                "id": "p-ffd1b638931b",
+                "in_stock": true,
+                "offer_sold_by": "Saqisa",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 1120. Also sold as Drasi 112. A lightweight, high-performance business laptop with a 17.3 inch FHD display and Intel Core i5 processor.",
+                "title": "HP 17.3\" FHD Business Laptop, Intel Core i5-1334U, 32GB RAM, 2TB SSD",
+                "value": 221199
+              },
+              {
+                "brand": null,
+                "id": "p-a4ece33eb0d1",
+                "in_stock": true,
+                "offer_sold_by": "Taannobel",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4830. Also sold as Lupex 483. A high-performance business laptop with Intel Core Ultra 7, 64GB DDR5 RAM, and Thunderbolt 4 connectivity for seamless multitasking and productivity.",
+                "title": "Thinkpad T14 Gen 6 Business Laptop 14\" FHD+ IPS, Intel Ultra 7 255U, 64GB DDR5 RAM, 2TB SSD, 5MP Webcam, Fingerprint, Backlit, Wi-Fi 6E, 2 Thunderbolt 4, AI PC, W11P",
+                "value": 142699
+              },
+              {
+                "brand": null,
+                "id": "p-f7f99a98195d",
+                "in_stock": true,
+                "offer_sold_by": "Taannobel",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 1160. Also sold as Vize 116. Affordable student laptop with DDR4 RAM, multiple storage options, and Windows 10 for everyday tasks.",
+                "title": "15.6 inch Student Super Cheap Laptop DDR4 RAM 8GB RAM 128GB 256GB 512GB 1TB SSD Intel Celeron J4125 Windows 10 IPS Computer",
+                "value": 25000
+              },
+              {
+                "brand": "Anzenra",
+                "id": "p-1ad6d421d8bf",
+                "in_stock": true,
+                "offer_sold_by": "Zenqitavo",
+                "shelf": "RAM",
+                "summary": "Fits: Lupex 483, Vipex 486. PC3=1.5VPC3L=1.35VPC3-12800=DDR3 1600MhzPC3L-12800=DDR3L 1600Mhz Our RAM is checked and tested well before shipping, and it is in good condition.1. Please check whether the RAM you bought is compatible with your laptop.2. If use the newly purchased RAM with old RAM, please check whether they are of the same chip brand. If the chip brand is different, the laptop can only read one of the RAM.3. Please try to wipe the golden finger contactor of the memory with eraser then try to test again.Quality\u00ef\u00bc-Each product has undergone rigorous testing before shipment. We have establish",
+                "title": "\u3010Local 24H ship\u3011Anzenra RAM DDR3 4GB 8GB 1333MHz 1600MHz Notebook Memory RAM SODIMM 204Pin PC3-10600 DDR3L 1.35V PC3L-12800 Laptop RAM (part VO48489)",
+                "value": 357
+              },
+              {
+                "brand": "Torlu",
+                "id": "p-257301975035",
+                "in_stock": true,
+                "offer_sold_by": "Belluzenmi",
+                "shelf": "RAM",
+                "summary": "Fits: Drasi 112, TOV 4810. Note: Local delivery in the Philippines, receipt within 2-4 daysProduct Parameters* Product model: PC4-19200 / PC4-21300/ PC4-25600* Application: Desktop (Both Compatible With Intel and AMD Motherboard)* Memory Type: DDR4* Memory Capacity: 4GB/ 8GB / 16GB/* Main Frequency: 2400MHz / 2666MHz/3200MHz* Voltage: 1.2V* Number of Pins: 288Pins* Function: NON-ECC",
+                "title": "\u3010Local 24H ship\u3011Torlu Hyper X Fury DDR4 Desktop RAM 4GB 8GB 16GB 32GB 2400MHz 2666MHz 3200MHz PC4-19200 PC4-21300 PC4-25600 Ram for Pc CL16 1.2V 1.35V DIMM Gaming Memory (part VO92815)",
+                "value": 1089
+              },
+              {
+                "brand": "Torlu",
+                "id": "p-796552bc34e1",
+                "in_stock": true,
+                "offer_sold_by": "Anmitorlu",
+                "shelf": "RAM",
+                "summary": "Fits: Nero 481, TOV 4870. Note: Local delivery in the Philippines, receipt within 2-4 daysProduct Parameters* Product model: PC4-19200 / PC4-21300/ PC4-25600* Application: Desktop (Both Compatible With Intel and AMD Motherboard)* Memory Type: DDR4* Memory Capacity: 4GB/ 8GB / 16GB/* Main Frequency: 2400MHz / 2666MHz/3200MHz* Voltage: 1.2V* Number of Pins: 288Pins* Function: NON-ECC",
+                "title": "\u3010Local 24H ship\u3011Torlu Hyper X Fury DDR4 Desktop RAM 4GB 8GB 16GB 32GB 2400MHz 2666MHz 3200MHz PC4-19200 PC4-21300 PC4-25600 Ram for Pc CL16 1.2V 1.35V DIMM Gaming Memory (part VO94164)",
+                "value": 1089
+              },
+              {
+                "brand": "Torlu",
+                "id": "p-881c56dcd2cb",
+                "in_stock": true,
+                "offer_sold_by": "Lentamodor",
+                "shelf": "RAM",
+                "summary": "Fits: TOV 1120, Pexlu 482. Note: Local delivery in the Philippines, receipt within 2-4 daysProduct Parameters* Product model: PC4-19200 / PC4-21300/ PC4-25600* Application: Desktop (Both Compatible With Intel and AMD Motherboard)* Memory Type: DDR4* Memory Capacity: 4GB/ 8GB / 16GB/* Main Frequency: 2400MHz / 2666MHz/3200MHz* Voltage: 1.2V* Number of Pins: 288Pins* Function: NON-ECC",
+                "title": "\u3010Local 24H ship\u3011Torlu Hyper X Fury DDR4 Desktop RAM 4GB 8GB 16GB 32GB 2400MHz 2666MHz 3200MHz PC4-19200 PC4-21300 PC4-25600 Ram for Pc CL16 1.2V 1.35V DIMM Gaming Memory (part VO39862)",
+                "value": 1089
+              }
+            ]
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 3,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "3",
+          "tool_name": "HuntListings",
+          "args": {
+            "Leaf": 2,
+            "MethodType": "freetext",
+            "Needle": "RAM"
+          },
+          "observation": {
+            "continue_with": 3,
+            "num_hits_number": 200,
+            "rows_list": [
+              {
+                "brand": "Torlu",
+                "id": "p-e9d77a622c0f",
+                "in_stock": true,
+                "offer_sold_by": "Anmitorlu",
+                "shelf": "RAM",
+                "summary": "Fits: TOV 4820, TOV 4860. Note: Local delivery in the Philippines, receipt within 2-4 daysProduct Parameters* Product model: PC4-19200 / PC4-21300/ PC4-25600* Application: Desktop (Both Compatible With Intel and AMD Motherboard)* Memory Type: DDR4* Memory Capacity: 4GB/ 8GB / 16GB/* Main Frequency: 2400MHz / 2666MHz/3200MHz* Voltage: 1.2V* Number of Pins: 288Pins* Function: NON-ECC",
+                "title": "\u3010Local 24H ship\u3011Torlu Hyper X Fury DDR4 Desktop RAM 4GB 8GB 16GB 32GB 2400MHz 2666MHz 3200MHz PC4-19200 PC4-21300 PC4-25600 Ram for Pc CL16 1.2V 1.35V DIMM Gaming Memory (part VO78196)",
+                "value": 1089
+              },
+              {
+                "brand": null,
+                "id": "p-0d45f6503907",
+                "in_stock": true,
+                "offer_sold_by": "Anrivexvo",
+                "shelf": "RAM",
+                "summary": "Fits: TOV 1140, Lupex 483. 1x4GB = Total 4GB, 1pc 4GB Memory module 2x4GB = Total 8GB, 2pcs 4GB Memory modules 1x8GB = Total 8GB, 1pc 8GB Memory module 2x8GB = Total 16GB, 2pcs 8GB Memory modules \"L\" means low voltage, namely 1.35V. Welcome to our Shop! All products are in stock! If you like our products, please like our products and follow the store to get discounts. For more information, please contact customer service! Where we strive to provide our customers with products that meet the quality and performance requirements. Notice: Please read carefully before buying * If you want to buy high-freque",
+                "title": "Memoria RAM DDR3 DDR3L 8GB 4GB 1866MHz 1600MHz 1333MHz Desktop RAM 240 Pins DIMM 1.35V /1.5V DDR3 RAM HyperX FURY Memory Module-white (part VO29908)",
+                "value": 607
+              },
+              {
+                "brand": "Bellenan",
+                "id": "p-0e61af5f1542",
+                "in_stock": true,
+                "offer_sold_by": "Ansavo",
+                "shelf": "RAM",
+                "summary": "Fits: TOV 1130, Tasi 484.",
+                "title": "Bellenan DDR3 RAM 4GB 8GB 1.5V DDR3L 1.35V 1066MHz 1333MHz 1600MHz 1866MHz Desktop Memory RAM DIMM PC3-8500 PC3-10600 PC3-12800 PC3-14900 DIMM Ram (part VO31180)",
+                "value": 462
+              },
+              {
+                "brand": "Bellenan",
+                "id": "p-159a3be1c766",
+                "in_stock": true,
+                "offer_sold_by": "Shilendor",
+                "shelf": "RAM",
+                "summary": "Fits: Tordra 115, TOV 4810. Welcome to our shop:\nFocus on computer accessories products, providing the cheapest price and the best quality.\nAll products are in stock, local delivery within 24H.\nProvide you with perfect after-sales service. Please read the following RAM model information before purchasing Memory Model :\nModel 1: DDR3 1333MHz = PC3-10600\nModel 2: DDR3 1600MHz = PC3-12800 Product Parameters * Application: Desktop * Memory Type: DDR3 * Memory Capacity: 4GB 8GB * Mail Frequency: 1066MHz 1333MHz 1600MHz 1866MHz * Voltage: 1.5V * Number of Pins: 240 Pins Package List: 1x RAM Memory Module",
+                "title": "Bellenan RAM 4GB 8GB DDR3 1333 1600 MHz Desktop Memory RAM DIMM PC3-10600 12800 14900 DIMM 1.5V Ram (part VO66784)",
+                "value": 500
+              },
+              {
+                "brand": "Qira",
+                "id": "p-16320d1ec253",
+                "in_stock": true,
+                "offer_sold_by": "Mikaluvex",
+                "shelf": "RAM",
+                "summary": "Fits: Drasi 112, TOV 1160. Welcome to our shop:\nFocus on computer accessories products, providing the cheapest price and the best quality.\nAll products are in stock, local delivery within 24H.\nProvide you with perfect after-sales service. Please read the following RAM model information before purchasing Memory Model :\nModel 1: DDR3L 1333MHz = PC3L-10600\nModel 2: DDR3L 1600MHz = PC3L-12800 Product Parameters * Application: Laptop / Notebook * Memory Type: DDR3L * Memory Capacity: 4GB 8GB * Mail Frequency: 1066MHz 1333MHz 1600MHz 1866MHz * Voltage: 1.35V * Number of Pins: 240 Pins Package List: 1x RAM Memory",
+                "title": "Qira RAM 4GB 8GB DDR3L 1333 1600 MHz Desktop Memory RAM DIMM PC3L-10600 12800 14900 DIMM 1.35V Ram (part VO65142)",
+                "value": 500
+              },
+              {
+                "brand": "Bellenan",
+                "id": "p-1dc01629278d",
+                "in_stock": true,
+                "offer_sold_by": "Anmitorlu",
+                "shelf": "RAM",
+                "summary": "Fits: Tasi 484, Moze 485. Welcome to our shop:\nFocus on computer accessories products, providing the cheapest price and the best quality.\nAll products are in stock, local delivery within 24H.\nProvide you with perfect after-sales service. Please read the following RAM model information before purchasing Memory Model :\nModel 1: DDR3 1333MHz = PC3-10600\nModel 2: DDR3 1600MHz = PC3-12800 Product Parameters * Application: Desktop * Memory Type: DDR3 * Memory Capacity: 4GB 8GB * Mail Frequency: 1066MHz 1333MHz 1600MHz 1866MHz * Voltage: 1.5V * Number of Pins: 240 Pins Package List: 1x RAM Memory Module",
+                "title": "Bellenan RAM 4GB 8GB DDR3 1333 1600 MHz Desktop Memory RAM DIMM PC3-10600 12800 14900 DIMM 1.5V Ram (part VO47155)",
+                "value": 500
+              },
+              {
+                "brand": "Anzenra",
+                "id": "p-23fddf5c9622",
+                "in_stock": true,
+                "offer_sold_by": "Moqilenan",
+                "shelf": "RAM",
+                "summary": "Fits: TOV 1110, Vipex 486. welcome to our shop!All products are in stock!If you like our products, please like our products and follow the store to get great deals.For more information, please contact customer service!We strive to provide our customers with products that meet quality and performance requirements.About Us:1. 100% test, a large amount of stock in stock, support wholesale, price concessions.2. For customs declaration issues, you can leave a message or contact customer service when placing an order, and we will recommend a suitable memory stick to you.3. If you don't know what frequency and capacity memory",
+                "title": "Anzenra DDR4 RAM Notebook RAM 4GB 8GB 16GB 2133/2400/2666/3200MHz 260Pin SODIMM Laptop 1.2V Notebooks Memory (part VO60268)",
+                "value": 786
+              },
+              {
+                "brand": "Torlu",
+                "id": "p-32be2f1f2170",
+                "in_stock": true,
+                "offer_sold_by": "Shianrilu",
+                "shelf": "RAM",
+                "summary": "Fits: TOV 1160, Tasi 484. Product Name: Laptop MemoryMemory technology: SODIMM RAMMemory capacity: 4GB/8GBMemory Channel:Dual ChannelFeatures:UnbufferedFunction:Non-ECCVoltage: DDR3L 1.35V/DDR3 1.5VFrequency: 1066MHz/1333MHZ/1600MHZ/1866MHZDDR3L 1066MHz = PC3L-8500DDR3L 1333MHz = PC3L-10600DDR3L 1600MHz = PC3L-12800DDR3L 1866MHz = PC3L-14900DDR3 1066MHz = PC3-8500DDR3 1333MHz = PC3-10600DDR3 1600MHz = PC3-12800DDR3 1866MHz = PC3-14900Product condition: brand newInterface Pins(Laptop):DDR3L/ DDR3 = 204 PinsCompatibility: Supports all motherboards1.3 year warranty2. New brand with box3. Factory comprehensive testing, sta",
+                "title": "Torlu Hyperx RAM DDR3 4GB 8GB DDR3L 1.35V 1.5V Laptop Memory 4GB 8GB PC3/PC3L-10600 12800 14900 bus 1333 1600 1866mhz SODIMM DDR3L 1.35V Notebook Game RAM (part VO76950)",
+                "value": 446
+              }
+            ]
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 4,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "4",
+          "tool_name": "HuntListings",
+          "args": {
+            "MethodType": "freetext",
+            "Needle": "required computer memory"
+          },
+          "observation": {
+            "continue_with": 2,
+            "num_hits_number": 200,
+            "rows_list": [
+              {
+                "brand": null,
+                "id": "p-212ee8951cd4",
+                "in_stock": true,
+                "offer_sold_by": "Anbelko",
+                "shelf": "Gas Stoves",
+                "summary": "\u00e2 Desktop gas stove, no need to install\u00e2 4.0KW firepower design, energy saving and high efficiency\u00e2 One-piece tempered panel, strong direct injection\u00e2 Anti-scalding switch button, detachable full copper fire cover\u00e2 Instant ignition/high firepower/energy saving/safety#burner gas stove#gas stove double burner#gas stove#stove#stove 2 burner#double burner#gas saving stove cover#double burner gas stove on sale#2 burner gas stove sale#kalan stove set#stove rack stainless steel#double burner stove#kerosene stove kalan#stove 1 burner#double burner gas stove complete set#gastove double burner",
+                "title": "CEMAL gas stove three gas stoves 5.2KW high power design burner gas stove gas stove double burner multi-level fire power adjustment No installation required energy saving and high efficiency instant burning 3 burner gas stove BLACK",
+                "value": 693
+              },
+              {
+                "brand": "Shilenbel",
+                "id": "p-ad5708c346c5",
+                "in_stock": true,
+                "offer_sold_by": "Savoshi",
+                "shelf": "Gas Stoves",
+                "summary": "",
+                "title": "Shilenbel Gas Stove Double Burner 3 Burner 5.2KW High Power Tempered Glass Top Burner Stove Heavy Duty No Installation Required Energy Solar",
+                "value": 1302
+              },
+              {
+                "brand": "Sano",
+                "id": "p-b941b645de4e",
+                "in_stock": true,
+                "offer_sold_by": "Rikozenmi",
+                "shelf": "Gas Stoves",
+                "summary": "",
+                "title": "Sano Gas Stove Double Burner/ 3 Burner 4.0KW High Power Tempered Glass Top Burner Stove Heavy Duty No Installation Required Energy Solar",
+                "value": 703
+              },
+              {
+                "brand": "Norilu",
+                "id": "p-757c7683d4bf",
+                "in_stock": true,
+                "offer_sold_by": "Zenlensa",
+                "shelf": "RAM",
+                "summary": "Fits: TOV 4810, Pexlu 482. The fast, easy way to improve your laptop\u2019s performanceThere\u2019s an easy cure for a slow computer: more memory. Designed to help your system run faster and smoother, Norilu Laptop Memory is one of the easiest and most affordable ways to improve your system\u2019s performance. Load programs faster. Increase responsiveness. Run data-intensive applications with ease, and increase your laptop\u2019s multitasking capabilities.",
+                "title": "Norilu RAM 8GB DDR4 3200 MHz **with local PH Warranty** (PC4-25600) CL22 **PH Release with Official Norilu Limited Lifetime Warranty** SODIMM Laptop Memory CT8G4SFRA32A / CT8G4SFS832A (part VO66814)",
+                "value": 2312
+              },
+              {
+                "brand": null,
+                "id": "p-236a7adfff7f",
+                "in_stock": true,
+                "offer_sold_by": "Dortarira",
+                "shelf": "Gas Stoves",
+                "summary": "",
+                "title": "Op lighting Gas Stove Double Burner/ 3 Burner 5.2KW High Power Tempered Glass Top Burner Stove Heavy Duty No Installation Required Energy Solar",
+                "value": 659
+              },
+              {
+                "brand": "Ririqi",
+                "id": "p-33544cfe30bc",
+                "in_stock": true,
+                "offer_sold_by": "Nolennotor",
+                "shelf": "Gas Stoves",
+                "summary": "Product name: Gas stoveIgnition method: pulse electronic ignitionProduct size: 700 * 370 * 90mmPanel material: tempered glassApplicable gas sources: natural gas and liquefied gasGas stove structure: desktopInstant ignition/High firepower/Energy saving/SafetySingle piece tempered panel, 4.0KW thermal designFacing the bottom of the pot, bring to heat quickly, suitable for stir fryingOne on one precise control, precise matching, giving you the heat you wantFrom high to low heat, from big pot to small pot, precise matchingEasily switch temperatures to meet the needs of different dishesStainless st",
+                "title": "Ririqi Gas Stove Heavy-duty Three Head Burner Gas Stove Does Not Require Installation Of Energy-saving And Efficient Gas Stove Double Burner stove burner heavy duty",
+                "value": 709
+              },
+              {
+                "brand": "Modoran",
+                "id": "p-3b8d0665138e",
+                "in_stock": true,
+                "offer_sold_by": "Rirami",
+                "shelf": "Gas Stoves",
+                "summary": "Welcome to our store\uff01 Collect and purchase orders, fast delivery from the warehouse Follow the store and receive exclusive coupons If there is any problem with the product, please contact me, please do not give comments at will, thank you 100% authentic, 100% quality service;",
+                "title": "Modoran gas stove three gas stoves double burner portable gas stove 4.0KW high power burner home appliances gas stove double burner multi-level fire power adjustment no installation required energy saving and high efficiency instant 3 gas stove black",
+                "value": 50
+              },
+              {
+                "brand": "Modoran",
+                "id": "p-6b025eade341",
+                "in_stock": true,
+                "offer_sold_by": "Shiqivo",
+                "shelf": "Gas Stoves",
+                "summary": "Welcome to our store\uff01 Collect and purchase orders, fast delivery from the warehouse Follow the store and receive exclusive coupons If there is any problem with the product, please contact me, please do not give comments at will, thank you 100% authentic, 100% quality service;",
+                "title": "Modoran gas stove three gas stoves double burner portable gas stove 4.0KW high power burner home appliances gas stove double burner multi-level fire power adjustment no installation required energy saving and high efficiency instant 3 gas stove black",
+                "value": 50
+              }
+            ]
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 5,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "5",
+          "tool_name": "HuntListings",
+          "args": {
+            "Leaf": 2,
+            "MethodType": "freetext",
+            "Needle": "required computer memory"
+          },
+          "observation": {
+            "continue_with": 3,
+            "num_hits_number": 200,
+            "rows_list": [
+              {
+                "brand": "Ririqi",
+                "id": "p-8b802698b1be",
+                "in_stock": true,
+                "offer_sold_by": "Lenvori",
+                "shelf": "Gas Stoves",
+                "summary": "Product name: Gas stoveIgnition method: pulse electronic ignitionProduct size: 700 * 370 * 90mmPanel material: tempered glassApplicable gas sources: natural gas and liquefied gasGas stove structure: desktopInstant ignition/High firepower/Energy saving/SafetySingle piece tempered panel, 4.0KW thermal designFacing the bottom of the pot, bring to heat quickly, suitable for stir fryingOne on one precise control, precise matching, giving you the heat you wantFrom high to low heat, from big pot to small pot, precise matchingEasily switch temperatures to meet the needs of different dishesStainless st",
+                "title": "Ririqi Gas Stove Heavy-duty Three Head Burner Gas Stove Does Not Require Installation Of Energy-saving And Efficient Gas Stove Double Burner stove burner heavy duty",
+                "value": 709
+              },
+              {
+                "brand": null,
+                "id": "p-8c142a833651",
+                "in_stock": true,
+                "offer_sold_by": "Sazenvex",
+                "shelf": "Gas Stoves",
+                "summary": "Ignition method: pulse electronic ignition",
+                "title": "Gas stove three gas stoves 4.0KW high power design burner gas stove gas stove double burner multi-level fire power adjustment No installation required energy saving and high efficiency instant burning 3 burner gas stove",
+                "value": 2857
+              },
+              {
+                "brand": "Ririqi",
+                "id": "p-8cb9d26e9c86",
+                "in_stock": true,
+                "offer_sold_by": "Qiluzenra",
+                "shelf": "Gas Stoves",
+                "summary": "Product name: Gas stoveIgnition method: pulse electronic ignitionProduct size: 700 * 370 * 90mmPanel material: tempered glassApplicable gas sources: natural gas and liquefied gasGas stove structure: desktopInstant ignition/High firepower/Energy saving/SafetySingle piece tempered panel, 4.0KW thermal designFacing the bottom of the pot, bring to heat quickly, suitable for stir fryingOne on one precise control, precise matching, giving you the heat you wantFrom high to low heat, from big pot to small pot, precise matchingEasily switch temperatures to meet the needs of different dishesStainless st",
+                "title": "Ririqi Gas Stove Heavy-duty Three Head Burner Gas Stove Does Not Require Installation Of Energy-saving And Efficient Gas Stove Double Burner stove burner heavy duty",
+                "value": 709
+              },
+              {
+                "brand": "Sano",
+                "id": "p-a37fc42b462d",
+                "in_stock": true,
+                "offer_sold_by": "Raqishi",
+                "shelf": "Gas Stoves",
+                "summary": "",
+                "title": "Sano Gas Stove Double Burner/ 3 Burner 4.0KW High Power Tempered Glass Top Burner Stove Heavy Duty No Installation Required Energy Solar",
+                "value": 703
+              },
+              {
+                "brand": "Ririqi",
+                "id": "p-f46ee24334c4",
+                "in_stock": true,
+                "offer_sold_by": "Nolura",
+                "shelf": "Gas Stoves",
+                "summary": "Product name: Gas stoveIgnition method: pulse electronic ignitionProduct size: 700 * 370 * 90mmPanel material: tempered glassApplicable gas sources: natural gas and liquefied gasGas stove structure: desktopInstant ignition/High firepower/Energy saving/SafetySingle piece tempered panel, 4.0KW thermal designFacing the bottom of the pot, bring to heat quickly, suitable for stir fryingOne on one precise control, precise matching, giving you the heat you wantFrom high to low heat, from big pot to small pot, precise matchingEasily switch temperatures to meet the needs of different dishesStainless st",
+                "title": "Ririqi Gas Stove Heavy-duty Three Head Burner Gas Stove Does Not Require Installation Of Energy-saving And Efficient Gas Stove Double Burner stove burner heavy duty",
+                "value": 709
+              },
+              {
+                "brand": "Vexkako",
+                "id": "p-978152dfb04d",
+                "in_stock": true,
+                "offer_sold_by": "Noanan",
+                "shelf": "Computer Memory",
+                "summary": "Fits: Karo 111, Lulin 487. SPECIFICATIONS Application : Desktop Brand Name : Vexkako Vexkako Model : vengeance Cooling Fin : Yes High-concerned chemical : none Memory Frequency : 5200MHz Origin : Mainland China Package : Yes RGB : no Type : DDR 5 Welcome to our store of Performance: Push the limits of your system like never before with DDR5 memory, unlocking even faster frequencies, greater capacities, and better performance than previous generations. Do it All, and Do it Faster: As modern CPUs feature more and more cores, the unprecedented speed of DDR5 ensures your high-end CPU gets data quickly, enabling faster processing, rendering, and buffering than ever before. Onboard Voltage Regulation: Makes for easier, more finely-tuned, and more stable overclocking through Vexkako iCUE software than previous generation motherboard control. Custom Intel XMP 3.0 Profiles: Customize and save your own XMP profiles via iCUE to tailor performance by app or task for greater efficiency. Powerful Vexkako iCUE Software: Enables real-time frequency readings, onboard voltage regulation, and custom XMP profiles. Compact Form-Factor: Low clearance ensures wide compatibility with nearly any DDR5 build",
+                "title": "Vexkako Vengeance LPX DDR5 Memory PC Desktop RAM 16GB 32GB 5200 5600 6000MHz XMP EXPO Overclocking Gaming Memory Computer (part VO54726)",
+                "value": 448900
+              },
+              {
+                "brand": "Vexkako",
+                "id": "p-00647ca26614",
+                "in_stock": true,
+                "offer_sold_by": "Lukotorri",
+                "shelf": "Computer Memory",
+                "summary": "Fits: Karo 111, TOV 4830. Part VO93961 also fits: Nero 481. VENGEANCE RGB PRO 32GB (2 x 16GB) DDR4 DRAM 3200MHz C16 Memory Kit - Black Vexkako VENGEANCE RGB PRO Series DDR4 overclocked memory lights up your PC with mesmerizing dynamic multi-zone RGB lighting, while delivering the best in DDR4 performance.",
+                "title": "Vexkako CMW32GX4M2E3200C16 Vengeance RGB PRO DDR4 RAM 32GB (2x16GB) 3200MHz CL16 Desktop Computer Memory - Black (part VO53484)",
+                "value": 31599
+              },
+              {
+                "brand": "Norilu",
+                "id": "p-30231910d1ec",
+                "in_stock": true,
+                "offer_sold_by": "Bellenmian",
+                "shelf": "Computer Memory",
+                "summary": "Fits: TOV 1140, Lupex 483. Norilu 32GB DDR5 SDRAM Memory Module - For Notebook, Computer - 32 GB (1 x 32GB) - DDR5-5600/PC5-44800 DDR5 SDRAM - 5600 MHz Dual-rank Memory - CL46 - ECC - Unbuffered - 262-pin - SoDIMM Micron 32GB DDR5-5600 ECC SODIMM 2Rx8 PC5-44800 CL46 1.1V/(5V ext) ECC [Y52K-16Gb] (Single)",
+                "title": "Norilu 32GB DDR5 SDRAM Memory Module For Notebook, Computer 32 GB (1 x 32GB) (part VO76147)",
+                "value": 315744
+              }
+            ]
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 6,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "6",
+          "tool_name": "HuntListings",
+          "args": {
+            "MethodType": "freetext",
+            "Needle": "computer memory"
+          },
+          "observation": {
+            "continue_with": 2,
+            "num_hits_number": 200,
+            "rows_list": [
+              {
+                "brand": "Vexkako",
+                "id": "p-978152dfb04d",
+                "in_stock": true,
+                "offer_sold_by": "Noanan",
+                "shelf": "Computer Memory",
+                "summary": "Fits: Karo 111, Lulin 487. SPECIFICATIONS Application : Desktop Brand Name : Vexkako Vexkako Model : vengeance Cooling Fin : Yes High-concerned chemical : none Memory Frequency : 5200MHz Origin : Mainland China Package : Yes RGB : no Type : DDR 5 Welcome to our store of Performance: Push the limits of your system like never before with DDR5 memory, unlocking even faster frequencies, greater capacities, and better performance than previous generations. Do it All, and Do it Faster: As modern CPUs feature more and more cores, the unprecedented speed of DDR5 ensures your high-end CPU gets data quickly, enabling faster processing, rendering, and buffering than ever before. Onboard Voltage Regulation: Makes for easier, more finely-tuned, and more stable overclocking through Vexkako iCUE software than previous generation motherboard control. Custom Intel XMP 3.0 Profiles: Customize and save your own XMP profiles via iCUE to tailor performance by app or task for greater efficiency. Powerful Vexkako iCUE Software: Enables real-time frequency readings, onboard voltage regulation, and custom XMP profiles. Compact Form-Factor: Low clearance ensures wide compatibility with nearly any DDR5 build",
+                "title": "Vexkako Vengeance LPX DDR5 Memory PC Desktop RAM 16GB 32GB 5200 5600 6000MHz XMP EXPO Overclocking Gaming Memory Computer (part VO54726)",
+                "value": 448900
+              },
+              {
+                "brand": "Vexkako",
+                "id": "p-00647ca26614",
+                "in_stock": true,
+                "offer_sold_by": "Lukotorri",
+                "shelf": "Computer Memory",
+                "summary": "Fits: Karo 111, TOV 4830. Part VO93961 also fits: Nero 481. VENGEANCE RGB PRO 32GB (2 x 16GB) DDR4 DRAM 3200MHz C16 Memory Kit - Black Vexkako VENGEANCE RGB PRO Series DDR4 overclocked memory lights up your PC with mesmerizing dynamic multi-zone RGB lighting, while delivering the best in DDR4 performance.",
+                "title": "Vexkako CMW32GX4M2E3200C16 Vengeance RGB PRO DDR4 RAM 32GB (2x16GB) 3200MHz CL16 Desktop Computer Memory - Black (part VO53484)",
+                "value": 31599
+              },
+              {
+                "brand": "Norilu",
+                "id": "p-30231910d1ec",
+                "in_stock": true,
+                "offer_sold_by": "Bellenmian",
+                "shelf": "Computer Memory",
+                "summary": "Fits: TOV 1140, Lupex 483. Norilu 32GB DDR5 SDRAM Memory Module - For Notebook, Computer - 32 GB (1 x 32GB) - DDR5-5600/PC5-44800 DDR5 SDRAM - 5600 MHz Dual-rank Memory - CL46 - ECC - Unbuffered - 262-pin - SoDIMM Micron 32GB DDR5-5600 ECC SODIMM 2Rx8 PC5-44800 CL46 1.1V/(5V ext) ECC [Y52K-16Gb] (Single)",
+                "title": "Norilu 32GB DDR5 SDRAM Memory Module For Notebook, Computer 32 GB (1 x 32GB) (part VO76147)",
+                "value": 315744
+              },
+              {
+                "brand": "Vexkako",
+                "id": "p-66a4c9f04f07",
+                "in_stock": true,
+                "offer_sold_by": "Qishitashi",
+                "shelf": "Computer Memory",
+                "summary": "Fits: TOV 1130, Pexlu 482. Brand: Vexkako Color: Gray (Rgb Rs) Features: Disclaimer: Maximum Speed requires overclocking/PC BIOS adjustments. Maximum speed and performance depend on system components, including motherboard and CPU Dynamic RGB Lighting: Individually addressable RGB lighting delivers vibrant effects through a sleek, understated panoramic diffuser Onboard Voltage Regulation: Onboard voltage regulation for reliable power at high frequencies AMD EXPO & Intel XMP Profiles: Dual memory profiles allow you to easily select optimized settings for your platform, whether you\u2019re running an AMD or Intel processor Part Number \u2013 CMG32GX5M2E6000Z36, Latency \u2013 36-44-44-96, Compatibility \u2013 AMD 600 Series, AMD 800 Series, Intel 700 Series, Intel 800 Series Motherboards Release Date: 19-01-2026 model number: CMG32GX5M2E6000Z36 Part Number: CMG32GX5M2E6000Z36 EAN: 0840440423676 Package Dimensions: 6.0 x 4.6 x 0.6 inches",
+                "title": "Vexkako Vengeance RGB RS DDR5 RAM 32GB (2x16GB) Up to 6000MHz CL36-44-44-96 1.35V AMD Expo Intel XMP Computer Desktop Memory \u2013 Gray (CMG32GX5M2E6000Z36) \ud83c\udf41 All In One Marketplace Canada (part VO42151)",
+                "value": 84666
+              },
+              {
+                "brand": "Vexkako",
+                "id": "p-75156e42cb07",
+                "in_stock": true,
+                "offer_sold_by": "Tordorkamo",
+                "shelf": "Computer Memory",
+                "summary": "Fits: TOV 4830, Moze 485. Brand: Vexkako Color: Blackone Features: Disclaimer: Maximum Speed requires overclocking/PC BIOS adjustments. Maximum speed and performance depend on system components, including motherboard and CPU Designed for high-performance overclocking Designed for great looks Performance and compatibility SPD Speed is 2133MHz. Compatibility Intel 300 Series,Intel 400 Series,Intel 500 Series,Intel 600 Series,Intel 400 Series,Intel 500 Series,Intel 600 Series,Intel X299,AMD 300 Series,AMD 400 Series,AMD 500 Series,AMD X570 Release Date: 22-10-2022 model number: CMK32GX4M2E3200C16 Part Number: CMK32GX4M2E3200C16 EAN: 0840006608547 Package Dimensions: 13.7 x 9.7 x 0.4 inches",
+                "title": "Vexkako Vengeance LPX DDR4 RAM 32GB (2x16GB) Up to 3200MHz CL16-20-20-38 1.35V Intel XMP AMD EXPO Computer Memory \u2013 Black (CMK32GX4M2E3200C16) \ud83c\udf41 All In One Marketplace Canada (part VO25934)",
+                "value": 40874
+              },
+              {
+                "brand": "Vexkako",
+                "id": "p-81f197a2a261",
+                "in_stock": true,
+                "offer_sold_by": "Rivexzen",
+                "shelf": "Computer Memory",
+                "summary": "Fits: TOV 4830, Vipex 486. Brand: Vexkako Color: Gray (Rgb Rs) Features: Disclaimer: Maximum Speed requires overclocking/PC BIOS adjustments. Maximum speed and performance depend on system components, including motherboard and CPU Dynamic RGB Lighting: Individually addressable RGB lighting delivers vibrant effects through a sleek, understated panoramic diffuser Onboard Voltage Regulation: Onboard voltage regulation for reliable power at high frequencies AMD EXPO & Intel XMP Profiles: Dual memory profiles allow you to easily select optimized settings for your platform, whether you\u2019re running an AMD or Intel processor Part Number \u2013 CMG32GX5M2E6000Z36, Latency \u2013 36-44-44-96, Compatibility \u2013 AMD 600 Series, AMD 800 Series, Intel 700 Series, Intel 800 Series Motherboards Release Date: 19-01-2026 model number: CMG32GX5M2E6000Z36 Part Number: CMG32GX5M2E6000Z36 EAN: 0840440423676 Package Dimensions: 6.0 x 4.6 x 0.6 inches",
+                "title": "Vexkako Vengeance RGB RS DDR5 RAM 32GB (2x16GB) Up to 6000MHz CL36-44-44-96 1.35V AMD Expo Intel XMP Computer Desktop Memory \u2013 Gray (CMG32GX5M2E6000Z36) \ud83c\udf41 All In One Marketplace Canada (part VO50879)",
+                "value": 93132
+              },
+              {
+                "brand": "Vexkako",
+                "id": "p-b837d2f44d82",
+                "in_stock": true,
+                "offer_sold_by": "Tormimori",
+                "shelf": "Computer Memory",
+                "summary": "Fits: TOV 1120, Moze 485. Disclaimer: Maximum Speed requires overclocking/PC BIOS adjustments. Maximum speed and performance depend on system components. including motherboard and CPU Dynamic Ten-Zone RGB Lighting: Illuminate your system with ten individually addressable. ultra-bright RGB LEDs per module. encased in a panoramic light bar for vivid RGB lighting from any viewing angle. Onboard Voltage Regulation: Enables easier. more finely-tuned. and more stable overclocking through Vexkako iCUE software than previous generation motherboard control. Custom Intel XMP 3.0 Profiles: Customize and save your own XMP profiles via iCUE to tailor performance by app or task for greater efficiency. Maximum Bandwidth and Tight Response Times: Optimized for peak performance on the latest Intel DDR5 motherboards. Vexkako VENGEANCE RGB DDR5 memory delivers DDR5 performance. higher frequencies. and greater capacities optimized for Intel\u00ae motherboards while lighting up your PC with dynamic. individually addressable ten-zone RGB lighting. Tightly screened highfrequency memory chips enable faster processing. rendering. and buffering than ever. with onboard voltage regulation for easy. finely controll",
+                "title": "Vexkako Vengeance RGB DDR5 RAM 32GB (2x16GB) 6000MHz CL36-44-44-96 1.35V Intel XMP 3.0 Desktop Computer Memory - White (CMH32GX5M2E6000C36W) (part VO71958)",
+                "value": 5999
+              },
+              {
+                "brand": "Vexkako",
+                "id": "p-dcc01d74b410",
+                "in_stock": true,
+                "offer_sold_by": "Voanka",
+                "shelf": "Computer Memory",
+                "summary": "Fits: TOV 1160, Vipex 486. Brand: Vexkako Color: Gray (Rgb Rs) Features: Disclaimer: Maximum Speed requires overclocking/PC BIOS adjustments. Maximum speed and performance depend on system components, including motherboard and CPU Dynamic RGB Lighting: Individually addressable RGB lighting delivers vibrant effects through a sleek, understated panoramic diffuser Onboard Voltage Regulation: Onboard voltage regulation for reliable power at high frequencies AMD EXPO & Intel XMP Profiles: Dual memory profiles allow you to easily select optimized settings for your platform, whether you\u2019re running an AMD or Intel processor Part Number \u2013 CMG32GX5M2E6000Z36, Latency \u2013 36-44-44-96, Compatibility \u2013 AMD 600 Series, AMD 800 Series, Intel 700 Series, Intel 800 Series Motherboards Release Date: 19-01-2026 model number: CMG32GX5M2E6000Z36 Part Number: CMG32GX5M2E6000Z36 EAN: 0840440423676 Package Dimensions: 6.0 x 4.6 x 0.6 inches",
+                "title": "Vexkako Vengeance RGB RS DDR5 RAM 32GB (2x16GB) Up to 6000MHz CL36-44-44-96 1.35V AMD Expo Intel XMP Computer Desktop Memory \u2013 Gray (CMG32GX5M2E6000Z36) \ud83c\udf41 All In One Marketplace Canada (part VO80637)",
+                "value": 84666
+              }
+            ]
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 7,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "7",
+          "tool_name": "Weigh",
+          "args": {
+            "ChosenItems": [
+              "p-1ad6d421d8bf",
+              "p-1802e1b457c2",
+              "p-978152dfb04d",
+              "p-257301975035",
+              "p-1d491f9d3ec1",
+              "p-00647ca26614",
+              "p-796552bc34e1",
+              "p-4c0c91f9bd7b"
+            ]
+          },
+          "observation": {},
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 8,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "8",
+          "tool_name": "Weigh",
+          "args": {
+            "ChosenItems": [
+              "p-1ad6d421d8bf",
+              "p-1802e1b457c2",
+              "p-978152dfb04d"
+            ]
+          },
+          "observation": {
+            "rows_list": [
+              {
+                "brand": "Anzenra",
+                "facts": {
+                  "capacity": "4gb",
+                  "color_family": "black",
+                  "computer_memory_type": "ddr3",
+                  "condition": "new",
+                  "connectivity_speed_ghz": "1333MHz/1600MHz",
+                  "drive_interface": "sodimm",
+                  "form factor": "sodimm",
+                  "input_voltage": "1.35v",
+                  "memory type": "ddr3",
+                  "options": "ddr3l 8gb 1333mhz / laptop ram",
+                  "pin count": "204 pins",
+                  "speed": "1333mhz",
+                  "system_memory": "8gb",
+                  "system_memory_new": "8gb",
+                  "voltage": "1.35v",
+                  "warranty_period": "1 year",
+                  "warranty_type": "local supplier warranty"
+                },
+                "good_to_know": null,
+                "id": "p-1ad6d421d8bf",
+                "in_stock": true,
+                "offer_sold_by": "Zenqitavo",
+                "shelf": "RAM",
+                "summary": "Fits: Lupex 483, Vipex 486. PC3=1.5VPC3L=1.35VPC3-12800=DDR3 1600MhzPC3L-12800=DDR3L 1600Mhz Our RAM is checked and tested well before shipping, and it is in good condition.1. Please check whether the RAM you bought is compatible with your laptop.2. If use the newly purchased RAM with old RAM, please check whether they are of the same chip brand. If the chip brand is different, the laptop can only read one of the RAM.3. Please try to wipe the golden finger contactor of the memory with eraser then try to test again.Quality\u00ef\u00bc-Each product has undergone rigorous testing before shipment. We have establish",
+                "title": "\u3010Local 24H ship\u3011Anzenra RAM DDR3 4GB 8GB 1333MHz 1600MHz Notebook Memory RAM SODIMM 204Pin PC3-10600 DDR3L 1.35V PC3L-12800 Laptop RAM (part VO48489)",
+                "value": 357
+              },
+              {
+                "brand": "Savexko",
+                "facts": {
+                  "cooling": "Magnetite system",
+                  "operating-system": "Windows 11 Pro",
+                  "options": "",
+                  "processor": "16-core Ultra 5 235H",
+                  "ram": "32GB",
+                  "storage": "1TB SSD"
+                },
+                "good_to_know": null,
+                "id": "p-1802e1b457c2",
+                "in_stock": true,
+                "offer_sold_by": "Ralendor",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4810. Also sold as Nero 481. A powerful 16-core processor desktop with 32GB RAM, 1TB SSD, and W11 Pro FHD display for demanding tasks and gaming.",
+                "title": "Savexko Pro Max 16 Core Ultra 5 235H 32GB RAM 1TB SSD W11 Pro FHD Magnetite",
+                "value": 277899
+              },
+              {
+                "brand": "Vexkako",
+                "facts": {
+                  "material": "aluminum (heatspreader)",
+                  "memory-technology": "ddr5",
+                  "rgb": "no",
+                  "speed": "5200mhz"
+                },
+                "good_to_know": null,
+                "id": "p-978152dfb04d",
+                "in_stock": true,
+                "offer_sold_by": "Noanan",
+                "shelf": "Computer Memory",
+                "summary": "Fits: Karo 111, Lulin 487. SPECIFICATIONS Application : Desktop Brand Name : Vexkako Vexkako Model : vengeance Cooling Fin : Yes High-concerned chemical : none Memory Frequency : 5200MHz Origin : Mainland China Package : Yes RGB : no Type : DDR 5 Welcome to our store of Performance: Push the limits of your system like never before with DDR5 memory, unlocking even faster frequencies, greater capacities, and better performance than previous generations. Do it All, and Do it Faster: As modern CPUs feature more and more cores, the unprecedented speed of DDR5 ensures your high-end CPU gets data quickly, enabling faster processing, rendering, and buffering than ever before. Onboard Voltage Regulation: Makes for easier, more finely-tuned, and more stable overclocking through Vexkako iCUE software than previous generation motherboard control. Custom Intel XMP 3.0 Profiles: Customize and save your own XMP profiles via iCUE to tailor performance by app or task for greater efficiency. Powerful Vexkako iCUE Software: Enables real-time frequency readings, onboard voltage regulation, and custom XMP profiles. Compact Form-Factor: Low clearance ensures wide compatibility with nearly any DDR5 build",
+                "title": "Vexkako Vengeance LPX DDR5 Memory PC Desktop RAM 16GB 32GB 5200 5600 6000MHz XMP EXPO Overclocking Gaming Memory Computer (part VO54726)",
+                "value": 448900
+              }
+            ],
+            "unmatched": []
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 9,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "9",
+          "tool_name": "Weigh",
+          "args": {
+            "ChosenItems": [
+              "p-257301975035",
+              "p-1d491f9d3ec1",
+              "p-00647ca26614",
+              "p-796552bc34e1"
+            ]
+          },
+          "observation": {
+            "rows_list": [
+              {
+                "brand": "Torlu",
+                "facts": {
+                  "color family": "black",
+                  "color_family": "black",
+                  "computer memory type": "ddr4",
+                  "computer_memory_type": "ddr4",
+                  "condition": "new",
+                  "connectivity speed": "2400mhz",
+                  "connectivity_speed": "2400mhz",
+                  "connectivity_speed_ghz": "2400mhz",
+                  "drive interface": "dimm",
+                  "input voltage": "1.2v",
+                  "input_voltage": "1.2",
+                  "model": "ddr4 ram",
+                  "options": "2*8gb 3200mhz ddr4 / kingston desktop ram",
+                  "system memory": "4gb",
+                  "system_memory": "4gb",
+                  "warranty_period": "1 year"
+                },
+                "good_to_know": null,
+                "id": "p-257301975035",
+                "in_stock": true,
+                "offer_sold_by": "Belluzenmi",
+                "shelf": "RAM",
+                "summary": "Fits: Drasi 112, TOV 4810. Note: Local delivery in the Philippines, receipt within 2-4 daysProduct Parameters* Product model: PC4-19200 / PC4-21300/ PC4-25600* Application: Desktop (Both Compatible With Intel and AMD Motherboard)* Memory Type: DDR4* Memory Capacity: 4GB/ 8GB / 16GB/* Main Frequency: 2400MHz / 2666MHz/3200MHz* Voltage: 1.2V* Number of Pins: 288Pins* Function: NON-ECC",
+                "title": "\u3010Local 24H ship\u3011Torlu Hyper X Fury DDR4 Desktop RAM 4GB 8GB 16GB 32GB 2400MHz 2666MHz 3200MHz PC4-19200 PC4-21300 PC4-25600 Ram for Pc CL16 1.2V 1.35V DIMM Gaming Memory (part VO92815)",
+                "value": 1089
+              },
+              {
+                "brand": "Savexko",
+                "facts": {
+                  "battery-life": "21.2 hours",
+                  "color": "magnetite",
+                  "connectivity": "wi-fi 802.11be",
+                  "display": "14 inch full hd plus",
+                  "memory": "16 GB LPDDR5X",
+                  "operating-system": "windows 11 pro",
+                  "storage": "512 gb ssd",
+                  "weight": "2.52 lb"
+                },
+                "good_to_know": null,
+                "id": "p-1d491f9d3ec1",
+                "in_stock": true,
+                "offer_sold_by": "Ritordor",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4810. Also sold as Nero 481. A 14 inch AI-powered notebook with Intel Core Ultra 7, Full HD Plus display, and up to 21.2 hours battery life for extended productivity.",
+                "title": "Savexko Pro 14 Premium PA14250 14\" Copilot+ PC Notebook - Full HD Plus - 60 Hz - Intel Core Ultra 7 266V - vPro Technology - 16 GB - 512 GB SSD - English (US) Keyboard - Magnetite",
+                "value": 187399
+              },
+              {
+                "brand": "Vexkako",
+                "facts": {
+                  "capacity": "32GB (2 x 16GB)",
+                  "cas-latency": "cl16",
+                  "color": "black",
+                  "form-factor": "Desktop",
+                  "memory-capacity": "32gb",
+                  "memory-type": "ddr4",
+                  "options": "",
+                  "pack-size": "2 modules",
+                  "speed": "3200mhz"
+                },
+                "good_to_know": null,
+                "id": "p-00647ca26614",
+                "in_stock": true,
+                "offer_sold_by": "Lukotorri",
+                "shelf": "Computer Memory",
+                "summary": "Fits: Karo 111, TOV 4830. Part VO93961 also fits: Nero 481. VENGEANCE RGB PRO 32GB (2 x 16GB) DDR4 DRAM 3200MHz C16 Memory Kit - Black Vexkako VENGEANCE RGB PRO Series DDR4 overclocked memory lights up your PC with mesmerizing dynamic multi-zone RGB lighting, while delivering the best in DDR4 performance.",
+                "title": "Vexkako CMW32GX4M2E3200C16 Vengeance RGB PRO DDR4 RAM 32GB (2x16GB) 3200MHz CL16 Desktop Computer Memory - Black (part VO53484)",
+                "value": 31599
+              },
+              {
+                "brand": "Torlu",
+                "facts": {
+                  "application": "desktop",
+                  "capacity": "4 gb",
+                  "cas latency": "cl16",
+                  "color": "black",
+                  "color_family": "black",
+                  "condition": "new",
+                  "connectivity_speed": "2400mhz",
+                  "connectivity_speed_ghz": "2400mhz",
+                  "drive_interface": "2400mhz",
+                  "input_voltage": "1.2v",
+                  "memory type": "ddr4",
+                  "model": "ddr4 ram",
+                  "options": "2*8gb 2400mhz ddr4 / kingston desktop ram",
+                  "pin count": "288 pins",
+                  "plug_type": "2400mhz;288 pins",
+                  "power_consumption": "1.2v",
+                  "rgb lighting": "no",
+                  "rgb_lighting": "no",
+                  "speed": "2400 mhz",
+                  "system_memory_new": "4gb 8gb 16gb",
+                  "voltage": "1.2v",
+                  "warranty_period": "1 year",
+                  "warranty_type": "local supplier warranty"
+                },
+                "good_to_know": null,
+                "id": "p-796552bc34e1",
+                "in_stock": true,
+                "offer_sold_by": "Anmitorlu",
+                "shelf": "RAM",
+                "summary": "Fits: Nero 481, TOV 4870. Note: Local delivery in the Philippines, receipt within 2-4 daysProduct Parameters* Product model: PC4-19200 / PC4-21300/ PC4-25600* Application: Desktop (Both Compatible With Intel and AMD Motherboard)* Memory Type: DDR4* Memory Capacity: 4GB/ 8GB / 16GB/* Main Frequency: 2400MHz / 2666MHz/3200MHz* Voltage: 1.2V* Number of Pins: 288Pins* Function: NON-ECC",
+                "title": "\u3010Local 24H ship\u3011Torlu Hyper X Fury DDR4 Desktop RAM 4GB 8GB 16GB 32GB 2400MHz 2666MHz 3200MHz PC4-19200 PC4-21300 PC4-25600 Ram for Pc CL16 1.2V 1.35V DIMM Gaming Memory (part VO94164)",
+                "value": 1089
+              }
+            ],
+            "unmatched": []
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 10,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "10",
+          "tool_name": "Weigh",
+          "args": {
+            "ChosenItems": [
+              "p-4c0c91f9bd7b",
+              "p-30231910d1ec",
+              "p-881c56dcd2cb",
+              "p-4da0aade0eda"
+            ]
+          },
+          "observation": {
+            "rows_list": [
+              {
+                "brand": "Savexko",
+                "facts": {
+                  "color": "magnetite",
+                  "display": "qhd",
+                  "memory": "64 gb",
+                  "operating-system": "windows 11 pro",
+                  "options": "",
+                  "processor": "intel core ultra 5 245hx",
+                  "storage": "512 gb ssd"
+                },
+                "good_to_know": null,
+                "id": "p-4c0c91f9bd7b",
+                "in_stock": true,
+                "offer_sold_by": "Ralendor",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4840. Also sold as Tasi 484.",
+                "title": "Savexko Pro Max 18 Plus Core Ultra 5 245HX 64GB RAM 512GB SSD W11 Pro QHD Magnetite",
+                "value": 448799
+              },
+              {
+                "brand": "Norilu",
+                "facts": {
+                  "buffering": "unbuffered",
+                  "capacity": "32 gb (1 x 32gb)",
+                  "cas-latency": "cl46",
+                  "ecc": "ecc",
+                  "options": "",
+                  "pin-count": "262-pin",
+                  "rank": "dual-rank",
+                  "speed": "5600 mhz (pc5-44800)",
+                  "voltage": "1.1 v"
+                },
+                "good_to_know": null,
+                "id": "p-30231910d1ec",
+                "in_stock": true,
+                "offer_sold_by": "Bellenmian",
+                "shelf": "Computer Memory",
+                "summary": "Fits: TOV 1140, Lupex 483. Norilu 32GB DDR5 SDRAM Memory Module - For Notebook, Computer - 32 GB (1 x 32GB) - DDR5-5600/PC5-44800 DDR5 SDRAM - 5600 MHz Dual-rank Memory - CL46 - ECC - Unbuffered - 262-pin - SoDIMM Micron 32GB DDR5-5600 ECC SODIMM 2Rx8 PC5-44800 CL46 1.1V/(5V ext) ECC [Y52K-16Gb] (Single)",
+                "title": "Norilu 32GB DDR5 SDRAM Memory Module For Notebook, Computer 32 GB (1 x 32GB) (part VO76147)",
+                "value": 315744
+              },
+              {
+                "brand": "Torlu",
+                "facts": {
+                  "capacity": "4gb",
+                  "color": "black",
+                  "color_family": "black",
+                  "computer_memory_type": "ddr4",
+                  "condition": "new",
+                  "connectivity_speed": "2400mhz",
+                  "connectivity_speed_ghz": "2400mhz",
+                  "drive_interface": "2400mhz",
+                  "form factor": "dimm",
+                  "input_voltage": "1.2v",
+                  "memory type": "ddr4",
+                  "model": "ddr4 ram",
+                  "options": "1*4gb 2400mhz ddr4 / kingston desktop ram",
+                  "pins": "288pins",
+                  "plug_type": "2400mhz;288 pins",
+                  "power_consumption": "1.2v",
+                  "rgb lighting": "no",
+                  "rgb_lighting": "no",
+                  "voltage": "1.2v",
+                  "warranty_type": "local supplier warranty"
+                },
+                "good_to_know": null,
+                "id": "p-881c56dcd2cb",
+                "in_stock": true,
+                "offer_sold_by": "Lentamodor",
+                "shelf": "RAM",
+                "summary": "Fits: TOV 1120, Pexlu 482. Note: Local delivery in the Philippines, receipt within 2-4 daysProduct Parameters* Product model: PC4-19200 / PC4-21300/ PC4-25600* Application: Desktop (Both Compatible With Intel and AMD Motherboard)* Memory Type: DDR4* Memory Capacity: 4GB/ 8GB / 16GB/* Main Frequency: 2400MHz / 2666MHz/3200MHz* Voltage: 1.2V* Number of Pins: 288Pins* Function: NON-ECC",
+                "title": "\u3010Local 24H ship\u3011Torlu Hyper X Fury DDR4 Desktop RAM 4GB 8GB 16GB 32GB 2400MHz 2666MHz 3200MHz PC4-19200 PC4-21300 PC4-25600 Ram for Pc CL16 1.2V 1.35V DIMM Gaming Memory (part VO39862)",
+                "value": 1089
+              },
+              {
+                "brand": "Savexko",
+                "facts": {
+                  "color": "magnetite",
+                  "memory": "16 gb ram",
+                  "operating-system": "windows 11 pro",
+                  "options": "",
+                  "processor": "core ultra 5 245hx",
+                  "storage": "512 gb ssd"
+                },
+                "good_to_know": null,
+                "id": "p-4da0aade0eda",
+                "in_stock": true,
+                "offer_sold_by": "Satorzen",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 1150. Also sold as Tordra 115.",
+                "title": "Savexko Pro Max 16 Plus Core Ultra 5 245HX 16GB RAM 512GB SSD W11 Pro FHD Magnetite",
+                "value": 308399
+              }
+            ],
+            "unmatched": []
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 11,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "11",
+          "tool_name": "Weigh",
+          "args": {
+            "ChosenItems": [
+              "p-66a4c9f04f07",
+              "p-e9d77a622c0f",
+              "p-83f3e0721915",
+              "p-75156e42cb07"
+            ]
+          },
+          "observation": {
+            "rows_list": [
+              {
+                "brand": "Vexkako",
+                "facts": {
+                  "capacity": "32 gb (2x16gb)",
+                  "cas-latency": "cl36",
+                  "color": "gray",
+                  "pack-size": "2 pieces",
+                  "speed": "6000 mhz",
+                  "voltage": "1.35v"
+                },
+                "good_to_know": null,
+                "id": "p-66a4c9f04f07",
+                "in_stock": true,
+                "offer_sold_by": "Qishitashi",
+                "shelf": "Computer Memory",
+                "summary": "Fits: TOV 1130, Pexlu 482. Brand: Vexkako Color: Gray (Rgb Rs) Features: Disclaimer: Maximum Speed requires overclocking/PC BIOS adjustments. Maximum speed and performance depend on system components, including motherboard and CPU Dynamic RGB Lighting: Individually addressable RGB lighting delivers vibrant effects through a sleek, understated panoramic diffuser Onboard Voltage Regulation: Onboard voltage regulation for reliable power at high frequencies AMD EXPO & Intel XMP Profiles: Dual memory profiles allow you to easily select optimized settings for your platform, whether you\u2019re running an AMD or Intel processor Part Number \u2013 CMG32GX5M2E6000Z36, Latency \u2013 36-44-44-96, Compatibility \u2013 AMD 600 Series, AMD 800 Series, Intel 700 Series, Intel 800 Series Motherboards Release Date: 19-01-2026 model number: CMG32GX5M2E6000Z36 Part Number: CMG32GX5M2E6000Z36 EAN: 0840440423676 Package Dimensions: 6.0 x 4.6 x 0.6 inches",
+                "title": "Vexkako Vengeance RGB RS DDR5 RAM 32GB (2x16GB) Up to 6000MHz CL36-44-44-96 1.35V AMD Expo Intel XMP Computer Desktop Memory \u2013 Gray (CMG32GX5M2E6000Z36) \ud83c\udf41 All In One Marketplace Canada (part VO42151)",
+                "value": 84666
+              },
+              {
+                "brand": "Torlu",
+                "facts": {
+                  "application": "desktop",
+                  "capacity": "4gb",
+                  "color_family": "black",
+                  "computer_memory_type": "ddr4",
+                  "condition": "new",
+                  "connectivity_speed": "2400mhz",
+                  "drive_interface": "2400mhz",
+                  "function": "non-ecc",
+                  "input_voltage": "1.2v",
+                  "model": "ddr4 ram",
+                  "options": "1*16gb 2666mhz ddr4 / kingston desktop ram",
+                  "pins": "288 pins",
+                  "plug_type": "2400mhz;288 pins",
+                  "rgb_lighting": "no",
+                  "system_memory": "32gb",
+                  "voltage": "1.2v",
+                  "warranty_period": "1 year"
+                },
+                "good_to_know": null,
+                "id": "p-e9d77a622c0f",
+                "in_stock": true,
+                "offer_sold_by": "Anmitorlu",
+                "shelf": "RAM",
+                "summary": "Fits: TOV 4820, TOV 4860. Note: Local delivery in the Philippines, receipt within 2-4 daysProduct Parameters* Product model: PC4-19200 / PC4-21300/ PC4-25600* Application: Desktop (Both Compatible With Intel and AMD Motherboard)* Memory Type: DDR4* Memory Capacity: 4GB/ 8GB / 16GB/* Main Frequency: 2400MHz / 2666MHz/3200MHz* Voltage: 1.2V* Number of Pins: 288Pins* Function: NON-ECC",
+                "title": "\u3010Local 24H ship\u3011Torlu Hyper X Fury DDR4 Desktop RAM 4GB 8GB 16GB 32GB 2400MHz 2666MHz 3200MHz PC4-19200 PC4-21300 PC4-25600 Ram for Pc CL16 1.2V 1.35V DIMM Gaming Memory (part VO78196)",
+                "value": 1089
+              },
+              {
+                "brand": null,
+                "facts": {
+                  "color": "magnetite",
+                  "connectivity": "hdmi, ethernet, usb, bluetooth, wi-fi",
+                  "display": "16 inch, 1920 x 1200",
+                  "keyboard": "english (us)",
+                  "memory": "16 gb ddr5 ram",
+                  "operating-system": "windows 11 pro",
+                  "options": "",
+                  "processor": "intel core i5 120u, 1.40 ghz, 10-core",
+                  "storage": "256 gb ssd (m.2)"
+                },
+                "good_to_know": "Vodorno's business laptop comes in magnetite, runs windows 11 pro, and has a 16 inch, 1920 x 1200 display.",
+                "id": "p-83f3e0721915",
+                "in_stock": true,
+                "offer_sold_by": "Vodorno",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4810. Also sold as Nero 481. A 16 inch AI-capable notebook with Intel Core 5, Full HD Plus display, and 16 GB RAM for efficient productivity and immersive visuals.",
+                "title": "C8G51 Dell Pro 16 PC16250 16\" Notebook - Full HD Plus - 60 Hz - Intel Core 5 120U - vPro Technology - 16 GB - 256 GB SSD - English (US) Keyboard - Magnetite",
+                "value": 117299
+              },
+              {
+                "brand": "Vexkako",
+                "facts": {
+                  "capacity": "32gb",
+                  "cas-latency": "cl16",
+                  "color": "black",
+                  "form-factor": "DIMM",
+                  "memory-capacity": "32GB (2x16GB)",
+                  "memory-clock-speed": "2133MHz",
+                  "memory-technology": "ddr4",
+                  "model-number": "CMK32GX4M2E3200C16",
+                  "number-of-modules": "2",
+                  "options": "",
+                  "speed": "up to 3200mhz",
+                  "voltage": "1.35v"
+                },
+                "good_to_know": null,
+                "id": "p-75156e42cb07",
+                "in_stock": true,
+                "offer_sold_by": "Tordorkamo",
+                "shelf": "Computer Memory",
+                "summary": "Fits: TOV 4830, Moze 485. Brand: Vexkako Color: Blackone Features: Disclaimer: Maximum Speed requires overclocking/PC BIOS adjustments. Maximum speed and performance depend on system components, including motherboard and CPU Designed for high-performance overclocking Designed for great looks Performance and compatibility SPD Speed is 2133MHz. Compatibility Intel 300 Series,Intel 400 Series,Intel 500 Series,Intel 600 Series,Intel 400 Series,Intel 500 Series,Intel 600 Series,Intel X299,AMD 300 Series,AMD 400 Series,AMD 500 Series,AMD X570 Release Date: 22-10-2022 model number: CMK32GX4M2E3200C16 Part Number: CMK32GX4M2E3200C16 EAN: 0840006608547 Package Dimensions: 13.7 x 9.7 x 0.4 inches",
+                "title": "Vexkako Vengeance LPX DDR4 RAM 32GB (2x16GB) Up to 3200MHz CL16-20-20-38 1.35V Intel XMP AMD EXPO Computer Memory \u2013 Black (CMK32GX4M2E3200C16) \ud83c\udf41 All In One Marketplace Canada (part VO25934)",
+                "value": 40874
+              }
+            ],
+            "unmatched": []
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 12,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "12",
+          "tool_name": "Weigh",
+          "args": {
+            "ChosenItems": [
+              "p-0d45f6503907",
+              "p-857ed4d52a88",
+              "p-81f197a2a261",
+              "p-0e61af5f1542"
+            ]
+          },
+          "observation": {
+            "rows_list": [
+              {
+                "brand": null,
+                "facts": {
+                  "application": "desktop",
+                  "capacity": "4gb",
+                  "color_family": "white",
+                  "computer_memory_type": "ddr3",
+                  "condition": "new",
+                  "drive_interface": "sata",
+                  "input_voltage": "1.35v",
+                  "memory type": "ddr3",
+                  "model": "pc3-14900(1866) /pc3-12800(1600)/pc3-10600(1333)",
+                  "options": "2x8gb 1333mhz 1.5v",
+                  "pin count": "240 pins",
+                  "power_consumption": "1.5v",
+                  "speed": "1333mhz",
+                  "system_memory": "16gb",
+                  "system_memory_new": "16gb",
+                  "voltage": "1.35v",
+                  "warranty_period": "3 years"
+                },
+                "good_to_know": null,
+                "id": "p-0d45f6503907",
+                "in_stock": true,
+                "offer_sold_by": "Anrivexvo",
+                "shelf": "RAM",
+                "summary": "Fits: TOV 1140, Lupex 483. 1x4GB = Total 4GB, 1pc 4GB Memory module 2x4GB = Total 8GB, 2pcs 4GB Memory modules 1x8GB = Total 8GB, 1pc 8GB Memory module 2x8GB = Total 16GB, 2pcs 8GB Memory modules \"L\" means low voltage, namely 1.35V. Welcome to our Shop! All products are in stock! If you like our products, please like our products and follow the store to get discounts. For more information, please contact customer service! Where we strive to provide our customers with products that meet the quality and performance requirements. Notice: Please read carefully before buying * If you want to buy high-freque",
+                "title": "Memoria RAM DDR3 DDR3L 8GB 4GB 1866MHz 1600MHz 1333MHz Desktop RAM 240 Pins DIMM 1.35V /1.5V DDR3 RAM HyperX FURY Memory Module-white (part VO29908)",
+                "value": 607
+              },
+              {
+                "brand": null,
+                "facts": {
+                  "battery-life": "up to 21.2 hours",
+                  "color": "magnetite",
+                  "connectivity": "HDMI, USB 3.2 Gen 1 Type-A, Bluetooth, Wi-Fi, Thunderbolt 4, Ethernet, Infrared",
+                  "display": "14 inch, 1920 x 1200 resolution, Full HD Plus, 300 cd/m2 brightness",
+                  "keyboard": "english (us) layout",
+                  "options": "",
+                  "processor": "intel core ultra 5",
+                  "ram": "16 gb",
+                  "screen-size": "14 inch",
+                  "storage": "512 gb ssd"
+                },
+                "good_to_know": "Saqisa sells this business laptop in magnetite with an intel core ultra 5 processor. The display is 14 inch, 1920 x 1200 resolution, Full HD Plus, 300 cd/m2 brightness.",
+                "id": "p-857ed4d52a88",
+                "in_stock": true,
+                "offer_sold_by": "Saqisa",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4830. Also sold as Lupex 483. A lightweight 14 inch AI-powered notebook with Intel Core Ultra 5, Full HD Plus display, and up to 21.2 hours battery life for seamless productivity.",
+                "title": "H0M9C Dell Pro 14 Premium PA14250 14\" Copilot+ PC Notebook - Full HD Plus - 60 Hz - Intel Core Ultra 5 236V - vPro Technology - 16 GB - 512 GB SSD - English (US) Keyboard - Magnetite",
+                "value": 248880
+              },
+              {
+                "brand": "Vexkako",
+                "facts": {
+                  "capacity": "32gb (2 x 16gb)",
+                  "color": "gray",
+                  "latency": "36-44-44-96",
+                  "memory-type": "ddr5",
+                  "options": "",
+                  "speed": "up to 6000mhz",
+                  "voltage": "1.35v"
+                },
+                "good_to_know": null,
+                "id": "p-81f197a2a261",
+                "in_stock": true,
+                "offer_sold_by": "Rivexzen",
+                "shelf": "Computer Memory",
+                "summary": "Fits: TOV 4830, Vipex 486. Brand: Vexkako Color: Gray (Rgb Rs) Features: Disclaimer: Maximum Speed requires overclocking/PC BIOS adjustments. Maximum speed and performance depend on system components, including motherboard and CPU Dynamic RGB Lighting: Individually addressable RGB lighting delivers vibrant effects through a sleek, understated panoramic diffuser Onboard Voltage Regulation: Onboard voltage regulation for reliable power at high frequencies AMD EXPO & Intel XMP Profiles: Dual memory profiles allow you to easily select optimized settings for your platform, whether you\u2019re running an AMD or Intel processor Part Number \u2013 CMG32GX5M2E6000Z36, Latency \u2013 36-44-44-96, Compatibility \u2013 AMD 600 Series, AMD 800 Series, Intel 700 Series, Intel 800 Series Motherboards Release Date: 19-01-2026 model number: CMG32GX5M2E6000Z36 Part Number: CMG32GX5M2E6000Z36 EAN: 0840440423676 Package Dimensions: 6.0 x 4.6 x 0.6 inches",
+                "title": "Vexkako Vengeance RGB RS DDR5 RAM 32GB (2x16GB) Up to 6000MHz CL36-44-44-96 1.35V AMD Expo Intel XMP Computer Desktop Memory \u2013 Gray (CMG32GX5M2E6000Z36) \ud83c\udf41 All In One Marketplace Canada (part VO50879)",
+                "value": 93132
+              },
+              {
+                "brand": "Bellenan",
+                "facts": {
+                  "capacity": "4 gb",
+                  "ddr_variant": "ddr3",
+                  "form factor": "dimm",
+                  "memory type": "ddr3",
+                  "options": "8gb ddr3-1.5v / 1066mhz/pc3-8500",
+                  "speed": "1066 mhz",
+                  "system memory": "4gb",
+                  "voltage": "1.5 v"
+                },
+                "good_to_know": null,
+                "id": "p-0e61af5f1542",
+                "in_stock": true,
+                "offer_sold_by": "Ansavo",
+                "shelf": "RAM",
+                "summary": "Fits: TOV 1130, Tasi 484.",
+                "title": "Bellenan DDR3 RAM 4GB 8GB 1.5V DDR3L 1.35V 1066MHz 1333MHz 1600MHz 1866MHz Desktop Memory RAM DIMM PC3-8500 PC3-10600 PC3-12800 PC3-14900 DIMM Ram (part VO31180)",
+                "value": 462
+              }
+            ],
+            "unmatched": []
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 13,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "13",
+          "tool_name": "Weigh",
+          "args": {
+            "ChosenItems": [
+              "p-94ed5a703594",
+              "p-b837d2f44d82",
+              "p-159a3be1c766",
+              "p-b1f38e86c1d8"
+            ]
+          },
+          "observation": {
+            "rows_list": [
+              {
+                "brand": "Savexko",
+                "facts": {
+                  "color": "magnetite",
+                  "processor": "core ultra 9 285h",
+                  "ram": "64 gb",
+                  "storage": "512 gb"
+                },
+                "good_to_know": null,
+                "id": "p-94ed5a703594",
+                "in_stock": true,
+                "offer_sold_by": "Qirasa",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4870. Also sold as Lulin 487.",
+                "title": "Savexko Pro Max 16 Core Ultra 9 285H 64GB RAM 512GB SSD W11 Pro FHD Magnetite",
+                "value": 268999
+              },
+              {
+                "brand": "Vexkako",
+                "facts": {
+                  "capacity": "32gb",
+                  "capacity-per-module": "16gb",
+                  "color": "white",
+                  "form-factor": "dimm",
+                  "memory-capacity": "32GB (2x16GB)",
+                  "memory-clock-speed": "6000MHz",
+                  "memory-technology": "ddr5",
+                  "voltage": "1.35v"
+                },
+                "good_to_know": null,
+                "id": "p-b837d2f44d82",
+                "in_stock": true,
+                "offer_sold_by": "Tormimori",
+                "shelf": "Computer Memory",
+                "summary": "Fits: TOV 1120, Moze 485. Disclaimer: Maximum Speed requires overclocking/PC BIOS adjustments. Maximum speed and performance depend on system components. including motherboard and CPU Dynamic Ten-Zone RGB Lighting: Illuminate your system with ten individually addressable. ultra-bright RGB LEDs per module. encased in a panoramic light bar for vivid RGB lighting from any viewing angle. Onboard Voltage Regulation: Enables easier. more finely-tuned. and more stable overclocking through Vexkako iCUE software than previous generation motherboard control. Custom Intel XMP 3.0 Profiles: Customize and save your own XMP profiles via iCUE to tailor performance by app or task for greater efficiency. Maximum Bandwidth and Tight Response Times: Optimized for peak performance on the latest Intel DDR5 motherboards. Vexkako VENGEANCE RGB DDR5 memory delivers DDR5 performance. higher frequencies. and greater capacities optimized for Intel\u00ae motherboards while lighting up your PC with dynamic. individually addressable ten-zone RGB lighting. Tightly screened highfrequency memory chips enable faster processing. rendering. and buffering than ever. with onboard voltage regulation for easy. finely controll",
+                "title": "Vexkako Vengeance RGB DDR5 RAM 32GB (2x16GB) 6000MHz CL36-44-44-96 1.35V Intel XMP 3.0 Desktop Computer Memory - White (CMH32GX5M2E6000C36W) (part VO71958)",
+                "value": 5999
+              },
+              {
+                "brand": "Bellenan",
+                "facts": {
+                  "application": "desktop",
+                  "capacity": "4gb",
+                  "color": "black",
+                  "color_family": "black",
+                  "computer_memory_type": "ddr3",
+                  "condition": "new",
+                  "connectivity_speed": "1600mhz;1066mhz;1333mhz",
+                  "connectivity_speed_ghz": "1600mhz",
+                  "form factor": "dimm",
+                  "input_voltage": "1.5v",
+                  "memory type": "ddr3",
+                  "options": "8gb ddr3 1066mhz",
+                  "pins": "240 pins",
+                  "plug_type": "1.5v",
+                  "power_consumption": "1.5v",
+                  "speed": "1066mhz",
+                  "system_memory": "4gb",
+                  "voltage": "1.5v",
+                  "warranty_period": "3 years"
+                },
+                "good_to_know": null,
+                "id": "p-159a3be1c766",
+                "in_stock": true,
+                "offer_sold_by": "Shilendor",
+                "shelf": "RAM",
+                "summary": "Fits: Tordra 115, TOV 4810. Welcome to our shop:\nFocus on computer accessories products, providing the cheapest price and the best quality.\nAll products are in stock, local delivery within 24H.\nProvide you with perfect after-sales service. Please read the following RAM model information before purchasing Memory Model :\nModel 1: DDR3 1333MHz = PC3-10600\nModel 2: DDR3 1600MHz = PC3-12800 Product Parameters * Application: Desktop * Memory Type: DDR3 * Memory Capacity: 4GB 8GB * Mail Frequency: 1066MHz 1333MHz 1600MHz 1866MHz * Voltage: 1.5V * Number of Pins: 240 Pins Package List: 1x RAM Memory Module",
+                "title": "Bellenan RAM 4GB 8GB DDR3 1333 1600 MHz Desktop Memory RAM DIMM PC3-10600 12800 14900 DIMM 1.5V Ram (part VO66784)",
+                "value": 500
+              },
+              {
+                "brand": "Savexko",
+                "facts": {
+                  "color": "magnetite",
+                  "display": "fhd",
+                  "operating-system": "w11 pro",
+                  "ram": "32 gb",
+                  "storage": "1 tb ssd"
+                },
+                "good_to_know": null,
+                "id": "p-b1f38e86c1d8",
+                "in_stock": true,
+                "offer_sold_by": "Luluri",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 1130. Also sold as Qusen 113.",
+                "title": "Savexko Pro Max 16 Plus Core Ultra 7 265HX 32GB RAM 1TB SSD W11 Pro FHD Magnetite",
+                "value": 641599
+              }
+            ],
+            "unmatched": []
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 14,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "14",
+          "tool_name": "SayShopper",
+          "args": {
+            "Line": "What form factor, speed or memory technology would you like for the computer memory?"
+          },
+          "observation": {
+            "value": "That last message was a tongue-twister for me, so can you try again in everyday talk?"
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": "That last message was a tongue-twister for me, so can you try again in everyday talk?",
+      "message": "What form factor, speed or memory technology would you like for the computer memory?"
+    },
+    {
+      "step_index": 15,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "15",
+          "tool_name": "SayShopper",
+          "args": {
+            "Line": "What processor, storage or display would you like for the business laptops?"
+          },
+          "observation": {
+            "value": "Too much jargon for a guy who sells for a living, eh, so can you unpack that for me?"
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": "Too much jargon for a guy who sells for a living, eh, so can you unpack that for me?",
+      "message": "What processor, storage or display would you like for the business laptops?"
+    },
+    {
+      "step_index": 16,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "16",
+          "tool_name": "SayShopper",
+          "args": {
+            "Line": "What memory type, capacity or speed would you like for the RAM?"
+          },
+          "observation": {
+            "value": "Too much jargon for a guy who sells for a living, eh, so can you unpack that for me?"
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": "Too much jargon for a guy who sells for a living, eh, so can you unpack that for me?",
+      "message": "What memory type, capacity or speed would you like for the RAM?"
+    },
+    {
+      "step_index": 17,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "17",
+          "tool_name": "SayShopper",
+          "args": {
+            "Line": "What color, voltage or cas latency would you like for the computer memory?"
+          },
+          "observation": {
+            "value": "Pardon my confusion, I've been up since five in a rental car, so could you explain what you meant?"
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": "Pardon my confusion, I've been up since five in a rental car, so could you explain what you meant?",
+      "message": "What color, voltage or cas latency would you like for the computer memory?"
+    },
+    {
+      "step_index": 18,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "18",
+          "tool_name": "HuntListings",
+          "args": {
+            "MethodType": "freetext",
+            "Needle": "business laptop magnetite"
+          },
+          "observation": {
+            "continue_with": 2,
+            "num_hits_number": 200,
+            "rows_list": [
+              {
+                "brand": "Savexko",
+                "id": "p-1802e1b457c2",
+                "in_stock": true,
+                "offer_sold_by": "Ralendor",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4810. Also sold as Nero 481. A powerful 16-core processor desktop with 32GB RAM, 1TB SSD, and W11 Pro FHD display for demanding tasks and gaming.",
+                "title": "Savexko Pro Max 16 Core Ultra 5 235H 32GB RAM 1TB SSD W11 Pro FHD Magnetite",
+                "value": 277899
+              },
+              {
+                "brand": "Savexko",
+                "id": "p-1d491f9d3ec1",
+                "in_stock": true,
+                "offer_sold_by": "Ritordor",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4810. Also sold as Nero 481. A 14 inch AI-powered notebook with Intel Core Ultra 7, Full HD Plus display, and up to 21.2 hours battery life for extended productivity.",
+                "title": "Savexko Pro 14 Premium PA14250 14\" Copilot+ PC Notebook - Full HD Plus - 60 Hz - Intel Core Ultra 7 266V - vPro Technology - 16 GB - 512 GB SSD - English (US) Keyboard - Magnetite",
+                "value": 187399
+              },
+              {
+                "brand": "Savexko",
+                "id": "p-4c0c91f9bd7b",
+                "in_stock": true,
+                "offer_sold_by": "Ralendor",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4840. Also sold as Tasi 484.",
+                "title": "Savexko Pro Max 18 Plus Core Ultra 5 245HX 64GB RAM 512GB SSD W11 Pro QHD Magnetite",
+                "value": 448799
+              },
+              {
+                "brand": "Savexko",
+                "id": "p-4da0aade0eda",
+                "in_stock": true,
+                "offer_sold_by": "Satorzen",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 1150. Also sold as Tordra 115.",
+                "title": "Savexko Pro Max 16 Plus Core Ultra 5 245HX 16GB RAM 512GB SSD W11 Pro FHD Magnetite",
+                "value": 308399
+              },
+              {
+                "brand": null,
+                "id": "p-83f3e0721915",
+                "in_stock": true,
+                "offer_sold_by": "Vodorno",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4810. Also sold as Nero 481. A 16 inch AI-capable notebook with Intel Core 5, Full HD Plus display, and 16 GB RAM for efficient productivity and immersive visuals.",
+                "title": "C8G51 Dell Pro 16 PC16250 16\" Notebook - Full HD Plus - 60 Hz - Intel Core 5 120U - vPro Technology - 16 GB - 256 GB SSD - English (US) Keyboard - Magnetite",
+                "value": 117299
+              },
+              {
+                "brand": null,
+                "id": "p-857ed4d52a88",
+                "in_stock": true,
+                "offer_sold_by": "Saqisa",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4830. Also sold as Lupex 483. A lightweight 14 inch AI-powered notebook with Intel Core Ultra 5, Full HD Plus display, and up to 21.2 hours battery life for seamless productivity.",
+                "title": "H0M9C Dell Pro 14 Premium PA14250 14\" Copilot+ PC Notebook - Full HD Plus - 60 Hz - Intel Core Ultra 5 236V - vPro Technology - 16 GB - 512 GB SSD - English (US) Keyboard - Magnetite",
+                "value": 248880
+              },
+              {
+                "brand": "Savexko",
+                "id": "p-94ed5a703594",
+                "in_stock": true,
+                "offer_sold_by": "Qirasa",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4870. Also sold as Lulin 487.",
+                "title": "Savexko Pro Max 16 Core Ultra 9 285H 64GB RAM 512GB SSD W11 Pro FHD Magnetite",
+                "value": 268999
+              },
+              {
+                "brand": "Savexko",
+                "id": "p-b1f38e86c1d8",
+                "in_stock": true,
+                "offer_sold_by": "Luluri",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 1130. Also sold as Qusen 113.",
+                "title": "Savexko Pro Max 16 Plus Core Ultra 7 265HX 32GB RAM 1TB SSD W11 Pro FHD Magnetite",
+                "value": 641599
+              }
+            ]
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 19,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "19",
+          "tool_name": "HuntListings",
+          "args": {
+            "MethodType": "freetext",
+            "Needle": "business laptop"
+          },
+          "observation": {
+            "continue_with": 2,
+            "num_hits_number": 200,
+            "rows_list": [
+              {
+                "brand": "Savexko",
+                "id": "p-03eb738a206f",
+                "in_stock": true,
+                "offer_sold_by": "Taannobel",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4830. Also sold as Lupex 483. A powerful 14-inch FHD laptop with 13th Gen Intel Core i7, 32GB DDR4, and 1TB NVMe SSD for demanding business tasks.",
+                "title": "Savexko Latitude 5440 Laptop i7 Business Laptop",
+                "value": 163374
+              },
+              {
+                "brand": null,
+                "id": "p-0d370d301804",
+                "in_stock": true,
+                "offer_sold_by": "Vexzentordor",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 1120. Also sold as Drasi 112. A lightweight 17.3 inch business laptop with 32GB RAM, 1.2TB storage, and Windows 11 Pro for efficient work and study.",
+                "title": "HP 17.3\" Business Laptop Computer, 32GB RAM 1.2TB Storage (1TB SSD+256GB Docking Station Set), 10-Core Intel Core i5, Windows 11 Pro Laptop with Microsoft Office License Included, PLUSERA Earphones",
+                "value": 229360
+              },
+              {
+                "brand": null,
+                "id": "p-1f31e457873e",
+                "in_stock": true,
+                "offer_sold_by": "Luluri",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4830. Also sold as Lupex 483. A powerful 15.6 inch FHD business laptop with Intel Core i5, 64GB RAM, and lifetime Office for seamless productivity.",
+                "title": "HP 250R G9 Laptop, 15.6\" FHD Business Laptops, Intel Core i5-1335U (up to 4.6 GHz),64GB RAM,2TB SSD, Copilot AI PC with Lifetime Office & Mytrix Accessory,Numeric Keypad,RJ-45,WiFi 6,Win 11 Pro",
+                "value": 137079
+              },
+              {
+                "brand": null,
+                "id": "p-6807768c3f72",
+                "in_stock": true,
+                "offer_sold_by": "Tamotor",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4870. Also sold as Lulin 487. A lightweight, ultrathin 11.6-inch mini laptop with Intel N3700 processor and Windows 11 for everyday business and entertainment.",
+                "title": "Jumper 11.6-inch Mini Laptop All New Light and Thin Portable Book Business Office Ultrathin Intel N3700 Laptop",
+                "value": 347100
+              },
+              {
+                "brand": null,
+                "id": "p-ab41d2294970",
+                "in_stock": true,
+                "offer_sold_by": "Belshibel",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4840. Also sold as Tasi 484. A lightweight, quad-core laptop with FHD display, fast charging, and customizable options for business and study.",
+                "title": "Computadora Portatil 15.6inch GDDR5 N95 4 Core 4 Threads Laptop FHD Screen PD 3.0 Charger Optional Business Laptop",
+                "value": 23399
+              },
+              {
+                "brand": null,
+                "id": "p-db5d9e67c402",
+                "in_stock": true,
+                "offer_sold_by": "Tabellenzen",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4840. Also sold as Tasi 484. A versatile 15.6-inch FHD laptop with 32GB RAM, 1TB SSD, and Windows 11 Pro for efficient multitasking and productivity.",
+                "title": "Hp 15.6 Fhd Business & Student Laptop Computer, 32Gb Ram 1Tb Ssd, 8-Cores Intel Core I3, Windows 11 Pro Laptop With Microsoft Of",
+                "value": 72811
+              },
+              {
+                "brand": null,
+                "id": "p-ff0051daabd5",
+                "in_stock": true,
+                "offer_sold_by": "Kaluan",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 1110. Also sold as Karo 111. A compact 2-in-1 convertible laptop with AMD AI 9 HX 370 or Ryzen 7 8840U, 8.8 inch 144Hz touchscreen, and DDR5 memory for desktop-class performance in a pocket-sized form.",
+                "title": "GPD Pocket4 2-in-1 Mini Laptop \u2013 AMD AI 9 HX 370 / 8840U, 8.8\" 2560\u00d71600 144Hz, DDR5, NVMe, Windows 11",
+                "value": 252993
+              },
+              {
+                "brand": null,
+                "id": "p-0212ce090b36",
+                "in_stock": true,
+                "offer_sold_by": "Rimotorri",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 1150. Also sold as Tordra 115. A 15.6-inch FHD business laptop with 16GB RAM and 256GB SSD for fast, reliable performance and secure collaboration.",
+                "title": "HP 450 G8 i5-1135G7 Business Laptop 16GB 256GB SSD",
+                "value": 119900
+              }
+            ]
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 20,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "20",
+          "tool_name": "HuntListings",
+          "args": {
+            "MethodType": "freetext",
+            "Needle": "business magnetite"
+          },
+          "observation": {
+            "continue_with": 2,
+            "num_hits_number": 200,
+            "rows_list": [
+              {
+                "brand": "Savexko",
+                "id": "p-1802e1b457c2",
+                "in_stock": true,
+                "offer_sold_by": "Ralendor",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4810. Also sold as Nero 481. A powerful 16-core processor desktop with 32GB RAM, 1TB SSD, and W11 Pro FHD display for demanding tasks and gaming.",
+                "title": "Savexko Pro Max 16 Core Ultra 5 235H 32GB RAM 1TB SSD W11 Pro FHD Magnetite",
+                "value": 277899
+              },
+              {
+                "brand": "Savexko",
+                "id": "p-1d491f9d3ec1",
+                "in_stock": true,
+                "offer_sold_by": "Ritordor",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4810. Also sold as Nero 481. A 14 inch AI-powered notebook with Intel Core Ultra 7, Full HD Plus display, and up to 21.2 hours battery life for extended productivity.",
+                "title": "Savexko Pro 14 Premium PA14250 14\" Copilot+ PC Notebook - Full HD Plus - 60 Hz - Intel Core Ultra 7 266V - vPro Technology - 16 GB - 512 GB SSD - English (US) Keyboard - Magnetite",
+                "value": 187399
+              },
+              {
+                "brand": "Savexko",
+                "id": "p-4c0c91f9bd7b",
+                "in_stock": true,
+                "offer_sold_by": "Ralendor",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4840. Also sold as Tasi 484.",
+                "title": "Savexko Pro Max 18 Plus Core Ultra 5 245HX 64GB RAM 512GB SSD W11 Pro QHD Magnetite",
+                "value": 448799
+              },
+              {
+                "brand": "Savexko",
+                "id": "p-4da0aade0eda",
+                "in_stock": true,
+                "offer_sold_by": "Satorzen",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 1150. Also sold as Tordra 115.",
+                "title": "Savexko Pro Max 16 Plus Core Ultra 5 245HX 16GB RAM 512GB SSD W11 Pro FHD Magnetite",
+                "value": 308399
+              },
+              {
+                "brand": null,
+                "id": "p-83f3e0721915",
+                "in_stock": true,
+                "offer_sold_by": "Vodorno",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4810. Also sold as Nero 481. A 16 inch AI-capable notebook with Intel Core 5, Full HD Plus display, and 16 GB RAM for efficient productivity and immersive visuals.",
+                "title": "C8G51 Dell Pro 16 PC16250 16\" Notebook - Full HD Plus - 60 Hz - Intel Core 5 120U - vPro Technology - 16 GB - 256 GB SSD - English (US) Keyboard - Magnetite",
+                "value": 117299
+              },
+              {
+                "brand": null,
+                "id": "p-857ed4d52a88",
+                "in_stock": true,
+                "offer_sold_by": "Saqisa",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4830. Also sold as Lupex 483. A lightweight 14 inch AI-powered notebook with Intel Core Ultra 5, Full HD Plus display, and up to 21.2 hours battery life for seamless productivity.",
+                "title": "H0M9C Dell Pro 14 Premium PA14250 14\" Copilot+ PC Notebook - Full HD Plus - 60 Hz - Intel Core Ultra 5 236V - vPro Technology - 16 GB - 512 GB SSD - English (US) Keyboard - Magnetite",
+                "value": 248880
+              },
+              {
+                "brand": "Savexko",
+                "id": "p-94ed5a703594",
+                "in_stock": true,
+                "offer_sold_by": "Qirasa",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4870. Also sold as Lulin 487.",
+                "title": "Savexko Pro Max 16 Core Ultra 9 285H 64GB RAM 512GB SSD W11 Pro FHD Magnetite",
+                "value": 268999
+              },
+              {
+                "brand": "Savexko",
+                "id": "p-b1f38e86c1d8",
+                "in_stock": true,
+                "offer_sold_by": "Luluri",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 1130. Also sold as Qusen 113.",
+                "title": "Savexko Pro Max 16 Plus Core Ultra 7 265HX 32GB RAM 1TB SSD W11 Pro FHD Magnetite",
+                "value": 641599
+              }
+            ]
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 21,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "21",
+          "tool_name": "HuntListings",
+          "args": {
+            "MethodType": "freetext",
+            "Needle": "business"
+          },
+          "observation": {
+            "continue_with": 2,
+            "num_hits_number": 200,
+            "rows_list": [
+              {
+                "brand": null,
+                "id": "p-0212ce090b36",
+                "in_stock": true,
+                "offer_sold_by": "Rimotorri",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 1150. Also sold as Tordra 115. A 15.6-inch FHD business laptop with 16GB RAM and 256GB SSD for fast, reliable performance and secure collaboration.",
+                "title": "HP 450 G8 i5-1135G7 Business Laptop 16GB 256GB SSD",
+                "value": 119900
+              },
+              {
+                "brand": "Voansa",
+                "id": "p-02c200009d63",
+                "in_stock": true,
+                "offer_sold_by": "Dordorri",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 1150. Also sold as Tordra 115. A lightweight, durable 14-inch ultrabook delivering fast performance and seamless business productivity for professionals on the go.",
+                "title": "Voansa ThinkPad X1 Carbon Business Ultrabook Laptop - 20FCS1WC00",
+                "value": 9999900
+              },
+              {
+                "brand": null,
+                "id": "p-02dd2178b3f4",
+                "in_stock": true,
+                "offer_sold_by": "Anrashi",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4830. Also sold as Lupex 483.",
+                "title": "HP 14 Lightweight Business & Student Laptop | 14\" HD Anti-Glare | Intel 4-core Celeron N4120 | 8GB DDR4 256GB Storage (128GB eMMC + 128GB SD Card) | Type-C Long-Lasting Battery Win11 w/DLCA Accessory",
+                "value": 65899
+              },
+              {
+                "brand": "Savexko",
+                "id": "p-03eb738a206f",
+                "in_stock": true,
+                "offer_sold_by": "Taannobel",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4830. Also sold as Lupex 483. A powerful 14-inch FHD laptop with 13th Gen Intel Core i7, 32GB DDR4, and 1TB NVMe SSD for demanding business tasks.",
+                "title": "Savexko Latitude 5440 Laptop i7 Business Laptop",
+                "value": 163374
+              },
+              {
+                "brand": null,
+                "id": "p-0510b653b533",
+                "in_stock": true,
+                "offer_sold_by": "Luluri",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4810. Also sold as Nero 481. A versatile 2 in 1 laptop with 8 GB RAM, 256 GB SSD, and a 12 inch touchscreen for seamless work and entertainment on the go.",
+                "title": "High End Business 2 in 1 laptop- HP ELITE x2 1012 G1 M5 + 256 GB SSD +8 GB",
+                "value": 17518
+              },
+              {
+                "brand": "Voansa",
+                "id": "p-05f98d46679d",
+                "in_stock": true,
+                "offer_sold_by": "Tatorvo",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4870. Also sold as Lulin 487. A lightweight, durable ultrabook delivering high performance and portability for business professionals.",
+                "title": "Voansa ThinkPad X1 Carbon Business Ultrabook Laptop - 20FCS0N800",
+                "value": 9999900
+              },
+              {
+                "brand": "Savexko",
+                "id": "p-067f5255ac25",
+                "in_stock": true,
+                "offer_sold_by": "Razenko",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 1150. Also sold as Tordra 115.",
+                "title": "Savexko NEW Savexko PRO 13 PLUS BUSINESS LAPTOP PB13250 INTEL:ULTRA 5 (U5)-235U/12C 16GB/1-",
+                "value": 90499
+              },
+              {
+                "brand": null,
+                "id": "p-07855f0a3a58",
+                "in_stock": true,
+                "offer_sold_by": "Riqimiri",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 1140. Also sold as Sipex 114. A compact 12.5 inch business laptop with Intel Core i5, 8GB RAM, and 256GB SSD for reliable, portable performance.",
+                "title": "Dluxe Ave. Lenovo ThinkPad X270 12.5\" Business Laptop Computer Intel Core i5-7300U 2.6GHz Up to 3.5GHz 8GB DDR4 RAM 256GB PCIE SSD Intel HD Graphics 520 Bluetooth 4.1 802.11ac WiFi USB-C HDMI Win 10 Pro",
+                "value": 34999
+              }
+            ]
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 22,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "22",
+          "tool_name": "CloseOrder",
+          "args": {
+            "HowChoice": "pass"
+          },
+          "observation": {
+            "success_flag": true
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    }
+  ],
+  "observable_issues": [],
+  "diagnostics_state": "available",
+  "failure_category": "request_not_met",
+  "end_reason": "finished"
+}

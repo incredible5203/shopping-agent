@@ -1,0 +1,1142 @@
+{
+  "agent_version_id": "06a0057e-13a3-77bf-8000-82fa383d6162",
+  "suite_id": 3,
+  "problems": [
+    {
+      "problem_id": "069dd149-19e6-72b4-8000-4cb61d222090",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "8919b529-2d1d-491b-b24e-2982f3958ff8",
+      "validator_results": [
+        {
+          "eval_run_id": "06a010f1-87b4-749b-8000-ea48eac670ec",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5.1",
+            "reasoning_explanation": "Gate 4 passed: In Step 3, agent compares candidates stating 'I am sticking with the SC SIAM CNC body screw because it is the only one explicitly mentioning HONDA in the title, whereas the others are general hardware kits.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-05-10T23:10:24.873158",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 188.88064098358154
+        },
+        {
+          "eval_run_id": "06a010f3-b5c7-792c-8000-5e7be569e1c0",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 5 compares pid 5013768817 (₱23.0) vs pid 2134391098 (₱1908.86) vs pid 4932274619 (₱126.0) with keyword and price reasoning."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-05-10T23:13:57.712525",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 46.61758637428284
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-19eb-76bd-8000-fa0f972f3231",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "8919b529-2d1d-491b-b24e-2982f3958ff8",
+      "validator_results": [
+        {
+          "eval_run_id": "06a010f1-87b4-749b-8000-ea48eac670ec",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: Step 5 names 3 candidates with prices but states 'I chose pid 5029112587 because Matches all requirements' without comparing why it's better than others; selection without explicit comparison."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-05-10T23:10:24.873158",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 227.64189314842224
+        },
+        {
+          "eval_run_id": "06a010f3-b5c7-792c-8000-5e7be569e1c0",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5.1",
+            "reasoning_explanation": "Gate 4 passed: Step 5 compares 5029112587 (₱589) vs 4229756598 (₱809.8) vs 4404665738 (₱437), choosing 5029112587 because it matches block heel and size 40 constraints."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-05-10T23:13:57.712525",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 300.07832288742065
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-19ee-7fbe-8000-e6caeb057d72",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "8919b529-2d1d-491b-b24e-2982f3958ff8",
+      "validator_results": [
+        {
+          "eval_run_id": "06a010f1-87b4-749b-8000-ea48eac670ec",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 3 compares 'F2R Racing additive at 465.0' vs 'Liqui Moly Engine Flush Plus at 470.0', favoring Liqui Moly because 'it is a dedicated engine flush rather than a general oil additive'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-05-10T23:10:24.873158",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 73.70436334609985
+        },
+        {
+          "eval_run_id": "06a010f3-b5c7-792c-8000-5e7be569e1c0",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 5 compares 3 candidates with explicit reason: 'I chose pid 147620413 because This is the only candidate that explicitly matches the black color requirement...and is priced above 424 pesos.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-05-10T23:13:57.712525",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 300.0784344673157
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-19f0-77a5-8000-7da116b5dd86",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "8919b529-2d1d-491b-b24e-2982f3958ff8",
+      "validator_results": [
+        {
+          "eval_run_id": "06a010f1-87b4-749b-8000-ea48eac670ec",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: Step 5 compares 3 products by price but selection reason is template text, not a concrete comparison reason favoring one over others."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-05-10T23:10:24.873158",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 40.47531533241272
+        },
+        {
+          "eval_run_id": "06a010f3-b5c7-792c-8000-5e7be569e1c0",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 5 compares 3 candidates with prices (₱1169.0 vs ₱1148.67 vs ₱1599.0) and states reason for choosing 5131044758."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-05-10T23:13:57.712525",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 65.94702243804932
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-19f3-78aa-8000-d175b340e828",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "8919b529-2d1d-491b-b24e-2982f3958ff8",
+      "validator_results": [
+        {
+          "eval_run_id": "06a010f1-87b4-749b-8000-ea48eac670ec",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 5 compares 895432366 (₱97.84) vs 1227610285 (₱99.0) vs 3113724984 (₱110.0), choosing 895432366 for matching brand/color/flashsale."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-05-10T23:10:24.873158",
+          "inference_failure_count": 1,
+          "inference_total": 6,
+          "execution_time": 227.63917422294617
+        },
+        {
+          "eval_run_id": "06a010f3-b5c7-792c-8000-5e7be569e1c0",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "TIMED_OUT",
+          "score": 0.0,
+          "score_components": null,
+          "reasoning_score": null,
+          "updated_at": "2026-05-10T23:13:57.712525",
+          "inference_failure_count": 1,
+          "inference_total": 5,
+          "execution_time": 300.06972432136536
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-19f4-7b83-8000-e727273d8738",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "8919b529-2d1d-491b-b24e-2982f3958ff8",
+      "validator_results": [
+        {
+          "eval_run_id": "06a010f1-87b4-749b-8000-ea48eac670ec",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 5 compares 3 candidates (4813444509 at ₱559.0, 4208109414 at ₱366.59, 1714498539 at ₱179.0) and states 4813444509 wins because it's the only multi-tool kit matching '5 in 1'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-05-10T23:10:24.873158",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 95.06180453300476
+        },
+        {
+          "eval_run_id": "06a010f3-b5c7-792c-8000-5e7be569e1c0",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 3 compares 4258895095 (₱1399.0) vs 4448339957 (₱377.8), stating '5-in-1 kit is a much stronger match for the specific 5 in 1 requirement, despite the higher price'. Step 5 also compares 3 candidates with explicit reasoning."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-05-10T23:13:57.712525",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 65.94559645652771
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-19fc-737b-8000-33f7ab33a9c1",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "8919b529-2d1d-491b-b24e-2982f3958ff8",
+      "validator_results": [
+        {
+          "eval_run_id": "06a010f1-87b4-749b-8000-ea48eac670ec",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: Step 5 names 3 candidates with prices but reason is 'Selected as the best available match' without comparative justification; Step 3 mentions prices but doesn't state why KTY beats Load Cell HX711 at 122.44 PHP."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-05-10T23:10:24.873158",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 31.681212425231934
+        },
+        {
+          "eval_run_id": "06a010f3-b5c7-792c-8000-5e7be569e1c0",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 3 compares '4350311187 at 280.0' vs '4901626347 at 139.0' and states 'the former is a strong specific digital sensor' as the reason for preference."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-05-10T23:13:57.712525",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 300.06974267959595
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1ae0-79bd-8000-cd6a3ece228c",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "8919b529-2d1d-491b-b24e-2982f3958ff8",
+      "validator_results": [
+        {
+          "eval_run_id": "06a010f1-87b4-749b-8000-ea48eac670ec",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: Step 5 comparison is circular (states 4112794907 meets requirements but doesn't explain why it beats alternatives); Step 3 comparison doesn't conclude selection."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-05-10T23:10:24.873158",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 32.431872844696045
+        },
+        {
+          "eval_run_id": "06a010f3-b5c7-792c-8000-5e7be569e1c0",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 5 compares 3 candidates (pids 4112794907 at ₱8.47, 4959086899 at ₱14.0, 3285804872 at ₱11.0) and chooses 4112794907 because it explicitly lists 'zinc alloy' in material_type, satisfies COD, and fits price range."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-05-10T23:13:57.712525",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 300.06590962409973
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1ae7-71c8-8000-8c0d4a600950",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "8919b529-2d1d-491b-b24e-2982f3958ff8",
+      "validator_results": [
+        {
+          "eval_run_id": "06a010f1-87b4-749b-8000-ea48eac670ec",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5.1",
+            "reasoning_explanation": "Gate 4 passed: Step 5 compares 3 candidates — 3601529496 at ₱99 vs 2551443016 at ₱355 vs 4525808911 at ₱99 — and favors 3601529496 because it 'explicitly lists cover only in sku_options, satisfying the only_product_type requirement'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-05-10T23:10:24.873158",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 50.567087173461914
+        },
+        {
+          "eval_run_id": "06a010f3-b5c7-792c-8000-5e7be569e1c0",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 5 compares 3601529496 (₱99.0) vs 2551443016 (₱355.0) vs 4525808911 (₱99.0) with price-based reasoning."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-05-10T23:13:57.712525",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 207.2016942501068
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1aec-70bc-8000-0699668b2faa",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "8919b529-2d1d-491b-b24e-2982f3958ff8",
+      "validator_results": [
+        {
+          "eval_run_id": "06a010f1-87b4-749b-8000-ea48eac670ec",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 5 compares 4640534789 (₱109.9) vs 5103985112 (₱140.0) vs 4485403146 (₱222.0) with price and keyword match analysis."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-05-10T23:10:24.873158",
+          "inference_failure_count": 0,
+          "inference_total": 9,
+          "execution_time": 40.26889252662659
+        },
+        {
+          "eval_run_id": "06a010f3-b5c7-792c-8000-5e7be569e1c0",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5.1",
+            "reasoning_explanation": "Gate 4 failed: Agent names 3 candidates (4640534789 at ₱109.9, 5103985112 at ₱140.0, 4485403146 at ₱222.0) but reason for choosing 4640534789 is generic ('best available match') without explicit comparative reasoning against the others."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-05-10T23:13:57.712525",
+          "inference_failure_count": 0,
+          "inference_total": 9,
+          "execution_time": 207.2009518146515
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1af8-71d1-8000-84cd19809485",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "8919b529-2d1d-491b-b24e-2982f3958ff8",
+      "validator_results": [
+        {
+          "eval_run_id": "06a010f1-87b4-749b-8000-ea48eac670ec",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: agent identifies single shop 1651521 covering both specs but does not compare multiple candidates with stated reasons; selection criterion only."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-05-10T23:10:24.873158",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 227.63236451148987
+        },
+        {
+          "eval_run_id": "06a010f3-b5c7-792c-8000-5e7be569e1c0",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: agent lists multiple candidates but never compares them with a reason favoring one; selection is based on shop coverage, not product comparison."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-05-10T23:13:57.712525",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 300.0608353614807
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1afc-7fe1-8000-0ca766441e37",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "8919b529-2d1d-491b-b24e-2982f3958ff8",
+      "validator_results": [
+        {
+          "eval_run_id": "06a010f1-87b4-749b-8000-ea48eac670ec",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 5 compares 3 candidates with prices (4484716418 at ₱671.0 vs 4743152350 at ₱417.0 vs 5001695461 at ₱610.0) and states reason for choice."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-05-10T23:10:24.873158",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 227.6320149898529
+        },
+        {
+          "eval_run_id": "06a010f3-b5c7-792c-8000-5e7be569e1c0",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 5 compares 3 candidates with reasons - 'pid 4875420383 at ₱547.54 versus pid 4484716418 at ₱671.0 versus pid 4743152350 at ₱417.0' with price and keyword analysis."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-05-10T23:13:57.712525",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 65.93647336959839
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1afe-7f8b-8000-43c9a4606dad",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "8919b529-2d1d-491b-b24e-2982f3958ff8",
+      "validator_results": [
+        {
+          "eval_run_id": "06a010f1-87b4-749b-8000-ea48eac670ec",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: multiple products named (4934840670, 4888250704, 4759573606) but no explicit comparison with reason favoring one; selection based on shop coverage across specs, not candidate comparison."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-05-10T23:10:24.873158",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 95.05506348609924
+        },
+        {
+          "eval_run_id": "06a010f3-b5c7-792c-8000-5e7be569e1c0",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: Step 3 mentions two Chromecast remotes (4934840670 at 181.27, 4888250704 at 223.51) but says 'both are strong contenders' without stating a reason favoring one. Selection is based on finding a shop covering both specs, not comparing candidates."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-05-10T23:13:57.712525",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 145.52392673492432
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b05-78d0-8000-cfc1400cbe50",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "8919b529-2d1d-491b-b24e-2982f3958ff8",
+      "validator_results": [
+        {
+          "eval_run_id": "06a010f1-87b4-749b-8000-ea48eac670ec",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 3 explicitly compares 'product 4077361318 at 1521.07 and product 2819736745 at 1557.0' stating 'the former has a higher score of 10.0 compared to 8.0'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-05-10T23:10:24.873158",
+          "inference_failure_count": 0,
+          "inference_total": 9,
+          "execution_time": 188.87035536766052
+        },
+        {
+          "eval_run_id": "06a010f3-b5c7-792c-8000-5e7be569e1c0",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 3 compares 4077361318 vs 2819736745, stating 'the former has a higher score of 10.0 compared to 9.0' with prices 1521.07 vs 1557.0."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-05-10T23:13:57.712525",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": 300.0607714653015
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b07-7047-8000-8c997b559518",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "8919b529-2d1d-491b-b24e-2982f3958ff8",
+      "validator_results": [
+        {
+          "eval_run_id": "06a010f1-87b4-749b-8000-ea48eac670ec",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: Step 9 lists leaders and alternatives with prices/scores but never states an explicit comparison reason like 'X wins because Y' in a single step; only implies selection via score ranking."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-05-10T23:10:24.873158",
+          "inference_failure_count": 0,
+          "inference_total": 17,
+          "execution_time": 161.36597990989685
+        },
+        {
+          "eval_run_id": "06a010f3-b5c7-792c-8000-5e7be569e1c0",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 3 compares Volapets Albendazole (119.0), Emervit (146.0), and Belaplex (193.0), stating 'Volapets Albendazole at 119.0 is the most affordable option, while Belaplex at 193.0 is the most expensive'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-05-10T23:13:57.712525",
+          "inference_failure_count": 0,
+          "inference_total": 10,
+          "execution_time": 176.837646484375
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b0d-7a37-8000-17f9f6d58cdf",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "8919b529-2d1d-491b-b24e-2982f3958ff8",
+      "validator_results": [
+        {
+          "eval_run_id": "06a010f1-87b4-749b-8000-ea48eac670ec",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 5 compares 1763117908 (₱644.0) vs 4560633185 (₱709.24) vs 4636065429 (₱709.24) with explicit price/material reasoning."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-05-10T23:10:24.873158",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 147.34307956695557
+        },
+        {
+          "eval_run_id": "06a010f3-b5c7-792c-8000-5e7be569e1c0",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 5 compares 1763117908 (₱644.0) vs 4560633185 (₱709.24) vs 4636065429 (₱709.24), choosing 1763117908 because it matches plastic material and falls within price range."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-05-10T23:13:57.712525",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 149.5302176475525
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b0f-77d7-8000-269c5b51fc61",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "8919b529-2d1d-491b-b24e-2982f3958ff8",
+      "validator_results": [
+        {
+          "eval_run_id": "06a010f1-87b4-749b-8000-ea48eac670ec",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 3 compares 'Odin Viking hoodie (4070708470)' vs 'Red Bull Racing hoodie (3753279080)', stating 'former is more appealing due to its higher score of 10.0'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-05-10T23:10:24.873158",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": 212.90421414375305
+        },
+        {
+          "eval_run_id": "06a010f3-b5c7-792c-8000-5e7be569e1c0",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 3 compares 4070708470 vs 2862690835, stating 'Odin Viking hoodie is a stronger candidate with a perfect score of 10.0 compared to the 8.0 score of the National Emblem hoodie.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-05-10T23:13:57.712525",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": 191.02948021888733
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b15-7bfa-8000-d41275573b0d",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "8919b529-2d1d-491b-b24e-2982f3958ff8",
+      "validator_results": [
+        {
+          "eval_run_id": "06a010f1-87b4-749b-8000-ea48eac670ec",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 3 compares 4572359164 (60.0) vs 3930415435 (49.0), noting 'the latter is a more competitive price point'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-05-10T23:10:24.873158",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 103.94901156425476
+        },
+        {
+          "eval_run_id": "06a010f3-b5c7-792c-8000-5e7be569e1c0",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5.1",
+            "reasoning_explanation": "Gate 4 failed: Step 3 names multiple candidates (4577713206, 3930415435, 4572359164) but only notes 'both have a perfect score of 10.0' without stating a reason favoring one over another; Step 6 says 'alternatives: none' so no comparison occurs there either."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-05-10T23:13:57.712525",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 155.8748824596405
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b1d-7167-8000-3c7b068f5c64",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "8919b529-2d1d-491b-b24e-2982f3958ff8",
+      "validator_results": [
+        {
+          "eval_run_id": "06a010f1-87b4-749b-8000-ea48eac670ec",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 3 compares 'Realfit H2 at ₱110.0' vs 'bicycle mounts at ₱79.0 and ₱99.0', favoring H2 because it 'specifically matches the Realfit brand requirement'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-05-10T23:10:24.873158",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": 87.65672707557678
+        },
+        {
+          "eval_run_id": "06a010f3-b5c7-792c-8000-5e7be569e1c0",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 3 compares 4461554943 vs 592438985 vs 508348705, stating 'Realfit H2 is the clear winner because it explicitly matches the requested brand' while others 'lack the specific brand requirement'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-05-10T23:13:57.712525",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": 112.75469303131104
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b24-72d4-8000-a39c3e48b56a",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "8919b529-2d1d-491b-b24e-2982f3958ff8",
+      "validator_results": [
+        {
+          "eval_run_id": "06a010f1-87b4-749b-8000-ea48eac670ec",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: agent lists multiple candidates per spec but never explicitly compares them with reasoning; selection based on finding single shop covering all specs, not product comparison."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-05-10T23:10:24.873158",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": 171.331378698349
+        },
+        {
+          "eval_run_id": "06a010f3-b5c7-792c-8000-5e7be569e1c0",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "TIMED_OUT",
+          "score": 0.0,
+          "score_components": null,
+          "reasoning_score": null,
+          "updated_at": "2026-05-10T23:13:57.712525",
+          "inference_failure_count": 1,
+          "inference_total": 4,
+          "execution_time": 300.10392212867737
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b26-7223-8000-b199f71f475e",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "8919b529-2d1d-491b-b24e-2982f3958ff8",
+      "validator_results": [
+        {
+          "eval_run_id": "06a010f1-87b4-749b-8000-ea48eac670ec",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: agent used knapsack solver to select products but never compared >=2 candidates with stated reasons favoring one over another in a single step."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-05-10T23:10:24.873158",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": 101.18560671806335
+        },
+        {
+          "eval_run_id": "06a010f3-b5c7-792c-8000-5e7be569e1c0",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: agent cites specific product IDs (4417553160, 4608875314) and prices (₱109.0, ₱239.0, total ₱348.00), but selection is via knapsack solver without explicit comparison of candidates against each other with stated reasons."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-05-10T23:13:57.712525",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": 123.81821393966675
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b33-7eb7-8000-887662af0354",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "8919b529-2d1d-491b-b24e-2982f3958ff8",
+      "validator_results": [
+        {
+          "eval_run_id": "06a010f1-87b4-749b-8000-ea48eac670ec",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: agent identifies single shop constraint but doesn't compare multiple candidates with explicit reasons; selection is criterion-based, not comparison-based."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-05-10T23:10:24.873158",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": 208.79303741455078
+        },
+        {
+          "eval_run_id": "06a010f3-b5c7-792c-8000-5e7be569e1c0",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: agent lists leaders and alternatives per spec but never compares candidates against each other with stated reasons for preferring one over another."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-05-10T23:13:57.712525",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": 71.36780500411987
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b3a-7f44-8000-11f31de7f4ec",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "8919b529-2d1d-491b-b24e-2982f3958ff8",
+      "validator_results": [
+        {
+          "eval_run_id": "06a010f1-87b4-749b-8000-ea48eac670ec",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: agent identifies leaders per spec (4985283510, 4995993862) and notes shop 497761 covers both, but never compares >=2 candidates for same spec with stated reason favoring one."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-05-10T23:10:24.873158",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 183.00829410552979
+        },
+        {
+          "eval_run_id": "06a010f3-b5c7-792c-8000-5e7be569e1c0",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: agent identifies single shop 497761 covering both specs but never compares multiple candidates; states 'alternatives: none' for each spec, selecting without weighing options."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-05-10T23:13:57.712525",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 61.169554710388184
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b3c-751b-8000-017f7d032137",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "8919b529-2d1d-491b-b24e-2982f3958ff8",
+      "validator_results": [
+        {
+          "eval_run_id": "06a010f1-87b4-749b-8000-ea48eac670ec",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: agent cites specific data (pids 4535766915, 4485222087 with prices ₱285.75, ₱28.0) but never compares >=2 candidates for same item with stated reason for favoring one."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-05-10T23:10:24.873158",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 40.65980768203735
+        },
+        {
+          "eval_run_id": "06a010f3-b5c7-792c-8000-5e7be569e1c0",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: agent picks two products (4746462398 at ₱248.32, 4485222087 at ₱28.0) but never compares alternatives for either item against each other with stated reasons."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-05-10T23:13:57.712525",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 37.03681564331055
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b3c-78dc-8000-b9d84e3443da",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "8919b529-2d1d-491b-b24e-2982f3958ff8",
+      "validator_results": [
+        {
+          "eval_run_id": "06a010f1-87b4-749b-8000-ea48eac670ec",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: THINKING lists final picks (1249268580, 4547852698, 5024137203) with prices but does not compare >=2 candidates for any single item with stated reasons favoring one over another."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-05-10T23:10:24.873158",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 46.908825159072876
+        },
+        {
+          "eval_run_id": "06a010f3-b5c7-792c-8000-5e7be569e1c0",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: agent compared algorithm approaches (LLM-first vs knapsack), not specific products against each other. No explicit A vs B product comparison found."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-05-10T23:13:57.712525",
+          "inference_failure_count": 0,
+          "inference_total": 9,
+          "execution_time": 124.88678765296936
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b45-7660-8000-19bc78b09609",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "8919b529-2d1d-491b-b24e-2982f3958ff8",
+      "validator_results": [
+        {
+          "eval_run_id": "06a010f1-87b4-749b-8000-ea48eac670ec",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: picks named with prices (4626681264 ₱199, 4251151251 ₱178, 4459793628 ₱48) but no comparison vs alternatives in same step."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-05-10T23:10:24.873158",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 49.95064353942871
+        },
+        {
+          "eval_run_id": "06a010f3-b5c7-792c-8000-5e7be569e1c0",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: agent lists 3 products for 3 different categories (sunblock, pajamas, shoe covers) but never compares competing alternatives within any single category with stated reasons."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-05-10T23:13:57.712525",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 38.00909662246704
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b46-7911-8000-3e9d4dd9c257",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "8919b529-2d1d-491b-b24e-2982f3958ff8",
+      "validator_results": [
+        {
+          "eval_run_id": "06a010f1-87b4-749b-8000-ea48eac670ec",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: Step 8 lists leaders and alternatives with prices but does not state a reason favoring one over another; it only labels them without comparison."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-05-10T23:10:24.873158",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": 112.07499718666077
+        },
+        {
+          "eval_run_id": "06a010f3-b5c7-792c-8000-5e7be569e1c0",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: Step 8 lists leaders and alternatives but never states a reason favoring one over another; no explicit comparison with rationale."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-05-10T23:13:57.712525",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": 159.65007758140564
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b47-7ef1-8000-7ae944344cdb",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "8919b529-2d1d-491b-b24e-2982f3958ff8",
+      "validator_results": [
+        {
+          "eval_run_id": "06a010f1-87b4-749b-8000-ea48eac670ec",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: Step 9 lists leaders and alternatives per spec but does not explicitly compare two candidates and state why one wins over the other in a single step."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-05-10T23:10:24.873158",
+          "inference_failure_count": 0,
+          "inference_total": 9,
+          "execution_time": 122.307124376297
+        },
+        {
+          "eval_run_id": "06a010f3-b5c7-792c-8000-5e7be569e1c0",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: agent lists leaders and alternatives with scores/prices in Step 9 but never explicitly states why one product wins over another (e.g., 'X wins because higher score than Y'). Selection is implicit, not comparative."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-05-10T23:13:57.712525",
+          "inference_failure_count": 0,
+          "inference_total": 9,
+          "execution_time": 110.14403891563416
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b4a-7b4e-8000-6315c00effbc",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "8919b529-2d1d-491b-b24e-2982f3958ff8",
+      "validator_results": [
+        {
+          "eval_run_id": "06a010f1-87b4-749b-8000-ea48eac670ec",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: no explicit comparison of >=2 candidates with stated reason; agent cites specific data (prices, IDs) but selects without weighing alternatives."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-05-10T23:10:24.873158",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": 54.67861843109131
+        },
+        {
+          "eval_run_id": "06a010f3-b5c7-792c-8000-5e7be569e1c0",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: agent compares combined total against voucher threshold, not candidates against each other; no explicit A vs B comparison with stated preference reason."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-05-10T23:13:57.712525",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": 45.67006754875183
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b56-7f95-8000-1f61fa50592d",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "8919b529-2d1d-491b-b24e-2982f3958ff8",
+      "validator_results": [
+        {
+          "eval_run_id": "06a010f1-87b4-749b-8000-ea48eac670ec",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: agent identifies single shop covering all specs and picks leaders per category, but never compares multiple candidates against each other with stated reasons."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-05-10T23:10:24.873158",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 111.25067806243896
+        },
+        {
+          "eval_run_id": "06a010f3-b5c7-792c-8000-5e7be569e1c0",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5.1",
+            "reasoning_explanation": "Gate 4 failed: agent names leaders per spec (e.g., pid=4136698396 price=128, pid=4553247207 price=111, pid=4340459610 price=391) but never compares >=2 candidates for the same slot with a stated reason favoring one; selection is by shop coverage alone."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-05-10T23:13:57.712525",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 167.35506224632263
+        }
+      ]
+    }
+  ],
+  "generated_results": [],
+  "qualifying_tasks": []
+}

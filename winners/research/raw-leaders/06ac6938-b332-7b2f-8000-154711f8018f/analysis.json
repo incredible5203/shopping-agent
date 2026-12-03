@@ -1,0 +1,92 @@
+{
+  "agent_version_id": "06ac6938-b332-7b2f-8000-154711f8018f",
+  "status": "static_review",
+  "sha256": "1cd6e0c9a6377bbdf7ce23ec7a5bb6cf8c1fe7f599fa2f69760ce7eedfd58e82",
+  "line_count": 4239,
+  "function_definitions": 169,
+  "class_definitions": 1,
+  "entry_line": 4229,
+  "models": {
+    "Qwen/Qwen3.5-397B-A17B-TEE": 64,
+    "moonshotai/Kimi-K2.6-TEE": 66,
+    "qwen/qwen3.5-397b-a17b": 67,
+    "moonshotai/kimi-k2.6": 68
+  },
+  "routes": {
+    "/environment/call": 725,
+    "/inference/chat/completions": 815
+  },
+  "broad_exception_handlers": 2,
+  "simple_broad_exception_fallbacks": 0,
+  "duplicate_function_names": {},
+  "manual_finding_count": 0,
+  "findings": [
+    {
+      "title": "Bounded evidence can hide decisive details",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "VALUE_CHARS = 48",
+          "line": 101
+        },
+        {
+          "symbol": "TITLE_CHARS = 110",
+          "line": 102
+        }
+      ],
+      "risk": "The source configures fixed truncation limits. Long titles, compatibility tables, reference chains or a late change can fall beyond the retained prefix. A model can then accept an apparent match or decline without the decisive fact. The constants establish this risk surface; their presence alone does not establish an incorrect truncation in an executed path.",
+      "improvement": "Retain required fields and provenance separately from display text; preserve the exact constraint-bearing span and change events. Test a valid product whose required value occurs beyond each configured prefix.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Literal model choices create an availability dependency",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "Qwen/Qwen3.5-397B-A17B-TEE",
+          "line": 64
+        },
+        {
+          "symbol": "moonshotai/Kimi-K2.6-TEE",
+          "line": 66
+        },
+        {
+          "symbol": "qwen/qwen3.5-397b-a17b",
+          "line": 67
+        },
+        {
+          "symbol": "moonshotai/kimi-k2.6",
+          "line": 68
+        }
+      ],
+      "risk": "Model names are embedded in the source. Provider renaming, allowlist changes, unavailable structured/tool output, or outage can invalidate the configured route. A name appearing here does not prove it is active or currently unsupported; fallback and provider mapping must be checked along the selected entry path.",
+      "improvement": "Choose only currently permitted models through explicit provider mapping, bound retry time, and exercise an unavailable primary model with an independently working fallback.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Store adaptation must be tied to the sampled products and its uncertainty",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "untold_attributes",
+          "line": 1097
+        },
+        {
+          "symbol": "probe",
+          "line": 1146
+        },
+        {
+          "symbol": "question_about",
+          "line": 1226
+        },
+        {
+          "symbol": "plan_attributes",
+          "line": 4116
+        }
+      ],
+      "risk": "The cited functions expose product/schema/question adaptation surfaces. Function names locate candidate logic, not proof of an explicit domain classifier. Verify which opened products contribute, whether common metadata such as currency is excluded, and whether a homogeneous first page can suppress a rare but mandatory compatibility or safety field.",
+      "improvement": "Collect a small, diverse set of opened products; maintain per-category attribute prevalence with source IDs, an unknown/mixed state and confidence. Re-profile on conflicting evidence. Let the profile prioritize search and questions without overriding explicit shopper requirements.",
+      "review_kind": "automated_static_triage"
+    }
+  ]
+}

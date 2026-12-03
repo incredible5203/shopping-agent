@@ -1,0 +1,74 @@
+{
+  "review_method": "Manual static control-flow review; downloaded source was not imported or executed; scenarios are conditional counterexamples, not observed race failures.",
+  "agent_version_id": "069de80c-b656-7fad-8000-6a4972751f6b",
+  "source_sha256": "233400cf2d7af42fab36cad453eb0d326d42636f7b4f2d7a0e4df6c283f79496",
+  "findings": [
+    {
+      "title": "Voucher-aware search floors fractional price bounds",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "_max_total_price",
+          "line": 463
+        },
+        {
+          "symbol": "_run_first_action",
+          "line": 961
+        },
+        {
+          "symbol": "_run_first_action",
+          "line": 991
+        }
+      ],
+      "risk": "The mathematically derived maximum pre-discount price is converted to int before searching. A valid listing with fractional price between int(maximum) and the true maximum is excluded from the initial candidate set.",
+      "scenario": "Budget=100, fixed discount=5.75, threshold=100, and the sole matching item costs 105.50. It is affordable at 99.75, but the initial single-item filter is 100-105.",
+      "improvement": "Preserve decimal price precision, use inclusive bounds that cannot exclude feasible amounts, and apply voucher feasibility to exact minor-unit totals."
+    },
+    {
+      "title": "Same-shop voucher selection optimizes title overlap rather than feasible basket cost",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "_shop_total_score",
+          "line": 210
+        },
+        {
+          "symbol": "find_products_in_same_shop._rank_key",
+          "line": 298
+        },
+        {
+          "symbol": "find_products_in_same_shop._resolve",
+          "line": 307
+        },
+        {
+          "symbol": "_run_first_action",
+          "line": 978
+        }
+      ],
+      "risk": "The tool returns the first shop and the highest title-overlap listing for each requirement. It does not expose a cheaper alternate combination or evaluate voucher-adjusted basket cost, so a feasible combination can be hidden behind a more expensive lexical match.",
+      "scenario": "One seller has two fully compliant alternatives per requested item at 100 and 120. The 120 titles contain extra matching words, so the join returns 240. A 20 discount leaves 220, although the 100+100 basket would cost 180 and fit a 200 budget.",
+      "improvement": "Keep several verified options per requirement and seller, then solve the small basket-selection problem using actual voucher scope, threshold and price before returning a solution."
+    },
+    {
+      "title": "Voucher search widening overwrites independent per-product price constraints",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "_run_first_action",
+          "line": 970
+        },
+        {
+          "symbol": "_run_first_action",
+          "line": 973
+        },
+        {
+          "symbol": "_run_first_action",
+          "line": 989
+        }
+      ],
+      "risk": "When a voucher-derived total limit exists, every copied spec's price filter is replaced by it. The original per-item range is no longer enforced by discovery, even though a basket-level discount does not repeal an item-level requirement.",
+      "scenario": "The shopper requires one item under 50 and a basket voucher allows a total up to 200. The widened 0-200 search admits a 90 item; a title-only join can select it and leave the model to notice the lost 50 cap.",
+      "improvement": "Represent basket totals and per-item constraints separately. Intersect each item's original allowed range with a sound basket upper bound instead of replacing it."
+    }
+  ]
+}

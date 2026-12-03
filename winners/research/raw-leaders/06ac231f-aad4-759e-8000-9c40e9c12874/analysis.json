@@ -1,0 +1,60 @@
+{
+  "agent_version_id": "06ac231f-aad4-759e-8000-9c40e9c12874",
+  "status": "static_review",
+  "sha256": "3121a80e0147da4fa67f57f79b429d44360e36630e15c416c0dce2213df5755e",
+  "line_count": 2061,
+  "function_definitions": 114,
+  "class_definitions": 3,
+  "entry_line": 2048,
+  "models": {
+    "moonshotai/Kimi-K2.6-TEE": 25,
+    "z-ai/glm-5.2": 26,
+    "moonshotai/kimi-k2.6": 26
+  },
+  "routes": {
+    "/environment/call": 390,
+    "/inference/chat/completions": 284
+  },
+  "broad_exception_handlers": 2,
+  "simple_broad_exception_fallbacks": 0,
+  "duplicate_function_names": {
+    "__init__": 3
+  },
+  "manual_finding_count": 0,
+  "findings": [
+    {
+      "title": "Fixed spending and timing policies need live calibration",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "SPEND_CAP_USD = 0.05",
+          "line": 28
+        }
+      ],
+      "risk": "Static numeric budget/deadline settings can become too restrictive when inference prices, latency, request length or store-call cost changes. Spending limits here are agent policy, not proof of the evaluator's current allowance. A cutoff can strand a mostly solved cart or leave too little time for a required approval and finishing call.",
+      "improvement": "Separate observed remaining steps, time and inference balance. Reserve the actual finishing procedure first and allocate the rest from measured latency and the number of requested items; test slow inference and a multi-step checkout.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Literal model choices create an availability dependency",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "moonshotai/Kimi-K2.6-TEE",
+          "line": 25
+        },
+        {
+          "symbol": "z-ai/glm-5.2",
+          "line": 26
+        },
+        {
+          "symbol": "moonshotai/kimi-k2.6",
+          "line": 26
+        }
+      ],
+      "risk": "Model names are embedded in the source. Provider renaming, allowlist changes, unavailable structured/tool output, or outage can invalidate the configured route. A name appearing here does not prove it is active or currently unsupported; fallback and provider mapping must be checked along the selected entry path.",
+      "improvement": "Choose only currently permitted models through explicit provider mapping, bound retry time, and exercise an unavailable primary model with an independently working fallback.",
+      "review_kind": "automated_static_triage"
+    }
+  ]
+}

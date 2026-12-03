@@ -1,0 +1,74 @@
+{
+  "review_method": "Manual static control-flow review; downloaded source was not imported or executed; scenarios are conditional counterexamples, not observed race failures.",
+  "agent_version_id": "06aa9788-055e-7f2a-8000-4f790eec8886",
+  "source_sha256": "09d96bce70c00c70c9f96ff97ab14c1eb08a67363c09c074db3b7ac3f197e4dd",
+  "findings": [
+    {
+      "title": "Constructor discards the original shopper budget before fallback uses it",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "Agent.__init__",
+          "line": 250
+        },
+        {
+          "symbol": "Agent.__init__",
+          "line": 266
+        },
+        {
+          "symbol": "Agent._fallback_candidates",
+          "line": 515
+        }
+      ],
+      "risk": "The constructor parses budget_cap from the initial query and then assigns None to the same field. Unless a later shopper message repairs it, timeout fallback treats any cart price as budget-eligible.",
+      "scenario": "Initial budget 100, cart price 120, no later shopper budget message, and the time/step threshold triggers fallback. The 120 item is admitted because budget_cap is None.",
+      "improvement": "Initialize each constraint once, preserve the parsed initial cap, and use a validated typed constraint ledger for every normal and fallback order."
+    },
+    {
+      "title": "Optional justification is removed even when the shopper requested it",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "Agent._order_args",
+          "line": 463
+        },
+        {
+          "symbol": "Agent._order_args",
+          "line": 467
+        },
+        {
+          "symbol": "Agent._act",
+          "line": 391
+        }
+      ],
+      "risk": "The wrapper removes justification whenever the JSON schema does not list it as required. A task may state a procedural requirement in the shopper's request while leaving the tool argument optional, so this transformation can erase a correct model-provided explanation.",
+      "scenario": "The order schema accepts optional justification and the shopper asks for a trustworthy reason. The model supplies claims, but _act calls _order_args and drops the whole explanation before sending the order.",
+      "improvement": "Derive explanation obligations from both the request and tool contract. Preserve valid requested claims even when the schema makes the argument optional."
+    },
+    {
+      "title": "Timeout ordering bypasses the normal event-triggered recheck path",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "Agent._fallback_order",
+          "line": 519
+        },
+        {
+          "symbol": "Agent._needs_recheck",
+          "line": 548
+        },
+        {
+          "symbol": "Agent.run",
+          "line": 575
+        },
+        {
+          "symbol": "Agent.run",
+          "line": 584
+        }
+      ],
+      "risk": "Normal model orders pass through _needs_recheck, but fallback directly calls _act. A market event after the latest inspection can therefore leave fallback ordering based on stale evidence; _fallback_candidates also permits absent stock and price observations.",
+      "scenario": "The final carted variant was inspected before a price/stock event. At the next turn the fallback deadline is reached; it sends the order before the event-aware inspection path can run.",
+      "improvement": "Route every finish through one validation gate, including fallback. Reserve enough steps for a current inspection and decline or report failure when verification cannot be completed."
+    }
+  ]
+}

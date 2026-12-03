@@ -1,0 +1,58 @@
+{
+  "review_type": "Manual static inspection only; code was not executed. Conditional failures have not been attributed to recorded episodes. These findings apply to this exact archived source only.",
+  "findings": [
+    {
+      "title": "Shared result-shape cache lets the main parser bypass the interviewer retry policy",
+      "evidence": [
+        {
+          "symbol": "Cairn.read_shape",
+          "line": 1728
+        },
+        {
+          "symbol": "Cairn.km_engine",
+          "line": 3279
+        },
+        {
+          "symbol": "KmAsk.read_shape",
+          "line": 8367
+        }
+      ],
+      "risk": "Cairn.read_shape writes shapes[name]=None before model parsing and returns it forever after a failed first guess. km_engine assigns both engines the exact same __dict__. KmAsk.read_shape has a two-miss retry policy but immediately returns a pre-existing cache value, so a failed main-engine shape guess disables that recovery. Both paths are active: main agent constructs Cairn and turns calls km_interview.",
+      "improvement": "Use typed schema inference states with shared retry semantics, or separate parser caches; treat failure as unresolved and retry when observation structure changes.",
+      "priority": "high"
+    },
+    {
+      "title": "Category inference prefers low-cardinality metadata without a semantic threshold",
+      "evidence": [
+        {
+          "symbol": "Cairn.category_key",
+          "line": 1553
+        },
+        {
+          "symbol": "KmAsk.category_key",
+          "line": 8195
+        }
+      ],
+      "risk": "Both actual engines score short string columns with >=80% coverage and <=40 distinct values by all-tool enum overlap, then fewer distinct values. Zero enum overlap is allowed. A constant currency/vendor/stock field can beat the real category and misdirect category ownership or question tables.",
+      "improvement": "Use explicit semantic field roles, diverse sampled products and confidence; allow unknown categories and title-based ranking instead of hard exclusion.",
+      "priority": "high"
+    },
+    {
+      "title": "Cart-review cache is populated before a typed affirmative verdict",
+      "evidence": [
+        {
+          "symbol": "Cairn.check_key",
+          "line": 4725
+        },
+        {
+          "symbol": "Cairn.check_cart",
+          "line": 4728
+        }
+      ],
+      "risk": "check_key holds sorted IDs plus version, excluding quantities. check_cart adds the key before model validation and returns no blocking issue when the result is absent or ok is anything other than false. Missing/failed review is not an affirmative pass; other guards may mitigate the resulting risk.",
+      "improvement": "Require pass/fail/unknown, cache only validated evidence-based results, and include quantities and evidence revisions in review keys.",
+      "priority": "high"
+    }
+  ],
+  "source_sha256": "e4bb720f55c10c164c911ca8100e69f5e409c9e22b4e863c5cb3be9993137994"
+}

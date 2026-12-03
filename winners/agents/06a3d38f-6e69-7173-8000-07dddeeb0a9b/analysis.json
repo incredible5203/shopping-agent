@@ -1,0 +1,225 @@
+{
+  "agent_version_id": "06a3d38f-6e69-7173-8000-07dddeeb0a9b",
+  "status": "static_review",
+  "sha256": "545bfcae4de5abf1263ce144a4f3588e79f651cf355edcec95e0c421073a1c4e",
+  "line_count": 12447,
+  "function_definitions": 840,
+  "class_definitions": 63,
+  "entry_line": 12429,
+  "models": {
+    "deepseek/deepseek-chat-v3.1": 65,
+    "deepseek/deepseek-chat-v3-0324": 65,
+    "google/gemma-4-31b-it": 65,
+    "deepseek/deepseek-v3.2": 66
+  },
+  "routes": {
+    "/search/find_product": 3363,
+    "/search/view_product_information": 300,
+    "/inference/chat/completions": 2167
+  },
+  "broad_exception_handlers": 197,
+  "simple_broad_exception_fallbacks": 155,
+  "duplicate_function_names": {
+    "terminate": 2,
+    "__init__": 23,
+    "active_provider": 2,
+    "acquire": 4,
+    "__hash__": 3,
+    "__eq__": 3,
+    "query": 3,
+    "run": 7,
+    "__ext_search__": 2,
+    "__solve_knapsack__": 3,
+    "_compute_delay": 3,
+    "__getattr__": 4,
+    "_roundtrip": 3,
+    "post": 4,
+    "get": 4,
+    "steps": 2,
+    "get_events": 2,
+    "_flt": 2,
+    "_best_spec_score": 2,
+    "_score_store": 2,
+    "_choose_for_shop_spec": 2,
+    "_raw": 2,
+    "_shop_total": 3,
+    "_best_covered_pid": 2,
+    "_push": 2,
+    "_eval_direction": 2,
+    "_summ_dir": 2,
+    "_union_shop_ids_for_target": 2,
+    "_filtered_union": 2,
+    "_fill_minimum": 2,
+    "_finalize": 2,
+    "_pick_fill_third": 2,
+    "_handle_response": 3
+  },
+  "manual_finding_count": 0,
+  "findings": [
+    {
+      "title": "Literal model choices create an availability dependency",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "deepseek/deepseek-chat-v3.1",
+          "line": 65
+        },
+        {
+          "symbol": "deepseek/deepseek-chat-v3-0324",
+          "line": 65
+        },
+        {
+          "symbol": "google/gemma-4-31b-it",
+          "line": 65
+        },
+        {
+          "symbol": "deepseek/deepseek-v3.2",
+          "line": 66
+        }
+      ],
+      "risk": "Model names are embedded in the source. Provider renaming, allowlist changes, unavailable structured/tool output, or outage can invalidate the configured route. A name appearing here does not prove it is active or currently unsupported; fallback and provider mapping must be checked along the selected entry path.",
+      "improvement": "Choose only currently permitted models through explicit provider mapping, bound retry time, and exercise an unavailable primary model with an independently working fallback.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Waits compete with the finite episode deadline",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "_tool_retry_sleep",
+          "line": 263
+        },
+        {
+          "symbol": "_respect_tool_gap",
+          "line": 256
+        },
+        {
+          "symbol": "acquire",
+          "line": 244
+        },
+        {
+          "symbol": "callApi",
+          "line": 3568
+        },
+        {
+          "symbol": "voucherCallApi",
+          "line": 6547
+        },
+        {
+          "symbol": "acquire",
+          "line": 10964
+        },
+        {
+          "symbol": "acquire",
+          "line": 11456
+        },
+        {
+          "symbol": "acquire",
+          "line": 11778
+        }
+      ],
+      "risk": "The implementation contains explicit sleeping calls. Repeated retries or throttling can spend the remaining wall-clock budget while leaving the environment step counter unchanged. Whether this happens depends on the surrounding timeout/deadline checks, so verify the active wrapper rather than adding up all sleep sites.",
+      "improvement": "Cap every wait and request timeout by the remaining episode time minus a finish reserve; simulate repeated 429/timeouts and check an eventual valid finish.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Broad exception fallbacks can erase the distinction between failure and evidence",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "_ground_term_in_product",
+          "line": 1343
+        },
+        {
+          "symbol": "_ground_term_in_product",
+          "line": 1351
+        },
+        {
+          "symbol": "P__pl2_llm_cycle_models_until",
+          "line": 12163
+        },
+        {
+          "symbol": "P__pl2_rank_candidates",
+          "line": 12183
+        },
+        {
+          "symbol": "P__pl2_product_final_judge_over_top",
+          "line": 12196
+        },
+        {
+          "symbol": "promptfy_price",
+          "line": 1266
+        },
+        {
+          "symbol": "add_tool_result",
+          "line": 1379
+        },
+        {
+          "symbol": "__probe_unlisted__",
+          "line": 2138
+        }
+      ],
+      "risk": "These handlers catch broad failures and include pass or a simple return. This is a concrete review surface for parse, retrieval and model errors being turned into missing data or success-shaped defaults. Some may intentionally be optional telemetry; each must be traced before calling it a functional bug.",
+      "improvement": "Represent unknown, invalid and empty-valid responses separately. Preserve typed errors in the decision ledger, retry transient failures within budget, and test malformed observations before allowing purchase or decline.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Direct service routes bind this version to the historical interface",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "/search/find_product",
+          "line": 3363
+        },
+        {
+          "symbol": "/search/view_product_information",
+          "line": 300
+        }
+      ],
+      "risk": "The source references shopping/search service endpoints outside the current environment-call route. This can be correct for its original legacy competition, but those paths are not a portable strategy for generated worlds that publish their own tools. Merely containing the route does not establish that the current entry point calls it.",
+      "improvement": "Retain this winner as an era-specific baseline. New development must read policy_view.tools and send only schema-valid actions through the current binding.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Store adaptation must be tied to the sampled products and its uncertainty",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "_may_run_product_probe",
+          "line": 188
+        },
+        {
+          "symbol": "_build_hyde_probe_query",
+          "line": 191
+        },
+        {
+          "symbol": "__probe_unlisted__",
+          "line": 2135
+        },
+        {
+          "symbol": "__broaden_product_probes__",
+          "line": 2820
+        },
+        {
+          "symbol": "productProbeTimeOk",
+          "line": 4291
+        },
+        {
+          "symbol": "productVerificationProbe",
+          "line": 4378
+        },
+        {
+          "symbol": "catalogProbeIngestFind",
+          "line": 4430
+        },
+        {
+          "symbol": "probeEdges",
+          "line": 7373
+        }
+      ],
+      "risk": "The cited functions expose product/schema/question adaptation surfaces. Function names locate candidate logic, not proof of an explicit domain classifier. Verify which opened products contribute, whether common metadata such as currency is excluded, and whether a homogeneous first page can suppress a rare but mandatory compatibility or safety field.",
+      "improvement": "Collect a small, diverse set of opened products; maintain per-category attribute prevalence with source IDs, an unknown/mixed state and confidence. Re-profile on conflicting evidence. Let the profile prioritize search and questions without overriding explicit shopper requirements.",
+      "review_kind": "automated_static_triage"
+    }
+  ]
+}

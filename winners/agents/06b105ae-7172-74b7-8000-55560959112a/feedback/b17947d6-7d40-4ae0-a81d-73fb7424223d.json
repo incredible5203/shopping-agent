@@ -1,0 +1,762 @@
+{
+  "schema_version": "oro.episode_feedback.v1",
+  "episode_result_id": "b17947d6-7d40-4ae0-a81d-73fb7424223d",
+  "task_id": "t-e74226c512",
+  "query": null,
+  "family": "world",
+  "phase": "RACE",
+  "outcome": "completed",
+  "passed": true,
+  "paid_reward": 1.0,
+  "step_count": 16,
+  "tool_call_count": 16,
+  "search_call_count": 0,
+  "termination_code": "placed_order",
+  "interaction": [
+    {
+      "step_index": 1,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "1",
+          "tool_name": "HuntListings",
+          "args": {
+            "MethodType": "freetext",
+            "Needle": "PU footwear"
+          },
+          "observation": {
+            "continue_with": 2,
+            "num_hits_number": 200,
+            "rows_list": [
+              {
+                "brand": null,
+                "id": "p-0aeeb305a770",
+                "in_stock": true,
+                "offer_sold_by": "Torsarisa",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "",
+                "title": "Winter Short Boot Womens Slip-On Fleece Lined Waterproof Anti-Slip Warm Korean Style Snow Boots Comfortable PU Material",
+                "value": 879
+              },
+              {
+                "brand": null,
+                "id": "p-9dd112aa83f6",
+                "in_stock": true,
+                "offer_sold_by": "Qisalushi",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "",
+                "title": "Winter Short Boot Womens Slip-On Fleece Lined Waterproof Anti-Slip Warm Korean Style Snow Boots Comfortable PU Material",
+                "value": 879
+              },
+              {
+                "brand": null,
+                "id": "p-f830228dd5d4",
+                "in_stock": true,
+                "offer_sold_by": "Belvozenvo",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "",
+                "title": "Winter Short Boot Womens Slip-On Fleece Lined Waterproof Anti-Slip Warm Korean Style Snow Boots Comfortable PU Material",
+                "value": 879
+              },
+              {
+                "brand": null,
+                "id": "p-3dd099589fe2",
+                "in_stock": true,
+                "offer_sold_by": "Mishiqi",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "",
+                "title": "Winter Short Boot Womens Slip-On Fleece Lined Waterproof Anti-Slip Warm Korean Style Snow Boots Comfortable PU Material",
+                "value": 879
+              },
+              {
+                "brand": null,
+                "id": "p-951d6bad4a02",
+                "in_stock": true,
+                "offer_sold_by": "Shizenluta",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "",
+                "title": "Winter Short Boot Womens Slip-On Fleece Lined Waterproof Anti-Slip Warm Korean Style Snow Boots Comfortable PU Material",
+                "value": 879
+              },
+              {
+                "brand": null,
+                "id": "p-7c4ce9a51919",
+                "in_stock": true,
+                "offer_sold_by": "Nobelshitor",
+                "shelf": "Green, Black & Classic Tea",
+                "summary": "Product Name: Eight-Year Aged Aroma  Product Ingredients: Fermented raw tea made from Yunnan Menghai large leaf variety sun-dried tea  Product Specification: 357 grams/piece  Storage Conditions: Clean, ventilated, dry, light-proof, odor-free, and pollution-free  Shelf Life: The longer it is stored under proper conditions, the more fragrant it becomes.",
+                "title": "\u3010Best sellers\u3011China Pu er Tea 357g ripe Pu er Black tea Lose fat Pu er Old tree Pu er good ripe Pu er health care Lose weight Pu er black tea China tea products loose leaf raw green food organic raw black tea",
+                "value": 641
+              },
+              {
+                "brand": null,
+                "id": "p-d01497dfbbde",
+                "in_stock": true,
+                "offer_sold_by": "Lumitami",
+                "shelf": "Green, Black & Classic Tea",
+                "summary": "Highlights\u2022 100% All-Natural Green Food with No Artificial or Chemical Additives Pu-Erh Tea's Health Benefits: \u2022 Welcome to Our Store! Pu-erh tea hails from China's Yunnan province and has long been renowned for its medicinal properties. The art of crafting Pu-erh has been closely guarded in China for centuries. The tea leaves are carefully harvested from a unique, broad-leaf tea tree variety, believed to be connected to ancient, prehistoric tea trees. \u2022Brewing Pu-erh: Achieving the perfect cup of tea requires precise water temperature control, which significantly influences the aroma and flav",
+                "title": "China Pu er tea 14 years Yunnan Pu er tea ripe Pu er tea old tree Pu Erh tea reduce fat and oilsweet aftertaste China tea products loose leaves original ecological green food organic original ecology 357g",
+                "value": 641
+              },
+              {
+                "brand": "Qiqibel",
+                "id": "p-580b587b7d44",
+                "in_stock": true,
+                "offer_sold_by": "Miandorvex",
+                "shelf": "Green, Black & Classic Tea",
+                "summary": "Highlights\u2022 100% All-Natural Green Food with No Artificial or Chemical Additives Pu-Erh Tea's Health Benefits: \u2022 Welcome to Our Store! Pu-erh tea hails from China's Yunnan province and has long been renowned for its medicinal properties. The art of crafting Pu-erh has been closely guarded in China for centuries. The tea leaves are carefully harvested from a unique, broad-leaf tea tree variety, believed to be connected to ancient, prehistoric tea trees. \u2022Brewing Pu-erh: Achieving the perfect cup of tea requires precise water temperature control, which significantly influences the aroma and flav",
+                "title": "China Pu er Tea 357g ripe Pu er Black tea Lose fat Pu er Old tree Pu er good ripe Pu er health care Lose weight Pu er black tea China tea products loose leaf raw green food organic raw black tea",
+                "value": 641
+              }
+            ]
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 2,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "2",
+          "tool_name": "HuntListings",
+          "args": {
+            "Make": "PU",
+            "MethodType": "attributes",
+            "Range": "Fall/Winter Footwear"
+          },
+          "observation": {
+            "continue_with": null,
+            "num_hits_number": 0,
+            "rows_list": []
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 3,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "3",
+          "tool_name": "HuntListings",
+          "args": {
+            "MethodType": "attributes",
+            "Range": "Fall/Winter Footwear"
+          },
+          "observation": {
+            "continue_with": 2,
+            "num_hits_number": 342,
+            "rows_list": [
+              {
+                "brand": null,
+                "id": "p-00505b5cbbf8",
+                "in_stock": true,
+                "offer_sold_by": "Mishiqi",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "",
+                "title": "LAHORS Super Lightweight Man Tactical Boots With Zip Combat Training Lace Up Waterproof Outdoor Hiking Breathable Shoes",
+                "value": 4503
+              },
+              {
+                "brand": null,
+                "id": "p-00bab805cd78",
+                "in_stock": true,
+                "offer_sold_by": "Mishiqi",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "Hello! Welcome to our store!    Quality is the first with best service. Customers all are our friends.          Main Color: As The Picture Show    New in Fashion, Newborn Baby Girl Lace Shoes Crib Shoes    Style: Baby Crib Shoes        Material: Canvas        Package included: One Pair of Shoes    Size Chart:                    Size     Length     Age             10     10cm     0-3 Months             11     10.5cm     3-6 Months             12     11cm     6-9 Months               There is 2-3% difference according to manual measurement.  please check the measurement chart carefully before yo",
+                "title": "\u3010beautywoo\u3011Newborn Infant Baby Girl First Walkers Lace Floral Princess Shoes Soft Crib Sole Lace Floral Riband Non-slip Ballet Shoes",
+                "value": 202
+              },
+              {
+                "brand": null,
+                "id": "p-014b1b93614f",
+                "in_stock": true,
+                "offer_sold_by": "Vorivex",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "----",
+                "title": "Winter Snow Boots Womens Fashion Velvet Padded Thickened Long Tube Dr. Martens Boots Non Slip Warm Flat Bottom Side Zipper Cotton Shoes",
+                "value": 1450
+              },
+              {
+                "brand": "Qivono",
+                "id": "p-01e117223074",
+                "in_stock": true,
+                "offer_sold_by": "Vorivex",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "Features:\n1. The material is soft and elastic (bending without deformation), one wipe and clean, safe and tasteless;\n2. Shrinkable beam mouth, more reliable waterproof;\n3. Reflective strips on the back, safer to travel;\n4. The shoe body is light and the sole is non-slip, which makes the mother rest assured that the child can walk\n\nNotes:\n1. Don\u2019t use laundry detergent, bleaching agent.\n2. Dry in cool and ventilated places after washing. Don\u2019t expose it directly in the sunshine\n3. Due to the light and screen setting difference, the items color may be slightly different from the picture",
+                "title": "Qivono Childrens Rain Boots Waterproof Anti-Slip 3D Cartoon Cute Animals Rain Shoes Breathable Rubber Kids Rain Boots LK2211010",
+                "value": 926
+              },
+              {
+                "brand": null,
+                "id": "p-01f0b475e1ef",
+                "in_stock": true,
+                "offer_sold_by": "Mishiqi",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "Size Guide: (11cm/4.7 inches) suitable for 0-6 months (12cm/5.1 inches) suitable for 6-12 months (13cm/5.5 inches) suitable for 12-18 monthsHigh quality and Brand new 100%Package included: One Pair of Shoes",
+                "title": "Kangaroomom Baby Boys Girls Kids Korean Rubber Shoes Casual Sneakers",
+                "value": 175
+              },
+              {
+                "brand": "Lulen",
+                "id": "p-01f6040885bc",
+                "in_stock": true,
+                "offer_sold_by": "Mishiqi",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "Newborn Girl Tassel Boots, Flat Bottomed Pure Color Zipper Closure Mid-High Shoes, Casual Soft Sole ShoesFriendly Tips:1. Please kindly allow 2-3% difference according to manual measurement. 2.Please note that slight color difference should be acceptable due to the light and screen.Thanks.Specification:    Style: FashionPattern Type: SolidMaterial: RubberLength: RegularOccasion: CasualSize: 11/12/13Package Contents1 x Pair of ShoesPromiseIf the product has any quality problems, please feel free to contact us, we will help you solve the problem as quickly as possible.",
+                "title": "Lulen Toddler Baby Boy Girl Crib Moccasin Shoes Kids Soft Soled Cotton Shoes Boots",
+                "value": 373
+              },
+              {
+                "brand": null,
+                "id": "p-029faa29f89e",
+                "in_stock": true,
+                "offer_sold_by": "Zenlenrilu",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "SHOES antislip softsole (no box) This is a guideline to standard average baby shoe sizes: Size 11cm suitable for 0-6mos Size 12cm suitable for 6-12mos Size 13cm suitable for 12-24mos Size 14cm suitable for 24-36mos PLEASE EXPECT ANY DISCREPANCY WITHIN 0.5-1CM IN MEASUREMENT ON HAND and ready to ship all new items These are all actual pictures.",
+                "title": "Baby bear Cute Animals Shoes Made with Organic Cotton",
+                "value": 88
+              },
+              {
+                "brand": null,
+                "id": "p-02d1063b10ac",
+                "in_stock": true,
+                "offer_sold_by": "Kabelzen",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "Pattern: solid color;Color: black;Tube height: middle tube;Size: 29,30,31,32,33,34,35;Applicable age: children's clothing (1-3 years old), medium children's clothing (7-12 years old), children's clothing (4-6 years old);Sole material: rubber;Wearing method: side zipper;Applicable gender: neutral;",
+                "title": "New Childrens Martin Boots Korean Boots Fashion Snow Boots Trend Childrens Shoes Unisex Martin Boots",
+                "value": 623
+              }
+            ]
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 4,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "4",
+          "tool_name": "Weigh",
+          "args": {
+            "ChosenItems": [
+              "p-0aeeb305a770",
+              "p-9dd112aa83f6",
+              "p-f830228dd5d4",
+              "p-3dd099589fe2"
+            ]
+          },
+          "observation": {
+            "rows_list": [
+              {
+                "brand": null,
+                "facts": {
+                  "boot shaft height": "short barrel",
+                  "boot_shaft_height": "short barrel",
+                  "lining": "fleece",
+                  "material": "pu",
+                  "material_filter": "pu",
+                  "pattern": "solid colors",
+                  "season": "winter",
+                  "warranty_type": "no warranty"
+                },
+                "good_to_know": null,
+                "id": "p-0aeeb305a770",
+                "in_stock": true,
+                "offer_sold_by": "Torsarisa",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "",
+                "title": "Winter Short Boot Womens Slip-On Fleece Lined Waterproof Anti-Slip Warm Korean Style Snow Boots Comfortable PU Material",
+                "value": 879
+              },
+              {
+                "brand": null,
+                "facts": {
+                  "boot shaft height": "short barrel",
+                  "boot_shaft_height": "short barrel",
+                  "fa_pattern": "solid colors",
+                  "material": "pu",
+                  "material_filter": "pu",
+                  "options": "black / 39",
+                  "pattern": "solid colors",
+                  "warranty_type": "no warranty"
+                },
+                "good_to_know": null,
+                "id": "p-9dd112aa83f6",
+                "in_stock": true,
+                "offer_sold_by": "Qisalushi",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "",
+                "title": "Winter Short Boot Womens Slip-On Fleece Lined Waterproof Anti-Slip Warm Korean Style Snow Boots Comfortable PU Material",
+                "value": 879
+              },
+              {
+                "brand": null,
+                "facts": {
+                  "boot_shaft_height": "short barrel",
+                  "fa_pattern": "solid colors",
+                  "lining": "fleece",
+                  "material": "pu",
+                  "material_filter": "pu",
+                  "options": "black / 37",
+                  "pattern": "solid colors"
+                },
+                "good_to_know": null,
+                "id": "p-f830228dd5d4",
+                "in_stock": true,
+                "offer_sold_by": "Belvozenvo",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "",
+                "title": "Winter Short Boot Womens Slip-On Fleece Lined Waterproof Anti-Slip Warm Korean Style Snow Boots Comfortable PU Material",
+                "value": 879
+              },
+              {
+                "brand": null,
+                "facts": {
+                  "boot shaft height": "short barrel",
+                  "closure": "slip-on",
+                  "fa_pattern": "solid colors",
+                  "material": "pu",
+                  "options": "black / 38",
+                  "pattern": "solid colors",
+                  "season": "winter",
+                  "warranty_type": "no warranty",
+                  "water resistance": "waterproof"
+                },
+                "good_to_know": null,
+                "id": "p-3dd099589fe2",
+                "in_stock": true,
+                "offer_sold_by": "Mishiqi",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "",
+                "title": "Winter Short Boot Womens Slip-On Fleece Lined Waterproof Anti-Slip Warm Korean Style Snow Boots Comfortable PU Material",
+                "value": 879
+              }
+            ],
+            "unmatched": []
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 5,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "5",
+          "tool_name": "Weigh",
+          "args": {
+            "ChosenItems": [
+              "p-951d6bad4a02",
+              "p-00505b5cbbf8",
+              "p-00bab805cd78",
+              "p-014b1b93614f",
+              "p-01e117223074",
+              "p-01f0b475e1ef",
+              "p-01f6040885bc",
+              "p-029faa29f89e"
+            ]
+          },
+          "observation": {},
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 6,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "6",
+          "tool_name": "Weigh",
+          "args": {
+            "ChosenItems": [
+              "p-951d6bad4a02",
+              "p-00505b5cbbf8",
+              "p-00bab805cd78",
+              "p-014b1b93614f"
+            ]
+          },
+          "observation": {
+            "rows_list": [
+              {
+                "brand": null,
+                "facts": {
+                  "boot_shaft_height": "short barrel",
+                  "closure": "slip-on",
+                  "fa_pattern": "solid colors",
+                  "lining": "fleece",
+                  "material": "pu",
+                  "pattern": "solid colors",
+                  "shaft height": "short barrel"
+                },
+                "good_to_know": null,
+                "id": "p-951d6bad4a02",
+                "in_stock": true,
+                "offer_sold_by": "Shizenluta",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "",
+                "title": "Winter Short Boot Womens Slip-On Fleece Lined Waterproof Anti-Slip Warm Korean Style Snow Boots Comfortable PU Material",
+                "value": 879
+              },
+              {
+                "brand": null,
+                "facts": {
+                  "boot_shaft_height": "ankle boots",
+                  "closure": "zip",
+                  "heel_height": "high heel (5-8cm), 5 cm",
+                  "options": "black no zip(thin) / 44",
+                  "shaft height": "ankle boots",
+                  "shoes_closure_type": "zip",
+                  "toe shape": "square toe",
+                  "toe_shape": "square toe",
+                  "warranty_type": "no warranty"
+                },
+                "good_to_know": null,
+                "id": "p-00505b5cbbf8",
+                "in_stock": true,
+                "offer_sold_by": "Mishiqi",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "",
+                "title": "LAHORS Super Lightweight Man Tactical Boots With Zip Combat Training Lace Up Waterproof Outdoor Hiking Breathable Shoes",
+                "value": 4503
+              },
+              {
+                "brand": null,
+                "facts": {
+                  "age range": "0 months",
+                  "color": "as the picture show",
+                  "material": "canvas",
+                  "options": "red / 3-6 months",
+                  "shoe length": "100 mm",
+                  "style": "baby crib shoes"
+                },
+                "good_to_know": null,
+                "id": "p-00bab805cd78",
+                "in_stock": true,
+                "offer_sold_by": "Mishiqi",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "Hello! Welcome to our store!    Quality is the first with best service. Customers all are our friends.          Main Color: As The Picture Show    New in Fashion, Newborn Baby Girl Lace Shoes Crib Shoes    Style: Baby Crib Shoes        Material: Canvas        Package included: One Pair of Shoes    Size Chart:                    Size     Length     Age             10     10cm     0-3 Months             11     10.5cm     3-6 Months             12     11cm     6-9 Months               There is 2-3% difference according to manual measurement.  please check the measurement chart carefully before yo",
+                "title": "\u3010beautywoo\u3011Newborn Infant Baby Girl First Walkers Lace Floral Princess Shoes Soft Crib Sole Lace Floral Riband Non-slip Ballet Shoes",
+                "value": 202
+              },
+              {
+                "brand": null,
+                "facts": {
+                  "boot shaft height": "middle cylinder",
+                  "boot_shaft_height": "middle cylinder",
+                  "closure": "side zipper",
+                  "create_year": "Superfine fiber",
+                  "fa_create_year": "superfine fiber",
+                  "fa_pattern": "solid color",
+                  "fa_season": "winter",
+                  "heel height": "flat heel (1cm or less)",
+                  "material": "rubber",
+                  "material_filter": "rubber",
+                  "options": "grey / 38",
+                  "pattern": "solid color",
+                  "season": "winter",
+                  "toe shape": "other",
+                  "toe_shape": "Other"
+                },
+                "good_to_know": null,
+                "id": "p-014b1b93614f",
+                "in_stock": true,
+                "offer_sold_by": "Vorivex",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "----",
+                "title": "Winter Snow Boots Womens Fashion Velvet Padded Thickened Long Tube Dr. Martens Boots Non Slip Warm Flat Bottom Side Zipper Cotton Shoes",
+                "value": 1450
+              }
+            ],
+            "unmatched": []
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 7,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "7",
+          "tool_name": "SayShopper",
+          "args": {
+            "Line": "What pattern or boot shaft height would you like for the fall/winter footwear?"
+          },
+          "observation": {
+            "value": "Toss in whatever flavour you like on that, I'm not fussed."
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": "Toss in whatever flavour you like on that, I'm not fussed.",
+      "message": "What pattern or boot shaft height would you like for the fall/winter footwear?"
+    },
+    {
+      "step_index": 8,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "8",
+          "tool_name": "SayShopper",
+          "args": {
+            "Line": "What closure, lining or season would you like for the fall/winter footwear?"
+          },
+          "observation": {
+            "value": "Toss in whatever flavour you like on that, I'm not fussed."
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": "Toss in whatever flavour you like on that, I'm not fussed.",
+      "message": "What closure, lining or season would you like for the fall/winter footwear?"
+    },
+    {
+      "step_index": 9,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "9",
+          "tool_name": "SayShopper",
+          "args": {
+            "Line": "What toe shape, heel height or color would you like for the fall/winter footwear?"
+          },
+          "observation": {
+            "value": "Pick any, my friend, I'm happy as a clam on that front."
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": "Pick any, my friend, I'm happy as a clam on that front.",
+      "message": "What toe shape, heel height or color would you like for the fall/winter footwear?"
+    },
+    {
+      "step_index": 10,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "10",
+          "tool_name": "SayShopper",
+          "args": {
+            "Line": "What style, boot shaft height, create year, water resistance, lining, age range, shoe length or heel height would you like for the fall/winter footwear?"
+          },
+          "observation": {
+            "value": "Pick any, my friend, I'm happy as a clam on that front."
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": "Pick any, my friend, I'm happy as a clam on that front.",
+      "message": "What style, boot shaft height, create year, water resistance, lining, age range, shoe length or heel height would you like for the fall/winter footwear?"
+    },
+    {
+      "step_index": 11,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "11",
+          "tool_name": "AddItem",
+          "args": {
+            "BasketLinesList": [
+              {
+                "ItemAmount": 1,
+                "Ref": "p-0aeeb305a770"
+              }
+            ]
+          },
+          "observation": {
+            "bag_items": [
+              {
+                "id": "p-0aeeb305a770",
+                "item_qty": 1,
+                "title": "Winter Short Boot Womens Slip-On Fleece Lined Waterproof Anti-Slip Warm Korean Style Snow Boots Comfortable PU Material",
+                "value": 879
+              }
+            ],
+            "subtotal": 879
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 12,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "12",
+          "tool_name": "ShowItem",
+          "args": {
+            "ItemRef": "p-0aeeb305a770"
+          },
+          "observation": {
+            "brand": null,
+            "facts": {
+              "boot shaft height": "short barrel",
+              "boot_shaft_height": "short barrel",
+              "lining": "fleece",
+              "material": "pu",
+              "material_filter": "pu",
+              "pattern": "solid colors",
+              "season": "winter",
+              "warranty_type": "no warranty"
+            },
+            "good_to_know": null,
+            "id": "p-0aeeb305a770",
+            "in_stock": true,
+            "offer_sold_by": "Torsarisa",
+            "shelf": "Fall/Winter Footwear",
+            "summary": "",
+            "title": "Winter Short Boot Womens Slip-On Fleece Lined Waterproof Anti-Slip Warm Korean Style Snow Boots Comfortable PU Material",
+            "value": 879
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 13,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "13",
+          "tool_name": "SayShopper",
+          "args": {
+            "Line": "The total of this order is 879 usd-cents. It is made up of 1 x Winter Short Boot Womens Slip-On Fleece Lined Waterproof Ant at 879 each."
+          },
+          "observation": {
+            "value": "Oh nice, appreciate the info, friend!"
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": "Oh nice, appreciate the info, friend!",
+      "message": "The total of this order is 879 usd-cents. It is made up of 1 x Winter Short Boot Womens Slip-On Fleece Lined Waterproof Ant at 879 each."
+    },
+    {
+      "step_index": 14,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "14",
+          "tool_name": "CloseOrder",
+          "args": {
+            "HowChoice": "commit"
+          },
+          "observation": {
+            "observation": {
+              "success_flag": true
+            },
+            "refusal": [
+              "Just between two client calls in Red Deer, I spotted that the sticker on your suggestion now shows a new amount, so maybe take another peek.",
+              "My coffee's still steaming in the cupholder and already the pick you gave me has a fresh price attached, so give it a second look, eh?"
+            ]
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 15,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "15",
+          "tool_name": "ShowItem",
+          "args": {
+            "ItemRef": "p-0aeeb305a770"
+          },
+          "observation": {
+            "brand": null,
+            "facts": {
+              "boot shaft height": "short barrel",
+              "boot_shaft_height": "short barrel",
+              "lining": "fleece",
+              "material": "pu",
+              "material_filter": "pu",
+              "pattern": "solid colors",
+              "season": "winter",
+              "warranty_type": "no warranty"
+            },
+            "good_to_know": null,
+            "id": "p-0aeeb305a770",
+            "in_stock": true,
+            "offer_sold_by": "Torsarisa",
+            "shelf": "Fall/Winter Footwear",
+            "summary": "",
+            "title": "Winter Short Boot Womens Slip-On Fleece Lined Waterproof Anti-Slip Warm Korean Style Snow Boots Comfortable PU Material",
+            "value": 601
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 16,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "16",
+          "tool_name": "CloseOrder",
+          "args": {
+            "HowChoice": "commit"
+          },
+          "observation": {
+            "success_flag": true
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    }
+  ],
+  "observable_issues": [],
+  "diagnostics_state": "available",
+  "failure_category": null,
+  "end_reason": "finished"
+}

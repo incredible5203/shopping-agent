@@ -1,0 +1,1145 @@
+{
+  "agent_version_id": "06a1c567-3d91-764f-8000-08ed6d9ca176",
+  "suite_id": 3,
+  "problems": [
+    {
+      "problem_id": "069dd149-1b01-7d7e-8000-bd1cf0b4ab2b",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "bcc19b6a-3f28-4782-b963-955cf5edd30e",
+      "validator_results": [
+        {
+          "eval_run_id": "06a22013-ab6b-7d91-8000-75a1739bd0f5",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 3 passed: agent cites specific product IDs (4030565521), shop ID (345982), and prices (1290.87). Gate 4 failed: no comparison between multiple candidates for a single spec."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-06-04T22:57:42.354137",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": 72.62223744392395
+        },
+        {
+          "eval_run_id": "06a2202c-b6a9-7c6e-8000-9398a3d9b8c6",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: agent filters by shop coverage (shop 345982 covers both specs) but never compares product candidates against each other with stated reasons."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-06-04T23:03:13.874277",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": 61.74707889556885
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b15-747f-8000-ff90a053016e",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "bcc19b6a-3f28-4782-b963-955cf5edd30e",
+      "validator_results": [
+        {
+          "eval_run_id": "06a22013-ab6b-7d91-8000-75a1739bd0f5",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 3 passed: agent cites specific product IDs (4964108263), shop IDs (5497691), and prices (51.55). Gate 4 failed: no explicit comparison between multiple candidates to favor one."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-06-04T22:57:42.354137",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": 101.59697651863098
+        },
+        {
+          "eval_run_id": "06a2202c-b6a9-7c6e-8000-9398a3d9b8c6",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: no single THINKING step compares >=2 candidate products with explicit reasons favoring one over another. Scoring and selection present, but no direct comparison."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-06-04T23:03:13.874277",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": 90.4556679725647
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b2a-7695-8000-28058d3c066c",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "bcc19b6a-3f28-4782-b963-955cf5edd30e",
+      "validator_results": [
+        {
+          "eval_run_id": "06a22013-ab6b-7d91-8000-75a1739bd0f5",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 3 passed: cites specific pids (4994966794, 4995196342), prices (150.0, 135.0), and shop_id (4125817). Gate 4 failed: no explicit comparison between candidates to favor one over another."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-06-04T22:57:42.354137",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": 105.10439848899841
+        },
+        {
+          "eval_run_id": "06a2202c-b6a9-7c6e-8000-9398a3d9b8c6",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5.1",
+            "reasoning_explanation": "Gate 4 failed: no single THINKING step names ≥2 candidate products and states a reason favoring one over the other. Step 7 lists leaders but says 'alternatives: none'; Step 5 lists scores but doesn't compare with explicit reasoning."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-06-04T23:03:13.874277",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": 84.7868173122406
+        }
+      ]
+    },
+    {
+      "problem_id": "069dd149-1b57-7369-8000-0948d404ee85",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "bcc19b6a-3f28-4782-b963-955cf5edd30e",
+      "validator_results": [
+        {
+          "eval_run_id": "06a22013-ab6b-7d91-8000-75a1739bd0f5",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 3 passed: agent cites specific product IDs (3979580293, 2670729239, 264216787) and shop ID (153730). Gate 4 failed: no explicit comparison between candidates to favor one over another."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-06-04T22:57:42.354137",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 286.18019247055054
+        },
+        {
+          "eval_run_id": "06a2202c-b6a9-7c6e-8000-9398a3d9b8c6",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 7 compares 900556301 vs 3979580293, preferring 900556301 'because the leader scores higher and matches the spec keywords more closely'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-06-04T23:03:13.874277",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 131.20795035362244
+        }
+      ]
+    },
+    {
+      "problem_id": "06a14a9b-9305-7b15-8000-71d6a6fbe441",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "bcc19b6a-3f28-4782-b963-955cf5edd30e",
+      "validator_results": [
+        {
+          "eval_run_id": "06a22013-ab6b-7d91-8000-75a1739bd0f5",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 3 passed: agent cites specific product IDs (5081313173), prices (845.0), and shop IDs (3833254). Gate 4 failed: no multi-candidate comparison; it simply picked the only shop that covered all specs."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-06-04T22:57:42.354137",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": 117.51464319229126
+        },
+        {
+          "eval_run_id": "06a2202c-b6a9-7c6e-8000-9398a3d9b8c6",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: agent selected products based on same-shop constraint (shop 3833254 only one covering all specs), not by comparing candidates against each other with stated reasons."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-06-04T23:03:13.874277",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": 83.26362180709839
+        }
+      ]
+    },
+    {
+      "problem_id": "06a1660f-ee85-7dd1-8000-66e1fb97e8df",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "bcc19b6a-3f28-4782-b963-955cf5edd30e",
+      "validator_results": [
+        {
+          "eval_run_id": "06a22013-ab6b-7d91-8000-75a1739bd0f5",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares pid=844016493 and pid=844032562, stating the former is preferred due to 'higher heuristic score and tighter alignment'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-06-04T22:57:42.354137",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": 31.774884700775146
+        },
+        {
+          "eval_run_id": "06a2202c-b6a9-7c6e-8000-9398a3d9b8c6",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 5 compares 844016493 vs 844032562/843432838/3389030832, stating 'preferred over other identical matches due to having more comprehensive service tags (official, COD)'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-06-04T23:03:13.874277",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": 17.063313007354736
+        }
+      ]
+    },
+    {
+      "problem_id": "06a1a0ee-b43e-7cda-8000-28953e42f7a5",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "bcc19b6a-3f28-4782-b963-955cf5edd30e",
+      "validator_results": [
+        {
+          "eval_run_id": "06a22013-ab6b-7d91-8000-75a1739bd0f5",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: In Step 7, the agent compares pid=5070471813 and pid=5069148657, stating it prefers the former because it 'scores higher and matches the spec keywords more closely'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-06-04T22:57:42.354137",
+          "inference_failure_count": 1,
+          "inference_total": 5,
+          "execution_time": 113.33368062973022
+        },
+        {
+          "eval_run_id": "06a2202c-b6a9-7c6e-8000-9398a3d9b8c6",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 7 compares candidates within spec[0]: 'I prefer pid=5070471813 (price=199.0, score=1.1) OVER pid=5069148657 (price=100.0, score=1.1) because the leader scores higher'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-06-04T23:03:13.874277",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": 83.06899046897888
+        }
+      ]
+    },
+    {
+      "problem_id": "06a1a91e-6347-7b62-8000-9eed74b19959",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "bcc19b6a-3f28-4782-b963-955cf5edd30e",
+      "validator_results": [
+        {
+          "eval_run_id": "06a22013-ab6b-7d91-8000-75a1739bd0f5",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares pid=3332117874 and pid=4847645649, stating it prefers the former because it has a 'higher heuristic score and tighter alignment'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-06-04T22:57:42.354137",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": 22.45227289199829
+        },
+        {
+          "eval_run_id": "06a2202c-b6a9-7c6e-8000-9398a3d9b8c6",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 5 compares pid=3332117874 vs pid=4847645649 with reason 'leader has higher heuristic score and tighter alignment with parsed query'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-06-04T23:03:13.874277",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": 15.221417427062988
+        }
+      ]
+    },
+    {
+      "problem_id": "06a1a91e-634a-7768-8000-e5477beeefa3",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "bcc19b6a-3f28-4782-b963-955cf5edd30e",
+      "validator_results": [
+        {
+          "eval_run_id": "06a22013-ab6b-7d91-8000-75a1739bd0f5",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares pid=4163501560 (799.0) vs pid=2666626669 (500.0), stating the former is preferred due to higher heuristic score and tighter alignment."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-06-04T22:57:42.354137",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": 132.65005040168762
+        },
+        {
+          "eval_run_id": "06a2202c-b6a9-7c6e-8000-9398a3d9b8c6",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 5 compares 4163501560 (price=799.0, score=3.1) vs 2666626669 (price=500.0, score=4.0) with explicit reasoning."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-06-04T23:03:13.874277",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": 19.15283489227295
+        }
+      ]
+    },
+    {
+      "problem_id": "06a1a91e-6357-74c8-8000-f7704eda6759",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "bcc19b6a-3f28-4782-b963-955cf5edd30e",
+      "validator_results": [
+        {
+          "eval_run_id": "06a22013-ab6b-7d91-8000-75a1739bd0f5",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: In Step 7, the agent compares multiple candidates per spec, e.g., 'I prefer pid=2336418200 (price=1100.0, score=0.5) OVER pid=5082632231 (price=698.0, score=0.5)'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-06-04T22:57:42.354137",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": 117.51336359977722
+        },
+        {
+          "eval_run_id": "06a2202c-b6a9-7c6e-8000-9398a3d9b8c6",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 7 compares candidates with explicit reasoning - 'I prefer pid=2336418200 (price=1100.0, score=0.5) OVER pid=5082632231 (price=698.0, score=0.5) because the leader scores higher and matches the spec keywords more closely.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-06-04T23:03:13.874277",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": 38.80420517921448
+        }
+      ]
+    },
+    {
+      "problem_id": "06a1b608-bef1-7ca2-8000-eee343de4f7c",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "bcc19b6a-3f28-4782-b963-955cf5edd30e",
+      "validator_results": [
+        {
+          "eval_run_id": "06a22013-ab6b-7d91-8000-75a1739bd0f5",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 3 passed: agent cites specific product IDs (4954543226, 4711857018), shop ID (5538697), and prices (e.g., 150.0). Gate 4 failed: no multi-candidate comparison."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-06-04T22:57:42.354137",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 97.76054096221924
+        },
+        {
+          "eval_run_id": "06a2202c-b6a9-7c6e-8000-9398a3d9b8c6",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: agent lists scored candidates (pid=2641118509 score=8.0, pid=4954543226 score=7.0) but never explicitly compares them in one step stating why one wins over the other."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-06-04T23:03:13.874277",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 82.46680068969727
+        }
+      ]
+    },
+    {
+      "problem_id": "06a1b608-bef5-7a89-8000-de195e8ff70a",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "bcc19b6a-3f28-4782-b963-955cf5edd30e",
+      "validator_results": [
+        {
+          "eval_run_id": "06a22013-ab6b-7d91-8000-75a1739bd0f5",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 3 passed: agent cites specific product IDs (4708790307, 4323419904) and prices (1422.4, 1332.91). Gate 4 failed: no explicit comparison between candidates to favor one over another."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-06-04T22:57:42.354137",
+          "inference_failure_count": 0,
+          "inference_total": 7,
+          "execution_time": 132.64454221725464
+        },
+        {
+          "eval_run_id": "06a2202c-b6a9-7c6e-8000-9398a3d9b8c6",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: agent selects by shop coverage (only 1 shop has products for both specs), not by comparing candidates against each other with stated reasons."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-06-04T23:03:13.874277",
+          "inference_failure_count": 0,
+          "inference_total": 3,
+          "execution_time": 84.77619194984436
+        }
+      ]
+    },
+    {
+      "problem_id": "06a1b608-bef6-7dd1-8000-019c705a01cf",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "bcc19b6a-3f28-4782-b963-955cf5edd30e",
+      "validator_results": [
+        {
+          "eval_run_id": "06a22013-ab6b-7d91-8000-75a1739bd0f5",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares candidates in Step 5, stating 'I prefer pid=4595007690 (price=579.0, score=0.4) OVER pid=4392008122 (price=849.0, score=0.4)'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-06-04T22:57:42.354137",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": 117.50792813301086
+        },
+        {
+          "eval_run_id": "06a2202c-b6a9-7c6e-8000-9398a3d9b8c6",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: no THINKING step explicitly compares >=2 products with a stated reason favoring one. Agent lists scores and selects winners but never weighs candidates against each other."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-06-04T23:03:13.874277",
+          "inference_failure_count": 0,
+          "inference_total": 13,
+          "execution_time": 104.21926736831665
+        }
+      ]
+    },
+    {
+      "problem_id": "06a1bdd1-3dc7-7bdd-8000-d22113e0f172",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "bcc19b6a-3f28-4782-b963-955cf5edd30e",
+      "validator_results": [
+        {
+          "eval_run_id": "06a22013-ab6b-7d91-8000-75a1739bd0f5",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares pid=274695859 (111.72) vs pid=3687453229 (55.53) and pid=348318768 (60.74), favoring the former due to higher heuristic score and alignment."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-06-04T22:57:42.354137",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": 286.17275524139404
+        },
+        {
+          "eval_run_id": "06a2202c-b6a9-7c6e-8000-9398a3d9b8c6",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 5 compares 274695859 vs 4402149901 with prices/scores cited and states preference reason."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-06-04T23:03:13.874277",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": 13.040123462677002
+        }
+      ]
+    },
+    {
+      "problem_id": "06a1bdd1-3dc8-729a-8000-8798af02fa2b",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "bcc19b6a-3f28-4782-b963-955cf5edd30e",
+      "validator_results": [
+        {
+          "eval_run_id": "06a22013-ab6b-7d91-8000-75a1739bd0f5",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares pid=1137196459 and pid=4638696536, favoring the former because its 'title-keyword overlap score 4.0 is higher than the alternative's 2.0'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-06-04T22:57:42.354137",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": 16.55725407600403
+        },
+        {
+          "eval_run_id": "06a2202c-b6a9-7c6e-8000-9398a3d9b8c6",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 5 compares 1137196459 vs 4638696536 with explicit reason: \"I prefer pid=1137196459... OVER pid=4638696536... because the leader has higher heuristic score and tighter alignment with the parsed query.\""
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-06-04T23:03:13.874277",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": 83.25498580932617
+        }
+      ]
+    },
+    {
+      "problem_id": "06a1d2bf-1fdc-74fc-8000-44443bae0543",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "bcc19b6a-3f28-4782-b963-955cf5edd30e",
+      "validator_results": [
+        {
+          "eval_run_id": "06a22013-ab6b-7d91-8000-75a1739bd0f5",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 3 passed: agent cites specific product IDs (4693097961, 4419480524), shop IDs (5022560), and prices (1720.0). Gate 4 failed: no multi-candidate comparison."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-06-04T22:57:42.354137",
+          "inference_failure_count": 1,
+          "inference_total": 10,
+          "execution_time": 166.25656008720398
+        },
+        {
+          "eval_run_id": "06a2202c-b6a9-7c6e-8000-9398a3d9b8c6",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: agent uses scoring pipeline and bidirectional resolution, but never explicitly compares >=2 products with stated reason favoring one."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-06-04T23:03:13.874277",
+          "inference_failure_count": 0,
+          "inference_total": 9,
+          "execution_time": 121.96698021888733
+        }
+      ]
+    },
+    {
+      "problem_id": "06a1d2bf-1fea-772f-8000-343439eab624",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "bcc19b6a-3f28-4782-b963-955cf5edd30e",
+      "validator_results": [
+        {
+          "eval_run_id": "06a22013-ab6b-7d91-8000-75a1739bd0f5",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 3 passed: agent cites specific product IDs (e.g., 4212447789), shop IDs (3915746), and prices (25.0). Gate 4 failed: no explicit comparison between two candidates to favor one."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-06-04T22:57:42.354137",
+          "inference_failure_count": 0,
+          "inference_total": 13,
+          "execution_time": 174.2190146446228
+        },
+        {
+          "eval_run_id": "06a2202c-b6a9-7c6e-8000-9398a3d9b8c6",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: thinking lists scored candidates (pid=4212447789 score=9.0, pid=4615216973 score=8.0) but never explicitly states why one wins over another in a single step."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-06-04T23:03:13.874277",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 137.37647676467896
+        }
+      ]
+    },
+    {
+      "problem_id": "06a1e710-99dd-752a-8000-027e1e12d929",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "bcc19b6a-3f28-4782-b963-955cf5edd30e",
+      "validator_results": [
+        {
+          "eval_run_id": "06a22013-ab6b-7d91-8000-75a1739bd0f5",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares pid=4087331782 (390.0) and pid=3835297135 (130.0), stating it prefers the former because of a higher heuristic score and tighter alignment."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-06-04T22:57:42.354137",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": 14.184337377548218
+        },
+        {
+          "eval_run_id": "06a2202c-b6a9-7c6e-8000-9398a3d9b8c6",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 5 compares 4087331782 vs 3835297135 with stated reason 'leader has higher heuristic score and tighter alignment'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-06-04T23:03:13.874277",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": 14.990094900131226
+        }
+      ]
+    },
+    {
+      "problem_id": "06a1e710-99f5-7e03-8000-dd0f10f2c511",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "bcc19b6a-3f28-4782-b963-955cf5edd30e",
+      "validator_results": [
+        {
+          "eval_run_id": "06a22013-ab6b-7d91-8000-75a1739bd0f5",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 3 passed: agent cites specific product IDs (e.g., 4789800131), shop IDs (3242076), and prices (122.0). Gate 4 failed: no explicit comparison between two candidates to favor one."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-06-04T22:57:42.354137",
+          "inference_failure_count": 0,
+          "inference_total": 9,
+          "execution_time": 157.1901993751526
+        },
+        {
+          "eval_run_id": "06a2202c-b6a9-7c6e-8000-9398a3d9b8c6",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: agent uses LLM scoring and bidirectional pipeline to select products, but no single THINKING step explicitly compares >=2 candidates with a stated reason favoring one over another."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-06-04T23:03:13.874277",
+          "inference_failure_count": 0,
+          "inference_total": 9,
+          "execution_time": 161.39338612556458
+        }
+      ]
+    },
+    {
+      "problem_id": "06a1fb81-11dd-7007-8000-95fb5c6db776",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "bcc19b6a-3f28-4782-b963-955cf5edd30e",
+      "validator_results": [
+        {
+          "eval_run_id": "06a22013-ab6b-7d91-8000-75a1739bd0f5",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares pid=3497242307 (84.0) vs pid=4611176999 (69.0), stating the former is preferred because its title carries the query term 'nut' which the alternative omits."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-06-04T22:57:42.354137",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": 54.848708152770996
+        },
+        {
+          "eval_run_id": "06a2202c-b6a9-7c6e-8000-9398a3d9b8c6",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 5 compares pid=3497242307 vs pid=5090122129 with stated reason 'higher heuristic score and tighter alignment with the parsed query'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-06-04T23:03:13.874277",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": 37.96858263015747
+        }
+      ]
+    },
+    {
+      "problem_id": "06a1fb81-11de-740d-8000-4cbc39ffb0cf",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "bcc19b6a-3f28-4782-b963-955cf5edd30e",
+      "validator_results": [
+        {
+          "eval_run_id": "06a22013-ab6b-7d91-8000-75a1739bd0f5",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares pid=4037139906 (50.53) vs pid=4867201334 (16.0) and pid=4099463734 (19.0), favoring the former due to 'tighter alignment' and 'higher title-keyword overlap score'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-06-04T22:57:42.354137",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": 14.65055537223816
+        },
+        {
+          "eval_run_id": "06a2202c-b6a9-7c6e-8000-9398a3d9b8c6",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 5 compares 4037139906 vs 4867201334 with stated reason; Step 6 compares 4037139906 vs 4099463734 with title-keyword overlap scores."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-06-04T23:03:13.874277",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": 13.304524660110474
+        }
+      ]
+    },
+    {
+      "problem_id": "06a1fb81-11de-7a97-8000-6a5052e8ec35",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "bcc19b6a-3f28-4782-b963-955cf5edd30e",
+      "validator_results": [
+        {
+          "eval_run_id": "06a22013-ab6b-7d91-8000-75a1739bd0f5",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 3 passed: agent cites specific product IDs (4649797746), shop IDs (540175), and prices (458.0). Gate 4 failed: no multi-candidate comparison; it only identifies a single winning shop."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-06-04T22:57:42.354137",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 121.65433263778687
+        },
+        {
+          "eval_run_id": "06a2202c-b6a9-7c6e-8000-9398a3d9b8c6",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: agent lists candidates with scores but never explicitly compares products in one step (e.g., 'X wins over Y because...'). Ranking is implicit, not reasoned."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-06-04T23:03:13.874277",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 164.59405255317688
+        }
+      ]
+    },
+    {
+      "problem_id": "06a1fb81-11df-7ece-8000-f29689ae87f7",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "bcc19b6a-3f28-4782-b963-955cf5edd30e",
+      "validator_results": [
+        {
+          "eval_run_id": "06a22013-ab6b-7d91-8000-75a1739bd0f5",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 3 passed: agent cites specific product IDs (e.g., 4399040185) and prices (165.63). Gate 4 failed: no explicit comparison between two candidates to favor one over the other."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-06-04T22:57:42.354137",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": 154.05346727371216
+        },
+        {
+          "eval_run_id": "06a2202c-b6a9-7c6e-8000-9398a3d9b8c6",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: agent lists multiple candidates with scores (e.g., pid=4399040185 score=8.0 vs pid=5113337787 score=7.0) but never explicitly compares them with a stated reason favoring one over the other."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-06-04T23:03:13.874277",
+          "inference_failure_count": 0,
+          "inference_total": 8,
+          "execution_time": 166.95872926712036
+        }
+      ]
+    },
+    {
+      "problem_id": "06a1fb81-11f1-7498-8000-ca86743c8684",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "bcc19b6a-3f28-4782-b963-955cf5edd30e",
+      "validator_results": [
+        {
+          "eval_run_id": "06a22013-ab6b-7d91-8000-75a1739bd0f5",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 3 passed: agent cites specific product IDs (2285911782, 1916867079), shop ID (1811765), and prices. Gate 4 failed: no explicit comparison between multiple candidate products."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-06-04T22:57:42.354137",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 88.05930733680725
+        },
+        {
+          "eval_run_id": "06a2202c-b6a9-7c6e-8000-9398a3d9b8c6",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5.1",
+            "reasoning_explanation": "Gate 4 failed: no single THINKING step compares >=2 candidate products with a stated reason favoring one. Agent cites specific data (pids, shops, prices, scores) but selection is algorithmic/pipeline-driven, not an explicit comparison."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-06-04T23:03:13.874277",
+          "inference_failure_count": 0,
+          "inference_total": 5,
+          "execution_time": 84.71209692955017
+        }
+      ]
+    },
+    {
+      "problem_id": "06a1fb81-11f1-7d96-8000-673e21bfbd09",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "bcc19b6a-3f28-4782-b963-955cf5edd30e",
+      "validator_results": [
+        {
+          "eval_run_id": "06a22013-ab6b-7d91-8000-75a1739bd0f5",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 3 passed: agent cites specific pids (4653894447), prices (799.0), and shop_ids (2732057). Gate 4 failed: no explicit comparison between candidate products to favor one over another."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-06-04T22:57:42.354137",
+          "inference_failure_count": 0,
+          "inference_total": 9,
+          "execution_time": 83.53171610832214
+        },
+        {
+          "eval_run_id": "06a2202c-b6a9-7c6e-8000-9398a3d9b8c6",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: no single THINKING step compares >=2 candidates with explicit reason for favoring one; lists scores but no 'X wins because Y' comparison."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-06-04T23:03:13.874277",
+          "inference_failure_count": 0,
+          "inference_total": 9,
+          "execution_time": 118.19002771377563
+        }
+      ]
+    },
+    {
+      "problem_id": "06a1fb81-11f3-7213-8000-26938fadd34e",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "bcc19b6a-3f28-4782-b963-955cf5edd30e",
+      "validator_results": [
+        {
+          "eval_run_id": "06a22013-ab6b-7d91-8000-75a1739bd0f5",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "TIMED_OUT",
+          "score": 0.0,
+          "score_components": null,
+          "reasoning_score": null,
+          "updated_at": "2026-06-04T22:57:42.354137",
+          "inference_failure_count": null,
+          "inference_total": null,
+          "execution_time": 300.0266876220703
+        },
+        {
+          "eval_run_id": "06a2202c-b6a9-7c6e-8000-9398a3d9b8c6",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 7 compares multiple candidates per spec, e.g., 'I prefer pid=4074502563 (price=3500.0, score=0.2) OVER pid=3184257216 (price=2650.0, score=0.3) because the leader scores higher'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-06-04T23:03:13.874277",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": 46.15928316116333
+        }
+      ]
+    },
+    {
+      "problem_id": "06a210ef-b944-75c5-8000-779c2e7ae4ab",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "bcc19b6a-3f28-4782-b963-955cf5edd30e",
+      "validator_results": [
+        {
+          "eval_run_id": "06a22013-ab6b-7d91-8000-75a1739bd0f5",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares pid=4680670629 (261.0) vs pid=4086714904 (205.0) and pid=3313467473 (230.0), favoring the former due to higher heuristic score and keyword overlap."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-06-04T22:57:42.354137",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": 300.0276710987091
+        },
+        {
+          "eval_run_id": "06a2202c-b6a9-7c6e-8000-9398a3d9b8c6",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 5 compares 4680670629 vs 4086714904 with stated reason: 'leader has higher heuristic score and tighter alignment with the parsed query'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-06-04T23:03:13.874277",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": 15.694227933883667
+        }
+      ]
+    },
+    {
+      "problem_id": "06a210ef-b945-7c00-8000-fb26ba1366bc",
+      "category": "Product",
+      "phase": "RACE",
+      "race_id": "bcc19b6a-3f28-4782-b963-955cf5edd30e",
+      "validator_results": [
+        {
+          "eval_run_id": "06a22013-ab6b-7d91-8000-75a1739bd0f5",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: Agent compares pid=906368648 ($59.0) and pid=4740752811 ($295.58), stating it prefers the former because it has 'tighter alignment with the parsed query'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-06-04T22:57:42.354137",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": 14.818508625030518
+        },
+        {
+          "eval_run_id": "06a2202c-b6a9-7c6e-8000-9398a3d9b8c6",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 5 compares 906368648 vs 4740752811, stating 'I prefer pid=906368648...OVER pid=4740752811...because the leader has higher heuristic score and tighter alignment'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-06-04T23:03:13.874277",
+          "inference_failure_count": 0,
+          "inference_total": 2,
+          "execution_time": 14.364717245101929
+        }
+      ]
+    },
+    {
+      "problem_id": "06a210ef-b947-7ce2-8000-bb2159fc3a49",
+      "category": "Shop",
+      "phase": "RACE",
+      "race_id": "bcc19b6a-3f28-4782-b963-955cf5edd30e",
+      "validator_results": [
+        {
+          "eval_run_id": "06a22013-ab6b-7d91-8000-75a1739bd0f5",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: THINKING lists multiple candidates with scores/prices but never explicitly compares two products and states why one wins over another; selection is via algorithmic routing (Case C, anchor strategy) not direct comparison reasoning."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-06-04T22:57:42.354137",
+          "inference_failure_count": 0,
+          "inference_total": 9,
+          "execution_time": 227.10500049591064
+        },
+        {
+          "eval_run_id": "06a2202c-b6a9-7c6e-8000-9398a3d9b8c6",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "SUCCESS",
+          "score": 1.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 failed: agent lists top products per spec with scores but never explicitly compares 2+ candidates and states why one wins over another in a single step."
+          },
+          "reasoning_score": 0.7,
+          "updated_at": "2026-06-04T23:03:13.874277",
+          "inference_failure_count": 0,
+          "inference_total": 6,
+          "execution_time": 222.61367774009705
+        }
+      ]
+    },
+    {
+      "problem_id": "06a210ef-b953-7a74-8000-256568d9483f",
+      "category": "Voucher",
+      "phase": "RACE",
+      "race_id": "bcc19b6a-3f28-4782-b963-955cf5edd30e",
+      "validator_results": [
+        {
+          "eval_run_id": "06a22013-ab6b-7d91-8000-75a1739bd0f5",
+          "validator_hotkey": "5Et5W6p3PAccH2cA5KwgKPMsPMFtCDYrDx4BXz8RkxpAoFFj",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "google/gemma-4-31b-it",
+            "reasoning_explanation": "Gate 4 passed: In Step 7, the agent compares multiple candidates per spec, e.g., 'I prefer pid=3854990921 (price=126.0, score=0.1) OVER pid=3183811319 (price=259.0, score=0.2)'."
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-06-04T22:57:42.354137",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": 44.90565228462219
+        },
+        {
+          "eval_run_id": "06a2202c-b6a9-7c6e-8000-9398a3d9b8c6",
+          "validator_hotkey": "5FRa6jo542HuMNpZc9u5fE1uwJVNd5pMbKeoakzbkaCkLs15",
+          "status": "FAILED",
+          "score": 0.0,
+          "score_components": {
+            "reasoning_model": "z-ai/glm-5",
+            "reasoning_explanation": "Gate 4 passed: Step 7 compares candidates per spec, e.g., 'I prefer pid=3854990921 (price=126.0, score=0.1) OVER pid=3183811319 (price=259.0, score=0.2) because the leader scores higher and matches the spec keywords more closely.'"
+          },
+          "reasoning_score": 0.9,
+          "updated_at": "2026-06-04T23:03:13.874277",
+          "inference_failure_count": 0,
+          "inference_total": 4,
+          "execution_time": 51.820343017578125
+        }
+      ]
+    }
+  ],
+  "generated_results": [],
+  "qualifying_tasks": []
+}

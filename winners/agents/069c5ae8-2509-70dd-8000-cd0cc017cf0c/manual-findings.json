@@ -1,0 +1,74 @@
+{
+  "review_method": "Manual static control-flow review; downloaded source was not imported or executed; scenarios are conditional counterexamples, not observed historical evaluation failures.",
+  "agent_version_id": "069c5ae8-2509-70dd-8000-cd0cc017cf0c",
+  "source_sha256": "9f86414466903effe4abb370012e35a0556f0e37db5b91cd7a4b3a75417e2c0d",
+  "findings": [
+    {
+      "title": "Attribute contradiction is overwritten by unrelated text matches",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "check_product_match",
+          "line": 178
+        },
+        {
+          "symbol": "check_product_match",
+          "line": 207
+        },
+        {
+          "symbol": "check_product_match",
+          "line": 217
+        }
+      ],
+      "risk": "The matcher flattens attributes and all SKU options. If the requested field explicitly mismatches, the requested value can still be found in another field or description and set found=true.",
+      "scenario": "Requested color=blue, observed color=black, and description mentions a blue-compatible model. The helper accepts the color using description text despite the explicit black fact.",
+      "improvement": "Bind every requirement to a semantic field and selected SKU; retain explicit conflicts as failures and use aliases only for missing fields."
+    },
+    {
+      "title": "Same-shop lookup ignores service requirements for every non-first item",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "find_products_in_same_shop",
+          "line": 269
+        },
+        {
+          "symbol": "find_products_in_same_shop",
+          "line": 298
+        },
+        {
+          "symbol": "find_products_in_same_shop",
+          "line": 301
+        },
+        {
+          "symbol": "find_products_in_same_shop",
+          "line": 327
+        }
+      ],
+      "risk": "The first item's service is sent to search, but the loop for remaining specs builds only q/page/shop_id and optional price. It accepts the first returned item without checking its service flag.",
+      "scenario": "The first item is valid, while the second must support free shipping and the common seller's second item does not. The search payload omits freeShipping and the helper still returns found=true.",
+      "improvement": "Carry each spec's service constraints into every lookup and verify them on selected listings before declaring a complete shop."
+    },
+    {
+      "title": "Automatic recommendation emits unvalidated search alternatives",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "agent_main",
+          "line": 723
+        },
+        {
+          "symbol": "agent_main",
+          "line": 818
+        },
+        {
+          "symbol": "agent_main",
+          "line": 823
+        }
+      ],
+      "risk": "After an incomplete model loop, Product tasks recommend the first accumulated ID; Shop/Voucher tasks recommend all IDs accumulated from searches. Those IDs do not represent a validated complete solution or affordable basket.",
+      "scenario": "A failed model run leaves two result lists of unrelated alternatives. The finalizer sends all IDs as a multi-item recommendation, mixing sellers and exceeding the basket budget.",
+      "improvement": "Keep a separate verified solution and permit emergency completion only from it; otherwise return an explicit failure without inventing a basket."
+    }
+  ]
+}

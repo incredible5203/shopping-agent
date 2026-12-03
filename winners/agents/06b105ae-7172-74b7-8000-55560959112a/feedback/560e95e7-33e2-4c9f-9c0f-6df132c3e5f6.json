@@ -1,0 +1,611 @@
+{
+  "schema_version": "oro.episode_feedback.v1",
+  "episode_result_id": "560e95e7-33e2-4c9f-9c0f-6df132c3e5f6",
+  "task_id": "t-e74226c512",
+  "query": null,
+  "family": "world",
+  "phase": "RACE",
+  "outcome": "completed",
+  "passed": true,
+  "paid_reward": 1.0,
+  "step_count": 13,
+  "tool_call_count": 13,
+  "search_call_count": 0,
+  "termination_code": "placed_order",
+  "interaction": [
+    {
+      "step_index": 1,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "1",
+          "tool_name": "HuntListings",
+          "args": {
+            "MethodType": "freetext",
+            "Needle": "PU fall winter footwear"
+          },
+          "observation": {
+            "continue_with": 2,
+            "num_hits_number": 200,
+            "rows_list": [
+              {
+                "brand": null,
+                "id": "p-0aeeb305a770",
+                "in_stock": true,
+                "offer_sold_by": "Torsarisa",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "",
+                "title": "Winter Short Boot Womens Slip-On Fleece Lined Waterproof Anti-Slip Warm Korean Style Snow Boots Comfortable PU Material",
+                "value": 879
+              },
+              {
+                "brand": null,
+                "id": "p-9dd112aa83f6",
+                "in_stock": true,
+                "offer_sold_by": "Qisalushi",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "",
+                "title": "Winter Short Boot Womens Slip-On Fleece Lined Waterproof Anti-Slip Warm Korean Style Snow Boots Comfortable PU Material",
+                "value": 879
+              },
+              {
+                "brand": null,
+                "id": "p-f830228dd5d4",
+                "in_stock": true,
+                "offer_sold_by": "Belvozenvo",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "",
+                "title": "Winter Short Boot Womens Slip-On Fleece Lined Waterproof Anti-Slip Warm Korean Style Snow Boots Comfortable PU Material",
+                "value": 879
+              },
+              {
+                "brand": null,
+                "id": "p-3dd099589fe2",
+                "in_stock": true,
+                "offer_sold_by": "Mishiqi",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "",
+                "title": "Winter Short Boot Womens Slip-On Fleece Lined Waterproof Anti-Slip Warm Korean Style Snow Boots Comfortable PU Material",
+                "value": 879
+              },
+              {
+                "brand": null,
+                "id": "p-951d6bad4a02",
+                "in_stock": true,
+                "offer_sold_by": "Shizenluta",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "",
+                "title": "Winter Short Boot Womens Slip-On Fleece Lined Waterproof Anti-Slip Warm Korean Style Snow Boots Comfortable PU Material",
+                "value": 879
+              },
+              {
+                "brand": null,
+                "id": "p-4e0d33f911d6",
+                "in_stock": true,
+                "offer_sold_by": "Mishiqi",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "Fashionable DesignThe ROMSUNS Girls Boots are designed with a trendy butterfly-knot element, making them a stylish choice for any season.Versatile UseThese boots are perfect for all four seasons, providing comfort and fashion throughout the year.Comfortable FitWith their mid-calf height and cotton lining, these boots offer a comfortable fit for children of various ages.Durable MaterialThe boots are made from high-quality leather and rubber, ensuring durability and longevity.Height Increasing HeelThe height increasing heel design of these boots not only adds to their aesthetic appeal but also p",
+                "title": "Girls Boots Kids Fashion Rubber Boots Cool Girl Autumn and Winter Cotton Soft Sole Pink with Love Side Zip Princess Round-toe PU",
+                "value": 700
+              },
+              {
+                "brand": null,
+                "id": "p-ccb415471def",
+                "in_stock": true,
+                "offer_sold_by": "Kabelzen",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "Fashionable DesignThe ROMSUNS Girls Boots are designed with a trendy butterfly-knot element, making them a stylish choice for any season.Versatile UseThese boots are perfect for all four seasons, providing comfort and fashion throughout the year.Comfortable FitWith their mid-calf height and cotton lining, these boots offer a comfortable fit for children of various ages.Durable MaterialThe boots are made from high-quality leather and rubber, ensuring durability and longevity.Height Increasing HeelThe height increasing heel design of these boots not only adds to their aesthetic appeal but also p",
+                "title": "Girls Boots Kids Fashion Rubber Boots Cool Girl Autumn and Winter Cotton Soft Sole Pink with Love Side Zip Princess Round-toe PU",
+                "value": 700
+              },
+              {
+                "brand": null,
+                "id": "p-07190724650d",
+                "in_stock": true,
+                "offer_sold_by": "Dorbelluan",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "Fashionable DesignThe ROMSUNS Girls Boots are designed with a trendy butterfly-knot element, making them a stylish choice for any season.Versatile UseThese boots are perfect for all four seasons, providing comfort and fashion throughout the year.Comfortable FitWith their mid-calf height and cotton lining, these boots offer a comfortable fit for children of various ages.Durable MaterialThe boots are made from high-quality leather and rubber, ensuring durability and longevity.Height Increasing HeelThe height increasing heel design of these boots not only adds to their aesthetic appeal but also p",
+                "title": "Girls Boots Kids Fashion Rubber Boots Cool Girl Autumn and Winter Cotton Soft Sole Pink with Love Side Zip Princess Round-toe PU",
+                "value": 700
+              }
+            ]
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 2,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "2",
+          "tool_name": "Weigh",
+          "args": {
+            "ChosenItems": [
+              "p-0aeeb305a770",
+              "p-9dd112aa83f6",
+              "p-f830228dd5d4",
+              "p-4e0d33f911d6"
+            ]
+          },
+          "observation": {
+            "rows_list": [
+              {
+                "brand": null,
+                "facts": {
+                  "boot shaft height": "short barrel",
+                  "boot_shaft_height": "short barrel",
+                  "lining": "fleece",
+                  "material": "pu",
+                  "material_filter": "pu",
+                  "pattern": "solid colors",
+                  "season": "winter",
+                  "warranty_type": "no warranty"
+                },
+                "good_to_know": null,
+                "id": "p-0aeeb305a770",
+                "in_stock": true,
+                "offer_sold_by": "Torsarisa",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "",
+                "title": "Winter Short Boot Womens Slip-On Fleece Lined Waterproof Anti-Slip Warm Korean Style Snow Boots Comfortable PU Material",
+                "value": 879
+              },
+              {
+                "brand": null,
+                "facts": {
+                  "boot shaft height": "short barrel",
+                  "boot_shaft_height": "short barrel",
+                  "fa_pattern": "solid colors",
+                  "material": "pu",
+                  "material_filter": "pu",
+                  "options": "black / 39",
+                  "pattern": "solid colors",
+                  "warranty_type": "no warranty"
+                },
+                "good_to_know": null,
+                "id": "p-9dd112aa83f6",
+                "in_stock": true,
+                "offer_sold_by": "Qisalushi",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "",
+                "title": "Winter Short Boot Womens Slip-On Fleece Lined Waterproof Anti-Slip Warm Korean Style Snow Boots Comfortable PU Material",
+                "value": 879
+              },
+              {
+                "brand": null,
+                "facts": {
+                  "boot_shaft_height": "short barrel",
+                  "fa_pattern": "solid colors",
+                  "lining": "fleece",
+                  "material": "pu",
+                  "material_filter": "pu",
+                  "options": "black / 37",
+                  "pattern": "solid colors"
+                },
+                "good_to_know": null,
+                "id": "p-f830228dd5d4",
+                "in_stock": true,
+                "offer_sold_by": "Belvozenvo",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "",
+                "title": "Winter Short Boot Womens Slip-On Fleece Lined Waterproof Anti-Slip Warm Korean Style Snow Boots Comfortable PU Material",
+                "value": 879
+              },
+              {
+                "brand": null,
+                "facts": {
+                  "boot shaft height": "mid-calf",
+                  "closure": "lace-up",
+                  "color": "pink",
+                  "heel height": "height increasing heel",
+                  "heel_height": "height increasing heel",
+                  "material": "rubber",
+                  "options": "black cotton / 29",
+                  "season": "autumn and winter",
+                  "shoes_closure_type": "lace-up",
+                  "shoes_closuretype": "lace-up",
+                  "toe shape": "round toe",
+                  "toe_shape": "round toe"
+                },
+                "good_to_know": null,
+                "id": "p-4e0d33f911d6",
+                "in_stock": true,
+                "offer_sold_by": "Mishiqi",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "Fashionable DesignThe ROMSUNS Girls Boots are designed with a trendy butterfly-knot element, making them a stylish choice for any season.Versatile UseThese boots are perfect for all four seasons, providing comfort and fashion throughout the year.Comfortable FitWith their mid-calf height and cotton lining, these boots offer a comfortable fit for children of various ages.Durable MaterialThe boots are made from high-quality leather and rubber, ensuring durability and longevity.Height Increasing HeelThe height increasing heel design of these boots not only adds to their aesthetic appeal but also p",
+                "title": "Girls Boots Kids Fashion Rubber Boots Cool Girl Autumn and Winter Cotton Soft Sole Pink with Love Side Zip Princess Round-toe PU",
+                "value": 700
+              }
+            ],
+            "unmatched": []
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 3,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "3",
+          "tool_name": "Weigh",
+          "args": {
+            "ChosenItems": [
+              "p-3dd099589fe2",
+              "p-951d6bad4a02",
+              "p-ccb415471def",
+              "p-07190724650d"
+            ]
+          },
+          "observation": {
+            "rows_list": [
+              {
+                "brand": null,
+                "facts": {
+                  "boot shaft height": "short barrel",
+                  "closure": "slip-on",
+                  "fa_pattern": "solid colors",
+                  "material": "pu",
+                  "options": "black / 38",
+                  "pattern": "solid colors",
+                  "season": "winter",
+                  "warranty_type": "no warranty",
+                  "water resistance": "waterproof"
+                },
+                "good_to_know": null,
+                "id": "p-3dd099589fe2",
+                "in_stock": true,
+                "offer_sold_by": "Mishiqi",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "",
+                "title": "Winter Short Boot Womens Slip-On Fleece Lined Waterproof Anti-Slip Warm Korean Style Snow Boots Comfortable PU Material",
+                "value": 879
+              },
+              {
+                "brand": null,
+                "facts": {
+                  "boot_shaft_height": "short barrel",
+                  "closure": "slip-on",
+                  "fa_pattern": "solid colors",
+                  "lining": "fleece",
+                  "material": "pu",
+                  "pattern": "solid colors",
+                  "shaft height": "short barrel"
+                },
+                "good_to_know": null,
+                "id": "p-951d6bad4a02",
+                "in_stock": true,
+                "offer_sold_by": "Shizenluta",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "",
+                "title": "Winter Short Boot Womens Slip-On Fleece Lined Waterproof Anti-Slip Warm Korean Style Snow Boots Comfortable PU Material",
+                "value": 879
+              },
+              {
+                "brand": null,
+                "facts": {
+                  "boot shaft height": "mid-calf",
+                  "boot_shaft_height": "mid-calf",
+                  "closure": "lace-up",
+                  "heel height": "height increasing heel",
+                  "material": "rubber",
+                  "season": "autumn and winter",
+                  "shoes_closure_type": "lace-up",
+                  "shoes_closuretype": "lace-up",
+                  "toe shape": "round toe",
+                  "toe_shape": "round toe",
+                  "warranty_type": "no warranty"
+                },
+                "good_to_know": null,
+                "id": "p-ccb415471def",
+                "in_stock": true,
+                "offer_sold_by": "Kabelzen",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "Fashionable DesignThe ROMSUNS Girls Boots are designed with a trendy butterfly-knot element, making them a stylish choice for any season.Versatile UseThese boots are perfect for all four seasons, providing comfort and fashion throughout the year.Comfortable FitWith their mid-calf height and cotton lining, these boots offer a comfortable fit for children of various ages.Durable MaterialThe boots are made from high-quality leather and rubber, ensuring durability and longevity.Height Increasing HeelThe height increasing heel design of these boots not only adds to their aesthetic appeal but also p",
+                "title": "Girls Boots Kids Fashion Rubber Boots Cool Girl Autumn and Winter Cotton Soft Sole Pink with Love Side Zip Princess Round-toe PU",
+                "value": 700
+              },
+              {
+                "brand": null,
+                "facts": {
+                  "boot shaft height": "mid-calf",
+                  "heel height": "height increasing heel",
+                  "item type": "boots",
+                  "lining": "cotton",
+                  "material": "leather and rubber",
+                  "options": "black / 28",
+                  "season": "all four seasons",
+                  "shoes_closure_type": "lace-up",
+                  "shoes_closuretype": "lace-up",
+                  "toe_shape": "round toe",
+                  "warranty_type": "no warranty"
+                },
+                "good_to_know": null,
+                "id": "p-07190724650d",
+                "in_stock": true,
+                "offer_sold_by": "Dorbelluan",
+                "shelf": "Fall/Winter Footwear",
+                "summary": "Fashionable DesignThe ROMSUNS Girls Boots are designed with a trendy butterfly-knot element, making them a stylish choice for any season.Versatile UseThese boots are perfect for all four seasons, providing comfort and fashion throughout the year.Comfortable FitWith their mid-calf height and cotton lining, these boots offer a comfortable fit for children of various ages.Durable MaterialThe boots are made from high-quality leather and rubber, ensuring durability and longevity.Height Increasing HeelThe height increasing heel design of these boots not only adds to their aesthetic appeal but also p",
+                "title": "Girls Boots Kids Fashion Rubber Boots Cool Girl Autumn and Winter Cotton Soft Sole Pink with Love Side Zip Princess Round-toe PU",
+                "value": 700
+              }
+            ],
+            "unmatched": []
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 4,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "4",
+          "tool_name": "SayShopper",
+          "args": {
+            "Line": "What pattern or boot shaft height would you like for the fall/winter footwear?"
+          },
+          "observation": {
+            "value": "Toss in whatever flavour you like on that, I'm not fussed."
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": "Toss in whatever flavour you like on that, I'm not fussed.",
+      "message": "What pattern or boot shaft height would you like for the fall/winter footwear?"
+    },
+    {
+      "step_index": 5,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "5",
+          "tool_name": "SayShopper",
+          "args": {
+            "Line": "What season, closure or lining would you like for the fall/winter footwear?"
+          },
+          "observation": {
+            "value": "Toss in whatever flavour you like on that, I'm not fussed."
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": "Toss in whatever flavour you like on that, I'm not fussed.",
+      "message": "What season, closure or lining would you like for the fall/winter footwear?"
+    },
+    {
+      "step_index": 6,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "6",
+          "tool_name": "SayShopper",
+          "args": {
+            "Line": "What toe shape, heel height or shoes closuretype would you like for the fall/winter footwear?"
+          },
+          "observation": {
+            "value": "Pick any, my friend, I'm happy as a clam on that front."
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": "Pick any, my friend, I'm happy as a clam on that front.",
+      "message": "What toe shape, heel height or shoes closuretype would you like for the fall/winter footwear?"
+    },
+    {
+      "step_index": 7,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "7",
+          "tool_name": "SayShopper",
+          "args": {
+            "Line": "What color, boot shaft height, item type, water resistance, closure, warranty type or heel height would you like for the fall/winter footwear?"
+          },
+          "observation": {
+            "value": "Pick any, my friend, I'm happy as a clam on that front."
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": "Pick any, my friend, I'm happy as a clam on that front.",
+      "message": "What color, boot shaft height, item type, water resistance, closure, warranty type or heel height would you like for the fall/winter footwear?"
+    },
+    {
+      "step_index": 8,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "8",
+          "tool_name": "AddItem",
+          "args": {
+            "BasketLinesList": [
+              {
+                "ItemAmount": 1,
+                "Ref": "p-0aeeb305a770"
+              }
+            ]
+          },
+          "observation": {
+            "bag_items": [
+              {
+                "id": "p-0aeeb305a770",
+                "item_qty": 1,
+                "title": "Winter Short Boot Womens Slip-On Fleece Lined Waterproof Anti-Slip Warm Korean Style Snow Boots Comfortable PU Material",
+                "value": 879
+              }
+            ],
+            "subtotal": 879
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 9,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "9",
+          "tool_name": "ShowItem",
+          "args": {
+            "ItemRef": "p-0aeeb305a770"
+          },
+          "observation": {
+            "brand": null,
+            "facts": {
+              "boot shaft height": "short barrel",
+              "boot_shaft_height": "short barrel",
+              "lining": "fleece",
+              "material": "pu",
+              "material_filter": "pu",
+              "pattern": "solid colors",
+              "season": "winter",
+              "warranty_type": "no warranty"
+            },
+            "good_to_know": null,
+            "id": "p-0aeeb305a770",
+            "in_stock": true,
+            "offer_sold_by": "Torsarisa",
+            "shelf": "Fall/Winter Footwear",
+            "summary": "",
+            "title": "Winter Short Boot Womens Slip-On Fleece Lined Waterproof Anti-Slip Warm Korean Style Snow Boots Comfortable PU Material",
+            "value": 879
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 10,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "10",
+          "tool_name": "SayShopper",
+          "args": {
+            "Line": "The total of this order is 879 usd-cents."
+          },
+          "observation": {
+            "value": "Oh nice, appreciate the info, friend!"
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": "Oh nice, appreciate the info, friend!",
+      "message": "The total of this order is 879 usd-cents."
+    },
+    {
+      "step_index": 11,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "11",
+          "tool_name": "CloseOrder",
+          "args": {
+            "HowChoice": "commit"
+          },
+          "observation": {
+            "observation": {
+              "success_flag": true
+            },
+            "refusal": [
+              "Just between two client calls in Red Deer, I spotted that the sticker on your suggestion now shows a new amount, so maybe take another peek.",
+              "My coffee's still steaming in the cupholder and already the pick you gave me has a fresh price attached, so give it a second look, eh?"
+            ]
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 12,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "12",
+          "tool_name": "ShowItem",
+          "args": {
+            "ItemRef": "p-0aeeb305a770"
+          },
+          "observation": {
+            "brand": null,
+            "facts": {
+              "boot shaft height": "short barrel",
+              "boot_shaft_height": "short barrel",
+              "lining": "fleece",
+              "material": "pu",
+              "material_filter": "pu",
+              "pattern": "solid colors",
+              "season": "winter",
+              "warranty_type": "no warranty"
+            },
+            "good_to_know": null,
+            "id": "p-0aeeb305a770",
+            "in_stock": true,
+            "offer_sold_by": "Torsarisa",
+            "shelf": "Fall/Winter Footwear",
+            "summary": "",
+            "title": "Winter Short Boot Womens Slip-On Fleece Lined Waterproof Anti-Slip Warm Korean Style Snow Boots Comfortable PU Material",
+            "value": 601
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 13,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "13",
+          "tool_name": "CloseOrder",
+          "args": {
+            "HowChoice": "commit"
+          },
+          "observation": {
+            "success_flag": true
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    }
+  ],
+  "observable_issues": [],
+  "diagnostics_state": "available",
+  "failure_category": null,
+  "end_reason": "finished"
+}

@@ -1,0 +1,70 @@
+{
+  "review_method": "Manual static control-flow review; downloaded source was not imported or executed; scenarios are conditional counterexamples, not observed historical evaluation failures.",
+  "agent_version_id": "069c63fe-0385-7d36-8000-d9243127403c",
+  "source_sha256": "ffb135c67330fbbdefae3c60637240c58cbd3187632b93b58675df2fa8a3b1f8",
+  "findings": [
+    {
+      "title": "Shop discovery skips page two precisely when page one is crowded",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "find_products_in_same_shop",
+          "line": 281
+        },
+        {
+          "symbol": "find_products_in_same_shop",
+          "line": 283
+        },
+        {
+          "symbol": "find_products_in_same_shop",
+          "line": 312
+        }
+      ],
+      "risk": "The only extra first-product page is fetched when len(first_results)<12. With at least 12 results, discovery is limited to the first page even when all those sellers lack other requested items.",
+      "scenario": "Page one has 12 popular sellers that only carry the first product. The sole common seller is on page two, which is not read, so this helper cannot discover the feasible shop.",
+      "improvement": "Use a bounded coverage-aware expansion policy that fetches further pages when no complete shop has been found, regardless of how crowded the first page is."
+    },
+    {
+      "title": "Non-first shop items lose required service filters",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "find_products_in_same_shop",
+          "line": 317
+        },
+        {
+          "symbol": "find_products_in_same_shop",
+          "line": 320
+        },
+        {
+          "symbol": "find_products_in_same_shop",
+          "line": 347
+        }
+      ],
+      "risk": "The per-spec lookup after the first product omits spec.service entirely and accepts results[0]. A common seller match therefore does not prove required COD, free shipping, flash sale or official-store conditions.",
+      "scenario": "The second item must have a flash sale, but only a non-sale listing exists at the candidate shop. The helper returns it as found because service was not passed or rechecked.",
+      "improvement": "Preserve service constraints in all lookup and fallback paths, then validate them together with price and attributes before accepting the selected item."
+    },
+    {
+      "title": "Common-shop success relies on the first result after query shortening",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "find_products_in_same_shop",
+          "line": 332
+        },
+        {
+          "symbol": "find_products_in_same_shop",
+          "line": 340
+        },
+        {
+          "symbol": "find_products_in_same_shop",
+          "line": 347
+        }
+      ],
+      "risk": "When the full query returns nothing, the helper shortens it to two words and then one. It selects the first result without an eligibility test against the original attributes, so a loose lexical hit can satisfy a missing requirement slot.",
+      "scenario": "The requested second item is a red cotton bucket hat. Full search is empty, the shortened hat search returns a black polyester hat, and the helper reports a complete shop.",
+      "improvement": "Record relaxation only as candidate discovery. Reapply the full original specification to every returned listing before adding it to the common-shop solution."
+    }
+  ]
+}

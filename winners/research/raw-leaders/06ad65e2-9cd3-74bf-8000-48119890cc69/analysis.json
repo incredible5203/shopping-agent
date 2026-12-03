@@ -1,0 +1,113 @@
+{
+  "agent_version_id": "06ad65e2-9cd3-74bf-8000-48119890cc69",
+  "status": "static_review",
+  "sha256": "52562771289cc6ba75c937e2e43f198d0404f6b4873789d70659c25558b8a758",
+  "line_count": 7924,
+  "function_definitions": 584,
+  "class_definitions": 17,
+  "entry_line": 7910,
+  "models": {
+    "z-ai/glm-5.2": 52,
+    "openai/gpt-6-luna": 55,
+    "z-ai/glm-5.3-flash": 56,
+    "z-ai/glm-5.3": 57,
+    "qwen/qwen3.8-27b": 59
+  },
+  "routes": {
+    "/environment/call": 434,
+    "/inference/chat/completions": 484
+  },
+  "broad_exception_handlers": 18,
+  "simple_broad_exception_fallbacks": 1,
+  "duplicate_function_names": {
+    "__init__": 14,
+    "ask": 2,
+    "fits": 2
+  },
+  "manual_finding_count": 0,
+  "findings": [
+    {
+      "title": "Literal model choices create an availability dependency",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "z-ai/glm-5.2",
+          "line": 52
+        },
+        {
+          "symbol": "openai/gpt-6-luna",
+          "line": 55
+        },
+        {
+          "symbol": "z-ai/glm-5.3-flash",
+          "line": 56
+        },
+        {
+          "symbol": "z-ai/glm-5.3",
+          "line": 57
+        },
+        {
+          "symbol": "qwen/qwen3.8-27b",
+          "line": 59
+        }
+      ],
+      "risk": "Model names are embedded in the source. Provider renaming, allowlist changes, unavailable structured/tool output, or outage can invalidate the configured route. A name appearing here does not prove it is active or currently unsupported; fallback and provider mapping must be checked along the selected entry path.",
+      "improvement": "Choose only currently permitted models through explicit provider mapping, bound retry time, and exercise an unavailable primary model with an independently working fallback.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Broad exception fallbacks can erase the distinction between failure and evidence",
+      "priority": "medium",
+      "evidence": [
+        {
+          "symbol": "shopper_words",
+          "line": 6011
+        }
+      ],
+      "risk": "These handlers catch broad failures and include pass or a simple return. This is a concrete review surface for parse, retrieval and model errors being turned into missing data or success-shaped defaults. Some may intentionally be optional telemetry; each must be traced before calling it a functional bug.",
+      "improvement": "Represent unknown, invalid and empty-valid responses separately. Preserve typed errors in the decision ledger, retry transient failures within budget, and test malformed observations before allowing purchase or decline.",
+      "review_kind": "automated_static_triage"
+    },
+    {
+      "title": "Store adaptation must be tied to the sampled products and its uncertainty",
+      "priority": "high",
+      "evidence": [
+        {
+          "symbol": "aim_question",
+          "line": 2808
+        },
+        {
+          "symbol": "use_question",
+          "line": 2921
+        },
+        {
+          "symbol": "book_question",
+          "line": 2944
+        },
+        {
+          "symbol": "next_question",
+          "line": 2950
+        },
+        {
+          "symbol": "question_now",
+          "line": 3451
+        },
+        {
+          "symbol": "question_taken",
+          "line": 3496
+        },
+        {
+          "symbol": "rank_question",
+          "line": 5944
+        },
+        {
+          "symbol": "questions_settled",
+          "line": 6371
+        }
+      ],
+      "risk": "The cited functions expose product/schema/question adaptation surfaces. Function names locate candidate logic, not proof of an explicit domain classifier. Verify which opened products contribute, whether common metadata such as currency is excluded, and whether a homogeneous first page can suppress a rare but mandatory compatibility or safety field.",
+      "improvement": "Collect a small, diverse set of opened products; maintain per-category attribute prevalence with source IDs, an unknown/mixed state and confidence. Re-profile on conflicting evidence. Let the profile prioritize search and questions without overriding explicit shopper requirements.",
+      "review_kind": "automated_static_triage"
+    }
+  ]
+}

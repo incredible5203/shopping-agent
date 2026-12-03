@@ -1,0 +1,3112 @@
+{
+  "schema_version": "oro.episode_feedback.v1",
+  "episode_result_id": "6c9ff05d-db04-4a38-a7d6-0d1da1de3104",
+  "task_id": "t-4f2ff7b896",
+  "query": null,
+  "family": "world",
+  "phase": "RACE",
+  "outcome": "completed",
+  "passed": false,
+  "paid_reward": 0.0,
+  "step_count": 36,
+  "tool_call_count": 36,
+  "search_call_count": 0,
+  "termination_code": "declined",
+  "interaction": [
+    {
+      "step_index": 1,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "1",
+          "tool_name": "HuntListings",
+          "args": {
+            "MethodType": "freetext",
+            "Needle": "Intel Arc business laptop"
+          },
+          "observation": {
+            "continue_with": 2,
+            "num_hits_number": 200,
+            "rows_list": [
+              {
+                "brand": null,
+                "id": "p-431a634c7618",
+                "in_stock": true,
+                "offer_sold_by": "Ralendor",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4840. Also sold as Tasi 484. A high-performance business laptop with AI-powered collaboration, immersive FHD display, and advanced connectivity for productivity.",
+                "title": "HP AI Business Laptop 15-fd1062ne, Intel Ultra 7 155H 4.8GHz 16 Cores, Intel Arc Graphics, 8GB DDR5, 512GB SSD, 15.6\" FHD, - Natural Silver",
+                "value": 84485
+              },
+              {
+                "brand": "Savexko",
+                "id": "p-7936da90335a",
+                "in_stock": true,
+                "offer_sold_by": "Zenbelan",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 1150. Also sold as Tordra 115. A lightweight, certified refurbished Savexko Latitude 7450 laptop with Intel Core Ultra 7, Intel Arc graphics, and 14-inch WUXGA display for efficient light gaming and creative work.",
+                "title": "Savexko Latitude 7450 (2024) 14-inch Light Gaming Laptop \u2022 Core Ultra 7 \u2022 Intel Arc \u2022 16 GB RAM \u2022 256 GB SSD \u2022 Win 11 Pro (Refurbished)",
+                "value": 115900
+              },
+              {
+                "brand": "Savexko",
+                "id": "p-4b2345be3469",
+                "in_stock": true,
+                "offer_sold_by": "Antador",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4850. Also sold as Moze 485.",
+                "title": "Savexko Pro Max MC16250 16\" Copilot+ PC Notebook - Full HD Plus - 60 Hz - Intel Core Ultra 7 255H - 32 GB - 1 TB SSD - English (US) Keyboard - Intel Chip - 1920 x 1200 - Windows 11 Pro - Intel Arc Pro 140T GPU - Front Camera/Webcam - IEEE 802.11be Wireles...",
+                "value": 364421
+              },
+              {
+                "brand": "Savexko",
+                "id": "p-f568e387e769",
+                "in_stock": true,
+                "offer_sold_by": "Taannobel",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 1110. Also sold as Karo 111.",
+                "title": "Savexko Pro 13 Plus PB13250 13.3\" Clamshell Copilot+ PC Notebook - Full HD Plus - 60 Hz - Intel Core Ultra 5 236V - vPro Technology - 16 GB - 512 GB SSD - English (US) Keyboard - Aluminum - Intel Chip - 1920 x 1200 - Windows 11 Pro - Intel Arc Graphics -...",
+                "value": 157777
+              },
+              {
+                "brand": null,
+                "id": "p-e381860301ee",
+                "in_stock": true,
+                "offer_sold_by": "Lulenvoka",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 1110. Also sold as Karo 111. A 14-inch ultrabook with Intel Core Ultra 5 processor, 16GB RAM, and 512GB SSD for fast performance and smooth multitasking.",
+                "title": "Ultrabook ACER Aspire 14 AI A14-52M-578N NX.J8LEX.008 14.0 \", INTEL CORE ULTRA 5 226V, RAM 16 GB, SSD 512 GB, INTEL ARC GRAPHICS 130V, WINDOWS 11, STEEL GRAY",
+                "value": 115555
+              },
+              {
+                "brand": "Savexko",
+                "id": "p-8e6a756c678b",
+                "in_stock": true,
+                "offer_sold_by": "Ludortorno",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4810. Also sold as Nero 481. A professional-grade laptop with Intel Core Ultra 5 processor, 256GB Gen4 NVMe SSD, and Windows 11 Pro for demanding multitasking and business use.",
+                "title": "Savexko Pro Max 14 (MC14250) BTX Base Laptop - 256GB M.2 Gen4 PCIe NVMe SSD",
+                "value": 320146
+              },
+              {
+                "brand": "Savexko",
+                "id": "p-a83ddd3ae661",
+                "in_stock": true,
+                "offer_sold_by": "Dorqikoka",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4840. Also sold as Tasi 484. A high-performance 14-inch 2-in-1 tablet with ultra-fast specs, Windows 11 Home, and advanced connectivity for versatile use.",
+                "title": "Savexko 14 Plus 2-in-1 DB04250 Ultra 5 226V 4.5GHz | Copilot+ | Windows 11 Home | vPro | 14\"\" FHD+ Touch 16GB DDR5 | 512GB PCIe NVMe SSD | Intel Arc | Wi-Fi 7 + BT Backlit KB | 4-Cell | 65W Type-C | 1Y Basic Onsite | Ice Blue",
+                "value": 158658
+              },
+              {
+                "brand": "Mozen",
+                "id": "p-9dd5feb21d45",
+                "in_stock": true,
+                "offer_sold_by": "Ramomizen",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 1120. Also sold as Drasi 112.",
+                "title": "Mozen expertbook p5 p5405csa-nz0195x 14 laptop (grijs | core ultra 7 258v | arc graphics 140v | 32 gb | 1 tb ssd)",
+                "value": 230876
+              }
+            ]
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 2,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "2",
+          "tool_name": "HuntListings",
+          "args": {
+            "MethodType": "freetext",
+            "Needle": "RAM kit"
+          },
+          "observation": {
+            "continue_with": 2,
+            "num_hits_number": 200,
+            "rows_list": [
+              {
+                "brand": "Torlu",
+                "id": "p-04fdd751bdd3",
+                "in_stock": true,
+                "offer_sold_by": "Vexmitorzen",
+                "shelf": "RAM",
+                "summary": "Fits: TOV 1120, Vize 116. Part VO20355 also fits: TOV 4810. Color :Black/Blue/Red/White*Product Parameters:2Pcs=kit8GB 1600MHz Black/ Blue/Red/White KIT=PC-128008GB 1866MHz Black/ Blue/Red/White KIT=PC-14900Notice\u00ef\u00bc\u00ef\u00bc\u00ef\u00bc8GB 1333/1600/1866 Black/Blue/Red/White KIT = 2\u00e28 GB 1600/1866MHz Black/Blue/Red/White*Memory Ram:Memoria Ram DDR3 8GB 1866MHz 1600MHz*Application: Desktop*Memory Type: DDR3*Memory Capacity: 8GB*Frequency:1600MHz/ 1866MHz*Voltage: 1.5V*Memory Channel:Dual Channel*Number of Pins: 240 Pins*Warranty:1.365 days Non-Human damage issues, return for Free Replacement Guarantee.2.Return is accepted Within 7 days after the buyer's receiving t",
+                "title": "\u3010Local 24H ship\u3011Torlu HyperX DDR3 RAM 2PCS Kit 16GB 8GB 1866MHz 1600MHz KIT For Desktop RAM 240 Pins DIMM 1.5V PC3-12800 PC3-14900 Memory Module (part VO92362)",
+                "value": 1045
+              },
+              {
+                "brand": "Torlu",
+                "id": "p-28021ad99053",
+                "in_stock": true,
+                "offer_sold_by": "Nomidor",
+                "shelf": "RAM",
+                "summary": "Fits: TOV 1130, TOV 4860. Color :Black/Blue/Red/White*Product Parameters:2Pcs=kit8GB 1600MHz Black/ Blue/Red/White KIT=PC-128008GB 1866MHz Black/ Blue/Red/White KIT=PC-14900Notice\u00ef\u00bc\u00ef\u00bc\u00ef\u00bc8GB 1333/1600/1866 Black/Blue/Red/White KIT = 2\u00e28 GB 1600/1866MHz Black/Blue/Red/White*Memory Ram:Memoria Ram DDR3 8GB 1866MHz 1600MHz*Application: Desktop*Memory Type: DDR3*Memory Capacity: 8GB*Frequency:1600MHz/ 1866MHz*Voltage: 1.5V*Memory Channel:Dual Channel*Number of Pins: 240 Pins*Warranty:1.365 days Non-Human damage issues, return for Free Replacement Guarantee.2.Return is accepted Within 7 days after the buyer's receiving t",
+                "title": "\u3010Local 24H ship\u3011Torlu HyperX DDR3 RAM 2PCS Kit 16GB 8GB 1866MHz 1600MHz KIT For Desktop RAM 240 Pins DIMM 1.5V PC3-12800 PC3-14900 Memory Module (part VO17100)",
+                "value": 1045
+              },
+              {
+                "brand": "Torlu",
+                "id": "p-34cf87156417",
+                "in_stock": true,
+                "offer_sold_by": "Lenvomi",
+                "shelf": "RAM",
+                "summary": "Fits: Tordra 115, TOV 4830. Color :Black/Blue/Red/White*Product Parameters:2Pcs=kit8GB 1600MHz Black/ Blue/Red/White KIT=PC-128008GB 1866MHz Black/ Blue/Red/White KIT=PC-14900Notice\u00ef\u00bc\u00ef\u00bc\u00ef\u00bc8GB 1333/1600/1866 Black/Blue/Red/White KIT = 2\u00e28 GB 1600/1866MHz Black/Blue/Red/White*Memory Ram:Memoria Ram DDR3 8GB 1866MHz 1600MHz*Application: Desktop*Memory Type: DDR3*Memory Capacity: 8GB*Frequency:1600MHz/ 1866MHz*Voltage: 1.5V*Memory Channel:Dual Channel*Number of Pins: 240 Pins*Warranty:1.365 days Non-Human damage issues, return for Free Replacement Guarantee.2.Return is accepted Within 7 days after the buyer's receiving t",
+                "title": "\u3010Local 24H ship\u3011Torlu HyperX DDR3 RAM 2PCS Kit 16GB 8GB 1866MHz 1600MHz KIT For Desktop RAM 240 Pins DIMM 1.5V PC3-12800 PC3-14900 Memory Module (part VO75614)",
+                "value": 1045
+              },
+              {
+                "brand": "Torlu",
+                "id": "p-eac35a11e8b5",
+                "in_stock": true,
+                "offer_sold_by": "Mivoludor",
+                "shelf": "RAM",
+                "summary": "Fits: Drasi 112, TOV 4830. Color :Black/Blue/Red/White*Product Parameters:2Pcs=kit8GB 1600MHz Black/ Blue/Red/White KIT=PC-128008GB 1866MHz Black/ Blue/Red/White KIT=PC-14900Notice\u00ef\u00bc\u00ef\u00bc\u00ef\u00bc8GB 1333/1600/1866 Black/Blue/Red/White KIT = 2\u00e28 GB 1600/1866MHz Black/Blue/Red/White*Memory Ram:Memoria Ram DDR3 8GB 1866MHz 1600MHz*Application: Desktop*Memory Type: DDR3*Memory Capacity: 8GB*Frequency:1600MHz/ 1866MHz*Voltage: 1.5V*Memory Channel:Dual Channel*Number of Pins: 240 Pins*Warranty:1.365 days Non-Human damage issues, return for Free Replacement Guarantee.2.Return is accepted Within 7 days after the buyer's receiving t",
+                "title": "\u3010Local 24H ship\u3011Torlu HyperX DDR3 RAM 2PCS Kit 16GB 8GB 1866MHz 1600MHz KIT For Desktop RAM 240 Pins DIMM 1.5V PC3-12800 PC3-14900 Memory Module (part VO76300)",
+                "value": 1045
+              },
+              {
+                "brand": "Vodor",
+                "id": "p-584be7af1d08",
+                "in_stock": true,
+                "offer_sold_by": "Midorqi",
+                "shelf": "RAM",
+                "summary": "Fits: TOV 1140, Vize 116. DDR3 / DDR3L Dual Channel Kit,Modle (HX313C9FK2/8) 16GB 2x8GB DDR3 1866MHz KIT = (2PCSX8GB ) DDR3 1866 MHz 16GB 2x8GB DDR3L 1866MHz KIT = (2PCSX8GB ) DDR3L 1866 MHz DDR3 = 1.5V / DDR3L = 1.5V Welcome to our Shop! All products are in stock! If you like our products, please like our products and follow the store to get discounts. For more information, please contact customer service! Where we strive to provide our customers with products that meet the quality and performance requirements. Notice: Please read carefully before buying * If you want to buy high-frequency memory (F",
+                "title": "New KIT 4GB 8GB 16GB DDR3 RAM 1333MHz 1600MHz 1866mhz Desktop Memory DDR3L 1.35V 240 Pins DIMM Vodor FURY Gaming Memory-Red (part VO18691)",
+                "value": 875
+              },
+              {
+                "brand": null,
+                "id": "p-779e03341cbb",
+                "in_stock": true,
+                "offer_sold_by": "Lutalumi",
+                "shelf": "RAM",
+                "summary": "Fits: TOV 4840, Lulin 487. Product Parameters * Application: Desktop * Memory Type: DDR3 * Memory Capacity: 4GB 8GB * Mail Frequency: 1333MHz 1600MHz 1866MHZ * Voltage: 1.5V * Number of Pins: 240 Pins * Function: NON-ECC Package List: 1x RAM Memory Module",
+                "title": "2Pcs Kit RAM (2x4GB) (2x8GB) DDR3 1866 1600 1333MHZ Desktop Memory 16GB 8GB PC3-10600 PC3-12800 PC3-14900 240 Pins 1.5V DIMM Gaming Memory (part VO55612)",
+                "value": 500
+              },
+              {
+                "brand": "Vodor",
+                "id": "p-af7b8164ceab",
+                "in_stock": true,
+                "offer_sold_by": "Ansator",
+                "shelf": "RAM",
+                "summary": "Fits: Karo 111, TOV 4870. 16GB 2133MHz KIT = (2PCSX8GB )2133 MHz 16GB 2400MHz KIT = (2PCSX8GB )2400 MHz 16GB 2666MHz KIT = (2PCSX8GB )2666 MHz 16GB 3200MHz KIT = (2PCSX8GB )3200 MHz 32GB 2133MHz KIT = (2PCSX16GB )2133 MHz 32GB 2400MHz KIT = (2PCSX16GB )2400 MHz 32GB 2666MHz KIT = (2PCSX16GB )2666 MHz 32GB 3200MHz KIT = (2PCSX16GB )3200 MHz Product Parameters * Application: Desktop * Memory Type: DDR4 * Memory Capacity: 4GB 8GB 16GB * Mail Frequency: 2133MHz 2400MHz 2666MHz 3200MHz * Voltage: 1.2V * Number of Pins: 288 Pins * Function: NON-ECC Package List: 1x RAM Memory M",
+                "title": "2x8GB 2x16GB KIT DDR4 32GB 8GB 4GB 3200MHz 2666MHz 2400MHz 2133MHz Desktop RAM Vodor FURY Memory 1.2V DIMM 288-pin Desktop Inter&AMD Memory (part VO51046)",
+                "value": 1000
+              },
+              {
+                "brand": "Vodor",
+                "id": "p-b63a640b388d",
+                "in_stock": true,
+                "offer_sold_by": "Zenzensa",
+                "shelf": "RAM",
+                "summary": "Fits: Karo 111, Vipex 486. DDR3 / DDR3L Dual Channel Kit,Modle (HX313C9FK2/8) 16GB 2x8GB DDR3 1866MHz KIT = (2PCSX8GB ) DDR3 1866 MHz 16GB 2x8GB DDR3L 1866MHz KIT = (2PCSX8GB ) DDR3L 1866 MHz DDR3 = 1.5V / DDR3L = 1.5V Welcome to our Shop! All products are in stock! If you like our products, please like our products and follow the store to get discounts. For more information, please contact customer service! Where we strive to provide our customers with products that meet the quality and performance requirements. Notice: Please read carefully before buying * If you want to buy high-frequency memory (F",
+                "title": "New KIT 4GB 8GB 16GB DDR3 RAM 1333MHz 1600MHz 1866mhz Desktop Memory DDR3L 1.35V 240 Pins DIMM Vodor FURY Gaming Memory-Black (part VO10929)",
+                "value": 875
+              }
+            ]
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 3,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "3",
+          "tool_name": "HuntListings",
+          "args": {
+            "MethodType": "freetext",
+            "Needle": "any except blue solid state drive"
+          },
+          "observation": {
+            "continue_with": 2,
+            "num_hits_number": 200,
+            "rows_list": [
+              {
+                "brand": "Zenka",
+                "id": "p-404915854c06",
+                "in_stock": true,
+                "offer_sold_by": "Rakavomo",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: TOV 1140, Moze 485. ALL BRANDNEW",
+                "title": "128GB 256GB 512GB 1TB Apacer 2.5\" SATA SSD | High Quality Solid State Drive for Laptop and Desktop PC | Work Gaming Online Class Office | Collinx Computer (part VO45675)",
+                "value": 1780
+              },
+              {
+                "brand": "Zenka",
+                "id": "p-fd542867499d",
+                "in_stock": true,
+                "offer_sold_by": "Ramira",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: Nero 481, Vipex 486. ALL BRANDNEW",
+                "title": "120GB 240GB 480GB 960GB Kingston 2.5\" SATA SSD | Reliable Solid State Drive for Laptop and Desktop PC | Excellent Storage Brand | Work Gaming Online Class Office | Collinx Computer (part VO41513)",
+                "value": 1782
+              },
+              {
+                "brand": null,
+                "id": "p-1d79bd449565",
+                "in_stock": true,
+                "offer_sold_by": "Dorvexnolu",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: TOV 1110, TOV 4810. A portable external SSD with multiple capacities, fast read/write speeds, and shock-resistant design for reliable, on-the-go data storage.",
+                "title": "External Solid State Drive SSD Portable Storage Drive Multiple Capacities (part VO75360)",
+                "value": 3995
+              },
+              {
+                "brand": null,
+                "id": "p-0fc202392ee1",
+                "in_stock": true,
+                "offer_sold_by": "Belbelno",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: TOV 1150, TOV 4820. Elevate your computing experience with this high\u2011performance internal solid\u2011state drive, engineered to deliver exceptional read speeds that keep your games, applications, and large media files launching instantly. Its advanced MLC technology ensures long\u2011term endurance and reliability, making it an ideal choice for creative professionals and power users who demand consistent, rapid access to data. Designed for the 2.5\u2011inch form factor and SATA 6Gbps interface, it integrates seamlessly into laptops, desktops, and workstations, providing a smooth, responsive workflow that keeps you productive and entertained. Trust this drive to handle your most demanding tasks with speed and stability.",
+                "title": "960GB MLC SATA 6Gbps Read Intensive 2.5-inch Internal Solid State Drive (SSD) (part VO36935)",
+                "value": 58394
+              },
+              {
+                "brand": null,
+                "id": "p-735ef90d9cb9",
+                "in_stock": true,
+                "offer_sold_by": "Vexvexmo",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: Karo 111, Nero 481. High-speed 240 GB USB 3.1 SSD delivers reliable external storage for data transfer and backup needs.",
+                "title": "Cisco 240 GB Solid State Drive - External (part VO49386)",
+                "value": 244318
+              },
+              {
+                "brand": null,
+                "id": "p-75c30f3fbf8f",
+                "in_stock": true,
+                "offer_sold_by": "Rimomora",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: Nero 481, TOV 4840. Experience the next level of performance and reliability with our premium internal solid\u2011state drive, engineered to deliver lightning\u2011fast boot times and seamless multitasking. Designed for both everyday use and demanding workloads, this SSD offers unparalleled data integrity and endurance, ensuring your files stay safe and accessible for years to come. Its sleek, compact form factor fits effortlessly into a wide range of laptops and desktop systems, while its advanced interface guarantees smooth, lag\u2011free operation across all applications. Upgrade to this high\u2011quality storage solution and enjoy a responsive, efficient computing experience that keeps pace with your productivity needs.",
+                "title": "256GB MLC SATA 6Gbps 2.5-inch Internal Solid State Drive (SSD) (part VO20347)",
+                "value": 16788
+              },
+              {
+                "brand": "Modor",
+                "id": "p-0e56e73f5bab",
+                "in_stock": true,
+                "offer_sold_by": "Vexsasaan",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: TOV 1130, Moze 485. Specifications Manufacturer Modor Manufacturer part number AELISE880500CBU EAN 4711085947116 Category Modor Solid State Disk",
+                "title": "Modor SE880 500GB External SSD | Portable Ultra Fast Solid State Drive | Blue (part VO79025)",
+                "value": 10800
+              },
+              {
+                "brand": null,
+                "id": "p-174e34332dd9",
+                "in_stock": true,
+                "offer_sold_by": "Dorvexnolu",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: Tordra 115, TOV 4850.",
+                "title": "Portable external solid state hard drive for mobile phones and computers in sapphire blue metal case with 1TB capacity and 64G expansion, measuring 10.3cm x 3.5cm x 1cm for easy storage and transfer (part VO72470)",
+                "value": 2701
+              }
+            ]
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 4,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "4",
+          "tool_name": "HuntListings",
+          "args": {
+            "MethodType": "freetext",
+            "Needle": "CL9 computer memory module"
+          },
+          "observation": {
+            "continue_with": 2,
+            "num_hits_number": 200,
+            "rows_list": [
+              {
+                "brand": null,
+                "id": "p-33d86ca567ea",
+                "in_stock": true,
+                "offer_sold_by": "Qishitashi",
+                "shelf": "Computer Memory",
+                "summary": "Fits: TOV 1150, Vipex 486. ** Image may not exactly match product ** Detail: CT3327344 - Crucial 8GB DDR3-1333MHz PC3-10600 non-ECC Unbuffered CL9 204-Pin SoDimm 1.35V Low Voltage Memory Module Model: CT3327344 Manufacturer: Crucial Technology Availability: In Stock Contact us at for discounts",
+                "title": "CT3327344 - Crucial 8GB DDR3-1333MHz PC3-10600 non-ECC Unbuffered CL9 204-Pin SoDimm 1.35V Low Voltage Memory Module (part VO53525)",
+                "value": 9253
+              },
+              {
+                "brand": null,
+                "id": "p-49b01b6cc0be",
+                "in_stock": true,
+                "offer_sold_by": "Qishitashi",
+                "shelf": "Computer Memory",
+                "summary": "Fits: Karo 111, Lulin 487. ** Image may not exactly match product ** Detail: CT5826027 - Crucial 8GB DDR3-1333MHz PC3-10600 non-ECC Unbuffered CL9 204-Pin SoDimm 1.35V Low Voltage Memory Module Model: CT5826027 Manufacturer: Crucial Technology Availability: In Stock Contact us at for discounts",
+                "title": "CT5826027 - Crucial 8GB DDR3-1333MHz PC3-10600 non-ECC Unbuffered CL9 204-Pin SoDimm 1.35V Low Voltage Memory Module (part VO13870)",
+                "value": 9253
+              },
+              {
+                "brand": "Savexko",
+                "id": "p-b6b9e8ce1e1f",
+                "in_stock": true,
+                "offer_sold_by": "Tabelra",
+                "shelf": "Computer Memory",
+                "summary": "Fits: TOV 4810. More on part VO88594. Savexko MT36KSF1G72PZ-1G4K1 DEL MT36KSF1G72PZ-1G4K1 8GB PC3L-10600R DDR3-1333 2RX4 ECC | 0 The Savexko MT36KSF1G72PZ-1G4K1, a high-performance 8GB PC3L-10600R DDR3-1333 2RX4 ECC memory module designed to enhance the efficiency of your computing systems. This reliable memory solution ensures optimal performance for servers and workstations by minimizing errors through its Error-Correcting Code (ECC) technology. Ideal for businesses looking to upgrade their existing infrastructure, this memory module provides seamless multitasking capabilities and faster data processing. With a robust 90-day warranty from Alo Tech Solutions, you can invest with confidence knowing that this fully tested memory is ready to ship. Plus, bulk discounts are available, making it an economical choice for large-scale needs. Enhance your system's reliability and speed with the Savexko MT36KSF1G72PZ-1G4K1 memory module today! Savexko MT36KSF1G72PZ-1G4K1 Technical Details: Brand: Savexko Part Number: MT36KSF1G72PZ-1G4K1 Condition: Used Type: DDR3 SDRAM Bus Speed: PC3-10660 (DDR3-1333) Memory Features: ECC MemoryRegistered Form Factor: RDIMM Capacity per Module: 8 GB Number o",
+                "title": "Savexko MT36KSF1G72PZ-1G4K1 8GB PC3L-10600R DDR3-1333 2RX4 ECC (part VO22233)",
+                "value": 13253
+              },
+              {
+                "brand": null,
+                "id": "p-13924376cd20",
+                "in_stock": true,
+                "offer_sold_by": "Lukotorri",
+                "shelf": "Computer Memory",
+                "summary": "Fits: TOV 4850, TOV 4870. ** Image may not exactly match product ** Detail: WX608AV - Kit (8 X 1GB) DDR3-1333MHz PC3-10600 ECC Unbuffered CL9 240-Pin DIMM 1.35V Low Voltage Memory Model: WX608AV Manufacturer: Availability: In Stock Contact us at for discounts",
+                "title": "WX608AV - Kit (8 X 1GB) DDR3-1333MHz PC3-10600 ECC Unbuffered CL9 240-Pin DIMM 1.35V Low Voltage Memory (part VO14537)",
+                "value": 42330
+              },
+              {
+                "brand": null,
+                "id": "p-33cbd8ad0496",
+                "in_stock": true,
+                "offer_sold_by": "Milennoan",
+                "shelf": "Computer Memory",
+                "summary": "Fits: Sipex 114, TOV 4810. -10600 Registered ECC CL9 240-Pin DIMM 1.35V Low Voltage Quad Rank Memory - M393B1K73EB0-YH9",
+                "title": "-10600 Registered ECC CL9 240-Pin DIMM 1.35V Low Voltage Quad Rank Memory - M393B1K73EB0-YH9 (part VO32587)",
+                "value": 9441
+              },
+              {
+                "brand": null,
+                "id": "p-3e82e5c05f1d",
+                "in_stock": true,
+                "offer_sold_by": "Lurisamo",
+                "shelf": "Computer Memory",
+                "summary": "Fits: TOV 1130, Vipex 486. -10600 Registered ECC CL9 240-Pin DIMM 1.35V Low Voltage Quad Rank Memory - M393B1K73CHD-YH9",
+                "title": "-10600 Registered ECC CL9 240-Pin DIMM 1.35V Low Voltage Quad Rank Memory - M393B1K73CHD-YH9 (part VO65633)",
+                "value": 9441
+              },
+              {
+                "brand": null,
+                "id": "p-60fa61b8afed",
+                "in_stock": true,
+                "offer_sold_by": "Anqidor",
+                "shelf": "Computer Memory",
+                "summary": "Fits: Drasi 112, Vize 116. -10600 Unbuffered ECC CL9 204-Pin Sodimm 1.35V Low Voltage Dual Rank Memory - M471B1G73CB0-YH9",
+                "title": "-10600 Unbuffered ECC CL9 204-Pin Sodimm 1.35V Low Voltage Dual Rank Memory - M471B1G73CB0-YH9 (part VO71510)",
+                "value": 15999
+              },
+              {
+                "brand": null,
+                "id": "p-9df13e1f3d2f",
+                "in_stock": true,
+                "offer_sold_by": "Shimizenzen",
+                "shelf": "Computer Memory",
+                "summary": "Fits: Vize 116, TOV 4810. -10600 Registered ECC CL9 240-Pin Dual Rank DIMM 1.35V Low Voltage Memory - M393B1K70QB0-YH9Q8",
+                "title": "-10600 Registered ECC CL9 240-Pin Dual Rank DIMM 1.35V Low Voltage Memory - M393B1K70QB0-YH9Q8 (part VO75496)",
+                "value": 8850
+              }
+            ]
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 5,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "5",
+          "tool_name": "HuntListings",
+          "args": {
+            "MethodType": "freetext",
+            "Needle": "SATA internal HDD/SSD"
+          },
+          "observation": {
+            "continue_with": 2,
+            "num_hits_number": 200,
+            "rows_list": [
+              {
+                "brand": "Nolen",
+                "id": "p-b0edda30d3a1",
+                "in_stock": true,
+                "offer_sold_by": "Koshimita",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: TOV 1110, Tordra 115.",
+                "title": "Nolen M2 2280 SSD M.2 SATA ssd 256 gb 128gb 512gb 1TB HDD 120g 240g NGFF SSD 2280mm 2242mm HDD disco duro for Desktop Laptop (part VO51307)",
+                "value": 1042
+              },
+              {
+                "brand": "Antormi",
+                "id": "p-4fa04e78c410",
+                "in_stock": true,
+                "offer_sold_by": "Belkoshibel",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: TOV 1130, Vipex 486.",
+                "title": "9.0/9.5/12.7mm Notebook Sata3 Optical Drive Bay Hard Drive Bracket Ssd Solid State Drive Bracket (part VO59412)",
+                "value": 116
+              },
+              {
+                "brand": "Vexmo",
+                "id": "p-ecaca2b147e8",
+                "in_stock": true,
+                "offer_sold_by": "Lukalu",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: TOV 1120, TOV 1150.",
+                "title": "Vexmo 240GB SATA III 2.5 Internal Solid State Drive SSD - GP-GSTFS31240GNTD (part VO66222)",
+                "value": 2205
+              },
+              {
+                "brand": "Antormi",
+                "id": "p-e70cac414d64",
+                "in_stock": true,
+                "offer_sold_by": "Zenanmira",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: TOV 4810, Lulin 487.",
+                "title": "9.0/9.5/12.7mm Notebook Sata3 Optical Drive Bay Hard Drive Bracket Ssd Solid State Drive Bracket (part VO13938)",
+                "value": 116
+              },
+              {
+                "brand": "Beltorri",
+                "id": "p-d965649693a2",
+                "in_stock": true,
+                "offer_sold_by": "Anvexdortor",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: Qusen 113, Tasi 484. Digital Storage Capacity: 240GB / 480GB / 1TB / 2 TB;Hard Disk Interface: Solid State;Connectivity Technology: SATA;Brand: Beltorri;Hard Disk Form Factor: 2.5 Inches;Hard Disk Description: Solid State Drive;Compatible Devices: Desktop;Color: Black;Hard Disk Size;",
+                "title": "Beltorri SDSSDA G26 Plus SATA 3 2.5 Solid State Drive | 240GB SSD 480GB SSD 1TB SSD 2TB SSD | Internal SSD | Sata SSD | Desktop SSD | Beltorri SSD (part VO76830)",
+                "value": 2486
+              },
+              {
+                "brand": "Torlu",
+                "id": "p-242fbd6ce6dd",
+                "in_stock": true,
+                "offer_sold_by": "Vodoran",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: TOV 1110, Drasi 112.",
+                "title": "\u3010Local 24H ship\u3011Torlu A400 SSD Internal Solid State Drive 960GB 480GB 240GB 120GB 2.5 Inch SSD SATA III HDD Hard Disk for Laptop Desktop (part VO26773)",
+                "value": 1357
+              },
+              {
+                "brand": "Nolen",
+                "id": "p-b95c057a008a",
+                "in_stock": true,
+                "offer_sold_by": "Koshimita",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: TOV 4810, Tasi 484. Descriptions:Product name:M.2 NGFF SATA ssdTransmission protocol: SATAIII, SATAII,SATAISize:80X22X3.5mmCapacity:128GB-2TBWarranty/support:3-year warranty with free technical supportWorking temperature: 0\u00e2~+70\u00e2Input voltage: 5V\u00c2\u00b15%Storage temperature: -20\u00e2~+75\u00e2Access time: 0.07msProduct features:High speed storage, light and compact, high capacity, no noiseService:1. We provide 3-year warranty.2. We promised 100% refund if you don\u00e2t get the goods.3. We provide factory price(Support wholesale price).4. All the product are Original Nolen Brand.5. We provide professional customer online",
+                "title": "Nolen M.2 NGFF SATA SSD 64GB 128GB 256GB 512GB 1TB 2TB SSD SATAIII Internal Hard Drives Disk Solid States HDD For Desktop PC Laptop (part VO81788)",
+                "value": 855
+              },
+              {
+                "brand": "Lenan",
+                "id": "p-15bfe10c4fd9",
+                "in_stock": true,
+                "offer_sold_by": "Vodoran",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: Drasi 112, Lulin 487. \u00e2 Capacity:\u00c2\u00a0480GB/1TB\u00e2 Form\u00c2\u00a0Factor:\u00c2\u00a02.5\"\u00e2 Max\u00c2\u00a0Sequential\u00c2\u00a0Read:\u00c2\u00a0Up\u00c2\u00a0to\u00c2\u00a0535\u00c2\u00a0MBps\u00e2 Max\u00c2\u00a0Sequential\u00c2\u00a0Write:\u00c2\u00a0Up\u00c2\u00a0to\u00c2\u00a0445\u00c2\u00a0MBps\u00e2 Interface:\u00c2\u00a0SATA\u00c2\u00a0Revision\u00c2\u00a03.0\u00c2\u00a0(6\u00c2\u00a0Gb/s)\u00e2 Operating\u00c2\u00a0Temperature:\u00c2\u00a032\u00c2\u00baF\u00c2\u00a0to\u00c2\u00a0158\u00c2\u00baF\u00c2\u00a0(0\u00c2\u00baC\u00c2\u00a0to\u00c2\u00a070\u00c2\u00a0\u00c2\u00baC)\u00e2 Vibration:\u00c2\u00a05\u00c2\u00a0gRMS,\u00c2\u00a010-2000\u00c2\u00a0HZ\u00c2\u00a0/\u00c2\u00a04.9\u00c2\u00a0gRMS,\u00c2\u00a07-800\u00c2\u00a0HZ\u00e2 Shock:\u00c2\u00a0Resistant\u00c2\u00a0up\u00c2\u00a0to\u00c2\u00a01500G\u00e2 More\u00c2\u00a0than\u00c2\u00a020x\u00c2\u00a0better\u00c2\u00a0performance\u00c2\u00a0than\u00c2\u00a0typical\u00c2\u00a0HDD\u00e2 Device\u00c2\u00a0Type:\u00c2\u00a0Internal\u00c2\u00a0Solid\u00c2\u00a0State\u00c2\u00a0Drive\u00c2\u00a0(SSD)All\u00c2\u00a0data\u00c2\u00a0storage\u00c2\u00a0are\u00c2\u00a0not\u00c2\u00a0exact\u00c2\u00a0in\u00c2\u00a0stated\u00c2\u00a0capacity.\u00c2\u00a0All\u00c2\u00a0electronic\u00c2\u00a0storage\u00c2\u00a0has\u00c2\u00a0hidden\u00c2\u00a0partitions\u00c2\u00a0for\u00c2\u00a0its\u00c2\u00a0functions\u00c2\u00a0too",
+                "title": "Sandisk 480GB 1TB SSD PLUS SATA III 2.5\" Solid State Drive | Internal SSD | Sata SSD | Desktop SSD | Sandisk SSD (part VO56172)",
+                "value": 2814
+              }
+            ]
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 6,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "6",
+          "tool_name": "Weigh",
+          "args": {
+            "ChosenItems": [
+              "p-404915854c06",
+              "p-431a634c7618",
+              "p-04fdd751bdd3",
+              "p-33d86ca567ea",
+              "p-1d79bd449565",
+              "p-fd542867499d",
+              "p-7936da90335a",
+              "p-28021ad99053"
+            ]
+          },
+          "observation": {},
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 7,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "7",
+          "tool_name": "Weigh",
+          "args": {
+            "ChosenItems": [
+              "p-404915854c06",
+              "p-431a634c7618",
+              "p-04fdd751bdd3"
+            ]
+          },
+          "observation": {
+            "rows_list": [
+              {
+                "brand": "Zenka",
+                "facts": {
+                  "capacity": "128 gb",
+                  "condition": "new",
+                  "interface": "sata",
+                  "options": "512gb",
+                  "size": "63.5 mm",
+                  "warranty_period": "1 year",
+                  "warranty_policy": "The warranty period shall begin to run as from the date of delivery. The items/bundles are covered by warranty for a period of 1 YEAR for the main parts, and for accessories and peripherals, 30 days, upon the condition that they were stored, installed and serviced according to the instructions, applicable standards and the specifications set forth in Collinx\u2019s catalogues and notices. 1.       Any product that has been delivered will be considered as sold. Replacement is only possible if there is evidence of an item defect. Strictly no refund. 2.       Warranty are exclusive to hardwares included in your purchase. Any software related issue are user discretion. 3.       No Warranty shall be granted for incidents that are caused by deteriorations/accidents resulting from negligent or malicious acts, faulty installations and maintenance, or use that does not comply with our terms and instructions. * Void warranty if burned, overclocked, damaged, etc. - If warranty seal has been tampered, altered or with in any way - No receipt, No warrant. Proof of purchase is needed. - The item/bundle should be complete prior to how it was delivered. (Box, instruction manuals, spare parts, etc.) - If component, system configuration has been serviced, repaired, altered by a third party without consent other than Collinx - If component has physical damage brought by improper or forceful installation 4.       In order to avail these provisions, it is the responsibility of the customer to - Inform Collinx, the defects and must provide complete and valid evidence/proof. - Allow Collinx to confirm these defects and troubleshoot them - Refrain from carrying out the repair itself or having a third party repair it without the consent of Collinx for this might result in voiding the warranty. 5.       The buyer will also be the one responsible for the cost of shipping/delivery to the physic",
+                  "warranty_type": "local supplier warranty"
+                },
+                "good_to_know": null,
+                "id": "p-404915854c06",
+                "in_stock": true,
+                "offer_sold_by": "Rakavomo",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: TOV 1140, Moze 485. ALL BRANDNEW",
+                "title": "128GB 256GB 512GB 1TB Apacer 2.5\" SATA SSD | High Quality Solid State Drive for Laptop and Desktop PC | Work Gaming Online Class Office | Collinx Computer (part VO45675)",
+                "value": 1780
+              },
+              {
+                "brand": null,
+                "facts": {
+                  "battery": "3-cell 41 wh li-ion polymer",
+                  "color": "natural silver",
+                  "display-resolution": "1920 x 1080",
+                  "display-size": "15.6 inch",
+                  "graphics": "intel arc integrated",
+                  "memory": "8 GB DDR5, 5600 MT/s",
+                  "options": "",
+                  "processor": "intel core ultra 7 155h",
+                  "ram": "8 gb ddr5"
+                },
+                "good_to_know": null,
+                "id": "p-431a634c7618",
+                "in_stock": true,
+                "offer_sold_by": "Ralendor",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4840. Also sold as Tasi 484. A high-performance business laptop with AI-powered collaboration, immersive FHD display, and advanced connectivity for productivity.",
+                "title": "HP AI Business Laptop 15-fd1062ne, Intel Ultra 7 155H 4.8GHz 16 Cores, Intel Arc Graphics, 8GB DDR5, 512GB SSD, 15.6\" FHD, - Natural Silver",
+                "value": 84485
+              },
+              {
+                "brand": "Torlu",
+                "facts": {
+                  "capacity": "16gb",
+                  "color": "black",
+                  "computer_memory_type": "ddr3",
+                  "condition": "new",
+                  "connectivity_speed": "1866mhz",
+                  "form factor": "dimm",
+                  "model": "ddr3 16gb",
+                  "options": "blue / 2\u00d78gb ddr3 1600mhz",
+                  "pin count": "240 pin",
+                  "voltage": "1.5v",
+                  "warranty_period": "1 year",
+                  "warranty_type": "local supplier warranty"
+                },
+                "good_to_know": null,
+                "id": "p-04fdd751bdd3",
+                "in_stock": true,
+                "offer_sold_by": "Vexmitorzen",
+                "shelf": "RAM",
+                "summary": "Fits: TOV 1120, Vize 116. Part VO20355 also fits: TOV 4810. Color :Black/Blue/Red/White*Product Parameters:2Pcs=kit8GB 1600MHz Black/ Blue/Red/White KIT=PC-128008GB 1866MHz Black/ Blue/Red/White KIT=PC-14900Notice\u00ef\u00bc\u00ef\u00bc\u00ef\u00bc8GB 1333/1600/1866 Black/Blue/Red/White KIT = 2\u00e28 GB 1600/1866MHz Black/Blue/Red/White*Memory Ram:Memoria Ram DDR3 8GB 1866MHz 1600MHz*Application: Desktop*Memory Type: DDR3*Memory Capacity: 8GB*Frequency:1600MHz/ 1866MHz*Voltage: 1.5V*Memory Channel:Dual Channel*Number of Pins: 240 Pins*Warranty:1.365 days Non-Human damage issues, return for Free Replacement Guarantee.2.Return is accepted Within 7 days after the buyer's receiving t",
+                "title": "\u3010Local 24H ship\u3011Torlu HyperX DDR3 RAM 2PCS Kit 16GB 8GB 1866MHz 1600MHz KIT For Desktop RAM 240 Pins DIMM 1.5V PC3-12800 PC3-14900 Memory Module (part VO92362)",
+                "value": 1045
+              }
+            ],
+            "unmatched": []
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 8,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "8",
+          "tool_name": "Weigh",
+          "args": {
+            "ChosenItems": [
+              "p-33d86ca567ea",
+              "p-1d79bd449565",
+              "p-fd542867499d",
+              "p-7936da90335a"
+            ]
+          },
+          "observation": {
+            "rows_list": [
+              {
+                "brand": null,
+                "facts": {
+                  "capacity": "8 GB",
+                  "form-factor": "sodimm",
+                  "latency": "cl9",
+                  "memory-technology": "DDR3",
+                  "memory-type": "ddr3",
+                  "non-ecc": "Yes, non-ecc",
+                  "options": "",
+                  "pin-count": "204 pins",
+                  "speed": "1333 mhz",
+                  "voltage": "1.35v"
+                },
+                "good_to_know": null,
+                "id": "p-33d86ca567ea",
+                "in_stock": true,
+                "offer_sold_by": "Qishitashi",
+                "shelf": "Computer Memory",
+                "summary": "Fits: TOV 1150, Vipex 486. ** Image may not exactly match product ** Detail: CT3327344 - Crucial 8GB DDR3-1333MHz PC3-10600 non-ECC Unbuffered CL9 204-Pin SoDimm 1.35V Low Voltage Memory Module Model: CT3327344 Manufacturer: Crucial Technology Availability: In Stock Contact us at for discounts",
+                "title": "CT3327344 - Crucial 8GB DDR3-1333MHz PC3-10600 non-ECC Unbuffered CL9 204-Pin SoDimm 1.35V Low Voltage Memory Module (part VO53525)",
+                "value": 9253
+              },
+              {
+                "brand": null,
+                "facts": {
+                  "capacity-options": "Multiple (varied sizes available)",
+                  "color": "black, blue, gold, red, silver",
+                  "form-factor": "2.5 inch external drive",
+                  "interface": "usb 3.0, usb 2.0",
+                  "material": "aluminum alloy casing",
+                  "product-type": "External Solid State Drive (SSD)",
+                  "storage": "2tb, 4tb, 6tb, 16tb, 30tb",
+                  "storage-capacity": "2tb"
+                },
+                "good_to_know": null,
+                "id": "p-1d79bd449565",
+                "in_stock": true,
+                "offer_sold_by": "Dorvexnolu",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: TOV 1110, TOV 4810. A portable external SSD with multiple capacities, fast read/write speeds, and shock-resistant design for reliable, on-the-go data storage.",
+                "title": "External Solid State Drive SSD Portable Storage Drive Multiple Capacities (part VO75360)",
+                "value": 3995
+              },
+              {
+                "brand": "Zenka",
+                "facts": {
+                  "condition": "new",
+                  "form factor": "2.5",
+                  "input_type": "ssd",
+                  "interface": "sata",
+                  "options": "960gb",
+                  "warranty_period": "1 year",
+                  "warranty_policy": "The warranty period shall begin to run as from the date of delivery. The items/bundles are covered by warranty for a period of 1 YEAR for the main parts, and for accessories and peripherals, 30 days, upon the condition that they were stored, installed and serviced according to the instructions, applicable standards and the specifications set forth in Collinx\u2019s catalogues and notices. 1.       Any product that has been delivered will be considered as sold. Replacement is only possible if there is evidence of an item defect. Strictly no refund. 2.       Warranty are exclusive to hardwares included in your purchase. Any software related issue are user discretion. 3.       No Warranty shall be granted for incidents that are caused by deteriorations/accidents resulting from negligent or malicious acts, faulty installations and maintenance, or use that does not comply with our terms and instructions. * Void warranty if burned, overclocked, damaged, etc. - If warranty seal has been tampered, altered or with in any way - No receipt, No warrant. Proof of purchase is needed. - The item/bundle should be complete prior to how it was delivered. (Box, instruction manuals, spare parts, etc.) - If component, system configuration has been serviced, repaired, altered by a third party without consent other than Collinx - If component has physical damage brought by improper or forceful installation 4.       In order to avail these provisions, it is the responsibility of the customer to - Inform Collinx, the defects and must provide complete and valid evidence/proof. - Allow Collinx to confirm these defects and troubleshoot them - Refrain from carrying out the repair itself or having a third party repair it without the consent of Collinx for this might result in voiding the warranty. 5.       The buyer will also be the one responsible for the cost of shipping/delivery to the physic",
+                  "warranty_type": "local supplier warranty"
+                },
+                "good_to_know": null,
+                "id": "p-fd542867499d",
+                "in_stock": true,
+                "offer_sold_by": "Ramira",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: Nero 481, Vipex 486. ALL BRANDNEW",
+                "title": "120GB 240GB 480GB 960GB Kingston 2.5\" SATA SSD | Reliable Solid State Drive for Laptop and Desktop PC | Excellent Storage Brand | Work Gaming Online Class Office | Collinx Computer (part VO41513)",
+                "value": 1782
+              },
+              {
+                "brand": "Savexko",
+                "facts": {
+                  "condition": "refurbished",
+                  "connectivity": "DisplayPort, HDMI, USB-C, USB 3.2, USB 4.0, Thunderbolt 4, microSD card slot, 3.5mm headphone/microphone combo jack",
+                  "display": "14 inch wuxga",
+                  "graphics": "intel arc integrated graphics",
+                  "keyboard": "backlit",
+                  "memory": "16GB DDR4 RAM",
+                  "operating-system": "windows 11 pro",
+                  "options": "",
+                  "processor": "intel core ultra 7 165h",
+                  "ram": "16gb ddr4",
+                  "storage": "256gb",
+                  "weight": "2.18 lbs"
+                },
+                "good_to_know": "Zenbelan's business laptop comes with 16GB DDR4 RAM, 256gb storage, and windows 11 pro.",
+                "id": "p-7936da90335a",
+                "in_stock": true,
+                "offer_sold_by": "Zenbelan",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 1150. Also sold as Tordra 115. A lightweight, certified refurbished Savexko Latitude 7450 laptop with Intel Core Ultra 7, Intel Arc graphics, and 14-inch WUXGA display for efficient light gaming and creative work.",
+                "title": "Savexko Latitude 7450 (2024) 14-inch Light Gaming Laptop \u2022 Core Ultra 7 \u2022 Intel Arc \u2022 16 GB RAM \u2022 256 GB SSD \u2022 Win 11 Pro (Refurbished)",
+                "value": 115900
+              }
+            ],
+            "unmatched": []
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 9,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "9",
+          "tool_name": "Weigh",
+          "args": {
+            "ChosenItems": [
+              "p-28021ad99053",
+              "p-49b01b6cc0be",
+              "p-0fc202392ee1",
+              "p-b0edda30d3a1"
+            ]
+          },
+          "observation": {
+            "rows_list": [
+              {
+                "brand": "Torlu",
+                "facts": {
+                  "capacity": "8 gb",
+                  "computer_memory_type": "ddr3",
+                  "condition": "new",
+                  "connectivity_speed_ghz": "1866mhz",
+                  "memory type": "ddr3",
+                  "options": "red / 1\u00d78gb ddr3 1866mhz",
+                  "pack size": "2 pieces",
+                  "pins": "240 pins",
+                  "speed": "1600 mhz",
+                  "system_memory_new": "16gb",
+                  "voltage": "1.5v",
+                  "warranty_period": "1 year",
+                  "warranty_type": "local supplier warranty"
+                },
+                "good_to_know": null,
+                "id": "p-28021ad99053",
+                "in_stock": true,
+                "offer_sold_by": "Nomidor",
+                "shelf": "RAM",
+                "summary": "Fits: TOV 1130, TOV 4860. Color :Black/Blue/Red/White*Product Parameters:2Pcs=kit8GB 1600MHz Black/ Blue/Red/White KIT=PC-128008GB 1866MHz Black/ Blue/Red/White KIT=PC-14900Notice\u00ef\u00bc\u00ef\u00bc\u00ef\u00bc8GB 1333/1600/1866 Black/Blue/Red/White KIT = 2\u00e28 GB 1600/1866MHz Black/Blue/Red/White*Memory Ram:Memoria Ram DDR3 8GB 1866MHz 1600MHz*Application: Desktop*Memory Type: DDR3*Memory Capacity: 8GB*Frequency:1600MHz/ 1866MHz*Voltage: 1.5V*Memory Channel:Dual Channel*Number of Pins: 240 Pins*Warranty:1.365 days Non-Human damage issues, return for Free Replacement Guarantee.2.Return is accepted Within 7 days after the buyer's receiving t",
+                "title": "\u3010Local 24H ship\u3011Torlu HyperX DDR3 RAM 2PCS Kit 16GB 8GB 1866MHz 1600MHz KIT For Desktop RAM 240 Pins DIMM 1.5V PC3-12800 PC3-14900 Memory Module (part VO17100)",
+                "value": 1045
+              },
+              {
+                "brand": null,
+                "facts": {
+                  "buffer": "unbuffered",
+                  "capacity": "8 gb",
+                  "ecc": "non-ecc",
+                  "form-factor": "204-pin so-dimm",
+                  "memory-technology": "ddr3",
+                  "options": "",
+                  "speed": "1333 mhz",
+                  "voltage": "1.35 v"
+                },
+                "good_to_know": null,
+                "id": "p-49b01b6cc0be",
+                "in_stock": true,
+                "offer_sold_by": "Qishitashi",
+                "shelf": "Computer Memory",
+                "summary": "Fits: Karo 111, Lulin 487. ** Image may not exactly match product ** Detail: CT5826027 - Crucial 8GB DDR3-1333MHz PC3-10600 non-ECC Unbuffered CL9 204-Pin SoDimm 1.35V Low Voltage Memory Module Model: CT5826027 Manufacturer: Crucial Technology Availability: In Stock Contact us at for discounts",
+                "title": "CT5826027 - Crucial 8GB DDR3-1333MHz PC3-10600 non-ECC Unbuffered CL9 204-Pin SoDimm 1.35V Low Voltage Memory Module (part VO13870)",
+                "value": 9253
+              },
+              {
+                "brand": null,
+                "facts": {
+                  "capacity": "960gb",
+                  "color": "black",
+                  "color-options": "Black, White, Blue",
+                  "drive-type": "Solid State Drive (SSD)",
+                  "form-factor": "2.5-inch internal",
+                  "options": ""
+                },
+                "good_to_know": null,
+                "id": "p-0fc202392ee1",
+                "in_stock": true,
+                "offer_sold_by": "Belbelno",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: TOV 1150, TOV 4820. Elevate your computing experience with this high\u2011performance internal solid\u2011state drive, engineered to deliver exceptional read speeds that keep your games, applications, and large media files launching instantly. Its advanced MLC technology ensures long\u2011term endurance and reliability, making it an ideal choice for creative professionals and power users who demand consistent, rapid access to data. Designed for the 2.5\u2011inch form factor and SATA 6Gbps interface, it integrates seamlessly into laptops, desktops, and workstations, providing a smooth, responsive workflow that keeps you productive and entertained. Trust this drive to handle your most demanding tasks with speed and stability.",
+                "title": "960GB MLC SATA 6Gbps Read Intensive 2.5-inch Internal Solid State Drive (SSD) (part VO36935)",
+                "value": 58394
+              },
+              {
+                "brand": "Nolen",
+                "facts": {
+                  "capacity": "128 gb",
+                  "form factor": "m.2",
+                  "input type": "sata",
+                  "input_type": "sata",
+                  "interface": "sata",
+                  "model": "m.2 sata ssd",
+                  "options": "128gb",
+                  "warranty_type": "international seller warranty"
+                },
+                "good_to_know": "Koshimita's Internal HDD/SDD uses a sata interface. Resolution is to be taken from Kavota's Backup Cameras & Sensors listing, which is black with night vision and a 145 degrees viewing angle, not from this item.",
+                "id": "p-b0edda30d3a1",
+                "in_stock": true,
+                "offer_sold_by": "Koshimita",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: TOV 1110, Tordra 115.",
+                "title": "Nolen M2 2280 SSD M.2 SATA ssd 256 gb 128gb 512gb 1TB HDD 120g 240g NGFF SSD 2280mm 2242mm HDD disco duro for Desktop Laptop (part VO51307)",
+                "value": 1042
+              }
+            ],
+            "unmatched": []
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 10,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "10",
+          "tool_name": "Weigh",
+          "args": {
+            "ChosenItems": [
+              "p-4b2345be3469",
+              "p-34cf87156417",
+              "p-b6b9e8ce1e1f",
+              "p-735ef90d9cb9"
+            ]
+          },
+          "observation": {
+            "rows_list": [
+              {
+                "brand": "Savexko",
+                "facts": {
+                  "display": "16 inch full hd plus",
+                  "graphics": "intel arc pro 140t gpu",
+                  "memory": "32 gb",
+                  "processor": "intel core ultra 7 255h",
+                  "refresh-rate": "60 hz"
+                },
+                "good_to_know": null,
+                "id": "p-4b2345be3469",
+                "in_stock": true,
+                "offer_sold_by": "Antador",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4850. Also sold as Moze 485.",
+                "title": "Savexko Pro Max MC16250 16\" Copilot+ PC Notebook - Full HD Plus - 60 Hz - Intel Core Ultra 7 255H - 32 GB - 1 TB SSD - English (US) Keyboard - Intel Chip - 1920 x 1200 - Windows 11 Pro - Intel Arc Pro 140T GPU - Front Camera/Webcam - IEEE 802.11be Wireles...",
+                "value": 364421
+              },
+              {
+                "brand": "Torlu",
+                "facts": {
+                  "capacity": "16gb",
+                  "color": "black",
+                  "color family": "black",
+                  "computer_memory_type": "ddr3",
+                  "condition": "new",
+                  "connectivity_speed_ghz": "1866mhz",
+                  "input_voltage": "1.5v",
+                  "memory type": "ddr3",
+                  "model": "ddr3 16gb",
+                  "options": "black / 2\u00d78gb ddr3 1600mhz",
+                  "pack size": "2 pieces",
+                  "pin count": "240 pins",
+                  "speed": "1600mhz",
+                  "system_memory_new": "16gb",
+                  "voltage": "1.5v",
+                  "warranty_period": "1 year",
+                  "warranty_type": "local supplier warranty"
+                },
+                "good_to_know": null,
+                "id": "p-34cf87156417",
+                "in_stock": true,
+                "offer_sold_by": "Lenvomi",
+                "shelf": "RAM",
+                "summary": "Fits: Tordra 115, TOV 4830. Color :Black/Blue/Red/White*Product Parameters:2Pcs=kit8GB 1600MHz Black/ Blue/Red/White KIT=PC-128008GB 1866MHz Black/ Blue/Red/White KIT=PC-14900Notice\u00ef\u00bc\u00ef\u00bc\u00ef\u00bc8GB 1333/1600/1866 Black/Blue/Red/White KIT = 2\u00e28 GB 1600/1866MHz Black/Blue/Red/White*Memory Ram:Memoria Ram DDR3 8GB 1866MHz 1600MHz*Application: Desktop*Memory Type: DDR3*Memory Capacity: 8GB*Frequency:1600MHz/ 1866MHz*Voltage: 1.5V*Memory Channel:Dual Channel*Number of Pins: 240 Pins*Warranty:1.365 days Non-Human damage issues, return for Free Replacement Guarantee.2.Return is accepted Within 7 days after the buyer's receiving t",
+                "title": "\u3010Local 24H ship\u3011Torlu HyperX DDR3 RAM 2PCS Kit 16GB 8GB 1866MHz 1600MHz KIT For Desktop RAM 240 Pins DIMM 1.5V PC3-12800 PC3-14900 Memory Module (part VO75614)",
+                "value": 1045
+              },
+              {
+                "brand": "Savexko",
+                "facts": {
+                  "capacity": "8 gb",
+                  "cas-latency": "cl9",
+                  "condition": "used",
+                  "ecc": "yes",
+                  "form-factor": "rdimm",
+                  "memory-clock-speed": "1333 mhz",
+                  "options": "",
+                  "pack-size": "1 module",
+                  "product-voltage": "1.35 V"
+                },
+                "good_to_know": null,
+                "id": "p-b6b9e8ce1e1f",
+                "in_stock": true,
+                "offer_sold_by": "Tabelra",
+                "shelf": "Computer Memory",
+                "summary": "Fits: TOV 4810. More on part VO88594. Savexko MT36KSF1G72PZ-1G4K1 DEL MT36KSF1G72PZ-1G4K1 8GB PC3L-10600R DDR3-1333 2RX4 ECC | 0 The Savexko MT36KSF1G72PZ-1G4K1, a high-performance 8GB PC3L-10600R DDR3-1333 2RX4 ECC memory module designed to enhance the efficiency of your computing systems. This reliable memory solution ensures optimal performance for servers and workstations by minimizing errors through its Error-Correcting Code (ECC) technology. Ideal for businesses looking to upgrade their existing infrastructure, this memory module provides seamless multitasking capabilities and faster data processing. With a robust 90-day warranty from Alo Tech Solutions, you can invest with confidence knowing that this fully tested memory is ready to ship. Plus, bulk discounts are available, making it an economical choice for large-scale needs. Enhance your system's reliability and speed with the Savexko MT36KSF1G72PZ-1G4K1 memory module today! Savexko MT36KSF1G72PZ-1G4K1 Technical Details: Brand: Savexko Part Number: MT36KSF1G72PZ-1G4K1 Condition: Used Type: DDR3 SDRAM Bus Speed: PC3-10660 (DDR3-1333) Memory Features: ECC MemoryRegistered Form Factor: RDIMM Capacity per Module: 8 GB Number o",
+                "title": "Savexko MT36KSF1G72PZ-1G4K1 8GB PC3L-10600R DDR3-1333 2RX4 ECC (part VO22233)",
+                "value": 13253
+              },
+              {
+                "brand": null,
+                "facts": {
+                  "capacity": "240 gb",
+                  "color": "blue",
+                  "form-factor": "external",
+                  "hard-drive-type": "solid state drive (ssd)",
+                  "interface": "usb 3.1 gen 1",
+                  "power-source": "usb"
+                },
+                "good_to_know": null,
+                "id": "p-735ef90d9cb9",
+                "in_stock": true,
+                "offer_sold_by": "Vexvexmo",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: Karo 111, Nero 481. High-speed 240 GB USB 3.1 SSD delivers reliable external storage for data transfer and backup needs.",
+                "title": "Cisco 240 GB Solid State Drive - External (part VO49386)",
+                "value": 244318
+              }
+            ],
+            "unmatched": []
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 11,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "11",
+          "tool_name": "Weigh",
+          "args": {
+            "ChosenItems": [
+              "p-4fa04e78c410",
+              "p-f568e387e769",
+              "p-eac35a11e8b5",
+              "p-13924376cd20"
+            ]
+          },
+          "observation": {
+            "rows_list": [
+              {
+                "brand": "Antormi",
+                "facts": {
+                  "color": "black",
+                  "color_family": "black",
+                  "compatible drive": "2.5 inch hdd/ssd",
+                  "condition": "new",
+                  "form factor": "2.5",
+                  "short_description": "<p>23S1A Universal 12.7mm CD Driver Slot Mount Aluminum HDD SSD Holder Bracket for 12.7mm Computer Description: 1. The product is the notebook's optical drive position modification and installation of the SATA interface hard disk, so that the notebook has two hard disks at the same time, the notebook's access capacity is larger, and the data is stored more. 2. The hard disk bracket is commonly used for notebook computers, add or change SSD, which enables the computer to read and boot with high speed. 3. It supports 2.5'' 12.5mm capacity SATA mechanical hard disk HDD or solid state hard disk SSD. Specification: Model: 23S1A Apply hard disk: 2.5'' 12.5mm HDD and solid state hard disk SSD Product interface: SATA I\\II\\III Main material: Aluminium alloy Packaging: plastic and paperboard packaging Note: Please allow 1-3mm differs due to manual measurement. Due to the different display and different light, the picture may not show the actual color of the item. Thanks for your understanding. Included: 1 x Hard Drive Optical Bay</p>"
+                },
+                "good_to_know": null,
+                "id": "p-4fa04e78c410",
+                "in_stock": true,
+                "offer_sold_by": "Belkoshibel",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: TOV 1130, Vipex 486.",
+                "title": "9.0/9.5/12.7mm Notebook Sata3 Optical Drive Bay Hard Drive Bracket Ssd Solid State Drive Bracket (part VO59412)",
+                "value": 116
+              },
+              {
+                "brand": "Savexko",
+                "facts": {
+                  "display": "13.3 inch",
+                  "graphics": "Intel Arc Graphics",
+                  "material": "Aluminum",
+                  "operating-system": "Windows 11 Pro",
+                  "options": "",
+                  "processor": "Intel Core Ultra 5 236V",
+                  "ram": "16GB",
+                  "storage": "512GB SSD"
+                },
+                "good_to_know": null,
+                "id": "p-f568e387e769",
+                "in_stock": true,
+                "offer_sold_by": "Taannobel",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 1110. Also sold as Karo 111.",
+                "title": "Savexko Pro 13 Plus PB13250 13.3\" Clamshell Copilot+ PC Notebook - Full HD Plus - 60 Hz - Intel Core Ultra 5 236V - vPro Technology - 16 GB - 512 GB SSD - English (US) Keyboard - Aluminum - Intel Chip - 1920 x 1200 - Windows 11 Pro - Intel Arc Graphics -...",
+                "value": 157777
+              },
+              {
+                "brand": "Torlu",
+                "facts": {
+                  "capacity": "8 gb",
+                  "computer_memory_type": "ddr3",
+                  "condition": "new",
+                  "connectivity_speed": "1866mhz",
+                  "connectivity_speed_ghz": "1866mhz",
+                  "input_voltage": "1.5v",
+                  "memory type": "ddr3",
+                  "options": "white / 2\u00d78gb ddr3 1600mhz",
+                  "pack size": "2 pieces",
+                  "pins": "240",
+                  "speed": "1600 mhz",
+                  "system_memory_new": "16gb",
+                  "voltage": "1.5 v",
+                  "warranty_type": "local supplier warranty"
+                },
+                "good_to_know": null,
+                "id": "p-eac35a11e8b5",
+                "in_stock": true,
+                "offer_sold_by": "Mivoludor",
+                "shelf": "RAM",
+                "summary": "Fits: Drasi 112, TOV 4830. Color :Black/Blue/Red/White*Product Parameters:2Pcs=kit8GB 1600MHz Black/ Blue/Red/White KIT=PC-128008GB 1866MHz Black/ Blue/Red/White KIT=PC-14900Notice\u00ef\u00bc\u00ef\u00bc\u00ef\u00bc8GB 1333/1600/1866 Black/Blue/Red/White KIT = 2\u00e28 GB 1600/1866MHz Black/Blue/Red/White*Memory Ram:Memoria Ram DDR3 8GB 1866MHz 1600MHz*Application: Desktop*Memory Type: DDR3*Memory Capacity: 8GB*Frequency:1600MHz/ 1866MHz*Voltage: 1.5V*Memory Channel:Dual Channel*Number of Pins: 240 Pins*Warranty:1.365 days Non-Human damage issues, return for Free Replacement Guarantee.2.Return is accepted Within 7 days after the buyer's receiving t",
+                "title": "\u3010Local 24H ship\u3011Torlu HyperX DDR3 RAM 2PCS Kit 16GB 8GB 1866MHz 1600MHz KIT For Desktop RAM 240 Pins DIMM 1.5V PC3-12800 PC3-14900 Memory Module (part VO76300)",
+                "value": 1045
+              },
+              {
+                "brand": null,
+                "facts": {
+                  "buffer": "unbuffered",
+                  "capacity": "8gb (8 x 1gb)",
+                  "cas-latency": "cl9",
+                  "ecc": "ecc",
+                  "options": "",
+                  "speed": "1333mhz",
+                  "voltage": "1.35v"
+                },
+                "good_to_know": null,
+                "id": "p-13924376cd20",
+                "in_stock": true,
+                "offer_sold_by": "Lukotorri",
+                "shelf": "Computer Memory",
+                "summary": "Fits: TOV 4850, TOV 4870. ** Image may not exactly match product ** Detail: WX608AV - Kit (8 X 1GB) DDR3-1333MHz PC3-10600 ECC Unbuffered CL9 240-Pin DIMM 1.35V Low Voltage Memory Model: WX608AV Manufacturer: Availability: In Stock Contact us at for discounts",
+                "title": "WX608AV - Kit (8 X 1GB) DDR3-1333MHz PC3-10600 ECC Unbuffered CL9 240-Pin DIMM 1.35V Low Voltage Memory (part VO14537)",
+                "value": 42330
+              }
+            ],
+            "unmatched": []
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 12,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "12",
+          "tool_name": "Weigh",
+          "args": {
+            "ChosenItems": [
+              "p-75c30f3fbf8f",
+              "p-ecaca2b147e8",
+              "p-e381860301ee",
+              "p-584be7af1d08"
+            ]
+          },
+          "observation": {
+            "rows_list": [
+              {
+                "brand": null,
+                "facts": {
+                  "capacity": "256gb",
+                  "color": "blue, white, gray",
+                  "drive-type": "solid state drive (ssd)",
+                  "form-factor": "2.5 inch internal",
+                  "interface": "sata 6gbps",
+                  "options": ""
+                },
+                "good_to_know": null,
+                "id": "p-75c30f3fbf8f",
+                "in_stock": true,
+                "offer_sold_by": "Rimomora",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: Nero 481, TOV 4840. Experience the next level of performance and reliability with our premium internal solid\u2011state drive, engineered to deliver lightning\u2011fast boot times and seamless multitasking. Designed for both everyday use and demanding workloads, this SSD offers unparalleled data integrity and endurance, ensuring your files stay safe and accessible for years to come. Its sleek, compact form factor fits effortlessly into a wide range of laptops and desktop systems, while its advanced interface guarantees smooth, lag\u2011free operation across all applications. Upgrade to this high\u2011quality storage solution and enjoy a responsive, efficient computing experience that keeps pace with your productivity needs.",
+                "title": "256GB MLC SATA 6Gbps 2.5-inch Internal Solid State Drive (SSD) (part VO20347)",
+                "value": 16788
+              },
+              {
+                "brand": "Vexmo",
+                "facts": {
+                  "condition": "new",
+                  "input type": "sata",
+                  "input_type": "sata",
+                  "model": "gp-gstfs31240gntd",
+                  "read speed": "500 mb/s",
+                  "short_description": "<p><strong>BRAND NEW<br/>\nAUTHENTIC</strong></p>\n\n<ul>\n<li>Interface: SATA 6.0Gb/s</li>\n<li>Form Factor: 2.5-inch internal SSD</li>\n<li>Total Capacity: 240GB</li>\n<li>NAND: NAND Flash</li>\n<li>External DDR Cache: N/A</li>\n<li>Sequential Read speed: Up to 500 MB/s</li>\n<li>Sequential Write speed: Up to 420 MB/s</li>\n<li>Random Read IOPS: up to 50k</li>\n<li>Random Write IOPS: up to 75k</li>\n<li>Dimension (W x H x L): 69.85 x 7 x 100 mm</li>\n<li>Mean time between failure (MTBF): 2M hours</li>\n<li>Power Consumption (Active): Average: R : 2240mW",
+                  "w": "2610mW</li>\n<li>Power Consumption (Idle): 170mW</li>\n<li>Temperature (Operating): 0\u00b0C to 70\u00b0C</li>\n<li>Temperature (Storage): -40\u00b0C to 85\u00b0C</li>\n</ul>\n\n<p><strong>Note<br/>\n* Test system configuration: configuration may vary by models, we will choose the latest platform for verification.<br/>\n* Performance may vary based on SSD's firmware version and system hardware & configuration. Sequential performance measurements based on CrystalDiskMark v.5.1.2 and I0meter 1.1.0.<br/>\n* Speeds based on internal testing. Actual performance may vary.<br/>\n* TBW (Terabyte Written):Terabytes Written\" is the total amount of data that can be written into an SSD before it is likely to fail.<br/>\n* 1GB = 1 billion bytes. Actual useable capacity may vary.<br/>\n* 3 years or 100 TBW, whichever comes first.</strong></p>",
+                  "write speed": "420 mb/s"
+                },
+                "good_to_know": null,
+                "id": "p-ecaca2b147e8",
+                "in_stock": true,
+                "offer_sold_by": "Lukalu",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: TOV 1120, TOV 1150.",
+                "title": "Vexmo 240GB SATA III 2.5 Internal Solid State Drive SSD - GP-GSTFS31240GNTD (part VO66222)",
+                "value": 2205
+              },
+              {
+                "brand": null,
+                "facts": {
+                  "color": "steel gray",
+                  "display": "14 inch",
+                  "graphics": "intel arc integrated",
+                  "memory": "16 gb",
+                  "operating-system": "windows 11",
+                  "options": "",
+                  "processor": "intel core ultra 5 226v",
+                  "ram": "16GB",
+                  "storage": "512 gb"
+                },
+                "good_to_know": null,
+                "id": "p-e381860301ee",
+                "in_stock": true,
+                "offer_sold_by": "Lulenvoka",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 1110. Also sold as Karo 111. A 14-inch ultrabook with Intel Core Ultra 5 processor, 16GB RAM, and 512GB SSD for fast performance and smooth multitasking.",
+                "title": "Ultrabook ACER Aspire 14 AI A14-52M-578N NX.J8LEX.008 14.0 \", INTEL CORE ULTRA 5 226V, RAM 16 GB, SSD 512 GB, INTEL ARC GRAPHICS 130V, WINDOWS 11, STEEL GRAY",
+                "value": 115555
+              },
+              {
+                "brand": "Vodor",
+                "facts": {
+                  "capacity": "16gb",
+                  "color": "red",
+                  "computer_memory_type": "ddr3",
+                  "connectivity_speed": "1600mhz",
+                  "drive_interface": "1.35v",
+                  "memory type": "ddr3",
+                  "options": "16gb 2x8gb ddr3l 1600mhz kit",
+                  "pack size": "2 pieces",
+                  "pin count": "240 pins",
+                  "plug_type": "240 pins",
+                  "rgb lighting": "no",
+                  "rgb_lighting": "no",
+                  "speed": "1600mhz",
+                  "system_memory": "16gb",
+                  "voltage": "1.35v"
+                },
+                "good_to_know": null,
+                "id": "p-584be7af1d08",
+                "in_stock": true,
+                "offer_sold_by": "Midorqi",
+                "shelf": "RAM",
+                "summary": "Fits: TOV 1140, Vize 116. DDR3 / DDR3L Dual Channel Kit,Modle (HX313C9FK2/8) 16GB 2x8GB DDR3 1866MHz KIT = (2PCSX8GB ) DDR3 1866 MHz 16GB 2x8GB DDR3L 1866MHz KIT = (2PCSX8GB ) DDR3L 1866 MHz DDR3 = 1.5V / DDR3L = 1.5V Welcome to our Shop! All products are in stock! If you like our products, please like our products and follow the store to get discounts. For more information, please contact customer service! Where we strive to provide our customers with products that meet the quality and performance requirements. Notice: Please read carefully before buying * If you want to buy high-frequency memory (F",
+                "title": "New KIT 4GB 8GB 16GB DDR3 RAM 1333MHz 1600MHz 1866mhz Desktop Memory DDR3L 1.35V 240 Pins DIMM Vodor FURY Gaming Memory-Red (part VO18691)",
+                "value": 875
+              }
+            ],
+            "unmatched": []
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 13,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "13",
+          "tool_name": "Weigh",
+          "args": {
+            "ChosenItems": [
+              "p-33cbd8ad0496",
+              "p-0e56e73f5bab",
+              "p-e70cac414d64",
+              "p-8e6a756c678b"
+            ]
+          },
+          "observation": {
+            "rows_list": [
+              {
+                "brand": null,
+                "facts": {
+                  "capacity": "8gb",
+                  "cas-latency": "cl9",
+                  "ecc": "yes",
+                  "form-factor": "240-pin dimm",
+                  "memory-rank": "Quad rank",
+                  "memory-technology": "ddr3",
+                  "options": "",
+                  "rank": "quad rank",
+                  "speed": "1333mhz",
+                  "voltage": "1.35v"
+                },
+                "good_to_know": "Milennoan offers this Computer Memory module with 8gb capacity, 1.35v voltage and a 240-pin dimm form factor.",
+                "id": "p-33cbd8ad0496",
+                "in_stock": true,
+                "offer_sold_by": "Milennoan",
+                "shelf": "Computer Memory",
+                "summary": "Fits: Sipex 114, TOV 4810. -10600 Registered ECC CL9 240-Pin DIMM 1.35V Low Voltage Quad Rank Memory - M393B1K73EB0-YH9",
+                "title": "-10600 Registered ECC CL9 240-Pin DIMM 1.35V Low Voltage Quad Rank Memory - M393B1K73EB0-YH9 (part VO32587)",
+                "value": 9441
+              },
+              {
+                "brand": "Modor",
+                "facts": {
+                  "capacity": "500 gb",
+                  "color": "blue",
+                  "form-factor": "external"
+                },
+                "good_to_know": null,
+                "id": "p-0e56e73f5bab",
+                "in_stock": true,
+                "offer_sold_by": "Vexsasaan",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: TOV 1130, Moze 485. Specifications Manufacturer Modor Manufacturer part number AELISE880500CBU EAN 4711085947116 Category Modor Solid State Disk",
+                "title": "Modor SE880 500GB External SSD | Portable Ultra Fast Solid State Drive | Blue (part VO79025)",
+                "value": 10800
+              },
+              {
+                "brand": "Antormi",
+                "facts": {
+                  "color": "black",
+                  "condition": "new",
+                  "form factor": "2.5",
+                  "material": "aluminium alloy",
+                  "options": "black / 12.7mm",
+                  "short_description": "<p>23S1A Universal 12.7mm CD Driver Slot Mount Aluminum HDD SSD Holder Bracket for 12.7mm Computer Description: 1. The product is the notebook's optical drive position modification and installation of the SATA interface hard disk, so that the notebook has two hard disks at the same time, the notebook's access capacity is larger, and the data is stored more. 2. The hard disk bracket is commonly used for notebook computers, add or change SSD, which enables the computer to read and boot with high speed. 3. It supports 2.5'' 12.5mm capacity SATA mechanical hard disk HDD or solid state hard disk SSD. Specification: Model: 23S1A Apply hard disk: 2.5'' 12.5mm HDD and solid state hard disk SSD Product interface: SATA I\\II\\III Main material: Aluminium alloy Packaging: plastic and paperboard packaging Note: Please allow 1-3mm differs due to manual measurement. Due to the different display and different light, the picture may not show the actual color of the item. Thanks for your understanding. Included: 1 x Hard Drive Optical Bay</p>",
+                  "warranty_type": "local supplier warranty"
+                },
+                "good_to_know": null,
+                "id": "p-e70cac414d64",
+                "in_stock": true,
+                "offer_sold_by": "Zenanmira",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: TOV 4810, Lulin 487.",
+                "title": "9.0/9.5/12.7mm Notebook Sata3 Optical Drive Bay Hard Drive Bracket Ssd Solid State Drive Bracket (part VO13938)",
+                "value": 116
+              },
+              {
+                "brand": "Savexko",
+                "facts": {
+                  "display": "14-inch fhd non-touch lcd",
+                  "graphics": "intel arc arc pro",
+                  "memory": "16gb ddr5",
+                  "operating-system": "windows 11 pro",
+                  "options": "",
+                  "processor": "intel core ultra 5 225h",
+                  "storage": "256gb m.2 gen4 pcie nvme ssd",
+                  "warranty": "3 years basic onsite service (hardware only)"
+                },
+                "good_to_know": "Ludortorno lists this Business Laptop with 16gb ddr5 memory and windows 11 pro. For the display, look at the Business Laptop from Shilutor (32gb ddr4, windows 11 pro) instead of this item.",
+                "id": "p-8e6a756c678b",
+                "in_stock": true,
+                "offer_sold_by": "Ludortorno",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4810. Also sold as Nero 481. A professional-grade laptop with Intel Core Ultra 5 processor, 256GB Gen4 NVMe SSD, and Windows 11 Pro for demanding multitasking and business use.",
+                "title": "Savexko Pro Max 14 (MC14250) BTX Base Laptop - 256GB M.2 Gen4 PCIe NVMe SSD",
+                "value": 320146
+              }
+            ],
+            "unmatched": []
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 14,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "14",
+          "tool_name": "Weigh",
+          "args": {
+            "ChosenItems": [
+              "p-779e03341cbb",
+              "p-3e82e5c05f1d",
+              "p-174e34332dd9",
+              "p-d965649693a2"
+            ]
+          },
+          "observation": {
+            "rows_list": [
+              {
+                "brand": null,
+                "facts": {
+                  "capacity": "4 gb",
+                  "color": "black",
+                  "color_family": "black",
+                  "computer_memory_type": "ddr3",
+                  "condition": "new",
+                  "connectivity_speed": "1600mhz",
+                  "connectivity_speed_ghz": "1600mhz",
+                  "drive_interface": "240 pins",
+                  "ecc": "non-ecc",
+                  "memory type": "ddr3",
+                  "model": "pc3-10600 pc3-12800 pc3-14900",
+                  "options": "4gb ddr3 1600mhz / 2pcs=kit",
+                  "pin count": "240 pins",
+                  "plug_type": "240 pins",
+                  "power_consumption": "1.5v",
+                  "rgb_lighting": "no",
+                  "speed": "1333 mhz",
+                  "system_memory": "16gb",
+                  "voltage": "1.5 v"
+                },
+                "good_to_know": null,
+                "id": "p-779e03341cbb",
+                "in_stock": true,
+                "offer_sold_by": "Lutalumi",
+                "shelf": "RAM",
+                "summary": "Fits: TOV 4840, Lulin 487. Product Parameters * Application: Desktop * Memory Type: DDR3 * Memory Capacity: 4GB 8GB * Mail Frequency: 1333MHz 1600MHz 1866MHZ * Voltage: 1.5V * Number of Pins: 240 Pins * Function: NON-ECC Package List: 1x RAM Memory Module",
+                "title": "2Pcs Kit RAM (2x4GB) (2x8GB) DDR3 1866 1600 1333MHZ Desktop Memory 16GB 8GB PC3-10600 PC3-12800 PC3-14900 240 Pins 1.5V DIMM Gaming Memory (part VO55612)",
+                "value": 500
+              },
+              {
+                "brand": null,
+                "facts": {
+                  "capacity": "8 gb",
+                  "ecc": "yes",
+                  "form-factor": "240-pin dimm",
+                  "latency": "cl9",
+                  "memory-rank": "quad rank",
+                  "memory-technology": "ddr3",
+                  "options": "",
+                  "speed": "1333 mhz",
+                  "voltage": "1.35 v"
+                },
+                "good_to_know": null,
+                "id": "p-3e82e5c05f1d",
+                "in_stock": true,
+                "offer_sold_by": "Lurisamo",
+                "shelf": "Computer Memory",
+                "summary": "Fits: TOV 1130, Vipex 486. -10600 Registered ECC CL9 240-Pin DIMM 1.35V Low Voltage Quad Rank Memory - M393B1K73CHD-YH9",
+                "title": "-10600 Registered ECC CL9 240-Pin DIMM 1.35V Low Voltage Quad Rank Memory - M393B1K73CHD-YH9 (part VO65633)",
+                "value": 9441
+              },
+              {
+                "brand": null,
+                "facts": {
+                  "capacity": "1 tb",
+                  "color": "sapphire blue",
+                  "dimensions": "10.3 x 3.5 x 1 cm",
+                  "material": "metal",
+                  "options": ""
+                },
+                "good_to_know": "This Dorvexnolu Solid State Drive is 1 tb, sapphire blue, and portable in form factor. For read speed, look to the Internal HDD/SDD from Rikatorri (m.2 form factor, pcie interface), not this item.",
+                "id": "p-174e34332dd9",
+                "in_stock": true,
+                "offer_sold_by": "Dorvexnolu",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: Tordra 115, TOV 4850.",
+                "title": "Portable external solid state hard drive for mobile phones and computers in sapphire blue metal case with 1TB capacity and 64G expansion, measuring 10.3cm x 3.5cm x 1cm for easy storage and transfer (part VO72470)",
+                "value": 2701
+              },
+              {
+                "brand": "Beltorri",
+                "facts": {
+                  "compatible devices": "desktop",
+                  "condition": "new",
+                  "drive type": "internal ssd",
+                  "form factor": "2.5",
+                  "input type": "sata",
+                  "model": "sdssda g26",
+                  "options": "2tb"
+                },
+                "good_to_know": null,
+                "id": "p-d965649693a2",
+                "in_stock": true,
+                "offer_sold_by": "Anvexdortor",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: Qusen 113, Tasi 484. Digital Storage Capacity: 240GB / 480GB / 1TB / 2 TB;Hard Disk Interface: Solid State;Connectivity Technology: SATA;Brand: Beltorri;Hard Disk Form Factor: 2.5 Inches;Hard Disk Description: Solid State Drive;Compatible Devices: Desktop;Color: Black;Hard Disk Size;",
+                "title": "Beltorri SDSSDA G26 Plus SATA 3 2.5 Solid State Drive | 240GB SSD 480GB SSD 1TB SSD 2TB SSD | Internal SSD | Sata SSD | Desktop SSD | Beltorri SSD (part VO76830)",
+                "value": 2486
+              }
+            ],
+            "unmatched": []
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 15,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "15",
+          "tool_name": "Weigh",
+          "args": {
+            "ChosenItems": [
+              "p-a83ddd3ae661",
+              "p-af7b8164ceab",
+              "p-60fa61b8afed",
+              "p-242fbd6ce6dd"
+            ]
+          },
+          "observation": {
+            "rows_list": [
+              {
+                "brand": "Savexko",
+                "facts": {
+                  "connectivity": "wi-fi 7",
+                  "form-factor": "2-in-1",
+                  "graphics": "intel arc",
+                  "operating-system": "windows 11 home",
+                  "options": "",
+                  "processor": "ultra 5 226v",
+                  "ram": "16gb ddr5",
+                  "screen-size": "14 inch",
+                  "storage": "512gb pcie nvme ssd"
+                },
+                "good_to_know": null,
+                "id": "p-a83ddd3ae661",
+                "in_stock": true,
+                "offer_sold_by": "Dorqikoka",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4840. Also sold as Tasi 484. A high-performance 14-inch 2-in-1 tablet with ultra-fast specs, Windows 11 Home, and advanced connectivity for versatile use.",
+                "title": "Savexko 14 Plus 2-in-1 DB04250 Ultra 5 226V 4.5GHz | Copilot+ | Windows 11 Home | vPro | 14\"\" FHD+ Touch 16GB DDR5 | 512GB PCIe NVMe SSD | Intel Arc | Wi-Fi 7 + BT Backlit KB | 4-Cell | 65W Type-C | 1Y Basic Onsite | Ice Blue",
+                "value": 158658
+              },
+              {
+                "brand": "Vodor",
+                "facts": {
+                  "capacity": "16gb",
+                  "color": "black",
+                  "color_family": "black",
+                  "computer_memory_type": "ddr4",
+                  "condition": "new",
+                  "connectivity_speed": "2133mhz",
+                  "connectivity_speed_ghz": "2133mhz",
+                  "drive_interface": "ddr4",
+                  "input_voltage": "1.2v",
+                  "memory type": "ddr4",
+                  "options": "black / ddr4 16gb (2*8gb) 2666mhz kit",
+                  "pack size": "2 pieces",
+                  "pins": "288-pin",
+                  "plug_type": "288-pin",
+                  "power_consumption": "1.2v",
+                  "rgb lighting": "no",
+                  "rgb_lighting": "no",
+                  "speed": "2133mhz",
+                  "system_memory": "16gb",
+                  "voltage": "1.2v"
+                },
+                "good_to_know": "Ansator's RAM comes in black, with 1.2v voltage and 2133mhz speed.",
+                "id": "p-af7b8164ceab",
+                "in_stock": true,
+                "offer_sold_by": "Ansator",
+                "shelf": "RAM",
+                "summary": "Fits: Karo 111, TOV 4870. 16GB 2133MHz KIT = (2PCSX8GB )2133 MHz 16GB 2400MHz KIT = (2PCSX8GB )2400 MHz 16GB 2666MHz KIT = (2PCSX8GB )2666 MHz 16GB 3200MHz KIT = (2PCSX8GB )3200 MHz 32GB 2133MHz KIT = (2PCSX16GB )2133 MHz 32GB 2400MHz KIT = (2PCSX16GB )2400 MHz 32GB 2666MHz KIT = (2PCSX16GB )2666 MHz 32GB 3200MHz KIT = (2PCSX16GB )3200 MHz Product Parameters * Application: Desktop * Memory Type: DDR4 * Memory Capacity: 4GB 8GB 16GB * Mail Frequency: 2133MHz 2400MHz 2666MHz 3200MHz * Voltage: 1.2V * Number of Pins: 288 Pins * Function: NON-ECC Package List: 1x RAM Memory M",
+                "title": "2x8GB 2x16GB KIT DDR4 32GB 8GB 4GB 3200MHz 2666MHz 2400MHz 2133MHz Desktop RAM Vodor FURY Memory 1.2V DIMM 288-pin Desktop Inter&AMD Memory (part VO51046)",
+                "value": 1000
+              },
+              {
+                "brand": null,
+                "facts": {
+                  "capacity": "8 gb",
+                  "cas-latency": "cl9",
+                  "dual-rank": "yes",
+                  "ecc": "yes",
+                  "memory-type": "ddr3 sodimm",
+                  "pc3-10600": "Yes",
+                  "speed": "1333 mhz",
+                  "voltage": "1.35 v"
+                },
+                "good_to_know": null,
+                "id": "p-60fa61b8afed",
+                "in_stock": true,
+                "offer_sold_by": "Anqidor",
+                "shelf": "Computer Memory",
+                "summary": "Fits: Drasi 112, Vize 116. -10600 Unbuffered ECC CL9 204-Pin Sodimm 1.35V Low Voltage Dual Rank Memory - M471B1G73CB0-YH9",
+                "title": "-10600 Unbuffered ECC CL9 204-Pin Sodimm 1.35V Low Voltage Dual Rank Memory - M471B1G73CB0-YH9 (part VO71510)",
+                "value": 15999
+              },
+              {
+                "brand": "Torlu",
+                "facts": {
+                  "capacity": "120 gb",
+                  "drive type": "ssd",
+                  "interface": "sata",
+                  "model": "Torlu a400 ssd",
+                  "options": "480gb",
+                  "warranty_type": "international seller warranty"
+                },
+                "good_to_know": null,
+                "id": "p-242fbd6ce6dd",
+                "in_stock": true,
+                "offer_sold_by": "Vodoran",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: TOV 1110, Drasi 112.",
+                "title": "\u3010Local 24H ship\u3011Torlu A400 SSD Internal Solid State Drive 960GB 480GB 240GB 120GB 2.5 Inch SSD SATA III HDD Hard Disk for Laptop Desktop (part VO26773)",
+                "value": 1357
+              }
+            ],
+            "unmatched": []
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 16,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "16",
+          "tool_name": "SayShopper",
+          "args": {
+            "Line": "What processor, ram or storage would you like for the business laptop?"
+          },
+          "observation": {
+            "value": "Hang on, I'm in a noisy diner in Kamloops and that message got mushy for me, so can you give it another go?"
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": "Hang on, I'm in a noisy diner in Kamloops and that message got mushy for me, so can you give it another go?",
+      "message": "What processor, ram or storage would you like for the business laptop?"
+    },
+    {
+      "step_index": 17,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "17",
+          "tool_name": "SayShopper",
+          "args": {
+            "Line": "What computer memory type, connectivity speed or voltage would you like for the RAM kit?"
+          },
+          "observation": {
+            "value": "My signal dropped on the highway and I think I missed the main bit, so can you send it over once more?"
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": "My signal dropped on the highway and I think I missed the main bit, so can you send it over once more?",
+      "message": "What computer memory type, connectivity speed or voltage would you like for the RAM kit?"
+    },
+    {
+      "step_index": 18,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "18",
+          "tool_name": "SayShopper",
+          "args": {
+            "Line": "What capacity, form factor or drive type would you like for the solid state drive?"
+          },
+          "observation": {
+            "value": "Pardon my confusion, I've been up since five in a rental car, so could you explain what you meant?"
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": "Pardon my confusion, I've been up since five in a rental car, so could you explain what you meant?",
+      "message": "What capacity, form factor or drive type would you like for the solid state drive?"
+    },
+    {
+      "step_index": 19,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "19",
+          "tool_name": "SayShopper",
+          "args": {
+            "Line": "What form factor, speed or capacity would you like for the computer memory module?"
+          },
+          "observation": {
+            "value": "I'm scratching my head over what you just wrote, so please give me the plain version."
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": "I'm scratching my head over what you just wrote, so please give me the plain version.",
+      "message": "What form factor, speed or capacity would you like for the computer memory module?"
+    },
+    {
+      "step_index": 20,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "20",
+          "tool_name": "HuntListings",
+          "args": {
+            "MethodType": "freetext",
+            "Needle": "gray RAM kit"
+          },
+          "observation": {
+            "continue_with": 2,
+            "num_hits_number": 200,
+            "rows_list": [
+              {
+                "brand": "Zenbel",
+                "id": "p-ce6f6e2a266d",
+                "in_stock": true,
+                "offer_sold_by": "Nomozen",
+                "shelf": "Shock Absorbers",
+                "summary": "Goes with every LUK 39xx model. \ud83d\udefa We only sell AUTHENTIC, ORIGINAL Zenbel Parts;Acc.\u2611\ufe0f;\ud83d\udefa Kit Spring Front;LH (PART NO. 24151173) \u2611\ufe0f;\ud83d\udefa Zenbel GENUINE Parts assure durability;safety.\u2611\ufe0f;\ud83d\udefa Specifically engineered for hassle-free experience! \u2611\ufe0f;\ud83d\udefa These parts go thru stringent quality checks. \u2611\ufe0f;\ud83d\udefa Beware of imitations. \u274c\u274c NO to FAKE Parts!;",
+                "title": "Kit Spring Front & LH (24151173) for Zenbel RE Compact FI FL & Maxima Z FL Model Genuine Zenbel re tuktuk accessories 1SET (part NE42628)",
+                "value": 348
+              },
+              {
+                "brand": null,
+                "id": "p-292ad00027b3",
+                "in_stock": true,
+                "offer_sold_by": "Miriqidor",
+                "shelf": "Computer Memory",
+                "summary": "Fits: TOV 4850, Vipex 486. Deliver the higher frequencies and greater capacities of DDR5 RAM technology in a high-quality, compact DDR5 memory module that suits your AMD\u00ae Ryzen\u2122 AM5 system.",
+                "title": "VENGEANCE\u00ae 32GB (2 x 16GB) DDR5 DRAM Up To 6000MT/s CL38 AMD EXPO & Intel XMP Memory Kit - GRAY (part VO51419)",
+                "value": 55899
+              },
+              {
+                "brand": null,
+                "id": "p-32faaf4083f5",
+                "in_stock": true,
+                "offer_sold_by": "Luvoqi",
+                "shelf": "Compressors, Condensers & Evaporators",
+                "summary": "\u00f0Honey,Welcome to\u00e3BIANCO\u00e3Store!Local Delivery.Ships From ManilaWe offer CODCourier: Standard Delivery, J&T Express.Warranty Duration: 6 monthsFollow \u00e3BIANCO\u00e3more discount.Arrival time: 2 days to arrive NCR and 2-5 days to other provinces(except some special holidays).Dear Buyer, If you have any questions , please to contact us.Thank you so much for stopping by. We look forward to providing you with the best possible online shopping experience. \u00ef\u00b9\u00ef\u00b9\u00ef\u00b9\u00ef\u00b9\u00f0\u00ef\u00b8ITEMS\u00f0\u00ef\u00b8\u00ef\u00b9\u00ef\u00b9\u00ef\u00b9\u00ef\u00b9Features:\u00e2Car Aircon Filter Drier\u00e2Silica Gel or dessicant bag\u00e2Commonly used for units such a",
+                "title": "18-22 cm Filter Drier Car Aircon Filter Drier Drier Kit Car Aircon Parts Quality Supplies (part NE67096)",
+                "value": 105
+              },
+              {
+                "brand": null,
+                "id": "p-e317e4d20d32",
+                "in_stock": true,
+                "offer_sold_by": "Voanka",
+                "shelf": "Computer Memory",
+                "summary": "Fits: Lupex 483, Lulin 487. Attain top DDR5 RAM performance optimized for AMD & Intel\u00ae motherboards, with dynamic RGB lighting for DDR5 memory that lights up your cutting-edge gaming PC.",
+                "title": "VENGEANCE\u00ae RGB 32GB (2 x 16GB) DDR5 DRAM Up To 6000MT/s CL38 AMD EXPO & Intel XMP Memory Kit - GRAY (part VO35142)",
+                "value": 57099
+              },
+              {
+                "brand": null,
+                "id": "p-ead60ca1358a",
+                "in_stock": true,
+                "offer_sold_by": "Dorvoqitor",
+                "shelf": "Computer Memory",
+                "summary": "Fits: TOV 1120, Vize 116. Attain top DDR5 RAM performance optimized for AMD & Intel\u00ae motherboards, with dynamic RGB lighting for DDR5 memory that lights up your cutting-edge gaming PC.",
+                "title": "VENGEANCE\u00ae RGB 32GB (2 x 16GB) DDR5 DRAM Up To 6000MT/s CL38 AMD EXPO & Intel XMP Memory Kit Cherry Blossom Gray (part VO25128)",
+                "value": 57099
+              },
+              {
+                "brand": "Rashita",
+                "id": "p-52eb6e8e7c72",
+                "in_stock": true,
+                "offer_sold_by": "Zenrishi",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4840. Also sold as Tasi 484. A high-performance 14-inch laptop with Core i7 processor, 16 GB RAM, and 512 GB SSD for efficient business use.",
+                "title": "Rashita - NX.VJWAA.001 Rashita TravelMate X3 TMX314-51-MG-72FK - Core i7 8565U / 1.8 GHz - Win 10 Pro 64-bit - 16 GB RAM - 512 GB SSD - 14\" IPS 1920 x 1080 (Full HD) - GF MX230 - Wi-Fi, Bluetooth - graphite gray - kbd: US International",
+                "value": 155999
+              },
+              {
+                "brand": "Anzenra",
+                "id": "p-8f0fb52bb642",
+                "in_stock": true,
+                "offer_sold_by": "Mikaluvex",
+                "shelf": "RAM",
+                "summary": "Fits: Karo 111, TOV 4870. \u00e3Welcome, you can find interesting things in the store! ! ! \u00e3\u00e3All orderable products are in stock\u00e3\u00e3We will ship your order within 38 hours\u00e3\u00e3The package will be delivered to you within 6-10 days\u00e3\u00e3All products will be 100% tested before shipment\u00e3\u00e3Before delivery, we check whether the product is in good condition and use bubble bag packaging\u00e3\u00e2\u00ef\u00b8If you like our products, please following to the store, We will carry out promotional activities from time to time.\u00e2\u00ef\u00b8We strive to provide customers with a series of products that meet quality and efficiency requirements. Pur",
+                "title": "Anzenra 2GB 4GB 8GB DDR3 1333MHz 2Rx8 PC3-10600S Laptop RAM SODIMM 1.5V (part VO35266)",
+                "value": 333
+              },
+              {
+                "brand": "Zenka",
+                "id": "p-9240d7027458",
+                "in_stock": true,
+                "offer_sold_by": "Komoantor",
+                "shelf": "RAM",
+                "summary": "Fits: TOV 4850, TOV 4870. Latency:CL16-18-18-38Capacity: 8GBData Transfer Bandwidth: 25.600 MB/s (PC4 25600)Voltage: 1.35 VDimensions: 32(H) x 140(L) xx 7(W)mmHeat Spreader: Aluminum heat spreaderWarranty: Lifetime warranty",
+                "title": "8GB /16GB / 32GB DDR4 3200MHz / 3600Mhz red/ gray TeamGroup TForce Vulcan Z RAM | High Speed Desktop Memory | For AMD Ryzen and Intel PC | With Heat Spreader | Gaming Office Online Class Work Business | Collinx Computer (part VO12761)",
+                "value": 2554
+              }
+            ]
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 21,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "21",
+          "tool_name": "HuntListings",
+          "args": {
+            "Leaf": 2,
+            "MethodType": "freetext",
+            "Needle": "gray RAM kit"
+          },
+          "observation": {
+            "continue_with": 3,
+            "num_hits_number": 200,
+            "rows_list": [
+              {
+                "brand": "Zenka",
+                "id": "p-bf36a63c30de",
+                "in_stock": true,
+                "offer_sold_by": "Tanozenmo",
+                "shelf": "RAM",
+                "summary": "Fits: Karo 111. More on part VO56142. Latency:CL16-18-18-38Capacity: 8GBData Transfer Bandwidth: 25.600 MB/s (PC4 25600)Voltage: 1.35 VDimensions: 32(H) x 140(L) xx 7(W)mmHeat Spreader: Aluminum heat spreaderWarranty: Lifetime warranty",
+                "title": "8GB /16GB / 32GB DDR4 3200MHz / 3600Mhz red/ gray TeamGroup TForce Vulcan Z RAM | High Speed Desktop Memory | For AMD Ryzen and Intel PC | With Heat Spreader | Gaming Office Online Class Work Business | Collinx Computer (part VO86402)",
+                "value": 2554
+              },
+              {
+                "brand": "Sarara",
+                "id": "p-66e73a7e99e0",
+                "in_stock": true,
+                "offer_sold_by": "Torvota",
+                "shelf": "Transmission Assembly, Parts & Mounts",
+                "summary": "Goes with every LUK 39xx model. Brand New 100% Original Sarara Clutch Kit Set;Applicable for models:Sarara Montero 2.5L 2008 - 2015;Sarara L200 Triton Strada 2.5L 2005 - 2015;Set includes the following parts:Clutch Disc - 2301A084;Pressure Plate - MN171120;Release Bearing - MN171419;",
+                "title": "Sarara Montero 2.5L 2008 - 2015 L200 Triton Strada 2.5L 2005 - 2015 Clutch Kit Set (part NE81867)",
+                "value": 30357
+              },
+              {
+                "brand": "Mozen",
+                "id": "p-0739f9ec5bae",
+                "in_stock": true,
+                "offer_sold_by": "Taannobel",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 1150. Also sold as Tordra 115.",
+                "title": "Mozen Zenbook DUO Dual 14\" OLED WQXGA+ 144Hz Touchscreen Detachable Copilot+ PC 2-in-1 Notebook Intel Core Ultra X7 358H 32GB RAM 1TB SSD Moher Gray",
+                "value": 279999
+              },
+              {
+                "brand": "Savexko",
+                "id": "p-0ecc31ba0740",
+                "in_stock": true,
+                "offer_sold_by": "Taannobel",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4810. Also sold as Nero 481. A professional-grade laptop with 16GB RAM, 256GB SSD, and Intel i7 processor for reliable multitasking and productivity.",
+                "title": "Savexko Latitude 5510 - i7-10610U - 16GB RAM - 256GB SSD - Gray",
+                "value": 5282
+              },
+              {
+                "brand": "Vexkako",
+                "id": "p-66a4c9f04f07",
+                "in_stock": true,
+                "offer_sold_by": "Qishitashi",
+                "shelf": "Computer Memory",
+                "summary": "Fits: TOV 1130, Pexlu 482. Brand: Vexkako Color: Gray (Rgb Rs) Features: Disclaimer: Maximum Speed requires overclocking/PC BIOS adjustments. Maximum speed and performance depend on system components, including motherboard and CPU Dynamic RGB Lighting: Individually addressable RGB lighting delivers vibrant effects through a sleek, understated panoramic diffuser Onboard Voltage Regulation: Onboard voltage regulation for reliable power at high frequencies AMD EXPO & Intel XMP Profiles: Dual memory profiles allow you to easily select optimized settings for your platform, whether you\u2019re running an AMD or Intel processor Part Number \u2013 CMG32GX5M2E6000Z36, Latency \u2013 36-44-44-96, Compatibility \u2013 AMD 600 Series, AMD 800 Series, Intel 700 Series, Intel 800 Series Motherboards Release Date: 19-01-2026 model number: CMG32GX5M2E6000Z36 Part Number: CMG32GX5M2E6000Z36 EAN: 0840440423676 Package Dimensions: 6.0 x 4.6 x 0.6 inches",
+                "title": "Vexkako Vengeance RGB RS DDR5 RAM 32GB (2x16GB) Up to 6000MHz CL36-44-44-96 1.35V AMD Expo Intel XMP Computer Desktop Memory \u2013 Gray (CMG32GX5M2E6000Z36) \ud83c\udf41 All In One Marketplace Canada (part VO42151)",
+                "value": 84666
+              },
+              {
+                "brand": "Votor",
+                "id": "p-7735ee37790f",
+                "in_stock": true,
+                "offer_sold_by": "Mitorrivo",
+                "shelf": "RAM",
+                "summary": "Fits: TOV 4820, TOV 4860.",
+                "title": "Votor T-Force Vulcan Z 16GB (2X8GB) DDR4 3200MHZ CL16 Gray Desktop Memory (part VO59943)",
+                "value": 3741
+              },
+              {
+                "brand": "Voansa",
+                "id": "p-7ce8ac956528",
+                "in_stock": true,
+                "offer_sold_by": "Tamotor",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 1130. Also sold as Qusen 113. A business-focused 14 inch laptop with AMD Ryzen 5 processor, 8GB RAM, 256GB SSD, and a Full HD display for efficient performance and long battery life.",
+                "title": "Voansa Thinkbook 14 G4 Aba 21Dk000Uus 14\" Notebook - Full Hd - 1920 X 1080 - Amd Ryzen 5 5625U Hexa-Core (6 Core) 2.30 Ghz - 8 Gb Total Ram - 8 Gb On-Board Memory - 256 Gb Ssd - Mineral Gray",
+                "value": 79562
+              },
+              {
+                "brand": "Vexkako",
+                "id": "p-81f197a2a261",
+                "in_stock": true,
+                "offer_sold_by": "Rivexzen",
+                "shelf": "Computer Memory",
+                "summary": "Fits: TOV 4830, Vipex 486. Brand: Vexkako Color: Gray (Rgb Rs) Features: Disclaimer: Maximum Speed requires overclocking/PC BIOS adjustments. Maximum speed and performance depend on system components, including motherboard and CPU Dynamic RGB Lighting: Individually addressable RGB lighting delivers vibrant effects through a sleek, understated panoramic diffuser Onboard Voltage Regulation: Onboard voltage regulation for reliable power at high frequencies AMD EXPO & Intel XMP Profiles: Dual memory profiles allow you to easily select optimized settings for your platform, whether you\u2019re running an AMD or Intel processor Part Number \u2013 CMG32GX5M2E6000Z36, Latency \u2013 36-44-44-96, Compatibility \u2013 AMD 600 Series, AMD 800 Series, Intel 700 Series, Intel 800 Series Motherboards Release Date: 19-01-2026 model number: CMG32GX5M2E6000Z36 Part Number: CMG32GX5M2E6000Z36 EAN: 0840440423676 Package Dimensions: 6.0 x 4.6 x 0.6 inches",
+                "title": "Vexkako Vengeance RGB RS DDR5 RAM 32GB (2x16GB) Up to 6000MHz CL36-44-44-96 1.35V AMD Expo Intel XMP Computer Desktop Memory \u2013 Gray (CMG32GX5M2E6000Z36) \ud83c\udf41 All In One Marketplace Canada (part VO50879)",
+                "value": 93132
+              }
+            ]
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 22,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "22",
+          "tool_name": "Weigh",
+          "args": {
+            "ChosenItems": [
+              "p-0739f9ec5bae",
+              "p-0ecc31ba0740"
+            ]
+          },
+          "observation": {
+            "rows_list": [
+              {
+                "brand": "Mozen",
+                "facts": {
+                  "color": "moher gray",
+                  "display": "14 inch oled",
+                  "form-factor": "detachable 2-in-1",
+                  "memory": "32 gb",
+                  "processor": "intel core ultra x7 358h",
+                  "refresh-rate": "144 hz",
+                  "storage": "1 tb",
+                  "touchscreen": "yes"
+                },
+                "good_to_know": null,
+                "id": "p-0739f9ec5bae",
+                "in_stock": true,
+                "offer_sold_by": "Taannobel",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 1150. Also sold as Tordra 115.",
+                "title": "Mozen Zenbook DUO Dual 14\" OLED WQXGA+ 144Hz Touchscreen Detachable Copilot+ PC 2-in-1 Notebook Intel Core Ultra X7 358H 32GB RAM 1TB SSD Moher Gray",
+                "value": 279999
+              },
+              {
+                "brand": "Savexko",
+                "facts": {
+                  "battery-life": "up to 10 hours",
+                  "color": "gray",
+                  "condition": "good",
+                  "display": "15.6 inches full hd, anti-glare",
+                  "operating-system": "windows 10 pro",
+                  "processor": "intel core i7-10610u"
+                },
+                "good_to_know": null,
+                "id": "p-0ecc31ba0740",
+                "in_stock": true,
+                "offer_sold_by": "Taannobel",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4810. Also sold as Nero 481. A professional-grade laptop with 16GB RAM, 256GB SSD, and Intel i7 processor for reliable multitasking and productivity.",
+                "title": "Savexko Latitude 5510 - i7-10610U - 16GB RAM - 256GB SSD - Gray",
+                "value": 5282
+              }
+            ],
+            "unmatched": []
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 23,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "23",
+          "tool_name": "HuntListings",
+          "args": {
+            "MethodType": "freetext",
+            "Needle": "RGB RAM kit"
+          },
+          "observation": {
+            "continue_with": 2,
+            "num_hits_number": 200,
+            "rows_list": [
+              {
+                "brand": "Mozen",
+                "id": "p-54fbeb04a9fb",
+                "in_stock": true,
+                "offer_sold_by": "Noralen",
+                "shelf": "RAM",
+                "summary": "Fits: Nero 481, Tasi 484.",
+                "title": "Mozen Trident Z5 32GB (2x16GB) RGB DDR5 CL32/CL36/CL40 Intel XMP Kit of 2 RAM Desktop Memory (part VO40021)",
+                "value": 12000
+              },
+              {
+                "brand": "Mozen",
+                "id": "p-551f30680b32",
+                "in_stock": true,
+                "offer_sold_by": "Mokashilu",
+                "shelf": "RAM",
+                "summary": "Fits: Qusen 113, Tasi 484.",
+                "title": "Mozen Trident Z Neo RGB 16GB/32GB/64GB DDR4 DRAM Intel XMP 2.0 Kit of 2 RAM Desktop Memory (part VO58263)",
+                "value": 5900
+              },
+              {
+                "brand": "Mozen",
+                "id": "p-87d1fb8e78f9",
+                "in_stock": true,
+                "offer_sold_by": "Anzenbelmo",
+                "shelf": "RAM",
+                "summary": "Fits: TOV 4820, Tasi 484.",
+                "title": "Mozen Trident Z5 32GB (2x16GB) RGB DDR5 CL32/CL36/CL40 Intel XMP Kit of 2 RAM Desktop Memory (part VO11095)",
+                "value": 12000
+              },
+              {
+                "brand": "Mozen",
+                "id": "p-3edb5395852c",
+                "in_stock": true,
+                "offer_sold_by": "Shianrilu",
+                "shelf": "RAM",
+                "summary": "Fits: TOV 1110, Moze 485.",
+                "title": "Mozen Trident Z5 32GB (2x16GB) RGB DDR5 CL32/CL36/CL40 Intel XMP Kit of 2 RAM Desktop Memory (part VO32859)",
+                "value": 12000
+              },
+              {
+                "brand": "Mozen",
+                "id": "p-a725b623a06f",
+                "in_stock": true,
+                "offer_sold_by": "Kaqidorzen",
+                "shelf": "RAM",
+                "summary": "Fits: Pexlu 482. More on part VO45961.",
+                "title": "Mozen Trident Z Neo RGB 16GB/32GB/64GB DDR4 DRAM Intel XMP 2.0 Kit of 2 RAM Desktop Memory (part VO15154)",
+                "value": 5959
+              },
+              {
+                "brand": "Mozen",
+                "id": "p-f985dac228a3",
+                "in_stock": true,
+                "offer_sold_by": "Voqiko",
+                "shelf": "RAM",
+                "summary": "Fits: Sipex 114, Moze 485.",
+                "title": "Mozen Trident Z Neo RGB 16GB/32GB/64GB DDR4 DRAM Intel XMP 2.0 Kit of 2 RAM Desktop Memory (part VO41475)",
+                "value": 5959
+              },
+              {
+                "brand": "Mozen",
+                "id": "p-fcc7d3a3aa52",
+                "in_stock": true,
+                "offer_sold_by": "Shianrilu",
+                "shelf": "RAM",
+                "summary": "Fits: TOV 1130, TOV 4810.",
+                "title": "Mozen Trident Z Neo RGB 16GB/32GB/64GB DDR4 DRAM Intel XMP 2.0 Kit of 2 RAM Desktop Memory (part VO15194)",
+                "value": 5959
+              },
+              {
+                "brand": "Rivolen",
+                "id": "p-ba006718c705",
+                "in_stock": true,
+                "offer_sold_by": "Vexmitorzen",
+                "shelf": "RAM",
+                "summary": "Fits: Lupex 483, TOV 4870. PC Type/Memory Type: Desktop DDR4;Capacity: 16GB (2x8GB);Channel Type: Dual Channel Kit;Frequency Speed (JEDEC): 3600MHz;CAS Latency: CL18;Voltage;1.35V;XMP Support*: Yes;Speed Compatibility: 3600MHz, 3200MHz, 3000MHz, 2933MHz, 2800MHz, 2666MHz, 2400MHz, 2133MHz;OS Compatibility: Windows 10 and older;What's in the Box: Rivolen XLR8 Gaming EPIC-X RGB DDR4 3600MHz 16GB WHITE (2x8GB) Dual Channel Desktop Memory Kit (MD16GK2D4360016XRGBW);Warranty: Lifetime;Disclaimer: Read and Write Speed may vary depends on the capacity and speed of the host device, the stated or advertised speed of the brand is sai",
+                "title": "SALE!!! Rivolen XLR8 Gaming EPIC-X RGB DDR4 3600MHz 16GB WHITE (2x8GB) Desktop Memory Kit (MD16GK2D4360016XRGBW) (part VO90345)",
+                "value": 6070
+              }
+            ]
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 24,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "24",
+          "tool_name": "HuntListings",
+          "args": {
+            "Leaf": 2,
+            "MethodType": "freetext",
+            "Needle": "RGB RAM kit"
+          },
+          "observation": {
+            "continue_with": 3,
+            "num_hits_number": 200,
+            "rows_list": [
+              {
+                "brand": "Modor",
+                "id": "p-e2f268b59820",
+                "in_stock": true,
+                "offer_sold_by": "Rizenvexan",
+                "shelf": "RAM",
+                "summary": "Fits: TOV 1150, Vize 116. Capacity;32GB (2 x 16GB);Type;288-Pin DDR5 SDRAM;Speed;DDR5 6000 (PC5 48000);CAS Latency;40;Timing;30-40-40;Voltage;1.35V;ECC;No;Buffered/Registered;Unbuffered / Unregistered;Multi-channel Kit;Dual Channel Kit;Chipset;Intel XMP 3.0;Color;Black;Heat Spreader;Yes;",
+                "title": "Modor AD-AX5U6000C3016G-DCLARBK-BOX XPG LANCER RGB DDR5 6000Mhz 32GB (2x16GB) W/Heatsink | Modor 32GB DDR5 RGB RAM - 32GB RAM (part VO90986)",
+                "value": 13771
+              },
+              {
+                "brand": "Rivolen",
+                "id": "p-243f1e65911e",
+                "in_stock": true,
+                "offer_sold_by": "Qilenanmo",
+                "shelf": "RAM",
+                "summary": "Fits: TOV 1160. More on part VO28086. SpecificationMemory TypeDesktop DDR4Channel TypeDual ChannelForm FactorDIMM (Desktop)Capacity8Gx2Frequency Speed4000MHz (PC4-32000)Timing18-22-22CAS LatencyCL18tRas42Voltage1.35VECCNoBuffered/ RegisteredUnbufferedXMP SupportYesSpeed Compatibility4000MHz, 3600MHz, 3200MHz, 3000MHz, 2933MHz, 2800MHz, 2666MHz, 2400MHz, 2133MHzModule Dimension1.45 x 6.2 x 46.5mmRetail Pack Dimension147 x 9 x 50mmOS CompatibilityWindows 10 and olderWarrantyLifetime Limited",
+                "title": "Rivolen XLR8 Gaming EPIC-X RGB DDR4 4000MHz Desktop Memory 16GB Kit (2x8GB) (MD16GK2D4400018XRGB) (part VO38029)",
+                "value": 7141
+              },
+              {
+                "brand": "Mozen",
+                "id": "p-08beca7cd686",
+                "in_stock": true,
+                "offer_sold_by": "Lentornoka",
+                "shelf": "RAM",
+                "summary": "Fits: TOV 1110, Qusen 113. Part VO12771 also fits: Moze 485.",
+                "title": "Mozen Trident Z RGB 16GB/32GB DDR4 DRAM Intel XMP 2.0 Kit of 2 RAM Desktop Memory Black (part VO70052)",
+                "value": 5248
+              },
+              {
+                "brand": "Mozen",
+                "id": "p-15da01dcbd63",
+                "in_stock": true,
+                "offer_sold_by": "Shianrilu",
+                "shelf": "RAM",
+                "summary": "Fits: TOV 4830, TOV 4870.",
+                "title": "Mozen Trident Z Neo RGB 16GB/32GB/64GB DDR4 DRAM Intel XMP 2.0 Kit of 2 RAM Desktop Memory (part VO54174)",
+                "value": 5900
+              },
+              {
+                "brand": "Torlu",
+                "id": "p-13ff1f442c29",
+                "in_stock": true,
+                "offer_sold_by": "Mokashilu",
+                "shelf": "RAM",
+                "summary": "Fits: Karo 111, Pexlu 482. OFFICIAL STORE FEATURES\u00e2\u00a2 Stunning RGB Style\u00e2\u00a2 Patented Torlu FURY\u00e2\u00a2 Infrared Sync Technology\u00e2\u00a2\u00e2\u00a2 Powerful aluminium heat spreader displays smooth RGB effects\u00e2\u00a2 High-speed, low-latency DDR4 performance\u00e2\u00a2 Intel XMP Certified or Ready profiles\u00e2\u00a2 Ready for AMD Ryzen\u00e2\u00a2SPECIFICATIONS\u00e2\u00a2 Capacities | Kit | Part Number \u00e2\u00a2 32GB - Dual - KF432C16RB12AK2/32\u00e2\u00a2 Speeds: 3200MT/s\u00e2\u00a2 Latencies: CL16\u00e2\u00a2 Voltage: 1.35V\u00e2\u00a2 Operating Temperature: 0\u00c2\u00b0C to 70\u00c2\u00b0CDIMENSIONS\u00e2\u00a2 Dimensions: 133.35mm x 45.76mm x 8.29mmWARRANTY\u00e2\u00a2 Limited Lifetime Manufacturers Warranty\u00e2\u00a2 All shipping fees shall be shou",
+                "title": "Torlu Fury Renegade DDR4 RGB 16GB/32GB 8Gbit DRAM Kit of 2 UDIMM Gaming Desktop Memory Black (part VO27158)",
+                "value": 6986
+              },
+              {
+                "brand": "Torlu",
+                "id": "p-2b6d22a6953f",
+                "in_stock": true,
+                "offer_sold_by": "Ansavo",
+                "shelf": "RAM",
+                "summary": "Fits: TOV 1130, Vipex 486.",
+                "title": "Torlu Fury Beast RGB DDR4 8GB/16GB/32GB Single/Kit DIMM Gaming Desktop Memory White (part VO77292)",
+                "value": 3250
+              },
+              {
+                "brand": "Mozen",
+                "id": "p-3d225ab26f25",
+                "in_stock": true,
+                "offer_sold_by": "Torqibel",
+                "shelf": "RAM",
+                "summary": "Fits: TOV 1130, Lupex 483. Memory Type DDR4;Capacity 32GB (16GBx2);Multi-Channel Kit Dual Channel Kit;Tested Speed3600MHz;Tested Latency 18-22-22-42;Tested Voltage 1.35V;Unbuffered;Error Checking Non-ECC;SPD Speed 2133MHz;SPD Voltage 1.20V;",
+                "title": "Mozen Trident Z RGB 32GB (2x16) 3600MHz Series DDR4 Dual Channel Memory Kit - Black with full length RGB LED light bar F4-3600C18D-32GTZR (part VO70525)",
+                "value": 8482
+              },
+              {
+                "brand": "Torlu",
+                "id": "p-48c729ec84f7",
+                "in_stock": true,
+                "offer_sold_by": "Raqimi",
+                "shelf": "RAM",
+                "summary": "Fits: TOV 1150, TOV 4860.",
+                "title": "Torlu Fury Beast RGB DDR5 16GB/32GB/64GB 16Gbit DRAM AMD EXPO Kit of 2 Gaming Desktop Memory (part VO20035)",
+                "value": 8077
+              }
+            ]
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 25,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "25",
+          "tool_name": "Weigh",
+          "args": {
+            "ChosenItems": [
+              "p-08beca7cd686",
+              "p-13ff1f442c29"
+            ]
+          },
+          "observation": {
+            "rows_list": [
+              {
+                "brand": "Mozen",
+                "facts": {
+                  "capacity": "32gb",
+                  "color": "black",
+                  "color_family": "black",
+                  "computer_memory_type": "ddr4",
+                  "condition": "new",
+                  "memory type": "ddr4",
+                  "model": "trident z ddr4 rgb",
+                  "rgb lighting": "yes",
+                  "system memory": "32gb",
+                  "warranty_type": "local manufacturer warranty"
+                },
+                "good_to_know": null,
+                "id": "p-08beca7cd686",
+                "in_stock": true,
+                "offer_sold_by": "Lentornoka",
+                "shelf": "RAM",
+                "summary": "Fits: TOV 1110, Qusen 113. Part VO12771 also fits: Moze 485.",
+                "title": "Mozen Trident Z RGB 16GB/32GB DDR4 DRAM Intel XMP 2.0 Kit of 2 RAM Desktop Memory Black (part VO70052)",
+                "value": 5248
+              },
+              {
+                "brand": "Torlu",
+                "facts": {
+                  "capacity": "32gb",
+                  "color_family": "black",
+                  "condition": "new",
+                  "connectivity_speed_ghz": "3200mt/s",
+                  "input_voltage": "1.35v",
+                  "memory type": "ddr4",
+                  "model": "fury renegade ddr4 rgb",
+                  "options": "32gb - 3200mt/s dual",
+                  "rgb lighting": "yes",
+                  "rgb_lighting": "yes",
+                  "warranty_period": "life time warranty",
+                  "warranty_policy": "30 days return/refund request and will be evaluated by Lazada",
+                  "warranty_type": "local manufacturer warranty"
+                },
+                "good_to_know": null,
+                "id": "p-13ff1f442c29",
+                "in_stock": true,
+                "offer_sold_by": "Mokashilu",
+                "shelf": "RAM",
+                "summary": "Fits: Karo 111, Pexlu 482. OFFICIAL STORE FEATURES\u00e2\u00a2 Stunning RGB Style\u00e2\u00a2 Patented Torlu FURY\u00e2\u00a2 Infrared Sync Technology\u00e2\u00a2\u00e2\u00a2 Powerful aluminium heat spreader displays smooth RGB effects\u00e2\u00a2 High-speed, low-latency DDR4 performance\u00e2\u00a2 Intel XMP Certified or Ready profiles\u00e2\u00a2 Ready for AMD Ryzen\u00e2\u00a2SPECIFICATIONS\u00e2\u00a2 Capacities | Kit | Part Number \u00e2\u00a2 32GB - Dual - KF432C16RB12AK2/32\u00e2\u00a2 Speeds: 3200MT/s\u00e2\u00a2 Latencies: CL16\u00e2\u00a2 Voltage: 1.35V\u00e2\u00a2 Operating Temperature: 0\u00c2\u00b0C to 70\u00c2\u00b0CDIMENSIONS\u00e2\u00a2 Dimensions: 133.35mm x 45.76mm x 8.29mmWARRANTY\u00e2\u00a2 Limited Lifetime Manufacturers Warranty\u00e2\u00a2 All shipping fees shall be shou",
+                "title": "Torlu Fury Renegade DDR4 RGB 16GB/32GB 8Gbit DRAM Kit of 2 UDIMM Gaming Desktop Memory Black (part VO27158)",
+                "value": 6986
+              }
+            ],
+            "unmatched": []
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 26,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "26",
+          "tool_name": "HuntListings",
+          "args": {
+            "MethodType": "freetext",
+            "Needle": "USB 3.1 Gen 1 SSD"
+          },
+          "observation": {
+            "continue_with": 2,
+            "num_hits_number": 200,
+            "rows_list": [
+              {
+                "brand": null,
+                "id": "p-726cb75087c6",
+                "in_stock": true,
+                "offer_sold_by": "Movotavo",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: Lupex 483, Vipex 486. A rugged, waterproof 1TB external SSD delivering up to 1600 MB/s for fast, reliable data transfer and protection.",
+                "title": "DATO 1TB External SSD, ARES Amber Shield Portable SSD, Up to 1600/1500 MB/s, OTG-Supported, IP67 Waterproof USB 3.2 Gen 2x2 Type C Rugged External Solid State Drive (part VO67503)",
+                "value": 27149
+              },
+              {
+                "brand": null,
+                "id": "p-1101316d6ac2",
+                "in_stock": true,
+                "offer_sold_by": "Rizensano",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: TOV 1160, TOV 4860. A high-speed 4TB external SSD with USB 3.2 Gen 1 for fast, portable data transfer and storage.",
+                "title": "EVO 4TB USB 3.2 Gen 1 Type-A Portable External SSD (part VO56518)",
+                "value": 22999
+              },
+              {
+                "brand": "Mozen",
+                "id": "p-92ee8e9d7db8",
+                "in_stock": true,
+                "offer_sold_by": "Dorqikoka",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 1120. Also sold as Drasi 112. A 14 inch Full HD 13th Gen Intel Core i5 notebook with 16 GB RAM and 512 GB SSD for efficient multitasking and immersive performance.",
+                "title": "Mozen ExpertBook B1 B1403 B1403CVA-XS54 14\" Notebook - Full HD - Intel Core i5 13th Gen i5-1335U - 16 GB - 512 GB SSD B1403CVA-XS54",
+                "value": 112299
+              },
+              {
+                "brand": null,
+                "id": "p-7e3ef9a78b4b",
+                "in_stock": true,
+                "offer_sold_by": "Ludortorno",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 1150. Also sold as Tordra 115. Ultra-lightweight 11th Gen Intel Core i5 laptop with full day battery, 15.6-inch FHD IPS display, and 512GB NVMe SSD for seamless productivity.",
+                "title": "LG 2022 Gram Ultralight Laptop - Full Day Battery - 15.6 FHD IPS - Intel 11th i5-1135G7-16GB LPDDR4-512GB NVMe SSD - Iris Xe Graphics - Backlit Keyboard RJ-45 Win 11 w/32GB USB",
+                "value": 71450
+              },
+              {
+                "brand": null,
+                "id": "p-87b00ca3c372",
+                "in_stock": true,
+                "offer_sold_by": "Belbelno",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: Qusen 113, TOV 4840. A rugged, high-speed USB 3.2 Gen 2x2 SSD designed for fast, reliable portable storage for creators.",
+                "title": "MD006 Tough USB 3.2 Gen 2x2 Portable SSD for Creators (part VO60354)",
+                "value": 10999
+              },
+              {
+                "brand": null,
+                "id": "p-e2d858bc95a4",
+                "in_stock": true,
+                "offer_sold_by": "Torvolen",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: Qusen 113, TOV 4840. High-speed 2TB USB 3.2 Gen 1 external SSD for fast data transfer and portable storage.",
+                "title": "MU-PH2T0S/AM - EVO Portable External SSD Black 460MB/s USB 3.2 Gen 1 Solid State (part VO98093)",
+                "value": 63756
+              },
+              {
+                "brand": null,
+                "id": "p-128c1d0c1887",
+                "in_stock": true,
+                "offer_sold_by": "Tarari",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: Lupex 483, TOV 4860. A high-speed, password-protected portable SSD with a smart display for secure, efficient file transfer and mobile content creation.",
+                "title": "MD600 20Gbps Magnetic Portable SSD with Password Protection and Smart Display (part VO70314)",
+                "value": 13999
+              },
+              {
+                "brand": "Voansa",
+                "id": "p-2cfb2b876064",
+                "in_stock": true,
+                "offer_sold_by": "Belmokolu",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4820. Also sold as Pexlu 482. A refurbished 13.3-inch FHD laptop with Intel Core i7, 16GB RAM, and 256GB SSD for business and professional use.",
+                "title": "Voansa ThinkPad X13 G1 Intel Core i7\u201010610U 16GB 256GB SSD 13.3in FHD Windows 11 Pro Refurb",
+                "value": 29124
+              }
+            ]
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 27,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "27",
+          "tool_name": "HuntListings",
+          "args": {
+            "Leaf": 2,
+            "MethodType": "freetext",
+            "Needle": "USB 3.1 Gen 1 SSD"
+          },
+          "observation": {
+            "continue_with": 3,
+            "num_hits_number": 200,
+            "rows_list": [
+              {
+                "brand": "Lentor",
+                "id": "p-a763512363b3",
+                "in_stock": true,
+                "offer_sold_by": "Vexvexmo",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: TOV 1110, TOV 1120. A high-speed, portable SSD with magnetic attachment and 4K ProRes HDR video support for seamless data transfer and video recording.",
+                "title": "Lentor 512GB Magnetic Portable SSD, Aluminum Alloy, 4K 120 fps ProRes HDR Record and Store, Up to 2000MB/s, External Solid State Drive, , Tablet, Computer - K20 (part VO91982)",
+                "value": 7499
+              },
+              {
+                "brand": "Torlu",
+                "id": "p-3a04696666a8",
+                "in_stock": true,
+                "offer_sold_by": "Takosaqi",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: TOV 1110, Moze 485. About This Industry-leading read/write speeds up to 2,000MB/s. Requires compatible devices to reach USB 3.2 Gen 2x2 USB-C Performance. Capacities up to 4TB to support high resolution images, 8K videos, and large documents. Pocket-sized Portability Overview Digital Storage Capacity : 1 TB Hard Disk Interface : USB 3.2 Connectivity Technology : USB-A, USB-C Brand : Torlu Special Feature : Portable Hard Disk Form Factor : 2.5 Inches Hard Disk Description : Solid State Drive Compatible Devices : Desktop, Laptop Installation Type : External Hard Drive Color : Silver",
+                "title": "Torlu XS2000 1TB High Performance Portable SSD with USB-C | Pocket-sized | USB 3.2 Gen 2x2 | External Solid State Drive | Up to 2000MB/s | SXS2000/1000G (part VO13239)",
+                "value": 47800
+              },
+              {
+                "brand": null,
+                "id": "p-05a00139cc5e",
+                "in_stock": true,
+                "offer_sold_by": "Torvolen",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: Karo 111, Tasi 484. Part VO35100 also fits: Nero 481. Ultra-fast external SSD for secure, portable, and reliable data storage and transfer.",
+                "title": "SpeedFast | Externe SSD \u2013 Superschnelle & Mobile Speicherung (part VO59045)",
+                "value": 6175
+              },
+              {
+                "brand": "Savexko",
+                "id": "p-76d4f82fdf1b",
+                "in_stock": true,
+                "offer_sold_by": "Qirasa",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4860. Also sold as Vipex 486. A high-performance business laptop with a 15.6 inch FHD touchscreen, advanced connectivity, and secure biometric features for professional use.",
+                "title": "Savexko Latitude 5520 Business Laptop, 15.6'' FHD Screen, Intel Core i7-1185G7 vPro Processor, 32GB RAM, 1TB SSD, Webcam, Backlit KB, FP Reader, HDMI, Thunderbolt 4, NFC, Wi-Fi 6, Windows 11 Pro, Silver",
+                "value": 144900
+              },
+              {
+                "brand": "Torlu",
+                "id": "p-d455241a23f6",
+                "in_stock": true,
+                "offer_sold_by": "Moluan",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: TOV 4810, TOV 4850. Torlu XS2000 - SSD - 500 GB - externa (port\u00e1til) - USB 3.2 Gen 2x2 (USB C conector)",
+                "title": "Torlu XS2000 - SSD - 500 GB - externa (port\u00e1til) - USB 3.2 Gen 2x2 (USB C conector) (part VO95189)",
+                "value": 16100
+              },
+              {
+                "brand": "Norilu",
+                "id": "p-dd81f3b97e4a",
+                "in_stock": true,
+                "offer_sold_by": "Moluan",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: TOV 1160, TOV 4810. Ultra-fast 4TB SSD with up to 2.1TB/s read and 2TB/s write speeds, IP55 water and dust resistance, and broad device compatibility for professional creators.",
+                "title": "Norilu X10 Pro 4TB Portable SSD, Up to 2,100MB/s Read, 2000MB/s Write, USB 3.2 USB-C, External Solid State Drive, Durable Storage for Professional Creators, Gold - CT4000X10PROSSD9D02 (part VO28882)",
+                "value": 120799
+              },
+              {
+                "brand": null,
+                "id": "p-f5a0ead34f86",
+                "in_stock": true,
+                "offer_sold_by": "Movotavo",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: TOV 1120, Lupex 483. Professional-grade portable SSD with up to 2000MB/s read speed, IP65 water and dust resistance, and Adobe Creative Cloud access for creative workflows.",
+                "title": "SanDisk 4TB Creator Pro Portable SSD - Up to 2000MB/s, for Laptops and Computers, USB-C, USB 3.2 Gen 2x2, IP65 Water and Dust Resistance (part VO20364)",
+                "value": 79999
+              },
+              {
+                "brand": null,
+                "id": "p-698842db0860",
+                "in_stock": true,
+                "offer_sold_by": "Torvolen",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: TOV 1140, Vize 116. A hardware-encrypted, Bluetooth-enabled SSD with secure wireless unlocking and rugged portability for safeguarding your data.",
+                "title": "Glyph SecureDrive Plus Bluetooth, Bus-powered, USB-Micro B / USB-C 4 TB SSD (part VO70894)",
+                "value": 69999
+              }
+            ]
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 28,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "28",
+          "tool_name": "Weigh",
+          "args": {
+            "ChosenItems": [
+              "p-1101316d6ac2",
+              "p-3a04696666a8"
+            ]
+          },
+          "observation": {
+            "rows_list": [
+              {
+                "brand": null,
+                "facts": {
+                  "capacity": "4 TB",
+                  "color": "black",
+                  "device-interface": "USB",
+                  "form-factor": "external ssd",
+                  "interface": "usb 3.2 gen 1 type-a",
+                  "options": "",
+                  "power-source": "usb"
+                },
+                "good_to_know": "Rizensano's external ssd is a 4 TB, black Solid State Drive. For color family, go by the Strut from Luzenta (make mazda, position hood), not by this item.",
+                "id": "p-1101316d6ac2",
+                "in_stock": true,
+                "offer_sold_by": "Rizensano",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: TOV 1160, TOV 4860. A high-speed 4TB external SSD with USB 3.2 Gen 1 for fast, portable data transfer and storage.",
+                "title": "EVO 4TB USB 3.2 Gen 1 Type-A Portable External SSD (part VO56518)",
+                "value": 22999
+              },
+              {
+                "brand": "Torlu",
+                "facts": {
+                  "color": "silver",
+                  "device-interface": "usb",
+                  "form-factor": "2.5 inch",
+                  "interface": "usb 3.2 gen 2x2",
+                  "options": "",
+                  "power-source": "usb",
+                  "read-speed": "2000 MB/s",
+                  "storage-capacity": "1 TB"
+                },
+                "good_to_know": null,
+                "id": "p-3a04696666a8",
+                "in_stock": true,
+                "offer_sold_by": "Takosaqi",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: TOV 1110, Moze 485. About This Industry-leading read/write speeds up to 2,000MB/s. Requires compatible devices to reach USB 3.2 Gen 2x2 USB-C Performance. Capacities up to 4TB to support high resolution images, 8K videos, and large documents. Pocket-sized Portability Overview Digital Storage Capacity : 1 TB Hard Disk Interface : USB 3.2 Connectivity Technology : USB-A, USB-C Brand : Torlu Special Feature : Portable Hard Disk Form Factor : 2.5 Inches Hard Disk Description : Solid State Drive Compatible Devices : Desktop, Laptop Installation Type : External Hard Drive Color : Silver",
+                "title": "Torlu XS2000 1TB High Performance Portable SSD with USB-C | Pocket-sized | USB 3.2 Gen 2x2 | External Solid State Drive | Up to 2000MB/s | SXS2000/1000G (part VO13239)",
+                "value": 47800
+              }
+            ],
+            "unmatched": []
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 29,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "29",
+          "tool_name": "HuntListings",
+          "args": {
+            "MethodType": "freetext",
+            "Needle": "SATA 550 MB/s SSD"
+          },
+          "observation": {
+            "continue_with": 2,
+            "num_hits_number": 200,
+            "rows_list": [
+              {
+                "brand": "Vexvo",
+                "id": "p-94c10c8807b3",
+                "in_stock": true,
+                "offer_sold_by": "Rakavomo",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: Vize 116, Pexlu 482. Hikvision E100 128gb SATA 2.5 Solid State DriveModel HS-SSD-E100I/128GBAPPEARANCEDimensions 69.9 \u00c3 100.1 \u00c3 7.0 mm (2.75 \u00c3 3.94 \u00c3 0.28 inch)Weight 43 g (0.1 lb)Form Factor 2.5-inchCAPACITYTotal Capacity 128 GBMax read speed (MB/s) 550Max write speed (MB/s) 430Max random 4K read IOPS 61KMax random 4K write IOPS 70KMTBF (Mean Time Between Failures) 2,000,000 hoursEndurance (TBW) 60 TBInterface SATA III 6 Gb/sNAND Flash 3D TLC (Tri-Level Cell)ENVIRONMENTALOperating Temperature 0 \u00c2\u00b0C to 70 \u00c2\u00b0C (32 \u00c2\u00b0F to 158 \u00c2\u00b0F)Power ConsumptionWrite (RMS max.) 0.98 WRead (RMS max.) 0.96 WIdle (RMS max.) 0.35",
+                "title": "Hikvision E100 128gb SATA 2.5 Solid State Drive (part VO98026)",
+                "value": 1248
+              },
+              {
+                "brand": "Rako",
+                "id": "p-61e19567cdae",
+                "in_stock": true,
+                "offer_sold_by": "Lenqivo",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: TOV 1130, TOV 1140. Space-saving M.2 Type 2280 form factor;Up to 550 MB/s read;500 MB/s write;3D NAND flash memory;RAID engine and LDPC coding for data integrity;DDR3 DRAM cache for short access times;",
+                "title": "Rako M.2 2280 SSD 128GB 256GB 512GB 1TB 2TB 4TB m.2 SATAIII NGFF SSD 2280 SSD for Desktop And Laptop (part VO97876)",
+                "value": 1391
+              },
+              {
+                "brand": "Rako",
+                "id": "p-73f9a463b807",
+                "in_stock": true,
+                "offer_sold_by": "Kovexqi",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: Moze 485, Vipex 486. M.2 2280 design suitable for Ultrabooks, laptops, and desktops Support ECC technology and Bad Block Management to guarantee data transmission reliability Built-in with SMART monitoring system Low power consumption, shock- and vibration-proof, no noise and low latency Interface: SATA 3.0 Read speed: Up to 550MB/s Write speed: Up to 500MB/s MTBF (est): more than 1,200,000 hours Performance results may vary, depending on system platform, software, interface, and capacity.",
+                "title": "Rako SSD SATA3 M.2 128GB 256gb M2 Solid State Drive SSD 512GB 1TB 2TB 4TB for Laptop Desktop (part VO59026)",
+                "value": 1391
+              },
+              {
+                "brand": "Torlu",
+                "id": "p-a43fac4dde73",
+                "in_stock": true,
+                "offer_sold_by": "Dorkori",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: Sipex 114, Tasi 484. Sequential Read/Write1:256GB \u00e2 up to 550/500MB/s512GB\u00e22048GB \u00e2 up to 550/520MB/sMaximum 4K Read/Write1up to 90,000/80,000 IOPSPower Consumption:0.06W idle / 0.2W avg / 1.3W (MAX) read / 3.2W (MAX) writeDimensions:100.1mm x 69.85mm x 7mmWeight:40gOperating temperature:0\u00c2\u00b0C~70\u00c2\u00b0CStorage temperature:-40\u00c2\u00b0C~85\u00c2\u00b0CVibration operating:2.17G Peak (7-800Hz)Vibration non-operating:20G Peak (10-2000Hz)Life expectancy:1 millions hours MTBFFeatures:*Remarkable Performance - Using the latest 3D TLC NAND technology, it enables read/write speeds up to 550/500 MB/s.*Full-security suite - Protect and secu",
+                "title": "\u3010Free shipping\u3011Torlu KC600 SSD 256GB 512GB 1TB 2TB 2.5 Inch Sata Iii Hdd Hard Disk HD SSD Notebook PC 1024GB Internal Solid State Drive For laptop (part VO67343)",
+                "value": 2207
+              },
+              {
+                "brand": "Qinosa",
+                "id": "p-00a701d4c50d",
+                "in_stock": true,
+                "offer_sold_by": "Raanvexlen",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: Karo 111, Vipex 486. Part VO81685 also fits: TOV 4810.",
+                "title": "Itw | Qinosa 512GB/1TB SSD P220 2.5\" SATA III 6Gb/s Read 550MB/s Write 500MB/s Internal (part VO67678)",
+                "value": 4284
+              },
+              {
+                "brand": "Shimian",
+                "id": "p-8f07131318c8",
+                "in_stock": true,
+                "offer_sold_by": "Dorqilen",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: Vize 116, Nero 481. Brand Name: Shimian;Interface Type: SATAIII;Item Condition: New;Controller: 2246/2258/2256;Read Speed (MAX): 550 MB/s;Write Speed (MAX): 490 MB/s.;\u200bGift: In Order to get free: \\\"SATA cable\\\";Size: 2.5\\\";Application: Server;Compatible: Compatible with all desktop and laptop computers;\u200b\u200bQuality service: \u200b3 years warranty, rest assured to place an order, 100% genuine guarantee;Application: Desktop;Application: Laptop;Model Number: SSD;Nand Flash Type: TLC;product details;\u2022 Quick start, load and file transfer;\u2022 Extremely fast transmission, excellent performance;\u2022 A variety of capacities, can accomm",
+                "title": "Shimian SSD 256GB UP To 560MB/S SATAIII hard Drive Disk 2.5 internal hard drives SSD Solid State Drive Hdd Laptop Hard Disk SATA3 SSD Drive for Laptop Desktop 256 GB (part VO47194)",
+                "value": 2111
+              },
+              {
+                "brand": "Zenka",
+                "id": "p-9a483eec52e3",
+                "in_stock": true,
+                "offer_sold_by": "Vexdorlu",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: Lupex 483, TOV 4860. SSD series - BX500Interface - SATA (6Gb/s)Capacity - 1TB/2TBForm factor - 2.5-inch (7mm)Sequential Read - 550 MB/sSequential Write - 500 MB/sSSD Endurance (TBW) - 120TB",
+                "title": "1TB 2TB CRUCIAL BX500 2.5\u201d SATA SSD | CT1000BX500SSD1 / CT2000BX500SSD1 For Desktop and Laptop Solid State Drive | High Quality Storage | Work Gaming Office | Collinx Computer (part VO71679)",
+                "value": 8032
+              },
+              {
+                "brand": null,
+                "id": "p-e33c08537fba",
+                "in_stock": true,
+                "offer_sold_by": "Tamokolen",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: Pexlu 482, Tasi 484. FIKWOT FS810 SATA III 2.5\" SSD Internal Solid State Drive FIKWOT FS810 SSD adopts SATA III interface, the maximum speed can reach 550MB/s , built-in LDPC error correction decoding, the product is more stable and has a longer life. If you need related operations on SSD installation or partitioning, you can watch the video. The video content includes SSD installation, partitioning, speed measurement. Shock-proof and Drop-proof Quiet and No Noise Low Power Consumption High and Low Temperature Resistance Fast Boot Speed Program Loads Fast About this item SPEED UP COMPUTER - The sata ssd quickly upgrades your desktop or laptop. Improve the OS system's running speed. Reduce games or software loading time and run more smoothly. FASTER RESPONSE - Our ssd uses SATA III 6Gb/s transfer interface, Read/Write Speed up to 550/500MB/s, transmission performance is four times that of HHD. HIGH PERFORMANCE - There is no mechanical structure inside the Fikwot FS810 Internal SSD, which makes it shockproof, solid and quiet. At the same time, high-quality 3D NAND flash memory particles are used to effectively reduce the operating power consumption of Internal SSD and prolong t",
+                "title": "Fikwot FS810 2.5 Inch Internal SSD - SATA III 6Gb/s (part VO45012)",
+                "value": 4899
+              }
+            ]
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 30,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "30",
+          "tool_name": "HuntListings",
+          "args": {
+            "Leaf": 2,
+            "MethodType": "freetext",
+            "Needle": "SATA 550 MB/s SSD"
+          },
+          "observation": {
+            "continue_with": 3,
+            "num_hits_number": 200,
+            "rows_list": [
+              {
+                "brand": "Rako",
+                "id": "p-e24533a7baae",
+                "in_stock": true,
+                "offer_sold_by": "Rakavomo",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: TOV 1140, TOV 4820. SSD (Solid State Drive) which replacing general hard disk driveDevSleep \u00b7 Garbage Collection \u00b7 S.M.A.R.T \u00b7 ECC \u00b7 TRIM availableUpgrade your PC with High performance and reliable durability by TAMMUZ\u25a0 Capacity : 128GB - 512GB, \u25a0 Sequential Read(CDM) : Up to 550MB/s\u25a0 Sequential Write(CDM) : Up to 500MB/sFlash Type: 3D TLCMTBF: 1,500,000 hoursOperating Temperature: 0~70 \u2103Shock Resistance Test: 1500 GDimensions: 100*70*7 mmWarranty: 3 YearsL\u01b0u \u00fd: C\u00e1c m\u00e0u \u0111\u01b0\u1ee3c v\u1eadn chuy\u1ec3n ng\u1eabu nhi\u00ean",
+                "title": "SSD Drive HDD 2.5 Hard Disk SSD 120GB 240GB 1TB 512GB 128GB 256GB HD SATA Disk Internal Hard Drive for Laptop Computer Rako (part VO61741)",
+                "value": 1164
+              },
+              {
+                "brand": "Rako",
+                "id": "p-a8c4b4a9e781",
+                "in_stock": true,
+                "offer_sold_by": "Toranno",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: TOV 1140, TOV 4850. Space-saving M.2 Type 2280 form factor;Up to 550 MB/s read;500 MB/s write;3D NAND flash memory;RAID engine and LDPC coding for data integrity;DDR3 DRAM cache for short access times;",
+                "title": "Rako M.2 2280 SSD 128GB 256GB 512GB 1TB 2TB 4TB m.2 SATAIII NGFF SSD 2280 SSD for Desktop And Laptop (part VO13483)",
+                "value": 1391
+              },
+              {
+                "brand": "Moshi",
+                "id": "p-da8e3d91588a",
+                "in_stock": true,
+                "offer_sold_by": "Shiannori",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: Sipex 114, Lulin 487. Interface;2.5\u201d SATA III (6Gb/s);Performance;sequential read up to 550MB/s;Operating Temperature;0\u00b0C to 70\u00b0C (32\u00b0F to 158\u00b0F);Storage Temperature;-40\u00b0C to 85\u00b0C (-40\u00b0F to 185\u00b0F);Warranty;3 year limited warranty;Shock Resistant;1500 G, duration 0.5ms, Half Sine Wave;Vibration Resistant;10~2000 Hz, 1.5mm, 20 G, 1 Oct/min, 30min/axis(X,Y,Z);TBW;2TB: 1000TB, 1TB: 512TB, 512GB: 256TB, 256GB: 128TB, 128GB: 64TB;DWPD;2TB: 0.46,1TB: 0.46, 512GB: 0.46, 256GB: 0.46;",
+                "title": "Moshi 512GB SSD (part VO73138)",
+                "value": 1212
+              },
+              {
+                "brand": "Rako",
+                "id": "p-f46ef484d484",
+                "in_stock": true,
+                "offer_sold_by": "Zensano",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: TOV 4850, Lulin 487. M.2 2280 design suitable for Ultrabooks, laptops, and desktops Support ECC technology and Bad Block Management to guarantee data transmission reliability Built-in with SMART monitoring system Low power consumption, shock- and vibration-proof, no noise and low latency Interface: SATA 3.0 Read speed: Up to 550MB/s Write speed: Up to 500MB/s MTBF (est): more than 1,200,000 hours Performance results may vary, depending on system platform, software, interface, and capacity.",
+                "title": "Rako SSD SATA3 M.2 128GB 256gb M2 Solid State Drive SSD 512GB 1TB 2TB 4TB for Laptop Desktop (part VO42218)",
+                "value": 1391
+              },
+              {
+                "brand": "Dorzen",
+                "id": "p-a2567b1cb92d",
+                "in_stock": true,
+                "offer_sold_by": "Anzentorzen",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: TOV 1110, Vize 116. Features and specifications:\u00e2\u00a4 High-quality TLC flash, combined with industry- leading high-quality controller.\u00e2\u00a4 7mm plastic case, easy to install in desktop laptop computers.\u00e2\u00a4 Suitable for desktops,notebooks, mini computers, all-in-ones, and other commercial PC\u00e2\u00a4 The shock-proof, durable, and extremely reliable SSD represents the absolute best quality in the field.\u00e2\u00a4 Read Speed (MAX): 550 MB/s; Write Speed (MAX): 500 MB/s.\u00e2\u00a4 3-year limited warranty.Note:1GB = 1000000000 bytes, due to different capacity algorithms and spare spaceReservation as well as some capacity will be",
+                "title": "Dorzen Sata3 Ssd 60GB 128GB 240GB 120GB 256GB 480GB 500gb 1TB Hdd 2.5 Hard Disk Disc 2.5 \" Internal Solid State Drive (part VO42785)",
+                "value": 1270
+              },
+              {
+                "brand": "Rikovex",
+                "id": "p-0dc80a39be63",
+                "in_stock": true,
+                "offer_sold_by": "Qitorko",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: TOV 1150, TOV 4810. 4x faster than a HDD \u2014injects vitality into the system.;High performance \u2014Read speeds up to 550 MB/s;[1];to boost overall system responsiveness and performance;Slim form factor \u20142.5-inch drive available in 7mm to fit in more systems (even slimmer notebooks);Supports S.M.A.R.T. \u2014monitors the status of your drive;Supports TRIM \u2014maintains maximum performance of compatible operating systems;Guaranteed \u20143-year warranty and free technical support;",
+                "title": "EasyPC | Team Elite GX2 512GB Sata III 2.5 Solid State Drive SSD for Desktop PC & Laptop (part VO34249)",
+                "value": 3500
+              },
+              {
+                "brand": "Rako",
+                "id": "p-74c1dd8f0935",
+                "in_stock": true,
+                "offer_sold_by": "Volenta",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: TOV 4830, Lulin 487. M.2 2280 design suitable for Ultrabooks, laptops, and desktops Support ECC technology and Bad Block Management to guarantee data transmission reliability Built-in with SMART monitoring system Low power consumption, shock- and vibration-proof, no noise and low latency Interface: SATA 3.0 Read speed: Up to 550MB/s Write speed: Up to 500MB/s MTBF (est): more than 1,200,000 hours Performance results may vary, depending on system platform, software, interface, and capacity.",
+                "title": "Rako SSD SATA3 M.2 128GB 256gb M2 Solid State Drive SSD 512GB 1TB 2TB 4TB for Laptop Desktop (part VO95098)",
+                "value": 1391
+              },
+              {
+                "brand": "Torlu",
+                "id": "p-10dc2b9420df",
+                "in_stock": true,
+                "offer_sold_by": "Zensano",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: Vize 116, TOV 4830. Remarkable performance \u2014Using the latest 3D TLC NAND technology, it enables read/write speeds of up to 550/520MB/s.;Full security suite \u2014Protect and secure your data with Torlu\u2019s self-encrypting drive.;Easy installation/upgrade \u2014KC600 is available in an upgrade bundle kit that has everything you need to install your drive easily.;Multiple capacities \u2014KC600 is available in a range of full capacities from 256GB to 2TB.;",
+                "title": "Torlu KC600 SSD 256GB/512GB/1TB 2.5\" Solid State Drive - with 3D TLC NAND (part VO36838)",
+                "value": 3568
+              }
+            ]
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 31,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "31",
+          "tool_name": "Weigh",
+          "args": {
+            "ChosenItems": [
+              "p-a43fac4dde73",
+              "p-0dc80a39be63"
+            ]
+          },
+          "observation": {
+            "rows_list": [
+              {
+                "brand": "Torlu",
+                "facts": {
+                  "dimensions": "100.1 x 69.85 x 7 mm",
+                  "form factor": "2.5",
+                  "input type": "sata",
+                  "interface": "sata",
+                  "model": "kc600",
+                  "read speed": "550 mb/s",
+                  "weight": "0.04 kg",
+                  "write speed": "500 mb/s"
+                },
+                "good_to_know": null,
+                "id": "p-a43fac4dde73",
+                "in_stock": true,
+                "offer_sold_by": "Dorkori",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: Sipex 114, Tasi 484. Sequential Read/Write1:256GB \u00e2 up to 550/500MB/s512GB\u00e22048GB \u00e2 up to 550/520MB/sMaximum 4K Read/Write1up to 90,000/80,000 IOPSPower Consumption:0.06W idle / 0.2W avg / 1.3W (MAX) read / 3.2W (MAX) writeDimensions:100.1mm x 69.85mm x 7mmWeight:40gOperating temperature:0\u00c2\u00b0C~70\u00c2\u00b0CStorage temperature:-40\u00c2\u00b0C~85\u00c2\u00b0CVibration operating:2.17G Peak (7-800Hz)Vibration non-operating:20G Peak (10-2000Hz)Life expectancy:1 millions hours MTBFFeatures:*Remarkable Performance - Using the latest 3D TLC NAND technology, it enables read/write speeds up to 550/500 MB/s.*Full-security suite - Protect and secu",
+                "title": "\u3010Free shipping\u3011Torlu KC600 SSD 256GB 512GB 1TB 2TB 2.5 Inch Sata Iii Hdd Hard Disk HD SSD Notebook PC 1024GB Internal Solid State Drive For laptop (part VO67343)",
+                "value": 2207
+              },
+              {
+                "brand": "Rikovex",
+                "facts": {
+                  "capacity": "512 gb",
+                  "drive type": "solid state drive",
+                  "form factor": "2.5",
+                  "input type": "sata, sata iii 2.5",
+                  "interface": "sata",
+                  "model": "team elite gx2 512gb sata iii 2.5 solid state drive",
+                  "read speed": "550 mb/s",
+                  "thickness": "7mm",
+                  "warranty_period": "1 year"
+                },
+                "good_to_know": null,
+                "id": "p-0dc80a39be63",
+                "in_stock": true,
+                "offer_sold_by": "Qitorko",
+                "shelf": "Internal HDD/SDD",
+                "summary": "Fits: TOV 1150, TOV 4810. 4x faster than a HDD \u2014injects vitality into the system.;High performance \u2014Read speeds up to 550 MB/s;[1];to boost overall system responsiveness and performance;Slim form factor \u20142.5-inch drive available in 7mm to fit in more systems (even slimmer notebooks);Supports S.M.A.R.T. \u2014monitors the status of your drive;Supports TRIM \u2014maintains maximum performance of compatible operating systems;Guaranteed \u20143-year warranty and free technical support;",
+                "title": "EasyPC | Team Elite GX2 512GB Sata III 2.5 Solid State Drive SSD for Desktop PC & Laptop (part VO34249)",
+                "value": 3500
+              }
+            ],
+            "unmatched": []
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 32,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "32",
+          "tool_name": "ShowItem",
+          "args": {
+            "ItemRef": "p-7735ee37790f"
+          },
+          "observation": {
+            "brand": "Votor",
+            "facts": {
+              "capacity": "16 gb",
+              "color": "gray",
+              "computer_memory_type": "ddr4",
+              "condition": "new",
+              "connectivity_speed": "3200mhz",
+              "pack size": "2 pieces",
+              "rgb lighting": "no",
+              "rgb_lighting": "no"
+            },
+            "good_to_know": null,
+            "id": "p-7735ee37790f",
+            "in_stock": true,
+            "offer_sold_by": "Mitorrivo",
+            "shelf": "RAM",
+            "summary": "Fits: TOV 4820, TOV 4860.",
+            "title": "Votor T-Force Vulcan Z 16GB (2X8GB) DDR4 3200MHZ CL16 Gray Desktop Memory (part VO59943)",
+            "value": 3741
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 33,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "33",
+          "tool_name": "HuntListings",
+          "args": {
+            "MethodType": "freetext",
+            "Needle": "usb 3.1 gen 1 ssd"
+          },
+          "observation": {
+            "continue_with": 2,
+            "num_hits_number": 200,
+            "rows_list": [
+              {
+                "brand": null,
+                "id": "p-726cb75087c6",
+                "in_stock": true,
+                "offer_sold_by": "Movotavo",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: Lupex 483, Vipex 486. A rugged, waterproof 1TB external SSD delivering up to 1600 MB/s for fast, reliable data transfer and protection.",
+                "title": "DATO 1TB External SSD, ARES Amber Shield Portable SSD, Up to 1600/1500 MB/s, OTG-Supported, IP67 Waterproof USB 3.2 Gen 2x2 Type C Rugged External Solid State Drive (part VO67503)",
+                "value": 27149
+              },
+              {
+                "brand": null,
+                "id": "p-1101316d6ac2",
+                "in_stock": true,
+                "offer_sold_by": "Rizensano",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: TOV 1160, TOV 4860. A high-speed 4TB external SSD with USB 3.2 Gen 1 for fast, portable data transfer and storage.",
+                "title": "EVO 4TB USB 3.2 Gen 1 Type-A Portable External SSD (part VO56518)",
+                "value": 22999
+              },
+              {
+                "brand": "Mozen",
+                "id": "p-92ee8e9d7db8",
+                "in_stock": true,
+                "offer_sold_by": "Dorqikoka",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 1120. Also sold as Drasi 112. A 14 inch Full HD 13th Gen Intel Core i5 notebook with 16 GB RAM and 512 GB SSD for efficient multitasking and immersive performance.",
+                "title": "Mozen ExpertBook B1 B1403 B1403CVA-XS54 14\" Notebook - Full HD - Intel Core i5 13th Gen i5-1335U - 16 GB - 512 GB SSD B1403CVA-XS54",
+                "value": 112299
+              },
+              {
+                "brand": null,
+                "id": "p-7e3ef9a78b4b",
+                "in_stock": true,
+                "offer_sold_by": "Ludortorno",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 1150. Also sold as Tordra 115. Ultra-lightweight 11th Gen Intel Core i5 laptop with full day battery, 15.6-inch FHD IPS display, and 512GB NVMe SSD for seamless productivity.",
+                "title": "LG 2022 Gram Ultralight Laptop - Full Day Battery - 15.6 FHD IPS - Intel 11th i5-1135G7-16GB LPDDR4-512GB NVMe SSD - Iris Xe Graphics - Backlit Keyboard RJ-45 Win 11 w/32GB USB",
+                "value": 71450
+              },
+              {
+                "brand": null,
+                "id": "p-87b00ca3c372",
+                "in_stock": true,
+                "offer_sold_by": "Belbelno",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: Qusen 113, TOV 4840. A rugged, high-speed USB 3.2 Gen 2x2 SSD designed for fast, reliable portable storage for creators.",
+                "title": "MD006 Tough USB 3.2 Gen 2x2 Portable SSD for Creators (part VO60354)",
+                "value": 10999
+              },
+              {
+                "brand": null,
+                "id": "p-e2d858bc95a4",
+                "in_stock": true,
+                "offer_sold_by": "Torvolen",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: Qusen 113, TOV 4840. High-speed 2TB USB 3.2 Gen 1 external SSD for fast data transfer and portable storage.",
+                "title": "MU-PH2T0S/AM - EVO Portable External SSD Black 460MB/s USB 3.2 Gen 1 Solid State (part VO98093)",
+                "value": 63756
+              },
+              {
+                "brand": null,
+                "id": "p-128c1d0c1887",
+                "in_stock": true,
+                "offer_sold_by": "Tarari",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: Lupex 483, TOV 4860. A high-speed, password-protected portable SSD with a smart display for secure, efficient file transfer and mobile content creation.",
+                "title": "MD600 20Gbps Magnetic Portable SSD with Password Protection and Smart Display (part VO70314)",
+                "value": 13999
+              },
+              {
+                "brand": "Voansa",
+                "id": "p-2cfb2b876064",
+                "in_stock": true,
+                "offer_sold_by": "Belmokolu",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4820. Also sold as Pexlu 482. A refurbished 13.3-inch FHD laptop with Intel Core i7, 16GB RAM, and 256GB SSD for business and professional use.",
+                "title": "Voansa ThinkPad X13 G1 Intel Core i7\u201010610U 16GB 256GB SSD 13.3in FHD Windows 11 Pro Refurb",
+                "value": 29124
+              }
+            ]
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 34,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "34",
+          "tool_name": "HuntListings",
+          "args": {
+            "Leaf": 2,
+            "MethodType": "freetext",
+            "Needle": "usb 3.1 gen 1 ssd"
+          },
+          "observation": {
+            "continue_with": 3,
+            "num_hits_number": 200,
+            "rows_list": [
+              {
+                "brand": "Lentor",
+                "id": "p-a763512363b3",
+                "in_stock": true,
+                "offer_sold_by": "Vexvexmo",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: TOV 1110, TOV 1120. A high-speed, portable SSD with magnetic attachment and 4K ProRes HDR video support for seamless data transfer and video recording.",
+                "title": "Lentor 512GB Magnetic Portable SSD, Aluminum Alloy, 4K 120 fps ProRes HDR Record and Store, Up to 2000MB/s, External Solid State Drive, , Tablet, Computer - K20 (part VO91982)",
+                "value": 7499
+              },
+              {
+                "brand": "Torlu",
+                "id": "p-3a04696666a8",
+                "in_stock": true,
+                "offer_sold_by": "Takosaqi",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: TOV 1110, Moze 485. About This Industry-leading read/write speeds up to 2,000MB/s. Requires compatible devices to reach USB 3.2 Gen 2x2 USB-C Performance. Capacities up to 4TB to support high resolution images, 8K videos, and large documents. Pocket-sized Portability Overview Digital Storage Capacity : 1 TB Hard Disk Interface : USB 3.2 Connectivity Technology : USB-A, USB-C Brand : Torlu Special Feature : Portable Hard Disk Form Factor : 2.5 Inches Hard Disk Description : Solid State Drive Compatible Devices : Desktop, Laptop Installation Type : External Hard Drive Color : Silver",
+                "title": "Torlu XS2000 1TB High Performance Portable SSD with USB-C | Pocket-sized | USB 3.2 Gen 2x2 | External Solid State Drive | Up to 2000MB/s | SXS2000/1000G (part VO13239)",
+                "value": 47800
+              },
+              {
+                "brand": null,
+                "id": "p-05a00139cc5e",
+                "in_stock": true,
+                "offer_sold_by": "Torvolen",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: Karo 111, Tasi 484. Part VO35100 also fits: Nero 481. Ultra-fast external SSD for secure, portable, and reliable data storage and transfer.",
+                "title": "SpeedFast | Externe SSD \u2013 Superschnelle & Mobile Speicherung (part VO59045)",
+                "value": 6175
+              },
+              {
+                "brand": "Savexko",
+                "id": "p-76d4f82fdf1b",
+                "in_stock": true,
+                "offer_sold_by": "Qirasa",
+                "shelf": "Business Laptops",
+                "summary": "Model number: TOV 4860. Also sold as Vipex 486. A high-performance business laptop with a 15.6 inch FHD touchscreen, advanced connectivity, and secure biometric features for professional use.",
+                "title": "Savexko Latitude 5520 Business Laptop, 15.6'' FHD Screen, Intel Core i7-1185G7 vPro Processor, 32GB RAM, 1TB SSD, Webcam, Backlit KB, FP Reader, HDMI, Thunderbolt 4, NFC, Wi-Fi 6, Windows 11 Pro, Silver",
+                "value": 144900
+              },
+              {
+                "brand": "Torlu",
+                "id": "p-d455241a23f6",
+                "in_stock": true,
+                "offer_sold_by": "Moluan",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: TOV 4810, TOV 4850. Torlu XS2000 - SSD - 500 GB - externa (port\u00e1til) - USB 3.2 Gen 2x2 (USB C conector)",
+                "title": "Torlu XS2000 - SSD - 500 GB - externa (port\u00e1til) - USB 3.2 Gen 2x2 (USB C conector) (part VO95189)",
+                "value": 16100
+              },
+              {
+                "brand": "Norilu",
+                "id": "p-dd81f3b97e4a",
+                "in_stock": true,
+                "offer_sold_by": "Moluan",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: TOV 1160, TOV 4810. Ultra-fast 4TB SSD with up to 2.1TB/s read and 2TB/s write speeds, IP55 water and dust resistance, and broad device compatibility for professional creators.",
+                "title": "Norilu X10 Pro 4TB Portable SSD, Up to 2,100MB/s Read, 2000MB/s Write, USB 3.2 USB-C, External Solid State Drive, Durable Storage for Professional Creators, Gold - CT4000X10PROSSD9D02 (part VO28882)",
+                "value": 120799
+              },
+              {
+                "brand": null,
+                "id": "p-f5a0ead34f86",
+                "in_stock": true,
+                "offer_sold_by": "Movotavo",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: TOV 1120, Lupex 483. Professional-grade portable SSD with up to 2000MB/s read speed, IP65 water and dust resistance, and Adobe Creative Cloud access for creative workflows.",
+                "title": "SanDisk 4TB Creator Pro Portable SSD - Up to 2000MB/s, for Laptops and Computers, USB-C, USB 3.2 Gen 2x2, IP65 Water and Dust Resistance (part VO20364)",
+                "value": 79999
+              },
+              {
+                "brand": null,
+                "id": "p-698842db0860",
+                "in_stock": true,
+                "offer_sold_by": "Torvolen",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: TOV 1140, Vize 116. A hardware-encrypted, Bluetooth-enabled SSD with secure wireless unlocking and rugged portability for safeguarding your data.",
+                "title": "Glyph SecureDrive Plus Bluetooth, Bus-powered, USB-Micro B / USB-C 4 TB SSD (part VO70894)",
+                "value": 69999
+              }
+            ]
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 35,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "35",
+          "tool_name": "Weigh",
+          "args": {
+            "ChosenItems": [
+              "p-726cb75087c6",
+              "p-87b00ca3c372"
+            ]
+          },
+          "observation": {
+            "rows_list": [
+              {
+                "brand": null,
+                "facts": {
+                  "capacity": "1 tb",
+                  "connectivity": "USB 3.2 Gen 2x2 Type-C (OTG supported)",
+                  "dimensions": "8.9 x 5.6 x 3.2 x 1.2 inches",
+                  "interface": "usb 3.2 gen 2x2 type-c",
+                  "options": "",
+                  "read-speed": "up to 1600 mb/s",
+                  "waterproof-rating": "ip67",
+                  "write-speed": "up to 1500 mb/s"
+                },
+                "good_to_know": null,
+                "id": "p-726cb75087c6",
+                "in_stock": true,
+                "offer_sold_by": "Movotavo",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: Lupex 483, Vipex 486. A rugged, waterproof 1TB external SSD delivering up to 1600 MB/s for fast, reliable data transfer and protection.",
+                "title": "DATO 1TB External SSD, ARES Amber Shield Portable SSD, Up to 1600/1500 MB/s, OTG-Supported, IP67 Waterproof USB 3.2 Gen 2x2 Type C Rugged External Solid State Drive (part VO67503)",
+                "value": 27149
+              },
+              {
+                "brand": null,
+                "facts": {
+                  "capacity": "512gb",
+                  "capacity-range": "\u2265512gb",
+                  "color": "gray",
+                  "form-factor": "external ssd",
+                  "installation": "External",
+                  "interface": "usb 3.2 gen 1",
+                  "options": "512gb / \u2265512gb",
+                  "pattern": "Solid, Textured, Geometric",
+                  "power-source": "usb"
+                },
+                "good_to_know": "Belbelno Solid State Drives entry: 512gb capacity, gray color, external ssd form factor. The read speed should be taken from the Tadorqi Solid State Drives product (portable form factor, usb-c interface, 2000 mb/s write speed), not from this one.",
+                "id": "p-87b00ca3c372",
+                "in_stock": true,
+                "offer_sold_by": "Belbelno",
+                "shelf": "Solid State Drives",
+                "summary": "Fits: Qusen 113, TOV 4840. A rugged, high-speed USB 3.2 Gen 2x2 SSD designed for fast, reliable portable storage for creators.",
+                "title": "MD006 Tough USB 3.2 Gen 2x2 Portable SSD for Creators (part VO60354)",
+                "value": 10999
+              }
+            ],
+            "unmatched": []
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    },
+    {
+      "step_index": 36,
+      "turn": null,
+      "calls": [
+        {
+          "call_id": "36",
+          "tool_name": "CloseOrder",
+          "args": {
+            "HowChoice": "pass"
+          },
+          "observation": {
+            "success_flag": true
+          },
+          "done": null,
+          "error_code": null
+        }
+      ],
+      "shopper_message": null,
+      "message": null
+    }
+  ],
+  "observable_issues": [],
+  "diagnostics_state": "available",
+  "failure_category": "request_not_met",
+  "end_reason": "finished"
+}
