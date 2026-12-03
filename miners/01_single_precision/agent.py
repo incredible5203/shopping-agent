@@ -1875,9 +1875,99 @@ def _path(value: Any, parts: Any) -> Any:
     except (KeyError, IndexError, TypeError, ValueError):
         return None
 
-def _model() -> str:
-    provider = getenv('INFERENCE_PROVIDER', 'chutes')
-    return getenv('SANDBOX_MODEL') or ('deepseek/deepseek-v3.2' if provider == 'openrouter' else 'deepseek-ai/DeepSeek-V3.2-TEE')
+class InferenceModelPolicy:
+    """Ken-inspired roles with explicit non-thinking, bounded specialist use.
+
+    These are request contracts, not product/domain routes. No provider default
+    or omitted usage field is interpreted as proof that thinking is disabled.
+    """
+    LIGHT = 'anthropic/claude-haiku-5.5'
+    SPECIALIST = 'anthropic/claude-sonnet-5'
+    FALLBACK = 'openai/gpt-6-luna'
+    CHUTES_MODEL = 'deepseek-ai/DeepSeek-V3.2-TEE'
+    OPENROUTER_CONTROLS = {LIGHT: {'enabled': False}, SPECIALIST: {'enabled': False}, FALLBACK: {'effort': 'none'}, 'openai/gpt-6-sol': {'effort': 'none'}, 'deepseek/deepseek-v3.2': {'enabled': False}}
+    SPECIALIST_LIMIT = 2
+
+    def __init__(self):
+        self.provider = (getenv('INFERENCE_PROVIDER') or '').strip().lower() or 'openrouter'
+        self.override = (getenv('SANDBOX_MODEL') or '').strip()
+        if self.provider not in {'openrouter', 'chutes'}:
+            raise ValueError('unsupported inference provider')
+        if self.provider == 'openrouter' and self.override == self.CHUTES_MODEL:
+            self.override = 'deepseek/deepseek-v3.2'
+        supported = self.OPENROUTER_CONTROLS if self.provider == 'openrouter' else {self.CHUTES_MODEL: None}
+        if self.override and self.override not in supported:
+            raise ValueError('model override has no verified non-thinking contract for this provider')
+        self.specialist_calls = 0
+        self.reported_cost_usd = 0.0
+        self.cost_unknown_calls = 0
+        self.disabled_models: set[str] = set()
+
+    def candidates(self, purpose: str, *, finishing: bool, rescue: bool=False) -> list[str]:
+        if self.override:
+            models = [self.override]
+        elif self.provider == 'chutes':
+            models = [self.CHUTES_MODEL]
+        elif purpose in {'interpretation', 'plan_repair'} and (not finishing) and (self.specialist_calls < self.SPECIALIST_LIMIT) and (not self.cost_unknown_calls):
+            models = [self.SPECIALIST, self.LIGHT]
+        else:
+            models = [self.FALLBACK, self.LIGHT] if rescue else [self.LIGHT, self.FALLBACK]
+        return [model for model in models if model not in self.disabled_models and (model != self.SPECIALIST or (not finishing and self.specialist_calls < self.SPECIALIST_LIMIT and (not self.cost_unknown_calls)))]
+
+    def request(self, model: str, payload: dict[str, Any]) -> dict[str, Any]:
+        request = deepcopy(payload)
+        request['model'] = model
+        for key in ('reasoning', 'reasoning_effort', 'thinking', 'chat_template_kwargs', 'extra_body', 'provider', 'models', 'route', 'transforms', 'preset', 'parallel_tool_calls', 'temperature', 'top_p', 'top_k'):
+            request.pop(key, None)
+        if self.provider == 'openrouter':
+            request['reasoning'] = dict(self.OPENROUTER_CONTROLS[model])
+            if model == 'deepseek/deepseek-v3.2':
+                request['temperature'] = 0
+        else:
+            if model != self.CHUTES_MODEL:
+                raise ValueError('model has no verified Chutes non-thinking contract')
+            request['chat_template_kwargs'] = {'thinking': False}
+            request['temperature'] = 0
+        if request.get('tools'):
+            request.pop('response_format', None)
+            request['tool_choice'] = 'auto'
+        if model == self.SPECIALIST:
+            request['max_tokens'] = min(request.get('max_tokens', 2500), 2500)
+        return request
+
+    def account(self, model: str, result: Any) -> dict[str, Any]:
+        usage = result.get('usage') if isinstance(result, dict) else None
+        usage = usage if isinstance(usage, dict) else {}
+
+        def tokens(container, key):
+            value = container.get(key) if isinstance(container, dict) else None
+            return value if type(value) is int and value >= 0 else None
+        cost = usage.get('cost')
+        try:
+            cost = float(cost) if type(cost) in {int, float} and math.isfinite(cost) and (cost >= 0) else None
+        except (OverflowError, ValueError):
+            cost = None
+        if cost is None:
+            self.cost_unknown_calls += 1
+        else:
+            self.reported_cost_usd += cost
+        prompt = tokens(usage, 'prompt_tokens')
+        completion = tokens(usage, 'completion_tokens')
+        cached = tokens(usage.get('prompt_tokens_details'), 'cached_tokens')
+        reasoning_counts = [value for value in (tokens(usage.get('completion_tokens_details'), 'reasoning_tokens'), tokens(usage.get('output_tokens_details'), 'reasoning_tokens'), tokens(usage, 'reasoning_tokens')) if value is not None]
+        reasoning = max(reasoning_counts) if reasoning_counts else None
+        served = result.get('model') if isinstance(result, dict) else None
+        provider = result.get('provider') if isinstance(result, dict) else None
+        return {'served_model': served[:200] if isinstance(served, str) else None, 'served_provider': provider[:100] if isinstance(provider, str) else None, 'prompt_tokens': prompt if prompt is not None else tokens(usage, 'input_tokens'), 'completion_tokens': completion if completion is not None else tokens(usage, 'output_tokens'), 'cached_tokens': cached if cached is not None else tokens(usage, 'cache_read_input_tokens'), 'reasoning_tokens': reasoning, 'cost_usd': cost, 'reported_cost_usd': self.reported_cost_usd, 'cost_unknown_calls': self.cost_unknown_calls, 'specialist_calls': self.specialist_calls}
+
+    @staticmethod
+    def reasoning_detected(message: dict[str, Any], accounting: dict[str, Any]) -> bool:
+        if (accounting.get('reasoning_tokens') or 0) > 0:
+            return True
+        if message.get('reasoning') or message.get('reasoning_content') or message.get('reasoning_details'):
+            return True
+        content = message.get('content')
+        return isinstance(content, list) and any((isinstance(block, dict) and block.get('type') in {'thinking', 'redacted_thinking', 'reasoning'} for block in content))
 
 class PlanValidationError(ValueError):
     """A bounded, field-specific repair diagnostic without partial plan commits."""
@@ -3251,6 +3341,12 @@ def run_episode(problem_data: dict[str, Any], family: str=BUILD_FAMILY, *, telem
     policy = problem_data['environment']['policy_view']
     if policy.get('finished'):
         return []
+    try:
+        model_policy = InferenceModelPolicy()
+    except ValueError as error:
+        record_event('episode', outcome='inference_configuration_unresolved', reason=str(error))
+        return []
+    record_event('inference_policy', provider=model_policy.provider, override=model_policy.override or None, light_model=model_policy.LIGHT, specialist_model=model_policy.SPECIALIST, fallback_model=model_policy.FALLBACK, specialist_limit=model_policy.SPECIALIST_LIMIT, thinking_requested=False)
     tools = policy['tools']
     catalog = ToolCatalog(tools)
     state = LivePlan(str(policy['query']), tools, family)
@@ -3336,24 +3432,68 @@ def run_episode(problem_data: dict[str, Any], family: str=BUILD_FAMILY, *, telem
             raise PlanningFailure('required evidence exceeds the bounded model context; retain uncertainty')
         return value
 
-    def inference(payload, *, attempts=2):
+    def inference(payload, *, purpose='planner', rescue=False, attempts=2):
         nonlocal calls
         if len(json.dumps(payload, ensure_ascii=False).encode()) > 500000:
             raise PlanningFailure('required model payload exceeds the context limit')
+        models = model_policy.candidates(purpose, finishing=finishing(), rescue=rescue)
+        if not models:
+            raise PlanningFailure('no compatible non-thinking model remains')
         error = 'inference unavailable'
         for attempt in range(attempts):
+            model = models[min(attempt, len(models) - 1)]
+            if model in model_policy.disabled_models:
+                continue
+            if model == model_policy.SPECIALIST and (finishing() or model_policy.specialist_calls >= model_policy.SPECIALIST_LIMIT or model_policy.cost_unknown_calls):
+                continue
             remaining = deadline - time.monotonic()
             if calls >= 80 or remaining <= 8:
                 raise PlanningFailure('episode inference/time budget exhausted')
+            request = model_policy.request(model, payload)
             proxy.timeout = min(15 if finishing() else 45, max(0.1, remaining - 8))
             calls += 1
+            if model == model_policy.SPECIALIST:
+                model_policy.specialist_calls += 1
             started = time.monotonic()
             outcome = 'invalid_envelope'
+            result = None
+            status = None
+            accounting = None
             try:
-                result = proxy.post('/inference/chat/completions', json_data=payload)
+                verbose = getattr(proxy, 'post_verbose', None)
+                if callable(verbose):
+                    response = verbose('/inference/chat/completions', json_data=request)
+                    result = response.data
+                    transport_error = response.error
+                    status = transport_error.get('status') if isinstance(transport_error, dict) else None
+                else:
+                    result = proxy.post('/inference/chat/completions', json_data=request)
+                response_error = result.get('error') if isinstance(result, dict) else None
+                if isinstance(response_error, dict):
+                    status = response_error.get('code', status)
+                if isinstance(status, str) and status.isdigit():
+                    status = int(status)
+                if status in {400, 402, 403, 404, 422}:
+                    model_policy.disabled_models.add(model)
+                accounting = model_policy.account(model, result)
                 choices = result.get('choices') if isinstance(result, dict) else None
                 message = choices[0].get('message') if isinstance(choices, list) and choices and isinstance(choices[0], dict) else None
                 if isinstance(message, dict):
+                    if model_policy.reasoning_detected(message, accounting):
+                        model_policy.disabled_models.add(model)
+                        outcome = 'non_thinking_contract_violated'
+                        error = 'model returned reasoning despite the explicit off contract'
+                        continue
+                    if request.get('tools'):
+                        proposed = message.get('tool_calls')
+                        if not isinstance(proposed, list) or not proposed or (not isinstance(proposed[0], dict)):
+                            outcome = 'missing_tool_call'
+                            error = 'model did not choose an environment tool'
+                            continue
+                    elif not isinstance(message.get('content'), str) or not message['content'].strip():
+                        outcome = 'missing_plan_content'
+                        error = 'model returned no structured plan text'
+                        continue
                     outcome = 'success'
                     return message
                 error = 'inference returned an invalid response envelope'
@@ -3361,7 +3501,9 @@ def run_episode(problem_data: dict[str, Any], family: str=BUILD_FAMILY, *, telem
                 outcome = type(caught).__name__
                 error = 'inference transport failed: ' + type(caught).__name__
             finally:
-                record_event('inference', step=step, phase='finish' if finishing() else 'develop', purpose='planner' if payload.get('response_format') else 'actor', model=payload.get('model'), payload_bytes=len(json.dumps(payload, ensure_ascii=False).encode()), output_tokens=payload.get('max_tokens'), attempt=attempt + 1, timeout=proxy.timeout, elapsed_seconds=max(0, time.monotonic() - started), outcome=outcome)
+                if accounting is None:
+                    accounting = model_policy.account(model, result)
+                record_event('inference', step=step, phase='finish' if finishing() else 'develop', purpose='planner' if payload.get('response_format') else 'actor', model_role=purpose, model=model, thinking_requested=False, payload_bytes=len(json.dumps(request, ensure_ascii=False).encode()), output_tokens=request.get('max_tokens'), attempt=attempt + 1, timeout=proxy.timeout, elapsed_seconds=max(0, time.monotonic() - started), outcome=outcome, status=status if type(status) is int else None, **accounting)
             if attempt + 1 < attempts and deadline - time.monotonic() > 10:
                 time.sleep(min(0.25 * (attempt + 1), max(0, deadline - time.monotonic() - 9)))
         raise PlanningFailure(error)
@@ -3487,7 +3629,8 @@ def run_episode(problem_data: dict[str, Any], family: str=BUILD_FAMILY, *, telem
         for repair in range(2):
             try:
                 snapshot = context()
-                answer = inference({'model': _model(), 'messages': [{'role': 'system', 'content': _PLANNER + '\nUse the supplied family/work_order/sample target. In phase=finish, prioritize remaining required procedures and a verified finish within seconds_left; never invent infeasibility or bypass a guard. source_aliases identifies contracts supplied once. Omitted sources are not evidence of absence. work[].depends_on may be {sources:[actual source ids],candidates:[[id,sku]],requirements:boolean,cart:boolean}. Declare independent discovery explicitly with empty dependencies; use requirements:false/cart:false only when the action and its arguments do not depend on them. Actual referenced arguments still invalidate on changed evidence, including required work. Unannotated optional work remains a set of alternatives.'}, {'role': 'user', 'content': json.dumps(snapshot, ensure_ascii=False)}], 'response_format': {'type': 'json_object'}, 'temperature': 0, 'max_tokens': 2500 if finishing() else 5000})
+                purpose = 'plan_repair' if repair else 'interpretation' if any((state.sources.get(key, {}).get('role') == 'shopper' for key in pending_sources)) else 'planner'
+                answer = inference({'messages': [{'role': 'system', 'content': _PLANNER + '\nReturn only the concise JSON patch, without a reasoning transcript. Use the supplied family/work_order/sample target. In phase=finish, prioritize remaining required procedures and a verified finish within seconds_left; never invent infeasibility or bypass a guard. source_aliases identifies contracts supplied once. Omitted sources are not evidence of absence. work[].depends_on may be {sources:[actual source ids],candidates:[[id,sku]],requirements:boolean,cart:boolean}. Declare independent discovery explicitly with empty dependencies; use requirements:false/cart:false only when the action and its arguments do not depend on them. Actual referenced arguments still invalidate on changed evidence, including required work. Unannotated optional work remains a set of alternatives.'}, {'role': 'user', 'content': json.dumps(snapshot, ensure_ascii=False)}], 'response_format': {'type': 'json_object'}, 'max_tokens': 2500 if finishing() else 5000}, purpose=purpose)
                 content = answer.get('content')
                 if not isinstance(content, str):
                     raise ValueError('planner content must be JSON text')
@@ -3565,7 +3708,7 @@ def run_episode(problem_data: dict[str, Any], family: str=BUILD_FAMILY, *, telem
             try:
                 guidance = context()
                 guidance.pop('tools', None)
-                answer = inference({'model': _model(), 'messages': [{'role': 'system', 'content': _ACTOR + '\nUse the current bounded evidence view. In phase=finish, complete required process and finish with verified facts; optional exploration has lower priority. A terminal_blocked_until_refresh flag forbids a finish until the new response is compiled.'}, {'role': 'user', 'content': json.dumps(guidance, ensure_ascii=False)}], 'tools': tools, 'parallel_tool_calls': False, 'tool_choice': 'auto', 'temperature': 0, 'max_tokens': 1800 if finishing() else 2500})
+                answer = inference({'messages': [{'role': 'system', 'content': _ACTOR + '\nCall the required tool directly without a reasoning transcript. Any JSON final-answer format applies only after tool use. Use the current bounded evidence view. In phase=finish, complete required process and finish with verified facts; optional exploration has lower priority. A terminal_blocked_until_refresh flag forbids a finish until the new response is compiled.'}, {'role': 'user', 'content': json.dumps(guidance, ensure_ascii=False)}], 'tools': tools, 'tool_choice': 'auto', 'max_tokens': 1800 if finishing() else 2500}, purpose='actor', rescue=invalid > 0 or actor_failures > 0)
                 proposed = answer.get('tool_calls')
             except PlanningFailure as error:
                 note(str(error))

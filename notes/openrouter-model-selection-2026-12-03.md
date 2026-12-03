@@ -4,6 +4,12 @@ Research date: December 3, 2026. This is a recommendation, not a model change
 or a measured improvement. No paid inference, practice evaluation, submission,
 or archived-agent execution was performed.
 
+Subsequent implementation: the [Ken-inspired routing update](ken-model-routing-update.md)
+now implements role-based non-thinking requests in all three candidates.
+The recommendation and original configuration statements below describe the
+research snapshot before that update; consult the implementation note for
+current behavior and validation.
+
 ## Decision
 
 Start the next non-thinking model comparison with **Claude Haiku 5.5 as the

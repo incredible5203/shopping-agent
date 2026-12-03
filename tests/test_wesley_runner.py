@@ -99,6 +99,8 @@ class VerboseProxy(ScriptedProxy):
         self.replies = list(replies)
 
     def post_verbose(self, path, *, json_data):
+        if path == "/inference/chat/completions":
+            return SimpleNamespace(data=super().post(path, json_data=json_data), error=None)
         assert path == "/environment/call"
         self.environment_calls.append(copy.deepcopy(json_data))
         return self.replies.pop(0)

@@ -4,7 +4,7 @@ The designated development base is **`multi_optimizer.v1`**. Its exact
 original bytes are preserved in [baselines/v1/agent.py](baselines/v1/agent.py),
 selected from `4be7bf0ee261759b2513196b6f79a5c7cce5b8c1` with SHA-256 `346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9`.
 
-The current standalone submission candidate is `agent.py`: **261,659
+The current standalone submission candidate is `agent.py`: **271,145
 UTF-8 bytes**, strictly below 900,000. Status: `development_candidate`. Develop
 shared sources and rebuild; preserve the frozen base and compare changes with
 it. See the [baseline workflow](../../notes/development-baselines-ko.md).
@@ -24,10 +24,17 @@ it. See the [baseline workflow](../../notes/development-baselines-ko.md).
 - Canonical requirement/procedure fingerprints and exact approval snapshots
 - Atomic critical patches with field-specific repair diagnostics
 - Dependency-aware queues, bounded inference and identical-envelope recovery
+- Ken-inspired Haiku director, bounded non-thinking Sonnet 5 specialist and Luna recovery
+- Explicit provider-specific thinking controls and actual usage telemetry
 - Context limits and record-only latency telemetry; no measured performance claim
 
 The [implementation record](../../notes/wesley-remediation.md) documents the
 review fixes, protocol, regression results and remaining semantic limits.
+The [model-routing update](../../notes/ken-model-routing-update.md) describes
+the default OpenRouter Haiku 5.5 director, bounded Sonnet 5 specialist and
+GPT-6 Luna recovery, with explicit thinking OFF on every request. An explicit
+Chutes configuration uses its separate DeepSeek V3.2 contract; supported
+`SANDBOX_MODEL` overrides pin the model and do not waive specialist limits.
 These are experimental development candidates. No practice score, paid
 inference, live submission or automatic baseline promotion is claimed.
 

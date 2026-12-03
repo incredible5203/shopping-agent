@@ -5,6 +5,11 @@ Decision date: 2026-12-03. Reviewed implementation: `6280bf1`; review input:
 production changes not implemented by this review**. The three generated
 candidates and their frozen v1 bases remain unchanged.
 
+Subsequent update: [Ken-inspired model routing](ken-model-routing-update.md)
+changes the candidates' inference selection and explicitly disables thinking.
+It does not implement the separate semantic, coverage and optimizer repairs
+specified by this review. Frozen v1 bases remain unchanged.
+
 Reviewed inputs:
 
 - [Single precision](../miners/01_single_precision/REVIEW_Wesley_round2.md)

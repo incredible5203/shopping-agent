@@ -1,7 +1,7 @@
 # Non-thinking inference cost policy
 
 Date: 2026-12-03. This records the user's cost preference as a requirement for
-the next miner update, alongside the
+the shared runtime, alongside the
 [Wesley round-two decisions](wesley-round2-decisions.md). It is a selected
 development policy, not a measured claim that thinking is always less useful
 for every model or task.
@@ -27,20 +27,27 @@ not change the runtime or establish measured performance or savings.
 
 ## Current configuration and implementation boundary
 
-The current [runtime](../mining_runtime.py) submits `model`, `messages`,
-temperature and output limits, plus the relevant structured-output or tool
-fields. It contains no explicit thinking/reasoning enable or disable field.
-That establishes absence of an explicit opt-in, not the selected provider's
-actual default or billing behavior. This documentation change does not claim
-that the shipped candidates already force thinking off.
+The [Ken-inspired routing update](ken-model-routing-update.md) implements
+explicit provider-specific off controls in all three rebuilt candidates.
+The default OpenRouter policy uses Haiku 5.5 for ordinary planning/actions,
+Sonnet 5 for bounded shopper-reply/plan repair, and GPT-6 Luna for fallback.
+Sonnet 5.5 is excluded. Specialist attempts are capped at two per episode
+and suppressed during finishing or after unknown cost. An explicit Chutes
+selection uses its separately documented DeepSeek V3.2 TEE contract.
+
+Every request and retry receives the selected off control; rejected controls
+are never removed to retry with provider defaults. Unsupported overrides stop
+before inference. Observable returned reasoning is rejected and quarantines
+that model. Missing reasoning usage stays unknown. Offline tests verify the
+outgoing contract, not provider-side compliance or billing behavior.
 
 The local [proxy client](../../../public/oro/src/agent/proxy_client.py) sends
 raw JSON. The [inference proxy](../../../public/oro/docker/proxy/validate_model.js)
 does not currently inject a thinking control and preserves other allowed
 request fields. An SDK-style `extra_body` object is not automatically
-flattened here; use the actual wire contract when implementing the setting.
+flattened here; the runtime writes the actual wire contract directly.
 
-During the next shared-code update:
+Acceptance requirements for this and subsequent shared-code updates:
 
 1. Verify the actual selected provider/model and the local proxy's accepted
    and forwarded controls. Use the supported non-thinking setting or a
@@ -61,7 +68,7 @@ During the next shared-code update:
    Rebuild all three bundles and retain the existing source-size and
    frozen-baseline checks.
 
-No inference, provider experiment, paid evaluation or live submission was
-performed to record this policy. Performance, latency and monetary savings
-have not been measured by this change. Existing historical review/evidence
-records and generated candidates remain unchanged.
+No paid inference, provider experiment, practice evaluation or live submission
+was performed for the routing update. Performance, latency and monetary savings
+remain unmeasured. Historical winner sources and frozen v1 baselines are
+unchanged; current candidates were rebuilt and remain development candidates.

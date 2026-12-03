@@ -16,7 +16,7 @@ FAMILIES = {
 }
 
 FEATURE_SOURCES = [{"version": "06b04862-d027-72e3-8000-e940138627b3", "name": "child", "path": "winners/research/raw-leaders/06b04862-d027-72e3-8000-e940138627b3/agent.py", "sha256": "b4261eed9381afbdbf7db3f58e88300ebbea701e5bd0e53c9dd1e670c1d5e74c", "review": "winners/notes/child-hidden-needs-ko.md", "adoption": "Independent observed-field question ledger, one-property questions and item fairness. No learned winner coefficients or claim of established hidden-needs superiority."}]
-COMMON_ENHANCEMENTS = ['Observed-field clarification with per-property answer provenance', 'Current item, SKU, quantity and payable-cost eligibility', 'Persistent revisions, explicit field binding and semantic uncertainty', 'Positive product-kind membership and discovered inventory coverage', 'Separate hard-exclusion and optimality evidence', 'Objective-specific dominance, final-total and bounded joint search', 'Canonical requirement/procedure fingerprints and exact approval snapshots', 'Atomic critical patches with field-specific repair diagnostics', 'Dependency-aware queues, bounded inference and identical-envelope recovery', 'Context limits and record-only latency telemetry; no measured performance claim']
+COMMON_ENHANCEMENTS = ['Observed-field clarification with per-property answer provenance', 'Current item, SKU, quantity and payable-cost eligibility', 'Persistent revisions, explicit field binding and semantic uncertainty', 'Positive product-kind membership and discovered inventory coverage', 'Separate hard-exclusion and optimality evidence', 'Objective-specific dominance, final-total and bounded joint search', 'Canonical requirement/procedure fingerprints and exact approval snapshots', 'Atomic critical patches with field-specific repair diagnostics', 'Dependency-aware queues, bounded inference and identical-envelope recovery', 'Ken-inspired Haiku director, bounded non-thinking Sonnet 5 specialist and Luna recovery', 'Explicit provider-specific thinking controls and actual usage telemetry', 'Context limits and record-only latency telemetry; no measured performance claim']
 
 
 def preflight_source(source: bytes, limit: int = MAX_SOURCE_BYTES) -> dict:
@@ -116,6 +116,11 @@ it. See the [baseline workflow](../../notes/development-baselines-ko.md).
 
 The [implementation record](../../notes/wesley-remediation.md) documents the
 review fixes, protocol, regression results and remaining semantic limits.
+The [model-routing update](../../notes/ken-model-routing-update.md) describes
+the default OpenRouter Haiku 5.5 director, bounded Sonnet 5 specialist and
+GPT-6 Luna recovery, with explicit thinking OFF on every request. An explicit
+Chutes configuration uses its separate DeepSeek V3.2 contract; supported
+`SANDBOX_MODEL` overrides pin the model and do not waive specialist limits.
 These are experimental development candidates. No practice score, paid
 inference, live submission or automatic baseline promotion is claimed.
 
