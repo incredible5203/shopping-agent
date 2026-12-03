@@ -1,0 +1,477 @@
+{
+  "scope": "Static review of selected available winner/raw-leader source in the December 3, 2026 local archive. No network refresh, archived import/execution, inference or model availability verification. Latest means latest observed local available source, not a complete account history.",
+  "method": "Read source and metadata, inspect actual model selection chains and HTTP payloads. Function names, generic prose, price tables and unselected constants are not treated as actual inference calls. Omitted thinking fields remain unspecified.",
+  "ken": "Excluded: audited separately by another agent.",
+  "records": [
+    {
+      "name": "REIGN",
+      "version_number": 2,
+      "agent_version_id": "06b105ae-7172-74b7-8000-55560959112a",
+      "source_path": "private/oro/winners/agents/06b105ae-7172-74b7-8000-55560959112a/agent.py",
+      "source_sha256": "83e6908e9bf4b25032b8486d5f79ea58e90014dbf43e6f256b3a6c76d3319a30",
+      "submitted_at": "2026-12-02T17:52:39.432674",
+      "model_ids": [
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-sonnet-5.5",
+        "openai/gpt-6-luna"
+      ],
+      "selection": "Main tool director: Haiku then Luna. Brief extraction starts with Haiku, with Sonnet checking/escalation. Requirement, answers and eligibility checks use Sonnet/Haiku or Haiku/Sonnet by role. Heavy Sonnet is replaced by Haiku above the soft cost threshold or after heavy-model 402.",
+      "thinking_request": "Conditional reasoning={effort:low} for tool-bearing calls after 90 elapsed seconds while supported. Initially omitted; on 400/422 it retries without effort and disables that option. No explicit enabled:false or thinking:false.",
+      "provider_and_overrides": "ProxyClient /inference/chat/completions, OpenRouter-style model IDs. No INFERENCE_PROVIDER/SANDBOX_MODEL selection in this file. Actual backing-provider routing is not established by this static source.",
+      "evidence": [
+        {
+          "start_line": 9,
+          "end_line": 11,
+          "source": "THORN_LIGHT = \"anthropic/claude-haiku-5.5\"\nBIRCH_HEAVY = \"anthropic/claude-sonnet-5.5\"\nINDIGO_SPARE = \"openai/gpt-6-luna\""
+        },
+        {
+          "start_line": 110,
+          "end_line": 110,
+          "source": "DELTA_CLOCK_EFFORT_LOW = 90"
+        },
+        {
+          "start_line": 1697,
+          "end_line": 1708,
+          "source": "    def w30_models(self, thorn_models):\n        try:\n            if not (getattr(self, \"w30_no_heavy\", False) or self.lumen_spend > AMBER_SOFT):\n                return thorn_models\n            if BIRCH_HEAVY not in thorn_models:\n                return thorn_models\n            w30_out = []\n            for w30_m in thorn_models:\n                w30_m = THORN_LIGHT if w30_m == BIRCH_HEAVY else w30_m\n                if w30_m not in w30_out:\n                    w30_out.append(w30_m)\n            return w30_out"
+        },
+        {
+          "start_line": 1744,
+          "end_line": 1750,
+          "source": "            if umber_status == 402 and raven_model == BIRCH_HEAVY:\n                self.w30_no_heavy = True\n                self.raven_trace.append({\"kind\": \"w30_no_heavy\"})\n                w30_rest = [w30_m for w30_m in self.w30_models(thorn_models[w30_i:]) if w30_m != BIRCH_HEAVY]\n                if not w30_rest and THORN_LIGHT not in thorn_models[:w30_i]:\n                    w30_rest = [THORN_LIGHT]\n                thorn_models = thorn_models[:w30_i] + w30_rest"
+        },
+        {
+          "start_line": 1757,
+          "end_line": 1782,
+          "source": "    def delta_call_one(self, raven_model, willow_messages, thorn_cap, amber_tools):\n        ember_msgs = willow_messages\n        if raven_model.startswith(\"anthropic/\") and len(willow_messages) >= 2:\n            ember_msgs = [dict(cedar_m) for cedar_m in willow_messages]\n            for onyx_i in sorted({0, len(ember_msgs) - 1}):\n                indigo_c = ember_msgs[onyx_i].get(\"content\")\n                if isinstance(indigo_c, str) and indigo_c:\n                    ember_msgs[onyx_i][\"content\"] = [{\"type\": \"text\", \"text\": indigo_c, \"cache_control\": {\"type\": \"ephemeral\"}}]\n        zephyr_body = {\"model\": raven_model, \"messages\": ember_msgs, \"max_tokens\": thorn_cap, \"temperature\": 0}\n        lumen_effort = bool(amber_tools) and self.fjord_ok_effort and self.vale_clock() >= DELTA_CLOCK_EFFORT_LOW\n        if amber_tools:\n            zephyr_body[\"tools\"] = amber_tools\n            zephyr_body[\"tool_choice\"] = \"auto\"\n        if lumen_effort:\n            zephyr_body[\"reasoning\"] = {\"effort\": \"low\"}\n        fjord_res = self.vigil_client().post_verbose(\"/inference/chat/completions\", zephyr_body)\n        data = fjord_res.data\n        grove_ok = isinstance(data, dict) and bool(data.get(\"choices\"))\n        if lumen_effort and not grove_ok:\n            lumen_st = (fjord_res.error or {}).get(\"status\")\n            if isinstance(data, dict) and isinstance(data.get(\"error\"), dict):\n                lumen_st = birch_of_count(data[\"error\"].get(\"code\"))\n            if lumen_st == 400 or lumen_st == 422:\n                self.fjord_ok_effort = False\n                self.raven_trace.append({\"kind\": \"effort_refused\", \"model\": raven_model, \"status\": lumen_st})\n                return self.delta_call_one(raven_model, willow_messages, thorn_cap, amber_tools)"
+        },
+        {
+          "start_line": 1943,
+          "end_line": 1955,
+          "source": "        pebble_b = self.juniper_ask_json(amber_prompt, [THORN_LIGHT], 4000) or {}\n        if not self.willow_credit_no:\n            if not pebble_b.get(\"items\") or not isinstance(pebble_b.get(\"roles\"), dict) or not pebble_b[\"roles\"].get(\"buy\"):\n                amber_b2 = self.juniper_ask_json(amber_prompt, [BIRCH_HEAVY, THORN_LIGHT], 2500)\n                if amber_b2:\n                    pebble_b = amber_b2\n            elif self.thorn_shelf_shared(pebble_b):\n                amber_b2 = self.juniper_ask_json(amber_prompt, [BIRCH_HEAVY], 2500)\n                if self.fjord_complete(amber_b2):\n                    pebble_b = amber_b2\n        while not pebble_b and not self.willow_credit_no and self.umber_calls < THORN_CAP_CALL and self.vale_clock() < KESTREL_DEADLINE_BRIEF:\n            time.sleep(ONYX_PAUSE_OUTAGE)\n            pebble_b = self.juniper_ask_json(amber_prompt, [THORN_LIGHT, BIRCH_HEAVY], 2500) or {}"
+        },
+        {
+          "start_line": 5339,
+          "end_line": 5339,
+          "source": "        return self.juniper_ask_json(\"\\n\".join(cedar_lines), thorn_models, 2500) or {}"
+        },
+        {
+          "start_line": 7339,
+          "end_line": 7339,
+          "source": "            juniper_msg = self.onyx_think(self.fjord_convo, [THORN_LIGHT, INDIGO_SPARE], GROVE_CAP_DIRECTOR, self.quill_offered())"
+        },
+        {
+          "start_line": 11739,
+          "end_line": 11748,
+          "source": "    def delta_call_one(self, vigil_model, vigil_messages, vigil_cap, vigil_tools):\n        vigil_msg, vigil_status = super().delta_call_one(vigil_model, vigil_messages, vigil_cap, vigil_tools)\n        if vigil_msg is not None:\n            self.vigil_memo()[\"answered\"] = time.monotonic()\n        return vigil_msg, vigil_status\n\n    def lumen_once_think(self, vigil_messages, vigil_models, vigil_cap, vigil_tools=None):\n        if self.vigil_over():\n            return None\n        return super().lumen_once_think(vigil_messages, vigil_models, vigil_cap, vigil_tools)"
+        },
+        {
+          "start_line": 13369,
+          "end_line": 13379,
+          "source": "class MapleEpisode(GoneView, ReadOn, FloorSweep, KnowCap, HuntFresh, WhoseLine, MuteBrief, PeekLine, WareCart, DeemCount, TidyOld, StaleCart, VoidCart, TwiceBar, TellFirst, VigilKey, HeedNotice, TellMet, SABLE_H7, FJORD_G6B, EMBER_G6A, GROVE_G5B, ZEPHYR_G5A, KESTREL_G4B, JUNIPER_G4A, SABLE_G3B, JUNIPER_G3A, BIRCH_E1, WILLOW_E2, UMBER_E3, YARROW_E4, ONYX_E5, WILLOW_E6, SABLE_E7, RAVEN_E8, KESTREL_E9):\n    pass\n\n\ndef agent_main(umber_data_problem):\n    try:\n        kestrel_ep = MapleEpisode(umber_data_problem)\n    except Exception as fjord_e:\n        return [{\"kind\": \"crash\", \"error\": (type(fjord_e).__name__ + \": \" + str(fjord_e))[:400]}]\n    try:\n        kestrel_ep.nectar_run()"
+        }
+      ],
+      "notes": [
+        "Latest REIGN source available in this local snapshot and current incumbent snapshot on December 3, 2026. Other undeclared account versions are outside this conclusion.",
+        "The final MapleEpisode includes VigilKey; its inference overrides delegate to the underlying implementation, preserving the cited payload."
+      ]
+    },
+    {
+      "name": "child",
+      "version_number": 4,
+      "agent_version_id": "06b04862-d027-72e3-8000-e940138627b3",
+      "source_path": "private/oro/winners/research/raw-leaders/06b04862-d027-72e3-8000-e940138627b3/agent.py",
+      "source_sha256": "b4261eed9381afbdbf7db3f58e88300ebbea701e5bd0e53c9dd1e670c1d5e74c",
+      "submitted_at": "2026-11-23T18:30:05.306940",
+      "model_ids": [
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-sonnet-5.5",
+        "openai/gpt-6-luna"
+      ],
+      "selection": "Main tool director: Haiku then Luna. Initial brief uses Haiku with Sonnet/Haiku recheck; contextual checker prefers Sonnet below $0.035 local cost and Haiku otherwise. Other specialist decisions specify their own Haiku/Sonnet order.",
+      "thinking_request": "No explicit reasoning or thinking request field in the actual call_model payload. The function name think and prompt claim thinking costs nothing do not prove an enabled mode or zero token cost.",
+      "provider_and_overrides": "ProxyClient with OpenRouter-style IDs. No source-level INFERENCE_PROVIDER or SANDBOX_MODEL switch.",
+      "evidence": [
+        {
+          "start_line": 12,
+          "end_line": 14,
+          "source": "LIGHT = \"anthropic/claude-haiku-5.5\"\nHEAVY = \"anthropic/claude-sonnet-5.5\"\nSPARE = \"openai/gpt-6-luna\""
+        },
+        {
+          "start_line": 848,
+          "end_line": 849,
+          "source": "    def checker(self) -> list[str]:\n        return [HEAVY, LIGHT] if self.cost < SPEND_LIGHT else [LIGHT, HEAVY]"
+        },
+        {
+          "start_line": 953,
+          "end_line": 971,
+          "source": "    def call_model(self, model: str, messages: list[dict[str, Any]], max_tokens: int, tools: list[dict[str, Any]] | None,\n                   resent: bool = False) -> tuple[dict[str, Any] | None, Any]:\n        sent = messages\n        if model.startswith(\"anthropic/\") and len(messages) > 1:\n            sent = [dict(m) for m in messages]\n            marks = [0] + ([len(sent) - 1] if len(sent) > 1 else [])\n            for index in marks:\n                content = sent[index].get(\"content\")\n                if isinstance(content, str) and content:\n                    sent[index][\"content\"] = [{\"type\": \"text\", \"text\": content, \"cache_control\": {\"type\": \"ephemeral\"}}]\n        body: dict[str, Any] = {\"model\": model, \"messages\": sent, \"max_tokens\": max_tokens, \"temperature\": 0}\n        if tools:\n            body[\"tools\"] = tools\n            body[\"tool_choice\"] = \"auto\"\n        try:\n            _llm.timeout = max(8.0, min(50.0, self.time_left() - LAST_CALL + 15.0))\n        except Exception:\n            pass\n        result = _llm.post_verbose(\"/inference/chat/completions\", body)"
+        },
+        {
+          "start_line": 1058,
+          "end_line": 1060,
+          "source": "        brief = self.ask_json(prompt, [LIGHT], 4000) or {}\n        if not self.no_credit and (not _items(brief.get(\"items\")) or not isinstance(brief.get(\"roles\"), dict) or not brief[\"roles\"].get(\"buy\")):\n            brief = self.ask_json(prompt, [HEAVY, LIGHT], 2500) or brief"
+        },
+        {
+          "start_line": 3492,
+          "end_line": 3495,
+          "source": "    def hear(self, sent: list[tuple[int, str, str]], models: tuple[str, ...] = (HEAVY, LIGHT)) -> dict[str, Any]:\n        prompt = HEAR + \"\\n\\nITEMS:\\n\" + \"\\n\".join(f\"item {n}: {it.name}\" for n, it in enumerate(self.items, 1))\n        prompt += \"\\n\\nQUESTIONS AND ANSWERS:\\n\" + \"\\n\".join(f\"{i}. ({f'about item {n}' if n else 'about the items it names'}) Q: {q}\\nA: {a}\" for i, (n, q, a) in enumerate(sent, 1))\n        return self.ask_json(prompt, list(models), 1500) or {}"
+        },
+        {
+          "start_line": 5291,
+          "end_line": 5299,
+          "source": "               and self.time_left() > CLOSING):\n            if self.ready_to_ask():\n                summary = self.interview()\n                if summary:\n                    self.chat.append({\"role\": \"user\", \"content\": summary + \"\\n\" + self.status()})\n                continue\n            self.trim()\n            self.loop_calls += 1\n            message = self.think(self.chat, [LIGHT, SPARE], 3000, self.offered())"
+        }
+      ],
+      "notes": [
+        "Latest child source found in the local archive: v4. Public collection-index is also scoped to this v4."
+      ]
+    },
+    {
+      "name": "Destroyer",
+      "version_number": 1,
+      "agent_version_id": "06abd4ae-ccb0-7c12-8000-e2827802cc51",
+      "source_path": "private/oro/winners/research/raw-leaders/06abd4ae-ccb0-7c12-8000-e2827802cc51/agent.py",
+      "source_sha256": "0b6acea9898912da9d7a3b71123085ea799dde789c10e779a7bc3dce0fec68ca",
+      "submitted_at": "2026-09-30T17:46:21.897260",
+      "model_ids": [
+        "z-ai/glm-5.2",
+        "moonshotai/kimi-k2.6",
+        "zai-org/GLM-5.2-TEE",
+        "moonshotai/Kimi-K2.6-TEE"
+      ],
+      "selection": "All three decision seats iterate GLM-5.2 first and Kimi-K2.6 fallback in the selected provider roster.",
+      "thinking_request": "Explicit off: OpenRouter reasoning={enabled:false}; Chutes chat_template_kwargs={thinking:false,enable_thinking:false}. These are source request fields, not observed provider acceptance.",
+      "provider_and_overrides": "INFERENCE_PROVIDER exact chutes chooses Chutes; default and other values choose OpenRouter. No SANDBOX_MODEL override in this source.",
+      "evidence": [
+        {
+          "start_line": 34,
+          "end_line": 35,
+          "source": "MODELS = {\"openrouter\": (\"z-ai/glm-5.2\", \"moonshotai/kimi-k2.6\"),\n          \"chutes\": (\"zai-org/GLM-5.2-TEE\", \"moonshotai/Kimi-K2.6-TEE\")}"
+        },
+        {
+          "start_line": 303,
+          "end_line": 332,
+          "source": "    def __init__(self, clock: Clock) -> None:\n        self.clock = clock\n        self.provider = \"chutes\" if getenv(\"INFERENCE_PROVIDER\", \"openrouter\") == \"chutes\" else \"openrouter\"\n        self.spent = 0.0\n        self.calls = 0\n\n    def ask(self, seat: str, system: str, user: str, tool: Dict[str, Any]) -> Optional[Dict[str, Any]]:\n        for model in MODELS[self.provider]:\n            wait = min(SEAT_WAIT[seat], self.clock.left() - 25)\n            if wait < 8 or self.spent >= HARD_DOLLARS:\n                return None\n            answer = self.once(model, seat, system, user, tool, wait)\n            if answer is not None:\n                return fit(answer, tool[\"function\"][\"parameters\"])\n        return None\n\n    def once(self, model: str, seat: str, system: str, user: str, tool: Dict[str, Any], wait: float) -> Optional[Dict[str, Any]]:\n        name = tool[\"function\"][\"name\"]\n        body: Dict[str, Any] = {\n            \"model\": model, \"temperature\": 0, \"max_tokens\": SEAT_TOKENS[seat],\n            \"messages\": [{\"role\": \"system\", \"content\": system}, {\"role\": \"user\", \"content\": user}],\n            \"tools\": [tool], \"tool_choice\": {\"type\": \"function\", \"function\": {\"name\": name}}}\n        if self.provider == \"openrouter\":\n            body[\"reasoning\"] = {\"enabled\": False}\n        else:\n            body[\"chat_template_kwargs\"] = {\"thinking\": False, \"enable_thinking\": False}\n        client = ProxyClient(timeout=max(5, int(wait)), max_retries=1)\n        data, error = self.post(client, body)\n        if data is None and error.get(\"status\") in (400, 422) and \"tool_choice\" in str(error.get(\"body\") or \"\"):\n            body[\"tool_choice\"] = \"required\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "C.RONALDO",
+      "version_number": 1,
+      "agent_version_id": "06ab8109-0710-7746-8000-ecd14be745d1",
+      "source_path": "private/oro/winners/agents/06ab8109-0710-7746-8000-ecd14be745d1/agent.py",
+      "source_sha256": "652da085b9bb94eb1d8c875412ca59b9b208c07e44db3d93f598c61952b2a985",
+      "submitted_at": "2026-09-26T18:36:07.717511",
+      "model_ids": [
+        "z-ai/glm-5.2",
+        "moonshotai/kimi-k2.6",
+        "zai-org/GLM-5.2-TEE",
+        "moonshotai/Kimi-K2.6-TEE"
+      ],
+      "selection": "All decision seats use GLM, GLM, Kimi; the repeated GLM is a repeat/hedged attempt before Kimi fallback, not a second model identity.",
+      "thinking_request": "Explicit off: OpenRouter reasoning={enabled:false}; Chutes chat_template_kwargs={thinking:false,enable_thinking:false}.",
+      "provider_and_overrides": "INFERENCE_PROVIDER defaults OpenRouter; exact chutes selects corresponding native IDs. No SANDBOX_MODEL override.",
+      "evidence": [
+        {
+          "start_line": 18,
+          "end_line": 24,
+          "source": "GLM = (\"z-ai/glm-5.2\", \"zai-org/GLM-5.2-TEE\")\nKIMI = (\"moonshotai/kimi-k2.6\", \"moonshotai/Kimi-K2.6-TEE\")\nMODELS = (GLM, GLM, KIMI)\nSEATS = {seat: MODELS for seat in (BRIEF, SHORTLIST, EXTRACT, JUDGE, PICK, CLAIMS, RESOLVE, SPLIT)}\nOUTPUT_TOKENS = {BRIEF: 1536, SHORTLIST: 768, EXTRACT: 3584, JUDGE: 2560, PICK: 384, CLAIMS: 640, RESOLVE: 640, SPLIT: 256}\nWAIT_SECONDS = {BRIEF: 35, SHORTLIST: 45, EXTRACT: 50, JUDGE: 48, PICK: 20, CLAIMS: 20, RESOLVE: 25, SPLIT: 15}\nTEMPERATURES = {BRIEF: 0.0, SHORTLIST: 0.1, EXTRACT: 0.0, JUDGE: 0.1, PICK: 0.1, CLAIMS: 0.0, RESOLVE: 0.1, SPLIT: 0.0}"
+        },
+        {
+          "start_line": 331,
+          "end_line": 340,
+          "source": "def _openrouter() -> bool:\n    return getenv(\"INFERENCE_PROVIDER\", \"openrouter\") != \"chutes\"\n\n\ndef _native(model: Tuple[str, str]) -> str:\n    return model[0] if _openrouter() else model[1]\n\n\ndef reasoning_off() -> Dict[str, Any]:\n    return {\"reasoning\": {\"enabled\": False}} if _openrouter() else {\"chat_template_kwargs\": {\"thinking\": False, \"enable_thinking\": False}}"
+        },
+        {
+          "start_line": 656,
+          "end_line": 664,
+          "source": "    def attempt(self, model: Tuple[str, str], messages: List[Dict[str, Any]], tool: Dict[str, Any], seat: str, wait: float, bound: bool = False) -> Optional[Dict[str, Any]]:\n        name = tool[\"function\"][\"name\"]\n        body = {\"model\": _native(model), \"messages\": messages, \"tools\": [tool], \"tool_choice\": {\"type\": \"function\", \"function\": {\"name\": name}},\n                \"temperature\": TEMPERATURES[seat], \"max_tokens\": OUTPUT_TOKENS[seat], **reasoning_off()}\n        client = ProxyClient(timeout=max(3, int(wait) + 1 if bound else int(max(wait, CLIENT_SECONDS))), max_retries=1)\n        try:\n            reply, error = _post(\"/inference/chat/completions\", body, client)\n            if reply is None and error.get(\"status\") in (400, 422) and \"tool_choice\" in str(error.get(\"body\") or \"\"):\n                reply, error = _post(\"/inference/chat/completions\", dict(body, tool_choice=\"required\"), client)"
+        },
+        {
+          "start_line": 671,
+          "end_line": 685,
+          "source": "    def ask(self, seat: str, messages: List[Dict[str, Any]], tool: Dict[str, Any], deadline: Optional[float] = None, inline: bool = False) -> Optional[Dict[str, Any]]:\n        chain = list(SEATS[seat])\n        limit = deadline if deadline is not None else TIME_LIMIT_SECONDS - 10\n        while chain:\n            left = limit - self.clock.elapsed()\n            if left < 5:\n                return None\n            wait = min(WAIT_SECONDS[seat], left - 2)\n            first = chain.pop(0)\n            if inline:\n                answer = self.attempt(first, messages, tool, seat, wait, bound=True)\n                if answer is not None:\n                    return answer\n                continue\n            partner = chain[0] if chain else None"
+        },
+        {
+          "start_line": 721,
+          "end_line": 729,
+          "source": "            begun, answers, until = monotonic(), 0, wait\n            while answers < started:\n                now = monotonic() - begun\n                if partner is not None and started == 1 and now >= wait * HEDGE_AT:\n                    spare = min(wait, limit - self.clock.elapsed() - 2)\n                    if spare > 3 and launch(partner, spare):\n                        started = 2\n                        until = now + spare\n                    partner = None"
+        }
+      ],
+      "notes": [
+        "This v1, not the later v2, is the historical research donor selected in miners/registry.json for single_precision."
+      ]
+    },
+    {
+      "name": "C.RONALDO",
+      "version_number": 2,
+      "agent_version_id": "06ad65a9-c635-737a-8000-816eb4d27e9b",
+      "source_path": "private/oro/winners/research/raw-leaders/06ad65a9-c635-737a-8000-816eb4d27e9b/agent.py",
+      "source_sha256": "4e5ca58b5b0c050146c451828c28d418a4e44bf1862a29df6f9fedc9aaa244b0",
+      "submitted_at": "2026-10-19T18:00:00.218299",
+      "model_ids": [
+        "z-ai/glm-5.2",
+        "openai/gpt-6-luna",
+        "z-ai/glm-5.3-flash",
+        "z-ai/glm-5.3",
+        "qwen/qwen3.8-27b"
+      ],
+      "selection": "Planning, messages, searches, questions and units use GLM5.2, GLM5.2, Luna. Judge/names/rank/store-words seats use GLM5.3-flash, flash, GLM5.2. Final decide uses GLM5.3, GLM5.3, flash. Multi-writer pool is GLM5.2 temperature0-or0.3, GLM5.2 temperature0.7, Qwen3.8-27b. Voters use GLM5.2.",
+      "thinking_request": "GLM5.3-flash normal seats and GLM5.3 final seat explicitly request effort low. Final fallback GLM5.3-flash requests effort high. Base GLM5.2, Luna and Qwen calls default enabled:false. write() starts enabled:false but engine.settings can override it; current writers have no reasoning override.",
+      "provider_and_overrides": "OpenRouter-style model IDs via ProxyClient. No INFERENCE_PROVIDER/SANDBOX_MODEL selection in this source.",
+      "evidence": [
+        {
+          "start_line": 131,
+          "end_line": 142,
+          "source": "GLM = Engine(\"z-ai/glm-5.2\", {\"temperature\": 0})\nGLM_HOT = Engine(\"z-ai/glm-5.2\", {\"temperature\": 0.7})\nGLM_MID = Engine(\"z-ai/glm-5.2\", {\"temperature\": 0.3})\nLUNA = Engine(\"openai/gpt-6-luna\", {})\nGLM_FLASH = Engine(\"z-ai/glm-5.3-flash\", {\"temperature\": 0, \"reasoning\": {\"effort\": \"low\"}})\nGLM_DEEP = Engine(\"z-ai/glm-5.3-flash\", {\"temperature\": 0, \"reasoning\": {\"effort\": \"high\"}})\nGLM_CHECK = Engine(\"z-ai/glm-5.3\", {\"temperature\": 0, \"reasoning\": {\"effort\": \"low\"}})\nQWEN = Engine(\"qwen/qwen3.8-27b\", {\"temperature\": 0.7, \"top_p\": 0.8, \"top_k\": 20, \"min_p\": 0, \"presence_penalty\": 1.5, \"repetition_penalty\": 1.0,\n                                   \"tool_choice\": \"required\"})\nWRITERS = (GLM, GLM_HOT, QWEN)\nFIRST_WRITERS = (GLM, GLM_MID)\nVOTERS = (GLM, GLM)"
+        },
+        {
+          "start_line": 514,
+          "end_line": 543,
+          "source": "    def ask(self, seat: ModelSeat, text: str, second: bool = False) -> Optional[Dict[str, Any]]:\n        for engine in seat.engines[1:] if second else seat.engines:\n            if self.out_of_time() or TALK_STOP - self.clock.now() < 8:\n                return None\n            parsed = self.ask_engine(engine, seat, text)\n            if parsed is not None:\n                return parsed\n            if self.rate_refused:\n                return None\n        return None\n\n    def stick(self, body: Dict[str, Any]) -> None:\n        key = str(self.session.binding.get(\"session_id\") or \"\")\n        if key:\n            body[\"session_id\"] = key\n\n    def ask_engine(self, engine: Engine, seat: ModelSeat, text: str) -> Optional[Dict[str, Any]]:\n        self.rate_refused = False\n        if self.out_of_time() or TALK_STOP - self.clock.now() < 8:\n            return None\n        body = {\"model\": engine.model, \"max_tokens\": seat.max_tokens, \"messages\": self.messages(seat, text),\n                \"tools\": [seat.tool()], \"tool_choice\": {\"type\": \"function\", \"function\": {\"name\": seat.name}}}\n        body.update(engine.settings)\n        body.setdefault(\"reasoning\", {\"enabled\": False})\n        self.stick(body)\n        reply, _, self.rate_refused = self.reply_to(ModelDesk.client, body, 45.0)\n        if not isinstance(reply, dict):\n            return None\n        parsed = self.answer_in(reply, seat.name)\n        return parsed"
+        },
+        {
+          "start_line": 567,
+          "end_line": 578,
+          "source": "    def ask_agreed(self, seat: ModelSeat, text: str, key: Callable[[Dict[str, Any]], Any],\n                   merge: Optional[Callable[[List[Dict[str, Any]]], Optional[Dict[str, Any]]]] = None) -> Optional[Dict[str, Any]]:\n        first = self.ask(seat, text)\n        if first is None or not VOTERS or self.clock.now() > VOTE_STOP:\n            return first\n        readings = [first]\n        marks = [key(first)]\n        for voter in VOTERS:\n            if self.clock.now() > VOTE_STOP or not self.can_think():\n                break\n            try:\n                more = self.ask_engine(voter, seat, text)"
+        },
+        {
+          "start_line": 606,
+          "end_line": 608,
+          "source": "    def ask_all(self, seat: ModelSeat, text: str) -> List[Dict[str, Any]]:\n        writers = [FIRST_WRITERS[self.rounds % len(FIRST_WRITERS)]] + self.writers[1:]\n        self.rounds += 1"
+        },
+        {
+          "start_line": 644,
+          "end_line": 649,
+          "source": "    def write(self, engine: Engine, client: ProxyClient, seat: ModelSeat, text: str) -> Optional[Dict[str, Any]]:\n        if self.out_of_time() or TALK_STOP - self.clock.now() < 8:\n            return None\n        body = {\"max_tokens\": seat.max_tokens, \"messages\": self.messages(seat, text), \"tools\": [seat.tool()],\n                \"tool_choice\": {\"type\": \"function\", \"function\": {\"name\": seat.name}}, \"reasoning\": {\"enabled\": False},\n                \"model\": engine.model, **engine.settings}"
+        },
+        {
+          "start_line": 1138,
+          "end_line": 1138,
+          "source": "SEAT_ORDER = ModelSeat('plan', \"The shopper's request, written down for shopping.\", BRIEF_ORDER, ORDER_FIELDS, 2048, (GLM, GLM, LUNA))"
+        },
+        {
+          "start_line": 1208,
+          "end_line": 1208,
+          "source": "SEAT_MESSAGE = ModelSeat('hear', \"What the shopper's new line changes.\", BRIEF_MESSAGE, MESSAGE_FIELDS, 2048, (GLM, GLM, LUNA))"
+        },
+        {
+          "start_line": 1703,
+          "end_line": 1703,
+          "source": "        other = self.desk.listed_fields(self.desk.ask_engine(LUNA, SEAT_MESSAGE, said))"
+        },
+        {
+          "start_line": 2975,
+          "end_line": 2975,
+          "source": "SEAT_QUESTIONS = ModelSeat('ask_about', 'The properties of the item worth asking the shopper about.', BRIEF_QUESTIONS, QUESTIONS_FIELDS, 2048, (GLM, GLM, LUNA))"
+        },
+        {
+          "start_line": 3710,
+          "end_line": 3710,
+          "source": "SEAT_UNITS = ModelSeat('units', \"Each required amount in the store's own units.\", BRIEF_UNITS, UNITS_FIELDS, 2048, (GLM, GLM, LUNA))"
+        },
+        {
+          "start_line": 5356,
+          "end_line": 5356,
+          "source": "SEAT_CHECK = ModelSeat('judge', 'Which listings state every requirement.', BRIEF_CHECK, CHECK_FIELDS, 8192, (GLM_FLASH, GLM_FLASH, GLM))"
+        },
+        {
+          "start_line": 5398,
+          "end_line": 5398,
+          "source": "SEAT_NAMES = ModelSeat('names', 'What each text names for one property.', BRIEF_NAMES, NAMES_FIELDS, 4096, (GLM_FLASH, GLM_FLASH, GLM))"
+        },
+        {
+          "start_line": 5433,
+          "end_line": 5441,
+          "source": "SEAT_FIGURES = ModelSeat('rank', \"Each listing's figure for the shopper's priority.\", BRIEF_FIGURES, FIGURES_FIELDS, 4096, (GLM_FLASH, GLM_FLASH, GLM))\n\nFIGURES_LATE_RULES = \"\"\"\n8. The whole list of facts. This time every fact of the listing is shown: read the fact labelled with the measure even when many other facts stand around it.\n9. Only figures the page writes. A figure counts only when the page itself writes it next to a unit of the very measure asked about; a count stands next to a word for pieces. Nothing is computed from the figures of some other measure (no volume from the sides or the size of a box, no power from a voltage), and a figure next to the unit of a different measure is not taken: the entry is none.\"\"\"\n\nSEAT_FIGURES_LATE = ModelSeat('rank', \"Each listing's figure for the shopper's priority.\",\n                              BRIEF_FIGURES.replace(\"\\nOne entry per listing.\", FIGURES_LATE_RULES + \"\\nOne entry per listing.\"),\n                              FIGURES_FIELDS, 4096, (GLM_FLASH, GLM_FLASH, GLM))"
+        },
+        {
+          "start_line": 5516,
+          "end_line": 5517,
+          "source": "SEAT_FINAL = ModelSeat('decide', \"Every requirement on the item, with the candidates that state it.\", BRIEF_FINAL, FINAL_FIELDS, 16384,\n                       (GLM_CHECK, GLM_CHECK, GLM_DEEP))"
+        },
+        {
+          "start_line": 5546,
+          "end_line": 5546,
+          "source": "SEAT_STORE_WORDS = ModelSeat('store_words', \"Which of the store's entries state a required value.\", BRIEF_STORE_WORDS, STORE_WORDS_FIELDS, 8192, (GLM_FLASH, GLM_FLASH, GLM))"
+        }
+      ],
+      "notes": [
+        "Latest available C.RONALDO raw leader source is v2. Its model and thinking configuration differs materially from the selected v1 donor."
+      ]
+    },
+    {
+      "name": "hioro",
+      "version_number": 4,
+      "agent_version_id": "06aa2d6f-df02-7958-8000-680be7bc9809",
+      "source_path": "private/oro/winners/agents/06aa2d6f-df02-7958-8000-680be7bc9809/agent.py",
+      "source_sha256": "1b80ab250173aa41d34b2500ddd4c5ca2177494404eedb9b08ce807b5a7d7ce7",
+      "submitted_at": "2026-09-10T16:12:46.319741",
+      "model_ids": [
+        "deepseek-ai/DeepSeek-V3.2-TEE",
+        "Qwen/Qwen3-32B-TEE",
+        "deepseek/deepseek-v3.2",
+        "qwen/qwen3-32b"
+      ],
+      "selection": "Tool-action proposer uses DeepSeek V3.2 first, advancing to Qwen3-32B after failed inference response. Persistent model_index retains fallback selection.",
+      "thinking_request": "Actual inference payload omits explicit reasoning/thinking control. Do not equate omission with disabled thinking.",
+      "provider_and_overrides": "Recognized INFERENCE_PROVIDER selects chutes/openrouter; absent or unknown provider falls back to Chutes. SANDBOX_MODEL is prepended ahead of defaults, with normal fallbacks retained.",
+      "evidence": [
+        {
+          "start_line": 30,
+          "end_line": 33,
+          "source": "_MODELS = {\n    \"chutes\": (\"deepseek-ai/DeepSeek-V3.2-TEE\", \"Qwen/Qwen3-32B-TEE\"),\n    \"openrouter\": (\"deepseek/deepseek-v3.2\", \"qwen/qwen3-32b\"),\n}"
+        },
+        {
+          "start_line": 680,
+          "end_line": 685,
+          "source": "        self.model_index = 0\n        provider = (getenv(\"INFERENCE_PROVIDER\") or \"\").strip().lower()\n        self.roster = _MODELS.get(provider) or _MODELS[\"chutes\"]\n        pinned = getenv(\"SANDBOX_MODEL\")\n        if pinned:\n            self.roster = (pinned,) + tuple(m for m in self.roster if m != pinned)"
+        },
+        {
+          "start_line": 1363,
+          "end_line": 1385,
+          "source": "    def _ask_model(self) -> dict | None:\n        for attempt in range(3):\n            model = self.roster[min(self.model_index, len(self.roster) - 1)]\n            payload = {\n                \"model\": model,\n                \"messages\": self.messages,\n                \"tools\": self.tools,\n                \"tool_choice\": \"required\",\n                \"temperature\": 0,\n            }\n            resp = _PROXY.post(\"/inference/chat/completions\", json_data=payload)\n            if resp and isinstance(resp, dict) and resp.get(\"choices\"):\n                msg = resp[\"choices\"][0].get(\"message\") or {}\n                calls = msg.get(\"tool_calls\") or []\n                if calls:\n                    return {\"content\": msg.get(\"content\") or \"\", \"tool_calls\": calls[: self.max_calls]}\n                self.messages.append({\"role\": \"assistant\", \"content\": msg.get(\"content\") or \"\"})\n                self._note(\"No tool call was made. Choose exactly one of the supplied tools now.\")\n                continue\n            # The proxy applies backpressure; back off rather than hammering it.\n            if self.clock.remaining() > 30:\n                time.sleep(min(2.0 * (attempt + 1), 5.0))\n            self.model_index = min(self.model_index + 1, len(self.roster) - 1)"
+        }
+      ],
+      "notes": [
+        "Latest hioro source available locally is v4; distinct identity from the later miner named hiro.",
+        "This v4 is the selected single_precision research donor."
+      ]
+    },
+    {
+      "name": "K.MBAPPE",
+      "version_number": 33,
+      "agent_version_id": "06b01de0-23cf-7a79-8000-6d6e432ae174",
+      "source_path": "private/oro/winners/agents/06b01de0-23cf-7a79-8000-6d6e432ae174/agent.py",
+      "source_sha256": "60d29d2784c4403ef5a024f6b284e41da1a1395994b2cbe19b58884021b8df25",
+      "submitted_at": "2026-11-21T18:08:02.510466",
+      "model_ids": [
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-sonnet-5.5",
+        "openai/gpt-6-luna"
+      ],
+      "selection": "Main tool director: Haiku then Luna. Specialist requirement/interview checks use Sonnet/Haiku and notices Haiku/Luna.",
+      "thinking_request": "Actual call_model payload omits explicit reasoning/thinking control.",
+      "provider_and_overrides": "OpenRouter-style IDs through ProxyClient; no INFERENCE_PROVIDER/SANDBOX_MODEL selection in this source.",
+      "evidence": [
+        {
+          "start_line": 8,
+          "end_line": 8,
+          "source": "HAIKU, SONNET, LUNA = 'anthropic/claude-haiku-5.5', 'anthropic/claude-sonnet-5.5', 'openai/gpt-6-luna'"
+        },
+        {
+          "start_line": 1530,
+          "end_line": 1552,
+          "source": "    def call_model(self, model: str, messages: list[dict[str, Any]], max_tokens: int, tools: list[dict[str, Any]] | None) -> dict[str, Any] | None:\n        sent = _sendable(messages)\n        if model.startswith('anthropic/') and messages is self.chat and len(messages) > 1:\n            for index in (0, len(sent) - 1):\n                content = sent[index].get('content')\n                if isinstance(content, str) and content:\n                    sent[index]['content'] = [{'type': 'text', 'text': content, 'cache_control': {'type': 'ephemeral'}}]\n        body: dict[str, Any] = {'model': model, 'messages': sent, 'max_tokens': max_tokens, 'temperature': 0}\n        if tools:\n            body['tools'] = tools\n            body['tool_choice'] = 'auto'\n        mark = hash(_dump(body))\n        if mark in self.refused:\n            self.trace.append({'kind': 'llm_skip', 'model': model, 'why': 'refused before'})\n            return None\n        room = self.model_room()\n        spare = room - MODEL_RETRY_RESERVE\n        tries = max(1, min(MODEL_CALL_TRIES, int(spare // MODEL_CALL_TIMEOUT_MIN)))\n        timeout = min(MODEL_CALL_TIMEOUT, spare / tries if tries > 1 else room)\n        if tries < 2 and spare >= 2 * TWO_TRIES_MIN_SECONDS:\n            timeout, tries = spare / 2, 2\n        _model_client.timeout, _model_client.max_retries, _model_client.rate_limit_retry_delay = max(1.0, timeout), tries, MODEL_RATE_WAIT\n        result = _model_client.post_verbose('/inference/chat/completions', body)"
+        },
+        {
+          "start_line": 1693,
+          "end_line": 1693,
+          "source": "            brief = self.ask_json(ORDER_TAKER, given, [SONNET, HAIKU], ORDER_TAKER_AGAIN_TOKENS) or brief"
+        },
+        {
+          "start_line": 4537,
+          "end_line": 4537,
+          "source": "        plan = self.ask_json(INTERVIEW_PLANNER.replace('COUNT', str(max(1, count))), given, [SONNET, HAIKU], INTERVIEW_PLANNER_TOKENS) or {}"
+        },
+        {
+          "start_line": 5024,
+          "end_line": 5024,
+          "source": "        got = self.ask_json(NOTICE_READER, given, [HAIKU, LUNA], NOTICE_READER_TOKENS) or {}"
+        },
+        {
+          "start_line": 8289,
+          "end_line": 8289,
+          "source": "            message = self.think(self.chat, [HAIKU, LUNA], ASSISTANT_REPLY_TOKENS, self.offered())"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "COMET",
+      "version_number": 3,
+      "agent_version_id": "06aff2ee-7280-7a6c-8000-e8d91381ed7d",
+      "source_path": "private/oro/winners/research/raw-leaders/06aff2ee-7280-7a6c-8000-e8d91381ed7d/agent.py",
+      "source_sha256": "12deb84680e099224357292698a53244c0cb06ea0c5529097255c6c217a39431",
+      "submitted_at": "2026-11-19T17:16:24.261648",
+      "model_ids": [
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-sonnet-5.5",
+        "openai/gpt-6-luna"
+      ],
+      "selection": "Main tool director: Haiku then Luna; specialist plans/checks use Sonnet/Haiku.",
+      "thinking_request": "Actual call_model payload omits explicit reasoning/thinking control.",
+      "provider_and_overrides": "OpenRouter-style IDs through ProxyClient; no INFERENCE_PROVIDER/SANDBOX_MODEL selection in this source.",
+      "evidence": [
+        {
+          "start_line": 8,
+          "end_line": 10,
+          "source": "LIGHT = 'anthropic/claude-haiku-5.5'\nHEAVY = 'anthropic/claude-sonnet-5.5'\nSPARE = 'openai/gpt-6-luna'"
+        },
+        {
+          "start_line": 1392,
+          "end_line": 1405,
+          "source": "    def call_model(self, model: str, messages: list[dict[str, Any]], max_tokens: int, tools: list[dict[str, Any]] | None) -> tuple[dict[str, Any] | None, Any]:\n        sent = messages\n        if model.startswith('anthropic/') and len(messages) > 1:\n            sent = [dict(m) for m in messages]\n            marks = [0] + ([len(sent) - 1] if len(sent) > 1 else [])\n            for index in marks:\n                content = sent[index].get('content')\n                if isinstance(content, str) and content:\n                    sent[index]['content'] = [{'type': 'text', 'text': content, 'cache_control': {'type': 'ephemeral'}}]\n        body: dict[str, Any] = {'model': model, 'messages': sent, 'max_tokens': max_tokens, 'temperature': 0}\n        if tools:\n            body['tools'] = tools\n            body['tool_choice'] = 'auto'\n        result = _llm_within(self.model_room()).post_verbose('/inference/chat/completions', body)"
+        },
+        {
+          "start_line": 4201,
+          "end_line": 4201,
+          "source": "        plan = self.ask_json(prompt, [HEAVY, LIGHT], 3500) or {}"
+        },
+        {
+          "start_line": 7396,
+          "end_line": 7396,
+          "source": "            message = self.think(self.chat, [LIGHT, SPARE], LOOP_TOKENS, self.offered())  # (v900 g12)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "hiro",
+      "version_number": 19,
+      "agent_version_id": "06b09cc3-a033-70aa-8000-d57213684441",
+      "source_path": "private/oro/winners/research/raw-leaders/06b09cc3-a033-70aa-8000-d57213684441/agent.py",
+      "source_sha256": "30b1167ba6833a3222a3553deffb3a09706ad8baaa23529570cd2ed23ec33ed4",
+      "submitted_at": "2026-11-27T18:30:18.933300",
+      "model_ids": [
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-sonnet-5.5",
+        "openai/gpt-6-luna"
+      ],
+      "selection": "Main tool director: Haiku then Luna; specialist roles also use Sonnet/Haiku. Distinct from hioro v4.",
+      "thinking_request": "Conditional effort:low for tool-bearing calls after 90 elapsed seconds while supported; retries without that field after 400/422. No explicit universal off.",
+      "provider_and_overrides": "OpenRouter-style IDs through ProxyClient; no INFERENCE_PROVIDER/SANDBOX_MODEL selection in this source.",
+      "evidence": [
+        {
+          "start_line": 9,
+          "end_line": 11,
+          "source": "THORN_LIGHT = \"anthropic/claude-haiku-5.5\"\nBIRCH_HEAVY = \"anthropic/claude-sonnet-5.5\"\nINDIGO_SPARE = \"openai/gpt-6-luna\""
+        },
+        {
+          "start_line": 110,
+          "end_line": 110,
+          "source": "DELTA_CLOCK_EFFORT_LOW = 90"
+        },
+        {
+          "start_line": 1859,
+          "end_line": 1885,
+          "source": "    def delta_call_one(self, raven_model, willow_messages, thorn_cap, amber_tools):\n        ember_msgs = willow_messages\n        if raven_model.startswith(\"anthropic/\") and len(willow_messages) >= 2:\n            ember_msgs = [dict(cedar_m) for cedar_m in willow_messages]\n            for onyx_i in sorted({0, len(ember_msgs) - 1}):\n                indigo_c = ember_msgs[onyx_i].get(\"content\")\n                if isinstance(indigo_c, str) and indigo_c:\n                    ember_msgs[onyx_i][\"content\"] = [{\"type\": \"text\", \"text\": indigo_c, \"cache_control\": {\"type\": \"ephemeral\"}}]\n        zephyr_body = {\"model\": raven_model, \"messages\": ember_msgs, \"max_tokens\": thorn_cap, \"temperature\": 0}\n        lumen_effort = bool(amber_tools) and self.fjord_ok_effort and self.vale_clock() >= DELTA_CLOCK_EFFORT_LOW\n        if amber_tools:\n            zephyr_body[\"tools\"] = amber_tools\n            zephyr_body[\"tool_choice\"] = \"auto\"\n        if lumen_effort:\n            zephyr_body[\"reasoning\"] = {\"effort\": \"low\"}\n        fjord_res = kestrel_client_model(self.fjord_room()).post_verbose(\"/inference/chat/completions\", zephyr_body)\n        data = fjord_res.data\n        grove_ok = isinstance(data, dict) and bool(data.get(\"choices\"))\n        if lumen_effort and not grove_ok:\n            lumen_st = (fjord_res.error or {}).get(\"status\")\n            if isinstance(data, dict) and isinstance(data.get(\"error\"), dict):\n                lumen_st = birch_of_count(data[\"error\"].get(\"code\"))\n            if lumen_st == 400 or lumen_st == 422:\n                self.fjord_ok_effort = False\n                self.raven_trace.append({\"kind\": \"effort_refused\", \"model\": raven_model, \"status\": lumen_st})\n                return self.delta_call_one(raven_model, willow_messages, thorn_cap, amber_tools)\n        if grove_ok:"
+        },
+        {
+          "start_line": 7820,
+          "end_line": 7820,
+          "source": "            juniper_msg = self.onyx_think(self.fjord_convo, [THORN_LIGHT, INDIGO_SPARE], GROVE_CAP_DIRECTOR, self.quill_offered())"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "additional_caution": {
+    "name": "Bno8",
+    "version_number": 25,
+    "agent_version_id": "06a76dac-74eb-74d6-8000-c871e4c55d49",
+    "source_path": "private/oro/winners/agents/06a76dac-74eb-74d6-8000-c871e4c55d49/agent.py",
+    "finding": "Contains explicit role tables for DeepSeek V3.2/OpenRouter, V3.1 and V3-0324/Chutes plus Gemma4 fallback at lines 2211-2212; generic broad LLM priority table at 3591-3594 is not proof every listed model is used. Heavy obfuscation and later class methods returning None make active role routing unresolved in this limited audit, so not promoted to the confirmed summary table."
+  }
+}

@@ -1,0 +1,555 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-03T15:25:44.372982+00:00",
+  "as_of_archive": "2026-12-03",
+  "method": "Read-only metadata, static Python AST parsing, direct-method call graph and source inspection. Archived agents were not imported, executed or modified; no inference/network calls were made.",
+  "scope": "All available records for Ken agent_id/hotkey in the original manifest and consolidated miner-version lineage. Only one Ken version is available; this is not a claim about inaccessible versions or present live configuration.",
+  "available_version_count": 1,
+  "identity": {
+    "agent_name": "Ken",
+    "agent_id": "8803e040-a067-4e82-9214-65e34296d006",
+    "agent_version_id": "06b09b00-4a6a-7ea4-8000-24cdb7213321",
+    "miner_hotkey": "5G4gL3HkEPB3fzMCk4q1W1iTQRCPKn3CKTM6UFt4deGoaBCg",
+    "version_number": 8,
+    "suite_id": 160,
+    "submitted_at": "2026-11-27T16:29:57.450023",
+    "released_at": "2026-11-30T03:34:32.473747",
+    "code_available_at": "2026-11-30T03:34:32.473747"
+  },
+  "source": {
+    "path": "winners/agents/06b09b00-4a6a-7ea4-8000-24cdb7213321/agent.py",
+    "bytes": 621844,
+    "sha256": "e4bb720f55c10c164c911ca8100e69f5e409c9e22b4e863c5cb3be9993137994",
+    "matches_recorded_sha256": true
+  },
+  "models_actually_selected_in_reachable_request_paths": [
+    "anthropic/claude-haiku-5.5",
+    "anthropic/claude-sonnet-5.5",
+    "openai/gpt-6-luna"
+  ],
+  "model_definitions": [
+    {
+      "names": [
+        "LIGHT"
+      ],
+      "value": "anthropic/claude-haiku-5.5",
+      "line": 9
+    },
+    {
+      "names": [
+        "HEAVY"
+      ],
+      "value": "anthropic/claude-sonnet-5.5",
+      "line": 10
+    },
+    {
+      "names": [
+        "SPARE"
+      ],
+      "value": "openai/gpt-6-luna",
+      "line": 11
+    },
+    {
+      "names": [
+        "KM_LIGHT",
+        "KM_HEAVY"
+      ],
+      "values": [
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-sonnet-5.5"
+      ],
+      "line": 6750
+    }
+  ],
+  "entrypoint_and_late_definitions": {
+    "entrypoint": "agent_main creates Cairn at line 10571 and calls episode.run at line 10575.",
+    "interviewer": "Cairn.km_engine at line 3279 creates KmAsk sharing the Cairn instance dictionary; km_interview and km_late_question delegate at lines 3292 and 3295.",
+    "late_override_result": "No reassignment of the main model constants, replacement agent_main, monkey patch to Cairn methods, or dynamic model-selection code found. The later KM_LIGHT/KM_HEAVY constants belong to the separate KmAsk interviewer and agree with the main Haiku/Sonnet IDs.",
+    "legacy_methods_not_directly_reached": [
+      "Cairn.plan_lanes",
+      "Cairn.hear",
+      "Cairn.check_negatives"
+    ],
+    "direct_call_graph_limitation": "Reachability is a static direct self-method graph seeded by Cairn __init__/run/finish and KmAsk __init__/interview/late_question; it is an aid to inspection, not a proof of every runtime branch."
+  },
+  "roles": [
+    {
+      "role": "Main store action/tool selection",
+      "class_method": "Cairn.turns",
+      "primary": "anthropic/claude-haiku-5.5",
+      "fallback": [
+        "openai/gpt-6-luna"
+      ],
+      "max_output_tokens": 3000,
+      "lines": [
+        6687,
+        6715
+      ],
+      "notes": "GPT-6 Luna is also a no-tool-call rescue after three idle replies, under the guard at line 6713."
+    },
+    {
+      "role": "Initial request/tool-role extraction",
+      "class_method": "Cairn.read_request",
+      "primary": "anthropic/claude-haiku-5.5",
+      "fallback": [
+        "anthropic/claude-sonnet-5.5"
+      ],
+      "max_output_tokens": 4000,
+      "repair_max_output_tokens": 2500,
+      "lines": [
+        1274,
+        1276,
+        1278,
+        1283,
+        1295
+      ],
+      "notes": "Missing items/roles/buy triggers Sonnet-first retry; shared-shelf ambiguity triggers a Sonnet re-read; mode-argument repair is Haiku then Sonnet."
+    },
+    {
+      "role": "Hidden-preference question planning",
+      "class_method": "KmAsk.plan_lanes",
+      "primary": "anthropic/claude-sonnet-5.5",
+      "fallback": [
+        "anthropic/claude-haiku-5.5"
+      ],
+      "max_output_tokens": 3500,
+      "lines": [
+        9422,
+        6772
+      ],
+      "notes": "This is the actual KmAsk interviewer reached from Cairn.km_interview; the older Cairn.plan_lanes is not reached through the direct self-method call graph."
+    },
+    {
+      "role": "Shopper answer interpretation",
+      "class_method": "KmAsk.hear",
+      "primary": "anthropic/claude-sonnet-5.5",
+      "fallback": [
+        "anthropic/claude-haiku-5.5"
+      ],
+      "max_output_tokens": 2500,
+      "lines": [
+        9592,
+        9598,
+        9602,
+        6772
+      ],
+      "notes": "Callers may supply another order. Suspicious polarity interpretations trigger a second read with the model order rotated."
+    },
+    {
+      "role": "Pre-terminal procedural gate",
+      "class_method": "Cairn.gate",
+      "primary": "anthropic/claude-haiku-5.5",
+      "fallback": [
+        "anthropic/claude-sonnet-5.5"
+      ],
+      "max_output_tokens": 3500,
+      "lines": [
+        4031
+      ],
+      "notes": "When nudged after an unproven gate, retry order becomes Sonnet then Haiku."
+    },
+    {
+      "role": "Cart review and audits",
+      "class_method": "Cairn.check_cart / Cairn.audit_call",
+      "primary": "anthropic/claude-sonnet-5.5",
+      "fallback": [
+        "anthropic/claude-haiku-5.5"
+      ],
+      "max_output_tokens": 3000,
+      "audit_max_output_tokens": 4000,
+      "lines": [
+        1101,
+        4747,
+        4751,
+        5856,
+        5858,
+        5860
+      ],
+      "notes": "Not always Sonnet-first: ordinary cart review can try Haiku first and escalate only a negative result; budget-aware judges() chooses Sonnet/Haiku, Haiku alone, or none; audits may escalate from Haiku to Sonnet."
+    },
+    {
+      "role": "Store-change note extraction",
+      "class_method": "Cairn.take_note",
+      "primary": "anthropic/claude-haiku-5.5",
+      "fallback": [
+        "openai/gpt-6-luna"
+      ],
+      "max_output_tokens": 2500,
+      "lines": [
+        4120
+      ]
+    },
+    {
+      "role": "Interviewer note extraction",
+      "class_method": "KmAsk.take_note",
+      "primary": "anthropic/claude-haiku-5.5",
+      "fallback": [
+        "anthropic/claude-sonnet-5.5"
+      ],
+      "max_output_tokens": 2500,
+      "lines": [
+        9726,
+        7879
+      ],
+      "notes": "Second candidate is judges()[:1], which may be Sonnet, Haiku again, or empty depending on current cost."
+    },
+    {
+      "role": "Search-result schema interpretation",
+      "class_method": "Cairn.read_shape / KmAsk.read_shape",
+      "primary": "anthropic/claude-haiku-5.5",
+      "fallback": [
+        "anthropic/claude-sonnet-5.5"
+      ],
+      "max_output_tokens": 2500,
+      "lines": [
+        1739,
+        8377,
+        6770
+      ]
+    },
+    {
+      "role": "Reference-page chain interpretation",
+      "class_method": "Cairn.trail / KmAsk.trail",
+      "primary": "anthropic/claude-haiku-5.5",
+      "fallback": [
+        "anthropic/claude-sonnet-5.5"
+      ],
+      "max_output_tokens": 4500,
+      "lines": [
+        4811,
+        10091
+      ],
+      "notes": "Sonnet fallback is omitted when estimated remaining spend is insufficient."
+    },
+    {
+      "role": "Small mismatch/reference checks",
+      "class_method": "Cairn.start_mismatch / Cairn.partner_value / Cairn.sends_further",
+      "primary": "anthropic/claude-haiku-5.5",
+      "fallback": [],
+      "max_output_tokens": [
+        400,
+        300,
+        400
+      ],
+      "lines": [
+        4981,
+        5224,
+        5240
+      ]
+    },
+    {
+      "role": "Replacement selection",
+      "class_method": "Cairn.replacements",
+      "primary": "anthropic/claude-haiku-5.5",
+      "fallback": [
+        "anthropic/claude-sonnet-5.5"
+      ],
+      "max_output_tokens": 3500,
+      "lines": [
+        5794
+      ],
+      "notes": "Uses judges()[::-1]; falls back only while budget allows."
+    },
+    {
+      "role": "Interviewer reference mismatch check",
+      "class_method": "KmAsk.link_mismatch",
+      "primary": "anthropic/claude-haiku-5.5",
+      "fallback": [
+        "anthropic/claude-sonnet-5.5"
+      ],
+      "max_output_tokens": 600,
+      "lines": [
+        9986,
+        6774
+      ]
+    },
+    {
+      "role": "Shared-shelf item disambiguation",
+      "class_method": "Cairn.unmix",
+      "primary": "anthropic/claude-sonnet-5.5",
+      "fallback": [
+        "anthropic/claude-haiku-5.5"
+      ],
+      "max_output_tokens": 1500,
+      "lines": [
+        1366
+      ]
+    }
+  ],
+  "request_builders": [
+    {
+      "method": "Cairn.call_model",
+      "line": 1132,
+      "body_line": 1141,
+      "endpoint_line": 1149,
+      "endpoint": "/inference/chat/completions",
+      "fields": [
+        "model",
+        "messages",
+        "max_tokens",
+        "temperature",
+        "tools (optional)",
+        "tool_choice (optional)"
+      ],
+      "temperature": 0,
+      "explicit_thinking_control": false,
+      "explicit_reasoning_control": false
+    },
+    {
+      "method": "KmAsk.call_model",
+      "line": 7907,
+      "body_line": 7914,
+      "endpoint_line": 7933,
+      "endpoint": "/inference/chat/completions",
+      "fields": [
+        "model",
+        "messages",
+        "max_tokens",
+        "temperature",
+        "tools (optional)",
+        "tool_choice (optional)"
+      ],
+      "temperature": 0,
+      "explicit_thinking_control": false,
+      "explicit_reasoning_control": false
+    }
+  ],
+  "thinking_and_tokens": {
+    "finding": "Neither request builder sends thinking, reasoning, reasoning_effort, include_reasoning, enable_thinking or a dedicated reasoning/thinking token budget. Absence of such controls cannot establish the provider-side default.",
+    "method_name": "think is a generic fallback/retry wrapper, not an API thinking-mode switch (lines 1106 and 7884).",
+    "prompt_phrase": "GUIDE contains thinking costs nothing at line 125; that is narrative prompt text and not an inference API control.",
+    "token_caps": "max_tokens is used as the completion/output cap. Task-specific *_TOKENS constants are completion caps, not separate thinking-token budgets. The actual main action loop uses 3000 despite the later KM_LOOP_TOKENS=8000 constant; KmAsk has no separate main action loop.",
+    "unused_constant_examples": [
+      {
+        "name": "KM_LOOP_TOKENS",
+        "value": 8000,
+        "line": 6770,
+        "not_the_actual_main_loop_cap": true
+      }
+    ]
+  },
+  "environment_overrides": {
+    "found_in_archived_source": false,
+    "notes": "No os/environment-variable lookup for model IDs or thinking controls was found. The generic external ProxyClient/proxy backend can route model identifiers; this static source does not prove which provider/backend served a historical call."
+  },
+  "cost_table_distinction": {
+    "lines": [
+      16,
+      17,
+      1163,
+      1171
+    ],
+    "finding": "RATES and HEAVY_RATE are local estimated usage-cost arithmetic. They do not select models or prove current provider prices. All three identified models also have actual reachable inference call sites; the findings are not based on cost-table strings alone.",
+    "budget_limits": "Top-level soft/hard spend constants at lines 14-15 and KmAsk constants at line 6760 gate calls/model order; no measured spend is inferred here."
+  },
+  "historical_changes": {
+    "available_transitions": [],
+    "finding": "No earlier Ken version is archived in the consolidated lineage. It is not possible to determine changes from Ken v1-v7, or assert that v8 is the latest currently deployed version. Nearby Cairn/KM source architecture and exact-function similarity are not identity proof for other miners."
+  },
+  "all_model_call_sites": [
+    {
+      "method": "Cairn.ask_json",
+      "line": 1176,
+      "expression": "self.think([{'role': 'user', 'content': prompt}], [model], max_tokens)",
+      "direct_self_call_graph_reachable": true
+    },
+    {
+      "method": "Cairn.read_request",
+      "line": 1274,
+      "expression": "self.ask_json(prompt, [LIGHT], 4000)",
+      "direct_self_call_graph_reachable": true
+    },
+    {
+      "method": "Cairn.read_request",
+      "line": 1276,
+      "expression": "self.ask_json(prompt, [HEAVY, LIGHT], 2500)",
+      "direct_self_call_graph_reachable": true
+    },
+    {
+      "method": "Cairn.read_request",
+      "line": 1278,
+      "expression": "self.ask_json(prompt, [HEAVY], 2500)",
+      "direct_self_call_graph_reachable": true
+    },
+    {
+      "method": "Cairn.read_request",
+      "line": 1283,
+      "expression": "self.ask_json(prompt, [LIGHT, HEAVY], 2500)",
+      "direct_self_call_graph_reachable": true
+    },
+    {
+      "method": "Cairn.read_request",
+      "line": 1295,
+      "expression": "self.ask_json(ask, [LIGHT, HEAVY], 1500)",
+      "direct_self_call_graph_reachable": true
+    },
+    {
+      "method": "Cairn.unmix",
+      "line": 1366,
+      "expression": "self.ask_json(prompt, [HEAVY, LIGHT], 1500)",
+      "direct_self_call_graph_reachable": true
+    },
+    {
+      "method": "Cairn.read_shape",
+      "line": 1739,
+      "expression": "self.ask_json(prompt, [LIGHT, HEAVY], 2500)",
+      "direct_self_call_graph_reachable": true
+    },
+    {
+      "method": "Cairn.plan_lanes",
+      "line": 3827,
+      "expression": "self.ask_json(prompt, [HEAVY, LIGHT], 3500)",
+      "direct_self_call_graph_reachable": false
+    },
+    {
+      "method": "Cairn.hear",
+      "line": 3974,
+      "expression": "self.ask_json(prompt, list(models), 2500)",
+      "direct_self_call_graph_reachable": false
+    },
+    {
+      "method": "Cairn.check_negatives",
+      "line": 3993,
+      "expression": "self.ask_json(ask, models, 300)",
+      "direct_self_call_graph_reachable": false
+    },
+    {
+      "method": "Cairn.gate",
+      "line": 4031,
+      "expression": "self.ask_json(prompt, [HEAVY, LIGHT] if nudged else [LIGHT, HEAVY], 3500)",
+      "direct_self_call_graph_reachable": true
+    },
+    {
+      "method": "Cairn.take_note",
+      "line": 4120,
+      "expression": "self.ask_json(prompt, [LIGHT, SPARE], 2500)",
+      "direct_self_call_graph_reachable": true
+    },
+    {
+      "method": "Cairn.check_cart",
+      "line": 4747,
+      "expression": "self.ask_json(prompt, [LIGHT], 3000)",
+      "direct_self_call_graph_reachable": true
+    },
+    {
+      "method": "Cairn.check_cart",
+      "line": 4751,
+      "expression": "self.ask_json(prompt, judges, 3000)",
+      "direct_self_call_graph_reachable": true
+    },
+    {
+      "method": "Cairn.trail",
+      "line": 4811,
+      "expression": "self.ask_json(prompt, [LIGHT] + ([HEAVY] if self.cost + HEAVY_ROOM <= SPEND_HARD else []), 4500)",
+      "direct_self_call_graph_reachable": true
+    },
+    {
+      "method": "Cairn.start_mismatch",
+      "line": 4981,
+      "expression": "self.ask_json(ask, [LIGHT], 400)",
+      "direct_self_call_graph_reachable": true
+    },
+    {
+      "method": "Cairn.partner_value",
+      "line": 5224,
+      "expression": "self.ask_json(ask, [LIGHT], 300)",
+      "direct_self_call_graph_reachable": true
+    },
+    {
+      "method": "Cairn.sends_further",
+      "line": 5240,
+      "expression": "self.ask_json(ask, [LIGHT], 400)",
+      "direct_self_call_graph_reachable": true
+    },
+    {
+      "method": "Cairn.replacements",
+      "line": 5794,
+      "expression": "self.ask_json(prompt, self.judges()[::-1], 3500)",
+      "direct_self_call_graph_reachable": true
+    },
+    {
+      "method": "Cairn.audit_call",
+      "line": 5856,
+      "expression": "self.ask_json(prompt, [LIGHT] if self.cost < SPEND_HARD + AUDIT_ROOM else [], 4000)",
+      "direct_self_call_graph_reachable": true
+    },
+    {
+      "method": "Cairn.audit_call",
+      "line": 5858,
+      "expression": "self.ask_json(prompt, [LIGHT] if judges else [], 4000)",
+      "direct_self_call_graph_reachable": true
+    },
+    {
+      "method": "Cairn.audit_call",
+      "line": 5860,
+      "expression": "self.ask_json(prompt, [HEAVY], 4000)",
+      "direct_self_call_graph_reachable": true
+    },
+    {
+      "method": "Cairn.turns",
+      "line": 6687,
+      "expression": "self.think(self.chat, [LIGHT, SPARE], 3000, self.offered())",
+      "direct_self_call_graph_reachable": true
+    },
+    {
+      "method": "Cairn.turns",
+      "line": 6715,
+      "expression": "self.think(self.chat, [SPARE], 3000, self.offered())",
+      "direct_self_call_graph_reachable": true
+    },
+    {
+      "method": "KmAsk.ask_json",
+      "line": 7962,
+      "expression": "self.think(messages, [model], max_tokens)",
+      "direct_self_call_graph_reachable": true
+    },
+    {
+      "method": "KmAsk.read_shape",
+      "line": 8377,
+      "expression": "self.ask_json(KM_SHAPE, seat_input, [KM_LIGHT, KM_HEAVY], KM_SHAPE_TOKENS)",
+      "direct_self_call_graph_reachable": true
+    },
+    {
+      "method": "KmAsk.plan_lanes",
+      "line": 9422,
+      "expression": "self.ask_json(KM_PLAN.replace('COUNT', str(max(1, count))), seat_input, [KM_HEAVY, KM_LIGHT], KM_PLAN_TOKENS)",
+      "direct_self_call_graph_reachable": true
+    },
+    {
+      "method": "KmAsk.hear",
+      "line": 9598,
+      "expression": "self.ask_json(KM_HEAR, seat_input, list(models), KM_HEAR_TOKENS)",
+      "direct_self_call_graph_reachable": true
+    },
+    {
+      "method": "KmAsk.hear",
+      "line": 9602,
+      "expression": "self.ask_json(KM_HEAR + '\\n\\n' + KM_HEAR_AGAIN, seat_input, list(models)[1:] + list(models)[:1], KM_HEAR_TOKENS)",
+      "direct_self_call_graph_reachable": true
+    },
+    {
+      "method": "KmAsk.take_note",
+      "line": 9726,
+      "expression": "self.ask_json(KM_NOTE, seat_input, [KM_LIGHT] + self.judges()[:1], KM_NOTE_TOKENS)",
+      "direct_self_call_graph_reachable": true
+    },
+    {
+      "method": "KmAsk.link_mismatch",
+      "line": 9986,
+      "expression": "self.ask_json(KM_LINK_CHECK, 'DESCRIPTION: ' + about + '\\n\\nPAGE:\\n' + _km_dump(_km_clip(record, KM_PAGE_VALUE_CHARS))[:KM_PAGE_CHARS], [KM_LIGHT, KM_HEAVY], KM_LINK_TOKENS)",
+      "direct_self_call_graph_reachable": true
+    },
+    {
+      "method": "KmAsk.trail",
+      "line": 10091,
+      "expression": "self.ask_json(KM_TRAIL, seat_input, [KM_LIGHT] + ([KM_HEAVY] if self.cost + KM_HEAVY_ROOM <= KM_SPEND_HARD else []), KM_TRAIL_TOKENS)",
+      "direct_self_call_graph_reachable": true
+    }
+  ],
+  "metadata_inputs": [
+    "winners/manifest.json",
+    "winners/research/miner-version-lineage.json",
+    "winners/research/ken-lineage.json",
+    "winners/research/ken-public/ken-details.json"
+  ]
+}
