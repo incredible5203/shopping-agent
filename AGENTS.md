@@ -80,6 +80,11 @@ using stale stock or infer no-fit from incomplete inventory. Use reservation
 or atomic purchase guarantees only when the actual tool contract provides
 them; a last stock read cannot guarantee future availability.
 
+The current assessment and settled work packages are recorded in
+`notes/wesley-round4-decisions.md`. Preserve the stockout paths already shown
+to work; implement the confirmed missing paths together with the verified
+review repairs. The assessment records decisions, not completed code changes.
+
 ## Inference cost policy
 
 Use OpenRouter exclusively for current miner inference. Do not retain other

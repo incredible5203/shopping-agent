@@ -1,0 +1,112 @@
+{
+  "scope": "Independent assessment of the preserved mixed control and the review's cross-family policy claims. Plan only; no miner, original review, frozen baseline, wallet or remote state changed.",
+  "inspected_commit": "71d803d92c6e91c04ef1c7641a5cc59f5b460749",
+  "control_sha256": "71e26ed46429e72c15c760314adb71fcd1c7466208fa5a94daa3edc67abd4394",
+  "reproduction": "mixed-probes.py and mixed-results.json",
+  "decisions": [
+    {
+      "id": "M1",
+      "assessment": "confirmed",
+      "reason": "The default local reference-model variable produces zero model and environment calls. A no-pin approved-default control makes one environment call; the defect is configuration integration, not proof of a strategy score.",
+      "source": "miners/03_mixed_adaptive/agent.py:1892; run_episode configuration gate",
+      "plan": "In a separately identified repaired mixed version, ignore reference SANDBOX_MODEL for model choice and use the explicit approved-only miner pin. Preserve fail-closed invalid explicit configuration and default approved routing. Do not promise that exporting a new host variable forwards it through an unchanged sandbox."
+    },
+    {
+      "id": "M2",
+      "assessment": "rejected",
+      "reason": "The observed non-OpenRouter abort is real but is intentional required behavior, not a defect to repair. Restoring an unsupported provider would violate the user's OpenRouter-only decision.",
+      "plan": "Retain the rejection and safe diagnostic; check deployment provider/credit separately."
+    },
+    {
+      "id": "M3",
+      "assessment": "confirmed",
+      "reason": "An unpriced 429 or no-body response increments the same counter as a successful missing receipt and removes Sonnet. An error carrying actual usage.cost=0 does not suppress it, limiting the broad wording about every transient error.",
+      "source": "miners/03_mixed_adaptive/agent.py:1902-1909,1933-1956",
+      "plan": "Distinguish definite rejection, successful missing cost and indeterminate dispatched transport. Retain every valid receipt, unknown billing and two specialist attempts. A timeout does not establish zero billing."
+    },
+    {
+      "id": "M4",
+      "assessment": "confirmed",
+      "reason": "Actor-only 400 disables Haiku for later valid no-tool planning. The mixed-only verbose-proxy trace reproduces this.",
+      "source": "miners/03_mixed_adaptive/agent.py:3474",
+      "plan": "Use model plus actual request shape/capability signature. Generic status alone is not global scope evidence. Wrong served model or observed reasoning retains global quarantine."
+    },
+    {
+      "id": "X3/MA2",
+      "assessment": "partially supported",
+      "reason": "Exact yes/no and actual booleans already work. Punctuation/free-text and other wrappers fail in membership/binding paths; opening confirmation shares that narrow parser. Thus 'only exact yes' is too broad literally, but the ordinary-language integration gap is demonstrated.",
+      "source": "miners/03_mixed_adaptive/agent.py:1587-1607; mixed-results.json plain V1_replies and V8_binding_confirmation",
+      "plan": "Use proposition-scoped actual reply interpretation, partial/conditional status, fresh source and exact question snapshot. Preserve material opening authority checks and do not promote catalog metadata."
+    },
+    {
+      "id": "X4/MA1",
+      "assessment": "confirmed",
+      "reason": "Free-text budget and value revisions can latch unresolved state and block every terminal path. Structured authoritative changes and exact scalar field answers remain positive controls.",
+      "source": "miners/03_mixed_adaptive/agent.py:2320-2333,2572-2596,3256; mixed-results.json plain V5/V6",
+      "plan": "Compile fresh scoped revisions, including newly added conditions, without inventing shopper JSON. Preserve all unaffected decision fields and add bounded target-specific confirmation/rejection recovery. Invalidate dependent quantities, cost, objectives and approval."
+    },
+    {
+      "id": "X2/MA3",
+      "assessment": "confirmed",
+      "reason": "Generic purchase approval can complete while named-kind membership remains unresolved. It must not be automatically promoted: the same approval probe also approves an accessory.",
+      "plan": "Support grounded listing-kind interpretation and, when permitted, one actual combined membership-and-purchase proposition. Required exact wording remains exact and may need a separate question."
+    },
+    {
+      "id": "X1 ordinary-tool universality",
+      "assessment": "partially supported",
+      "reason": "Plain fixtures without scope authority block optimum and decline as reported. The same ordinary-schema tool set plus actual structured shopper authority permits a purchase without any tool certificate. The review's universal 'ordinary tools' wording is therefore too broad. BM25 top-k alone genuinely cannot prove full inventory; refusing an unsupported global claim is intended correctness.",
+      "source": "miners/03_mixed_adaptive/agent.py:1743-1770,1787-1816; mixed-results.json plain V3/V4 and structured_shopper_without_tool_certificate",
+      "plan": "Implement actual ordinary-interface enumeration guarantees and bounded retrieval improvements. Do not silently downgrade an unqualified cheapest/no-fit requirement to the observed sample. An explicitly shopper-scoped observed-set objective may use that scope."
+    },
+    {
+      "id": "X5/X6/X9",
+      "assessment": "confirmed",
+      "reason": "The focused probes reproduce global blocking from an unbound field, silently omitted short-schema questions, and unrelated search hits entering every item's pending set; MO2 and distinct-kind joint coverage also remain unchanged.",
+      "source": "mixed-results.json plain V2/V8 and optimizer; miners/03_mixed_adaptive/agent.py:2315-2317",
+      "plan": "Keep property uncertainty local beside independent failures, produce concise questions or diagnostics, retain item-specific evidence/scope ledgers, and prune objectively irrelevant rivals before membership questions without using pruning as decline proof."
+    },
+    {
+      "id": "Structural independence",
+      "assessment": "partially supported",
+      "reason": "The current classes and reachable designs are different: VerificationFSM, CandidateTable/OptimizerEpisode, and legacy LivePlan/StrategyEngine. Our independent normalized full-function test finds no single/multi match and only a generic token-counter match for multi/mixed. Exact reported shingle percentages, prompt ratios and the 333-source sweep are not independently reproduced because the review's scripts and complete tokenization are unavailable. No archive sweep is needed to settle mixed's functional defects.",
+      "plan": "Retain independently implemented architectures and provenance, and review future repaired mixed logic for substantial private-engine/prompt copying. Similarity percentages are neither ORO's detector nor clearance; do not tune repeated submissions to a guessed threshold."
+    },
+    {
+      "id": "Local submitted:false proves no remote prior copy",
+      "assessment": "rejected",
+      "reason": "A local registry flag can remain false after a manual submission, submission from another checkout, or earlier version. It cannot establish remote hotkey history. The actual live state is unresolved here because no remote history was checked.",
+      "source": "REVIEW_Wesley_round4.md:47; mixed-results.json local_submission_flags",
+      "plan": "Describe the local record accurately and verify actual remote versions before any later authorized deployment decision. Do not infer remote uniqueness from the local flag."
+    },
+    {
+      "id": "Trust a compiled role whenever schema checks pass",
+      "assessment": "rejected",
+      "reason": "A schema checks the shape of arguments, not whether an LLM's claimed effect is true. A valid read(id) call relabeled message remains a read, and a valid buy-mode call relabeled detail remains terminal. Blind compiled-role trust would remove existing hard boundaries.",
+      "plan": "Repair incidental keyword false positives with source-backed capability/effect interpretation and actual argument-mode binding. On uncertainty, refuse that action and recover locally. Keep terminal/cart/message provenance gates and read-as-shopper negative controls."
+    },
+    {
+      "id": "Never repeat identical approval after any counter-question",
+      "assessment": "partially supported",
+      "reason": "Unchanged re-asking after refusal or an unanswered clarification is not useful and can lose refusal state. A blanket ban is too broad where a required exact phrase must be repeated after answering the shopper's intervening question or obtaining genuinely changed evidence.",
+      "plan": "Retain refusal and missing-information state, answer the actual counter-question where supported, bind a fresh proposal and limit useful retries. Do not rewrite mandatory text. A genuine fresh, unambiguous approval can reverse earlier refusal; repeated prompting alone does not establish that meaningful reconsideration occurred."
+    },
+    {
+      "id": "Phase-five architectural retention",
+      "assessment": "confirmed",
+      "reason": "The mixed review explicitly recommends implementing behavior inside mixed's own policy rather than copying the replacements. No blanket recommendation to abandon mixed's architecture appears here. The reproduced defects concern configuration, evidence interpretation, scope and recovery paths, and do not establish that the broad orchestration design must be replaced.",
+      "plan": "Repair the confirmed behaviors within mixed's own architecture in a new identified version; preserve the current control and frozen v1 exactly."
+    },
+    {
+      "id": "Comparison and phase-five priority",
+      "assessment": "partially supported",
+      "reason": "A default-harness score comparison is confounded by mixed's configuration abort, and no deployment decision should label it repaired. However, targeted pre-change comparison is still useful if configuration and known limitations are reported; 'before any comparison' is too absolute.",
+      "plan": "Separate immutable-control experiments from a fair repaired-strategy comparison. Phase five needs a new implementation/version identity, its own validated build target, preserved control files, applicable ordinary-entrypoint regressions, and the separately requested stockout-recovery acceptance cases."
+    }
+  ],
+  "measurement_limits": [
+    "The current task reran focused mixed probes, not Wesley's reported 1070-test suite.",
+    "No real model quality, practice score, latency, live task frequency, server acceptance or remote submission history was measured.",
+    "The passing no-certificate control proves a universal blocking claim is too broad; it does not prove common worlds usually supply structured authority.",
+    "The exact current control, its frozen mixed_adaptive.v1 base and any later repaired mixed version remain separate identities."
+  ]
+}

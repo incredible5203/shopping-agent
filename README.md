@@ -58,6 +58,10 @@ model-routing review and specify independent single/multi implementations while
 preserving the current mixed artifact as an unchanged refactor control. The
 [independent implementation record](notes/independent-family-remediation.md)
 documents the resulting code, behavioral comparisons and remaining limits.
+The [round-four assessment](notes/wesley-round4-decisions.md) independently
+settles Wesley's later findings and the stockout follow-up. It records confirmed
+defects, rejected recommendations and the next implementation acceptance gates;
+the assessment itself leaves the reviewed agents unchanged.
 
 Single runs an incremental verification state machine from
 [`implementations/single_precision/`](implementations/single_precision/README.md).

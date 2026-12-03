@@ -1,0 +1,300 @@
+{
+  "recorded_at_utc": "2026-12-03T22:27:19.426521+00:00",
+  "inspected_commit": "71d803d92c6e91c04ef1c7641a5cc59f5b460749",
+  "review_commit": "71d803d92c6e91c04ef1c7641a5cc59f5b460749",
+  "reviewed_implementation_commit": "1211214e57a4e30ea80597401f8a15a1a689781b",
+  "scope": "Independent review and settled implementation plan; no miner edits, provider inference, practice/race score, wallet action, submission or archived winner execution. Public documentation read-only lookup only.",
+  "original_reviews_unchanged": [
+    {
+      "path": "miners/01_single_precision/REVIEW_Wesley_round4.md",
+      "bytes": 19729,
+      "sha256": "fd79cc14cf45866f8592a7c713bfb8c2e530b04b819f2c245f0a0bdc6f4801f4"
+    },
+    {
+      "path": "miners/02_multi_optimizer/REVIEW_Wesley_round4.md",
+      "bytes": 19351,
+      "sha256": "e9576d36370d5903329a9df6e9df3ac1ba5b82163317cde984398c4ab7930b3e"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/REVIEW_Wesley_round4.md",
+      "bytes": 9578,
+      "sha256": "fcc632690ec099ba716e84385d51506df94ff227995b7dab045b555f090b7ca7"
+    }
+  ],
+  "runtime_and_helper_inputs_unchanged": [
+    {
+      "path": "miners/01_single_precision/agent.py",
+      "bytes": 119033,
+      "sha256": "d4c6b2e66f922a80a68a66a89c6039067e6c19d868ad89083d1c203ed528e4be"
+    },
+    {
+      "path": "miners/02_multi_optimizer/agent.py",
+      "bytes": 116147,
+      "sha256": "787bf830b87d9d5567b54cfbe87a00073b32c0a3a75e71ff6f3f44299210dcdf"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/agent.py",
+      "bytes": 272012,
+      "sha256": "71e26ed46429e72c15c760314adb71fcd1c7466208fa5a94daa3edc67abd4394"
+    },
+    {
+      "path": "implementations/multi_optimizer/agent.py",
+      "bytes": 116147,
+      "sha256": "787bf830b87d9d5567b54cfbe87a00073b32c0a3a75e71ff6f3f44299210dcdf"
+    },
+    {
+      "path": "implementations/single_precision/agent.py",
+      "bytes": 119033,
+      "sha256": "d4c6b2e66f922a80a68a66a89c6039067e6c19d868ad89083d1c203ed528e4be"
+    },
+    {
+      "path": "profile_support.py",
+      "bytes": 30066,
+      "sha256": "869f02c874a3eff962f575670c706bbfe56fa248277749dbb27089388903027b"
+    },
+    {
+      "path": "strategy_engine.py",
+      "bytes": 47603,
+      "sha256": "39054b260a2096d25eb257830391452fce9f00bdd830e02d657ebdcec2496361"
+    },
+    {
+      "path": "clarification.py",
+      "bytes": 7147,
+      "sha256": "2a21601e6627ca729292002d432efc432374f5c646f7b8f4fafd168e7116d7f3"
+    },
+    {
+      "path": "decision_support.py",
+      "bytes": 29872,
+      "sha256": "364c627bb2bec5125f8647bb575b894d6d107ebd4453249a81d9c89f5da9bbf8"
+    },
+    {
+      "path": "mining_runtime.py",
+      "bytes": 162751,
+      "sha256": "022bb17b893cc9a4d0cf8a3c60a2736cbb37903868a5b1d114f1f6abfb1e2c3b"
+    },
+    {
+      "path": "prepare_miners.py",
+      "bytes": 27573,
+      "sha256": "1110a023e4e1849678407ffd54221676ddb49820d66791481108c51e504dfac5"
+    },
+    {
+      "path": "verify_strategy_delivery.py",
+      "bytes": 21509,
+      "sha256": "0c29ad9c19f9093aff0eb39fb7c3d37e3e59d70b83e72526c29cb4978c0c4c40"
+    },
+    {
+      "path": "tests/test_independent_family_contracts.py",
+      "bytes": 84639,
+      "sha256": "b1b17f8a0faae315a556dab1dc82467c08e0425c160f6f44590d7f1f93bf1401"
+    }
+  ],
+  "development_baselines_verified": [
+    {
+      "family": "single_precision",
+      "baseline_id": "single_precision.v1",
+      "artifact": "miners/01_single_precision/baselines/v1/agent.py",
+      "sha256": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a",
+      "bytes": 92884,
+      "original_artifact": "miners/01_single_precision/agent.py",
+      "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+    },
+    {
+      "family": "multi_optimizer",
+      "baseline_id": "multi_optimizer.v1",
+      "artifact": "miners/02_multi_optimizer/baselines/v1/agent.py",
+      "sha256": "346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9",
+      "bytes": 92883,
+      "original_artifact": "miners/02_multi_optimizer/agent.py",
+      "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+    },
+    {
+      "family": "mixed_adaptive",
+      "baseline_id": "mixed_adaptive.v1",
+      "artifact": "miners/03_mixed_adaptive/baselines/v1/agent.py",
+      "sha256": "2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73",
+      "bytes": 92882,
+      "original_artifact": "miners/03_mixed_adaptive/agent.py",
+      "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+    }
+  ],
+  "mixed_control_verified": {
+    "schema_version": 1,
+    "family": "mixed_adaptive",
+    "implementation_id": "mixed_adaptive.preserved_round3",
+    "source_commit": "9fff25e0219c7db1ff44e797fbb75566fc32046c",
+    "purpose": "Exact unchanged current artifact and metadata during independent specialist replacement. This does not replace frozen mixed_adaptive.v1 or certify completion/performance.",
+    "files": [
+      {
+        "path": "miners/03_mixed_adaptive/agent.py",
+        "bytes": 272012,
+        "sha256": "71e26ed46429e72c15c760314adb71fcd1c7466208fa5a94daa3edc67abd4394"
+      },
+      {
+        "path": "miners/03_mixed_adaptive/registry.json",
+        "bytes": 4069,
+        "sha256": "0c4088b9d71a47d728813747370b5cc3252f09a7db797aa549ec9a93d1afb7eb"
+      },
+      {
+        "path": "miners/03_mixed_adaptive/README.md",
+        "bytes": 3437,
+        "sha256": "0528f61a8169dac63116bc967680b375ed935f7ddd3ddb4e727bb76952a55cba"
+      }
+    ]
+  },
+  "context_inputs": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 12193,
+      "sha256": "28948e1273075479e021fe3097287aa5ec2f6f7730f59870c9144120d9212446"
+    },
+    {
+      "path": "notes/wesley-round3-decisions.md",
+      "bytes": 22945,
+      "sha256": "33086c4fec15eb275b84ed41ec59d337b3669d9d15d46896b04691c54850542a"
+    },
+    {
+      "path": "notes/wesley-round2-decisions.md",
+      "bytes": 17854,
+      "sha256": "d2932aa02457431c26ae38a1d7f211763dd900111e3a23a748d2e5458ff23c7e"
+    },
+    {
+      "path": "notes/inference-cost-policy.md",
+      "bytes": 6543,
+      "sha256": "df2d3b68aea2e36ac34dc4ccc70101140040c54c170577d2b1c83e2eb7d6a415"
+    },
+    {
+      "path": "notes/wesley-round4-decisions.md",
+      "bytes": 18738,
+      "sha256": "bb8d9e0c4c64da7c72b85960d13bbc3dfda17d20d6d816c63fb8a29427346ba1"
+    },
+    {
+      "path": "winners/research/public-request-taxonomy.json",
+      "bytes": 40423,
+      "sha256": "6bd0f68745880e3fd8bbe737dd71e7b35b7543cb214a90467fbb77553a12be12"
+    }
+  ],
+  "public_checkout": {
+    "commit": "cded183d1f67b74677a2e5600734a5b1064f9e90",
+    "worktree_unchanged": true,
+    "references": [
+      {
+        "path": "src/search_engine/worlds.py",
+        "bytes": 12008,
+        "sha256": "0b64952cdf2977933c372ed3a4150356b5c5557925423e6268b89fd55ae2468d"
+      },
+      {
+        "path": "src/agent/proxy_client.py",
+        "bytes": 24660,
+        "sha256": "8bfe16bfa0bb72b52f9e18d32a5d8bc793e8013d45f41e6656307155794202d9"
+      },
+      {
+        "path": "subnet/tests/world_pack_fixture.py",
+        "bytes": 8086,
+        "sha256": "50b78cda45524657f62f817d1837818494345e6777163b5dbdcd6e561e18dd98"
+      },
+      {
+        "path": "trajectory-viewer/tests/fixtures/oro-episodes/TF6-recovery-200000.json",
+        "bytes": 49993,
+        "sha256": "e525a376dbe6d07704c6a1170dd6e0e57f5ecb721c31fadbc500709f98dafaa7"
+      }
+    ]
+  },
+  "public_request_snapshot_counts": {
+    "public_requests": 30,
+    "US_cents_budgets": 30,
+    "decline_without_substitute": 30,
+    "cheapest_objectives": 9,
+    "scope": "public_qualifying_request_only_not_race; frozen local snapshot, not verified current hidden race requirements"
+  },
+  "official_policy_check": {
+    "url": "https://oroagents.com/docs/miners/code-requirements",
+    "accessed_date": "2026-12-03",
+    "finding": "The official policy requires meaningfully different logic, treats hotkeys separately, and assesses unpublished code and prompts separately. Local structural measurements and submission flags do not establish remote acceptance or history."
+  },
+  "evidence_files": [
+    {
+      "path": "notes/review-evidence/wesley-round4-2026-12-03/baseline-suite.json",
+      "bytes": 2572,
+      "sha256": "c7503572f6183d0651f4d9490275ad2ff1fcb7cf337701e1906e84fa2ebdc3a0"
+    },
+    {
+      "path": "notes/review-evidence/wesley-round4-2026-12-03/baseline-suite.xml",
+      "bytes": 293019,
+      "sha256": "17764f7b7e6b63648714e92ef198297bcb9a5b77109646bde42cf4e00ce344fc"
+    },
+    {
+      "path": "notes/review-evidence/wesley-round4-2026-12-03/mixed-decisions.json",
+      "bytes": 11042,
+      "sha256": "199fd2b8aac407e315ea02fa47e9e1366b54804328f44a55dbcaad4da2c41f84"
+    },
+    {
+      "path": "notes/review-evidence/wesley-round4-2026-12-03/mixed-probes.py",
+      "bytes": 7038,
+      "sha256": "7e775ecbb264281b86324c2c52dbbe82f8c10d6a7cfbdd93a92b19e142a271cf"
+    },
+    {
+      "path": "notes/review-evidence/wesley-round4-2026-12-03/mixed-results.json",
+      "bytes": 18199,
+      "sha256": "2f70f34a336378d80fe848442808b3ada2e889413b47d43c9f59df95c1b5cca9"
+    },
+    {
+      "path": "notes/review-evidence/wesley-round4-2026-12-03/multi-assessment.md",
+      "bytes": 25438,
+      "sha256": "a522b7e7c97c3ec9b04f208b596b6d014803e38c110565507427aa0281a1adc2"
+    },
+    {
+      "path": "notes/review-evidence/wesley-round4-2026-12-03/multi-probes.py",
+      "bytes": 22142,
+      "sha256": "e42f83c7448483a29f02b77ed33f6f92b03ba3874dd17f5b255b4a52a9fdf9d4"
+    },
+    {
+      "path": "notes/review-evidence/wesley-round4-2026-12-03/multi-results.json",
+      "bytes": 243808,
+      "sha256": "75d92de8d59efc6a2f243390cabbbf990be2d40df245f9031071eec3cd4e64f9"
+    },
+    {
+      "path": "notes/review-evidence/wesley-round4-2026-12-03/single-assessment.md",
+      "bytes": 20262,
+      "sha256": "eb70f677c1d6fb8534b8236ae1f01c5f9db91f37dee765580556b6a8032795e4"
+    },
+    {
+      "path": "notes/review-evidence/wesley-round4-2026-12-03/single-probes.py",
+      "bytes": 24775,
+      "sha256": "10836488f10c09bea63e511792cb66046b17303a53e92436afd2849acbe6d64a"
+    },
+    {
+      "path": "notes/review-evidence/wesley-round4-2026-12-03/single-results.json",
+      "bytes": 56738,
+      "sha256": "e67bbe210a63d5572966160029f1b3cb3cc6a3725d647bcff23c9484920b7313"
+    },
+    {
+      "path": "notes/review-evidence/wesley-round4-2026-12-03/stockout-probes.py",
+      "bytes": 10112,
+      "sha256": "d8d3727372084c3eb6c03263a765465ce1280bb6096398feb6983fec5fa20fc4"
+    },
+    {
+      "path": "notes/review-evidence/wesley-round4-2026-12-03/stockout-results.json",
+      "bytes": 278287,
+      "sha256": "a67aa0dcd1a7208bd3c14ccd0b3d88196e3db3d2c748d4436b953d03514ca2f7"
+    }
+  ],
+  "reproduction": {
+    "working_directory": "private/oro",
+    "environment": {
+      "PYTHONPATH": "/tmp/oro-private-test-deps",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "scripts": [
+      "notes/review-evidence/wesley-round4-2026-12-03/mixed-probes.py",
+      "notes/review-evidence/wesley-round4-2026-12-03/multi-probes.py",
+      "notes/review-evidence/wesley-round4-2026-12-03/single-probes.py",
+      "notes/review-evidence/wesley-round4-2026-12-03/stockout-probes.py"
+    ]
+  },
+  "measurement_limits": [
+    "1070 existing baseline tests passed; the new assessment assertions deliberately reproduce both working and defective behavior.",
+    "53 single records include actual entrypoint and explicitly labeled method probes; 37 multi cases and 12 cart-stockout cases use actual entrypoints.",
+    "No independent reproduction of Wesley uncommitted shingle/prompt percentages, exact long repetition counts or every undisclosed fixture.",
+    "No real-model quality, provider cost, live performance, failure frequency, remote version history or server originality clearance measured."
+  ]
+}

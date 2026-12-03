@@ -1,0 +1,74 @@
+{
+  "recorded_at_utc": "2026-12-03T22:26:28.711809+00:00",
+  "inspected_commit": "71d803d92c6e91c04ef1c7641a5cc59f5b460749",
+  "reviewed_runtime_commit": "1211214",
+  "command": [
+    "python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests",
+    "--basetemp",
+    "/tmp/oro-wesley-round4-baseline",
+    "--junitxml",
+    "/tmp/oro-wesley-round4-baseline.xml",
+    "-o",
+    "junit_family=legacy"
+  ],
+  "environment": {
+    "PYTHONPATH": "/tmp/oro-private-test-deps",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "working_directory": "private/oro",
+  "result": "1070 passed in 19.55s",
+  "exit_code": 0,
+  "counts": {
+    "tests/test_active_model_contract.py": 50,
+    "tests/test_agent.py": 37,
+    "tests/test_clarification.py": 17,
+    "tests/test_independent_build.py": 8,
+    "tests/test_independent_family_contracts.py": 211,
+    "tests/test_ken_model_routing.py": 37,
+    "tests/test_live_candidate_updates.py": 35,
+    "tests/test_mining_runtime.py": 50,
+    "tests/test_multi_optimizer_v2.py": 60,
+    "tests/test_review_engine.py": 48,
+    "tests/test_review_profile.py": 16,
+    "tests/test_review_runner.py": 15,
+    "tests/test_review_runtime.py": 37,
+    "tests/test_single_precision_v2.py": 54,
+    "tests/test_strategy_engine.py": 73,
+    "tests/test_submission_artifacts.py": 15,
+    "tests/test_wesley_budgeted_trace.py": 6,
+    "tests/test_wesley_catalog.py": 12,
+    "tests/test_wesley_delivery.py": 4,
+    "tests/test_wesley_engine.py": 53,
+    "tests/test_wesley_evidence_questions.py": 34,
+    "tests/test_wesley_inventory.py": 55,
+    "tests/test_wesley_ledger.py": 114,
+    "tests/test_wesley_payable.py": 2,
+    "tests/test_wesley_runner.py": 27
+  },
+  "total_tests": 1070,
+  "artifacts": [
+    {
+      "family": "single_precision",
+      "path": "miners/01_single_precision/agent.py",
+      "bytes": 119033,
+      "sha256": "d4c6b2e66f922a80a68a66a89c6039067e6c19d868ad89083d1c203ed528e4be"
+    },
+    {
+      "family": "multi_optimizer",
+      "path": "miners/02_multi_optimizer/agent.py",
+      "bytes": 116147,
+      "sha256": "787bf830b87d9d5567b54cfbe87a00073b32c0a3a75e71ff6f3f44299210dcdf"
+    },
+    {
+      "family": "mixed_adaptive",
+      "path": "miners/03_mixed_adaptive/agent.py",
+      "bytes": 272012,
+      "sha256": "71e26ed46429e72c15c760314adb71fcd1c7466208fa5a94daa3edc67abd4394"
+    }
+  ],
+  "scope": "Existing unchanged-runtime baseline, not a claim that newly reproduced defects are repaired. Offline mocked inference/store only; no real scoring, network inference, wallet action, submission or archived agent execution."
+}

@@ -1,0 +1,727 @@
+{
+  "method": "Current mixed control only; memory-supplied verbose proxy and synthetic state probes. No network, inference service, practice world, wallet, submission, archived/frozen agent execution or source mutation.",
+  "control": {
+    "path": "miners/03_mixed_adaptive/agent.py",
+    "bytes": 272012,
+    "sha256": "71e26ed46429e72c15c760314adb71fcd1c7466208fa5a94daa3edc67abd4394"
+  },
+  "review": {
+    "path": "miners/03_mixed_adaptive/REVIEW_Wesley_round4.md",
+    "bytes": 9578,
+    "sha256": "fcc632690ec099ba716e84385d51506df94ff227995b7dab045b555f090b7ca7"
+  },
+  "routing": {
+    "M1_local_default": {
+      "environment_calls": 0,
+      "dialogue_rows": 0,
+      "requests": [],
+      "configuration_outcomes": [
+        {
+          "event": "episode",
+          "family": "mixed_adaptive",
+          "outcome": "inference_configuration_unresolved",
+          "reason": "model override has no verified non-thinking contract for this provider",
+          "omitted_telemetry_events": 0
+        }
+      ]
+    },
+    "M2_unsupported_provider": {
+      "environment_calls": 0,
+      "dialogue_rows": 0,
+      "requests": [],
+      "configuration_outcomes": [
+        {
+          "event": "episode",
+          "family": "mixed_adaptive",
+          "outcome": "inference_configuration_unresolved",
+          "reason": "OpenRouter is the only supported inference provider",
+          "omitted_telemetry_events": 0
+        }
+      ]
+    },
+    "valid_default": {
+      "environment_calls": 1,
+      "dialogue_rows": 1,
+      "requests": [
+        {
+          "model": "anthropic/claude-haiku-5.5",
+          "shape": "planner"
+        },
+        {
+          "model": "anthropic/claude-haiku-5.5",
+          "shape": "actor"
+        }
+      ],
+      "configuration_outcomes": []
+    },
+    "M3_accounting": [
+      {
+        "case": "transport_no_body",
+        "before": [
+          "anthropic/claude-sonnet-5",
+          "anthropic/claude-haiku-5.5",
+          "openai/gpt-6-luna"
+        ],
+        "after": [
+          "anthropic/claude-haiku-5.5",
+          "openai/gpt-6-luna"
+        ],
+        "cost_unknown_calls": 1
+      },
+      {
+        "case": "error_429",
+        "before": [
+          "anthropic/claude-sonnet-5",
+          "anthropic/claude-haiku-5.5",
+          "openai/gpt-6-luna"
+        ],
+        "after": [
+          "anthropic/claude-haiku-5.5",
+          "openai/gpt-6-luna"
+        ],
+        "cost_unknown_calls": 1
+      },
+      {
+        "case": "successful_missing_cost",
+        "before": [
+          "anthropic/claude-sonnet-5",
+          "anthropic/claude-haiku-5.5",
+          "openai/gpt-6-luna"
+        ],
+        "after": [
+          "anthropic/claude-haiku-5.5",
+          "openai/gpt-6-luna"
+        ],
+        "cost_unknown_calls": 1
+      },
+      {
+        "case": "successful_zero_cost",
+        "before": [
+          "anthropic/claude-sonnet-5",
+          "anthropic/claude-haiku-5.5",
+          "openai/gpt-6-luna"
+        ],
+        "after": [
+          "anthropic/claude-sonnet-5",
+          "anthropic/claude-haiku-5.5",
+          "openai/gpt-6-luna"
+        ],
+        "cost_unknown_calls": 0
+      }
+    ],
+    "M4_actor_400_then_planner": {
+      "environment_calls": 8,
+      "dialogue_rows": 8,
+      "requests": [
+        {
+          "model": "anthropic/claude-haiku-5.5",
+          "shape": "planner"
+        },
+        {
+          "model": "anthropic/claude-haiku-5.5",
+          "shape": "actor"
+        },
+        {
+          "model": "openai/gpt-6-luna",
+          "shape": "actor"
+        },
+        {
+          "model": "openai/gpt-6-luna",
+          "shape": "actor"
+        },
+        {
+          "model": "openai/gpt-6-luna",
+          "shape": "planner"
+        },
+        {
+          "model": "openai/gpt-6-luna",
+          "shape": "actor"
+        },
+        {
+          "model": "openai/gpt-6-luna",
+          "shape": "actor"
+        },
+        {
+          "model": "openai/gpt-6-luna",
+          "shape": "planner"
+        },
+        {
+          "model": "openai/gpt-6-luna",
+          "shape": "actor"
+        },
+        {
+          "model": "openai/gpt-6-luna",
+          "shape": "actor"
+        },
+        {
+          "model": "openai/gpt-6-luna",
+          "shape": "planner"
+        },
+        {
+          "model": "openai/gpt-6-luna",
+          "shape": "actor"
+        },
+        {
+          "model": "openai/gpt-6-luna",
+          "shape": "actor"
+        }
+      ],
+      "configuration_outcomes": []
+    },
+    "M3_error_with_explicit_zero_receipt": {
+      "cost_unknown_calls": 0,
+      "interpretation_candidates": [
+        "anthropic/claude-sonnet-5",
+        "anthropic/claude-haiku-5.5",
+        "openai/gpt-6-luna"
+      ]
+    }
+  },
+  "plain": {
+    "V1_before_confirmation": {
+      "buy": [
+        false,
+        "selected item membership or semantic constraints are unresolved"
+      ],
+      "member": "unresolved"
+    },
+    "V1_replies": [
+      {
+        "reply": "yes",
+        "question_length": 231,
+        "member": "member",
+        "buy": [
+          true,
+          "typed final invariants passed"
+        ]
+      },
+      {
+        "reply": "YES",
+        "question_length": 231,
+        "member": "member",
+        "buy": [
+          true,
+          "typed final invariants passed"
+        ]
+      },
+      {
+        "reply": {
+          "value": "Yes"
+        },
+        "question_length": 231,
+        "member": "member",
+        "buy": [
+          true,
+          "typed final invariants passed"
+        ]
+      },
+      {
+        "reply": true,
+        "question_length": 231,
+        "member": "member",
+        "buy": [
+          true,
+          "typed final invariants passed"
+        ]
+      },
+      {
+        "reply": "Yes.",
+        "question_length": 231,
+        "member": "unresolved",
+        "buy": [
+          false,
+          "selected item membership or semantic constraints are unresolved"
+        ]
+      },
+      {
+        "reply": "Yes, that's the one I want.",
+        "question_length": 231,
+        "member": "unresolved",
+        "buy": [
+          false,
+          "selected item membership or semantic constraints are unresolved"
+        ]
+      },
+      {
+        "reply": {
+          "reply": "yes"
+        },
+        "question_length": 231,
+        "member": "unresolved",
+        "buy": [
+          false,
+          "selected item membership or semantic constraints are unresolved"
+        ]
+      },
+      {
+        "reply": {
+          "message": "Yes, it is."
+        },
+        "question_length": 231,
+        "member": "unresolved",
+        "buy": [
+          false,
+          "selected item membership or semantic constraints are unresolved"
+        ]
+      },
+      {
+        "reply": "no",
+        "question_length": 231,
+        "member": "nonmember",
+        "buy": [
+          false,
+          "a parent metadata record or unassigned SKU is not a purchase candidate"
+        ]
+      },
+      {
+        "reply": "No.",
+        "question_length": 231,
+        "member": "unresolved",
+        "buy": [
+          false,
+          "selected item membership or semantic constraints are unresolved"
+        ]
+      },
+      {
+        "reply": "Yes but not in red",
+        "question_length": 231,
+        "member": "unresolved",
+        "buy": [
+          false,
+          "selected item membership or semantic constraints are unresolved"
+        ]
+      },
+      {
+        "reply": "No, I need the case",
+        "question_length": 231,
+        "member": "unresolved",
+        "buy": [
+          false,
+          "selected item membership or semantic constraints are unresolved"
+        ]
+      }
+    ],
+    "V2_short_schema": {
+      "question_generated": false,
+      "diagnostics": [],
+      "advisory": []
+    },
+    "V2b_reserved_approval": {
+      "question_generated": true,
+      "question_guard": [
+        false,
+        "questions reserved for required process"
+      ],
+      "buy": [
+        false,
+        "required process is unfinished"
+      ]
+    },
+    "V3_plain_exhaustion": {
+      "coverage": false,
+      "pending": [],
+      "decline": [
+        false,
+        "decline requires observed infeasibility evidence"
+      ]
+    },
+    "V4_plain_optimum": {
+      "coverage": false,
+      "pending": [],
+      "buy": [
+        false,
+        "an optimum needs scoped observed inventory coverage"
+      ]
+    },
+    "V5_free_text_budget": [
+      {
+        "budget": 100,
+        "pending": [
+          "budget"
+        ],
+        "buy": [
+          false,
+          "the requirement/procedure plan is unresolved"
+        ]
+      },
+      {
+        "budget": 100,
+        "pending": [
+          "budget"
+        ],
+        "buy": [
+          false,
+          "the requirement/procedure plan is unresolved"
+        ]
+      },
+      {
+        "budget": 100,
+        "pending": [
+          "budget"
+        ],
+        "buy": [
+          false,
+          "an observed revision or store change remains unresolved"
+        ]
+      }
+    ],
+    "V6_free_text_field_revision": [
+      {
+        "reply": "blue",
+        "value": "blue",
+        "pending": [],
+        "diagnostics": []
+      },
+      {
+        "reply": "Blue, please.",
+        "value": "red",
+        "pending": [
+          "requested-color"
+        ],
+        "diagnostics": [
+          "requirement revision lacks evidence for its original field"
+        ]
+      },
+      {
+        "reply": "I'd like it in blue instead.",
+        "value": "red",
+        "pending": [
+          "requested-color"
+        ],
+        "diagnostics": [
+          "requirement revision lacks evidence for its original field"
+        ]
+      },
+      {
+        "reply": "not blue",
+        "value": "red",
+        "pending": [
+          "requested-color"
+        ],
+        "diagnostics": [
+          "requirement revision lacks evidence for its original field"
+        ]
+      },
+      {
+        "reply": "keep red, not blue",
+        "value": "red",
+        "pending": [
+          "requested-color"
+        ],
+        "diagnostics": [
+          "requirement revision lacks evidence for its original field"
+        ]
+      }
+    ],
+    "V7_overlap": {
+      "comparison": null,
+      "assessment": "{('a', ''): Assessment(status='unknown', failures=(), unknown=('color',), satisfied=('basket within budget',))}",
+      "buy": [
+        false,
+        "{\"failed\":[],\"unknown\":[\"color\"]}"
+      ]
+    },
+    "V8_unbound_requirement": {
+      "requirements_known": false,
+      "unbound": [
+        "waterproof"
+      ],
+      "buy": [
+        false,
+        "{\"failed\":[],\"unknown\":[\"requirement plan is unresolved\"]}"
+      ],
+      "decline": [
+        false,
+        "decline requires observed infeasibility evidence"
+      ]
+    },
+    "V8_binding_confirmation": [
+      {
+        "reply": "yes",
+        "field": "water_resistance",
+        "requirements_known": true,
+        "diagnostics": [],
+        "buy": [
+          true,
+          "typed final invariants passed"
+        ]
+      },
+      {
+        "reply": "Yes.",
+        "field": "waterproof",
+        "requirements_known": false,
+        "diagnostics": [
+          "binding correction lacks current field-identity authority"
+        ],
+        "buy": [
+          false,
+          "the requirement/procedure plan is unresolved"
+        ]
+      },
+      {
+        "reply": "Yes, that's right.",
+        "field": "waterproof",
+        "requirements_known": false,
+        "diagnostics": [
+          "binding correction lacks current field-identity authority"
+        ],
+        "buy": [
+          false,
+          "the requirement/procedure plan is unresolved"
+        ]
+      },
+      {
+        "reply": "no",
+        "field": "waterproof",
+        "requirements_known": false,
+        "diagnostics": [
+          "binding correction lacks current field-identity authority"
+        ],
+        "buy": [
+          false,
+          "the requirement/procedure plan is unresolved"
+        ]
+      }
+    ],
+    "approval_not_membership": [
+      {
+        "title": "Red widget",
+        "question_guard": [
+          true,
+          "nonterminal action ready"
+        ],
+        "completed": [
+          "approval"
+        ],
+        "member": "unresolved",
+        "buy": [
+          false,
+          "selected item membership or semantic constraints are unresolved"
+        ]
+      },
+      {
+        "title": "Widget carrying case",
+        "question_guard": [
+          true,
+          "nonterminal action ready"
+        ],
+        "completed": [
+          "approval"
+        ],
+        "member": "unresolved",
+        "buy": [
+          false,
+          "selected item membership or semantic constraints are unresolved"
+        ]
+      }
+    ],
+    "structured_shopper_without_tool_certificate": {
+      "member": "member",
+      "buy": [
+        true,
+        "typed final invariants passed"
+      ]
+    }
+  },
+  "optimizer": {
+    "MO2": {
+      "case": "MO2",
+      "other_price": 95,
+      "question_limit": 3,
+      "after_one_confirmation": {
+        "buy": [
+          false,
+          "discovered candidates still have unresolved membership or objectives"
+        ],
+        "questions_used": 1,
+        "pending_ids": [
+          "b",
+          "c",
+          "d"
+        ],
+        "engine_rank_pruned": [
+          [
+            "b",
+            ""
+          ],
+          [
+            "c",
+            ""
+          ],
+          [
+            "d",
+            ""
+          ]
+        ],
+        "engine_rank_unresolved": [],
+        "eligibility_b": "unknown"
+      },
+      "question_guards": {
+        "a": [
+          true,
+          "nonterminal action ready"
+        ],
+        "b": [
+          true,
+          "nonterminal action ready"
+        ],
+        "c": [
+          true,
+          "nonterminal action ready"
+        ],
+        "d": [
+          false,
+          "questions reserved for required process"
+        ]
+      },
+      "questions_used_final": 3,
+      "buy_final": [
+        false,
+        "discovered candidates still have unresolved membership or objectives"
+      ]
+    },
+    "cross_item_X9": {
+      "case": "X9",
+      "before_opening_other_item": {
+        "widget_coverage": true,
+        "widget_pending": [
+          "b"
+        ],
+        "widget_optimum": [
+          false,
+          "discovered candidates still have unresolved membership or objectives"
+        ],
+        "candidate_items": {
+          "a": "1",
+          "b": "2"
+        }
+      },
+      "after_independent_nonmembership_evidence": {
+        "widget_pending": [],
+        "widget_optimum": [
+          true,
+          "scoped optimality evidence passed"
+        ]
+      }
+    },
+    "distinct_item_joint_coverage": {
+      "case": "distinct_item_joint_coverage",
+      "each_individual_coverage": [
+        true,
+        true
+      ],
+      "pending_by_item": {
+        "1": [],
+        "2": []
+      },
+      "cart_assessment": "pass",
+      "with_first_coverage": [
+        false,
+        "joint optimum requires complete scoped inventory"
+      ],
+      "with_second_coverage": [
+        false,
+        "joint optimum requires complete scoped inventory"
+      ]
+    }
+  },
+  "structure": {
+    "method": "Exact full-function normalized AST equality, functions >=25 AST nodes; identifier/attribute/literal contents removed. This independently specified diagnostic is not Wesley's unspecified shingle implementation or a server-acceptance threshold.",
+    "artifacts": {
+      "single": {
+        "path": "miners/01_single_precision/agent.py",
+        "bytes": 119033,
+        "sha256": "d4c6b2e66f922a80a68a66a89c6039067e6c19d868ad89083d1c203ed528e4be"
+      },
+      "multi": {
+        "path": "miners/02_multi_optimizer/agent.py",
+        "bytes": 116147,
+        "sha256": "787bf830b87d9d5567b54cfbe87a00073b32c0a3a75e71ff6f3f44299210dcdf"
+      },
+      "mixed": {
+        "path": "miners/03_mixed_adaptive/agent.py",
+        "bytes": 272012,
+        "sha256": "71e26ed46429e72c15c760314adb71fcd1c7466208fa5a94daa3edc67abd4394"
+      }
+    },
+    "classes": {
+      "single": [
+        "InferenceModelPolicy",
+        "Listing",
+        "VerificationFSM"
+      ],
+      "multi": [
+        "InferenceModelPolicy",
+        "Offer",
+        "CandidateTable",
+        "OptimizerEpisode"
+      ],
+      "mixed": [
+        "Product",
+        "SearchObservation",
+        "StoreProfile",
+        "ToolCatalog",
+        "Measure",
+        "Constraint",
+        "Criterion",
+        "CandidateState",
+        "Assessment",
+        "Ranking",
+        "ObjectiveEvidence",
+        "CartLine",
+        "CostEvidence",
+        "CatalogVisibility",
+        "VoucherRule",
+        "Procedure",
+        "Decision",
+        "PolicyConfig",
+        "StrategyEngine",
+        "ClarificationQuestion",
+        "ClarificationLedger",
+        "DecisionEvidence",
+        "InferenceModelPolicy",
+        "PlanValidationError",
+        "LivePlan"
+      ]
+    },
+    "exact_function_matches": {
+      "single_multi": [],
+      "single_mixed": [],
+      "multi_mixed": [
+        {
+          "left": "count",
+          "right": "tokens",
+          "nodes": 44
+        }
+      ]
+    }
+  },
+  "local_submission_flags": {
+    "single_precision": false,
+    "multi_optimizer": false,
+    "mixed_adaptive": false
+  },
+  "local_submission_flag_limit": "A local submitted:false field is not evidence that no earlier copy is live on a remote hotkey. No remote submission history was checked.",
+  "protected_files_unchanged": [
+    {
+      "path": "miners/03_mixed_adaptive/agent.py",
+      "bytes": 272012,
+      "sha256": "71e26ed46429e72c15c760314adb71fcd1c7466208fa5a94daa3edc67abd4394"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/registry.json",
+      "bytes": 4069,
+      "sha256": "0c4088b9d71a47d728813747370b5cc3252f09a7db797aa549ec9a93d1afb7eb"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/README.md",
+      "bytes": 3437,
+      "sha256": "0528f61a8169dac63116bc967680b375ed935f7ddd3ddb4e727bb76952a55cba"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/REVIEW_Wesley_round4.md",
+      "bytes": 9578,
+      "sha256": "fcc632690ec099ba716e84385d51506df94ff227995b7dab045b555f090b7ca7"
+    }
+  ]
+}
