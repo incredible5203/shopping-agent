@@ -28,6 +28,33 @@ Validate miner changes with the private offline tests and archive changes with
 `python3 winners/verify_archive.py`. A passing offline test is not a measured
 race score; record live/practice evaluation evidence separately.
 
+## Review assessment
+
+Assess every Wesley review independently against the exact reviewed agent
+version, current requirements, actual tool contracts and reachable execution
+paths. A review finding is a claim to investigate, not an established defect.
+Use focused reproduction, source evidence and counterexamples where useful;
+check that the review's fixture and expected outcome match the real contract.
+
+Record each finding as confirmed, partially supported, rejected or unresolved.
+Separate demonstrated defects from intended behavior, unsupported assumptions,
+feature proposals and unmeasured performance concerns. Missing evidence alone
+does not prove either that a finding is correct or that it is wrong.
+
+For an incorrect finding, explicitly identify the mistaken premise, explain
+why the alleged failure does not follow, and cite the relevant code or
+reproduction evidence and the contractually correct behavior. Give sufficiently
+concrete reasons for Wesley to reassess the finding. For a partially supported
+finding, state the valid scope and reject the unsupported extension. Preserve
+uncertainty when the available evidence cannot settle the claim.
+
+Keep Wesley's original review unchanged and document the assessment separately.
+Report the decisions and reasons to the user in Korean; write repository
+records and any prepared feedback to Wesley in English. Apply justified fixes
+within the authorized scope, preserve valid existing behavior, and verify the
+result. Do not change working code merely to satisfy an incorrect review claim.
+Use this process for future reviews of all three agents.
+
 ## Inference cost policy
 
 Use OpenRouter exclusively for current miner inference. Do not retain other
