@@ -1,0 +1,1061 @@
+{
+  "method": "Offline synthetic actual tool observations; current delivered development bundles only; no network or inference.",
+  "bundles": {
+    "single_precision": {
+      "path": "miners/01_single_precision/agent.py",
+      "bytes": 261660,
+      "sha256": "6e6aa65a94c37246437f839495e638ea5d9652fe390d2a6c4ba5f8f28b637399",
+      "planner_characters": 18818,
+      "probes": {
+        "V1_before_confirmation": {
+          "buy": [
+            false,
+            "selected item membership or semantic constraints are unresolved"
+          ],
+          "member": "unresolved"
+        },
+        "V1_replies": [
+          {
+            "reply": "yes",
+            "question_length": 231,
+            "member": "member",
+            "buy": [
+              true,
+              "typed final invariants passed"
+            ]
+          },
+          {
+            "reply": "YES",
+            "question_length": 231,
+            "member": "member",
+            "buy": [
+              true,
+              "typed final invariants passed"
+            ]
+          },
+          {
+            "reply": {
+              "value": "Yes"
+            },
+            "question_length": 231,
+            "member": "member",
+            "buy": [
+              true,
+              "typed final invariants passed"
+            ]
+          },
+          {
+            "reply": true,
+            "question_length": 231,
+            "member": "member",
+            "buy": [
+              true,
+              "typed final invariants passed"
+            ]
+          },
+          {
+            "reply": "Yes.",
+            "question_length": 231,
+            "member": "unresolved",
+            "buy": [
+              false,
+              "selected item membership or semantic constraints are unresolved"
+            ]
+          },
+          {
+            "reply": "Yes, that's the one I want.",
+            "question_length": 231,
+            "member": "unresolved",
+            "buy": [
+              false,
+              "selected item membership or semantic constraints are unresolved"
+            ]
+          },
+          {
+            "reply": {
+              "reply": "yes"
+            },
+            "question_length": 231,
+            "member": "unresolved",
+            "buy": [
+              false,
+              "selected item membership or semantic constraints are unresolved"
+            ]
+          },
+          {
+            "reply": {
+              "message": "Yes, it is."
+            },
+            "question_length": 231,
+            "member": "unresolved",
+            "buy": [
+              false,
+              "selected item membership or semantic constraints are unresolved"
+            ]
+          },
+          {
+            "reply": "no",
+            "question_length": 231,
+            "member": "nonmember",
+            "buy": [
+              false,
+              "a parent metadata record or unassigned SKU is not a purchase candidate"
+            ]
+          },
+          {
+            "reply": "No.",
+            "question_length": 231,
+            "member": "unresolved",
+            "buy": [
+              false,
+              "selected item membership or semantic constraints are unresolved"
+            ]
+          },
+          {
+            "reply": "Yes but not in red",
+            "question_length": 231,
+            "member": "unresolved",
+            "buy": [
+              false,
+              "selected item membership or semantic constraints are unresolved"
+            ]
+          },
+          {
+            "reply": "No, I need the case",
+            "question_length": 231,
+            "member": "unresolved",
+            "buy": [
+              false,
+              "selected item membership or semantic constraints are unresolved"
+            ]
+          }
+        ],
+        "V2_short_schema": {
+          "question_generated": false,
+          "diagnostics": [],
+          "advisory": []
+        },
+        "V2b_reserved_approval": {
+          "question_generated": true,
+          "question_guard": [
+            false,
+            "questions reserved for required process"
+          ],
+          "buy": [
+            false,
+            "required process is unfinished"
+          ]
+        },
+        "V3_plain_exhaustion": {
+          "coverage": false,
+          "pending": [],
+          "decline": [
+            false,
+            "decline requires observed infeasibility evidence"
+          ]
+        },
+        "V4_plain_optimum": {
+          "coverage": false,
+          "pending": [],
+          "buy": [
+            false,
+            "an optimum needs scoped observed inventory coverage"
+          ]
+        },
+        "V5_free_text_budget": [
+          {
+            "budget": 100,
+            "pending": [
+              "budget"
+            ],
+            "buy": [
+              false,
+              "the requirement/procedure plan is unresolved"
+            ]
+          },
+          {
+            "budget": 100,
+            "pending": [
+              "budget"
+            ],
+            "buy": [
+              false,
+              "the requirement/procedure plan is unresolved"
+            ]
+          },
+          {
+            "budget": 100,
+            "pending": [
+              "budget"
+            ],
+            "buy": [
+              false,
+              "an observed revision or store change remains unresolved"
+            ]
+          }
+        ],
+        "V6_free_text_field_revision": [
+          {
+            "reply": "blue",
+            "value": "blue",
+            "pending": [],
+            "diagnostics": []
+          },
+          {
+            "reply": "Blue, please.",
+            "value": "red",
+            "pending": [
+              "requested-color"
+            ],
+            "diagnostics": [
+              "requirement revision lacks evidence for its original field"
+            ]
+          },
+          {
+            "reply": "I'd like it in blue instead.",
+            "value": "red",
+            "pending": [
+              "requested-color"
+            ],
+            "diagnostics": [
+              "requirement revision lacks evidence for its original field"
+            ]
+          },
+          {
+            "reply": "not blue",
+            "value": "red",
+            "pending": [
+              "requested-color"
+            ],
+            "diagnostics": [
+              "requirement revision lacks evidence for its original field"
+            ]
+          },
+          {
+            "reply": "keep red, not blue",
+            "value": "red",
+            "pending": [
+              "requested-color"
+            ],
+            "diagnostics": [
+              "requirement revision lacks evidence for its original field"
+            ]
+          }
+        ],
+        "V7_overlap": {
+          "comparison": null,
+          "assessment": "{('a', ''): Assessment(status='unknown', failures=(), unknown=('color',), satisfied=('basket within budget',))}",
+          "buy": [
+            false,
+            "{\"failed\":[],\"unknown\":[\"color\"]}"
+          ]
+        },
+        "V8_unbound_requirement": {
+          "requirements_known": false,
+          "unbound": [
+            "waterproof"
+          ],
+          "buy": [
+            false,
+            "{\"failed\":[],\"unknown\":[\"requirement plan is unresolved\"]}"
+          ],
+          "decline": [
+            false,
+            "decline requires observed infeasibility evidence"
+          ]
+        },
+        "V8_binding_confirmation": [
+          {
+            "reply": "yes",
+            "field": "water_resistance",
+            "requirements_known": true,
+            "diagnostics": [],
+            "buy": [
+              true,
+              "typed final invariants passed"
+            ]
+          },
+          {
+            "reply": "Yes.",
+            "field": "waterproof",
+            "requirements_known": false,
+            "diagnostics": [
+              "binding correction lacks current field-identity authority"
+            ],
+            "buy": [
+              false,
+              "the requirement/procedure plan is unresolved"
+            ]
+          },
+          {
+            "reply": "Yes, that's right.",
+            "field": "waterproof",
+            "requirements_known": false,
+            "diagnostics": [
+              "binding correction lacks current field-identity authority"
+            ],
+            "buy": [
+              false,
+              "the requirement/procedure plan is unresolved"
+            ]
+          },
+          {
+            "reply": "no",
+            "field": "waterproof",
+            "requirements_known": false,
+            "diagnostics": [
+              "binding correction lacks current field-identity authority"
+            ],
+            "buy": [
+              false,
+              "the requirement/procedure plan is unresolved"
+            ]
+          }
+        ],
+        "approval_not_membership": [
+          {
+            "title": "Red widget",
+            "question_guard": [
+              true,
+              "nonterminal action ready"
+            ],
+            "completed": [
+              "approval"
+            ],
+            "member": "unresolved",
+            "buy": [
+              false,
+              "selected item membership or semantic constraints are unresolved"
+            ]
+          },
+          {
+            "title": "Widget carrying case",
+            "question_guard": [
+              true,
+              "nonterminal action ready"
+            ],
+            "completed": [
+              "approval"
+            ],
+            "member": "unresolved",
+            "buy": [
+              false,
+              "selected item membership or semantic constraints are unresolved"
+            ]
+          }
+        ],
+        "structured_shopper_without_tool_certificate": {
+          "member": "member",
+          "buy": [
+            true,
+            "typed final invariants passed"
+          ]
+        }
+      }
+    },
+    "multi_optimizer": {
+      "path": "miners/02_multi_optimizer/agent.py",
+      "bytes": 261659,
+      "sha256": "694a83c7c365627c7986523d024418fe732140ff6f27d1ca111e133a7ef33095",
+      "planner_characters": 18818,
+      "probes": {
+        "V1_before_confirmation": {
+          "buy": [
+            false,
+            "selected item membership or semantic constraints are unresolved"
+          ],
+          "member": "unresolved"
+        },
+        "V1_replies": [
+          {
+            "reply": "yes",
+            "question_length": 231,
+            "member": "member",
+            "buy": [
+              true,
+              "typed final invariants passed"
+            ]
+          },
+          {
+            "reply": "YES",
+            "question_length": 231,
+            "member": "member",
+            "buy": [
+              true,
+              "typed final invariants passed"
+            ]
+          },
+          {
+            "reply": {
+              "value": "Yes"
+            },
+            "question_length": 231,
+            "member": "member",
+            "buy": [
+              true,
+              "typed final invariants passed"
+            ]
+          },
+          {
+            "reply": true,
+            "question_length": 231,
+            "member": "member",
+            "buy": [
+              true,
+              "typed final invariants passed"
+            ]
+          },
+          {
+            "reply": "Yes.",
+            "question_length": 231,
+            "member": "unresolved",
+            "buy": [
+              false,
+              "selected item membership or semantic constraints are unresolved"
+            ]
+          },
+          {
+            "reply": "Yes, that's the one I want.",
+            "question_length": 231,
+            "member": "unresolved",
+            "buy": [
+              false,
+              "selected item membership or semantic constraints are unresolved"
+            ]
+          },
+          {
+            "reply": {
+              "reply": "yes"
+            },
+            "question_length": 231,
+            "member": "unresolved",
+            "buy": [
+              false,
+              "selected item membership or semantic constraints are unresolved"
+            ]
+          },
+          {
+            "reply": {
+              "message": "Yes, it is."
+            },
+            "question_length": 231,
+            "member": "unresolved",
+            "buy": [
+              false,
+              "selected item membership or semantic constraints are unresolved"
+            ]
+          },
+          {
+            "reply": "no",
+            "question_length": 231,
+            "member": "nonmember",
+            "buy": [
+              false,
+              "a parent metadata record or unassigned SKU is not a purchase candidate"
+            ]
+          },
+          {
+            "reply": "No.",
+            "question_length": 231,
+            "member": "unresolved",
+            "buy": [
+              false,
+              "selected item membership or semantic constraints are unresolved"
+            ]
+          },
+          {
+            "reply": "Yes but not in red",
+            "question_length": 231,
+            "member": "unresolved",
+            "buy": [
+              false,
+              "selected item membership or semantic constraints are unresolved"
+            ]
+          },
+          {
+            "reply": "No, I need the case",
+            "question_length": 231,
+            "member": "unresolved",
+            "buy": [
+              false,
+              "selected item membership or semantic constraints are unresolved"
+            ]
+          }
+        ],
+        "V2_short_schema": {
+          "question_generated": false,
+          "diagnostics": [],
+          "advisory": []
+        },
+        "V2b_reserved_approval": {
+          "question_generated": true,
+          "question_guard": [
+            false,
+            "questions reserved for required process"
+          ],
+          "buy": [
+            false,
+            "required process is unfinished"
+          ]
+        },
+        "V3_plain_exhaustion": {
+          "coverage": false,
+          "pending": [],
+          "decline": [
+            false,
+            "decline requires observed infeasibility evidence"
+          ]
+        },
+        "V4_plain_optimum": {
+          "coverage": false,
+          "pending": [],
+          "buy": [
+            false,
+            "an optimum needs scoped observed inventory coverage"
+          ]
+        },
+        "V5_free_text_budget": [
+          {
+            "budget": 100,
+            "pending": [
+              "budget"
+            ],
+            "buy": [
+              false,
+              "the requirement/procedure plan is unresolved"
+            ]
+          },
+          {
+            "budget": 100,
+            "pending": [
+              "budget"
+            ],
+            "buy": [
+              false,
+              "the requirement/procedure plan is unresolved"
+            ]
+          },
+          {
+            "budget": 100,
+            "pending": [
+              "budget"
+            ],
+            "buy": [
+              false,
+              "an observed revision or store change remains unresolved"
+            ]
+          }
+        ],
+        "V6_free_text_field_revision": [
+          {
+            "reply": "blue",
+            "value": "blue",
+            "pending": [],
+            "diagnostics": []
+          },
+          {
+            "reply": "Blue, please.",
+            "value": "red",
+            "pending": [
+              "requested-color"
+            ],
+            "diagnostics": [
+              "requirement revision lacks evidence for its original field"
+            ]
+          },
+          {
+            "reply": "I'd like it in blue instead.",
+            "value": "red",
+            "pending": [
+              "requested-color"
+            ],
+            "diagnostics": [
+              "requirement revision lacks evidence for its original field"
+            ]
+          },
+          {
+            "reply": "not blue",
+            "value": "red",
+            "pending": [
+              "requested-color"
+            ],
+            "diagnostics": [
+              "requirement revision lacks evidence for its original field"
+            ]
+          },
+          {
+            "reply": "keep red, not blue",
+            "value": "red",
+            "pending": [
+              "requested-color"
+            ],
+            "diagnostics": [
+              "requirement revision lacks evidence for its original field"
+            ]
+          }
+        ],
+        "V7_overlap": {
+          "comparison": null,
+          "assessment": "{('a', ''): Assessment(status='unknown', failures=(), unknown=('color',), satisfied=('basket within budget',))}",
+          "buy": [
+            false,
+            "{\"failed\":[],\"unknown\":[\"color\"]}"
+          ]
+        },
+        "V8_unbound_requirement": {
+          "requirements_known": false,
+          "unbound": [
+            "waterproof"
+          ],
+          "buy": [
+            false,
+            "{\"failed\":[],\"unknown\":[\"requirement plan is unresolved\"]}"
+          ],
+          "decline": [
+            false,
+            "decline requires observed infeasibility evidence"
+          ]
+        },
+        "V8_binding_confirmation": [
+          {
+            "reply": "yes",
+            "field": "water_resistance",
+            "requirements_known": true,
+            "diagnostics": [],
+            "buy": [
+              true,
+              "typed final invariants passed"
+            ]
+          },
+          {
+            "reply": "Yes.",
+            "field": "waterproof",
+            "requirements_known": false,
+            "diagnostics": [
+              "binding correction lacks current field-identity authority"
+            ],
+            "buy": [
+              false,
+              "the requirement/procedure plan is unresolved"
+            ]
+          },
+          {
+            "reply": "Yes, that's right.",
+            "field": "waterproof",
+            "requirements_known": false,
+            "diagnostics": [
+              "binding correction lacks current field-identity authority"
+            ],
+            "buy": [
+              false,
+              "the requirement/procedure plan is unresolved"
+            ]
+          },
+          {
+            "reply": "no",
+            "field": "waterproof",
+            "requirements_known": false,
+            "diagnostics": [
+              "binding correction lacks current field-identity authority"
+            ],
+            "buy": [
+              false,
+              "the requirement/procedure plan is unresolved"
+            ]
+          }
+        ],
+        "approval_not_membership": [
+          {
+            "title": "Red widget",
+            "question_guard": [
+              true,
+              "nonterminal action ready"
+            ],
+            "completed": [
+              "approval"
+            ],
+            "member": "unresolved",
+            "buy": [
+              false,
+              "selected item membership or semantic constraints are unresolved"
+            ]
+          },
+          {
+            "title": "Widget carrying case",
+            "question_guard": [
+              true,
+              "nonterminal action ready"
+            ],
+            "completed": [
+              "approval"
+            ],
+            "member": "unresolved",
+            "buy": [
+              false,
+              "selected item membership or semantic constraints are unresolved"
+            ]
+          }
+        ],
+        "structured_shopper_without_tool_certificate": {
+          "member": "member",
+          "buy": [
+            true,
+            "typed final invariants passed"
+          ]
+        }
+      }
+    },
+    "mixed_adaptive": {
+      "path": "miners/03_mixed_adaptive/agent.py",
+      "bytes": 261658,
+      "sha256": "605a10fde4860efa415fc217d40bd26a08d85202995236a5e8765fb323f8a6d7",
+      "planner_characters": 18818,
+      "probes": {
+        "V1_before_confirmation": {
+          "buy": [
+            false,
+            "selected item membership or semantic constraints are unresolved"
+          ],
+          "member": "unresolved"
+        },
+        "V1_replies": [
+          {
+            "reply": "yes",
+            "question_length": 231,
+            "member": "member",
+            "buy": [
+              true,
+              "typed final invariants passed"
+            ]
+          },
+          {
+            "reply": "YES",
+            "question_length": 231,
+            "member": "member",
+            "buy": [
+              true,
+              "typed final invariants passed"
+            ]
+          },
+          {
+            "reply": {
+              "value": "Yes"
+            },
+            "question_length": 231,
+            "member": "member",
+            "buy": [
+              true,
+              "typed final invariants passed"
+            ]
+          },
+          {
+            "reply": true,
+            "question_length": 231,
+            "member": "member",
+            "buy": [
+              true,
+              "typed final invariants passed"
+            ]
+          },
+          {
+            "reply": "Yes.",
+            "question_length": 231,
+            "member": "unresolved",
+            "buy": [
+              false,
+              "selected item membership or semantic constraints are unresolved"
+            ]
+          },
+          {
+            "reply": "Yes, that's the one I want.",
+            "question_length": 231,
+            "member": "unresolved",
+            "buy": [
+              false,
+              "selected item membership or semantic constraints are unresolved"
+            ]
+          },
+          {
+            "reply": {
+              "reply": "yes"
+            },
+            "question_length": 231,
+            "member": "unresolved",
+            "buy": [
+              false,
+              "selected item membership or semantic constraints are unresolved"
+            ]
+          },
+          {
+            "reply": {
+              "message": "Yes, it is."
+            },
+            "question_length": 231,
+            "member": "unresolved",
+            "buy": [
+              false,
+              "selected item membership or semantic constraints are unresolved"
+            ]
+          },
+          {
+            "reply": "no",
+            "question_length": 231,
+            "member": "nonmember",
+            "buy": [
+              false,
+              "a parent metadata record or unassigned SKU is not a purchase candidate"
+            ]
+          },
+          {
+            "reply": "No.",
+            "question_length": 231,
+            "member": "unresolved",
+            "buy": [
+              false,
+              "selected item membership or semantic constraints are unresolved"
+            ]
+          },
+          {
+            "reply": "Yes but not in red",
+            "question_length": 231,
+            "member": "unresolved",
+            "buy": [
+              false,
+              "selected item membership or semantic constraints are unresolved"
+            ]
+          },
+          {
+            "reply": "No, I need the case",
+            "question_length": 231,
+            "member": "unresolved",
+            "buy": [
+              false,
+              "selected item membership or semantic constraints are unresolved"
+            ]
+          }
+        ],
+        "V2_short_schema": {
+          "question_generated": false,
+          "diagnostics": [],
+          "advisory": []
+        },
+        "V2b_reserved_approval": {
+          "question_generated": true,
+          "question_guard": [
+            false,
+            "questions reserved for required process"
+          ],
+          "buy": [
+            false,
+            "required process is unfinished"
+          ]
+        },
+        "V3_plain_exhaustion": {
+          "coverage": false,
+          "pending": [],
+          "decline": [
+            false,
+            "decline requires observed infeasibility evidence"
+          ]
+        },
+        "V4_plain_optimum": {
+          "coverage": false,
+          "pending": [],
+          "buy": [
+            false,
+            "an optimum needs scoped observed inventory coverage"
+          ]
+        },
+        "V5_free_text_budget": [
+          {
+            "budget": 100,
+            "pending": [
+              "budget"
+            ],
+            "buy": [
+              false,
+              "the requirement/procedure plan is unresolved"
+            ]
+          },
+          {
+            "budget": 100,
+            "pending": [
+              "budget"
+            ],
+            "buy": [
+              false,
+              "the requirement/procedure plan is unresolved"
+            ]
+          },
+          {
+            "budget": 100,
+            "pending": [
+              "budget"
+            ],
+            "buy": [
+              false,
+              "an observed revision or store change remains unresolved"
+            ]
+          }
+        ],
+        "V6_free_text_field_revision": [
+          {
+            "reply": "blue",
+            "value": "blue",
+            "pending": [],
+            "diagnostics": []
+          },
+          {
+            "reply": "Blue, please.",
+            "value": "red",
+            "pending": [
+              "requested-color"
+            ],
+            "diagnostics": [
+              "requirement revision lacks evidence for its original field"
+            ]
+          },
+          {
+            "reply": "I'd like it in blue instead.",
+            "value": "red",
+            "pending": [
+              "requested-color"
+            ],
+            "diagnostics": [
+              "requirement revision lacks evidence for its original field"
+            ]
+          },
+          {
+            "reply": "not blue",
+            "value": "red",
+            "pending": [
+              "requested-color"
+            ],
+            "diagnostics": [
+              "requirement revision lacks evidence for its original field"
+            ]
+          },
+          {
+            "reply": "keep red, not blue",
+            "value": "red",
+            "pending": [
+              "requested-color"
+            ],
+            "diagnostics": [
+              "requirement revision lacks evidence for its original field"
+            ]
+          }
+        ],
+        "V7_overlap": {
+          "comparison": null,
+          "assessment": "{('a', ''): Assessment(status='unknown', failures=(), unknown=('color',), satisfied=('basket within budget',))}",
+          "buy": [
+            false,
+            "{\"failed\":[],\"unknown\":[\"color\"]}"
+          ]
+        },
+        "V8_unbound_requirement": {
+          "requirements_known": false,
+          "unbound": [
+            "waterproof"
+          ],
+          "buy": [
+            false,
+            "{\"failed\":[],\"unknown\":[\"requirement plan is unresolved\"]}"
+          ],
+          "decline": [
+            false,
+            "decline requires observed infeasibility evidence"
+          ]
+        },
+        "V8_binding_confirmation": [
+          {
+            "reply": "yes",
+            "field": "water_resistance",
+            "requirements_known": true,
+            "diagnostics": [],
+            "buy": [
+              true,
+              "typed final invariants passed"
+            ]
+          },
+          {
+            "reply": "Yes.",
+            "field": "waterproof",
+            "requirements_known": false,
+            "diagnostics": [
+              "binding correction lacks current field-identity authority"
+            ],
+            "buy": [
+              false,
+              "the requirement/procedure plan is unresolved"
+            ]
+          },
+          {
+            "reply": "Yes, that's right.",
+            "field": "waterproof",
+            "requirements_known": false,
+            "diagnostics": [
+              "binding correction lacks current field-identity authority"
+            ],
+            "buy": [
+              false,
+              "the requirement/procedure plan is unresolved"
+            ]
+          },
+          {
+            "reply": "no",
+            "field": "waterproof",
+            "requirements_known": false,
+            "diagnostics": [
+              "binding correction lacks current field-identity authority"
+            ],
+            "buy": [
+              false,
+              "the requirement/procedure plan is unresolved"
+            ]
+          }
+        ],
+        "approval_not_membership": [
+          {
+            "title": "Red widget",
+            "question_guard": [
+              true,
+              "nonterminal action ready"
+            ],
+            "completed": [
+              "approval"
+            ],
+            "member": "unresolved",
+            "buy": [
+              false,
+              "selected item membership or semantic constraints are unresolved"
+            ]
+          },
+          {
+            "title": "Widget carrying case",
+            "question_guard": [
+              true,
+              "nonterminal action ready"
+            ],
+            "completed": [
+              "approval"
+            ],
+            "member": "unresolved",
+            "buy": [
+              false,
+              "selected item membership or semantic constraints are unresolved"
+            ]
+          }
+        ],
+        "structured_shopper_without_tool_certificate": {
+          "member": "member",
+          "buy": [
+            true,
+            "typed final invariants passed"
+          ]
+        }
+      }
+    }
+  }
+}

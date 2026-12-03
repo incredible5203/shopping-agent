@@ -1,0 +1,1027 @@
+{
+  "method": "Invented offline state probes of current development bundles; no inference, network, or archived source execution.",
+  "artifacts": {
+    "single_precision": {
+      "path": "miners/01_single_precision/agent.py",
+      "bytes": 261660,
+      "sha256": "6e6aa65a94c37246437f839495e638ea5d9652fe390d2a6c4ba5f8f28b637399"
+    },
+    "multi_optimizer": {
+      "path": "miners/02_multi_optimizer/agent.py",
+      "bytes": 261659,
+      "sha256": "694a83c7c365627c7986523d024418fe732140ff6f27d1ca111e133a7ef33095"
+    },
+    "mixed_adaptive": {
+      "path": "miners/03_mixed_adaptive/agent.py",
+      "bytes": 261658,
+      "sha256": "605a10fde4860efa415fc217d40bd26a08d85202995236a5e8765fb323f8a6d7"
+    }
+  },
+  "families": {
+    "single_precision": [
+      {
+        "case": "MO2",
+        "other_price": 95,
+        "question_limit": 3,
+        "after_one_confirmation": {
+          "buy": [
+            false,
+            "discovered candidates still have unresolved membership or objectives"
+          ],
+          "questions_used": 1,
+          "pending_ids": [
+            "b",
+            "c",
+            "d"
+          ],
+          "engine_rank_pruned": [
+            [
+              "b",
+              ""
+            ],
+            [
+              "c",
+              ""
+            ],
+            [
+              "d",
+              ""
+            ]
+          ],
+          "engine_rank_unresolved": [],
+          "eligibility_b": "unknown"
+        },
+        "question_guards": {
+          "a": [
+            true,
+            "nonterminal action ready"
+          ],
+          "b": [
+            true,
+            "nonterminal action ready"
+          ],
+          "c": [
+            true,
+            "nonterminal action ready"
+          ],
+          "d": [
+            false,
+            "questions reserved for required process"
+          ]
+        },
+        "questions_used_final": 3,
+        "buy_final": [
+          false,
+          "discovered candidates still have unresolved membership or objectives"
+        ]
+      },
+      {
+        "case": "MO2",
+        "other_price": 95,
+        "question_limit": 4,
+        "after_one_confirmation": {
+          "buy": [
+            false,
+            "discovered candidates still have unresolved membership or objectives"
+          ],
+          "questions_used": 1,
+          "pending_ids": [
+            "b",
+            "c",
+            "d"
+          ],
+          "engine_rank_pruned": [
+            [
+              "b",
+              ""
+            ],
+            [
+              "c",
+              ""
+            ],
+            [
+              "d",
+              ""
+            ]
+          ],
+          "engine_rank_unresolved": [],
+          "eligibility_b": "unknown"
+        },
+        "question_guards": {
+          "a": [
+            true,
+            "nonterminal action ready"
+          ],
+          "b": [
+            true,
+            "nonterminal action ready"
+          ],
+          "c": [
+            true,
+            "nonterminal action ready"
+          ],
+          "d": [
+            true,
+            "nonterminal action ready"
+          ]
+        },
+        "questions_used_final": 4,
+        "buy_final": [
+          true,
+          "typed final invariants passed"
+        ]
+      },
+      {
+        "case": "MO2",
+        "other_price": 85,
+        "question_limit": 4,
+        "after_one_confirmation": {
+          "buy": [
+            false,
+            "discovered candidates still have unresolved membership or objectives"
+          ],
+          "questions_used": 1,
+          "pending_ids": [
+            "b",
+            "c",
+            "d"
+          ],
+          "engine_rank_pruned": [
+            [
+              "c",
+              ""
+            ],
+            [
+              "d",
+              ""
+            ]
+          ],
+          "engine_rank_unresolved": [
+            [
+              "b",
+              ""
+            ]
+          ],
+          "eligibility_b": "unknown"
+        },
+        "question_guards": {
+          "a": [
+            true,
+            "nonterminal action ready"
+          ],
+          "b": [
+            true,
+            "nonterminal action ready"
+          ],
+          "c": [
+            true,
+            "nonterminal action ready"
+          ],
+          "d": [
+            true,
+            "nonterminal action ready"
+          ]
+        },
+        "questions_used_final": 4,
+        "buy_final": [
+          false,
+          "a potentially improving competitor remains or the selection is not optimal"
+        ]
+      },
+      {
+        "case": "MO2",
+        "other_price": 90,
+        "question_limit": 4,
+        "after_one_confirmation": {
+          "buy": [
+            false,
+            "discovered candidates still have unresolved membership or objectives"
+          ],
+          "questions_used": 1,
+          "pending_ids": [
+            "b",
+            "c",
+            "d"
+          ],
+          "engine_rank_pruned": [
+            [
+              "b",
+              ""
+            ],
+            [
+              "c",
+              ""
+            ],
+            [
+              "d",
+              ""
+            ]
+          ],
+          "engine_rank_unresolved": [],
+          "eligibility_b": "unknown"
+        },
+        "question_guards": {
+          "a": [
+            true,
+            "nonterminal action ready"
+          ],
+          "b": [
+            true,
+            "nonterminal action ready"
+          ],
+          "c": [
+            true,
+            "nonterminal action ready"
+          ],
+          "d": [
+            true,
+            "nonterminal action ready"
+          ]
+        },
+        "questions_used_final": 4,
+        "buy_final": [
+          true,
+          "typed final invariants passed"
+        ]
+      },
+      {
+        "case": "objective_pruning_control",
+        "kind": "payable_total",
+        "payable_b": 95,
+        "rank_pruned": [],
+        "rank_unresolved": [
+          [
+            "b",
+            ""
+          ]
+        ],
+        "buy": [
+          false,
+          "discovered candidates still have unresolved membership or objectives"
+        ]
+      },
+      {
+        "case": "objective_pruning_control",
+        "kind": "payable_total",
+        "payable_b": 120,
+        "rank_pruned": [
+          [
+            "b",
+            ""
+          ]
+        ],
+        "rank_unresolved": [],
+        "buy": [
+          false,
+          "discovered candidates still have unresolved membership or objectives"
+        ]
+      },
+      {
+        "case": "objective_pruning_control",
+        "kind": "payable_total",
+        "payable_b": null,
+        "rank_pruned": [],
+        "rank_unresolved": [
+          [
+            "b",
+            ""
+          ]
+        ],
+        "buy": [
+          false,
+          "discovered candidates still have unresolved membership or objectives"
+        ]
+      },
+      {
+        "case": "objective_pruning_control",
+        "kind": "unit_price_with_mass_tie_breaker",
+        "payable_b": null,
+        "rank_pruned": [],
+        "rank_unresolved": [
+          [
+            "b",
+            ""
+          ]
+        ],
+        "buy": [
+          false,
+          "discovered candidates still have unresolved membership or objectives"
+        ]
+      },
+      {
+        "case": "X9",
+        "before_opening_other_item": {
+          "widget_coverage": true,
+          "widget_pending": [
+            "b"
+          ],
+          "widget_optimum": [
+            false,
+            "discovered candidates still have unresolved membership or objectives"
+          ],
+          "candidate_items": {
+            "a": "1",
+            "b": "2"
+          }
+        },
+        "after_independent_nonmembership_evidence": {
+          "widget_pending": [],
+          "widget_optimum": [
+            true,
+            "scoped optimality evidence passed"
+          ]
+        }
+      },
+      {
+        "case": "distinct_item_joint_coverage",
+        "each_individual_coverage": [
+          true,
+          true
+        ],
+        "pending_by_item": {
+          "1": [],
+          "2": []
+        },
+        "cart_assessment": "pass",
+        "with_first_coverage": [
+          false,
+          "joint optimum requires complete scoped inventory"
+        ],
+        "with_second_coverage": [
+          false,
+          "joint optimum requires complete scoped inventory"
+        ]
+      }
+    ],
+    "multi_optimizer": [
+      {
+        "case": "MO2",
+        "other_price": 95,
+        "question_limit": 3,
+        "after_one_confirmation": {
+          "buy": [
+            false,
+            "discovered candidates still have unresolved membership or objectives"
+          ],
+          "questions_used": 1,
+          "pending_ids": [
+            "b",
+            "c",
+            "d"
+          ],
+          "engine_rank_pruned": [
+            [
+              "b",
+              ""
+            ],
+            [
+              "c",
+              ""
+            ],
+            [
+              "d",
+              ""
+            ]
+          ],
+          "engine_rank_unresolved": [],
+          "eligibility_b": "unknown"
+        },
+        "question_guards": {
+          "a": [
+            true,
+            "nonterminal action ready"
+          ],
+          "b": [
+            true,
+            "nonterminal action ready"
+          ],
+          "c": [
+            true,
+            "nonterminal action ready"
+          ],
+          "d": [
+            false,
+            "questions reserved for required process"
+          ]
+        },
+        "questions_used_final": 3,
+        "buy_final": [
+          false,
+          "discovered candidates still have unresolved membership or objectives"
+        ]
+      },
+      {
+        "case": "MO2",
+        "other_price": 95,
+        "question_limit": 4,
+        "after_one_confirmation": {
+          "buy": [
+            false,
+            "discovered candidates still have unresolved membership or objectives"
+          ],
+          "questions_used": 1,
+          "pending_ids": [
+            "b",
+            "c",
+            "d"
+          ],
+          "engine_rank_pruned": [
+            [
+              "b",
+              ""
+            ],
+            [
+              "c",
+              ""
+            ],
+            [
+              "d",
+              ""
+            ]
+          ],
+          "engine_rank_unresolved": [],
+          "eligibility_b": "unknown"
+        },
+        "question_guards": {
+          "a": [
+            true,
+            "nonterminal action ready"
+          ],
+          "b": [
+            true,
+            "nonterminal action ready"
+          ],
+          "c": [
+            true,
+            "nonterminal action ready"
+          ],
+          "d": [
+            true,
+            "nonterminal action ready"
+          ]
+        },
+        "questions_used_final": 4,
+        "buy_final": [
+          true,
+          "typed final invariants passed"
+        ]
+      },
+      {
+        "case": "MO2",
+        "other_price": 85,
+        "question_limit": 4,
+        "after_one_confirmation": {
+          "buy": [
+            false,
+            "discovered candidates still have unresolved membership or objectives"
+          ],
+          "questions_used": 1,
+          "pending_ids": [
+            "b",
+            "c",
+            "d"
+          ],
+          "engine_rank_pruned": [
+            [
+              "c",
+              ""
+            ],
+            [
+              "d",
+              ""
+            ]
+          ],
+          "engine_rank_unresolved": [
+            [
+              "b",
+              ""
+            ]
+          ],
+          "eligibility_b": "unknown"
+        },
+        "question_guards": {
+          "a": [
+            true,
+            "nonterminal action ready"
+          ],
+          "b": [
+            true,
+            "nonterminal action ready"
+          ],
+          "c": [
+            true,
+            "nonterminal action ready"
+          ],
+          "d": [
+            true,
+            "nonterminal action ready"
+          ]
+        },
+        "questions_used_final": 4,
+        "buy_final": [
+          false,
+          "a potentially improving competitor remains or the selection is not optimal"
+        ]
+      },
+      {
+        "case": "MO2",
+        "other_price": 90,
+        "question_limit": 4,
+        "after_one_confirmation": {
+          "buy": [
+            false,
+            "discovered candidates still have unresolved membership or objectives"
+          ],
+          "questions_used": 1,
+          "pending_ids": [
+            "b",
+            "c",
+            "d"
+          ],
+          "engine_rank_pruned": [
+            [
+              "b",
+              ""
+            ],
+            [
+              "c",
+              ""
+            ],
+            [
+              "d",
+              ""
+            ]
+          ],
+          "engine_rank_unresolved": [],
+          "eligibility_b": "unknown"
+        },
+        "question_guards": {
+          "a": [
+            true,
+            "nonterminal action ready"
+          ],
+          "b": [
+            true,
+            "nonterminal action ready"
+          ],
+          "c": [
+            true,
+            "nonterminal action ready"
+          ],
+          "d": [
+            true,
+            "nonterminal action ready"
+          ]
+        },
+        "questions_used_final": 4,
+        "buy_final": [
+          true,
+          "typed final invariants passed"
+        ]
+      },
+      {
+        "case": "objective_pruning_control",
+        "kind": "payable_total",
+        "payable_b": 95,
+        "rank_pruned": [],
+        "rank_unresolved": [
+          [
+            "b",
+            ""
+          ]
+        ],
+        "buy": [
+          false,
+          "discovered candidates still have unresolved membership or objectives"
+        ]
+      },
+      {
+        "case": "objective_pruning_control",
+        "kind": "payable_total",
+        "payable_b": 120,
+        "rank_pruned": [
+          [
+            "b",
+            ""
+          ]
+        ],
+        "rank_unresolved": [],
+        "buy": [
+          false,
+          "discovered candidates still have unresolved membership or objectives"
+        ]
+      },
+      {
+        "case": "objective_pruning_control",
+        "kind": "payable_total",
+        "payable_b": null,
+        "rank_pruned": [],
+        "rank_unresolved": [
+          [
+            "b",
+            ""
+          ]
+        ],
+        "buy": [
+          false,
+          "discovered candidates still have unresolved membership or objectives"
+        ]
+      },
+      {
+        "case": "objective_pruning_control",
+        "kind": "unit_price_with_mass_tie_breaker",
+        "payable_b": null,
+        "rank_pruned": [],
+        "rank_unresolved": [
+          [
+            "b",
+            ""
+          ]
+        ],
+        "buy": [
+          false,
+          "discovered candidates still have unresolved membership or objectives"
+        ]
+      },
+      {
+        "case": "X9",
+        "before_opening_other_item": {
+          "widget_coverage": true,
+          "widget_pending": [
+            "b"
+          ],
+          "widget_optimum": [
+            false,
+            "discovered candidates still have unresolved membership or objectives"
+          ],
+          "candidate_items": {
+            "a": "1",
+            "b": "2"
+          }
+        },
+        "after_independent_nonmembership_evidence": {
+          "widget_pending": [],
+          "widget_optimum": [
+            true,
+            "scoped optimality evidence passed"
+          ]
+        }
+      },
+      {
+        "case": "distinct_item_joint_coverage",
+        "each_individual_coverage": [
+          true,
+          true
+        ],
+        "pending_by_item": {
+          "1": [],
+          "2": []
+        },
+        "cart_assessment": "pass",
+        "with_first_coverage": [
+          false,
+          "joint optimum requires complete scoped inventory"
+        ],
+        "with_second_coverage": [
+          false,
+          "joint optimum requires complete scoped inventory"
+        ]
+      }
+    ],
+    "mixed_adaptive": [
+      {
+        "case": "MO2",
+        "other_price": 95,
+        "question_limit": 3,
+        "after_one_confirmation": {
+          "buy": [
+            false,
+            "discovered candidates still have unresolved membership or objectives"
+          ],
+          "questions_used": 1,
+          "pending_ids": [
+            "b",
+            "c",
+            "d"
+          ],
+          "engine_rank_pruned": [
+            [
+              "b",
+              ""
+            ],
+            [
+              "c",
+              ""
+            ],
+            [
+              "d",
+              ""
+            ]
+          ],
+          "engine_rank_unresolved": [],
+          "eligibility_b": "unknown"
+        },
+        "question_guards": {
+          "a": [
+            true,
+            "nonterminal action ready"
+          ],
+          "b": [
+            true,
+            "nonterminal action ready"
+          ],
+          "c": [
+            true,
+            "nonterminal action ready"
+          ],
+          "d": [
+            false,
+            "questions reserved for required process"
+          ]
+        },
+        "questions_used_final": 3,
+        "buy_final": [
+          false,
+          "discovered candidates still have unresolved membership or objectives"
+        ]
+      },
+      {
+        "case": "MO2",
+        "other_price": 95,
+        "question_limit": 4,
+        "after_one_confirmation": {
+          "buy": [
+            false,
+            "discovered candidates still have unresolved membership or objectives"
+          ],
+          "questions_used": 1,
+          "pending_ids": [
+            "b",
+            "c",
+            "d"
+          ],
+          "engine_rank_pruned": [
+            [
+              "b",
+              ""
+            ],
+            [
+              "c",
+              ""
+            ],
+            [
+              "d",
+              ""
+            ]
+          ],
+          "engine_rank_unresolved": [],
+          "eligibility_b": "unknown"
+        },
+        "question_guards": {
+          "a": [
+            true,
+            "nonterminal action ready"
+          ],
+          "b": [
+            true,
+            "nonterminal action ready"
+          ],
+          "c": [
+            true,
+            "nonterminal action ready"
+          ],
+          "d": [
+            true,
+            "nonterminal action ready"
+          ]
+        },
+        "questions_used_final": 4,
+        "buy_final": [
+          true,
+          "typed final invariants passed"
+        ]
+      },
+      {
+        "case": "MO2",
+        "other_price": 85,
+        "question_limit": 4,
+        "after_one_confirmation": {
+          "buy": [
+            false,
+            "discovered candidates still have unresolved membership or objectives"
+          ],
+          "questions_used": 1,
+          "pending_ids": [
+            "b",
+            "c",
+            "d"
+          ],
+          "engine_rank_pruned": [
+            [
+              "c",
+              ""
+            ],
+            [
+              "d",
+              ""
+            ]
+          ],
+          "engine_rank_unresolved": [
+            [
+              "b",
+              ""
+            ]
+          ],
+          "eligibility_b": "unknown"
+        },
+        "question_guards": {
+          "a": [
+            true,
+            "nonterminal action ready"
+          ],
+          "b": [
+            true,
+            "nonterminal action ready"
+          ],
+          "c": [
+            true,
+            "nonterminal action ready"
+          ],
+          "d": [
+            true,
+            "nonterminal action ready"
+          ]
+        },
+        "questions_used_final": 4,
+        "buy_final": [
+          false,
+          "a potentially improving competitor remains or the selection is not optimal"
+        ]
+      },
+      {
+        "case": "MO2",
+        "other_price": 90,
+        "question_limit": 4,
+        "after_one_confirmation": {
+          "buy": [
+            false,
+            "discovered candidates still have unresolved membership or objectives"
+          ],
+          "questions_used": 1,
+          "pending_ids": [
+            "b",
+            "c",
+            "d"
+          ],
+          "engine_rank_pruned": [
+            [
+              "b",
+              ""
+            ],
+            [
+              "c",
+              ""
+            ],
+            [
+              "d",
+              ""
+            ]
+          ],
+          "engine_rank_unresolved": [],
+          "eligibility_b": "unknown"
+        },
+        "question_guards": {
+          "a": [
+            true,
+            "nonterminal action ready"
+          ],
+          "b": [
+            true,
+            "nonterminal action ready"
+          ],
+          "c": [
+            true,
+            "nonterminal action ready"
+          ],
+          "d": [
+            true,
+            "nonterminal action ready"
+          ]
+        },
+        "questions_used_final": 4,
+        "buy_final": [
+          true,
+          "typed final invariants passed"
+        ]
+      },
+      {
+        "case": "objective_pruning_control",
+        "kind": "payable_total",
+        "payable_b": 95,
+        "rank_pruned": [],
+        "rank_unresolved": [
+          [
+            "b",
+            ""
+          ]
+        ],
+        "buy": [
+          false,
+          "discovered candidates still have unresolved membership or objectives"
+        ]
+      },
+      {
+        "case": "objective_pruning_control",
+        "kind": "payable_total",
+        "payable_b": 120,
+        "rank_pruned": [
+          [
+            "b",
+            ""
+          ]
+        ],
+        "rank_unresolved": [],
+        "buy": [
+          false,
+          "discovered candidates still have unresolved membership or objectives"
+        ]
+      },
+      {
+        "case": "objective_pruning_control",
+        "kind": "payable_total",
+        "payable_b": null,
+        "rank_pruned": [],
+        "rank_unresolved": [
+          [
+            "b",
+            ""
+          ]
+        ],
+        "buy": [
+          false,
+          "discovered candidates still have unresolved membership or objectives"
+        ]
+      },
+      {
+        "case": "objective_pruning_control",
+        "kind": "unit_price_with_mass_tie_breaker",
+        "payable_b": null,
+        "rank_pruned": [],
+        "rank_unresolved": [
+          [
+            "b",
+            ""
+          ]
+        ],
+        "buy": [
+          false,
+          "discovered candidates still have unresolved membership or objectives"
+        ]
+      },
+      {
+        "case": "X9",
+        "before_opening_other_item": {
+          "widget_coverage": true,
+          "widget_pending": [
+            "b"
+          ],
+          "widget_optimum": [
+            false,
+            "discovered candidates still have unresolved membership or objectives"
+          ],
+          "candidate_items": {
+            "a": "1",
+            "b": "2"
+          }
+        },
+        "after_independent_nonmembership_evidence": {
+          "widget_pending": [],
+          "widget_optimum": [
+            true,
+            "scoped optimality evidence passed"
+          ]
+        }
+      },
+      {
+        "case": "distinct_item_joint_coverage",
+        "each_individual_coverage": [
+          true,
+          true
+        ],
+        "pending_by_item": {
+          "1": [],
+          "2": []
+        },
+        "cart_assessment": "pass",
+        "with_first_coverage": [
+          false,
+          "joint optimum requires complete scoped inventory"
+        ],
+        "with_second_coverage": [
+          false,
+          "joint optimum requires complete scoped inventory"
+        ]
+      }
+    ]
+  }
+}
