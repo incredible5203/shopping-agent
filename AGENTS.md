@@ -55,6 +55,31 @@ within the authorized scope, preserve valid existing behavior, and verify the
 result. Do not change working code merely to satisfy an incorrect review claim.
 Use this process for future reviews of all three agents.
 
+### Next update: cart stockout recovery
+
+Carry this user-requested follow-up into the next miner update together with
+the independently assessed Wesley review findings. It is recorded for that
+update; do not treat this reminder as a completed implementation or test.
+
+The upstream fixture
+`../../public/oro/trajectory-viewer/tests/fixtures/oro-episodes/TF6-recovery-200000.json`
+shows an available variant becoming unavailable on cart addition, with a
+`stockout` event, while remaining in the cart. This proves the scenario exists,
+not its frequency or a universal reservation policy.
+
+Inspect each agent's existing stock checks before identifying a missing fix.
+Verify the complete recovery path through actual entrypoints: refresh the
+exact SKU and required quantity after cart changes and before purchase;
+invalidate affected selection, cost and approval evidence; remove unavailable
+cart lines through actual tools; select a suitable alternative with all hard
+conditions, objectives and joint basket rules preserved; obtain fresh payable
+cost and required reapproval. Check stockout on insertion, after approval,
+numeric quantity shortages and shared-SKU allocation. Preserve procedure,
+message and step budgets. If recovery cannot be established, do not purchase
+using stale stock or infer no-fit from incomplete inventory. Use reservation
+or atomic purchase guarantees only when the actual tool contract provides
+them; a last stock read cannot guarantee future availability.
+
 ## Inference cost policy
 
 Use OpenRouter exclusively for current miner inference. Do not retain other
