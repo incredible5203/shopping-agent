@@ -14,6 +14,8 @@ FAMILIES = {
     "multi_optimizer": {"directory": "02_multi_optimizer", "title": "다중 속성 최적화형", "bases": ["06abd4ae-ccb0-7c12-8000-e2827802cc51", "06ab8109-0710-7746-8000-ecd14be745d1"], "donors": ["Destroyer: 조건·순위·근거 단계 분리", "C.RONALDO: 후보 회수 범위 보완"], "enhancements": ["하드 조건 교집합 후 요청 순서 비교", "단위 불명은 unknown", "Decimal 장바구니·쿠폰 계산", "고정 색상·상품·단위 표 제거", "4개 초기 표본과 비교 우선 큐"]},
     "mixed_adaptive": {"directory": "03_mixed_adaptive", "title": "혼합 적응형", "bases": ["06b105ae-7172-74b7-8000-55560959112a", "06b09b00-4a6a-7ea4-8000-24cdb7213321"], "donors": ["REIGN: 현재 세계의 검색·변경·최종 점검", "Ken: 질문 계획·부정 조건·호환 및 참조 요구"], "enhancements": ["요구·절차·장바구니 revision 분리", "최신 증거만 stale 상태 해제", "수량 변경 뒤 승인 재요구", "질문 및 종료 예산의 의존관계 예약", "5개 초기 표본과 변경·질문 우선 큐"]},
 }
+FEATURE_SOURCES = [{"version": "06b04862-d027-72e3-8000-e940138627b3", "name": "child", "path": "winners/research/raw-leaders/06b04862-d027-72e3-8000-e940138627b3/agent.py", "sha256": "b4261eed9381afbdbf7db3f58e88300ebbea701e5bd0e53c9dd1e670c1d5e74c", "review": "winners/notes/child-hidden-needs-ko.md", "adoption": "Independent observed-field question ledger, one-property questions and item fairness. No learned winner coefficients or claim of established hidden-needs superiority."}]
+COMMON_ENHANCEMENTS = ["실제 관측 속성 키·요청 힌트·품목 간 질문 배분과 답변 출처 원장", "필수 승인 예산을 보존하는 단일 속성 질문", "현재 가격·수량별 eligible/excluded/pending 후보 분리", "선언된 최종 비용의 정확한 장바구니·revision 결합 및 낡은 검색 가격 복원 차단"]
 
 
 def preflight_source(source: bytes, limit: int = MAX_SOURCE_BYTES) -> dict:
@@ -30,7 +32,7 @@ def preflight_source(source: bytes, limit: int = MAX_SOURCE_BYTES) -> dict:
             allowed = module == "os" and all(a.name in {"getenv", "environ"} for a in node.names) or module in {"os.path", "urllib.parse"}
             if module.split(".")[0] in prohibited and not allowed:
                 raise ValueError("unsupported agent import-from")
-            if module in {"profile_support", "strategy_engine", "mining_runtime"}:
+            if module in {"profile_support", "strategy_engine", "clarification", "mining_runtime"}:
                 raise ValueError("submission still depends on private workspace modules")
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in {"eval", "exec", "__import__", "open"}:
             raise ValueError("unsupported dynamic-code/file call")
@@ -46,10 +48,10 @@ def preflight_source(source: bytes, limit: int = MAX_SOURCE_BYTES) -> dict:
 
 def bundle(family: str) -> bytes:
     nodes = []
-    for filename in ("profile_support.py", "strategy_engine.py", "mining_runtime.py"):
+    for filename in ("profile_support.py", "strategy_engine.py", "clarification.py", "mining_runtime.py"):
         tree = ast.parse((ROOT / filename).read_text())
         for node in tree.body:
-            if isinstance(node, ast.ImportFrom) and (node.module == "__future__" or node.module in {"profile_support", "strategy_engine"}):
+            if isinstance(node, ast.ImportFrom) and (node.module == "__future__" or node.module in {"profile_support", "strategy_engine", "clarification"}):
                 continue
             if isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant) and isinstance(node.value.value, str):
                 continue
@@ -114,9 +116,10 @@ def main():
         bases = [{"version": version, **sources[version]} for version in spec["bases"]]
         baseline = development_baselines[family]
         role = "development_baseline" if preflight["sha256"] == baseline["sha256"] else "development_candidate"
-        record = {"family": family, "title": spec["title"], "artifact": str((folder / 'agent.py').relative_to(ROOT)), "role": role, "development_baseline": baseline, "derivation": "Reviewed winner mechanisms independently reimplemented; original winner files are preserved as research baselines. This is not a literal source fork or a measured performance descendant.", "baseline_sources_role": "historical_research_donors", "baseline_sources": bases, "mechanisms": spec["donors"], "enhancements": spec["enhancements"], "preflight": preflight, "practice_evaluated": False, "submitted": False}
+        enhancements = spec["enhancements"] + COMMON_ENHANCEMENTS
+        record = {"family": family, "title": spec["title"], "artifact": str((folder / 'agent.py').relative_to(ROOT)), "role": role, "development_baseline": baseline, "derivation": "Reviewed winner mechanisms independently reimplemented; original winner files are preserved as research baselines. This is not a literal source fork or a measured performance descendant.", "baseline_sources_role": "historical_research_donors", "baseline_sources": bases, "feature_sources": FEATURE_SOURCES, "mechanisms": spec["donors"], "enhancements": enhancements, "preflight": preflight, "practice_evaluated": False, "submitted": False}
         (folder / "registry.json").write_text(json.dumps(record, indent=2, ensure_ascii=False)+"\n")
-        (folder / "README.md").write_text(f"# {spec['title']}\n\n이 분류의 향후 갱신은 **`{baseline['baseline_id']}` 기초마이너**에서 출발합니다. 기준본은 [baselines/v1/agent.py](baselines/v1/agent.py)에 원래 바이트 그대로 보존했습니다. 선택한 코드의 Git commit은 `{baseline['source_commit']}`이고 SHA-256은 `{baseline['sha256']}`입니다.\n\n현재 개발·제출 파일은 이 디렉터리의 `agent.py` 한 파일입니다. {len(source):,} UTF-8 bytes이며 안전 한도 {MAX_SOURCE_BYTES:,} bytes보다 작습니다. 상태는 `{role}`입니다. 기준본을 덮어쓰지 말고 공통 소스와 현재 개발 파일을 갱신하여 기준본과 비교합니다. [갱신 규칙](../../notes/development-baselines-ko.md)을 따릅니다.\n\n" + "\n".join("- " + item for item in spec["donors"] + spec["enhancements"]) + "\n\n`registry.json`의 `development_baseline`은 실제 갱신 기초이고, `baseline_sources`는 역사적 winner 연구 출처입니다. 옛 코드 전체를 합친 파일이 아니라 검토한 원리를 독립적으로 재구현한 구현입니다. 고정 상품·속성·단위 사전, 경주/검증자/시간대별 분기는 포함하지 않습니다. 원래 성적이 이 새 구현의 성적을 의미하지 않습니다. 로컬 정적 검사와 오프라인 테스트는 서버의 표절·정책 심사를 보장하지 않습니다. 실제 practice 평가는 아직 하지 않았습니다.\n")
+        (folder / "README.md").write_text(f"# {spec['title']}\n\n이 분류의 향후 갱신은 **`{baseline['baseline_id']}` 기초마이너**에서 출발합니다. 기준본은 [baselines/v1/agent.py](baselines/v1/agent.py)에 원래 바이트 그대로 보존했습니다. 선택한 코드의 Git commit은 `{baseline['source_commit']}`이고 SHA-256은 `{baseline['sha256']}`입니다.\n\n현재 개발·제출 파일은 이 디렉터리의 `agent.py` 한 파일입니다. {len(source):,} UTF-8 bytes이며 안전 한도 {MAX_SOURCE_BYTES:,} bytes보다 작습니다. 상태는 `{role}`입니다. 기준본을 덮어쓰지 말고 공통 소스와 현재 개발 파일을 갱신하여 기준본과 비교합니다. [갱신 규칙](../../notes/development-baselines-ko.md)을 따릅니다.\n\n" + "\n".join("- " + item for item in spec["donors"] + enhancements) + "\n\nchild의 숨은 요구 검출 우월성은 아직 입증되지 않았습니다. 이번 후보는 [공개 근거와 코드 검토](../../winners/notes/child-hidden-needs-ko.md)에서 확인한 질문 절차를 독립적으로 보강한 실험 후보이며, 원본의 학습 계수는 사용하지 않습니다. [세부 요구·통합 수량·가격 대책](../../notes/competition-requirements-and-variants-ko.md)을 함께 봅니다.\n\n`registry.json`의 `development_baseline`은 실제 갱신 기초이고, `baseline_sources`는 역사적 winner 연구 출처이며 `feature_sources`는 추가 기능 검토 출처입니다. 옛 코드 전체를 합친 파일이 아니라 검토한 원리를 독립적으로 재구현한 구현입니다. 고정 상품·속성·단위 사전, 경주/검증자/시간대별 분기는 포함하지 않습니다. 원래 성적이 이 새 구현의 성적을 의미하지 않습니다. 로컬 정적 검사와 오프라인 테스트는 서버의 표절·정책 심사를 보장하지 않습니다. 실제 practice 평가는 아직 하지 않았습니다.\n")
         records.append(record)
         print(f"{family}: {len(source):,} bytes, headroom {preflight['headroom_bytes']:,}")
     (ROOT / "miners/registry.json").write_text(json.dumps({"strategy_count": len(records), "development_baseline_registry": "miners/baselines.json", "source_size_policy": "UTF-8 byte length strictly below 900000, no encoding/compression/exec packing", "entries": records}, indent=2, ensure_ascii=False)+"\n")

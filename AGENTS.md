@@ -43,7 +43,9 @@ Build the three self-contained submission candidates with
 `python3 prepare_miners.py`; their exact source provenance, hashes and byte
 counts are in `miners/registry.json`. Their functional basis and conflict
 analysis are in `notes/strategy-families-ko.md`. Shared code lives in
-`profile_support.py`, `strategy_engine.py` and `mining_runtime.py`.
+`profile_support.py`, `strategy_engine.py`, `clarification.py` and
+`mining_runtime.py`. Current outputs are experimental development candidates
+derived from the unchanged frozen v1 files, not automatically promoted bases.
 `agent.py` is the earlier regression baseline, not the current submission file.
 Its fixed domain routes must not enter the new candidates.
 
@@ -60,6 +62,30 @@ separate. No warning count, deadline fallback or sampled store profile may
 relax a hard constraint. Every terminal path must use the common cart and
 procedure gates. Quantity, requirement or relevant evidence changes invalidate
 repeatable approval; older observations must not clear stale state.
+
+Use the child audit at `winners/notes/child-hidden-needs-ko.md` as scoped
+research evidence. A raw-score lead or zero `needs_not_found` labels does not
+prove a hidden-needs detection rate. Clarification proposals must use exact
+fields actually observed for the requested item. Keep each property's answer,
+no-preference and unresolved status separate; a partial reply must not resolve
+other properties or delete an earlier hard condition. Do not copy unvalidated
+winner coefficients or product-specific question lists.
+
+Bind a procedure to its exact planned tool and arguments, including purchase
+approval message text, and require the fresh response to that action. A generic
+message-tool role or a yes to a property question cannot establish approval.
+Reserve the steps and messages for reapproval when an optional answer changes
+the request or the selected cart/cost changes.
+
+Keep current cost evidence scoped to exact item/SKU/quantity, literal money
+unit and relevant revisions. Separate internal eligible, excluded and pending
+views without mutating cart or approval merely to preview alternatives. Search
+summaries must not restore stale offers. Use actual declared charges/final
+totals and supported quote validity; unresolved declared costs remain unknown.
+Do not invent fees in a price-only contract, arbitrary percentage headroom,
+price locks or checkout-cap arguments. No local check controls future external
+price changes. Detailed scope and the three-family/zero-extra recommendation
+are in `notes/competition-requirements-and-variants-ko.md`.
 
 Enforce a strict UTF-8 source size below 900,000 bytes before packaging. Do not
 use compression, encoding, exec/eval or dead padding to fit. Rebuild after any

@@ -17,6 +17,15 @@ Use the [raw-score leader source index](RAW_LEADERS.md),
 and [selected baselines and shortcomings](notes/baseline-candidates-ko.md).
 The [three prepared miner families](../notes/strategy-families-ko.md) and
 [registry](../miners/registry.json) connect this evidence to the private code.
+The [child v4 question-module audit](notes/child-hidden-needs-ko.md) adds
+released race-33 trajectories and a control-flow review. It separates a raw
+lead, observed question activity and an unmeasurable hidden-needs conditional
+detection rate; zero `needs_not_found` labels do not establish 100% detection.
+The [requirements and consolidation analysis](../notes/competition-requirements-and-variants-ko.md)
+keeps three families with zero extra miners. Current outputs are experimental
+v1-derived candidates with shared `clarification.py` and cost/visibility
+guards; their [frozen development bases](../miners/baselines.json) remain
+unchanged. Winner sources, including child, are research donors.
 
 This archive covers **232 public race records: 227 completed and 5 cancelled**,
 plus **175 top-status events**. All **181 distinct winner/former-top source
@@ -30,6 +39,7 @@ Start with:
 - [Every race, categorized and linked to its winner](COMPETITIONS.md)
 - [Every winner source version and its weakness notes](WINNERS.md)
 - [Detailed December 3 REIGN audit](notes/2026-12-03-REIGN.md)
+- [child's observed-field questions, partial answers and evidence limits](notes/child-hidden-needs-ko.md)
 - [Manual historical case studies](notes/historical-case-studies.md)
 - [Sources, definitions and coverage limits](notes/source-methodology.md)
 - [Development priorities supported by the findings](notes/development-priorities.md)
@@ -69,6 +79,15 @@ released race-42 feedback projections: two validator observations of each of
 90 tasks. They include 74 passes and 106 failures. These are observations of
 the historical winner, not measurements of our private miner. The feedback's
 query is redacted; visible interactions and coarse categories have limits.
+
+child's [released race-33 feedback](research/child-public/feedback-collection.json)
+adds 180 observations of 90 tasks, with 26 passes and 154 failures. Its query
+is also redacted. These are historical-source observations, not scores of the
+private candidates. The new clarification design keeps exact observed
+item/property scopes and preserves old constraints after no-preference replies;
+cost evidence and internal eligibility views still require current SKU,
+quantity, charges and procedure checks. Neither source review nor local guards
+prove future external prices or real benchmark improvement.
 
 `competitions/` has a record for each completed/cancelled race. Repeated wins
 link to the same exact-version source review. `competitions.csv`,

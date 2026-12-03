@@ -156,6 +156,40 @@ class CartLine:
 
 
 @dataclass(frozen=True)
+class CostEvidence:
+    """Observed costs for one exact request and evidence revision snapshot.
+
+    Source freshness is checked by the live adapter before this is created.
+    A final total can raise the current computed cost, never silently supply
+    an unexplained discount. Explicit verified discounts use VoucherRule.
+    """
+
+    lines: tuple[CartLine, ...]
+    candidate_revisions: tuple[tuple[CandidateKey, int], ...]
+    requirement_revision: int
+    unit: str
+    mandatory_charges: tuple[Measure | None, ...] = ()
+    final_total: Measure | None = None
+    has_final_total: bool = False
+    complete: bool = True
+    source_id: str = ""
+
+
+@dataclass(frozen=True)
+class CatalogVisibility:
+    """A scoped, recomputed view, never a permanent product blacklist."""
+
+    eligible: tuple[CandidateKey, ...]
+    excluded: tuple[CandidateKey, ...]
+    pending: tuple[CandidateKey, ...]
+    assessments: Mapping[CandidateKey, Assessment]
+    item: str
+    quantity: int
+    unit: str
+    requirement_revision: int
+
+
+@dataclass(frozen=True)
 class VoucherRule:
     """All values and eligibility rules must come from the actual task."""
 
@@ -429,9 +463,53 @@ class StrategyEngine:
         feasible.sort(key=lambda pair: (pair[0], pair[1]))
         return Ranking(tuple(key for _, key in feasible), tuple(rejected), tuple(unresolved), bool(coverage_complete and not unresolved))
 
-    def assess_cart(self, lines: Iterable[CartLine], *, budget: Any = None, unit: str = "", expected_quantities: Mapping[str, int] | None = None, same_seller: bool = False, voucher: VoucherRule | None = None, require_stock: bool = True) -> Assessment:
+    def cost_evidence(self, lines: Iterable[CartLine], *, mandatory_charges: Iterable[Any] = (), final_total: Any = _ABSENT, unit: str = "", complete: bool = True, source_id: str = "") -> CostEvidence:
+        """Bind tool-derived charges/quote to current exact lines and revisions.
+
+        ``complete=False`` means that a live request/tool declared an unresolved
+        charge or final quote. Absence of such a declaration preserves the
+        existing price-only contract; no fee or unit schedule is invented.
+        """
+        lines = tuple(lines)
+        if not isinstance(complete, bool) or any(not isinstance(line, CartLine) for line in lines):
+            raise ValueError("cost evidence requires typed lines and completeness")
+        return CostEvidence(lines, self._cost_revisions(lines), self.requirement_revision, _label(unit), tuple(measure(charge, unit) for charge in mandatory_charges), measure(final_total, unit) if final_total is not _ABSENT else None, final_total is not _ABSENT, complete, str(source_id))
+
+    def _cost_revisions(self, lines: Iterable[CartLine]) -> tuple[tuple[CandidateKey, int], ...]:
+        return tuple(sorted((key, self.candidates[key].revision if key in self.candidates else -1) for key in {line.key for line in lines}))
+
+    @staticmethod
+    def _line_scope(lines: Iterable[CartLine]) -> str:
+        return _stable(sorted(((line.item, line.identifier, line.sku, line.quantity) for line in lines), key=_stable))
+
+    def candidate_visibility(self, keys: Iterable[CandidateKey], *, item: str = "1", quantity: int = 1, budget: Any = None, unit: str = "", voucher: VoucherRule | None = None, same_seller: bool = False, cost_by_key: Mapping[CandidateKey, CostEvidence] | None = None) -> CatalogVisibility:
+        """Preview exact item/SKU/quantity alternatives without observing a cart.
+
+        Other requested item scopes are not treated as missing from this local
+        view. A whole basket still requires preview_cart/assess_cart. Unknown
+        cost or stock remains pending; every call reads current engine facts.
+        """
+        item = str(item)
+        eligible, excluded, pending, assessments = [], [], [], {}
+        for key in dict.fromkeys(keys):
+            if isinstance(quantity, bool) or not isinstance(quantity, int) or quantity < 1:
+                result = Assessment("unknown", unknown=("requested quantity is unresolved",))
+            else:
+                result = self._assess_cart((CartLine(key[0], key[1], quantity, item),), budget=budget, unit=unit, expected_quantities={item: quantity}, same_seller=same_seller, voucher=voucher, cost_evidence=(cost_by_key or {}).get(key), require_money=True, required_items={item})
+            assessments[key] = result
+            (eligible if result.passed else excluded if result.status == "fail" else pending).append(key)
+        return CatalogVisibility(tuple(eligible), tuple(excluded), tuple(pending), assessments, item, quantity, _label(unit), self.requirement_revision)
+
+    def assess_cart(self, lines: Iterable[CartLine], *, budget: Any = None, unit: str = "", expected_quantities: Mapping[str, int] | None = None, same_seller: bool = False, voucher: VoucherRule | None = None, require_stock: bool = True, cost_evidence: CostEvidence | None = None) -> Assessment:
         lines = tuple(lines)
         self.observe_cart(lines)
+        return self.preview_cart(lines, budget=budget, unit=unit, expected_quantities=expected_quantities, same_seller=same_seller, voucher=voucher, require_stock=require_stock, cost_evidence=cost_evidence)
+
+    def preview_cart(self, lines: Iterable[CartLine], *, budget: Any = None, unit: str = "", expected_quantities: Mapping[str, int] | None = None, same_seller: bool = False, voucher: VoucherRule | None = None, require_stock: bool = True, cost_evidence: CostEvidence | None = None) -> Assessment:
+        """Assess final invariants without changing approvals, cart or reviews."""
+        return self._assess_cart(tuple(lines), budget=budget, unit=unit, expected_quantities=expected_quantities, same_seller=same_seller, voucher=voucher, require_stock=require_stock, cost_evidence=cost_evidence)
+
+    def _assess_cart(self, lines: tuple[CartLine, ...], *, budget: Any = None, unit: str = "", expected_quantities: Mapping[str, int] | None = None, same_seller: bool = False, voucher: VoucherRule | None = None, require_stock: bool = True, cost_evidence: CostEvidence | None = None, require_money: bool = False, required_items: set[str] | None = None) -> Assessment:
         failed, unknown, satisfied = [], [], []
         if not lines:
             return Assessment("unknown", unknown=("cart is empty",))
@@ -439,8 +517,13 @@ class StrategyEngine:
         amounts: dict[CandidateKey, Decimal] = {}
         sellers: set[str] = set()
         seller_by_key: dict[CandidateKey, str] = {}
-        need_money = budget is not None or voucher is not None
-        target_unit = unit or (voucher.unit if voucher else "")
+        need_money = require_money or budget is not None or voucher is not None or cost_evidence is not None
+        target_unit = unit or (voucher.unit if voucher else "") or (cost_evidence.unit if isinstance(cost_evidence, CostEvidence) else "")
+        valid_cost = isinstance(cost_evidence, CostEvidence) and cost_evidence.requirement_revision == self.requirement_revision and cost_evidence.candidate_revisions == self._cost_revisions(lines) and self._line_scope(cost_evidence.lines) == self._line_scope(lines)
+        if cost_evidence is not None and not valid_cost:
+            unknown.append("cost evidence is stale or scoped to another request")
+        if valid_cost and cost_evidence.complete is not True:
+            unknown.append("mandatory charges/final quote are unresolved")
         for line in lines:
             if isinstance(line.quantity, bool) or not isinstance(line.quantity, int) or line.quantity < 1:
                 failed.append("quantity must be a positive integer")
@@ -470,7 +553,7 @@ class StrategyEngine:
                 failed.append("required quantity: " + item)
         if expected_quantities is not None:
             failed.extend("unexpected item: " + item for item in quantities if item not in expected_quantities)
-        for item in {constraint.item for constraint in self.requirements if constraint.hard}:
+        for item in {constraint.item for constraint in self.requirements if constraint.hard and (required_items is None or constraint.item in required_items)}:
             if not quantities.get(item):
                 failed.append("missing required item: " + item)
         if same_seller and len(sellers) > 1:
@@ -498,6 +581,19 @@ class StrategyEngine:
                         discount = min(discount, discount_cap)
                     discount = min(eligible, discount)
                 total -= discount
+            if valid_cost:
+                for charge in cost_evidence.mandatory_charges:
+                    amount = self._in_unit(charge, target_unit) if isinstance(charge, Measure) else None
+                    if amount is None or amount < 0:
+                        unknown.append("mandatory charge/unit is unresolved")
+                    else:
+                        total += amount
+                if cost_evidence.has_final_total:
+                    observed = self._in_unit(cost_evidence.final_total, target_unit) if isinstance(cost_evidence.final_total, Measure) else None
+                    if observed is None or observed < 0:
+                        unknown.append("final total/unit is unresolved")
+                    else:
+                        total = max(total, observed)
             if budget is not None:
                 cap = _decimal(budget)
                 if cap is None or cap < 0:

@@ -2,7 +2,7 @@
   "family": "mixed_adaptive",
   "title": "혼합 적응형",
   "artifact": "miners/03_mixed_adaptive/agent.py",
-  "role": "development_baseline",
+  "role": "development_candidate",
   "development_baseline": {
     "family": "mixed_adaptive",
     "baseline_id": "mixed_adaptive.v1",
@@ -28,6 +28,16 @@
       "name": "Ken"
     }
   ],
+  "feature_sources": [
+    {
+      "version": "06b04862-d027-72e3-8000-e940138627b3",
+      "name": "child",
+      "path": "winners/research/raw-leaders/06b04862-d027-72e3-8000-e940138627b3/agent.py",
+      "sha256": "b4261eed9381afbdbf7db3f58e88300ebbea701e5bd0e53c9dd1e670c1d5e74c",
+      "review": "winners/notes/child-hidden-needs-ko.md",
+      "adoption": "Independent observed-field question ledger, one-property questions and item fairness. No learned winner coefficients or claim of established hidden-needs superiority."
+    }
+  ],
   "mechanisms": [
     "REIGN: 현재 세계의 검색·변경·최종 점검",
     "Ken: 질문 계획·부정 조건·호환 및 참조 요구"
@@ -37,13 +47,17 @@
     "최신 증거만 stale 상태 해제",
     "수량 변경 뒤 승인 재요구",
     "질문 및 종료 예산의 의존관계 예약",
-    "5개 초기 표본과 변경·질문 우선 큐"
+    "5개 초기 표본과 변경·질문 우선 큐",
+    "실제 관측 속성 키·요청 힌트·품목 간 질문 배분과 답변 출처 원장",
+    "필수 승인 예산을 보존하는 단일 속성 질문",
+    "현재 가격·수량별 eligible/excluded/pending 후보 분리",
+    "선언된 최종 비용의 정확한 장바구니·revision 결합 및 낡은 검색 가격 복원 차단"
   ],
   "preflight": {
-    "bytes": 92882,
-    "sha256": "2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73",
+    "bytes": 131652,
+    "sha256": "2f1d744f3b359f74e0e48f1b3abf597fbf8de625f30e3aad0e28bca469a3096e",
     "safety_limit_bytes": 900000,
-    "headroom_bytes": 807118,
+    "headroom_bytes": 768348,
     "utf8": true,
     "syntax": true,
     "single_entry_point": true,

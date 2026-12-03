@@ -7,10 +7,14 @@ not a pasted winner, an import of winner code, or a claim of equivalent scores.
 The immutable winner sources and their exact SHA-256 values remain in
 `../winners/agents/*/metadata.json`; the additional raw leader Destroyer is
 preserved separately in `../winners/research/raw-leaders/` and the
-[additional-source manifest](../winners/research/additional-source-manifest.json).
-The [packaging registry](../miners/registry.json) supplies the authoritative
-selected base associations; their functional relevance is a hypothesis until
-evaluated under the same authorized task distribution.
+[raw-leader source manifest](../winners/research/raw-leader-source-manifest.json).
+The [development baseline registry](../miners/baselines.json) pins the three
+unchanged frozen v1 artifacts. The [packaging registry](../miners/registry.json)
+supplies the current experimental candidates' parent identities, historical
+donors, feature sources, hashes and byte counts. Historical source relevance
+remains a hypothesis until evaluated under the same authorized task distribution.
+Shared code now includes `profile_support.py`, `strategy_engine.py`,
+`clarification.py` and `mining_runtime.py`; none imports an archived competitor.
 
 ## Selected artifact associations
 
@@ -20,8 +24,10 @@ evaluated under the same authorized task distribution.
 | [multi_optimizer](../miners/02_multi_optimizer/agent.py) | [Destroyer v1](../winners/research/raw-leaders/06abd4ae-ccb0-7c12-8000-e2827802cc51/metadata.json) + C.RONALDO v1 | Separate feasibility, ordered ranking and supporting evidence; preserve candidate coverage rather than relax hard constraints. |
 | [mixed_adaptive](../miners/03_mixed_adaptive/agent.py) | [REIGN v2](../winners/agents/06b105ae-7172-74b7-8000-55560959112a/metadata.json) + [Ken v8](../winners/agents/06b09b00-4a6a-7ea4-8000-24cdb7213321/metadata.json) | Revisit changing evidence and question priorities while preserving requirements, process dependencies and finishing reserves. |
 
-These are source-review associations recorded for the artifacts, not literal
-forks or measured performance descendants. The detailed table below also lists
+These are historical source-review associations, not the current development
+starting points, literal forks or measured performance descendants. Updates
+derive from each family's designated v1 and do not rewrite or automatically
+promote it. The detailed table below also lists
 auxiliary sources reviewed for common invariants; those entries do not add
 selected baselines to the registry or prove that every source-specific routine
 was implemented. In particular, proposed cross-family additions in the
@@ -37,6 +43,15 @@ daily raw supremacy. The [family evidence](../winners/research/family-performanc
 and [Ken audit](../winners/notes/ken-lineage-ko.md) preserve those distinctions.
 The new artifacts have no measured practice or race score in the registry.
 
+The additional [child v4 audit](../winners/notes/child-hidden-needs-ko.md)
+supports an independent experimental clarification module. Its race-33 raw
+lead and released questions do not establish superiority on tasks with hidden
+needs: the necessary labels and denominator are unavailable. Its unvalidated
+31-feature coefficients and unrelated request/quantity assumptions are not
+transferred. [Requirements and consolidation](competition-requirements-and-variants-ko.md)
+retain three families and propose zero extra miners; shared additions are
+candidate updates rather than new family directories.
+
 ## Source ideas and deliberate changes
 
 | Source evidence | Portable idea retained | Reimplementation and correction |
@@ -51,6 +66,7 @@ The new artifacts have no measured practice or race score in the registry.
 | cartwright, version `06aa9788-055e-7f2a-8000-4f790eec8886`, `_order_args:463`, `_fallback_order:519` and `run:575` | Finish with a verified candidate under remaining budgets | The library exposes one assessment and procedure gate for every normal, deadline and repair path. An optional schema argument does not erase a shopper procedure. Integration must call the same gates on all terminal paths. |
 | giyu, version `06aaad47-43f6-7bc0-8000-f1d3c5659719`, `run:667` | Stop checkout on observed stock failure | Stock remains false through every repeated evaluation until newer positive evidence arrives; there is no one-warning exception. |
 | Legacy share/first/sharp, detailed [case studies](../winners/notes/historical-case-studies.md) | Distinguish item feasibility, seller joins and voucher/basket reasoning | Runtime `VoucherRule` and explicit seller/quantity checks are separate from item relevance. Fractional bounds and totals are not truncated, and a failed common-shop requirement cannot become independent cross-seller purchases. Legacy endpoints are not reused in current worlds. |
+| child v4, version `06b04862-d027-72e3-8000-e940138627b3`, [question audit](../winners/notes/child-hidden-needs-ko.md) | Build questions from observed properties and retain item-scoped responses | `ClarificationLedger` uses exact observed fields, scoped partial responses, explicit no-preference/unhelpful states and actual response provenance. No learned winner coefficients, fixed property inventory or inferred hidden answer is copied. |
 
 Ken's `km_engine:3279` shares its main and interviewer `__dict__`; the new engine
 keeps its own namespaced state. No inherited shape, category, price or review
@@ -75,6 +91,42 @@ criteria, sellers, voucher eligibility and procedure dependencies are runtime
 inputs. An unknown input is not a successful check. Generic units with different
 spellings remain incomparable unless the world supplies their relationship.
 
+## Experimental clarification and current-cost views
+
+`clarification.py` ranks optional, one-property proposals using actual opened
+records and grounded shopper hints. Item balance, observed coverage and value
+distinctions guide proposals; they never create requirements. A partial reply
+resolves only the identified item/property, and an answer about a different
+property must be recorded separately. No preference preserves earlier hard
+constraints. Unhelpful or ambiguous replies remain unresolved rather than
+being counted as discoveries. Registration does not by itself prove the model
+recognized every relevant hidden need.
+
+`CostEvidence` binds observed mandatory charges/final totals to exact item,
+product, SKU and quantity lines, literal money unit, candidate revisions and
+requirement revision. Reusing an old quote for changed lines or facts is
+unknown. The live adapter accepts evidence only from the actual response and
+its supplied paths and scope; a supplied local-step validity limit is checked.
+Unresolved declared costs remain unknown. A price-only world does not acquire
+imagined fees. The engine does not grant an unexplained discount merely because
+an observed total is lower than the amount otherwise established.
+
+`preview_cart` and `candidate_visibility` assess alternatives without mutating
+the real cart, approvals or review cache. Their eligible/excluded/pending sets
+are internal planning views for a specific item/quantity and current facts,
+not an external storefront or a permanent product blacklist. Item-level
+eligibility cannot prove affordability of a coupled multi-item basket. Final
+purchase still checks the exact whole basket, current cost evidence and duties.
+Opened products' search summaries cannot restore stale offers; fresh SKU offer
+evidence stays separate from product-wide or other-variant values.
+
+These additions are implemented candidate mechanisms, not a complete generic
+quote protocol. Automatic discovery of every quote interface, arbitrary server
+time expiry, atomic price locks/checkout ceilings, full compatibility graphs
+and globally optimal basket search remain separate work. Deterministic Decimal
+arithmetic does not make model extraction of units, fields or tool semantics
+infallible, and a local guard cannot prevent unobservable future price changes.
+
 ## Integration contract
 
 An adapter first calls `set_requirements` with item-scoped `Constraint` objects
@@ -91,10 +143,23 @@ stale. Reading an unrelated product does not revoke a current cart approval.
 Required approvals should use `repeat_on_change=True`; unrelated permanent
 process duties such as reading a policy normally should not.
 
+The live adapter also binds each declared procedure to its exact planned tool
+and arguments in `procedure_actions`, including approval message text. A
+blanket shopper-message role cannot establish the purpose of every call. A
+property question cannot complete purchase approval, and completion requires
+the fresh response to the actual bound action after the relevant change.
+Bindings are refreshed after cart, requirement or cost changes. Preserve
+messages and steps for renewed approval when an optional answer can change an
+already approved request; optional clarification must not consume that reserve.
+
 Before a terminal action, combine `assess_cart` with `schedule`. The scheduler
 alone proves only the procedure and budget preconditions; it does not prove a
 cart is suitable. The cart assessment alone does not prove a required approval
-occurred. `rank(..., coverage_complete=False)` never claims global optimality
+occurred. Before cart additions, inspect exact item/SKU/quantity feasibility;
+before buying, obtain/recheck the current offer and any contract-required
+charges/final quote. A supported quote ID, price lock or maximum-payable
+argument can be used only under its actual supplied schema and semantics.
+`rank(..., coverage_complete=False)` never claims global optimality
 from a sampled catalog. A caller may set coverage complete only on actual,
 compatible evidence of exhausted or bounded candidate coverage.
 
@@ -113,3 +178,7 @@ and Pareto trade-offs, fractional totals, seller joins, voucher eligibility,
 required dependencies, question reservations and finishing budgets. Tests do
 not use paid inference or run downloaded agent files. Passing these fixtures
 establishes local invariant behavior, not a race-performance advantage.
+
+The historical 156-test result belongs to frozen v1 registration. Current
+candidate counts, sizes and validation evidence must be read from the current
+registry and recorded validation outputs; no current total is inferred here.

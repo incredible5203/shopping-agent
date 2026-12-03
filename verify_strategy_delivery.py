@@ -151,6 +151,25 @@ def verify() -> dict[str, Any]:
     require(public.get("strategy_counts") == dict(Counter(row["prepared_strategy"] for row in requests)), "public prepared-strategy totals are stale")
     require(set(public["strategy_counts"]) == EXPECTED_FAMILIES, "public taxonomy refers to an unexpected prepared family")
 
+    child_review = load(RESEARCH / "child-hidden-needs.json")
+    require(child_review["identity"]["agent_version_id"] == "06b04862-d027-72e3-8000-e940138627b3", "child review identity mismatch")
+    require(all(child_review["conditional_hidden_need_detection"][key] is None for key in ("numerator", "denominator", "rate")), "unobservable conditional detection rate must remain unknown")
+    feedback = []
+    public_paths = set()
+    for row in child_review["public_files"]:
+        path = relative_path(WINNERS, row["path"])
+        item = info(path)
+        require(item["sha256"] == row["sha256"] and item["bytes"] == row["bytes"], f"child public evidence checksum mismatch: {row['path']}")
+        public_paths.add(path)
+        if path.parent.name == "feedback":
+            feedback.append(json.loads(path.read_text()))
+    require(public_paths == {path.resolve() for path in (RESEARCH / "child-public").rglob("*.json")}, "child evidence inventory differs from its manifest")
+    require(len(feedback) == len({row["episode_result_id"] for row in feedback}) == 180, "child public feedback coverage is incomplete")
+    require(all(row.get("query") is None and row.get("family") == "world" for row in feedback), "child public visibility assumptions changed")
+    verdicts = dict(Counter("passed" if row["passed"] else "failed" for row in feedback))
+    failures = dict(Counter(row["failure_category"] for row in feedback if not row["passed"]))
+    require(verdicts == child_review["public_feedback"]["verdict_counts"] and failures == child_review["public_feedback"]["failure_categories"], "child public feedback aggregates mismatch")
+
     registry = load(ROOT / "miners" / "registry.json")
     development_manifest = load(ROOT / "miners" / "baselines.json")
     development_baselines = prepare_miners.load_development_baselines()
@@ -166,6 +185,7 @@ def verify() -> dict[str, Any]:
     require(prepare_miners.MAX_SOURCE_BYTES == 900_000, "builder safety limit differs from the delivery contract")
     artifacts = []
     development_sources = []
+    feature_sources = {}
     baseline_sources: dict[str, dict[str, Any]] = {}
     for entry in entries:
         family = entry["family"]
@@ -188,6 +208,14 @@ def verify() -> dict[str, Any]:
         require(entry.get("role") == expected_role, f"development baseline/candidate role is incorrect: {family}")
         require(entry.get("baseline_sources_role") == "historical_research_donors", f"research donors are not distinguished from development baselines: {family}")
         development_sources.append({**development, "verified_source": frozen_info, "matches_selected_commit": True})
+        require(entry.get("feature_sources") == prepare_miners.FEATURE_SOURCES, f"feature source registry is inconsistent: {family}")
+        for feature in entry.get("feature_sources", []):
+            feature_path = relative_path(ROOT, feature["path"])
+            item = info(feature_path)
+            provenance = raw_by_id.get(feature["version"]) or originals.get(feature["version"])
+            require(provenance is not None and provenance.get("sha256") == item["sha256"] == feature["sha256"], f"feature source hash mismatch: {feature['version']}")
+            require(relative_path(ROOT, feature["review"]).is_file(), f"feature source review is missing: {feature['version']}")
+            feature_sources[feature["version"]] = feature
         baselines = entry.get("baseline_sources", [])
         require([base.get("version") for base in baselines] == spec["bases"], f"baseline version list differs from builder: {family}")
         for baseline in baselines:
@@ -202,7 +230,7 @@ def verify() -> dict[str, Any]:
             baseline_sources[version] = {"agent_version_id": version, **item}
         artifacts.append({"family": family, "path": str(path.relative_to(ROOT)), **preflight, "role": entry["role"], "development_baseline_id": development["baseline_id"], "baseline_versions": [base["version"] for base in baselines]})
     require(len({artifact["sha256"] for artifact in artifacts}) == 3, "submission artifacts are byte-identical across families")
-    for name in ("profile_support.py", "strategy_engine.py", "mining_runtime.py", "prepare_miners.py", "verify_strategy_delivery.py"):
+    for name in ("profile_support.py", "strategy_engine.py", "clarification.py", "mining_runtime.py", "prepare_miners.py", "verify_strategy_delivery.py"):
         item = info(ROOT / name)
         inputs[item["path"]] = item["sha256"]
 
@@ -215,6 +243,8 @@ def verify() -> dict[str, Any]:
         "artifacts": sorted(artifacts, key=lambda a: a["family"]),
         "baseline_sources": sorted(baseline_sources.values(), key=lambda s: s["agent_version_id"]),
         "development_baselines": sorted(development_sources, key=lambda s: s["family"]),
+        "feature_sources": sorted(feature_sources.values(), key=lambda s: s["version"]),
+        "child_review": {"public_files_verified": len(public_paths), "episodes": len(feedback), "verdicts": verdicts, "failure_categories": failures, "conditional_detection_rate": None},
         "raw_leader_sources": sorted(archived_sources, key=lambda s: s["agent_version_id"]),
         "unavailable_sources": sorted(unavailable, key=lambda s: s["agent_version_id"]),
     }

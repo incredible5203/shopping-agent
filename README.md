@@ -8,7 +8,7 @@ The December 3, 2026 investigation prepares **three functional submission
 candidates**. Each directory contains one self-contained `agent.py`, its
 registry, baseline source identities and SHA-256, and enhancement notes:
 
-| Functional family | Submission candidate | Primary research baselines |
+| Functional family | Current experimental candidate | Historical research donors |
 | --- | --- | --- |
 | 단일 속성 정밀형 | [`miners/01_single_precision/agent.py`](miners/01_single_precision/agent.py) | C.RONALDO, hioro |
 | 다중 속성 최적화형 | [`miners/02_multi_optimizer/agent.py`](miners/02_multi_optimizer/agent.py) | Destroyer, C.RONALDO |
@@ -18,7 +18,9 @@ Start with the [Korean implementation and conflict analysis](notes/strategy-fami
 [competition classification and functional evidence](winners/notes/competition-strategy-taxonomy-ko.md),
 [every race's classification](winners/notes/competition-functional-index-ko.md),
 and [Ken's wins, versions and weaknesses](winners/notes/ken-lineage-ko.md).
-The [registry](miners/registry.json) records actual sizes and provenance.
+Also read the [child question-module audit](winners/notes/child-hidden-needs-ko.md)
+and [specific requirements, consolidation and candidate counts](notes/competition-requirements-and-variants-ko.md).
+The [registry](miners/registry.json) records current sizes, roles and provenance.
 
 The user has designated these three prepared miners as the **development
 baselines for future updates in their respective families**. The
@@ -26,13 +28,28 @@ baselines for future updates in their respective families**. The
 hashes and source commit. Each family preserves its original
 `baselines/v1/agent.py`; current `agent.py` files are the development outputs.
 Follow the [baseline update workflow](notes/development-baselines-ko.md).
-Historical winner sources remain research donors.
+The current outputs are experimental v1-derived development candidates;
+the frozen v1 bytes and baseline identities remain unchanged. Historical
+winner sources, including child, remain research donors rather than new
+development baselines. There are still three families; no extra family
+directories were introduced for these shared additions.
+
+See the [integration and validation record](notes/child-integration-and-validation-ko.md)
+for the selected child mechanisms, current-cost safeguards and offline results.
 
 The candidates independently reimplement reviewed mechanisms. They share a
 runtime-derived store profile, evidence and requirement ledger, exact basket
 arithmetic and procedure checks; their retrieval, verification, comparison and
-question priorities differ. They contain no fixed product/attribute/unit lookup
-tables. The earlier [`agent.py`](agent.py) and [store-profile notes](notes/store-strategy.md)
+question priorities differ. Shared implementation lives in
+`profile_support.py`, `strategy_engine.py`, `clarification.py` and
+`mining_runtime.py`. The clarification ledger uses exact observed fields,
+keeps partial answers scoped to their item/property, and preserves earlier
+constraints after a no-preference reply. Current SKU/quantity cost evidence
+and internal eligible/excluded/pending views support final checks without
+turning a failed or unknown candidate into a verified choice. Purchase
+approval uses an exact declared procedure action and retains reapproval
+reserve; a product-property answer is not purchase consent.
+They contain no fixed product/attribute/unit lookup tables. The earlier [`agent.py`](agent.py) and [store-profile notes](notes/store-strategy.md)
 are historical regression inputs, not the current submission candidate.
 
 The archive preserves 181 recorded-winner/former-top source versions and 152
@@ -47,7 +64,6 @@ From this repository, with the upstream checkout alongside it:
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-dev.txt
-python3 build_profile_support.py
 python3 prepare_miners.py
 .venv/bin/python -m pytest -q tests
 python3 winners/verify_archive.py
@@ -60,7 +76,7 @@ before the documented 1 MB submission limit. It generates readable source
 without encoding or compression. See [development requirements](AGENTS.md)
 and the [shared engine contract](notes/strategy-engine.md).
 
-All validation to date is offline with mocked inference/environment calls.
+All candidate validation to date is offline with mocked inference/environment calls.
 No practice scoring, paid inference, wallet action or live submission was
 performed. Historical winners' scores are not scores of these new candidates.
 Local checks also do not replace the server's acceptance checks.

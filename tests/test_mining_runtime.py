@@ -83,6 +83,7 @@ def plan(**changes):
         "money_unit": "credits", "same_seller": False,
         "criteria": [], "pareto": False, "questions_limit": 3,
         "procedures": [], "candidate_items": {"a": "1"},
+        "procedure_actions": [{"identifier": "approval", "tool_name": "AskShopper", "args": {"message": "May I buy this exact cart?"}}],
         "roles": [
             {"tool": "ReadItem", "role": "detail"},
             {"tool": "FindItems", "role": "search"},
@@ -137,6 +138,7 @@ def cart_observation(state, quantity=1, *, step=2):
 
 
 def complete_approval(state, *, step=3, value=None, identifier="approval", attempt="approval", **completion):
+    state.apply({"requirements_complete": True, "roles": plan()["roles"], "procedure_actions": [{"identifier": attempt, "tool_name": "AskShopper", "args": {"message": "May I buy this exact cart?"}}]}, step - 1)
     observe(
         state, {"approved": True} if value is None else value,
         name="AskShopper", args={"message": "May I buy this exact cart?"},

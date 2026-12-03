@@ -2,7 +2,7 @@
   "family": "single_precision",
   "title": "단일 속성 정밀형",
   "artifact": "miners/01_single_precision/agent.py",
-  "role": "development_baseline",
+  "role": "development_candidate",
   "development_baseline": {
     "family": "single_precision",
     "baseline_id": "single_precision.v1",
@@ -28,6 +28,16 @@
       "name": "hioro"
     }
   ],
+  "feature_sources": [
+    {
+      "version": "06b04862-d027-72e3-8000-e940138627b3",
+      "name": "child",
+      "path": "winners/research/raw-leaders/06b04862-d027-72e3-8000-e940138627b3/agent.py",
+      "sha256": "b4261eed9381afbdbf7db3f58e88300ebbea701e5bd0e53c9dd1e670c1d5e74c",
+      "review": "winners/notes/child-hidden-needs-ko.md",
+      "adoption": "Independent observed-field question ledger, one-property questions and item fairness. No learned winner coefficients or claim of established hidden-needs superiority."
+    }
+  ],
   "mechanisms": [
     "C.RONALDO: 관측 기반 검색 확장",
     "hioro: 속성별 결정론 검증"
@@ -35,13 +45,17 @@
   "enhancements": [
     "어느 하드 조건도 순위 벌점으로 바꾸지 않음",
     "동적 속성명과 사실 출처",
-    "3개 초기 표본과 검증 우선 큐"
+    "3개 초기 표본과 검증 우선 큐",
+    "실제 관측 속성 키·요청 힌트·품목 간 질문 배분과 답변 출처 원장",
+    "필수 승인 예산을 보존하는 단일 속성 질문",
+    "현재 가격·수량별 eligible/excluded/pending 후보 분리",
+    "선언된 최종 비용의 정확한 장바구니·revision 결합 및 낡은 검색 가격 복원 차단"
   ],
   "preflight": {
-    "bytes": 92884,
-    "sha256": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a",
+    "bytes": 131654,
+    "sha256": "9c10e3cb6547e8ee340b7ccfc28db69b7f613bb6a8769f4557ffa3205100be13",
     "safety_limit_bytes": 900000,
-    "headroom_bytes": 807116,
+    "headroom_bytes": 768346,
     "utf8": true,
     "syntax": true,
     "single_entry_point": true,

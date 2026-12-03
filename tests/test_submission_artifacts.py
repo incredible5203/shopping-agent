@@ -16,14 +16,15 @@ import prepare_miners as build
 def test_standalone_bundle_is_small_parseable_and_has_one_entry(family):
     source = build.bundle(family)
     report = build.preflight_source(source)
-    assert report["bytes"] < 120_000
+    assert report["bytes"] < 160_000
     assert report["headroom_bytes"] > 700_000
     tree = ast.parse(source)
     assert sum(isinstance(n, ast.FunctionDef) and n.name == "agent_main" for n in tree.body) == 1
-    assert not any(isinstance(n, ast.ImportFrom) and n.module in {"profile_support", "strategy_engine", "mining_runtime"} for n in tree.body)
+    assert not any(isinstance(n, ast.ImportFrom) and n.module in {"profile_support", "strategy_engine", "clarification", "mining_runtime"} for n in tree.body)
     assignment = next(n for n in tree.body if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "BUILD_FAMILY" for t in n.targets))
     assert ast.literal_eval(assignment.value) == family
     assert b"KNOWN_COLOURS" not in source and b"_DOMAINS" not in source
+    assert b"HN_W" not in source and b"HN_MU" not in source and b"HN_SD" not in source
 
 
 def test_utf8_bytes_not_character_count_determine_rejection():
@@ -83,6 +84,7 @@ def isolated_baseline_build(tmp_path, monkeypatch):
     frozen_source = (PRIVATE / manifest["entries"][0]["artifact"]).read_bytes()
     write("profile_support.py", b"")
     write("strategy_engine.py", b"")
+    write("clarification.py", b"")
     write("mining_runtime.py", frozen_source)
     for name in ("winners/manifest.json", "winners/research/additional-source-manifest.json"):
         write(name, (PRIVATE / name).read_bytes())

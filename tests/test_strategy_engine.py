@@ -376,3 +376,141 @@ def test_family_policies_change_actual_work_order_but_not_hard_validation():
         assert value.evaluate("a").status == "fail"
         assert value.prioritize_work(work + [{"kind": "other", "required": True}])[0]["required"] is True
     assert first == {"single_precision": "verify", "multi_optimizer": "compare", "mixed_adaptive": "refresh"}
+
+
+def test_catalog_visibility_tracks_current_price_exclusion_and_fresh_reentry():
+    value = ready()
+    value.set_requirements([C("color", "red")])
+    observe(value, attrs={"color": "red"}, price=90, price_unit="credits", in_stock=True)
+    assert value.candidate_visibility(value.candidates, budget=100, unit="credits").eligible == (("a", ""),)
+    observe(value, attrs={}, price=110, price_unit="credits", replace=False)
+    assert value.candidate_visibility(value.candidates, budget=100, unit="credits").excluded == (("a", ""),)
+    value.note_event(fields=["@price"])
+    assert value.candidate_visibility(value.candidates, budget=100, unit="credits").pending == (("a", ""),)
+    observe(value, attrs={"color": "red"}, replace=False)
+    assert value.candidate_visibility(value.candidates, budget=100, unit="credits").pending == (("a", ""),)
+    observe(value, price=95, price_unit="credits", replace=False)
+    assert value.candidate_visibility(value.candidates, budget=100, unit="credits").eligible == (("a", ""),)
+
+
+def test_catalog_visibility_stock_failure_does_not_expire_or_become_global_ban():
+    value = ready()
+    observe(value, price=1, in_stock=False)
+    for _ in range(3):
+        assert value.candidate_visibility(value.candidates, budget=5).excluded == (("a", ""),)
+    observe(value, attrs={"irrelevant field": "fresh"}, replace=False)
+    assert value.candidate_visibility(value.candidates, budget=5).excluded == (("a", ""),)
+    observe(value, in_stock=True, replace=False)
+    assert value.candidate_visibility(value.candidates, budget=5).eligible == (("a", ""),)
+
+
+def test_catalog_visibility_is_item_quantity_and_actual_sku_scoped():
+    value = ready()
+    value.set_requirements([C("color", "red", item="first"), C("color", "blue", item="second")])
+    observe(value, attrs={"color": "red"}, sku="red", price="6.00", price_unit="credits", in_stock=True)
+    observe(value, attrs={"color": "blue"}, sku="blue", price="3.00", price_unit="credits", in_stock=True)
+    keys = [("a", "red"), ("a", "blue"), ("a", "unobserved")]
+    first = value.candidate_visibility(keys, item="first", quantity=2, budget="10.00", unit="credits")
+    assert first.eligible == ()
+    assert first.excluded == (("a", "red"), ("a", "blue"))
+    assert first.pending == (("a", "unobserved"),)
+    assert value.candidate_visibility(keys, item="first", quantity=1, budget="10.00", unit="credits").eligible == (("a", "red"),)
+    assert value.candidate_visibility(keys, item="second", quantity=2, budget="10.00", unit="credits").eligible == (("a", "blue"),)
+    assert value.preview_cart([Line("a", sku="red", item="first")]).status == "fail"  # A local view is not a complete basket.
+
+
+@pytest.mark.parametrize("quantity", [None, 0, True, 1.5])
+def test_catalog_visibility_unknown_quantity_is_pending_instead_of_product_ban(quantity):
+    value = ready()
+    observe(value, price=1, in_stock=True)
+    result = value.candidate_visibility(value.candidates, quantity=quantity, budget=5)
+    assert result.pending == (("a", ""),)
+    assert not result.excluded
+
+
+def test_catalog_visibility_requires_known_cost_and_compatible_units():
+    value = ready()
+    observe(value, in_stock=True)
+    assert value.candidate_visibility(value.candidates).pending == (("a", ""),)
+    observe(value, price=2, price_unit="task major", replace=False)
+    assert value.candidate_visibility(value.candidates, budget=500, unit="task minor").pending == (("a", ""),)
+    assert value.candidate_visibility(value.candidates, budget=2, unit="task major").eligible == (("a", ""),)
+
+
+def test_observed_mandatory_charges_use_exact_decimal_total():
+    value = ready()
+    observe(value, price="7.00", price_unit="credits", in_stock=True)
+    lines = [Line("a")]
+    costs = value.cost_evidence(lines, mandatory_charges=["3.01"], unit="credits", source_id="fresh-tool-result")
+    result = value.candidate_visibility(value.candidates, budget="10.00", unit="credits", cost_by_key={("a", ""): costs})
+    assert result.excluded == (("a", ""),)
+    assert value.preview_cart(lines, budget="10.01", unit="credits", cost_evidence=costs).passed
+    assert value.assess_cart(lines, budget="10.00", unit="credits", cost_evidence=costs).status == "fail"
+
+
+@pytest.mark.parametrize("changes", [{"complete": False}, {"mandatory_charges": [None]}, {"final_total": None}, {"mandatory_charges": [-1]}, {"mandatory_charges": ["2 other-units"]}])
+def test_declared_but_unresolved_costs_are_pending(changes):
+    value = ready()
+    observe(value, price=1, price_unit="credits", in_stock=True)
+    costs = value.cost_evidence([Line("a")], unit="credits", **changes)
+    result = value.candidate_visibility(value.candidates, budget=10, unit="credits", cost_by_key={("a", ""): costs})
+    assert result.pending == (("a", ""),)
+    assert not result.eligible
+
+
+def test_old_low_quote_cannot_resurrect_repriced_candidate():
+    value = ready()
+    observe(value, price=90, price_unit="credits", in_stock=True)
+    old = value.cost_evidence([Line("a")], final_total=90, unit="credits")
+    observe(value, price=110, price_unit="credits", replace=False)
+    view = value.candidate_visibility(value.candidates, budget=100, unit="credits", cost_by_key={("a", ""): old})
+    assert view.excluded == (("a", ""),)
+    assert "basket exceeds budget" in view.assessments[("a", "")].failures
+    observe(value, price=95, price_unit="credits", replace=False)
+    assert value.candidate_visibility(value.candidates, budget=100, unit="credits", cost_by_key={("a", ""): old}).pending == (("a", ""),)
+    fresh = value.cost_evidence([Line("a")], final_total=95, unit="credits")
+    assert value.candidate_visibility(value.candidates, budget=100, unit="credits", cost_by_key={("a", ""): fresh}).eligible == (("a", ""),)
+
+
+def test_quote_is_bound_to_requirement_quantity_item_and_sku():
+    value = ready()
+    observe(value, sku="red", price=3, in_stock=True)
+    observe(value, sku="blue", price=3, in_stock=True)
+    quote = value.cost_evidence([Line("a", sku="red")], final_total=3)
+    for other in [Line("a", sku="red", quantity=2), Line("a", sku="blue"), Line("a", sku="red", item="other")]:
+        result = value.preview_cart([other], budget=20, cost_evidence=quote)
+        assert result.status == "unknown"
+        assert any("scoped" in issue for issue in result.unknown)
+    value.set_requirements([C("new requirement", "actual")])
+    observe(value, sku="red", attrs={"new requirement": "actual"}, replace=False)
+    assert value.preview_cart([Line("a", sku="red")], budget=20, cost_evidence=quote).status == "unknown"
+
+
+def test_final_quote_cannot_invent_discount_but_verified_voucher_can():
+    value = ready()
+    observe(value, price=100, in_stock=True)
+    lines = [Line("a")]
+    quote = value.cost_evidence(lines, mandatory_charges=[5], final_total=50)
+    assert value.preview_cart(lines, budget=104, cost_evidence=quote).status == "fail"
+    voucher = engine.VoucherRule("fixed", 20, must_apply=True)
+    assert value.preview_cart(lines, budget=85, voucher=voucher, cost_evidence=quote).passed
+    expensive = value.cost_evidence(lines, final_total=120)
+    assert value.preview_cart(lines, budget=119, cost_evidence=expensive).status == "fail"
+
+
+def test_preview_does_not_touch_cart_approvals_reviews_or_revisions():
+    value = ready()
+    observe(value, "approved", price=1, in_stock=True)
+    observe(value, "alternative", price=2, in_stock=True)
+    selected = [Line("approved")]
+    value.observe_cart(selected)
+    value.set_procedures([Duty("approve", repeat_on_change=True)])
+    value.complete_procedure("approve", success=True, evidence="fresh approval")
+    value.cache_review(selected, passed=True)
+    before = (value._cart_signature, set(value._cart_keys), dict(value.completed), dict(value._reviews), value.requirement_revision, value.procedure_revision, {key: state.revision for key, state in value.candidates.items()})
+    quote = value.cost_evidence([Line("alternative")], final_total=2)
+    assert value.preview_cart([Line("alternative")], budget=5, cost_evidence=quote).passed
+    assert value.candidate_visibility(value.candidates, budget=5).eligible == (("approved", ""), ("alternative", ""))
+    after = (value._cart_signature, set(value._cart_keys), dict(value.completed), dict(value._reviews), value.requirement_revision, value.procedure_revision, {key: state.revision for key, state in value.candidates.items()})
+    assert after == before
+    assert value.has_review(selected)
