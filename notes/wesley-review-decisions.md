@@ -5,6 +5,12 @@ not implemented by this change**. The three current candidates remain the
 artifacts from `b7d8c6c`. Passing the existing offline suite does not close
 the findings below.
 
+Reconfirmed after Wesley's reply in `fc01a8f`. The
+[reply assessment](wesley-reply-assessment.md) settles C1–C8, including
+replacements for the proposed C3/C5 heuristics. The boundaries and batch order
+below incorporate those decisions; the reply's proposed algorithms are not
+accepted wholesale.
+
 ## Scope and evidence
 
 Reviewed inputs:
@@ -12,6 +18,7 @@ Reviewed inputs:
 - [Single precision review](../miners/01_single_precision/REVIEW_Wesley.md)
 - [Multi optimizer review](../miners/02_multi_optimizer/REVIEW_Wesley.md)
 - [Mixed adaptive review](../miners/03_mixed_adaptive/REVIEW_Wesley.md)
+- [Wesley's confirmation and conditions C1–C8](wesley-review-decisions-reply.md)
 
 The reviews were added in `6ad7517` and merged as
 `7c3bb94d45a2f5f4090e9889c6a7375fe126a0b1`. The previous audit concerned
@@ -84,12 +91,25 @@ An item assignment is not proved by an unrelated product's missing attribute.
 An unknown assignment remains pending until supported inclusion/exclusion.
 Do not silently remove candidates merely because the planner wants to finish.
 
+C1 adds an explicit requested product kind and a per-item
+`member / nonmember / unresolved` predicate. Purchase needs positive
+membership; `candidate_items` is a checked projection of that evidence.
+A carrying case cannot become the requested widget merely because both are
+red. Title/category evidence must support the actual relation; a substring,
+invented item id or provisional store-profile label cannot prove membership.
+Ambiguous accessory/bundle relations remain pending without fixed kind tables.
+
 A decline requires adequately scoped search coverage and evidence excluding
 every relevant discovered candidate. It must not ignore earlier unopened hits.
 Even with no earlier hits, an exhausted narrow keyword result set does not
 prove that the requested inventory is empty. Preserve unknown scope when the
 tool contract and observed query behavior cannot establish completeness.
 Apply the same discovered-inventory coverage to best/cheapest claims.
+
+Keep hard infeasibility exclusions separate from optimality pruning. An
+eligible but more expensive offer can be irrelevant to the optimum while
+still disproving a no-fit decline. C2's decline bound must prove a hard
+failure, such as a certified minimum payable cost above the budget.
 
 For an opened pending competitor, distinguish eligibility from its ability
 to improve the objective. Permit proof-based pruning only with current,
@@ -118,6 +138,17 @@ Acceptance cases:
 - Incomparable units, unknown discounts, relevant stale prices or a requested
   tie-breaker cannot be pruned away. All chosen lines still pass hard
   constraints, stock, budget, current cost and approval gates.
+
+C2 also requires positive action-budget traces: a complete hard-failing
+inventory can decline; current authoritative search-row negatives may
+exclude without granting eligibility; a contract-supported global ordering
+can bound unopened alternatives. An enum name or consistent sample is not
+that proof. Bind objective, units, quantity, SKU, scope, pagination/tail,
+freshness and applicable discounts/coupling. A 25-hit, 20-step fixture with
+a certified suffix can finish through search, one prefix inspection, required
+quote, approval and buy in five actions. Without such evidence, stay
+unresolved. Full future acceptance cases and the corrected 27/28-action
+all-open arithmetic are in the reply assessment.
 
 Two additional objective gaps were independently reproduced:
 
@@ -155,6 +186,8 @@ they must not be silently converted into weaker requirements.
 
 Repair feedback must identify the exact field/record and sanitized reason,
 including `TypeError` paths that currently lack useful validation messages.
+Under C7, this diagnostic work belongs in batch 1 before new critical shapes,
+for example `changes[0].fields: expected array of strings`.
 After repeated initial failures, permit only independently classified,
 schema-valid nonterminal discovery with an incomplete requirement plan, then
 recompile from observed fields. If no such safe action exists, return a
@@ -192,6 +225,16 @@ item, operator, value, unit, hardness and the original shopper intent.
 Rebinding cannot choose a convenient unrelated field. Invalidate affected
 proofs and approval whenever a decision-relevant binding changes.
 
+C3's proposed value-occurrence/token rule is replaced. Mechanically validate
+scope, current field evidence and unchanged intent, then require a supported
+intent-to-field relation from structured request/contract evidence, an
+established binding or a scoped shopper confirmation. Matching observed
+values or units cannot prove component/property identity. Range thresholds,
+excluded values and all `one_of` alternatives need not occur in inventory.
+Allow one successful automatic rebinding per stable intent revision; later
+rebinding requires contract/shopper reauthorization. Failed validation is
+bounded repair, not a successful rebind; exhaustion leaves unknown state.
+
 For ordinary shopper revisions, require a fresh actual message and a
 requirement-specific update linked to the question or described purchase
 proposal. Preserve operator/unit/hardness unless separately authorized.
@@ -216,6 +259,13 @@ requirement-scoped unresolved revision state. Both purchase and a decline
 that relies on it remain blocked until resolved; independent discovery and
 clarification can proceed.
 
+C4 includes explicit revisions within replies to another question: apply a
+supported size answer independently while retaining an unresolved color
+revision and its source/possible targets. Topic mismatch alone is not a
+permanent authority ban. Negated changes and mere mentions are not adopted
+revisions. Clarification preserves approval/reapproval and finish reserves;
+an omitted patch cannot revive the superseded choice.
+
 Keep the generic literal `eq`/`ne`/`one_of` contract unchanged. For values
 compiled from natural-language intent, add explicit unresolved/resolved value
 bindings scoped to the requirement and actual observed value. A differing
@@ -226,6 +276,14 @@ Literal codes/enums remain exact, and unrelated values must not all become
 unknown. `one_of` retains three-valued logic: a proven match passes, otherwise
 an unresolved member keeps the result unknown.
 
+C5 prohibits a planner flag from choosing exact interpretation, and also
+rejects inventory equality as that authority. Seeing exact `black` alongside
+`Jet Black` does not settle a natural-language black exclusion; an explicitly
+exact identifier remains literal even when absent from inventory. Require
+sourced request/contract semantics or confirmation, scoped to the comparison.
+Use the applicable normalization contract and keep unresolved relations from
+authorizing a dependent finish.
+
 Acceptance cases:
 
 - A guessed `colour` binding can be corrected to observed `color` without
@@ -234,7 +292,8 @@ Acceptance cases:
   requirement for a red body merely because both fields are observed.
 - “Actually make it blue instead” after a proposal with one unambiguous color
   target can revise that value. A multi-item or multi-field ambiguous reply
-  triggers clarification. A finish-property answer cannot change color.
+  triggers clarification. A finish-only answer without an explicit supported
+  color revision cannot change color.
 - Internal `size` inside “oversized” and `age` inside “message” grant no
   revision authority. A partial reply cannot withdraw another hard condition.
 - A natural-language exclusion of black with observed “Jet Black” remains
@@ -288,6 +347,12 @@ require immediate refresh. Do not restore the old practice of blindly
 executing stale optional alternatives, and do not assume required work is
 always immune to changes.
 
+C6 adds a controlled eight-independent-optional-action test with
+`max_steps=30`, no meaningful changes, no terminal proposal or repairs:
+initial plus interval planner calls must be 2/3/4. Terminal preflight calls
+are counted separately. Changes to referenced evidence must refresh
+immediately, and invalidated arguments never execute, even for required work.
+
 Current unmeasured constants are: 270-second episode deadline; 8-second
 cutoff; finish phase at 60 seconds remaining or `max(3, ceil(max_steps/3))`
 steps; planner/actor timeout 45 then 15 seconds; environment timeout 20 then
@@ -306,13 +371,16 @@ No silent truncation of hard constraints or approval evidence is acceptable.
 Finishing timeouts must reflect remaining required calls and deadline, with
 production p95 tuning deferred until measurement is available. The current
 constants have not been proved either adequate or inadequate by real latency.
+Under C7, record-only telemetry must precede any measured comparison,
+including an intermediate-batch run. This does not authorize a live or paid
+evaluation or change timing behavior before evidence supports it.
 
 For transport, the inspected upstream reference is commit
 `cded183d1f67b74677a2e5600734a5b1064f9e90`. Its
 [session registry](../../../public/oro/subnet/validator/session_registry.py#L339)
 locks a session, hashes the actions, caches each successful step, and returns
 the cached response only for an identical step/action. The
-[proxy route](../../../public/oro/docker/proxy/nginx.conf.template:112)
+[proxy route](../../../public/oro/docker/proxy/nginx.conf.template#L112)
 reaches this service. This supports a narrowly scoped exception to the
 previous no-redelivery policy: recover the same cached outcome, without
 performing a new environment action.
@@ -358,6 +426,13 @@ that content. Otherwise ask the shopper to confirm apparent requirements
 when they matter. Generic product/store text must never gain authority to
 withdraw a request or approve a purchase.
 
+C8 charges confirmation against the actual question allowance and preserves
+required approval/reapproval and finish reserves. Retain material unknown
+opening authority as pending evidence, not an installed shopper requirement;
+omission cannot clear it. If no safe confirmation remains, a dependent finish
+stays unresolved. Generic store text gains no unconditional terminal veto,
+and contract-established shopper content needs no redundant confirmation.
+
 ## Family priorities and delivery order
 
 No additional miner family is needed: **three current families, zero new
@@ -372,18 +447,27 @@ policy differences.
 
 Implement in these reviewable batches:
 
-1. **Correctness gates:** discovered inventory and coverage, objective scope,
-   false decline/false optimum prevention, unsupported joint objective block,
-   W4 unauthorized withdrawal/revocation persistence and W14 typed scope.
-2. **Requirement and approval state:** explicit field binding, safe revisions,
-   scoped semantic uncertainty, canonical rule/procedure fingerprints.
-3. **Input and tool integration:** field-specific validation/recovery, typed
-   change scope, quote-read classification and title/description labels.
+1. **Correctness gates and repair feedback:** W1 field-path/reason diagnostics
+   before new critical shapes; discovered inventory, positive kind membership
+   and budgeted proof paths (C1/C2); objective scope, false decline/false
+   optimum prevention and unsupported joint objective block; W4 unauthorized
+   withdrawal/pending persistence and W14 typed scope. Record-only W9
+   telemetry must be ready before any measured comparison.
+2. **Requirement and approval state:** evidence-backed field binding (C3),
+   scoped revisions and persistent pending state (C4), sourced value
+   interpretation (C5), canonical rule/procedure fingerprints.
+3. **Input and tool integration:** remaining validation/recovery, W1 bootstrap
+   discovery fallback, quote-read classification, title/description labels,
+   and W16/C8 source authority with budgeted opening confirmation.
 4. **Completion efficiency:** dependency-aware queues, bounded actor recovery,
-   identical-envelope transport recovery and context/latency telemetry.
+   identical-envelope transport recovery, context budgets and C6 queue tests.
 5. **Measured tuning:** evaluate actual latency and completion outcomes before
    changing timing constants or claiming a performance improvement. This
    review performed no live or paid measurement.
+
+See the [C1–C8 assessment](wesley-reply-assessment.md) for positive traces,
+counterexamples to the proposed heuristics and the acceptance cases required
+for each batch. The three family priorities remain unchanged.
 
 Before delivery, add meaningful regressions for each accepted defect and its
 negative cases, run the shared suite across all family artifacts, rebuild,

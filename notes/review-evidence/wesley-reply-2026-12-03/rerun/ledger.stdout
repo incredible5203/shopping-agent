@@ -1,0 +1,2357 @@
+{
+  "scope": "Offline read-only own current bundles; no live/network/winner execution",
+  "families": {
+    "single_precision": {
+      "artifact": "private/oro/miners/01_single_precision/agent.py",
+      "bytes": 172791,
+      "sha256": "5d9dd54e8eec4f53ad5ac4d1aa17379c47a750f83fe368a1c9ea56a98f62b572",
+      "shared_bundle_exact": true,
+      "W1_schema": [
+        {
+          "patch": {
+            "money_unit": null
+          },
+          "exception": "ValueError: money unit must be literal text",
+          "atomic": true
+        },
+        {
+          "patch": {
+            "expected_quantities": null
+          },
+          "exception": "ValueError: plan field cannot be null: expected_quantities",
+          "atomic": true
+        },
+        {
+          "patch": {
+            "budget": "100"
+          },
+          "exception": "ValueError: budget must be finite and nonnegative",
+          "atomic": true
+        },
+        {
+          "patch": {
+            "requirements": [
+              {
+                "id": "requested-color",
+                "item": "1",
+                "field": "color",
+                "op": "contains",
+                "value": "red",
+                "hard": true,
+                "source_id": "query",
+                "quote": "red"
+              }
+            ]
+          },
+          "exception": "ValueError: unsupported constraint operator",
+          "atomic": true
+        },
+        {
+          "patch": {
+            "criteria": [
+              {
+                "field": "@price",
+                "direction": "asc"
+              }
+            ]
+          },
+          "exception": "ValueError: ranking direction must be min or max",
+          "atomic": true
+        },
+        {
+          "patch": {
+            "voucher": {}
+          },
+          "exception": "TypeError: VoucherRule.__init__() missing 2 required positional arguments: 'kind' and 'discount'",
+          "atomic": true
+        },
+        {
+          "patch": {
+            "voucher": {
+              "kind": "fixed",
+              "discount": 1,
+              "source_id": "query"
+            }
+          },
+          "exception": "TypeError: VoucherRule.__init__() got an unexpected keyword argument 'source_id'",
+          "atomic": true
+        }
+      ],
+      "W1_runner": {
+        "planner_calls": 2,
+        "environment_calls": 0,
+        "dialogue_len": 0,
+        "second_context_feedback": null,
+        "feedback_fields": {
+          "guard_feedback": [
+            "Plan refresh retained the last valid plan: ValueError"
+          ]
+        }
+      },
+      "W3": {
+        "same_id": {
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "colour",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [
+            "requirement revision lacks evidence for its original field"
+          ],
+          "approval_floor": 0,
+          "completed": [],
+          "requirement_revision": 2,
+          "buy": [
+            false,
+            "the requirement/procedure plan is unresolved"
+          ],
+          "facts": {},
+          "offers": {}
+        },
+        "new_id": {
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "colour",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            },
+            "correct-color": {
+              "id": "correct-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 1,
+          "completed": [],
+          "requirement_revision": 2,
+          "buy": [
+            false,
+            "{\"failed\":[],\"unknown\":[\"colour\"]}"
+          ],
+          "facts": {},
+          "offers": {}
+        },
+        "query_drop": {
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "colour",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            },
+            "correct-color": {
+              "id": "correct-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 1,
+          "completed": [],
+          "requirement_revision": 2,
+          "buy": [
+            false,
+            "{\"failed\":[],\"unknown\":[\"colour\"]}"
+          ],
+          "facts": {},
+          "offers": {}
+        }
+      },
+      "W4": {
+        "approval_reply_revision": {
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [
+            "requirement revision lacks evidence for its original field"
+          ],
+          "approval_floor": 2,
+          "completed": [],
+          "requirement_revision": 2,
+          "buy": [
+            false,
+            "required process is unfinished"
+          ],
+          "facts": {},
+          "offers": {}
+        },
+        "substring_withdraw": {
+          "before": {
+            "requirements": {
+              "requested-color": {
+                "id": "requested-color",
+                "item": "1",
+                "field": "age",
+                "op": "ge",
+                "value": 18,
+                "hard": true,
+                "source_id": "query",
+                "quote": "age 18"
+              }
+            },
+            "diagnostics": [],
+            "approval_floor": 0,
+            "completed": [],
+            "requirement_revision": 1,
+            "buy": [
+              false,
+              "new shopper or cart evidence must be compiled before finishing"
+            ],
+            "facts": {},
+            "offers": {}
+          },
+          "after": {
+            "requirements": {},
+            "diagnostics": [],
+            "approval_floor": 2,
+            "completed": [],
+            "requirement_revision": 2,
+            "buy": [
+              true,
+              "typed final invariants passed"
+            ],
+            "facts": {},
+            "offers": {}
+          }
+        },
+        "revision_diagnostic_not_persistent": {
+          "blocked": {
+            "requirements": {
+              "requested-color": {
+                "id": "requested-color",
+                "item": "1",
+                "field": "color",
+                "op": "eq",
+                "value": "red",
+                "hard": true,
+                "source_id": "query",
+                "quote": "red"
+              }
+            },
+            "diagnostics": [
+              "requirement revision lacks evidence for its original field"
+            ],
+            "approval_floor": 0,
+            "completed": [],
+            "requirement_revision": 2,
+            "buy": [
+              false,
+              "the requirement/procedure plan is unresolved"
+            ],
+            "facts": {},
+            "offers": {}
+          },
+          "after_omission": {
+            "requirements": {
+              "requested-color": {
+                "id": "requested-color",
+                "item": "1",
+                "field": "color",
+                "op": "eq",
+                "value": "red",
+                "hard": true,
+                "source_id": "query",
+                "quote": "red"
+              }
+            },
+            "diagnostics": [],
+            "approval_floor": 0,
+            "completed": [],
+            "requirement_revision": 3,
+            "buy": [
+              true,
+              "typed final invariants passed"
+            ],
+            "facts": {},
+            "offers": {}
+          }
+        }
+      },
+      "W5": {
+        "control": {
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 2,
+          "completed": [
+            "approval"
+          ],
+          "requirement_revision": 1,
+          "buy": [
+            true,
+            "typed final invariants passed"
+          ],
+          "facts": {},
+          "offers": {},
+          "engine_revision_before": 1
+        },
+        "requirement_quote": {
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "one red item"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 4,
+          "completed": [],
+          "requirement_revision": 1,
+          "buy": [
+            false,
+            "required process is unfinished"
+          ],
+          "facts": {},
+          "offers": {},
+          "engine_revision_before": 1
+        },
+        "procedure_quote": {
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 4,
+          "completed": [],
+          "requirement_revision": 1,
+          "buy": [
+            false,
+            "required process is unfinished"
+          ],
+          "facts": {},
+          "offers": {},
+          "engine_revision_before": 1
+        },
+        "requirement_new_source": {
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "4",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 4,
+          "completed": [],
+          "requirement_revision": 1,
+          "buy": [
+            false,
+            "required process is unfinished"
+          ],
+          "facts": {},
+          "offers": {},
+          "engine_revision_before": 1
+        }
+      },
+      "W6": {
+        "budget": {
+          "blocked": {
+            "requirements": {
+              "requested-color": {
+                "id": "requested-color",
+                "item": "1",
+                "field": "color",
+                "op": "eq",
+                "value": "red",
+                "hard": true,
+                "source_id": "query",
+                "quote": "red"
+              }
+            },
+            "diagnostics": [
+              "request rule cannot be silently rewritten: budget"
+            ],
+            "approval_floor": 0,
+            "completed": [],
+            "requirement_revision": 1,
+            "buy": [
+              false,
+              "the requirement/procedure plan is unresolved"
+            ],
+            "facts": {},
+            "offers": {}
+          },
+          "after_omission": {
+            "requirements": {
+              "requested-color": {
+                "id": "requested-color",
+                "item": "1",
+                "field": "color",
+                "op": "eq",
+                "value": "red",
+                "hard": true,
+                "source_id": "query",
+                "quote": "red"
+              }
+            },
+            "diagnostics": [],
+            "approval_floor": 0,
+            "completed": [],
+            "requirement_revision": 1,
+            "buy": [
+              true,
+              "typed final invariants passed"
+            ],
+            "facts": {},
+            "offers": {}
+          }
+        },
+        "money_unit": {
+          "blocked": {
+            "requirements": {
+              "requested-color": {
+                "id": "requested-color",
+                "item": "1",
+                "field": "color",
+                "op": "eq",
+                "value": "red",
+                "hard": true,
+                "source_id": "query",
+                "quote": "red"
+              }
+            },
+            "diagnostics": [
+              "request rule cannot be silently rewritten: money_unit"
+            ],
+            "approval_floor": 0,
+            "completed": [],
+            "requirement_revision": 1,
+            "buy": [
+              false,
+              "the requirement/procedure plan is unresolved"
+            ],
+            "facts": {},
+            "offers": {}
+          },
+          "after_omission": {
+            "requirements": {
+              "requested-color": {
+                "id": "requested-color",
+                "item": "1",
+                "field": "color",
+                "op": "eq",
+                "value": "red",
+                "hard": true,
+                "source_id": "query",
+                "quote": "red"
+              }
+            },
+            "diagnostics": [],
+            "approval_floor": 0,
+            "completed": [],
+            "requirement_revision": 1,
+            "buy": [
+              true,
+              "typed final invariants passed"
+            ],
+            "facts": {},
+            "offers": {}
+          }
+        },
+        "criteria": {
+          "blocked": {
+            "requirements": {
+              "requested-color": {
+                "id": "requested-color",
+                "item": "1",
+                "field": "color",
+                "op": "eq",
+                "value": "red",
+                "hard": true,
+                "source_id": "query",
+                "quote": "red"
+              }
+            },
+            "diagnostics": [
+              "request rule cannot be silently rewritten: criteria"
+            ],
+            "approval_floor": 0,
+            "completed": [],
+            "requirement_revision": 1,
+            "buy": [
+              false,
+              "the requirement/procedure plan is unresolved"
+            ],
+            "facts": {},
+            "offers": {}
+          },
+          "after_omission": {
+            "requirements": {
+              "requested-color": {
+                "id": "requested-color",
+                "item": "1",
+                "field": "color",
+                "op": "eq",
+                "value": "red",
+                "hard": true,
+                "source_id": "query",
+                "quote": "red"
+              }
+            },
+            "diagnostics": [],
+            "approval_floor": 0,
+            "completed": [],
+            "requirement_revision": 1,
+            "buy": [
+              false,
+              "an optimum among observed candidates does not prove search coverage"
+            ],
+            "facts": {},
+            "offers": {}
+          }
+        }
+      },
+      "W14": {
+        "null": {
+          "exception": "TypeError: 'NoneType' object is not iterable",
+          "atomic_if_exception": true,
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 0,
+          "completed": [],
+          "requirement_revision": 1,
+          "buy": [
+            true,
+            "typed final invariants passed"
+          ],
+          "facts": {},
+          "offers": {},
+          "candidate": "CandidateState(key=('a', ''), attributes={'color': 'red'}, units={}, price=Measure(amount=Decimal('90'), unit='credits'), in_stock=True, seller='example seller', revision=1, stale=set())"
+        },
+        "\"color\"": {
+          "exception": null,
+          "atomic_if_exception": null,
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 0,
+          "completed": [],
+          "requirement_revision": 1,
+          "buy": [
+            true,
+            "typed final invariants passed"
+          ],
+          "facts": {
+            "('a', '', 'c')": 2,
+            "('a', '', 'o')": 2,
+            "('a', '', 'l')": 2,
+            "('a', '', 'r')": 2
+          },
+          "offers": {},
+          "candidate": "CandidateState(key=('a', ''), attributes={'color': 'red'}, units={}, price=Measure(amount=Decimal('90'), unit='credits'), in_stock=True, seller='example seller', revision=2, stale={'c', 'l', 'o', 'r'})"
+        },
+        "[\"color\"]": {
+          "exception": null,
+          "atomic_if_exception": null,
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 0,
+          "completed": [],
+          "requirement_revision": 1,
+          "buy": [
+            false,
+            "{\"failed\":[],\"unknown\":[\"color\"]}"
+          ],
+          "facts": {
+            "('a', '', 'color')": 2
+          },
+          "offers": {},
+          "candidate": "CandidateState(key=('a', ''), attributes={'color': 'red'}, units={}, price=Measure(amount=Decimal('90'), unit='credits'), in_stock=True, seller='example seller', revision=2, stale={'color'})"
+        },
+        "\"@seller\"": {
+          "exception": null,
+          "atomic_if_exception": null,
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 0,
+          "completed": [],
+          "requirement_revision": 1,
+          "buy": [
+            true,
+            "typed final invariants passed"
+          ],
+          "facts": {
+            "('a', '', '@')": 2,
+            "('a', '', 's')": 2,
+            "('a', '', 'e')": 2,
+            "('a', '', 'l')": 2,
+            "('a', '', 'r')": 2
+          },
+          "offers": {},
+          "candidate": "CandidateState(key=('a', ''), attributes={'color': 'red'}, units={}, price=Measure(amount=Decimal('90'), unit='credits'), in_stock=True, seller='example seller', revision=2, stale={'s', 'e', '@', 'l', 'r'})"
+        },
+        "[\"@seller\"]": {
+          "exception": null,
+          "atomic_if_exception": null,
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 0,
+          "completed": [],
+          "requirement_revision": 1,
+          "buy": [
+            false,
+            "{\"failed\":[],\"unknown\":[\"seller: a\"]}"
+          ],
+          "facts": {
+            "('a', '', '@seller')": 2
+          },
+          "offers": {},
+          "candidate": "CandidateState(key=('a', ''), attributes={'color': 'red'}, units={}, price=Measure(amount=Decimal('90'), unit='credits'), in_stock=True, seller='', revision=3, stale=set())"
+        },
+        "\"@price\"": {
+          "exception": null,
+          "atomic_if_exception": null,
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 0,
+          "completed": [],
+          "requirement_revision": 1,
+          "buy": [
+            false,
+            "{\"failed\":[],\"unknown\":[\"price/unit: a\"]}"
+          ],
+          "facts": {
+            "('a', '', '@')": 2,
+            "('a', '', 'p')": 2,
+            "('a', '', 'r')": 2,
+            "('a', '', 'i')": 2,
+            "('a', '', 'c')": 2,
+            "('a', '', 'e')": 2
+          },
+          "offers": {
+            "('a', '', 'price')": 2
+          },
+          "candidate": "CandidateState(key=('a', ''), attributes={'color': 'red'}, units={}, price=None, in_stock=True, seller='example seller', revision=3, stale={'e', '@', 'p', 'r', 'i', 'c'})"
+        },
+        "[\"@price\"]": {
+          "exception": null,
+          "atomic_if_exception": null,
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 0,
+          "completed": [],
+          "requirement_revision": 1,
+          "buy": [
+            false,
+            "{\"failed\":[],\"unknown\":[\"price/unit: a\"]}"
+          ],
+          "facts": {
+            "('a', '', '@price')": 2
+          },
+          "offers": {
+            "('a', '', 'price')": 2
+          },
+          "candidate": "CandidateState(key=('a', ''), attributes={'color': 'red'}, units={}, price=None, in_stock=True, seller='example seller', revision=3, stale=set())"
+        }
+      }
+    },
+    "multi_optimizer": {
+      "artifact": "private/oro/miners/02_multi_optimizer/agent.py",
+      "bytes": 172790,
+      "sha256": "ee97bcbd16d9af21bd04e289210d1c8403feea3d1098185b5ce558d63e06e481",
+      "shared_bundle_exact": true,
+      "W1_schema": [
+        {
+          "patch": {
+            "money_unit": null
+          },
+          "exception": "ValueError: money unit must be literal text",
+          "atomic": true
+        },
+        {
+          "patch": {
+            "expected_quantities": null
+          },
+          "exception": "ValueError: plan field cannot be null: expected_quantities",
+          "atomic": true
+        },
+        {
+          "patch": {
+            "budget": "100"
+          },
+          "exception": "ValueError: budget must be finite and nonnegative",
+          "atomic": true
+        },
+        {
+          "patch": {
+            "requirements": [
+              {
+                "id": "requested-color",
+                "item": "1",
+                "field": "color",
+                "op": "contains",
+                "value": "red",
+                "hard": true,
+                "source_id": "query",
+                "quote": "red"
+              }
+            ]
+          },
+          "exception": "ValueError: unsupported constraint operator",
+          "atomic": true
+        },
+        {
+          "patch": {
+            "criteria": [
+              {
+                "field": "@price",
+                "direction": "asc"
+              }
+            ]
+          },
+          "exception": "ValueError: ranking direction must be min or max",
+          "atomic": true
+        },
+        {
+          "patch": {
+            "voucher": {}
+          },
+          "exception": "TypeError: VoucherRule.__init__() missing 2 required positional arguments: 'kind' and 'discount'",
+          "atomic": true
+        },
+        {
+          "patch": {
+            "voucher": {
+              "kind": "fixed",
+              "discount": 1,
+              "source_id": "query"
+            }
+          },
+          "exception": "TypeError: VoucherRule.__init__() got an unexpected keyword argument 'source_id'",
+          "atomic": true
+        }
+      ],
+      "W1_runner": {
+        "planner_calls": 2,
+        "environment_calls": 0,
+        "dialogue_len": 0,
+        "second_context_feedback": null,
+        "feedback_fields": {
+          "guard_feedback": [
+            "Plan refresh retained the last valid plan: ValueError"
+          ]
+        }
+      },
+      "W3": {
+        "same_id": {
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "colour",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [
+            "requirement revision lacks evidence for its original field"
+          ],
+          "approval_floor": 0,
+          "completed": [],
+          "requirement_revision": 2,
+          "buy": [
+            false,
+            "the requirement/procedure plan is unresolved"
+          ],
+          "facts": {},
+          "offers": {}
+        },
+        "new_id": {
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "colour",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            },
+            "correct-color": {
+              "id": "correct-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 1,
+          "completed": [],
+          "requirement_revision": 2,
+          "buy": [
+            false,
+            "{\"failed\":[],\"unknown\":[\"colour\"]}"
+          ],
+          "facts": {},
+          "offers": {}
+        },
+        "query_drop": {
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "colour",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            },
+            "correct-color": {
+              "id": "correct-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 1,
+          "completed": [],
+          "requirement_revision": 2,
+          "buy": [
+            false,
+            "{\"failed\":[],\"unknown\":[\"colour\"]}"
+          ],
+          "facts": {},
+          "offers": {}
+        }
+      },
+      "W4": {
+        "approval_reply_revision": {
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [
+            "requirement revision lacks evidence for its original field"
+          ],
+          "approval_floor": 2,
+          "completed": [],
+          "requirement_revision": 2,
+          "buy": [
+            false,
+            "required process is unfinished"
+          ],
+          "facts": {},
+          "offers": {}
+        },
+        "substring_withdraw": {
+          "before": {
+            "requirements": {
+              "requested-color": {
+                "id": "requested-color",
+                "item": "1",
+                "field": "age",
+                "op": "ge",
+                "value": 18,
+                "hard": true,
+                "source_id": "query",
+                "quote": "age 18"
+              }
+            },
+            "diagnostics": [],
+            "approval_floor": 0,
+            "completed": [],
+            "requirement_revision": 1,
+            "buy": [
+              false,
+              "new shopper or cart evidence must be compiled before finishing"
+            ],
+            "facts": {},
+            "offers": {}
+          },
+          "after": {
+            "requirements": {},
+            "diagnostics": [],
+            "approval_floor": 2,
+            "completed": [],
+            "requirement_revision": 2,
+            "buy": [
+              true,
+              "typed final invariants passed"
+            ],
+            "facts": {},
+            "offers": {}
+          }
+        },
+        "revision_diagnostic_not_persistent": {
+          "blocked": {
+            "requirements": {
+              "requested-color": {
+                "id": "requested-color",
+                "item": "1",
+                "field": "color",
+                "op": "eq",
+                "value": "red",
+                "hard": true,
+                "source_id": "query",
+                "quote": "red"
+              }
+            },
+            "diagnostics": [
+              "requirement revision lacks evidence for its original field"
+            ],
+            "approval_floor": 0,
+            "completed": [],
+            "requirement_revision": 2,
+            "buy": [
+              false,
+              "the requirement/procedure plan is unresolved"
+            ],
+            "facts": {},
+            "offers": {}
+          },
+          "after_omission": {
+            "requirements": {
+              "requested-color": {
+                "id": "requested-color",
+                "item": "1",
+                "field": "color",
+                "op": "eq",
+                "value": "red",
+                "hard": true,
+                "source_id": "query",
+                "quote": "red"
+              }
+            },
+            "diagnostics": [],
+            "approval_floor": 0,
+            "completed": [],
+            "requirement_revision": 3,
+            "buy": [
+              true,
+              "typed final invariants passed"
+            ],
+            "facts": {},
+            "offers": {}
+          }
+        }
+      },
+      "W5": {
+        "control": {
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 2,
+          "completed": [
+            "approval"
+          ],
+          "requirement_revision": 1,
+          "buy": [
+            true,
+            "typed final invariants passed"
+          ],
+          "facts": {},
+          "offers": {},
+          "engine_revision_before": 1
+        },
+        "requirement_quote": {
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "one red item"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 4,
+          "completed": [],
+          "requirement_revision": 1,
+          "buy": [
+            false,
+            "required process is unfinished"
+          ],
+          "facts": {},
+          "offers": {},
+          "engine_revision_before": 1
+        },
+        "procedure_quote": {
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 4,
+          "completed": [],
+          "requirement_revision": 1,
+          "buy": [
+            false,
+            "required process is unfinished"
+          ],
+          "facts": {},
+          "offers": {},
+          "engine_revision_before": 1
+        },
+        "requirement_new_source": {
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "4",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 4,
+          "completed": [],
+          "requirement_revision": 1,
+          "buy": [
+            false,
+            "required process is unfinished"
+          ],
+          "facts": {},
+          "offers": {},
+          "engine_revision_before": 1
+        }
+      },
+      "W6": {
+        "budget": {
+          "blocked": {
+            "requirements": {
+              "requested-color": {
+                "id": "requested-color",
+                "item": "1",
+                "field": "color",
+                "op": "eq",
+                "value": "red",
+                "hard": true,
+                "source_id": "query",
+                "quote": "red"
+              }
+            },
+            "diagnostics": [
+              "request rule cannot be silently rewritten: budget"
+            ],
+            "approval_floor": 0,
+            "completed": [],
+            "requirement_revision": 1,
+            "buy": [
+              false,
+              "the requirement/procedure plan is unresolved"
+            ],
+            "facts": {},
+            "offers": {}
+          },
+          "after_omission": {
+            "requirements": {
+              "requested-color": {
+                "id": "requested-color",
+                "item": "1",
+                "field": "color",
+                "op": "eq",
+                "value": "red",
+                "hard": true,
+                "source_id": "query",
+                "quote": "red"
+              }
+            },
+            "diagnostics": [],
+            "approval_floor": 0,
+            "completed": [],
+            "requirement_revision": 1,
+            "buy": [
+              true,
+              "typed final invariants passed"
+            ],
+            "facts": {},
+            "offers": {}
+          }
+        },
+        "money_unit": {
+          "blocked": {
+            "requirements": {
+              "requested-color": {
+                "id": "requested-color",
+                "item": "1",
+                "field": "color",
+                "op": "eq",
+                "value": "red",
+                "hard": true,
+                "source_id": "query",
+                "quote": "red"
+              }
+            },
+            "diagnostics": [
+              "request rule cannot be silently rewritten: money_unit"
+            ],
+            "approval_floor": 0,
+            "completed": [],
+            "requirement_revision": 1,
+            "buy": [
+              false,
+              "the requirement/procedure plan is unresolved"
+            ],
+            "facts": {},
+            "offers": {}
+          },
+          "after_omission": {
+            "requirements": {
+              "requested-color": {
+                "id": "requested-color",
+                "item": "1",
+                "field": "color",
+                "op": "eq",
+                "value": "red",
+                "hard": true,
+                "source_id": "query",
+                "quote": "red"
+              }
+            },
+            "diagnostics": [],
+            "approval_floor": 0,
+            "completed": [],
+            "requirement_revision": 1,
+            "buy": [
+              true,
+              "typed final invariants passed"
+            ],
+            "facts": {},
+            "offers": {}
+          }
+        },
+        "criteria": {
+          "blocked": {
+            "requirements": {
+              "requested-color": {
+                "id": "requested-color",
+                "item": "1",
+                "field": "color",
+                "op": "eq",
+                "value": "red",
+                "hard": true,
+                "source_id": "query",
+                "quote": "red"
+              }
+            },
+            "diagnostics": [
+              "request rule cannot be silently rewritten: criteria"
+            ],
+            "approval_floor": 0,
+            "completed": [],
+            "requirement_revision": 1,
+            "buy": [
+              false,
+              "the requirement/procedure plan is unresolved"
+            ],
+            "facts": {},
+            "offers": {}
+          },
+          "after_omission": {
+            "requirements": {
+              "requested-color": {
+                "id": "requested-color",
+                "item": "1",
+                "field": "color",
+                "op": "eq",
+                "value": "red",
+                "hard": true,
+                "source_id": "query",
+                "quote": "red"
+              }
+            },
+            "diagnostics": [],
+            "approval_floor": 0,
+            "completed": [],
+            "requirement_revision": 1,
+            "buy": [
+              false,
+              "an optimum among observed candidates does not prove search coverage"
+            ],
+            "facts": {},
+            "offers": {}
+          }
+        }
+      },
+      "W14": {
+        "null": {
+          "exception": "TypeError: 'NoneType' object is not iterable",
+          "atomic_if_exception": true,
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 0,
+          "completed": [],
+          "requirement_revision": 1,
+          "buy": [
+            true,
+            "typed final invariants passed"
+          ],
+          "facts": {},
+          "offers": {},
+          "candidate": "CandidateState(key=('a', ''), attributes={'color': 'red'}, units={}, price=Measure(amount=Decimal('90'), unit='credits'), in_stock=True, seller='example seller', revision=1, stale=set())"
+        },
+        "\"color\"": {
+          "exception": null,
+          "atomic_if_exception": null,
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 0,
+          "completed": [],
+          "requirement_revision": 1,
+          "buy": [
+            true,
+            "typed final invariants passed"
+          ],
+          "facts": {
+            "('a', '', 'c')": 2,
+            "('a', '', 'o')": 2,
+            "('a', '', 'l')": 2,
+            "('a', '', 'r')": 2
+          },
+          "offers": {},
+          "candidate": "CandidateState(key=('a', ''), attributes={'color': 'red'}, units={}, price=Measure(amount=Decimal('90'), unit='credits'), in_stock=True, seller='example seller', revision=2, stale={'c', 'l', 'o', 'r'})"
+        },
+        "[\"color\"]": {
+          "exception": null,
+          "atomic_if_exception": null,
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 0,
+          "completed": [],
+          "requirement_revision": 1,
+          "buy": [
+            false,
+            "{\"failed\":[],\"unknown\":[\"color\"]}"
+          ],
+          "facts": {
+            "('a', '', 'color')": 2
+          },
+          "offers": {},
+          "candidate": "CandidateState(key=('a', ''), attributes={'color': 'red'}, units={}, price=Measure(amount=Decimal('90'), unit='credits'), in_stock=True, seller='example seller', revision=2, stale={'color'})"
+        },
+        "\"@seller\"": {
+          "exception": null,
+          "atomic_if_exception": null,
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 0,
+          "completed": [],
+          "requirement_revision": 1,
+          "buy": [
+            true,
+            "typed final invariants passed"
+          ],
+          "facts": {
+            "('a', '', '@')": 2,
+            "('a', '', 's')": 2,
+            "('a', '', 'e')": 2,
+            "('a', '', 'l')": 2,
+            "('a', '', 'r')": 2
+          },
+          "offers": {},
+          "candidate": "CandidateState(key=('a', ''), attributes={'color': 'red'}, units={}, price=Measure(amount=Decimal('90'), unit='credits'), in_stock=True, seller='example seller', revision=2, stale={'s', 'e', '@', 'l', 'r'})"
+        },
+        "[\"@seller\"]": {
+          "exception": null,
+          "atomic_if_exception": null,
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 0,
+          "completed": [],
+          "requirement_revision": 1,
+          "buy": [
+            false,
+            "{\"failed\":[],\"unknown\":[\"seller: a\"]}"
+          ],
+          "facts": {
+            "('a', '', '@seller')": 2
+          },
+          "offers": {},
+          "candidate": "CandidateState(key=('a', ''), attributes={'color': 'red'}, units={}, price=Measure(amount=Decimal('90'), unit='credits'), in_stock=True, seller='', revision=3, stale=set())"
+        },
+        "\"@price\"": {
+          "exception": null,
+          "atomic_if_exception": null,
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 0,
+          "completed": [],
+          "requirement_revision": 1,
+          "buy": [
+            false,
+            "{\"failed\":[],\"unknown\":[\"price/unit: a\"]}"
+          ],
+          "facts": {
+            "('a', '', '@')": 2,
+            "('a', '', 'p')": 2,
+            "('a', '', 'r')": 2,
+            "('a', '', 'i')": 2,
+            "('a', '', 'c')": 2,
+            "('a', '', 'e')": 2
+          },
+          "offers": {
+            "('a', '', 'price')": 2
+          },
+          "candidate": "CandidateState(key=('a', ''), attributes={'color': 'red'}, units={}, price=None, in_stock=True, seller='example seller', revision=3, stale={'e', '@', 'p', 'r', 'i', 'c'})"
+        },
+        "[\"@price\"]": {
+          "exception": null,
+          "atomic_if_exception": null,
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 0,
+          "completed": [],
+          "requirement_revision": 1,
+          "buy": [
+            false,
+            "{\"failed\":[],\"unknown\":[\"price/unit: a\"]}"
+          ],
+          "facts": {
+            "('a', '', '@price')": 2
+          },
+          "offers": {
+            "('a', '', 'price')": 2
+          },
+          "candidate": "CandidateState(key=('a', ''), attributes={'color': 'red'}, units={}, price=None, in_stock=True, seller='example seller', revision=3, stale=set())"
+        }
+      }
+    },
+    "mixed_adaptive": {
+      "artifact": "private/oro/miners/03_mixed_adaptive/agent.py",
+      "bytes": 172789,
+      "sha256": "1fead359ca03308cc660493427dd9394e23e7a7e0f75125d3143cd419504ea79",
+      "shared_bundle_exact": true,
+      "W1_schema": [
+        {
+          "patch": {
+            "money_unit": null
+          },
+          "exception": "ValueError: money unit must be literal text",
+          "atomic": true
+        },
+        {
+          "patch": {
+            "expected_quantities": null
+          },
+          "exception": "ValueError: plan field cannot be null: expected_quantities",
+          "atomic": true
+        },
+        {
+          "patch": {
+            "budget": "100"
+          },
+          "exception": "ValueError: budget must be finite and nonnegative",
+          "atomic": true
+        },
+        {
+          "patch": {
+            "requirements": [
+              {
+                "id": "requested-color",
+                "item": "1",
+                "field": "color",
+                "op": "contains",
+                "value": "red",
+                "hard": true,
+                "source_id": "query",
+                "quote": "red"
+              }
+            ]
+          },
+          "exception": "ValueError: unsupported constraint operator",
+          "atomic": true
+        },
+        {
+          "patch": {
+            "criteria": [
+              {
+                "field": "@price",
+                "direction": "asc"
+              }
+            ]
+          },
+          "exception": "ValueError: ranking direction must be min or max",
+          "atomic": true
+        },
+        {
+          "patch": {
+            "voucher": {}
+          },
+          "exception": "TypeError: VoucherRule.__init__() missing 2 required positional arguments: 'kind' and 'discount'",
+          "atomic": true
+        },
+        {
+          "patch": {
+            "voucher": {
+              "kind": "fixed",
+              "discount": 1,
+              "source_id": "query"
+            }
+          },
+          "exception": "TypeError: VoucherRule.__init__() got an unexpected keyword argument 'source_id'",
+          "atomic": true
+        }
+      ],
+      "W1_runner": {
+        "planner_calls": 2,
+        "environment_calls": 0,
+        "dialogue_len": 0,
+        "second_context_feedback": null,
+        "feedback_fields": {
+          "guard_feedback": [
+            "Plan refresh retained the last valid plan: ValueError"
+          ]
+        }
+      },
+      "W3": {
+        "same_id": {
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "colour",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [
+            "requirement revision lacks evidence for its original field"
+          ],
+          "approval_floor": 0,
+          "completed": [],
+          "requirement_revision": 2,
+          "buy": [
+            false,
+            "the requirement/procedure plan is unresolved"
+          ],
+          "facts": {},
+          "offers": {}
+        },
+        "new_id": {
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "colour",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            },
+            "correct-color": {
+              "id": "correct-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 1,
+          "completed": [],
+          "requirement_revision": 2,
+          "buy": [
+            false,
+            "{\"failed\":[],\"unknown\":[\"colour\"]}"
+          ],
+          "facts": {},
+          "offers": {}
+        },
+        "query_drop": {
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "colour",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            },
+            "correct-color": {
+              "id": "correct-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 1,
+          "completed": [],
+          "requirement_revision": 2,
+          "buy": [
+            false,
+            "{\"failed\":[],\"unknown\":[\"colour\"]}"
+          ],
+          "facts": {},
+          "offers": {}
+        }
+      },
+      "W4": {
+        "approval_reply_revision": {
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [
+            "requirement revision lacks evidence for its original field"
+          ],
+          "approval_floor": 2,
+          "completed": [],
+          "requirement_revision": 2,
+          "buy": [
+            false,
+            "required process is unfinished"
+          ],
+          "facts": {},
+          "offers": {}
+        },
+        "substring_withdraw": {
+          "before": {
+            "requirements": {
+              "requested-color": {
+                "id": "requested-color",
+                "item": "1",
+                "field": "age",
+                "op": "ge",
+                "value": 18,
+                "hard": true,
+                "source_id": "query",
+                "quote": "age 18"
+              }
+            },
+            "diagnostics": [],
+            "approval_floor": 0,
+            "completed": [],
+            "requirement_revision": 1,
+            "buy": [
+              false,
+              "new shopper or cart evidence must be compiled before finishing"
+            ],
+            "facts": {},
+            "offers": {}
+          },
+          "after": {
+            "requirements": {},
+            "diagnostics": [],
+            "approval_floor": 2,
+            "completed": [],
+            "requirement_revision": 2,
+            "buy": [
+              true,
+              "typed final invariants passed"
+            ],
+            "facts": {},
+            "offers": {}
+          }
+        },
+        "revision_diagnostic_not_persistent": {
+          "blocked": {
+            "requirements": {
+              "requested-color": {
+                "id": "requested-color",
+                "item": "1",
+                "field": "color",
+                "op": "eq",
+                "value": "red",
+                "hard": true,
+                "source_id": "query",
+                "quote": "red"
+              }
+            },
+            "diagnostics": [
+              "requirement revision lacks evidence for its original field"
+            ],
+            "approval_floor": 0,
+            "completed": [],
+            "requirement_revision": 2,
+            "buy": [
+              false,
+              "the requirement/procedure plan is unresolved"
+            ],
+            "facts": {},
+            "offers": {}
+          },
+          "after_omission": {
+            "requirements": {
+              "requested-color": {
+                "id": "requested-color",
+                "item": "1",
+                "field": "color",
+                "op": "eq",
+                "value": "red",
+                "hard": true,
+                "source_id": "query",
+                "quote": "red"
+              }
+            },
+            "diagnostics": [],
+            "approval_floor": 0,
+            "completed": [],
+            "requirement_revision": 3,
+            "buy": [
+              true,
+              "typed final invariants passed"
+            ],
+            "facts": {},
+            "offers": {}
+          }
+        }
+      },
+      "W5": {
+        "control": {
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 2,
+          "completed": [
+            "approval"
+          ],
+          "requirement_revision": 1,
+          "buy": [
+            true,
+            "typed final invariants passed"
+          ],
+          "facts": {},
+          "offers": {},
+          "engine_revision_before": 1
+        },
+        "requirement_quote": {
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "one red item"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 4,
+          "completed": [],
+          "requirement_revision": 1,
+          "buy": [
+            false,
+            "required process is unfinished"
+          ],
+          "facts": {},
+          "offers": {},
+          "engine_revision_before": 1
+        },
+        "procedure_quote": {
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 4,
+          "completed": [],
+          "requirement_revision": 1,
+          "buy": [
+            false,
+            "required process is unfinished"
+          ],
+          "facts": {},
+          "offers": {},
+          "engine_revision_before": 1
+        },
+        "requirement_new_source": {
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "4",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 4,
+          "completed": [],
+          "requirement_revision": 1,
+          "buy": [
+            false,
+            "required process is unfinished"
+          ],
+          "facts": {},
+          "offers": {},
+          "engine_revision_before": 1
+        }
+      },
+      "W6": {
+        "budget": {
+          "blocked": {
+            "requirements": {
+              "requested-color": {
+                "id": "requested-color",
+                "item": "1",
+                "field": "color",
+                "op": "eq",
+                "value": "red",
+                "hard": true,
+                "source_id": "query",
+                "quote": "red"
+              }
+            },
+            "diagnostics": [
+              "request rule cannot be silently rewritten: budget"
+            ],
+            "approval_floor": 0,
+            "completed": [],
+            "requirement_revision": 1,
+            "buy": [
+              false,
+              "the requirement/procedure plan is unresolved"
+            ],
+            "facts": {},
+            "offers": {}
+          },
+          "after_omission": {
+            "requirements": {
+              "requested-color": {
+                "id": "requested-color",
+                "item": "1",
+                "field": "color",
+                "op": "eq",
+                "value": "red",
+                "hard": true,
+                "source_id": "query",
+                "quote": "red"
+              }
+            },
+            "diagnostics": [],
+            "approval_floor": 0,
+            "completed": [],
+            "requirement_revision": 1,
+            "buy": [
+              true,
+              "typed final invariants passed"
+            ],
+            "facts": {},
+            "offers": {}
+          }
+        },
+        "money_unit": {
+          "blocked": {
+            "requirements": {
+              "requested-color": {
+                "id": "requested-color",
+                "item": "1",
+                "field": "color",
+                "op": "eq",
+                "value": "red",
+                "hard": true,
+                "source_id": "query",
+                "quote": "red"
+              }
+            },
+            "diagnostics": [
+              "request rule cannot be silently rewritten: money_unit"
+            ],
+            "approval_floor": 0,
+            "completed": [],
+            "requirement_revision": 1,
+            "buy": [
+              false,
+              "the requirement/procedure plan is unresolved"
+            ],
+            "facts": {},
+            "offers": {}
+          },
+          "after_omission": {
+            "requirements": {
+              "requested-color": {
+                "id": "requested-color",
+                "item": "1",
+                "field": "color",
+                "op": "eq",
+                "value": "red",
+                "hard": true,
+                "source_id": "query",
+                "quote": "red"
+              }
+            },
+            "diagnostics": [],
+            "approval_floor": 0,
+            "completed": [],
+            "requirement_revision": 1,
+            "buy": [
+              true,
+              "typed final invariants passed"
+            ],
+            "facts": {},
+            "offers": {}
+          }
+        },
+        "criteria": {
+          "blocked": {
+            "requirements": {
+              "requested-color": {
+                "id": "requested-color",
+                "item": "1",
+                "field": "color",
+                "op": "eq",
+                "value": "red",
+                "hard": true,
+                "source_id": "query",
+                "quote": "red"
+              }
+            },
+            "diagnostics": [
+              "request rule cannot be silently rewritten: criteria"
+            ],
+            "approval_floor": 0,
+            "completed": [],
+            "requirement_revision": 1,
+            "buy": [
+              false,
+              "the requirement/procedure plan is unresolved"
+            ],
+            "facts": {},
+            "offers": {}
+          },
+          "after_omission": {
+            "requirements": {
+              "requested-color": {
+                "id": "requested-color",
+                "item": "1",
+                "field": "color",
+                "op": "eq",
+                "value": "red",
+                "hard": true,
+                "source_id": "query",
+                "quote": "red"
+              }
+            },
+            "diagnostics": [],
+            "approval_floor": 0,
+            "completed": [],
+            "requirement_revision": 1,
+            "buy": [
+              false,
+              "an optimum among observed candidates does not prove search coverage"
+            ],
+            "facts": {},
+            "offers": {}
+          }
+        }
+      },
+      "W14": {
+        "null": {
+          "exception": "TypeError: 'NoneType' object is not iterable",
+          "atomic_if_exception": true,
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 0,
+          "completed": [],
+          "requirement_revision": 1,
+          "buy": [
+            true,
+            "typed final invariants passed"
+          ],
+          "facts": {},
+          "offers": {},
+          "candidate": "CandidateState(key=('a', ''), attributes={'color': 'red'}, units={}, price=Measure(amount=Decimal('90'), unit='credits'), in_stock=True, seller='example seller', revision=1, stale=set())"
+        },
+        "\"color\"": {
+          "exception": null,
+          "atomic_if_exception": null,
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 0,
+          "completed": [],
+          "requirement_revision": 1,
+          "buy": [
+            true,
+            "typed final invariants passed"
+          ],
+          "facts": {
+            "('a', '', 'c')": 2,
+            "('a', '', 'o')": 2,
+            "('a', '', 'l')": 2,
+            "('a', '', 'r')": 2
+          },
+          "offers": {},
+          "candidate": "CandidateState(key=('a', ''), attributes={'color': 'red'}, units={}, price=Measure(amount=Decimal('90'), unit='credits'), in_stock=True, seller='example seller', revision=2, stale={'c', 'l', 'o', 'r'})"
+        },
+        "[\"color\"]": {
+          "exception": null,
+          "atomic_if_exception": null,
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 0,
+          "completed": [],
+          "requirement_revision": 1,
+          "buy": [
+            false,
+            "{\"failed\":[],\"unknown\":[\"color\"]}"
+          ],
+          "facts": {
+            "('a', '', 'color')": 2
+          },
+          "offers": {},
+          "candidate": "CandidateState(key=('a', ''), attributes={'color': 'red'}, units={}, price=Measure(amount=Decimal('90'), unit='credits'), in_stock=True, seller='example seller', revision=2, stale={'color'})"
+        },
+        "\"@seller\"": {
+          "exception": null,
+          "atomic_if_exception": null,
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 0,
+          "completed": [],
+          "requirement_revision": 1,
+          "buy": [
+            true,
+            "typed final invariants passed"
+          ],
+          "facts": {
+            "('a', '', '@')": 2,
+            "('a', '', 's')": 2,
+            "('a', '', 'e')": 2,
+            "('a', '', 'l')": 2,
+            "('a', '', 'r')": 2
+          },
+          "offers": {},
+          "candidate": "CandidateState(key=('a', ''), attributes={'color': 'red'}, units={}, price=Measure(amount=Decimal('90'), unit='credits'), in_stock=True, seller='example seller', revision=2, stale={'s', 'e', '@', 'l', 'r'})"
+        },
+        "[\"@seller\"]": {
+          "exception": null,
+          "atomic_if_exception": null,
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 0,
+          "completed": [],
+          "requirement_revision": 1,
+          "buy": [
+            false,
+            "{\"failed\":[],\"unknown\":[\"seller: a\"]}"
+          ],
+          "facts": {
+            "('a', '', '@seller')": 2
+          },
+          "offers": {},
+          "candidate": "CandidateState(key=('a', ''), attributes={'color': 'red'}, units={}, price=Measure(amount=Decimal('90'), unit='credits'), in_stock=True, seller='', revision=3, stale=set())"
+        },
+        "\"@price\"": {
+          "exception": null,
+          "atomic_if_exception": null,
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 0,
+          "completed": [],
+          "requirement_revision": 1,
+          "buy": [
+            false,
+            "{\"failed\":[],\"unknown\":[\"price/unit: a\"]}"
+          ],
+          "facts": {
+            "('a', '', '@')": 2,
+            "('a', '', 'p')": 2,
+            "('a', '', 'r')": 2,
+            "('a', '', 'i')": 2,
+            "('a', '', 'c')": 2,
+            "('a', '', 'e')": 2
+          },
+          "offers": {
+            "('a', '', 'price')": 2
+          },
+          "candidate": "CandidateState(key=('a', ''), attributes={'color': 'red'}, units={}, price=None, in_stock=True, seller='example seller', revision=3, stale={'e', '@', 'p', 'r', 'i', 'c'})"
+        },
+        "[\"@price\"]": {
+          "exception": null,
+          "atomic_if_exception": null,
+          "requirements": {
+            "requested-color": {
+              "id": "requested-color",
+              "item": "1",
+              "field": "color",
+              "op": "eq",
+              "value": "red",
+              "hard": true,
+              "source_id": "query",
+              "quote": "red"
+            }
+          },
+          "diagnostics": [],
+          "approval_floor": 0,
+          "completed": [],
+          "requirement_revision": 1,
+          "buy": [
+            false,
+            "{\"failed\":[],\"unknown\":[\"price/unit: a\"]}"
+          ],
+          "facts": {
+            "('a', '', '@price')": 2
+          },
+          "offers": {
+            "('a', '', 'price')": 2
+          },
+          "candidate": "CandidateState(key=('a', ''), attributes={'color': 'red'}, units={}, price=None, in_stock=True, seller='example seller', revision=3, stale=set())"
+        }
+      }
+    }
+  }
+}

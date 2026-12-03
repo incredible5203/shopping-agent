@@ -1,0 +1,58 @@
+{
+  "query": "Buy one red item for first and one red item for second. Choose the cheapest total basket, use one seller, spend at most 200 credits.",
+  "expected_quantities": {
+    "first": 1,
+    "second": 1
+  },
+  "criteria": [
+    {
+      "field": "@price",
+      "direction": "min"
+    }
+  ],
+  "same_seller": true,
+  "candidate_items": {
+    "ax": "first",
+    "ay": "first",
+    "bx": "second",
+    "by": "second"
+  },
+  "coverage_evidence": {
+    "source_id": "5",
+    "quote": "total",
+    "total_path": [
+      "total"
+    ],
+    "has_more_path": [
+      "has_more"
+    ],
+    "seen_ids": [
+      "ax",
+      "ay",
+      "bx",
+      "by"
+    ]
+  },
+  "buy_role": {
+    "tool": "Finish",
+    "role": "buy",
+    "when_args": {
+      "mode": "buy"
+    }
+  },
+  "current_basket": "X: 60+60=120",
+  "cheaper_feasible_basket": "Y: 40+40=80",
+  "current_guard": [
+    true,
+    "typed final invariants passed"
+  ],
+  "alternative_assessment": "pass",
+  "first_item_contextual_eligibility": {
+    "('ax', '')": "pass",
+    "('ay', '')": "fail"
+  },
+  "second_item_contextual_eligibility": {
+    "('bx', '')": "pass",
+    "('by', '')": "fail"
+  }
+}

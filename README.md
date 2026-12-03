@@ -41,6 +41,8 @@ documents verified corrections to the three reviews and current code changes.
 The [Wesley review decisions](notes/wesley-review-decisions.md) record the
 remaining verified defects, qualified recommendations and acceptance criteria
 for the next update. These decisions do not mark the fixes implemented.
+The [reply assessment](notes/wesley-reply-assessment.md) settles Wesley's
+C1–C8 conditions and finalizes the acceptance boundaries and delivery order.
 
 The candidates independently reimplement reviewed mechanisms. They share a
 runtime-derived store profile, evidence and requirement ledger, exact basket

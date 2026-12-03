@@ -1,0 +1,189 @@
+{
+  "scope": "Proposal counterexamples only; no production implementation, model, network, environment or archived winner execution.",
+  "source_hashes": {
+    "private/oro/strategy_engine.py": "3376daa7b4cc8a85e01aa9865f0c6a9a3ebb048006a63bbc6ad70b3c83e75b70",
+    "private/oro/notes/wesley-review-decisions-reply.md": "1f91183e9e2b3708c4868088703d5c94ba5ce6d448ee501ae340b1fbcf731269"
+  },
+  "case_count": 12,
+  "checks": [
+    {
+      "case": "C3 sole compatible field can be wrong component",
+      "quote": "red handle",
+      "observed": {
+        "bodyColor": [
+          "red"
+        ],
+        "handleColor": [
+          "blue"
+        ]
+      },
+      "proposed": {
+        "domain_candidates": [
+          "bodyColor"
+        ],
+        "selection": "bodyColor",
+        "reason": "sole value-domain candidate"
+      },
+      "required": "No silent rebind to bodyColor; preserve handle qualifier or clarify."
+    },
+    {
+      "case": "C3 published handle example does not satisfy all-field-token rule",
+      "quote": "red handle",
+      "field_tokens": [
+        "handle",
+        "color"
+      ],
+      "quote_tokens": [
+        "red",
+        "handle"
+      ],
+      "proposed": {
+        "domain_candidates": [
+          "bodyColor",
+          "handleColor"
+        ],
+        "token_qualified": [],
+        "selection": null,
+        "reason": "clarification"
+      },
+      "required": "As written, both color tokens are missing, so rule cannot select handleColor; semantic evidence or targeted question is needed."
+    },
+    {
+      "case": "C3 ge threshold need not occur",
+      "threshold": 100,
+      "observed": {
+        "capacity": [
+          80,
+          120
+        ]
+      },
+      "proposed": {
+        "domain_candidates": [],
+        "selection": null,
+        "reason": "no value-domain candidate"
+      },
+      "literal_compare_120_ge_100": true,
+      "required": "Observed key and compatible units may bind capacity even though threshold is absent."
+    },
+    {
+      "case": "C3 ne excluded value need not occur",
+      "excluded": "red",
+      "observed": {
+        "color": [
+          "blue",
+          "green"
+        ]
+      },
+      "proposed": {
+        "domain_candidates": [],
+        "selection": null,
+        "reason": "no value-domain candidate"
+      },
+      "literal_blue_ne_red": true,
+      "required": "Do not require excluded value in samples; preserve neq intent and field-binding evidence."
+    },
+    {
+      "case": "C3 one_of alternatives need not all occur",
+      "alternatives": [
+        "red",
+        "blue"
+      ],
+      "observed": {
+        "color": [
+          "red"
+        ]
+      },
+      "proposed": {
+        "domain_candidates": [],
+        "selection": null,
+        "reason": "no value-domain candidate"
+      },
+      "literal_red_one_of": true,
+      "required": "Do not require every permissible alternative in observed inventory."
+    },
+    {
+      "case": "C3 unit comparability cannot prove property identity",
+      "quote": "handle weight at most 100 u",
+      "candidate_fields": [
+        "bodyWeight",
+        "handleWeight"
+      ],
+      "unit": "u",
+      "required": "Same unit dimension is necessary for numeric comparison but does not establish handle/body intent."
+    },
+    {
+      "case": "C5 exact black elsewhere does not settle Jet Black exclusion",
+      "expected": "black",
+      "observed": [
+        "black",
+        "Jet Black"
+      ],
+      "proposed_literal": true,
+      "literal_jet_black_ne_black": true,
+      "required": "For natural-language not black, Jet Black requires meaning resolution even when another observed enum equals black."
+    },
+    {
+      "case": "C5 observed removal cannot change original intent kind",
+      "expected": "black",
+      "observations": [
+        [
+          "Jet Black"
+        ],
+        [
+          "black",
+          "Jet Black"
+        ]
+      ],
+      "proposed_literal_by_observation": [
+        false,
+        true
+      ],
+      "required": "Discovery of another value may add evidence, not silently convert natural-language exclusion to exact-only exclusion."
+    },
+    {
+      "case": "C5 absent code remains exact with authoritative identifier binding",
+      "request": {
+        "field": "catalogCode",
+        "op": "ne",
+        "value": "AB12",
+        "matching": "exact"
+      },
+      "observed": [
+        "AB12 Pro"
+      ],
+      "proposed_literal": false,
+      "literal_AB12_Pro_ne_AB12": true,
+      "required": "A contract/shopper established exact code comparison remains literal although AB12 is absent."
+    },
+    {
+      "case": "C5 label normalization not identity proof for codes",
+      "raw": [
+        "AB12",
+        "ab12"
+      ],
+      "normalized": [
+        "ab12",
+        "ab12"
+      ],
+      "required": "Use contract-defined identifier equality. Do not silently casefold a case-sensitive code to establish identity."
+    },
+    {
+      "case": "C4 semantic pending must not confuse mention with actual revision",
+      "answers": [
+        "M, and actually make it blue.",
+        "M, but do not change the red color to blue.",
+        "M; the seller suggested blue, but keep red."
+      ],
+      "required": "First answer proposes a color revision; other two retain red. Word/value occurrence alone must not create adopted changes."
+    },
+    {
+      "case": "C4 ambiguity must stay latched",
+      "answer": "M, and actually make it blue.",
+      "two_possible_targets": [
+        "bodyColor",
+        "handleColor"
+      ],
+      "required": "Record unresolved actual source and possible requirement targets; no arbitrary target or later omission may restore old eligibility."
+    }
+  ]
+}
