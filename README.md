@@ -22,6 +22,14 @@ Also read the [child question-module audit](winners/notes/child-hidden-needs-ko.
 and [specific requirements, consolidation and candidate counts](notes/competition-requirements-and-variants-ko.md).
 The [registry](miners/registry.json) records current sizes, roles and provenance.
 
+For CLI deployment with the `emerald` wallet, follow the
+[registration and submission procedure](notes/cli-registration-and-submission.md).
+The three current families are development alternatives with shared code and
+prompts. ORO checks similarity across hotkeys, even under the same coldkey;
+do not submit these bundles as three separate miners. Start with one selected
+candidate on one hotkey; the procedure distinguishes the installed btcli v9
+syntax from the current v11 interface.
+
 The user has designated these three prepared miners as the **development
 baselines for future updates in their respective families**. The
 [baseline registry](miners/baselines.json) pins their v1 identities, exact
