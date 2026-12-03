@@ -6,6 +6,19 @@ Assessment date: December 3, 2026. Review commit:
 code was modified.** The three original reviews, generated agents, independent
 sources, mixed control and frozen v1 bases remain unchanged.
 
+## Scope reconfirmation
+
+The follow-up check still finds `71d803d` as Wesley's latest review in all
+available local references, followed by assessment commit `4a52b8a`. No later
+review was found in the workspace. A remote refresh could not authenticate, so
+this record does not establish whether a newer remote review exists.
+
+The three original reviews, 13 runtime/helper inputs and three frozen baseline
+files still match the recorded hashes. All three active agent files are also
+byte-identical to reviewed implementation commit `1211214`. The follow-up
+rechecks decision coverage and saved evidence; it does not rerun or expand the
+previous 1,070-test result. The settled implementation scope remains unchanged.
+
 ## Decision
 
 Implement the demonstrated compatibility, consent, revision, evidence and
@@ -34,8 +47,9 @@ Full hashes, review inputs and evidence files are bound by the
 Assessment records:
 
 - [Single assessment](review-evidence/wesley-round4-2026-12-03/single-assessment.md):
-  all S1–S13, 53 recorded observations and 18 causal assertions, including
-  actual entrypoints and explicitly labeled isolated-method checks.
+  all S1–S13, 53 recorded observations from actual entrypoints and explicitly
+  labeled isolated-method checks, plus 18 offline assertions including causal
+  comparisons.
 - [Multi assessment](review-evidence/wesley-round4-2026-12-03/multi-assessment.md):
   all O1–O15 and their subclaims, 37 actual-entrypoint synthetic cases.
 - [Mixed decisions](review-evidence/wesley-round4-2026-12-03/mixed-decisions.json)
@@ -86,7 +100,7 @@ Detailed source locations and counterexamples are in the single assessment.
 | O3 | Confirmed defect; proposed shortcut rejected | Support the upstream message description and ordinary paraphrases through grounded capability interpretation. Retain actual shopper authority and mutation gates. |
 | O4 | Confirmed | Remember proposal-scoped refusal; distinguish current reply progress from an old revision counter; answer a factual counterquestion once; bound identical requests. No is not automatically permanent product ineligibility. |
 | O5 | Confirmed in unsolicited-revision path | Add a typed, source-scoped new-predicate revision and invalidate dependencies. New conditions already work through some clarification/opening paths; preserve those. |
-| O6 | Partial | Improve automatic observed-field scheduling, useful discrimination and actual message/step reserve. Multiple compiled hints already work. Do not replace grounded questions with an unbounded generic must-haves question. |
+| O6 | Partial | Improve automatic observed-field scheduling, useful discrimination and actual message/step reserve. Multiple compiled hints already work. Do not replace grounded questions with an ungrounded generic must-haves question. Wesley proposes one open question; the objection concerns grounding, not unlimited repetition. |
 | O7 | Confirmed for three interfaces/phases | Support verified multi-line argumentless checkout, explicitly guaranteed unit rows and approval before cart mutation. Preserve successful single-line/lines-argument carts and reject unsupported quantity defaults. |
 | O8 | Confirmed on demonstrated error paths | A local detail error must not reset all candidates and starve alternatives; a nonterminal order error must enter recovery rather than return the episode. Retain real global-event invalidation and idempotent transport handling. |
 | O9 | Partial | Validate reply types, repair semantically invalid compilation once within limits, and keep local interpretation failures recoverable. One transient model call already has fallback; the headline's universal claim is false. Invalid source quotes must not be accepted to avoid repair. |
@@ -126,7 +140,30 @@ It is not necessary to prohibit clearly labeled immutable-control experiments.
 Its complete cart-stockout recovery has not been measured by our two-replacement
 cart probe; include it in the later mixed-specific acceptance suite.
 
-## Recommendations explicitly not accepted
+**Correction to our earlier X1 assessment:** the passing structured-shopper
+case has no optimization objective or no-fit requirement. It proves membership
+and a feasible purchase without a tool certificate, not a counterexample to
+optimum/decline blockage. We withdraw that broader inference from `4a52b8a` and
+correct the mixed decision record. The reported failing scope cases remain
+reproduced; universality across ordinary interfaces remains unresolved by
+these probes. The raw traces and settled repair scope are unchanged.
+
+## Incorrect claims and recommendations not accepted
+
+These factual overstatements must be corrected separately from the genuine
+defects in the same findings. The linked assessments contain their source
+locations and recorded counterexamples.
+
+| Review claim | Verified correction | Repair that remains accepted |
+| --- | --- | --- |
+| S5: `global` is never defined in the extraction protocol. | The `single.request` protocol explicitly declares `global:boolean`. | Fix complete-scope payable no-fit and justified semantic coverage; do not silently weaken the objective. |
+| S6: approval never names the item. | The joint membership/approval branch already names the title, ID/SKU, quantity and payable total. | Improve the ordinary flexible approval branch, refusal memory and counterquestion handling. |
+| O9: one failed model call ends the episode. | A saved actual-entrypoint case recovers from one relation-call 503 through fallback and finishes. Other exhausted or malformed-response paths still fail. | Repair those demonstrated paths with bounded retries and typed validation. |
+| O10: only compile-time searches ever run. | Actual observed continuation cursors append and execute new searches after compilation. | Add bounded query-text refinement; retain working pagination. |
+| All three reviews: local `submitted:false` proves no earlier shared copy is live on another hotkey. | Local metadata cannot establish remote submission history. | Verify remote history separately before any deployment decision; retain independent implementations. |
+
+Some proposals are rejected for a different reason: they would replace missing
+evidence with assumptions or conflict with the required behavioral policy.
 
 1. **Treat missing facts as facts.** An omitted currency is not the request unit,
    an omitted stock field is not availability, and a model cannot invent a
