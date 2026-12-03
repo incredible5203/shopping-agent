@@ -5,10 +5,16 @@ from __future__ import annotations
 import ast
 import hashlib
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 MAX_SOURCE_BYTES = 900_000  # Below both common interpretations of documented 1 MB.
+APPROVED_MODEL_ROLES = {
+    "LIGHT": "anthropic/claude-haiku-5.5",
+    "SPECIALIST": "anthropic/claude-sonnet-5",
+    "FALLBACK": "openai/gpt-6-luna",
+}
 FAMILIES = {
     'single_precision': {'directory': '01_single_precision', 'title': 'Single-attribute precision', 'bases': ['06ab8109-0710-7746-8000-ecd14be745d1', '06aa2d6f-df02-7958-8000-680be7bc9809'], 'donors': ['C.RONALDO: observation-driven retrieval', 'hioro: per-attribute verification'], 'enhancements': ['Preserve every hard constraint independently from ranking', 'Runtime fields and source provenance', 'Three initial samples with verification priority']},
     'multi_optimizer': {'directory': '02_multi_optimizer', 'title': 'Multi-attribute optimization', 'bases': ['06abd4ae-ccb0-7c12-8000-e2827802cc51', '06ab8109-0710-7746-8000-ecd14be745d1'], 'donors': ['Destroyer: constraint, ranking and evidence stages', 'C.RONALDO: retrieval coverage'], 'enhancements': ['Request-derived lexicographic and Pareto objectives', 'Unknown units remain unresolved', 'Exact basket arithmetic and scoped payable evidence', 'Four initial samples with comparison priority']},
@@ -17,6 +23,63 @@ FAMILIES = {
 
 FEATURE_SOURCES = [{"version": "06b04862-d027-72e3-8000-e940138627b3", "name": "child", "path": "winners/research/raw-leaders/06b04862-d027-72e3-8000-e940138627b3/agent.py", "sha256": "b4261eed9381afbdbf7db3f58e88300ebbea701e5bd0e53c9dd1e670c1d5e74c", "review": "winners/notes/child-hidden-needs-ko.md", "adoption": "Independent observed-field question ledger, one-property questions and item fairness. No learned winner coefficients or claim of established hidden-needs superiority."}]
 COMMON_ENHANCEMENTS = ['Observed-field clarification with per-property answer provenance', 'Current item, SKU, quantity and payable-cost eligibility', 'Persistent revisions, explicit field binding and semantic uncertainty', 'Positive product-kind membership and discovered inventory coverage', 'Separate hard-exclusion and optimality evidence', 'Objective-specific dominance, final-total and bounded joint search', 'Canonical requirement/procedure fingerprints and exact approval snapshots', 'Atomic critical patches with field-specific repair diagnostics', 'Dependency-aware queues, bounded inference and identical-envelope recovery', 'Ken-inspired Haiku director, bounded non-thinking Sonnet 5 specialist and Luna recovery', 'Explicit OpenRouter thinking controls and actual usage telemetry', 'Context limits and record-only latency telemetry; no measured performance claim']
+
+
+def validate_model_contract(source: bytes) -> dict:
+    """Check the final current bundle without importing or executing it.
+
+    Frozen v1 sources are verified separately as historical bytes. This check
+    applies to current delivery candidates and intentionally rejects old policy.
+    Runtime request/response guards and integration tests remain necessary.
+    """
+    tree = ast.parse(source.decode("utf-8", errors="strict"))
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store) and node.id == "InferenceModelPolicy" or isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == "InferenceModelPolicy":
+            raise ValueError("model policy cannot be rebound")
+        if not isinstance(node, ast.Constant) or not isinstance(node.value, str):
+            continue
+        value = node.value
+        if re.search(r"deepseek|chutes|gpt-6-sol", value, re.I):
+            raise ValueError("unsupported model/provider reference in current submission")
+        if re.fullmatch(r"(?:anthropic|openai|deepseek|moonshotai|qwen|z-ai|google|mistralai|x-ai|meta-llama)/[^\s]+", value) and value not in APPROVED_MODEL_ROLES.values():
+            raise ValueError("model literal is outside the approved roles")
+    policies = [node for node in ast.walk(tree) if isinstance(node, ast.ClassDef) and node.name == "InferenceModelPolicy"]
+    if len(policies) != 1 or policies[0] not in tree.body:
+        raise ValueError("current submission requires one model policy")
+    assignments = {}
+    for node in policies[0].body:
+        if isinstance(node, (ast.Assign, ast.AnnAssign)):
+            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+            for target in targets:
+                if isinstance(target, ast.Name):
+                    if target.id in assignments:
+                        raise ValueError("duplicate model policy assignment")
+                    assignments[target.id] = node.value
+    for role, expected in APPROVED_MODEL_ROLES.items():
+        try:
+            value = ast.literal_eval(assignments[role])
+        except (KeyError, ValueError, TypeError) as error:
+            raise ValueError("model role is not a fixed approved literal") from error
+        if value != expected:
+            raise ValueError("model role differs from the approved selection")
+    controls = assignments.get("OPENROUTER_CONTROLS")
+    if not isinstance(controls, ast.Dict) or len(controls.keys) != 3:
+        raise ValueError("model controls must contain exactly the three approved roles")
+    resolved = {}
+    for key, value in zip(controls.keys, controls.values):
+        if not isinstance(key, ast.Name) or key.id not in APPROVED_MODEL_ROLES or key.id in resolved:
+            raise ValueError("model controls contain an unsupported or duplicate role")
+        expected = {"effort": "none"} if key.id == "FALLBACK" else {"enabled": False}
+        try:
+            actual = ast.literal_eval(value)
+        except (ValueError, TypeError) as error:
+            raise ValueError("model off control must be a fixed literal") from error
+        if json.dumps(actual, sort_keys=True) != json.dumps(expected, sort_keys=True):
+            raise ValueError("model control does not explicitly disable thinking")
+        resolved[key.id] = actual
+    return {"provider": "openrouter", "roles": dict(APPROVED_MODEL_ROLES),
+            "reasoning_controls": {APPROVED_MODEL_ROLES[role]: value for role, value in resolved.items()},
+            "model_override": "approved_roles_only"}
 
 
 def preflight_source(source: bytes, limit: int = MAX_SOURCE_BYTES) -> dict:
@@ -121,6 +184,9 @@ the default OpenRouter Haiku 5.5 director, bounded Sonnet 5 specialist and
 GPT-6 Luna recovery, with explicit thinking OFF on every request. An explicit
 non-OpenRouter configuration is rejected before inference. Supported OpenRouter
 `SANDBOX_MODEL` overrides pin the model and do not waive specialist limits.
+Only those three role models are allowed. The builder and delivery verifier
+check the final bundle's model IDs and explicit off controls; responses with
+reported model mismatches, errors, refusals or truncated choices are rejected.
 These are experimental development candidates. No practice score, paid
 inference, live submission or automatic baseline promotion is claimed.
 
@@ -148,17 +214,20 @@ def main():
             if r.get("download_status") == "downloaded":
                 sources[r["agent_version_id"]] = {"path": f"winners/research/raw-leaders/{r['agent_version_id']}/agent.py", "sha256": r["sha256"], "name": r["agent_name"]}
     records = []
+    prepared = {}
+    for family in FAMILIES:
+        source = bundle(family)
+        prepared[family] = (source, preflight_source(source), validate_model_contract(source))
     for family, spec in FAMILIES.items():
         folder = ROOT / "miners" / spec["directory"]
         folder.mkdir(parents=True, exist_ok=True)
-        source = bundle(family)
-        preflight = preflight_source(source)
+        source, preflight, model_contract = prepared[family]
         (folder / "agent.py").write_bytes(source)
         bases = [{"version": version, **sources[version]} for version in spec["bases"]]
         baseline = development_baselines[family]
         role = "development_baseline" if preflight["sha256"] == baseline["sha256"] else "development_candidate"
         enhancements = spec["enhancements"] + COMMON_ENHANCEMENTS
-        record = {"family": family, "title": spec["title"], "artifact": str((folder / 'agent.py').relative_to(ROOT)), "role": role, "development_baseline": baseline, "derivation": "Reviewed winner mechanisms independently reimplemented; original winner files are preserved as research baselines. This is not a literal source fork or a measured performance descendant.", "baseline_sources_role": "historical_research_donors", "baseline_sources": bases, "feature_sources": FEATURE_SOURCES, "mechanisms": spec["donors"], "enhancements": enhancements, "preflight": preflight, "practice_evaluated": False, "submitted": False}
+        record = {"family": family, "title": spec["title"], "artifact": str((folder / 'agent.py').relative_to(ROOT)), "role": role, "development_baseline": baseline, "derivation": "Reviewed winner mechanisms independently reimplemented; original winner files are preserved as research baselines. This is not a literal source fork or a measured performance descendant.", "baseline_sources_role": "historical_research_donors", "baseline_sources": bases, "feature_sources": FEATURE_SOURCES, "mechanisms": spec["donors"], "enhancements": enhancements, "inference_policy": model_contract, "preflight": preflight, "practice_evaluated": False, "submitted": False}
         (folder / "registry.json").write_text(json.dumps(record, indent=2, ensure_ascii=False)+"\n")
         (folder / "README.md").write_text(render_readme(spec, baseline, source, role, enhancements), encoding="utf-8")
         records.append(record)

@@ -64,9 +64,8 @@ or endpoint availability.
 
 `SANDBOX_MODEL`, when set, pins a supported model instead of traversing the
 default role-based chain. Supported OpenRouter overrides are the three role
-models above, `openai/gpt-6-sol`, and `deepseek/deepseek-v3.2`. Old
-provider-specific model IDs are rejected, without silently translating them
-to another model. A pinned Sonnet 5
+models above only. Other models and old provider-specific IDs are rejected,
+without silently translating them to another model. A pinned Sonnet 5
 still obeys the specialist allowance and suppression rules; pinning does not
 authorize unlimited specialist use. An unsupported or reasoning-only override
 is rejected rather than sent with a guessed control.
@@ -79,16 +78,20 @@ raw proxy client does not flatten SDK-style `extra_body` objects.
 | Provider and model | Explicit non-thinking request |
 | --- | --- |
 | OpenRouter Haiku 5.5 or Sonnet 5 | `reasoning: {enabled: false}` |
-| OpenRouter GPT-6 Luna or GPT-6 Sol | `reasoning: {effort: "none"}` |
-| OpenRouter DeepSeek V3.2 override | `reasoning: {enabled: false}` |
+| OpenRouter GPT-6 Luna | `reasoning: {effort: "none"}` |
 
 The adapter removes preexisting reasoning/thinking controls, `extra_body`,
 client routing fields, `parallel_tool_calls`, and the `temperature`, `top_p`
-and `top_k` sampling fields before applying the selected contract. It restores
-`temperature: 0` only for the supported OpenRouter DeepSeek override. Haiku, Sonnet and
-the GPT-6 overrides omit temperature because their inspected endpoint records
-do not advertise support. Non-thinking mode does not imply deterministic
+and `top_k` sampling fields before applying the selected contract. All three
+selected models omit temperature because their inspected endpoint records do
+not advertise support. Non-thinking mode does not imply deterministic
 generation.
+
+The current [agent contract audit](active-agent-contract-audit-2026-12-03.md)
+documents the final three-model restriction, response checks and build guards.
+The registry records each candidate's validated `inference_policy`. All three
+bundles must pass the model contract before the builder writes any candidate;
+the delivery verifier independently repeats that static check.
 
 Planner requests retain JSON-object formatting without tools. When tools are
 present, the adapter removes final-answer `response_format` and uses automatic
@@ -108,7 +111,14 @@ difficult input nor deadline pressure enables thinking.
 
 HTTP/error statuses `400`, `402`, `403`, `404` and `422` quarantine the
 requested model for the rest of the episode. Retriable failures can proceed
-through the bounded compatible model chain. No error path removes the off
+through the bounded compatible model chain. If preferred specialist/light
+models are quarantined, an available Luna can fill the remaining bounded
+attempt. Error envelopes or transport errors are rejected even when they
+contain plausible choices. Truncated, filtered, errored or refused choices
+are rejected. An explicitly reported served model must match the requested
+ID, optionally with an eight-digit dated snapshot suffix; a mismatch rejects
+the response and quarantines the requested model. Missing served-model
+metadata remains unknown. No error path removes the off
 control and retries with the provider default. Nonzero reported reasoning
 tokens, returned reasoning fields, or explicit thinking/reasoning content
 blocks cause the response to be rejected and the model quarantined. This
@@ -166,21 +176,20 @@ cost improvements require separate representative evaluation.
 - [Haiku 5.5 prompting guidance](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5)
   describes the thinking-off/tool-use/structured-output interaction.
 - [OpenAI GPT-6 Luna reference](https://developers.openai.com/api/docs/models/gpt-6-luna)
-  and [GPT-6 Sol reference](https://developers.openai.com/api/docs/models/gpt-6-sol)
-  document their `none` effort option; GPT-6 Sol is distinct from GPT-6.1 Sol.
+  documents its `none` effort option.
 
 ## Final validation
 
 - `python3 prepare_miners.py` rebuilt all three standalone candidates.
-- `PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q tests --basetemp /tmp/oro-openrouter-only-tests --junitxml /tmp/oro-openrouter-only-results.xml` passed **694 tests in 9.71 seconds**.
-- The 37 model-routing integration cases capture actual outgoing planner, actor,
+- `PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q tests --basetemp /tmp/oro-model-contract-tests --junitxml /tmp/oro-model-contract-results.xml` passed **745 tests in 14.44 seconds**.
+- The 87 model-routing and contract cases capture actual outgoing planner, actor,
   interpretation and repair requests; they cover provider defaults/overrides,
   every off control, fallback, model quarantine, specialist bounds, missing
   cost, finishing suppression, reasoning-usage conflicts and telemetry privacy.
 - `python3 verify_strategy_delivery.py` passed its exact-bundle, frozen-base,
   size and provenance checks. Each candidate remains below 900,000 bytes:
-  single precision **270,488**, multi optimizer **270,487**, mixed adaptive
-  **270,486**.
+  single precision **272,014**, multi optimizer **272,013**, mixed adaptive
+  **272,012**.
 - [offline-validation.json](offline-validation.json) records exact source and
   artifact hashes. [strategy-delivery-validation.json](strategy-delivery-validation.json)
   records the separate delivery/provenance checks. No live performance or

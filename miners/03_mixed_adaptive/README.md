@@ -4,7 +4,7 @@ The designated development base is **`mixed_adaptive.v1`**. Its exact
 original bytes are preserved in [baselines/v1/agent.py](baselines/v1/agent.py),
 selected from `4be7bf0ee261759b2513196b6f79a5c7cce5b8c1` with SHA-256 `2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73`.
 
-The current standalone submission candidate is `agent.py`: **270,486
+The current standalone submission candidate is `agent.py`: **272,012
 UTF-8 bytes**, strictly below 900,000. Status: `development_candidate`. Develop
 shared sources and rebuild; preserve the frozen base and compare changes with
 it. See the [baseline workflow](../../notes/development-baselines-ko.md).
@@ -35,6 +35,9 @@ the default OpenRouter Haiku 5.5 director, bounded Sonnet 5 specialist and
 GPT-6 Luna recovery, with explicit thinking OFF on every request. An explicit
 non-OpenRouter configuration is rejected before inference. Supported OpenRouter
 `SANDBOX_MODEL` overrides pin the model and do not waive specialist limits.
+Only those three role models are allowed. The builder and delivery verifier
+check the final bundle's model IDs and explicit off controls; responses with
+reported model mismatches, errors, refusals or truncated choices are rejected.
 These are experimental development candidates. No practice score, paid
 inference, live submission or automatic baseline promotion is claimed.
 

@@ -35,6 +35,10 @@ Sonnet 5.5 is excluded. Specialist attempts are capped at two per episode
 and suppressed during finishing or after unknown cost. OpenRouter is the only
 supported provider. Other provider settings and legacy model IDs stop before
 inference; no compatibility branch or automatic ID translation remains.
+The only allowed models are the three role models above, including explicit
+single-model overrides. The builder and delivery verifier enforce that same
+set and its off controls on the final bundles. See the [current contract audit](
+active-agent-contract-audit-2026-12-03.md) for the broader response review.
 
 Every request and retry receives the selected off control; rejected controls
 are never removed to retry with provider defaults. Unsupported overrides stop

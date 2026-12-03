@@ -25,7 +25,9 @@ def test_standalone_bundle_is_small_parseable_and_has_one_entry(family):
     assert ast.literal_eval(assignment.value) == family
     assert b"KNOWN_COLOURS" not in source and b"_DOMAINS" not in source
     assert b"HN_W" not in source and b"HN_MU" not in source and b"HN_SD" not in source
-    assert b"CHUTES_MODEL" not in source and b"deepseek-ai/DeepSeek-V3.2-TEE" not in source
+    assert b"deepseek" not in source.lower() and b"chutes" not in source.lower()
+    assert b"gpt-6-sol" not in source
+    assert set(build.validate_model_contract(source)["roles"].values()) == set(build.APPROVED_MODEL_ROLES.values())
 
 
 def test_utf8_bytes_not_character_count_determine_rejection():
@@ -91,6 +93,10 @@ def isolated_baseline_build(tmp_path, monkeypatch):
     for name in ("winners/manifest.json", "winners/research/additional-source-manifest.json"):
         write(name, (PRIVATE / name).read_bytes())
     monkeypatch.setattr(build, "ROOT", tmp_path)
+    # This fixture isolates preservation of legacy v1 bytes. Its obsolete
+    # inference policy is not a current delivery candidate; current-bundle
+    # model contracts are tested independently against the real validator.
+    monkeypatch.setattr(build, "validate_model_contract", lambda source: {"fixture": "legacy_baseline_roundtrip"})
     for row in manifest["entries"]:
         assert build.bundle(row["family"]) == (tmp_path / row["artifact"]).read_bytes()
     return tmp_path, manifest
@@ -154,3 +160,19 @@ def test_changed_candidate_retains_frozen_identity_and_gets_candidate_role(isola
         assert candidate == build.bundle(row["family"])
         assert b"candidate-only regression sentinel" in candidate
         assert row["baseline_sources_role"] == "historical_research_donors"
+
+
+def test_invalid_model_contract_stops_before_any_candidate_is_written(isolated_baseline_build, monkeypatch):
+    root, _ = isolated_baseline_build
+    before = miner_file_snapshot(root)
+    checked = 0
+    def reject_second_family(source):
+        nonlocal checked
+        checked += 1
+        if checked == 2:
+            raise ValueError("invalid model contract")
+        return {"fixture": "legacy_baseline_roundtrip"}
+    monkeypatch.setattr(build, "validate_model_contract", reject_second_family)
+    with pytest.raises(ValueError, match="invalid model contract"):
+        build.main()
+    assert miner_file_snapshot(root) == before

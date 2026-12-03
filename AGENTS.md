@@ -33,6 +33,10 @@ race score; record live/practice evaluation evidence separately.
 Use OpenRouter exclusively for current miner inference. Do not retain other
 provider branches or normalize legacy provider-specific model IDs into a new
 selection. Unsupported provider/model configuration must stop before calls.
+Use only `anthropic/claude-haiku-5.5`, `anthropic/claude-sonnet-5` and
+`openai/gpt-6-luna` for their assigned roles or explicit single-model pins.
+Do not retain other model overrides, compatibility aliases or special cases.
+Validate the model contract on every generated submission before delivery.
 
 Use non-thinking inference for miner planning, action selection, reply
 interpretation and recovery. The user selected this default to control cost.
@@ -44,7 +48,7 @@ retain deterministic verification and bounded retries.
 Implement disabling through the selected provider/model's supported request
 contract; do not invent a universal flag or treat an omitted flag as proof
 that provider-side thinking is disabled. See `notes/inference-cost-policy.md`
-for the current configuration gap and the next-update acceptance criteria.
+for the implemented controls and acceptance criteria.
 
 ## Current submission families
 

@@ -194,6 +194,8 @@ def verify() -> dict[str, Any]:
         require(path == (ROOT / "miners" / spec["directory"] / "agent.py").resolve(), f"artifact path does not match family: {family}")
         payload = path.read_bytes()
         preflight = prepare_miners.preflight_source(payload, limit=900_000)
+        model_contract = prepare_miners.validate_model_contract(payload)
+        require(entry.get("inference_policy") == model_contract, f"model contract differs from the current approved roles: {family}")
         require(preflight == entry.get("preflight"), f"stored preflight/hash is stale for {family}; rebuild with prepare_miners.py")
         require(prepare_miners.bundle(family) == payload, f"artifact differs from the current source bundle for {family}; rebuild with prepare_miners.py")
         require(load(path.with_name("registry.json")) == entry, f"per-family registry differs from aggregate registry: {family}")

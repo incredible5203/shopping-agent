@@ -95,8 +95,6 @@ class InferenceModelPolicy:
         LIGHT: {"enabled": False},
         SPECIALIST: {"enabled": False},
         FALLBACK: {"effort": "none"},
-        "openai/gpt-6-sol": {"effort": "none"},
-        "deepseek/deepseek-v3.2": {"enabled": False},
     }
     SPECIALIST_LIMIT = 2
 
@@ -116,26 +114,35 @@ class InferenceModelPolicy:
         if self.override:
             models = [self.override]
         elif purpose in {"interpretation", "plan_repair"} and not finishing and self.specialist_calls < self.SPECIALIST_LIMIT and not self.cost_unknown_calls:
-            models = [self.SPECIALIST, self.LIGHT]
+            models = [self.SPECIALIST, self.LIGHT, self.FALLBACK]
         else:
             models = [self.FALLBACK, self.LIGHT] if rescue else [self.LIGHT, self.FALLBACK]
         return [model for model in models if model not in self.disabled_models and
                 (model != self.SPECIALIST or not finishing and self.specialist_calls < self.SPECIALIST_LIMIT and not self.cost_unknown_calls)]
 
     def request(self, model: str, payload: dict[str, Any]) -> dict[str, Any]:
+        if model not in self.OPENROUTER_CONTROLS:
+            raise ValueError("request model is outside the approved roles")
         request = deepcopy(payload)
         request["model"] = model
         for key in ("reasoning", "reasoning_effort", "thinking", "chat_template_kwargs", "extra_body", "provider", "models", "route", "transforms", "preset", "parallel_tool_calls", "temperature", "top_p", "top_k"):
             request.pop(key, None)
         request["reasoning"] = dict(self.OPENROUTER_CONTROLS[model])
-        if model == "deepseek/deepseek-v3.2":
-            request["temperature"] = 0
         if request.get("tools"):
             request.pop("response_format", None)
             request["tool_choice"] = "auto"
         if model == self.SPECIALIST:
             request["max_tokens"] = min(request.get("max_tokens", 2500), 2500)
         return request
+
+    @staticmethod
+    def served_model_matches(model: str, result: dict[str, Any]) -> bool:
+        # Absent metadata remains unknown. An explicit different model is not
+        # allowed to contribute a plan, even when it offers plausible content.
+        if "model" not in result:
+            return True
+        served = result["model"]
+        return isinstance(served, str) and (served == model or re.fullmatch(re.escape(model) + r"-[0-9]{8}", served) is not None)
 
     def account(self, model: str, result: Any) -> dict[str, Any]:
         usage = result.get("usage") if isinstance(result, dict) else None
@@ -1701,6 +1708,7 @@ def run_episode(problem_data: dict[str, Any], family: str = BUILD_FAMILY, *, tel
             status = None
             accounting = None
             try:
+                transport_error = None
                 verbose = getattr(proxy, "post_verbose", None)
                 if callable(verbose):
                     response = verbose("/inference/chat/completions", json_data=request)
@@ -1714,12 +1722,32 @@ def run_episode(problem_data: dict[str, Any], family: str = BUILD_FAMILY, *, tel
                     status = response_error.get("code", status)
                 if isinstance(status, str) and status.isdigit():
                     status = int(status)
+                if type(status) is not int:
+                    status = None
                 if status in {400, 402, 403, 404, 422}:
                     model_policy.disabled_models.add(model)
                 accounting = model_policy.account(model, result)
+                if transport_error is not None or response_error is not None or status is not None and status >= 400:
+                    outcome = "provider_error"
+                    error = "inference returned a provider error"
+                    continue
+                if isinstance(result, dict) and not model_policy.served_model_matches(model, result):
+                    model_policy.disabled_models.add(model)
+                    outcome = "served_model_mismatch"
+                    error = "served model does not match the approved requested model"
+                    continue
                 choices = result.get("choices") if isinstance(result, dict) else None
-                message = choices[0].get("message") if isinstance(choices, list) and choices and isinstance(choices[0], dict) else None
+                choice = choices[0] if isinstance(choices, list) and choices and isinstance(choices[0], dict) else {}
+                message = choice.get("message")
+                if choice.get("error") is not None or choice.get("finish_reason") in {"error", "content_filter", "length"}:
+                    outcome = "incomplete_or_rejected_choice"
+                    error = "inference choice is incomplete or rejected"
+                    continue
                 if isinstance(message, dict):
+                    if message.get("refusal") is not None:
+                        outcome = "model_refusal"
+                        error = "model refused the inference request"
+                        continue
                     if model_policy.reasoning_detected(message, accounting):
                         model_policy.disabled_models.add(model)
                         outcome = "non_thinking_contract_violated"

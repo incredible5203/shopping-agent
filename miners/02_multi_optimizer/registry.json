@@ -60,11 +60,31 @@
     "Explicit OpenRouter thinking controls and actual usage telemetry",
     "Context limits and record-only latency telemetry; no measured performance claim"
   ],
+  "inference_policy": {
+    "provider": "openrouter",
+    "roles": {
+      "LIGHT": "anthropic/claude-haiku-5.5",
+      "SPECIALIST": "anthropic/claude-sonnet-5",
+      "FALLBACK": "openai/gpt-6-luna"
+    },
+    "reasoning_controls": {
+      "anthropic/claude-haiku-5.5": {
+        "enabled": false
+      },
+      "anthropic/claude-sonnet-5": {
+        "enabled": false
+      },
+      "openai/gpt-6-luna": {
+        "effort": "none"
+      }
+    },
+    "model_override": "approved_roles_only"
+  },
   "preflight": {
-    "bytes": 270487,
-    "sha256": "3b083cc918eb17f4307f9d99af05d67587c116c0f3b579c21a72d6399f0992c3",
+    "bytes": 272013,
+    "sha256": "4ee37660dd58f5792ebd19a5c8b8cdcf93149d838b366e73a2605a8942e220cd",
     "safety_limit_bytes": 900000,
-    "headroom_bytes": 629513,
+    "headroom_bytes": 627987,
     "utf8": true,
     "syntax": true,
     "single_entry_point": true,

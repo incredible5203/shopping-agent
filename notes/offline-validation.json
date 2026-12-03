@@ -1,6 +1,6 @@
 {
-  "recorded_at_utc": "2026-12-03T16:33:40.941395+00:00",
-  "source_parent_commit": "9e06b8ec2653bedbc9238fa194fb060e2508ae85",
+  "recorded_at_utc": "2026-12-03T16:43:15.659265+00:00",
+  "source_parent_commit": "5522ac30e16b18a3144c1ace35792f48bda23416",
   "validated_state": "Implementation working tree before its local commit; hashes bind this record to exact sources.",
   "command": [
     "python3",
@@ -9,18 +9,19 @@
     "-q",
     "tests",
     "--basetemp",
-    "/tmp/oro-openrouter-only-tests",
+    "/tmp/oro-model-contract-tests",
     "--junitxml",
-    "/tmp/oro-openrouter-only-results.xml"
+    "/tmp/oro-model-contract-results.xml"
   ],
   "environment": {
     "PYTHONPATH": "/tmp/oro-private-test-deps",
     "PYTHONDONTWRITEBYTECODE": "1"
   },
   "working_directory": "private/oro",
-  "result": "694 passed in 9.71s",
+  "result": "745 passed in 14.44s",
   "exit_code": 0,
   "counts": {
+    "tests/test_active_model_contract.py": 50,
     "tests/test_agent.py": 37,
     "tests/test_clarification.py": 17,
     "tests/test_ken_model_routing.py": 37,
@@ -31,7 +32,7 @@
     "tests/test_review_runner.py": 15,
     "tests/test_review_runtime.py": 37,
     "tests/test_strategy_engine.py": 73,
-    "tests/test_submission_artifacts.py": 14,
+    "tests/test_submission_artifacts.py": 15,
     "tests/test_wesley_budgeted_trace.py": 6,
     "tests/test_wesley_catalog.py": 12,
     "tests/test_wesley_delivery.py": 12,
@@ -42,10 +43,12 @@
     "tests/test_wesley_payable.py": 2,
     "tests/test_wesley_runner.py": 27
   },
-  "total_tests": 694,
+  "total_tests": 745,
   "model_routing_tests": 37,
+  "active_model_contract_tests": 50,
   "scope": "Offline synthetic evidence and mocked inference/environment calls. Only our development modules and candidates are imported. No archived winner imported/executed, network, practice scoring, paid inference, wallet action, or live submission. Test success does not establish a race score, provider-side compliance or server acceptance.",
   "source_sha256": {
+    "tests/test_active_model_contract.py": "79e8d217a627733a2cf1619c45c4b53f6f4fc0493eb929c9bd385d85eb1cdcb8",
     "tests/test_agent.py": "cf9063220c37a4b4fb4dcb1f3423665688b15cdcc11a75644144814a492dd399",
     "tests/test_clarification.py": "b3c203129064343f9735b8d1693877fe961e69da4dc179ab52c6a3122898531f",
     "tests/test_ken_model_routing.py": "3daa5a712f996ce879c767fa4dc3303827a12313695e2bca5c92cca210935dbe",
@@ -56,7 +59,7 @@
     "tests/test_review_runner.py": "73467608050ced0223d40d20b0ede66add7cf37896e1de2d6177f2f0145ca293",
     "tests/test_review_runtime.py": "7e1cf47b6d6ada86f542ac85720ab35d04d2fa0d9903df5f615d2ec9bc254058",
     "tests/test_strategy_engine.py": "182274d2d9d1d2fb5c96bd930e98bbe5fbd7b3d93ef89d0b97f0635f58e9368d",
-    "tests/test_submission_artifacts.py": "09bd3d43d0b5c7bfc19350684d0def7d55aa62dbec07754bff120f76004bffb7",
+    "tests/test_submission_artifacts.py": "26516ed535e50f3111de8f5fbd9826436aefd2274679b3843fb9307bb011ad38",
     "tests/test_wesley_budgeted_trace.py": "d09289fd5b7d49bab4288c8672ffcab6312350a0b047b16df25fb1fad16770cb",
     "tests/test_wesley_catalog.py": "3156506975d3fa1e87741ca247e04d03c504c75d8f2f206159a9e15f71647e99",
     "tests/test_wesley_delivery.py": "6e36b103de3ada54bffd42daa6460a9d155489c34546c761e335d42fe4996a74",
@@ -66,27 +69,27 @@
     "tests/test_wesley_ledger.py": "049a791e5c88ede655778f13f79b7134765441a83505bda10c2f7cf47375fdec",
     "tests/test_wesley_payable.py": "32c97dd186daab4b2c126ede28851cc0b5dff883a64d90359a37ca2dfff275fc",
     "tests/test_wesley_runner.py": "42b80c75470a7a10487124c0a92e04ab8d20cf322321c6a3f3d361644e189a45",
-    "AGENTS.md": "5ff83c2d3c7899dabeee2e8a1fb0cade0d92cc0d59800cac7abcd1bd56827fba",
+    "AGENTS.md": "7bdf46e724ce7f827a79bac06edeb9a8417fca20f424d65f7c4d5550b07fd595",
     "profile_support.py": "869f02c874a3eff962f575670c706bbfe56fa248277749dbb27089388903027b",
     "strategy_engine.py": "39054b260a2096d25eb257830391452fce9f00bdd830e02d657ebdcec2496361",
     "clarification.py": "2a21601e6627ca729292002d432efc432374f5c646f7b8f4fafd168e7116d7f3",
     "decision_support.py": "364c627bb2bec5125f8647bb575b894d6d107ebd4453249a81d9c89f5da9bbf8",
-    "mining_runtime.py": "2138da9c6f7b233b3686d9873422b3389578341d80266b2c8525ec6ea927acaf",
-    "prepare_miners.py": "cf4fcf364290c977c226860ac8b178a245b20b0a969d7ad4830cdfcd4e5305a3",
+    "mining_runtime.py": "022bb17b893cc9a4d0cf8a3c60a2736cbb37903868a5b1d114f1f6abfb1e2c3b",
+    "prepare_miners.py": "a279ba3fd60ffab3818323fc134b59f4734df62323e59d863e026bb18eb774a7",
     "build_profile_support.py": "98cdf9f212015387e737927f22da035a5e446aa158e6ad3536b465e75bc16eca",
-    "verify_strategy_delivery.py": "b86a7c7f32d1b47ef00bd1972a209ec9d3c2811b5ab1bac447f3f159694d9e96",
+    "verify_strategy_delivery.py": "f2a00393c62f8afaa0a65982620e8a57fdf425b8519324f8e54ef6c0c4fcb46b",
     "miners/baselines.json": "c1390e1c8ad466f930e172bd0edf90c9519eca937e14fe2371e63098b67b24cf"
   },
   "artifact_sha256": {
-    "miners/01_single_precision/agent.py": "1d59f6b5221f6065d9ea2bd949024a7555718ef3364ae20385a7672b6b80b082",
-    "miners/02_multi_optimizer/agent.py": "3b083cc918eb17f4307f9d99af05d67587c116c0f3b579c21a72d6399f0992c3",
-    "miners/03_mixed_adaptive/agent.py": "0389e0b0958f6d58c806fd75f4b140282a10a8c28448943831e07a7e5f694d59"
+    "miners/01_single_precision/agent.py": "cf598f5eda83654b428a47d4d4f78fb5ef828199adb4786ee8c4538070688ac0",
+    "miners/02_multi_optimizer/agent.py": "4ee37660dd58f5792ebd19a5c8b8cdcf93149d838b366e73a2605a8942e220cd",
+    "miners/03_mixed_adaptive/agent.py": "71e26ed46429e72c15c760314adb71fcd1c7466208fa5a94daa3edc67abd4394"
   },
   "artifact_bytes": {
-    "miners/01_single_precision/agent.py": 270488,
-    "miners/02_multi_optimizer/agent.py": 270487,
-    "miners/03_mixed_adaptive/agent.py": 270486
+    "miners/01_single_precision/agent.py": 272014,
+    "miners/02_multi_optimizer/agent.py": 272013,
+    "miners/03_mixed_adaptive/agent.py": 272012
   },
   "related_delivery_report": "notes/strategy-delivery-validation.json",
-  "previous_record": "notes/validation/openrouter-only-2026-12-03/previous-offline-validation.json"
+  "previous_record": "notes/validation/approved-model-contract-2026-12-03/previous-offline-validation.json"
 }
