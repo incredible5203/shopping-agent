@@ -25,6 +25,7 @@ def test_standalone_bundle_is_small_parseable_and_has_one_entry(family):
     assert ast.literal_eval(assignment.value) == family
     assert b"KNOWN_COLOURS" not in source and b"_DOMAINS" not in source
     assert b"HN_W" not in source and b"HN_MU" not in source and b"HN_SD" not in source
+    assert b"CHUTES_MODEL" not in source and b"deepseek-ai/DeepSeek-V3.2-TEE" not in source
 
 
 def test_utf8_bytes_not_character_count_determine_rejection():

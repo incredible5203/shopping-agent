@@ -30,6 +30,10 @@ race score; record live/practice evaluation evidence separately.
 
 ## Inference cost policy
 
+Use OpenRouter exclusively for current miner inference. Do not retain other
+provider branches or normalize legacy provider-specific model IDs into a new
+selection. Unsupported provider/model configuration must stop before calls.
+
 Use non-thinking inference for miner planning, action selection, reply
 interpretation and recovery. The user selected this default to control cost.
 Do not automatically enable thinking or switch to a reasoning-only model for

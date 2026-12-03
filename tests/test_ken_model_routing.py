@@ -16,7 +16,6 @@ from test_review_runner import work
 HAIKU = "anthropic/claude-haiku-5.5"
 SONNET = "anthropic/claude-sonnet-5"
 LUNA = "openai/gpt-6-luna"
-CHUTES = "deepseek-ai/DeepSeek-V3.2-TEE"
 
 
 @pytest.fixture(autouse=True)
@@ -74,11 +73,10 @@ def run(monkeypatch, proxy, *, data=None, family="single_precision"):
 def assert_non_thinking(payload):
     if payload["model"] == LUNA:
         assert payload["reasoning"]["effort"] == "none"
-    elif payload["model"] == CHUTES:
-        assert payload["chat_template_kwargs"]["thinking"] is False
     else:
         assert payload["reasoning"]["enabled"] is False
     assert "extra_body" not in payload
+    assert "chat_template_kwargs" not in payload
 
 
 @pytest.mark.parametrize("family", ["single_precision", "multi_optimizer", "mixed_adaptive"])
@@ -113,20 +111,20 @@ def test_known_explicit_model_pins_planner_and_actor(monkeypatch, pinned):
         assert_non_thinking(payload)
 
 
-def test_explicit_chutes_preserves_provider_specific_model_and_off_contract(monkeypatch):
+def test_non_openrouter_configuration_is_rejected_without_calls(monkeypatch):
     monkeypatch.setenv("INFERENCE_PROVIDER", "chutes")
     proxy = ModelProxy(planner=lambda n, c, p: plan())
-    result, _ = run(monkeypatch, proxy)
-    assert len(result) == 1
-    assert [payload["model"] for payload in proxy.requests] == [CHUTES, CHUTES]
-    for payload in proxy.requests:
-        assert_non_thinking(payload)
-        assert "reasoning" not in payload
+    result, events = run(monkeypatch, proxy)
+    assert result == []
+    assert proxy.requests == proxy.environment_calls == []
+    assert events[-1]["outcome"] == "inference_configuration_unresolved"
+    assert "OpenRouter" in events[-1]["reason"]
 
 
-@pytest.mark.parametrize("provider,pinned", [("unknown-provider", None), ("openrouter", "anthropic/claude-sonnet-5.5"), ("openrouter", "unknown/model"), ("chutes", HAIKU)])
+@pytest.mark.parametrize("provider,pinned", [("unknown-provider", None), ("openrouter", "anthropic/claude-sonnet-5.5"), ("openrouter", "unknown/model"), ("chutes", HAIKU), ("chutes", "deepseek-ai/DeepSeek-V3.2-TEE"), ("openrouter", "deepseek-ai/DeepSeek-V3.2-TEE"), (None, "deepseek-ai/DeepSeek-V3.2-TEE")])
 def test_unsupported_configuration_stops_before_any_inference(monkeypatch, provider, pinned):
-    monkeypatch.setenv("INFERENCE_PROVIDER", provider)
+    if provider is not None:
+        monkeypatch.setenv("INFERENCE_PROVIDER", provider)
     if pinned is not None:
         monkeypatch.setenv("SANDBOX_MODEL", pinned)
     proxy = ModelProxy()

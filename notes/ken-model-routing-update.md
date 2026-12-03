@@ -3,7 +3,7 @@
 Date: December 3, 2026. This note describes the shared implementation in
 [mining_runtime.py](../mining_runtime.py), not measured race performance.
 It applies to all three existing submission families. The full offline suite
-passes **691 tests**, including 34 new model-routing integration cases.
+and OpenRouter-only validation are recorded below.
 
 ## Decision and relationship to Ken
 
@@ -45,9 +45,11 @@ eligibility, freshness, cart and procedural checks remain authoritative.
 
 ## Provider selection and explicit overrides
 
-An unset or blank `INFERENCE_PROVIDER` now selects the **OpenRouter request
-policy**, changing the previous implicit Chutes default. The runtime normalizes
-the explicit provider value and accepts only `openrouter` or `chutes`.
+An unset or blank `INFERENCE_PROVIDER` selects the **OpenRouter request
+policy**. The runtime normalizes the explicit provider value and accepts only
+`openrouter`. The earlier Chutes compatibility constant, selection branch,
+request builder and legacy model-ID translation have been removed following
+the user's decision to use OpenRouter exclusively.
 Unsupported providers or model overrides produce an
 `inference_configuration_unresolved` episode record and return without making
 inference or environment calls.
@@ -55,25 +57,19 @@ inference or environment calls.
 This setting chooses request IDs and controls. It does **not** change proxy
 credentials or switch a funded account to another provider. The upstream
 [proxy](../../../public/oro/docker/proxy/validate_model.js) selects its actual
-route from the authorization-token prefix. A Chutes-funded deployment must
-set `INFERENCE_PROVIDER=chutes`; changing the agent's default cannot make
-Haiku, Sonnet or Luna available on Chutes. Allowlist membership also does not
-guarantee account access or endpoint availability.
+route from the authorization-token prefix. Deployment must supply an
+OpenRouter-backed route; changing an environment variable does not change
+proxy credentials. Allowlist membership does not guarantee account access
+or endpoint availability.
 
 `SANDBOX_MODEL`, when set, pins a supported model instead of traversing the
 default role-based chain. Supported OpenRouter overrides are the three role
-models above, `openai/gpt-6-sol`, and `deepseek/deepseek-v3.2`. The old
-`deepseek-ai/DeepSeek-V3.2-TEE` value is normalized to
-`deepseek/deepseek-v3.2` only under the OpenRouter policy. A pinned Sonnet 5
+models above, `openai/gpt-6-sol`, and `deepseek/deepseek-v3.2`. Old
+provider-specific model IDs are rejected, without silently translating them
+to another model. A pinned Sonnet 5
 still obeys the specialist allowance and suppression rules; pinning does not
 authorize unlimited specialist use. An unsupported or reasoning-only override
 is rejected rather than sent with a guessed control.
-
-Explicit Chutes selection uses only
-`deepseek-ai/DeepSeek-V3.2-TEE`, including when that exact ID is pinned.
-It retains this provider's DeepSeek configuration instead of sending Ken's
-proprietary model IDs through Chutes. Other Chutes overrides remain unsupported
-until their actual non-thinking contracts are verified.
 
 ## Request contracts and recovery behavior
 
@@ -85,12 +81,11 @@ raw proxy client does not flatten SDK-style `extra_body` objects.
 | OpenRouter Haiku 5.5 or Sonnet 5 | `reasoning: {enabled: false}` |
 | OpenRouter GPT-6 Luna or GPT-6 Sol | `reasoning: {effort: "none"}` |
 | OpenRouter DeepSeek V3.2 override | `reasoning: {enabled: false}` |
-| Chutes DeepSeek V3.2 TEE | `chat_template_kwargs: {thinking: false}` |
 
 The adapter removes preexisting reasoning/thinking controls, `extra_body`,
 client routing fields, `parallel_tool_calls`, and the `temperature`, `top_p`
 and `top_k` sampling fields before applying the selected contract. It restores
-`temperature: 0` only for the two supported DeepSeek routes. Haiku, Sonnet and
+`temperature: 0` only for the supported OpenRouter DeepSeek override. Haiku, Sonnet and
 the GPT-6 overrides omit temperature because their inspected endpoint records
 do not advertise support. Non-thinking mode does not imply deterministic
 generation.
@@ -173,25 +168,19 @@ cost improvements require separate representative evaluation.
 - [OpenAI GPT-6 Luna reference](https://developers.openai.com/api/docs/models/gpt-6-luna)
   and [GPT-6 Sol reference](https://developers.openai.com/api/docs/models/gpt-6-sol)
   document their `none` effort option; GPT-6 Sol is distinct from GPT-6.1 Sol.
-- [Chutes live model catalog](https://llm.chutes.ai/v1/models)
-  identifies the DeepSeek TEE route and its current serving metadata.
-- [SGLang reasoning documentation](https://docs.sglang.io/docs/advanced_features/separate_reasoning)
-  identifies `thinking`, rather than `enable_thinking`, for DeepSeek V3.1/V3.2.
-  This supports the backend request contract; no paid Chutes acceptance test
-  has been run.
 
 ## Final validation
 
 - `python3 prepare_miners.py` rebuilt all three standalone candidates.
-- `PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q tests --basetemp /tmp/oro-ken-routing-tests --junitxml /tmp/oro-ken-routing-results.xml` passed **691 tests in 9.58 seconds**.
-- The 34 new integration cases capture actual outgoing planner, actor,
+- `PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q tests --basetemp /tmp/oro-openrouter-only-tests --junitxml /tmp/oro-openrouter-only-results.xml` passed **694 tests in 9.71 seconds**.
+- The 37 model-routing integration cases capture actual outgoing planner, actor,
   interpretation and repair requests; they cover provider defaults/overrides,
   every off control, fallback, model quarantine, specialist bounds, missing
   cost, finishing suppression, reasoning-usage conflicts and telemetry privacy.
 - `python3 verify_strategy_delivery.py` passed its exact-bundle, frozen-base,
   size and provenance checks. Each candidate remains below 900,000 bytes:
-  single precision **271,146**, multi optimizer **271,145**, mixed adaptive
-  **271,144**.
+  single precision **270,488**, multi optimizer **270,487**, mixed adaptive
+  **270,486**.
 - [offline-validation.json](offline-validation.json) records exact source and
   artifact hashes. [strategy-delivery-validation.json](strategy-delivery-validation.json)
   records the separate delivery/provenance checks. No live performance or

@@ -91,7 +91,6 @@ class InferenceModelPolicy:
     LIGHT = "anthropic/claude-haiku-5.5"
     SPECIALIST = "anthropic/claude-sonnet-5"
     FALLBACK = "openai/gpt-6-luna"
-    CHUTES_MODEL = "deepseek-ai/DeepSeek-V3.2-TEE"
     OPENROUTER_CONTROLS = {
         LIGHT: {"enabled": False},
         SPECIALIST: {"enabled": False},
@@ -102,16 +101,11 @@ class InferenceModelPolicy:
     SPECIALIST_LIMIT = 2
 
     def __init__(self):
-        # Ken's proprietary model roles require OpenRouter. An explicit Chutes
-        # selection remains on its separately documented DeepSeek contract.
         self.provider = (getenv("INFERENCE_PROVIDER") or "").strip().lower() or "openrouter"
         self.override = (getenv("SANDBOX_MODEL") or "").strip()
-        if self.provider not in {"openrouter", "chutes"}:
-            raise ValueError("unsupported inference provider")
-        if self.provider == "openrouter" and self.override == self.CHUTES_MODEL:
-            self.override = "deepseek/deepseek-v3.2"
-        supported = self.OPENROUTER_CONTROLS if self.provider == "openrouter" else {self.CHUTES_MODEL: None}
-        if self.override and self.override not in supported:
+        if self.provider != "openrouter":
+            raise ValueError("OpenRouter is the only supported inference provider")
+        if self.override and self.override not in self.OPENROUTER_CONTROLS:
             raise ValueError("model override has no verified non-thinking contract for this provider")
         self.specialist_calls = 0
         self.reported_cost_usd = 0.0
@@ -121,8 +115,6 @@ class InferenceModelPolicy:
     def candidates(self, purpose: str, *, finishing: bool, rescue: bool = False) -> list[str]:
         if self.override:
             models = [self.override]
-        elif self.provider == "chutes":
-            models = [self.CHUTES_MODEL]
         elif purpose in {"interpretation", "plan_repair"} and not finishing and self.specialist_calls < self.SPECIALIST_LIMIT and not self.cost_unknown_calls:
             models = [self.SPECIALIST, self.LIGHT]
         else:
@@ -135,14 +127,8 @@ class InferenceModelPolicy:
         request["model"] = model
         for key in ("reasoning", "reasoning_effort", "thinking", "chat_template_kwargs", "extra_body", "provider", "models", "route", "transforms", "preset", "parallel_tool_calls", "temperature", "top_p", "top_k"):
             request.pop(key, None)
-        if self.provider == "openrouter":
-            request["reasoning"] = dict(self.OPENROUTER_CONTROLS[model])
-            if model == "deepseek/deepseek-v3.2":
-                request["temperature"] = 0
-        else:
-            if model != self.CHUTES_MODEL:
-                raise ValueError("model has no verified Chutes non-thinking contract")
-            request["chat_template_kwargs"] = {"thinking": False}
+        request["reasoning"] = dict(self.OPENROUTER_CONTROLS[model])
+        if model == "deepseek/deepseek-v3.2":
             request["temperature"] = 0
         if request.get("tools"):
             request.pop("response_format", None)

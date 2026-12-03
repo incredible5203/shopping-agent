@@ -28,12 +28,13 @@ not change the runtime or establish measured performance or savings.
 ## Current configuration and implementation boundary
 
 The [Ken-inspired routing update](ken-model-routing-update.md) implements
-explicit provider-specific off controls in all three rebuilt candidates.
+explicit OpenRouter model-specific off controls in all three rebuilt candidates.
 The default OpenRouter policy uses Haiku 5.5 for ordinary planning/actions,
 Sonnet 5 for bounded shopper-reply/plan repair, and GPT-6 Luna for fallback.
 Sonnet 5.5 is excluded. Specialist attempts are capped at two per episode
-and suppressed during finishing or after unknown cost. An explicit Chutes
-selection uses its separately documented DeepSeek V3.2 TEE contract.
+and suppressed during finishing or after unknown cost. OpenRouter is the only
+supported provider. Other provider settings and legacy model IDs stop before
+inference; no compatibility branch or automatic ID translation remains.
 
 Every request and retry receives the selected off control; rejected controls
 are never removed to retry with provider defaults. Unsupported overrides stop
