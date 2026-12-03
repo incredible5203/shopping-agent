@@ -1,0 +1,168 @@
+{
+  "date": "2026-12-03",
+  "scope": "Review and implementation plan only; no miner edits, inference, practice world, wallets or submissions.",
+  "inspected_private_commit": "d1203791944573dd00cd4c8cb202afece8926b2e",
+  "inspected_public_commit": "cded183d1f67b74677a2e5600734a5b1064f9e90",
+  "reviews": [
+    {
+      "path": "miners/01_single_precision/REVIEW_Wesley_round3.md",
+      "bytes": 14902,
+      "sha256": "587847e0941867ecd1866ce8ac2bb36ecca0e8622ce4de09b80680908cf64b60"
+    },
+    {
+      "path": "miners/02_multi_optimizer/REVIEW_Wesley_round3.md",
+      "bytes": 15267,
+      "sha256": "179c16b6cb696d87920f74afc6a22668e451270b5ea5086aad415e0b1fc7e7d8"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/REVIEW_Wesley_round3.md",
+      "bytes": 15356,
+      "sha256": "dea1e5da763349229f005f282d9ca05c5a5f046d4792d80f5927ebadae2737a9"
+    }
+  ],
+  "current_artifacts": [
+    {
+      "path": "miners/01_single_precision/agent.py",
+      "bytes": 272014,
+      "sha256": "cf598f5eda83654b428a47d4d4f78fb5ef828199adb4786ee8c4538070688ac0",
+      "normalized_ast_sha256": "b5e0529e4cdd5606d94d2500c1e79b7db5373c72d68ed0c7bef2fa43798adeea"
+    },
+    {
+      "path": "miners/02_multi_optimizer/agent.py",
+      "bytes": 272013,
+      "sha256": "4ee37660dd58f5792ebd19a5c8b8cdcf93149d838b366e73a2605a8942e220cd",
+      "normalized_ast_sha256": "b5e0529e4cdd5606d94d2500c1e79b7db5373c72d68ed0c7bef2fa43798adeea"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/agent.py",
+      "bytes": 272012,
+      "sha256": "71e26ed46429e72c15c760314adb71fcd1c7466208fa5a94daa3edc67abd4394",
+      "normalized_ast_sha256": "b5e0529e4cdd5606d94d2500c1e79b7db5373c72d68ed0c7bef2fa43798adeea"
+    }
+  ],
+  "frozen_v1": [
+    {
+      "path": "miners/01_single_precision/baselines/v1/agent.py",
+      "bytes": 92884,
+      "sha256": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a"
+    },
+    {
+      "path": "miners/02_multi_optimizer/baselines/v1/agent.py",
+      "bytes": 92883,
+      "sha256": "346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/baselines/v1/agent.py",
+      "bytes": 92882,
+      "sha256": "2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73"
+    }
+  ],
+  "inspected_sources": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 7460,
+      "sha256": "7bdf46e724ce7f827a79bac06edeb9a8417fca20f424d65f7c4d5550b07fd595"
+    },
+    {
+      "path": "prepare_miners.py",
+      "bytes": 17795,
+      "sha256": "a279ba3fd60ffab3818323fc134b59f4734df62323e59d863e026bb18eb774a7"
+    },
+    {
+      "path": "verify_strategy_delivery.py",
+      "bytes": 19274,
+      "sha256": "f2a00393c62f8afaa0a65982620e8a57fdf425b8519324f8e54ef6c0c4fcb46b"
+    },
+    {
+      "path": "mining_runtime.py",
+      "bytes": 162751,
+      "sha256": "022bb17b893cc9a4d0cf8a3c60a2736cbb37903868a5b1d114f1f6abfb1e2c3b"
+    },
+    {
+      "path": "decision_support.py",
+      "bytes": 29872,
+      "sha256": "364c627bb2bec5125f8647bb575b894d6d107ebd4453249a81d9c89f5da9bbf8"
+    },
+    {
+      "path": "strategy_engine.py",
+      "bytes": 47603,
+      "sha256": "39054b260a2096d25eb257830391452fce9f00bdd830e02d657ebdcec2496361"
+    },
+    {
+      "path": "profile_support.py",
+      "bytes": 30066,
+      "sha256": "869f02c874a3eff962f575670c706bbfe56fa248277749dbb27089388903027b"
+    },
+    {
+      "path": "clarification.py",
+      "bytes": 7147,
+      "sha256": "2a21601e6627ca729292002d432efc432374f5c646f7b8f4fafd168e7116d7f3"
+    }
+  ],
+  "structural_normalization": "Python 3.12 ast.dump(include_attributes=False), replacing only the top-level BUILD_FAMILY assignment value with <family>. Structural equality is not a server detector result.",
+  "unchanged_refactor_control": {
+    "path": "miners/03_mixed_adaptive/agent.py",
+    "bytes": 272012,
+    "sha256": "71e26ed46429e72c15c760314adb71fcd1c7466208fa5a94daa3edc67abd4394",
+    "normalized_ast_sha256": "b5e0529e4cdd5606d94d2500c1e79b7db5373c72d68ed0c7bef2fa43798adeea"
+  },
+  "routing_evidence": [
+    {
+      "path": "notes/review-evidence/wesley-round3-2026-12-03/routing-probes.py",
+      "bytes": 6703,
+      "sha256": "975d5f6a1028ebf477050d69e56b037a0bdd6354d7f01dedd4f8b7d69dd0db9c"
+    },
+    {
+      "path": "notes/review-evidence/wesley-round3-2026-12-03/routing-results.json",
+      "bytes": 14827,
+      "sha256": "6167b93ed1a3fe1c2071a82ccd807c2543a13ca77d79f851eb76aedf8a093222"
+    }
+  ],
+  "round2_recheck": {
+    "scripts": [
+      {
+        "path": "notes/review-evidence/wesley-round3-2026-12-03/recheck-round2.py",
+        "bytes": 2236,
+        "sha256": "1ce2ee021c4d1b330459acc9269856e022aea240f91caaad08b58433bbc7734f"
+      },
+      {
+        "path": "notes/review-evidence/wesley-round2-2026-12-03/plain-probes.py",
+        "bytes": 14025,
+        "sha256": "20639b36d07e9286c14ac2e961c21d019882d50eb7cece166578d6a79c53da23"
+      },
+      {
+        "path": "notes/review-evidence/wesley-round2-2026-12-03/optimizer-probes.py",
+        "bytes": 16353,
+        "sha256": "5a821abfee46ac9875264eff4b1ae750037489e39cb8d4f90995dc8e37d904c1"
+      }
+    ],
+    "results": {
+      "path": "notes/review-evidence/wesley-round3-2026-12-03/round2-recheck-results.json",
+      "bytes": 54408,
+      "sha256": "30681c3407702098dfdef0a91668fa58b4807eca82e953c21d13008cd96c86d6"
+    },
+    "families": 3,
+    "plain_groups_per_family": [
+      13,
+      13,
+      13
+    ],
+    "optimizer_scenarios_per_family": [
+      10,
+      10,
+      10
+    ]
+  },
+  "targeted_tests": {
+    "result": "220 passed in 0.61s",
+    "files": [
+      "tests/test_ken_model_routing.py",
+      "tests/test_strategy_engine.py",
+      "tests/test_wesley_inventory.py",
+      "tests/test_wesley_engine.py",
+      "tests/test_wesley_payable.py"
+    ],
+    "full_suite_rerun": false
+  },
+  "live_acceptance_or_performance_claim": false
+}

@@ -1,0 +1,548 @@
+{
+  "method": "Offline scripted verbose proxy; current bundles only; no live inference, wallet, network, practice world, frozen baseline or winner source execution.",
+  "results": [
+    {
+      "path": "miners/01_single_precision/agent.py",
+      "bytes": 272014,
+      "sha256": "cf598f5eda83654b428a47d4d4f78fb5ef828199adb4786ee8c4538070688ac0",
+      "M1_local_default": {
+        "environment_calls": 0,
+        "dialogue_rows": 0,
+        "requests": [],
+        "configuration_outcomes": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "outcome": "inference_configuration_unresolved",
+            "reason": "model override has no verified non-thinking contract for this provider",
+            "omitted_telemetry_events": 0
+          }
+        ]
+      },
+      "M2_wrong_provider": {
+        "environment_calls": 0,
+        "dialogue_rows": 0,
+        "requests": [],
+        "configuration_outcomes": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "outcome": "inference_configuration_unresolved",
+            "reason": "OpenRouter is the only supported inference provider",
+            "omitted_telemetry_events": 0
+          }
+        ]
+      },
+      "PIN_approved_first_503": {
+        "environment_calls": 1,
+        "dialogue_rows": 1,
+        "requests": [
+          {
+            "model": "anthropic/claude-haiku-5.5",
+            "shape": "planner"
+          },
+          {
+            "model": "anthropic/claude-haiku-5.5",
+            "shape": "planner"
+          },
+          {
+            "model": "anthropic/claude-haiku-5.5",
+            "shape": "actor"
+          }
+        ],
+        "configuration_outcomes": []
+      },
+      "NO_PIN_first_503": {
+        "environment_calls": 1,
+        "dialogue_rows": 1,
+        "requests": [
+          {
+            "model": "anthropic/claude-haiku-5.5",
+            "shape": "planner"
+          },
+          {
+            "model": "openai/gpt-6-luna",
+            "shape": "planner"
+          },
+          {
+            "model": "anthropic/claude-haiku-5.5",
+            "shape": "actor"
+          }
+        ],
+        "configuration_outcomes": []
+      },
+      "M3_accounting": [
+        {
+          "case": "transport_no_body",
+          "before": [
+            "anthropic/claude-sonnet-5",
+            "anthropic/claude-haiku-5.5",
+            "openai/gpt-6-luna"
+          ],
+          "after": [
+            "anthropic/claude-haiku-5.5",
+            "openai/gpt-6-luna"
+          ],
+          "cost_unknown_calls": 1
+        },
+        {
+          "case": "error_429",
+          "before": [
+            "anthropic/claude-sonnet-5",
+            "anthropic/claude-haiku-5.5",
+            "openai/gpt-6-luna"
+          ],
+          "after": [
+            "anthropic/claude-haiku-5.5",
+            "openai/gpt-6-luna"
+          ],
+          "cost_unknown_calls": 1
+        },
+        {
+          "case": "successful_missing_cost",
+          "before": [
+            "anthropic/claude-sonnet-5",
+            "anthropic/claude-haiku-5.5",
+            "openai/gpt-6-luna"
+          ],
+          "after": [
+            "anthropic/claude-haiku-5.5",
+            "openai/gpt-6-luna"
+          ],
+          "cost_unknown_calls": 1
+        },
+        {
+          "case": "successful_zero_cost",
+          "before": [
+            "anthropic/claude-sonnet-5",
+            "anthropic/claude-haiku-5.5",
+            "openai/gpt-6-luna"
+          ],
+          "after": [
+            "anthropic/claude-sonnet-5",
+            "anthropic/claude-haiku-5.5",
+            "openai/gpt-6-luna"
+          ],
+          "cost_unknown_calls": 0
+        }
+      ],
+      "M4_actor_400_then_planner": {
+        "environment_calls": 8,
+        "dialogue_rows": 8,
+        "requests": [
+          {
+            "model": "anthropic/claude-haiku-5.5",
+            "shape": "planner"
+          },
+          {
+            "model": "anthropic/claude-haiku-5.5",
+            "shape": "actor"
+          },
+          {
+            "model": "openai/gpt-6-luna",
+            "shape": "actor"
+          },
+          {
+            "model": "openai/gpt-6-luna",
+            "shape": "actor"
+          },
+          {
+            "model": "openai/gpt-6-luna",
+            "shape": "actor"
+          },
+          {
+            "model": "openai/gpt-6-luna",
+            "shape": "actor"
+          },
+          {
+            "model": "openai/gpt-6-luna",
+            "shape": "actor"
+          },
+          {
+            "model": "openai/gpt-6-luna",
+            "shape": "planner"
+          },
+          {
+            "model": "openai/gpt-6-luna",
+            "shape": "actor"
+          },
+          {
+            "model": "openai/gpt-6-luna",
+            "shape": "actor"
+          },
+          {
+            "model": "openai/gpt-6-luna",
+            "shape": "actor"
+          }
+        ],
+        "configuration_outcomes": []
+      }
+    },
+    {
+      "path": "miners/02_multi_optimizer/agent.py",
+      "bytes": 272013,
+      "sha256": "4ee37660dd58f5792ebd19a5c8b8cdcf93149d838b366e73a2605a8942e220cd",
+      "M1_local_default": {
+        "environment_calls": 0,
+        "dialogue_rows": 0,
+        "requests": [],
+        "configuration_outcomes": [
+          {
+            "event": "episode",
+            "family": "multi_optimizer",
+            "outcome": "inference_configuration_unresolved",
+            "reason": "model override has no verified non-thinking contract for this provider",
+            "omitted_telemetry_events": 0
+          }
+        ]
+      },
+      "M2_wrong_provider": {
+        "environment_calls": 0,
+        "dialogue_rows": 0,
+        "requests": [],
+        "configuration_outcomes": [
+          {
+            "event": "episode",
+            "family": "multi_optimizer",
+            "outcome": "inference_configuration_unresolved",
+            "reason": "OpenRouter is the only supported inference provider",
+            "omitted_telemetry_events": 0
+          }
+        ]
+      },
+      "PIN_approved_first_503": {
+        "environment_calls": 1,
+        "dialogue_rows": 1,
+        "requests": [
+          {
+            "model": "anthropic/claude-haiku-5.5",
+            "shape": "planner"
+          },
+          {
+            "model": "anthropic/claude-haiku-5.5",
+            "shape": "planner"
+          },
+          {
+            "model": "anthropic/claude-haiku-5.5",
+            "shape": "actor"
+          }
+        ],
+        "configuration_outcomes": []
+      },
+      "NO_PIN_first_503": {
+        "environment_calls": 1,
+        "dialogue_rows": 1,
+        "requests": [
+          {
+            "model": "anthropic/claude-haiku-5.5",
+            "shape": "planner"
+          },
+          {
+            "model": "openai/gpt-6-luna",
+            "shape": "planner"
+          },
+          {
+            "model": "anthropic/claude-haiku-5.5",
+            "shape": "actor"
+          }
+        ],
+        "configuration_outcomes": []
+      },
+      "M3_accounting": [
+        {
+          "case": "transport_no_body",
+          "before": [
+            "anthropic/claude-sonnet-5",
+            "anthropic/claude-haiku-5.5",
+            "openai/gpt-6-luna"
+          ],
+          "after": [
+            "anthropic/claude-haiku-5.5",
+            "openai/gpt-6-luna"
+          ],
+          "cost_unknown_calls": 1
+        },
+        {
+          "case": "error_429",
+          "before": [
+            "anthropic/claude-sonnet-5",
+            "anthropic/claude-haiku-5.5",
+            "openai/gpt-6-luna"
+          ],
+          "after": [
+            "anthropic/claude-haiku-5.5",
+            "openai/gpt-6-luna"
+          ],
+          "cost_unknown_calls": 1
+        },
+        {
+          "case": "successful_missing_cost",
+          "before": [
+            "anthropic/claude-sonnet-5",
+            "anthropic/claude-haiku-5.5",
+            "openai/gpt-6-luna"
+          ],
+          "after": [
+            "anthropic/claude-haiku-5.5",
+            "openai/gpt-6-luna"
+          ],
+          "cost_unknown_calls": 1
+        },
+        {
+          "case": "successful_zero_cost",
+          "before": [
+            "anthropic/claude-sonnet-5",
+            "anthropic/claude-haiku-5.5",
+            "openai/gpt-6-luna"
+          ],
+          "after": [
+            "anthropic/claude-sonnet-5",
+            "anthropic/claude-haiku-5.5",
+            "openai/gpt-6-luna"
+          ],
+          "cost_unknown_calls": 0
+        }
+      ],
+      "M4_actor_400_then_planner": {
+        "environment_calls": 8,
+        "dialogue_rows": 8,
+        "requests": [
+          {
+            "model": "anthropic/claude-haiku-5.5",
+            "shape": "planner"
+          },
+          {
+            "model": "anthropic/claude-haiku-5.5",
+            "shape": "actor"
+          },
+          {
+            "model": "openai/gpt-6-luna",
+            "shape": "actor"
+          },
+          {
+            "model": "openai/gpt-6-luna",
+            "shape": "actor"
+          },
+          {
+            "model": "openai/gpt-6-luna",
+            "shape": "actor"
+          },
+          {
+            "model": "openai/gpt-6-luna",
+            "shape": "planner"
+          },
+          {
+            "model": "openai/gpt-6-luna",
+            "shape": "actor"
+          },
+          {
+            "model": "openai/gpt-6-luna",
+            "shape": "actor"
+          },
+          {
+            "model": "openai/gpt-6-luna",
+            "shape": "actor"
+          },
+          {
+            "model": "openai/gpt-6-luna",
+            "shape": "planner"
+          },
+          {
+            "model": "openai/gpt-6-luna",
+            "shape": "actor"
+          },
+          {
+            "model": "openai/gpt-6-luna",
+            "shape": "actor"
+          }
+        ],
+        "configuration_outcomes": []
+      }
+    },
+    {
+      "path": "miners/03_mixed_adaptive/agent.py",
+      "bytes": 272012,
+      "sha256": "71e26ed46429e72c15c760314adb71fcd1c7466208fa5a94daa3edc67abd4394",
+      "M1_local_default": {
+        "environment_calls": 0,
+        "dialogue_rows": 0,
+        "requests": [],
+        "configuration_outcomes": [
+          {
+            "event": "episode",
+            "family": "mixed_adaptive",
+            "outcome": "inference_configuration_unresolved",
+            "reason": "model override has no verified non-thinking contract for this provider",
+            "omitted_telemetry_events": 0
+          }
+        ]
+      },
+      "M2_wrong_provider": {
+        "environment_calls": 0,
+        "dialogue_rows": 0,
+        "requests": [],
+        "configuration_outcomes": [
+          {
+            "event": "episode",
+            "family": "mixed_adaptive",
+            "outcome": "inference_configuration_unresolved",
+            "reason": "OpenRouter is the only supported inference provider",
+            "omitted_telemetry_events": 0
+          }
+        ]
+      },
+      "PIN_approved_first_503": {
+        "environment_calls": 1,
+        "dialogue_rows": 1,
+        "requests": [
+          {
+            "model": "anthropic/claude-haiku-5.5",
+            "shape": "planner"
+          },
+          {
+            "model": "anthropic/claude-haiku-5.5",
+            "shape": "planner"
+          },
+          {
+            "model": "anthropic/claude-haiku-5.5",
+            "shape": "actor"
+          }
+        ],
+        "configuration_outcomes": []
+      },
+      "NO_PIN_first_503": {
+        "environment_calls": 1,
+        "dialogue_rows": 1,
+        "requests": [
+          {
+            "model": "anthropic/claude-haiku-5.5",
+            "shape": "planner"
+          },
+          {
+            "model": "openai/gpt-6-luna",
+            "shape": "planner"
+          },
+          {
+            "model": "anthropic/claude-haiku-5.5",
+            "shape": "actor"
+          }
+        ],
+        "configuration_outcomes": []
+      },
+      "M3_accounting": [
+        {
+          "case": "transport_no_body",
+          "before": [
+            "anthropic/claude-sonnet-5",
+            "anthropic/claude-haiku-5.5",
+            "openai/gpt-6-luna"
+          ],
+          "after": [
+            "anthropic/claude-haiku-5.5",
+            "openai/gpt-6-luna"
+          ],
+          "cost_unknown_calls": 1
+        },
+        {
+          "case": "error_429",
+          "before": [
+            "anthropic/claude-sonnet-5",
+            "anthropic/claude-haiku-5.5",
+            "openai/gpt-6-luna"
+          ],
+          "after": [
+            "anthropic/claude-haiku-5.5",
+            "openai/gpt-6-luna"
+          ],
+          "cost_unknown_calls": 1
+        },
+        {
+          "case": "successful_missing_cost",
+          "before": [
+            "anthropic/claude-sonnet-5",
+            "anthropic/claude-haiku-5.5",
+            "openai/gpt-6-luna"
+          ],
+          "after": [
+            "anthropic/claude-haiku-5.5",
+            "openai/gpt-6-luna"
+          ],
+          "cost_unknown_calls": 1
+        },
+        {
+          "case": "successful_zero_cost",
+          "before": [
+            "anthropic/claude-sonnet-5",
+            "anthropic/claude-haiku-5.5",
+            "openai/gpt-6-luna"
+          ],
+          "after": [
+            "anthropic/claude-sonnet-5",
+            "anthropic/claude-haiku-5.5",
+            "openai/gpt-6-luna"
+          ],
+          "cost_unknown_calls": 0
+        }
+      ],
+      "M4_actor_400_then_planner": {
+        "environment_calls": 8,
+        "dialogue_rows": 8,
+        "requests": [
+          {
+            "model": "anthropic/claude-haiku-5.5",
+            "shape": "planner"
+          },
+          {
+            "model": "anthropic/claude-haiku-5.5",
+            "shape": "actor"
+          },
+          {
+            "model": "openai/gpt-6-luna",
+            "shape": "actor"
+          },
+          {
+            "model": "openai/gpt-6-luna",
+            "shape": "actor"
+          },
+          {
+            "model": "openai/gpt-6-luna",
+            "shape": "planner"
+          },
+          {
+            "model": "openai/gpt-6-luna",
+            "shape": "actor"
+          },
+          {
+            "model": "openai/gpt-6-luna",
+            "shape": "actor"
+          },
+          {
+            "model": "openai/gpt-6-luna",
+            "shape": "planner"
+          },
+          {
+            "model": "openai/gpt-6-luna",
+            "shape": "actor"
+          },
+          {
+            "model": "openai/gpt-6-luna",
+            "shape": "actor"
+          },
+          {
+            "model": "openai/gpt-6-luna",
+            "shape": "planner"
+          },
+          {
+            "model": "openai/gpt-6-luna",
+            "shape": "actor"
+          },
+          {
+            "model": "openai/gpt-6-luna",
+            "shape": "actor"
+          }
+        ],
+        "configuration_outcomes": []
+      }
+    }
+  ]
+}

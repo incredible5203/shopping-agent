@@ -52,6 +52,10 @@ The [reply assessment](notes/wesley-reply-assessment.md) settles Wesley's
 C1–C8 conditions and finalizes the acceptance boundaries and delivery order.
 The [Wesley implementation record](notes/wesley-remediation.md) documents the
 delivered fixes, exact offline validation and remaining semantic limits.
+The [round-three decisions](notes/wesley-round3-decisions.md) verify the later
+model-routing review and specify independent single/multi implementations while
+preserving the current mixed artifact as an unchanged refactor control. This
+is a plan; it does not change the agents or implement the outstanding repairs.
 
 The candidates independently reimplement reviewed mechanisms. They share a
 runtime-derived store profile, evidence and requirement ledger, exact basket
