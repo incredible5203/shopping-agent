@@ -2,7 +2,18 @@
   "family": "mixed_adaptive",
   "title": "혼합 적응형",
   "artifact": "miners/03_mixed_adaptive/agent.py",
+  "role": "development_baseline",
+  "development_baseline": {
+    "family": "mixed_adaptive",
+    "baseline_id": "mixed_adaptive.v1",
+    "artifact": "miners/03_mixed_adaptive/baselines/v1/agent.py",
+    "sha256": "2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73",
+    "bytes": 92882,
+    "original_artifact": "miners/03_mixed_adaptive/agent.py",
+    "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+  },
   "derivation": "Reviewed winner mechanisms independently reimplemented; original winner files are preserved as research baselines. This is not a literal source fork or a measured performance descendant.",
+  "baseline_sources_role": "historical_research_donors",
   "baseline_sources": [
     {
       "version": "06b105ae-7172-74b7-8000-55560959112a",

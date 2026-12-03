@@ -20,6 +20,14 @@ Start with the [Korean implementation and conflict analysis](notes/strategy-fami
 and [Ken's wins, versions and weaknesses](winners/notes/ken-lineage-ko.md).
 The [registry](miners/registry.json) records actual sizes and provenance.
 
+The user has designated these three prepared miners as the **development
+baselines for future updates in their respective families**. The
+[baseline registry](miners/baselines.json) pins their v1 identities, exact
+hashes and source commit. Each family preserves its original
+`baselines/v1/agent.py`; current `agent.py` files are the development outputs.
+Follow the [baseline update workflow](notes/development-baselines-ko.md).
+Historical winner sources remain research donors.
+
 The candidates independently reimplement reviewed mechanisms. They share a
 runtime-derived store profile, evidence and requirement ledger, exact basket
 arithmetic and procedure checks; their retrieval, verification, comparison and

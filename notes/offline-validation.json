@@ -1,24 +1,35 @@
 {
-  "recorded_at_utc": "2026-12-03T09:37:09.797267+00:00",
-  "command": "PYTHONPATH=/tmp/oro-private-test-deps python3 -m pytest -q private/oro/tests",
-  "result": "153 passed in 0.69s",
+  "recorded_at_utc": "2026-12-03T09:50:26.100500+00:00",
+  "command": [
+    "/root/.pyenv/versions/3.12.15/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests",
+    "--basetemp",
+    "/tmp/oro-baseline-tests-z6rq3rod"
+  ],
+  "working_directory": "private/oro",
+  "result": "156 passed in 3.61s",
   "exit_code": 0,
   "counts": {
     "historical_profile": 37,
     "strategy_engine": 55,
     "runtime_integration": 50,
-    "submission_artifacts": 11
+    "submission_artifacts": 14
   },
   "scope": "Offline mocks only. No archived winner imported/executed, network, practice scoring, paid inference, or live submission. Test success does not establish a race score.",
   "source_sha256": {
     "tests/test_strategy_engine.py": "e7eb9cb6eb5b81538cb43d6db82ce5554ab3be51ae6373a67d863a0b28cd956a",
     "tests/test_agent.py": "cf9063220c37a4b4fb4dcb1f3423665688b15cdcc11a75644144814a492dd399",
     "tests/test_mining_runtime.py": "0c01b40f1bfdf661a675aa3061f14943bcec51decfedd2a42af3209e00782400",
-    "tests/test_submission_artifacts.py": "8217cd2ed38dd50ff0d666f8038b5ff74cda0637586b19dedd1bbc6132edfd20",
+    "tests/test_submission_artifacts.py": "f388da2de1a4f63a0eae0510a4039b14cc108e174045166067f02d6e804684f6",
     "profile_support.py": "06b30df882bdfca131c4241763f5bc3cfc7fd56e8531f261674557b937464096",
     "strategy_engine.py": "6a1ea293d09334875456bbaf05fa7f925f2af31f83d97271a83194e602433052",
     "mining_runtime.py": "80610e0743ef8105708c4d4c974f6e803600634a946a9bf06305d48ab98e7e2f",
-    "prepare_miners.py": "eb829767097014846657badbf6fdd10cc63738f1c24e8e364b61e255c8e02fca"
+    "prepare_miners.py": "8806bd7a3c007ab0cf9cebbf0ae64f3954ef051d512792e6238251100ad53dae",
+    "verify_strategy_delivery.py": "3bf026edd1578f1987fc3c58150678ff4864f9359ca140f0561c3a905bfd6571",
+    "miners/baselines.json": "c1390e1c8ad466f930e172bd0edf90c9519eca937e14fe2371e63098b67b24cf"
   },
   "artifact_sha256": {
     "miners/01_single_precision/agent.py": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a",

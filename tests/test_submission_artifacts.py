@@ -1,6 +1,7 @@
 """Submission byte limits and standalone packaging, without winner execution."""
 import ast
 import importlib.util
+import json
 import sys
 from pathlib import Path
 
@@ -55,3 +56,97 @@ def test_build_family_changes_actual_queue_order_without_changing_invariants():
         engine.set_requirements([Constraint("runtime property", "wanted")])
         engine.upsert_candidate("dynamic-id", {"runtime property": "wrong"})
         assert engine.evaluate("dynamic-id").status == "fail"
+
+
+@pytest.fixture
+def isolated_baseline_build(tmp_path, monkeypatch):
+    """Use v1's stable bytes so future mining changes do not age this fixture.
+
+    The builder parses this preserved development source as data. It neither
+    imports nor executes the source, and no archived winner code is needed.
+    """
+    manifest_bytes = (PRIVATE / "miners/baselines.json").read_bytes()
+    manifest = json.loads(manifest_bytes)
+
+    def write(relative, payload):
+        path = tmp_path / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(payload)
+
+    write("miners/baselines.json", manifest_bytes)
+    for row in manifest["entries"]:
+        payload = (PRIVATE / row["artifact"]).read_bytes()
+        write(row["artifact"], payload)
+        write(row["original_artifact"], payload)
+    # A generated standalone source round-trips through the same AST bundler.
+    # Each family receives its own BUILD_FAMILY header from bundle().
+    frozen_source = (PRIVATE / manifest["entries"][0]["artifact"]).read_bytes()
+    write("profile_support.py", b"")
+    write("strategy_engine.py", b"")
+    write("mining_runtime.py", frozen_source)
+    for name in ("winners/manifest.json", "winners/research/additional-source-manifest.json"):
+        write(name, (PRIVATE / name).read_bytes())
+    monkeypatch.setattr(build, "ROOT", tmp_path)
+    for row in manifest["entries"]:
+        assert build.bundle(row["family"]) == (tmp_path / row["artifact"]).read_bytes()
+    return tmp_path, manifest
+
+
+def frozen_baseline_snapshot(root, manifest):
+    paths = ["miners/baselines.json", *(row["artifact"] for row in manifest["entries"])]
+    return {path: (root / path).read_bytes() for path in paths}
+
+
+def miner_file_snapshot(root):
+    return {str(path.relative_to(root)): path.read_bytes() for path in (root / "miners").rglob("*") if path.is_file()}
+
+
+def test_normal_rebuild_is_idempotent_and_preserves_designated_baselines(isolated_baseline_build):
+    root, manifest = isolated_baseline_build
+    frozen_before = frozen_baseline_snapshot(root, manifest)
+    build.main()
+    first_outputs = miner_file_snapshot(root)
+    build.main()
+    assert miner_file_snapshot(root) == first_outputs
+    assert frozen_baseline_snapshot(root, manifest) == frozen_before
+    registry = json.loads((root / "miners/registry.json").read_text())
+    assert {row["role"] for row in registry["entries"]} == {"development_baseline"}
+
+
+def test_tampered_frozen_baseline_is_rejected_before_regenerating_outputs(isolated_baseline_build):
+    root, manifest = isolated_baseline_build
+    build.main()
+    frozen = root / manifest["entries"][0]["artifact"]
+    frozen.write_bytes(frozen.read_bytes() + b"\n# unauthorized frozen-file change\n")
+    current = root / manifest["entries"][0]["original_artifact"]
+    current.write_bytes(b"# local candidate must survive a failed build\n")
+    before_attempt = miner_file_snapshot(root)
+    with pytest.raises(ValueError, match="development baseline was modified"):
+        build.main()
+    assert miner_file_snapshot(root) == before_attempt
+
+
+def test_changed_candidate_retains_frozen_identity_and_gets_candidate_role(isolated_baseline_build):
+    root, manifest = isolated_baseline_build
+    frozen_before = frozen_baseline_snapshot(root, manifest)
+    build.main()
+    source_path = root / "mining_runtime.py"
+    tree = ast.parse(source_path.read_text())
+    entry = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "agent_main")
+    # A real body change proves the builder preserves a new candidate rather
+    # than replacing it with the designated baseline. This is never executed.
+    entry.body = ast.parse("raise RuntimeError('candidate-only regression sentinel')").body
+    source_path.write_text(ast.unparse(tree) + "\n")
+    build.main()
+    assert frozen_baseline_snapshot(root, manifest) == frozen_before
+    by_family = {row["family"]: row for row in manifest["entries"]}
+    registry = json.loads((root / "miners/registry.json").read_text())
+    for row in registry["entries"]:
+        baseline = by_family[row["family"]]
+        assert row["role"] == "development_candidate"
+        assert row["development_baseline"] == baseline
+        assert row["preflight"]["sha256"] != baseline["sha256"]
+        candidate = (root / row["artifact"]).read_bytes()
+        assert candidate == build.bundle(row["family"])
+        assert b"candidate-only regression sentinel" in candidate
+        assert row["baseline_sources_role"] == "historical_research_donors"

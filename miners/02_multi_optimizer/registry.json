@@ -2,7 +2,18 @@
   "family": "multi_optimizer",
   "title": "다중 속성 최적화형",
   "artifact": "miners/02_multi_optimizer/agent.py",
+  "role": "development_baseline",
+  "development_baseline": {
+    "family": "multi_optimizer",
+    "baseline_id": "multi_optimizer.v1",
+    "artifact": "miners/02_multi_optimizer/baselines/v1/agent.py",
+    "sha256": "346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9",
+    "bytes": 92883,
+    "original_artifact": "miners/02_multi_optimizer/agent.py",
+    "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+  },
   "derivation": "Reviewed winner mechanisms independently reimplemented; original winner files are preserved as research baselines. This is not a literal source fork or a measured performance descendant.",
+  "baseline_sources_role": "historical_research_donors",
   "baseline_sources": [
     {
       "version": "06abd4ae-ccb0-7c12-8000-e2827802cc51",

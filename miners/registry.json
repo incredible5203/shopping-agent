@@ -1,12 +1,24 @@
 {
   "strategy_count": 3,
+  "development_baseline_registry": "miners/baselines.json",
   "source_size_policy": "UTF-8 byte length strictly below 900000, no encoding/compression/exec packing",
   "entries": [
     {
       "family": "single_precision",
       "title": "단일 속성 정밀형",
       "artifact": "miners/01_single_precision/agent.py",
+      "role": "development_baseline",
+      "development_baseline": {
+        "family": "single_precision",
+        "baseline_id": "single_precision.v1",
+        "artifact": "miners/01_single_precision/baselines/v1/agent.py",
+        "sha256": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a",
+        "bytes": 92884,
+        "original_artifact": "miners/01_single_precision/agent.py",
+        "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+      },
       "derivation": "Reviewed winner mechanisms independently reimplemented; original winner files are preserved as research baselines. This is not a literal source fork or a measured performance descendant.",
+      "baseline_sources_role": "historical_research_donors",
       "baseline_sources": [
         {
           "version": "06ab8109-0710-7746-8000-ecd14be745d1",
@@ -48,7 +60,18 @@
       "family": "multi_optimizer",
       "title": "다중 속성 최적화형",
       "artifact": "miners/02_multi_optimizer/agent.py",
+      "role": "development_baseline",
+      "development_baseline": {
+        "family": "multi_optimizer",
+        "baseline_id": "multi_optimizer.v1",
+        "artifact": "miners/02_multi_optimizer/baselines/v1/agent.py",
+        "sha256": "346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9",
+        "bytes": 92883,
+        "original_artifact": "miners/02_multi_optimizer/agent.py",
+        "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+      },
       "derivation": "Reviewed winner mechanisms independently reimplemented; original winner files are preserved as research baselines. This is not a literal source fork or a measured performance descendant.",
+      "baseline_sources_role": "historical_research_donors",
       "baseline_sources": [
         {
           "version": "06abd4ae-ccb0-7c12-8000-e2827802cc51",
@@ -92,7 +115,18 @@
       "family": "mixed_adaptive",
       "title": "혼합 적응형",
       "artifact": "miners/03_mixed_adaptive/agent.py",
+      "role": "development_baseline",
+      "development_baseline": {
+        "family": "mixed_adaptive",
+        "baseline_id": "mixed_adaptive.v1",
+        "artifact": "miners/03_mixed_adaptive/baselines/v1/agent.py",
+        "sha256": "2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73",
+        "bytes": 92882,
+        "original_artifact": "miners/03_mixed_adaptive/agent.py",
+        "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+      },
       "derivation": "Reviewed winner mechanisms independently reimplemented; original winner files are preserved as research baselines. This is not a literal source fork or a measured performance descendant.",
+      "baseline_sources_role": "historical_research_donors",
       "baseline_sources": [
         {
           "version": "06b105ae-7172-74b7-8000-55560959112a",

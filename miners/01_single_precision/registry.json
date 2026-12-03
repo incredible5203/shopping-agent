@@ -2,7 +2,18 @@
   "family": "single_precision",
   "title": "단일 속성 정밀형",
   "artifact": "miners/01_single_precision/agent.py",
+  "role": "development_baseline",
+  "development_baseline": {
+    "family": "single_precision",
+    "baseline_id": "single_precision.v1",
+    "artifact": "miners/01_single_precision/baselines/v1/agent.py",
+    "sha256": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a",
+    "bytes": 92884,
+    "original_artifact": "miners/01_single_precision/agent.py",
+    "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+  },
   "derivation": "Reviewed winner mechanisms independently reimplemented; original winner files are preserved as research baselines. This is not a literal source fork or a measured performance descendant.",
+  "baseline_sources_role": "historical_research_donors",
   "baseline_sources": [
     {
       "version": "06ab8109-0710-7746-8000-ecd14be745d1",

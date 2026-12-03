@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "selected_from_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1",
+  "selection": "The user designated the three prepared miners as the development baselines for their respective families.",
+  "update_policy": "Preserve v1 bytes. Develop each family from its designated baseline, retain parent identity, and compare changes against it. Winner sources are research donors, not the current development starting points. Baseline promotion requires explicit designation with recorded validation.",
+  "practice_evaluated": false,
+  "entries": [
+    {
+      "family": "single_precision",
+      "baseline_id": "single_precision.v1",
+      "artifact": "miners/01_single_precision/baselines/v1/agent.py",
+      "sha256": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a",
+      "bytes": 92884,
+      "original_artifact": "miners/01_single_precision/agent.py",
+      "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+    },
+    {
+      "family": "multi_optimizer",
+      "baseline_id": "multi_optimizer.v1",
+      "artifact": "miners/02_multi_optimizer/baselines/v1/agent.py",
+      "sha256": "346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9",
+      "bytes": 92883,
+      "original_artifact": "miners/02_multi_optimizer/agent.py",
+      "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+    },
+    {
+      "family": "mixed_adaptive",
+      "baseline_id": "mixed_adaptive.v1",
+      "artifact": "miners/03_mixed_adaptive/baselines/v1/agent.py",
+      "sha256": "2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73",
+      "bytes": 92882,
+      "original_artifact": "miners/03_mixed_adaptive/agent.py",
+      "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+    }
+  ]
+}

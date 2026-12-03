@@ -62,7 +62,41 @@ def bundle(family: str) -> bytes:
     return (header + ast.unparse(ast.Module(body=nodes, type_ignores=[])) + "\n").encode("utf-8")
 
 
+def load_development_baselines() -> dict[str, dict]:
+    """Verify user-designated frozen baselines without replacing their bytes."""
+    manifest = json.loads((ROOT / "miners/baselines.json").read_text())
+    rows = manifest.get("entries", [])
+    commit = manifest.get("selected_from_commit", "")
+    if manifest.get("schema_version") != 1 or len(rows) != len(FAMILIES):
+        raise ValueError("development baseline registry must contain exactly three entries")
+    if not isinstance(commit, str) or len(commit) != 40 or any(c not in "0123456789abcdef" for c in commit):
+        raise ValueError("development baselines require their original full Git commit")
+    baselines = {}
+    for row in rows:
+        family = row.get("family")
+        if family not in FAMILIES or family in baselines:
+            raise ValueError("development baseline families must be unique and complete")
+        folder = Path("miners") / FAMILIES[family]["directory"]
+        expected = folder / "baselines/v1/agent.py"
+        if row.get("baseline_id") != family + ".v1" or row.get("artifact") != str(expected) or row.get("original_artifact") != str(folder / "agent.py") or row.get("source_commit") != commit:
+            raise ValueError("development baseline identity/path does not match its family")
+        path = ROOT / expected
+        if path.is_symlink() or not path.resolve().is_relative_to(ROOT.resolve()):
+            raise ValueError("development baseline must be a local preserved file")
+        payload = path.read_bytes()
+        if len(payload) != row.get("bytes") or hashlib.sha256(payload).hexdigest() != row.get("sha256"):
+            raise ValueError("development baseline was modified: " + family)
+        preflight_source(payload)
+        tree = ast.parse(payload)
+        policies = [ast.literal_eval(node.value) for node in tree.body if isinstance(node, ast.Assign) and any(isinstance(target, ast.Name) and target.id == "BUILD_FAMILY" for target in node.targets)]
+        if policies != [family]:
+            raise ValueError("development baseline contains the wrong family policy")
+        baselines[family] = dict(row)
+    return baselines
+
+
 def main():
+    development_baselines = load_development_baselines()
     original = json.loads((ROOT / "winners/manifest.json").read_text())
     sources = {r["agent_version_id"]: {"path": f"winners/agents/{r['agent_version_id']}/agent.py", "sha256": r["sha256"], "name": r["agent_name"]} for r in original["agents"]}
     extra_path = ROOT / "winners/research/additional-source-manifest.json"
@@ -78,12 +112,14 @@ def main():
         preflight = preflight_source(source)
         (folder / "agent.py").write_bytes(source)
         bases = [{"version": version, **sources[version]} for version in spec["bases"]]
-        record = {"family": family, "title": spec["title"], "artifact": str((folder / 'agent.py').relative_to(ROOT)), "derivation": "Reviewed winner mechanisms independently reimplemented; original winner files are preserved as research baselines. This is not a literal source fork or a measured performance descendant.", "baseline_sources": bases, "mechanisms": spec["donors"], "enhancements": spec["enhancements"], "preflight": preflight, "practice_evaluated": False, "submitted": False}
+        baseline = development_baselines[family]
+        role = "development_baseline" if preflight["sha256"] == baseline["sha256"] else "development_candidate"
+        record = {"family": family, "title": spec["title"], "artifact": str((folder / 'agent.py').relative_to(ROOT)), "role": role, "development_baseline": baseline, "derivation": "Reviewed winner mechanisms independently reimplemented; original winner files are preserved as research baselines. This is not a literal source fork or a measured performance descendant.", "baseline_sources_role": "historical_research_donors", "baseline_sources": bases, "mechanisms": spec["donors"], "enhancements": spec["enhancements"], "preflight": preflight, "practice_evaluated": False, "submitted": False}
         (folder / "registry.json").write_text(json.dumps(record, indent=2, ensure_ascii=False)+"\n")
-        (folder / "README.md").write_text(f"# {spec['title']}\n\n제출 후보는 이 디렉터리의 `agent.py` 한 파일입니다. {len(source):,} UTF-8 bytes이며 안전 한도 {MAX_SOURCE_BYTES:,} bytes보다 작습니다.\n\n" + "\n".join("- " + item for item in spec["donors"] + spec["enhancements"]) + "\n\n`registry.json`은 정확한 기초 코드 버전·SHA와 이식 방식을 기록합니다. 옛 코드 전체를 합친 파일이 아니라 검토한 원리를 독립적으로 재구현한 구현입니다. 고정 상품·속성·단위 사전, 경주/검증자/시간대별 분기는 포함하지 않습니다. 원래 성적이 이 새 구현의 성적을 의미하지 않습니다. 로컬 정적 검사와 오프라인 테스트는 서버의 표절·정책 심사를 보장하지 않습니다. 실제 practice 평가는 아직 하지 않았습니다.\n")
+        (folder / "README.md").write_text(f"# {spec['title']}\n\n이 분류의 향후 갱신은 **`{baseline['baseline_id']}` 기초마이너**에서 출발합니다. 기준본은 [baselines/v1/agent.py](baselines/v1/agent.py)에 원래 바이트 그대로 보존했습니다. 선택한 코드의 Git commit은 `{baseline['source_commit']}`이고 SHA-256은 `{baseline['sha256']}`입니다.\n\n현재 개발·제출 파일은 이 디렉터리의 `agent.py` 한 파일입니다. {len(source):,} UTF-8 bytes이며 안전 한도 {MAX_SOURCE_BYTES:,} bytes보다 작습니다. 상태는 `{role}`입니다. 기준본을 덮어쓰지 말고 공통 소스와 현재 개발 파일을 갱신하여 기준본과 비교합니다. [갱신 규칙](../../notes/development-baselines-ko.md)을 따릅니다.\n\n" + "\n".join("- " + item for item in spec["donors"] + spec["enhancements"]) + "\n\n`registry.json`의 `development_baseline`은 실제 갱신 기초이고, `baseline_sources`는 역사적 winner 연구 출처입니다. 옛 코드 전체를 합친 파일이 아니라 검토한 원리를 독립적으로 재구현한 구현입니다. 고정 상품·속성·단위 사전, 경주/검증자/시간대별 분기는 포함하지 않습니다. 원래 성적이 이 새 구현의 성적을 의미하지 않습니다. 로컬 정적 검사와 오프라인 테스트는 서버의 표절·정책 심사를 보장하지 않습니다. 실제 practice 평가는 아직 하지 않았습니다.\n")
         records.append(record)
         print(f"{family}: {len(source):,} bytes, headroom {preflight['headroom_bytes']:,}")
-    (ROOT / "miners/registry.json").write_text(json.dumps({"strategy_count": len(records), "source_size_policy": "UTF-8 byte length strictly below 900000, no encoding/compression/exec packing", "entries": records}, indent=2, ensure_ascii=False)+"\n")
+    (ROOT / "miners/registry.json").write_text(json.dumps({"strategy_count": len(records), "development_baseline_registry": "miners/baselines.json", "source_size_policy": "UTF-8 byte length strictly below 900000, no encoding/compression/exec packing", "entries": records}, indent=2, ensure_ascii=False)+"\n")
 
 
 if __name__ == "__main__":

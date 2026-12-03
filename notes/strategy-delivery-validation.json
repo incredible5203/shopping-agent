@@ -1,9 +1,10 @@
 {
   "valid": true,
-  "verified_at_utc": "2026-12-03T09:41:27.737357+00:00",
+  "verified_at_utc": "2026-12-03T09:50:55.610643+00:00",
   "scope": "Offline file/hash consistency, AST preflight, exact source rebuild, research record counts and provenance. No archived agent or submission was imported/executed; no network, paid inference, practice evaluation or submission occurred. This is not a benchmark or server-acceptance guarantee.",
   "stats": {
     "prepared_families": 3,
+    "designated_development_baselines": 3,
     "artifact_bytes": 278649,
     "strict_artifact_limit_bytes": 900000,
     "original_archive_versions": 181,
@@ -35,15 +36,16 @@
     }
   },
   "input_sha256": {
-    "miners/01_single_precision/registry.json": "66239d3f2cbca38d5798c69df92f6e17d718aa20f43fb45fe8cc9369de89cba5",
-    "miners/02_multi_optimizer/registry.json": "3be95495540c9e2ad1e946aafb7c844fa5cf705354f081aba06549335a0da12b",
-    "miners/03_mixed_adaptive/registry.json": "35e45f57b31e5c2962d4f65151b5ea17780e5bd68eb71fae76dfeebcb11dc86b",
-    "miners/registry.json": "f4f7c8e17b31dbebdc20cf0343b7791adafe777423f8f4f03652cd4dd0a1c055",
+    "miners/01_single_precision/registry.json": "e29e5bc3492602255b4064d7f15afc95e8605604f2f38819d57686db8cc007cd",
+    "miners/02_multi_optimizer/registry.json": "ac3f3454153f84934ba5192da0ad290e6ae272314b492f02536b7e12723376bf",
+    "miners/03_mixed_adaptive/registry.json": "2efffd337424d0a170bfcf9eb48ee9f87a12be0557b4ae04ec23c659cb405983",
+    "miners/baselines.json": "c1390e1c8ad466f930e172bd0edf90c9519eca937e14fe2371e63098b67b24cf",
+    "miners/registry.json": "305add245b70a7da2002113956beed1d63c87f3199fd98ef6acf04cf478284a1",
     "mining_runtime.py": "80610e0743ef8105708c4d4c974f6e803600634a946a9bf06305d48ab98e7e2f",
-    "prepare_miners.py": "eb829767097014846657badbf6fdd10cc63738f1c24e8e364b61e255c8e02fca",
+    "prepare_miners.py": "8806bd7a3c007ab0cf9cebbf0ae64f3954ef051d512792e6238251100ad53dae",
     "profile_support.py": "06b30df882bdfca131c4241763f5bc3cfc7fd56e8531f261674557b937464096",
     "strategy_engine.py": "6a1ea293d09334875456bbaf05fa7f925f2af31f83d97271a83194e602433052",
-    "verify_strategy_delivery.py": "943681d95b3330ed2a436bb5427ac1b2d0274d8532488021b0c8a09040e97ba6",
+    "verify_strategy_delivery.py": "3bf026edd1578f1987fc3c58150678ff4864f9359ca140f0561c3a905bfd6571",
     "winners/manifest.json": "3481db0ff16d5656a397b06d45562cbbd6bae362aba85bfac29850c4c9b8ac8b",
     "winners/research/public-request-taxonomy.json": "6bd0f68745880e3fd8bbe737dd71e7b35b7543cb214a90467fbb77553a12be12",
     "winners/research/raw-leader-review-summary.json": "e9b328443ff591936313040ffb5b17d891426b1079b7e57915debf56dcd12120",
@@ -215,6 +217,8 @@
       "single_entry_point": true,
       "local_static_checks": true,
       "server_acceptance_guaranteed": false,
+      "role": "development_baseline",
+      "development_baseline_id": "mixed_adaptive.v1",
       "baseline_versions": [
         "06b105ae-7172-74b7-8000-55560959112a",
         "06b09b00-4a6a-7ea4-8000-24cdb7213321"
@@ -232,6 +236,8 @@
       "single_entry_point": true,
       "local_static_checks": true,
       "server_acceptance_guaranteed": false,
+      "role": "development_baseline",
+      "development_baseline_id": "multi_optimizer.v1",
       "baseline_versions": [
         "06abd4ae-ccb0-7c12-8000-e2827802cc51",
         "06ab8109-0710-7746-8000-ecd14be745d1"
@@ -249,6 +255,8 @@
       "single_entry_point": true,
       "local_static_checks": true,
       "server_acceptance_guaranteed": false,
+      "role": "development_baseline",
+      "development_baseline_id": "single_precision.v1",
       "baseline_versions": [
         "06ab8109-0710-7746-8000-ecd14be745d1",
         "06aa2d6f-df02-7958-8000-680be7bc9809"
@@ -290,6 +298,56 @@
       "sha256": "83e6908e9bf4b25032b8486d5f79ea58e90014dbf43e6f256b3a6c76d3319a30",
       "bytes": 809366,
       "line_count": 13390
+    }
+  ],
+  "development_baselines": [
+    {
+      "family": "mixed_adaptive",
+      "baseline_id": "mixed_adaptive.v1",
+      "artifact": "miners/03_mixed_adaptive/baselines/v1/agent.py",
+      "sha256": "2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73",
+      "bytes": 92882,
+      "original_artifact": "miners/03_mixed_adaptive/agent.py",
+      "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1",
+      "verified_source": {
+        "path": "miners/03_mixed_adaptive/baselines/v1/agent.py",
+        "sha256": "2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73",
+        "bytes": 92882,
+        "line_count": 1482
+      },
+      "matches_selected_commit": true
+    },
+    {
+      "family": "multi_optimizer",
+      "baseline_id": "multi_optimizer.v1",
+      "artifact": "miners/02_multi_optimizer/baselines/v1/agent.py",
+      "sha256": "346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9",
+      "bytes": 92883,
+      "original_artifact": "miners/02_multi_optimizer/agent.py",
+      "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1",
+      "verified_source": {
+        "path": "miners/02_multi_optimizer/baselines/v1/agent.py",
+        "sha256": "346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9",
+        "bytes": 92883,
+        "line_count": 1482
+      },
+      "matches_selected_commit": true
+    },
+    {
+      "family": "single_precision",
+      "baseline_id": "single_precision.v1",
+      "artifact": "miners/01_single_precision/baselines/v1/agent.py",
+      "sha256": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a",
+      "bytes": 92884,
+      "original_artifact": "miners/01_single_precision/agent.py",
+      "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1",
+      "verified_source": {
+        "path": "miners/01_single_precision/baselines/v1/agent.py",
+        "sha256": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a",
+        "bytes": 92884,
+        "line_count": 1482
+      },
+      "matches_selected_commit": true
     }
   ],
   "raw_leader_sources": [

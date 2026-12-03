@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import subprocess
 import sys
 from collections import Counter
 from datetime import datetime, timezone
@@ -151,6 +152,10 @@ def verify() -> dict[str, Any]:
     require(set(public["strategy_counts"]) == EXPECTED_FAMILIES, "public taxonomy refers to an unexpected prepared family")
 
     registry = load(ROOT / "miners" / "registry.json")
+    development_manifest = load(ROOT / "miners" / "baselines.json")
+    development_baselines = prepare_miners.load_development_baselines()
+    require(registry.get("development_baseline_registry") == "miners/baselines.json", "development baseline registry link is missing")
+    require({row["family"] for row in development_manifest["entries"]} == EXPECTED_FAMILIES, "development baseline registry family set is invalid")
     entries = registry["entries"]
     require(registry.get("strategy_count") == len(entries) == 3, "submission registry must contain exactly three strategies")
     require({entry["family"] for entry in entries} == EXPECTED_FAMILIES, "submission registry family set is invalid")
@@ -160,6 +165,7 @@ def verify() -> dict[str, Any]:
     require(directories == expected_directories, f"miners directory set is not exactly the three family folders: {sorted(directories)}")
     require(prepare_miners.MAX_SOURCE_BYTES == 900_000, "builder safety limit differs from the delivery contract")
     artifacts = []
+    development_sources = []
     baseline_sources: dict[str, dict[str, Any]] = {}
     for entry in entries:
         family = entry["family"]
@@ -171,6 +177,17 @@ def verify() -> dict[str, Any]:
         require(preflight == entry.get("preflight"), f"stored preflight/hash is stale for {family}; rebuild with prepare_miners.py")
         require(prepare_miners.bundle(family) == payload, f"artifact differs from the current source bundle for {family}; rebuild with prepare_miners.py")
         require(load(path.with_name("registry.json")) == entry, f"per-family registry differs from aggregate registry: {family}")
+        development = development_baselines[family]
+        require(entry.get("development_baseline") == development, f"development baseline identity is stale: {family}")
+        frozen_path = relative_path(ROOT, development["artifact"])
+        frozen_info = info(frozen_path)
+        frozen = frozen_path.read_bytes()
+        selected = subprocess.run(["git", "cat-file", "blob", development["source_commit"] + ":" + development["original_artifact"]], cwd=ROOT, capture_output=True, check=False)
+        require(selected.returncode == 0 and selected.stdout == frozen, f"frozen baseline differs from its selected Git commit: {family}")
+        expected_role = "development_baseline" if preflight["sha256"] == development["sha256"] else "development_candidate"
+        require(entry.get("role") == expected_role, f"development baseline/candidate role is incorrect: {family}")
+        require(entry.get("baseline_sources_role") == "historical_research_donors", f"research donors are not distinguished from development baselines: {family}")
+        development_sources.append({**development, "verified_source": frozen_info, "matches_selected_commit": True})
         baselines = entry.get("baseline_sources", [])
         require([base.get("version") for base in baselines] == spec["bases"], f"baseline version list differs from builder: {family}")
         for baseline in baselines:
@@ -183,7 +200,7 @@ def verify() -> dict[str, Any]:
             provenance = originals.get(version) or raw_by_id.get(version)
             require(bool(provenance) and provenance.get("sha256") == item["sha256"], f"baseline is not bound to a known immutable/download manifest: {version}")
             baseline_sources[version] = {"agent_version_id": version, **item}
-        artifacts.append({"family": family, "path": str(path.relative_to(ROOT)), **preflight, "baseline_versions": [base["version"] for base in baselines]})
+        artifacts.append({"family": family, "path": str(path.relative_to(ROOT)), **preflight, "role": entry["role"], "development_baseline_id": development["baseline_id"], "baseline_versions": [base["version"] for base in baselines]})
     require(len({artifact["sha256"] for artifact in artifacts}) == 3, "submission artifacts are byte-identical across families")
     for name in ("profile_support.py", "strategy_engine.py", "mining_runtime.py", "prepare_miners.py", "verify_strategy_delivery.py"):
         item = info(ROOT / name)
@@ -193,10 +210,11 @@ def verify() -> dict[str, Any]:
         "valid": True,
         "verified_at_utc": datetime.now(timezone.utc).isoformat(),
         "scope": "Offline file/hash consistency, AST preflight, exact source rebuild, research record counts and provenance. No archived agent or submission was imported/executed; no network, paid inference, practice evaluation or submission occurred. This is not a benchmark or server-acceptance guarantee.",
-        "stats": {"prepared_families": 3, "artifact_bytes": sum(a["bytes"] for a in artifacts), "strict_artifact_limit_bytes": 900_000, "original_archive_versions": 181, "raw_leader_versions": 277, "raw_leader_statuses": statuses, "verified_raw_leader_sources": len(archived_sources), "additional_source_analyses": len(analyses), "distinct_baseline_sources": len(baseline_sources), "snapshot_races": 232, "race_taxonomy_coverage": coverage, "public_qualifying_requests": 30, "public_visible_attribute_counts": public["counts"], "public_prepared_strategy_counts": public["strategy_counts"]},
+        "stats": {"prepared_families": 3, "designated_development_baselines": len(development_sources), "artifact_bytes": sum(a["bytes"] for a in artifacts), "strict_artifact_limit_bytes": 900_000, "original_archive_versions": 181, "raw_leader_versions": 277, "raw_leader_statuses": statuses, "verified_raw_leader_sources": len(archived_sources), "additional_source_analyses": len(analyses), "distinct_baseline_sources": len(baseline_sources), "snapshot_races": 232, "race_taxonomy_coverage": coverage, "public_qualifying_requests": 30, "public_visible_attribute_counts": public["counts"], "public_prepared_strategy_counts": public["strategy_counts"]},
         "input_sha256": dict(sorted(inputs.items())),
         "artifacts": sorted(artifacts, key=lambda a: a["family"]),
         "baseline_sources": sorted(baseline_sources.values(), key=lambda s: s["agent_version_id"]),
+        "development_baselines": sorted(development_sources, key=lambda s: s["family"]),
         "raw_leader_sources": sorted(archived_sources, key=lambda s: s["agent_version_id"]),
         "unavailable_sources": sorted(unavailable, key=lambda s: s["agent_version_id"]),
     }

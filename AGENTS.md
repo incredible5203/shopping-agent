@@ -30,6 +30,15 @@ race score; record live/practice evaluation evidence separately.
 
 ## Current submission families
 
+The user designated the three prepared agents as the development baselines
+for their corresponding families. `miners/baselines.json` fixes each v1 ID,
+SHA-256, byte count and original Git commit. Frozen copies are stored under
+each family's `baselines/v1/agent.py`. Preserve those bytes and the selection
+commit; do not overwrite or silently promote a baseline during a rebuild.
+All subsequent family updates start from these miners. Historical winners
+remain research donors and do not replace the designated development bases.
+See `notes/development-baselines-ko.md` for the update workflow.
+
 Build the three self-contained submission candidates with
 `python3 prepare_miners.py`; their exact source provenance, hashes and byte
 counts are in `miners/registry.json`. Their functional basis and conflict
@@ -56,3 +65,11 @@ Enforce a strict UTF-8 source size below 900,000 bytes before packaging. Do not
 use compression, encoding, exec/eval or dead padding to fit. Rebuild after any
 shared-source change, then run `python3 verify_strategy_delivery.py`. Its
 local checks do not certify server acceptance or race performance.
+
+For each update, retain its `development_baseline` identity and compare the
+candidate with that family's frozen v1. Develop the shared source modules,
+then rebuild the current family artifacts; never edit a generated bundle as
+the sole source change. Shared changes require regression checks across all
+three families. Record functional changes, conflicts, validation and source
+size. A changed artifact is a development candidate, not an automatically
+promoted or measured improvement over its baseline.
