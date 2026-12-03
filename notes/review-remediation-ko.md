@@ -1,3 +1,5 @@
+> **Historical remediation record:** This document describes the `b7d8c6c` implementation following the original `5e7da36` audit. The [Wesley review decisions](wesley-review-decisions.md) supersede claims that the affected areas are fully resolved. The 344-test result and artifact hashes remain valid for that snapshot; the newly specified fixes are not implemented by the review change.
+
 # 세 후보의 리뷰 정정과 코드 보강
 
 2026-12-03 작업이다. 사용자 리뷰의 대상은 commit `5e7da36`의 131KB 후보였다. 각 `REVIEW.md`에는 원문을 역사적 감사 기록으로 보존하고 재현에 따른 정정과 이번 반영 결과를 별도로 추가했다. 세 동결 v1과 [기초마이너 등록부](../miners/baselines.json)는 변경하지 않았다.

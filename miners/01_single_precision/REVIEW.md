@@ -1,3 +1,5 @@
+> **Current review status (2026-12-03):** Wesley reviewed the `b7d8c6c` candidates after the original `5e7da36` audit. The [verified findings and remediation decisions](../../notes/wesley-review-decisions.md) identify remaining defects and qualify earlier completion claims. This review change specifies fixes; it does not implement them. Historical findings and implementation records below are preserved.
+
 # 과거 감사 기록 — reviewed commit `5e7da36`
 
 > 아래 원 감사 본문은 사용자가 작성한 과거 snapshot으로 보존했다. 줄 번호·SHA·검사 수는 해당 시점에 관한 기록이다. 후속 검증 정정과 적용/검증 상태는 문서 끝의 부록을 읽어야 하며, 원문의 결론을 현재 후보의 상태로 그대로 적용하지 않는다.
@@ -209,6 +211,8 @@ S5는 거절한 대안 검사에서 물리 cart와 승인 원장을 바꾸지 �
 S11은 고객 요구 개정과 상품 사실 변경을 구별해야 한다. 고객 개정에는 요구·절차 상태를 갱신하고, 실제 상품 변경에는 확인된 후보와 필드를 무효화한다. 범위가 불명확한 실제 매장 전체 변경에는 보수적인 전역 fallback이 필요할 수 있다. S19는 어떤 후속 메시지의 substring이 존재한다는 사실만으로 이전 하드 조건의 철회·완화를 허용하지 말아야 한다. 같은 요구를 명시적으로 개정한 근거와 이전/새 값의 연결을 확인하고, 모호한 경우 기존 조건을 보존한다.
 
 ### 이번 후속 작업의 구현·검증 구분
+
+> **Historical interim status:** This subsection predates the final `b7d8c6c` integration record below. For remaining defects and the next required changes, use the [Wesley review decisions](../../notes/wesley-review-decisions.md).
 
 - **공통 소스에 적용한 profile/clarification API:** `StoreProfile.set_label()`은 실제로 연 상품의 정확한 근거 필드와 snapshot을 저장한다. 동일 근거의 재열람은 label을 보존하고 근거 변경·소실은 unknown과 재검토를 만든다. 실제 label 설치 시 known domain과 새 도메인을 갱신한다. 고정 상품/도메인/속성 표는 추가하지 않는다.
 - **공통 소스에 적용한 표시·재질문 API:** 정확한 내부 item/field 키와 별개로 실제 요청·관측에 근거한 표시명을 받는다. 관측 근거가 없는 의미 치환은 채택하지 않으며 기본 property 표시는 대소문자 경계·밑줄 등 typography만 정리한다. 실제 `unhelpful` 답의 출처를 지정한 경우에만 최초 질문 뒤 한 번의 재표현을 허용한다. answered/no_preference와 세 번째 시도는 허용하지 않는다. 매 실제 시도는 라이브 예산·필수 승인·종료 예약 관문을 다시 통과해야 한다.

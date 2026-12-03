@@ -1,0 +1,80 @@
+{
+  "recorded_at_utc": "2026-12-03T12:31:18.017620+00:00",
+  "private_review_head": "7c3bb94d45a2f5f4090e9889c6a7375fe126a0b1",
+  "reviewed_implementation_commit": "b7d8c6c",
+  "public_reference_commit": "cded183d1f67b74677a2e5600734a5b1064f9e90",
+  "scope": "Offline review evidence only. No production changes, live calls, paid inference, practice scoring, submission, or archived winner execution.",
+  "existing_suite_rerun": {
+    "command": "PYTHONPATH=/tmp/oro-private-test-deps python3 -m pytest -q tests --basetemp=/tmp/oro-wesley-review-tests",
+    "result": "344 passed in 4.22s",
+    "exit_code": 0,
+    "python_version": "3.12.15",
+    "source_hashes_match_validation_b7d8c6c": true
+  },
+  "probe_environment": {
+    "python_version": "3.12.15",
+    "PYTHONPATH": "/tmp/oro-private-test-deps",
+    "working_directory": "private/oro",
+    "all_probe_commands_exit_code": 0,
+    "commands": [
+      "python3 notes/review-evidence/wesley-2026-12-03/ledger_probes.py",
+      "python3 notes/review-evidence/wesley-2026-12-03/inventory_ranking_probes.py",
+      "python3 notes/review-evidence/wesley-2026-12-03/runner_probes.py",
+      "python3 notes/review-evidence/wesley-2026-12-03/family_probes.py",
+      "python3 notes/review-evidence/wesley-2026-12-03/basket_probe.py"
+    ]
+  },
+  "checks": {
+    "pure_delivery_verifier_valid": true,
+    "prepared_families": 3,
+    "artifact_bytes": 518370,
+    "development_baselines_verified": 3,
+    "artifact_hashes_match_validation_b7d8c6c": true,
+    "historical_reports_match_git_blobs": true,
+    "checked_local_document_links": 112
+  },
+  "input_sha256": {
+    "mining_runtime.py": "f52e4bc4f39199d6de16a7903a95254f241afe59ef3d81de9286a7ac50729e84",
+    "profile_support.py": "327b35bb7b76d3b64c5b2070c63af54a01a40218b31b2d99849368263eab4746",
+    "strategy_engine.py": "3376daa7b4cc8a85e01aa9865f0c6a9a3ebb048006a63bbc6ad70b3c83e75b70",
+    "clarification.py": "2a21601e6627ca729292002d432efc432374f5c646f7b8f4fafd168e7116d7f3",
+    "prepare_miners.py": "5aac2f69d75e39faa1af84ba0f25838fd4c4f69508874db7bd3ddc717c78bb19",
+    "miners/baselines.json": "c1390e1c8ad466f930e172bd0edf90c9519eca937e14fe2371e63098b67b24cf",
+    "miners/01_single_precision/REVIEW_Wesley.md": "32f4c5b493b25850af3b741d622bd4a56626ffd9cf0e8464d582399998e92be5",
+    "miners/02_multi_optimizer/REVIEW_Wesley.md": "b88573e3035ff37d1e00f8eb9a3db2333bf4b54b91f3ff654bb4121a387e0213",
+    "miners/03_mixed_adaptive/REVIEW_Wesley.md": "6e6cacbddd2d84828a28286e0dc864781e160e4366086892f0bae60a4b3a0da7"
+  },
+  "upstream_input_sha256": {
+    "subnet/validator/session_registry.py": "8679a0c7790e0db3205fe4bb90105012eb03ae9bd855fbe42d43b91dda81211e",
+    "subnet/validator/session_service.py": "2ea59f99ea328a57b5dcbd49af2c933c593d7bf7683676d481c6faff15d8b3ef",
+    "src/agent/proxy_client.py": "8bfe16bfa0bb72b52f9e18d32a5d8bc793e8013d45f41e6656307155794202d9",
+    "src/agent/environment_agent.py": "c61729d49018cb7d204f67ff8eafbb155665a8564e31763c9762d81670b4d44f",
+    "docker/proxy/nginx.conf.template": "aeff8ec3293b50ed1a2d0ba1bf864d7b19cddcb8d4dfbe56ad5c9231540f6699",
+    "subnet/tests/validator/test_session_registry.py": "57127b8d1f9ca46ee508ed4547656334ad64bb0f3448732ba4eaee63a2df73e8"
+  },
+  "artifact_sha256": {
+    "miners/01_single_precision/agent.py": "5d9dd54e8eec4f53ad5ac4d1aa17379c47a750f83fe368a1c9ea56a98f62b572",
+    "miners/02_multi_optimizer/agent.py": "ee97bcbd16d9af21bd04e289210d1c8403feea3d1098185b5ce558d63e06e481",
+    "miners/03_mixed_adaptive/agent.py": "1fead359ca03308cc660493427dd9394e23e7a7e0f75125d3143cd419504ea79"
+  },
+  "artifact_bytes": {
+    "miners/01_single_precision/agent.py": 172791,
+    "miners/02_multi_optimizer/agent.py": 172790,
+    "miners/03_mixed_adaptive/agent.py": 172789
+  },
+  "evidence_sha256": {
+    "README.md": "67eacf5bc37c8ca4864a0d5c5af0a9647f3eb8ac0806c9a9637eb20997582681",
+    "basket-result.json": "fb836c4a07f97b30031948223c7ff08a543a604a66f13510bb77e51d97dacf18",
+    "basket_probe.py": "00a68b185ddcc86ce8bfbc7fe2971f54489c4d0f92e46501eea6bdc0376ad390",
+    "family-results.json": "1bbd23651fc467c0134af47ecfd1e98258abf761aeb7bd823ee0fb3deaf03672",
+    "family_probes.py": "0feaf81b3bbbddcaa337a44091af9604e85154e68d15fb409aeb4067fa230d3d",
+    "inventory-ranking-results.jsonl": "5200e8522d86bd0c8b8cac3995c58e7239da09e12f4b9c4b3a655f62df232a83",
+    "inventory_ranking_probes.py": "61f08d00a51cc09b649fbc4e7a4e7e3ff517f097fdb6875aa7279e5ff27545d7",
+    "ledger-results.json": "5bcd6dbc306043d7ff91848303fed5ffe2699135f648e43daae0aefdb0e306ce",
+    "ledger_probes.py": "3a01612461f98b3dea047d4d88857725dc213ac18bdfe4b8682968116f9fc863",
+    "runner-results.json": "96a0c2cd492a3249862be6a97673de2718c4715eb0c11874dd32a4151f11df2b",
+    "runner_probes.py": "54b91657cce31a596350a7eb8fa5fdaeb005a8cacb6c62a784c302d4cdcf3b5f",
+    "validation-5e7da36.json": "818fd067a1c6f4c6c99447997860f1a82d9d614c3036bfdfb1a77cb5b5f8bedc",
+    "validation-b7d8c6c.json": "2bd12e0e93b212477efba7af2e30e9d317781aeb561829a6d462c886d77b7700"
+  }
+}

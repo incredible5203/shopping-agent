@@ -1,0 +1,50 @@
+{
+  "recorded_at_utc": "2026-12-03T10:26:58.668952+00:00",
+  "command": [
+    "/root/.pyenv/versions/3.12.15/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests",
+    "--basetemp",
+    "/tmp/oro-child-cost-validation-bau2z2sf"
+  ],
+  "working_directory": "private/oro",
+  "result": "226 passed in 3.98s",
+  "exit_code": 0,
+  "counts": {
+    "tests/test_agent.py": 37,
+    "tests/test_clarification.py": 17,
+    "tests/test_live_candidate_updates.py": 35,
+    "tests/test_mining_runtime.py": 50,
+    "tests/test_strategy_engine.py": 73,
+    "tests/test_submission_artifacts.py": 14
+  },
+  "total_tests": 226,
+  "scope": "Offline mocks only. No archived winner imported/executed, network, practice scoring, paid inference, or live submission. Test success does not establish a race score.",
+  "source_sha256": {
+    "tests/test_agent.py": "cf9063220c37a4b4fb4dcb1f3423665688b15cdcc11a75644144814a492dd399",
+    "tests/test_clarification.py": "b7c2ae4f1b6270dc4782685cd120ace128f338a2c54e5c2879d4837c8f946421",
+    "tests/test_live_candidate_updates.py": "137622828f808f257dfe198725f9c411924c0afb775d3994666f5c678dd1279b",
+    "tests/test_mining_runtime.py": "94974213081e25c9e2bcd875a832078069f27c2cd0afef0c89ee55f39944a674",
+    "tests/test_strategy_engine.py": "182274d2d9d1d2fb5c96bd930e98bbe5fbd7b3d93ef89d0b97f0635f58e9368d",
+    "tests/test_submission_artifacts.py": "12876879465631fa7850ff5eb1267d69d9320838db6b6a5e20a076c4d8d5a1b2",
+    "profile_support.py": "06b30df882bdfca131c4241763f5bc3cfc7fd56e8531f261674557b937464096",
+    "strategy_engine.py": "be7b2bef7d1a6f0919d65cb3cbafb076a733ad6c1fd454b00f1aa51212e91eaa",
+    "clarification.py": "15a7b1ef5db85abc5d865045f69e2ac53b11dc9e8945a08d5154a8e2eaee5d8d",
+    "mining_runtime.py": "8631f84d9e545569f49a71c36f19342a39280e933efe23ffffc027e65278e2ce",
+    "prepare_miners.py": "28fdef217eacb06b1ca3a7b1a2fd1193b40d4e51bc013fc2147e8df378e10a6a",
+    "verify_strategy_delivery.py": "603eb3ebc5e39ee625f34fb77a2d337c4e074740dae5125dea24ed6ddcae8d2b",
+    "miners/baselines.json": "c1390e1c8ad466f930e172bd0edf90c9519eca937e14fe2371e63098b67b24cf"
+  },
+  "artifact_sha256": {
+    "miners/01_single_precision/agent.py": "9c10e3cb6547e8ee340b7ccfc28db69b7f613bb6a8769f4557ffa3205100be13",
+    "miners/02_multi_optimizer/agent.py": "3b2a9bdc720d114629b29388b5135c71aeca0251440b08a0be10362223b575b6",
+    "miners/03_mixed_adaptive/agent.py": "2f1d744f3b359f74e0e48f1b3abf597fbf8de625f30e3aad0e28bca469a3096e"
+  },
+  "artifact_bytes": {
+    "miners/01_single_precision/agent.py": 131654,
+    "miners/02_multi_optimizer/agent.py": 131653,
+    "miners/03_mixed_adaptive/agent.py": 131652
+  }
+}

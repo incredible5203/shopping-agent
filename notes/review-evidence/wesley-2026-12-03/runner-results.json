@@ -1,0 +1,251 @@
+{
+  "scope": "Offline synthetic evidence; no network, paid inference, world scoring or winner execution.",
+  "artifacts": {
+    "miners/01_single_precision/agent.py": {
+      "sha256": "5d9dd54e8eec4f53ad5ac4d1aa17379c47a750f83fe368a1c9ea56a98f62b572",
+      "bytes": 172791,
+      "W8_optional_new_reads": {
+        "dialogue_steps": 8,
+        "environment_calls": 8,
+        "planner_calls": 8,
+        "actor_calls": 0,
+        "exception": null
+      },
+      "W8_required_queue_control": {
+        "dialogue_steps": 8,
+        "environment_calls": 8,
+        "planner_calls": 2,
+        "actor_calls": 0,
+        "exception": null
+      },
+      "W9_finish_limits": {
+        "dialogue_steps": 2,
+        "environment_calls": 2,
+        "planner_calls": 2,
+        "actor_calls": 0,
+        "exception": null,
+        "planner_limits": [
+          {
+            "phase": "develop",
+            "max_tokens": 5000
+          },
+          {
+            "phase": "finish",
+            "max_tokens": 2500
+          }
+        ],
+        "timeouts": [
+          [
+            "/inference/chat/completions",
+            45
+          ],
+          [
+            "/environment/call",
+            20
+          ],
+          [
+            "/inference/chat/completions",
+            15
+          ],
+          [
+            "/environment/call",
+            10
+          ]
+        ]
+      },
+      "W9_required_context_overflow": {
+        "dialogue_steps": 0,
+        "environment_calls": 0,
+        "planner_calls": 0,
+        "actor_calls": 0,
+        "exception": null
+      },
+      "W10_ambiguous_environment": {
+        "dialogue_steps": null,
+        "environment_calls": 1,
+        "planner_calls": 1,
+        "actor_calls": 0,
+        "exception": "RuntimeError",
+        "message": "ambiguous environment result; no mutation was replayed"
+      },
+      "W11_actor_outage": {
+        "dialogue_steps": 0,
+        "environment_calls": 0,
+        "planner_calls": 1,
+        "actor_calls": 2,
+        "exception": null
+      },
+      "W16_opening_authority": {
+        "grounded": false,
+        "requirements_known": false,
+        "diagnostics": [
+          "ungrounded requirement was not installed"
+        ]
+      }
+    },
+    "miners/02_multi_optimizer/agent.py": {
+      "sha256": "ee97bcbd16d9af21bd04e289210d1c8403feea3d1098185b5ce558d63e06e481",
+      "bytes": 172790,
+      "W8_optional_new_reads": {
+        "dialogue_steps": 8,
+        "environment_calls": 8,
+        "planner_calls": 8,
+        "actor_calls": 0,
+        "exception": null
+      },
+      "W8_required_queue_control": {
+        "dialogue_steps": 8,
+        "environment_calls": 8,
+        "planner_calls": 3,
+        "actor_calls": 0,
+        "exception": null
+      },
+      "W9_finish_limits": {
+        "dialogue_steps": 2,
+        "environment_calls": 2,
+        "planner_calls": 2,
+        "actor_calls": 0,
+        "exception": null,
+        "planner_limits": [
+          {
+            "phase": "develop",
+            "max_tokens": 5000
+          },
+          {
+            "phase": "finish",
+            "max_tokens": 2500
+          }
+        ],
+        "timeouts": [
+          [
+            "/inference/chat/completions",
+            45
+          ],
+          [
+            "/environment/call",
+            20
+          ],
+          [
+            "/inference/chat/completions",
+            15
+          ],
+          [
+            "/environment/call",
+            10
+          ]
+        ]
+      },
+      "W9_required_context_overflow": {
+        "dialogue_steps": 0,
+        "environment_calls": 0,
+        "planner_calls": 0,
+        "actor_calls": 0,
+        "exception": null
+      },
+      "W10_ambiguous_environment": {
+        "dialogue_steps": null,
+        "environment_calls": 1,
+        "planner_calls": 1,
+        "actor_calls": 0,
+        "exception": "RuntimeError",
+        "message": "ambiguous environment result; no mutation was replayed"
+      },
+      "W11_actor_outage": {
+        "dialogue_steps": 0,
+        "environment_calls": 0,
+        "planner_calls": 1,
+        "actor_calls": 2,
+        "exception": null
+      },
+      "W16_opening_authority": {
+        "grounded": false,
+        "requirements_known": false,
+        "diagnostics": [
+          "ungrounded requirement was not installed"
+        ]
+      }
+    },
+    "miners/03_mixed_adaptive/agent.py": {
+      "sha256": "1fead359ca03308cc660493427dd9394e23e7a7e0f75125d3143cd419504ea79",
+      "bytes": 172789,
+      "W8_optional_new_reads": {
+        "dialogue_steps": 8,
+        "environment_calls": 8,
+        "planner_calls": 8,
+        "actor_calls": 0,
+        "exception": null
+      },
+      "W8_required_queue_control": {
+        "dialogue_steps": 8,
+        "environment_calls": 8,
+        "planner_calls": 4,
+        "actor_calls": 0,
+        "exception": null
+      },
+      "W9_finish_limits": {
+        "dialogue_steps": 2,
+        "environment_calls": 2,
+        "planner_calls": 2,
+        "actor_calls": 0,
+        "exception": null,
+        "planner_limits": [
+          {
+            "phase": "develop",
+            "max_tokens": 5000
+          },
+          {
+            "phase": "finish",
+            "max_tokens": 2500
+          }
+        ],
+        "timeouts": [
+          [
+            "/inference/chat/completions",
+            45
+          ],
+          [
+            "/environment/call",
+            20
+          ],
+          [
+            "/inference/chat/completions",
+            15
+          ],
+          [
+            "/environment/call",
+            10
+          ]
+        ]
+      },
+      "W9_required_context_overflow": {
+        "dialogue_steps": 0,
+        "environment_calls": 0,
+        "planner_calls": 0,
+        "actor_calls": 0,
+        "exception": null
+      },
+      "W10_ambiguous_environment": {
+        "dialogue_steps": null,
+        "environment_calls": 1,
+        "planner_calls": 1,
+        "actor_calls": 0,
+        "exception": "RuntimeError",
+        "message": "ambiguous environment result; no mutation was replayed"
+      },
+      "W11_actor_outage": {
+        "dialogue_steps": 0,
+        "environment_calls": 0,
+        "planner_calls": 1,
+        "actor_calls": 2,
+        "exception": null
+      },
+      "W16_opening_authority": {
+        "grounded": false,
+        "requirements_known": false,
+        "diagnostics": [
+          "ungrounded requirement was not installed"
+        ]
+      }
+    }
+  }
+}

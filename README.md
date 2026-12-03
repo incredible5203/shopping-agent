@@ -38,6 +38,9 @@ See the [integration and validation record](notes/child-integration-and-validati
 for the selected child mechanisms, current-cost safeguards and offline results.
 The subsequent [review remediation record](notes/review-remediation-ko.md)
 documents verified corrections to the three reviews and current code changes.
+The [Wesley review decisions](notes/wesley-review-decisions.md) record the
+remaining verified defects, qualified recommendations and acceptance criteria
+for the next update. These decisions do not mark the fixes implemented.
 
 The candidates independently reimplement reviewed mechanisms. They share a
 runtime-derived store profile, evidence and requirement ledger, exact basket
