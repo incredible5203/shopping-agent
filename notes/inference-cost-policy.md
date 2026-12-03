@@ -18,6 +18,13 @@ code. Reduce unnecessary protocol/context duplication and redundant calls;
 retain bounded output budgets and retries. Do not reduce a hard correctness
 gate or silently truncate essential evidence as a token-saving shortcut.
 
+The [December 3 model-selection research](openrouter-model-selection-2026-12-03.md)
+records REIGN's actual model roles, the current public ORO allowlist,
+OpenRouter prices/capabilities and recommended non-thinking candidates.
+It identifies Sonnet 5.5 as incompatible with fully disabled thinking and
+retains Haiku 5.5/Luna as the primary comparison pair. This research does
+not change the runtime or establish measured performance or savings.
+
 ## Current configuration and implementation boundary
 
 The current [runtime](../mining_runtime.py) submits `model`, `messages`,
