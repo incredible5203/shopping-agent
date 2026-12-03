@@ -16,6 +16,7 @@ FAMILIES = {
 }
 FEATURE_SOURCES = [{"version": "06b04862-d027-72e3-8000-e940138627b3", "name": "child", "path": "winners/research/raw-leaders/06b04862-d027-72e3-8000-e940138627b3/agent.py", "sha256": "b4261eed9381afbdbf7db3f58e88300ebbea701e5bd0e53c9dd1e670c1d5e74c", "review": "winners/notes/child-hidden-needs-ko.md", "adoption": "Independent observed-field question ledger, one-property questions and item fairness. No learned winner coefficients or claim of established hidden-needs superiority."}]
 COMMON_ENHANCEMENTS = ["실제 관측 속성 키·요청 힌트·품목 간 질문 배분과 답변 출처 원장", "필수 승인 예산을 보존하는 단일 속성 질문", "현재 가격·수량별 eligible/excluded/pending 후보 분리", "선언된 최종 비용의 정확한 장바구니·revision 결합 및 낡은 검색 가격 복원 차단"]
+COMMON_ENHANCEMENTS += ["계획 패치의 원자적 검증과 속성·절차별 개정 권한", "부작용 없는 구매 검사와 정확한 승인 대상 snapshot", "구매 적격성 후 순위·동률 처리 및 구매/거절 절차 분리", "복수 견적 유지와 상품·SKU·필드별 변경 시점 검사", "추론 전용 제한 재시도·근거 보존 문맥·종료 시간 배분", "프로필 재분류·읽기 쉬운 질문·제한 재질문·관측된 참조와 단위 연결"]
 
 
 def preflight_source(source: bytes, limit: int = MAX_SOURCE_BYTES) -> dict:

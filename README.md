@@ -36,6 +36,8 @@ directories were introduced for these shared additions.
 
 See the [integration and validation record](notes/child-integration-and-validation-ko.md)
 for the selected child mechanisms, current-cost safeguards and offline results.
+The subsequent [review remediation record](notes/review-remediation-ko.md)
+documents verified corrections to the three reviews and current code changes.
 
 The candidates independently reimplement reviewed mechanisms. They share a
 runtime-derived store profile, evidence and requirement ledger, exact basket

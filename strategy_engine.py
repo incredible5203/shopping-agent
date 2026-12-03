@@ -48,26 +48,58 @@ class Measure:
         object.__setattr__(self, "unit", _label(self.unit))
 
 
-def measure(value: Any, unit: str = "") -> Measure | None:
-    """Parse one scalar, without inventing conversion factors or stripping units."""
+def parse_amount(value: Any, unit: str = "", number_format: Mapping[str, Any] | None = None) -> Measure | None:
+    """Parse a scalar using literal units and an explicitly supplied number format.
+
+    The adapter must ground a non-default format in the current world. A
+    currency prefix is retained as its literal unit, never mapped to a currency
+    code. Group separators are accepted only when explicitly supplied.
+    """
     if isinstance(value, Measure):
         return value if not unit or _label(unit) == value.unit else None
     if isinstance(value, Mapping):
         # This is our canonical adapter shape, not a guessed raw-world schema.
         if "amount" not in value:
             return None
-        return measure(value["amount"], str(value.get("unit", unit)))
+        return parse_amount(value["amount"], str(value.get("unit", unit)), number_format)
     if isinstance(value, str):
-        match = re.fullmatch(r"\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*([^\d]*)\s*", value)
-        if not match:
+        if number_format is not None and not isinstance(number_format, Mapping):
             return None
-        number = _decimal(match.group(1))
-        observed_unit = _label(match.group(2))
+        number_format = number_format or {}
+        if set(number_format) - {"decimal_separator", "group_separator"}:
+            return None
+        decimal = number_format.get("decimal_separator", ".")
+        group = number_format.get("group_separator")
+        if not isinstance(decimal, str) or len(decimal) != 1 or decimal.isalnum() or decimal.isspace() or decimal in "+-":
+            return None
+        if group is not None and (not isinstance(group, str) or len(group) != 1 or group.isalnum() or group in "+-" or group == decimal):
+            return None
+        integer = r"\d+"
+        if group is not None:
+            integer = rf"(?:\d+|\d{{1,3}}(?:{re.escape(group)}\d{{3}})+)"
+        numeric = rf"[+-]?(?:{integer}(?:{re.escape(decimal)}\d*)?|{re.escape(decimal)}\d+)"
+        suffix = re.fullmatch(rf"\s*({numeric})\s*([^\d]*)\s*", value)
+        prefix = re.fullmatch(rf"\s*([^\d]*?)\s*({numeric})\s*", value) if suffix is None else None
+        if suffix:
+            scalar, observed = suffix.group(1), suffix.group(2)
+        elif prefix:
+            observed, scalar = prefix.group(1), prefix.group(2)
+        else:
+            return None
+        if group is not None:
+            scalar = scalar.replace(group, "")
+        number = _decimal(scalar.replace(decimal, "."))
+        observed_unit = _label(observed)
         if unit and observed_unit and observed_unit != _label(unit):
             return None
         return Measure(number, observed_unit or _label(unit)) if number is not None else None
     number = _decimal(value)
     return Measure(number, _label(unit)) if number is not None else None
+
+
+def measure(value: Any, unit: str = "") -> Measure | None:
+    """Parse one scalar without unit aliases or an assumed grouping format."""
+    return parse_amount(value, unit)
 
 
 @dataclass(frozen=True)
@@ -132,6 +164,7 @@ class Ranking:
     rejected: tuple[CandidateKey, ...]
     unresolved: tuple[CandidateKey, ...]
     globally_proven: bool = False
+    best: tuple[CandidateKey, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -224,12 +257,15 @@ class Procedure:
     required: bool = True
     terminal: bool = False
     repeat_on_change: bool = False
+    applies_to: str = "both"
 
     def __post_init__(self) -> None:
         if not self.identifier or isinstance(self.steps, bool) or not isinstance(self.steps, int) or self.steps < 1:
             raise ValueError("procedure needs an identifier and positive integer step cost")
         if isinstance(self.questions, bool) or not isinstance(self.questions, int) or self.questions < 0:
             raise ValueError("invalid question cost")
+        if not isinstance(self.applies_to, str) or self.applies_to not in {"buy", "decline", "both"}:
+            raise ValueError("procedure applicability must be buy, decline or both")
 
 
 @dataclass(frozen=True)
@@ -423,17 +459,25 @@ class StrategyEngine:
             output.append(number if criterion.direction == "min" else -number)
         return tuple(output)
 
-    def rank(self, keys: Iterable[CandidateKey], criteria: Iterable[Criterion] = (), *, item: str = "1", pareto: bool = False, coverage_complete: bool = False) -> Ranking:
+    def rank(self, keys: Iterable[CandidateKey], criteria: Iterable[Criterion] = (), *, item: str = "1", pareto: bool = False, coverage_complete: bool = False, eligibility: Mapping[CandidateKey, Assessment] | None = None) -> Ranking:
+        """Rank hard-feasible offers, optionally intersecting purchase evidence.
+
+        The live adapter supplies stock/cost/quantity assessments for the same
+        item and SKU scope. An absent assessment is unknown, never permission
+        to omit a potentially better offer. This cannot override constraints.
+        ``best`` retains objective ties; identifiers only stabilize display.
+        """
         criteria = tuple(criteria)
         rejected, unresolved, feasible = [], [], []
         units_seen: dict[str, str] = {}
         incompatible_units = False
         for key in dict.fromkeys(keys):
             assessment = self.evaluate(key, item=item)
-            if assessment.status == "fail":
+            purchase = eligibility.get(key) if eligibility is not None else assessment
+            if assessment.status == "fail" or isinstance(purchase, Assessment) and purchase.status == "fail":
                 rejected.append(key)
                 continue
-            if not assessment.passed:
+            if not assessment.passed or not isinstance(purchase, Assessment) or not purchase.passed:
                 unresolved.append(key)
                 continue
             values = self._rank_values(key, criteria)
@@ -461,7 +505,8 @@ class StrategyEngine:
         if pareto:
             feasible = [(values, key) for values, key in feasible if not any(all(a <= b for a, b in zip(other, values)) and any(a < b for a, b in zip(other, values)) for other, other_key in feasible if other_key != key)]
         feasible.sort(key=lambda pair: (pair[0], pair[1]))
-        return Ranking(tuple(key for _, key in feasible), tuple(rejected), tuple(unresolved), bool(coverage_complete and not unresolved))
+        best = tuple(key for values, key in feasible if pareto or values == feasible[0][0])
+        return Ranking(tuple(key for _, key in feasible), tuple(rejected), tuple(unresolved), bool(coverage_complete and not unresolved), best)
 
     def cost_evidence(self, lines: Iterable[CartLine], *, mandatory_charges: Iterable[Any] = (), final_total: Any = _ABSENT, unit: str = "", complete: bool = True, source_id: str = "") -> CostEvidence:
         """Bind tool-derived charges/quote to current exact lines and revisions.
@@ -636,6 +681,10 @@ class StrategyEngine:
             visiting.add(identifier)
             for dependency in table[identifier].depends_on:
                 visit(dependency)
+                outcomes = {"buy", "decline"} if table[identifier].applies_to == "both" else {table[identifier].applies_to}
+                dependency_outcomes = {"buy", "decline"} if table[dependency].applies_to == "both" else {table[dependency].applies_to}
+                if not outcomes <= dependency_outcomes:
+                    raise ValueError("procedure dependency is unavailable for an applicable outcome")
             visiting.remove(identifier)
             visited.add(identifier)
 
@@ -667,14 +716,21 @@ class StrategyEngine:
         if invalid:
             self.procedure_revision += 1
 
-    def schedule(self, action: str | Procedure, *, steps_left: int, questions_left: int | None = None, finish_reserve: int = 1) -> Decision:
+    def schedule(self, action: str | Procedure, *, steps_left: int, questions_left: int | None = None, finish_reserve: int = 1, outcome: str | None = None) -> Decision:
         procedure = self.procedures[action] if isinstance(action, str) else action
+        if outcome is not None and (not isinstance(outcome, str) or outcome not in {"buy", "decline"}):
+            return Decision(False, "procedure outcome is invalid")
+        if outcome is not None and procedure.applies_to not in {"both", outcome}:
+            return Decision(False, "procedure does not apply to this outcome")
         if isinstance(steps_left, bool) or not isinstance(steps_left, int) or steps_left < 0 or (questions_left is not None and (isinstance(questions_left, bool) or not isinstance(questions_left, int) or questions_left < 0)):
             return Decision(False, "runtime budgets are invalid")
+        applicable = {identifier: other for identifier, other in self.procedures.items() if outcome is None or other.applies_to in {"both", outcome}}
+        if any(dependency not in applicable for dependency in procedure.depends_on):
+            return Decision(False, "dependency does not apply to this outcome")
         missing = [dependency for dependency in procedure.depends_on if dependency not in self.completed]
         if missing:
             return Decision(False, "unfinished dependencies: " + ", ".join(missing))
-        needed = {other.identifier for other in self.procedures.values() if other.required and not other.terminal and other.identifier not in self.completed}
+        needed = {other.identifier for other in applicable.values() if other.required and not other.terminal and other.identifier not in self.completed}
         queue = list(needed)
         while queue:
             for dependency in self.procedures[queue.pop()].depends_on:
@@ -682,7 +738,7 @@ class StrategyEngine:
                     needed.add(dependency)
                     queue.append(dependency)
         pending = [self.procedures[identifier] for identifier in needed if identifier != procedure.identifier]
-        terminal_reserve = max([max(0, finish_reserve)] + [other.steps for other in self.procedures.values() if other.terminal and other.identifier not in self.completed])
+        terminal_reserve = max([max(0, finish_reserve)] + [other.steps for other in applicable.values() if other.terminal and other.identifier not in self.completed])
         reserve = sum(other.steps for other in pending) + (0 if procedure.terminal else terminal_reserve)
         if procedure.terminal and pending:
             return Decision(False, "required process is unfinished", reserve)
@@ -696,7 +752,7 @@ class StrategyEngine:
     def prioritize_work(self, work: Iterable[Mapping[str, Any]]) -> list[Mapping[str, Any]]:
         """Distinct strategy routing; caller supplies live tasks and relevance."""
         order = {kind: index for index, kind in enumerate(self.config.work_order)}
-        return sorted(work, key=lambda task: (not bool(task.get("required")), order.get(str(task.get("kind")), len(order)), -float(task.get("benefit", 0))))
+        return sorted(work, key=lambda task: (not bool(task.get("required")), -1 if task.get("kind") == "question" and isinstance(task.get("age"), int) and task["age"] >= 3 else order.get(str(task.get("kind")), len(order)), -float(task.get("benefit", 0))))
 
     def review_key(self, lines: Iterable[CartLine]) -> str:
         rows = sorted((line.item, line.identifier, line.sku, line.quantity) for line in lines)
@@ -713,4 +769,4 @@ class StrategyEngine:
         return self._reviews.get(self.review_key(lines)) is True
 
 
-__all__ = ["Assessment", "CandidateKey", "CandidateState", "CartLine", "Constraint", "Criterion", "Decision", "Measure", "POLICIES", "PolicyConfig", "Procedure", "Ranking", "StrategyEngine", "VoucherRule", "measure"]
+__all__ = ["Assessment", "CandidateKey", "CandidateState", "CartLine", "Constraint", "Criterion", "Decision", "Measure", "POLICIES", "PolicyConfig", "Procedure", "Ranking", "StrategyEngine", "VoucherRule", "measure", "parse_amount"]

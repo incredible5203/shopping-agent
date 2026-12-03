@@ -50,7 +50,7 @@ def test_rare_grounded_hint_precedes_common_inventory_property():
     state.apply({"requirements_complete": True, "roles": plan()["roles"], "clarification_candidates": [candidate("common", "finish"), candidate("rare", "socketProfile", source_id="query", quote="socketProfile")]}, 3)
     ranked = state.clarifications.ranked()
     assert [(q.identifier, q.coverage, q.hinted) for q in ranked] == [("rare", 1, True), ("common", 3, False)]
-    assert "socketProfile" in state.work[0]["args"]["message"]
+    assert "socket profile" in state.work[0]["args"]["message"].casefold()
     assert set(state.requirements) == {"requested-color"}
 
 
@@ -101,19 +101,34 @@ def test_optional_question_cannot_consume_last_reserved_approval_question():
 
 
 def test_compiled_question_is_an_actual_environment_action_after_sampled_products(monkeypatch):
-    compiled = plan(candidate_items={"a": "1", "b": "1"}, clarification_candidates=[candidate("finish-question", "finish")], work=[{"kind": "verify", "tool_name": "ReadItem", "args": {"id": identifier}} for identifier in ("a", "b")])
+    reads = [{"kind": "verify", "tool_name": "ReadItem", "args": {"id": identifier}} for identifier in ("a", "b")]
+    compiled = plan(candidate_items={"a": "1", "b": "1"}, work=reads)
     proxy = install_proxy(monkeypatch, compiled, [
         {"observation": record(attributes={"color": "red", "finish": "matte"}), "finished": False},
         {"observation": record(id="b", attributes={"color": "red", "finish": "satin"}), "finished": False},
         {"observation": {"value": "matte"}, "finished": True},
     ])
+    original_post = proxy.post
+
+    def scripted_post(path, *, json_data):
+        result = original_post(path, json_data=json_data)
+        if path == "/environment/call":
+            if len(proxy.environment_calls) == 1:
+                # Reconfirm the second sample after the first actual result.
+                proxy.compiled = plan(candidate_items={"a": "1", "b": "1"}, work=[reads[1], {"kind": "retrieve", "tool_name": "FindItems", "args": {"query": "red"}}])
+            elif len(proxy.environment_calls) == 2:
+                proxy.compiled = plan(candidate_items={"a": "1", "b": "1"}, clarification_candidates=[candidate("finish-question", "finish")])
+        return result
+
+    monkeypatch.setattr(proxy, "post", scripted_post)
     dialogue = runtime.run_episode(episode(), "mixed_adaptive")
     assert len(dialogue) == 3
     actions = [call["action"] for call in proxy.environment_calls]
     assert [action["name"] for action in actions] == ["ReadItem", "ReadItem", "AskShopper"]
     assert "finish" in actions[-1]["args"]["message"]
     assert "color" not in actions[-1]["args"]["message"]
-    assert len(proxy.inference_calls) == 2  # Initial plan and observed-inventory refresh.
+    assert [call["step"] for call in proxy.environment_calls] == [1, 2, 3]
+    assert len(proxy.inference_calls) == 3  # Initial plan and a refresh after each new sample.
 
 
 def test_only_actual_response_and_new_same_field_requirement_marks_answered():

@@ -316,7 +316,7 @@ def test_old_approval_cannot_be_replayed_after_cart_quantity_change():
     assert "approval" not in state.engine.completed
 
 
-def test_terminal_quantity_change_revokes_approval_before_final_schedule():
+def test_unapproved_quantity_proposal_is_rejected_without_erasing_original_approval():
     state = fresh_state(procedures=[approval()], expected_quantities={"1": 2})
     observe(state, record(price=40))
     cart_observation(state, quantity=1)
@@ -324,11 +324,12 @@ def test_terminal_quantity_change_revokes_approval_before_final_schedule():
     assert "approval" in state.engine.completed
     allowed, reason = buy(state, quantity=2)
     assert allowed is False
-    assert "approval" not in state.engine.completed
-    assert "procedure" in reason or "required" in reason
+    assert "approval" in state.engine.completed
+    assert state.cart[0].quantity == 1
+    assert "procedure" in reason or "required" in reason or "approved snapshot" in reason
 
 
-def test_terminal_product_swap_revokes_approval_even_for_equivalent_attributes():
+def test_unapproved_product_proposal_preserves_the_original_cart_approval():
     state = fresh_state(procedures=[approval()], candidate_items={"a": "1", "b": "1"})
     observe(state, record(price=40))
     observe(state, record(id="b", price=40), args={"id": "b"}, step=2)
@@ -336,7 +337,9 @@ def test_terminal_product_swap_revokes_approval_even_for_equivalent_attributes()
     complete_approval(state, step=4)
     assert buy(state)[0] is True
     assert buy(state, id="b")[0] is False
-    assert "approval" not in state.engine.completed
+    assert "approval" in state.engine.completed
+    assert state.engine._cart_keys == {("a", "")}
+    assert buy(state)[0] is True
 
 
 def test_old_approval_cannot_be_replayed_after_requirement_revision():
@@ -474,11 +477,23 @@ def test_one_environment_call_per_step_and_stop_immediately_when_finished(monkey
         {"observation": record(), "finished": False},
         {"observation": {"results": [], "total": 0}, "finished": True},
     ])
+    original_post = proxy.post
+
+    def scripted_post(path, *, json_data):
+        result = original_post(path, json_data=json_data)
+        if path == "/environment/call" and len(proxy.environment_calls) == 1:
+            # The first result invalidates optional alternatives; explicitly
+            # choose the search again using the new observation.
+            proxy.compiled = plan(work=[work[1]])
+        return result
+
+    monkeypatch.setattr(proxy, "post", scripted_post)
     dialogue = runtime.run_episode(episode(), "single_precision")
     assert len(dialogue) == 2
     assert [call["step"] for call in proxy.environment_calls] == [1, 2]
     assert [call["action"]["name"] for call in proxy.environment_calls] == ["ReadItem", "FindItems"]
     assert not proxy.results
+    assert len(proxy.inference_calls) == 2
 
 
 def test_actor_batch_is_reduced_to_one_action_and_never_runs_after_finish(monkeypatch):

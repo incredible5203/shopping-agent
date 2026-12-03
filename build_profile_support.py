@@ -34,7 +34,11 @@ def main():
             targets = node.targets if isinstance(node, ast.Assign) else [node.target]
             if any(isinstance(target, ast.Name) and target.id in CONSTANTS for target in targets):
                 selected.append(node)
-    (ROOT / "profile_support.py").write_text(HEADER + "\n" + ast.unparse(ast.Module(body=selected, type_ignores=[])) + "\n")
+    destination = ROOT / "profile_support.py"
+    generated = HEADER + "\n" + ast.unparse(ast.Module(body=selected, type_ignores=[])) + "\n"
+    if destination.exists() and destination.read_text() != generated:
+        raise SystemExit("profile_support.py is maintained source; legacy extraction would overwrite updates. Build current miners with prepare_miners.py.")
+    destination.write_text(generated)
 
 
 if __name__ == "__main__":

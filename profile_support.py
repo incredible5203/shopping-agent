@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import math
 import re
+from copy import deepcopy
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from fractions import Fraction
@@ -10,7 +11,9 @@ from typing import Any
 
 def _domain(product):
     # Labels are inferred from this episode's opened records by its planner.
-    return getattr(product, "profile_label", "unknown"), getattr(product, "profile_confidence", 0.0)
+    label = getattr(product, "profile_label", "unknown")
+    confidence = getattr(product, "profile_confidence", 0.0)
+    return (label, confidence) if confidence >= .55 else ("unknown", confidence)
 
 def _words(value: Any) -> list[str]:
     text = re.sub('([a-z])([A-Z])', '\\1 \\2', str(value))
@@ -72,6 +75,10 @@ class Product:
     opened: bool = False
     stale: bool = False
     source: str = ''
+    profile_label: str = 'unknown'
+    profile_confidence: float = 0.0
+    profile_evidence_fields: tuple[str, ...] = ()
+    profile_evidence: dict[str, Any] = field(default_factory=dict)
 
 def _products(observation: Any, *, full: bool, source: str, context_id: str='') -> list[Product]:
     """Conservative structural extraction; unfamiliar records remain model-readable."""
@@ -151,6 +158,48 @@ class StoreProfile:
     def opened(self) -> list[Product]:
         return [product for product in self.products.values() if product.opened and (not product.stale)]
 
+    @staticmethod
+    def label_evidence(product: Product, fields: tuple[str, ...]) -> dict[str, Any] | None:
+        """Resolve exact observed fields; IDs and shop metadata are not evidence."""
+        evidence = {}
+        for name in fields:
+            value = product.title if name == '@title' else product.description if name == '@description' else product.attributes.get(name)
+            if value is None or isinstance(value, str) and not value.strip():
+                return None
+            evidence[name] = deepcopy(value)
+        return evidence
+
+    def set_label(self, identifier: str, label: str, evidence_fields, *, confidence: float = .7) -> bool:
+        """Install a provisional label supported by this opened product's facts.
+
+        ``@title`` and ``@description`` select actual text; other names are
+        exact observed attribute keys. A label never creates a requirement.
+        """
+        product = self.products.get(str(identifier))
+        if product is None or not product.opened or product.stale or not isinstance(label, str) or not label.strip():
+            return False
+        if isinstance(confidence, bool) or not isinstance(confidence, (int, float)) or not 0 <= confidence <= 1 or not math.isfinite(confidence):
+            return False
+        if not isinstance(evidence_fields, (list, tuple)) or not evidence_fields or any(not isinstance(name, str) or not name for name in evidence_fields):
+            return False
+        fields = tuple(dict.fromkeys(evidence_fields))
+        evidence = self.label_evidence(product, fields)
+        if evidence is None:
+            return False
+        label = label.strip()
+        newer = (label, float(confidence), fields, evidence)
+        previous = (product.profile_label, product.profile_confidence, product.profile_evidence_fields, product.profile_evidence)
+        if newer == previous:
+            return True
+        novel = label != 'unknown' and confidence >= .55 and label not in self._known_domains
+        if novel and self._baseline_ready and self._known_domains:
+            self.reprofile_remaining = max(self.reprofile_remaining, 2)
+        product.profile_label, product.profile_confidence, product.profile_evidence_fields, product.profile_evidence = newer
+        if label != 'unknown' and confidence >= .55:
+            self._known_domains.add(label)
+        self.version += 1
+        return True
+
     def ingest(self, observation: Any, *, role: str, source: str='', args: dict[str, Any] | None=None, query_field: str | None=None) -> None:
         args = args or {}
         context_id = ''
@@ -169,24 +218,31 @@ class StoreProfile:
                 record.attributes = previous.attributes
                 record.opened = True
                 record.stale = True
-            if previous == record:
-                continue
             if record.opened and previous:
                 record.title = record.title or previous.title
                 record.category = record.category or previous.category
+                record.description = record.description or previous.description
+            label_changed = False
+            if previous and previous.profile_evidence_fields:
+                if self.label_evidence(record, previous.profile_evidence_fields) == previous.profile_evidence:
+                    record.profile_label = previous.profile_label
+                    record.profile_confidence = previous.profile_confidence
+                    record.profile_evidence_fields = previous.profile_evidence_fields
+                    record.profile_evidence = deepcopy(previous.profile_evidence)
+                else:
+                    label_changed = previous.profile_label != 'unknown'
+            if previous and all(getattr(previous, name) == getattr(record, name) for name in Product.__dataclass_fields__ if name != 'source'):
+                previous.source = record.source
+                continue
             old_keys = {_key(key) for key in previous.attributes} if previous and previous.opened else set()
             new_keys = {_key(key) for key in record.attributes}
-            domain, certainty = _domain(record)
-            new_domain = record.opened and certainty >= 0.55 and (domain not in self._known_domains) and self._baseline_ready
             changed_shape = bool(previous and previous.opened and old_keys and (len(old_keys & new_keys) / len(old_keys | new_keys) < 0.5))
-            if new_domain or changed_shape or partial_detail:
+            if label_changed or changed_shape or partial_detail:
                 self.reprofile_remaining = 2
             elif record.opened and (not record.stale) and self.reprofile_remaining:
                 self.reprofile_remaining -= 1
             self.products[record.identifier] = record
             self.version += 1
-            if record.opened and (not record.stale) and (certainty >= 0.55):
-                self._known_domains.add(domain)
             if len(self.opened) >= 3:
                 self._baseline_ready = True
         if role == 'search' and query_field and isinstance(args.get(query_field), str):
@@ -265,7 +321,7 @@ class StoreProfile:
                         examples[normalized_name].append(value_text)
             ordered = sorted(counts, key=lambda name: (-counts[name], name))
             categories.append({'label': category, 'opened': len(products), 'domains': dict(Counter((_domain(product)[0] for product in products))), 'attribute_prevalence': [{'key': labels[name], 'count': counts[name], 'share': round(counts[name] / len(products), 3), 'values': examples[name][:3], 'question_priority': 'candidate' if len(products) >= 3 and counts[name] / len(products) >= 0.5 else 'uncertain'} for name in ordered[:20]]})
-        return {'version': self.version, 'opened_products': len(opened), 'search_rows_only': sum((not product.opened for product in self.products.values())), 'stale_opened_products': sum((product.opened and product.stale for product in self.products.values())), 'catalog_type': catalog, 'domain_counts': dict(domains), 'confidence': confidence, 'heterogeneous': heterogeneous, 'requires_reprofile': bool(self.reprofile_remaining), 'reprofile_samples_remaining': self.reprofile_remaining, 'search_behavior': self.search_behavior(), 'categories': categories}
+        return {'version': self.version, 'opened_products': len(opened), 'search_rows_only': sum((not product.opened for product in self.products.values())), 'stale_opened_products': sum((product.opened and product.stale for product in self.products.values())), 'catalog_type': catalog, 'domain_counts': dict(domains), 'confidence': confidence, 'heterogeneous': heterogeneous, 'requires_reprofile': bool(self.reprofile_remaining), 'reprofile_samples_remaining': self.reprofile_remaining, 'search_behavior': self.search_behavior(), 'categories': categories, 'labels': [{'id': product.identifier, 'label': _domain(product)[0], 'confidence': product.profile_confidence, 'evidence_fields': list(product.profile_evidence_fields)} for product in opened if product.profile_evidence_fields]}
 
 class ToolCatalog:
     """Infer read roles from supplied schemas; tool names are never fabricated."""

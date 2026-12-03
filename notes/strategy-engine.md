@@ -152,7 +152,11 @@ Bindings are refreshed after cart, requirement or cost changes. Preserve
 messages and steps for renewed approval when an optional answer can change an
 already approved request; optional clarification must not consume that reserve.
 
-Before a terminal action, combine `assess_cart` with `schedule`. The scheduler
+After actual cart observations, call `observe_cart`. Before a terminal action,
+combine nonmutating `preview_cart` with `schedule` and the exact approved
+cart/requirement/cost fingerprint. A rejected proposal preserves the original
+cart's approval. `assess_cart` remains a mutating convenience API and is not
+the live guard's preview. The scheduler
 alone proves only the procedure and budget preconditions; it does not prove a
 cart is suitable. The cart assessment alone does not prove a required approval
 occurred. Before cart additions, inspect exact item/SKU/quantity feasibility;

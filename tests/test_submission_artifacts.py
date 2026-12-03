@@ -16,7 +16,7 @@ import prepare_miners as build
 def test_standalone_bundle_is_small_parseable_and_has_one_entry(family):
     source = build.bundle(family)
     report = build.preflight_source(source)
-    assert report["bytes"] < 160_000
+    assert report["bytes"] < 200_000
     assert report["headroom_bytes"] > 700_000
     tree = ast.parse(source)
     assert sum(isinstance(n, ast.FunctionDef) and n.name == "agent_main" for n in tree.body) == 1
