@@ -38,17 +38,18 @@ See the [integration and validation record](notes/child-integration-and-validati
 for the selected child mechanisms, current-cost safeguards and offline results.
 The subsequent [review remediation record](notes/review-remediation-ko.md)
 documents verified corrections to the three reviews and current code changes.
-The [Wesley review decisions](notes/wesley-review-decisions.md) record the
-remaining verified defects, qualified recommendations and acceptance criteria
-for the next update. These decisions do not mark the fixes implemented.
+The [Wesley review decisions](notes/wesley-review-decisions.md) preserve the
+verified findings, qualified recommendations and acceptance criteria.
 The [reply assessment](notes/wesley-reply-assessment.md) settles Wesley's
 C1–C8 conditions and finalizes the acceptance boundaries and delivery order.
+The [Wesley implementation record](notes/wesley-remediation.md) documents the
+delivered fixes, exact offline validation and remaining semantic limits.
 
 The candidates independently reimplement reviewed mechanisms. They share a
 runtime-derived store profile, evidence and requirement ledger, exact basket
 arithmetic and procedure checks; their retrieval, verification, comparison and
 question priorities differ. Shared implementation lives in
-`profile_support.py`, `strategy_engine.py`, `clarification.py` and
+`profile_support.py`, `strategy_engine.py`, `clarification.py`, `decision_support.py` and
 `mining_runtime.py`. The clarification ledger uses exact observed fields,
 keeps partial answers scoped to their item/property, and preserves earlier
 constraints after a no-preference reply. Current SKU/quantity cost evidence

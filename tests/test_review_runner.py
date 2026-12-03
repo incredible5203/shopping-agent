@@ -108,16 +108,17 @@ def test_four_withheld_actor_actions_can_recover_to_a_valid_fifth_action(monkeyp
 
 
 def test_failed_periodic_refresh_retains_verified_prior_plan_for_common_gated_finish(monkeypatch):
-    proxy = ScriptedProxy(lambda n, c: plan(work=[work(required=True) for _ in range(5)]) if n == 1 else "{", lambda n, call: {"observation": record(), "finished": n == 6}, lambda n, c: action("Finish", {"mode": "buy", "id": "a", "quantity": 1}))
+    independent = [{**work("FindItems", {"query": f"independent-{i}"}, required=True), "depends_on": {"requirements": False, "cart": False}} for i in range(4)]
+    proxy = ScriptedProxy(lambda n, c: plan(work=[work(required=True), *independent]) if n == 1 else "{", lambda n, call: {"observation": record() if n == 1 else {"results": [], "total": 0}, "finished": n == 6}, lambda n, c: action("Finish", {"mode": "buy", "id": "a", "quantity": 1}))
     install(monkeypatch, proxy)
     dialogue = runtime.run_episode(episode(), "single_precision")
     assert len(dialogue) == 6
-    assert [call["action"]["name"] for call in proxy.environment_calls] == ["ReadItem"] * 5 + ["Finish"]
+    assert [call["action"]["name"] for call in proxy.environment_calls] == ["ReadItem"] + ["FindItems"] * 4 + ["Finish"]
     assert len(proxy.planners) == 3  # Initial plan, then two failed refresh repairs.
 
 
 def test_failed_refresh_after_new_shopper_response_cannot_finish_on_old_requirements(monkeypatch):
-    initial = plan(work=[work(required=True), work("AskShopper", {"message": "Any additional needs?"}, required=True)])
+    initial = plan(work=[work(required=True), {**work("AskShopper", {"message": "Any additional needs?"}, required=True), "depends_on": {"requirements": False, "cart": False}}])
     proxy = ScriptedProxy(lambda n, c: initial if n == 1 else "{", lambda n, call: {"observation": record() if n == 1 else {"value": "Actually I need blue."}, "finished": False}, lambda n, c: action("Finish", {"mode": "buy", "id": "a", "quantity": 1}))
     install(monkeypatch, proxy)
     dialogue = runtime.run_episode(episode(), "single_precision")
@@ -171,9 +172,10 @@ def test_context_drops_old_uncited_history_but_preserves_full_cited_shopper_sour
     def planner(n, context):
         if n == 1:
             return plan(work=[work("AskShopper", {"message": "Confirm the color"}, required=True)])
-        return plan(requirements=[confirmed], work=[work(required=True) for _ in range(6)])
+        done = max(0, 20-context["steps_left"]-1)
+        return plan(requirements=[confirmed], work=[{**work(args={"id": identifier}, required=True), "depends_on": {"requirements": False, "cart": False}} for identifier in "abcdef"[done:]])
     def environment(n, call):
-        return {"observation": cited if n == 1 else record(description=str(n) + "x" * 140000), "finished": n == 7}
+        return {"observation": cited if n == 1 else record(id=call["action"]["args"]["id"], description=str(n) + "x" * 140000), "finished": n == 7}
     proxy = ScriptedProxy(planner, environment)
     install(monkeypatch, proxy)
     data = episode()
@@ -216,9 +218,10 @@ def test_finish_phase_preserves_stock_guard_instead_of_forcing_purchase_or_decli
     assert [call["action"]["name"] for call in proxy.environment_calls] == ["ReadItem"]
 
 
-def test_environment_ambiguity_is_never_retried(monkeypatch):
+def test_environment_ambiguity_has_only_bounded_identical_redelivery(monkeypatch):
     proxy = ScriptedProxy(lambda n, c: plan(work=[work()]), lambda n, call: None)
     install(monkeypatch, proxy)
     with pytest.raises(RuntimeError, match="ambiguous environment result"):
         runtime.run_episode(episode(), "single_precision")
-    assert len(proxy.environment_calls) == 1
+    assert len(proxy.environment_calls) == 3
+    assert all(call == proxy.environment_calls[0] for call in proxy.environment_calls)

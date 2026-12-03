@@ -5,7 +5,7 @@
   "entries": [
     {
       "family": "single_precision",
-      "title": "단일 속성 정밀형",
+      "title": "Single-attribute precision",
       "artifact": "miners/01_single_precision/agent.py",
       "role": "development_candidate",
       "development_baseline": {
@@ -44,29 +44,29 @@
         }
       ],
       "mechanisms": [
-        "C.RONALDO: 관측 기반 검색 확장",
-        "hioro: 속성별 결정론 검증"
+        "C.RONALDO: observation-driven retrieval",
+        "hioro: per-attribute verification"
       ],
       "enhancements": [
-        "어느 하드 조건도 순위 벌점으로 바꾸지 않음",
-        "동적 속성명과 사실 출처",
-        "3개 초기 표본과 검증 우선 큐",
-        "실제 관측 속성 키·요청 힌트·품목 간 질문 배분과 답변 출처 원장",
-        "필수 승인 예산을 보존하는 단일 속성 질문",
-        "현재 가격·수량별 eligible/excluded/pending 후보 분리",
-        "선언된 최종 비용의 정확한 장바구니·revision 결합 및 낡은 검색 가격 복원 차단",
-        "계획 패치의 원자적 검증과 속성·절차별 개정 권한",
-        "부작용 없는 구매 검사와 정확한 승인 대상 snapshot",
-        "구매 적격성 후 순위·동률 처리 및 구매/거절 절차 분리",
-        "복수 견적 유지와 상품·SKU·필드별 변경 시점 검사",
-        "추론 전용 제한 재시도·근거 보존 문맥·종료 시간 배분",
-        "프로필 재분류·읽기 쉬운 질문·제한 재질문·관측된 참조와 단위 연결"
+        "Preserve every hard constraint independently from ranking",
+        "Runtime fields and source provenance",
+        "Three initial samples with verification priority",
+        "Observed-field clarification with per-property answer provenance",
+        "Current item, SKU, quantity and payable-cost eligibility",
+        "Persistent revisions, explicit field binding and semantic uncertainty",
+        "Positive product-kind membership and discovered inventory coverage",
+        "Separate hard-exclusion and optimality evidence",
+        "Objective-specific dominance, final-total and bounded joint search",
+        "Canonical requirement/procedure fingerprints and exact approval snapshots",
+        "Atomic critical patches with field-specific repair diagnostics",
+        "Dependency-aware queues, bounded inference and identical-envelope recovery",
+        "Context limits and record-only latency telemetry; no measured performance claim"
       ],
       "preflight": {
-        "bytes": 172791,
-        "sha256": "5d9dd54e8eec4f53ad5ac4d1aa17379c47a750f83fe368a1c9ea56a98f62b572",
+        "bytes": 261660,
+        "sha256": "6e6aa65a94c37246437f839495e638ea5d9652fe390d2a6c4ba5f8f28b637399",
         "safety_limit_bytes": 900000,
-        "headroom_bytes": 727209,
+        "headroom_bytes": 638340,
         "utf8": true,
         "syntax": true,
         "single_entry_point": true,
@@ -78,7 +78,7 @@
     },
     {
       "family": "multi_optimizer",
-      "title": "다중 속성 최적화형",
+      "title": "Multi-attribute optimization",
       "artifact": "miners/02_multi_optimizer/agent.py",
       "role": "development_candidate",
       "development_baseline": {
@@ -117,31 +117,30 @@
         }
       ],
       "mechanisms": [
-        "Destroyer: 조건·순위·근거 단계 분리",
-        "C.RONALDO: 후보 회수 범위 보완"
+        "Destroyer: constraint, ranking and evidence stages",
+        "C.RONALDO: retrieval coverage"
       ],
       "enhancements": [
-        "하드 조건 교집합 후 요청 순서 비교",
-        "단위 불명은 unknown",
-        "Decimal 장바구니·쿠폰 계산",
-        "고정 색상·상품·단위 표 제거",
-        "4개 초기 표본과 비교 우선 큐",
-        "실제 관측 속성 키·요청 힌트·품목 간 질문 배분과 답변 출처 원장",
-        "필수 승인 예산을 보존하는 단일 속성 질문",
-        "현재 가격·수량별 eligible/excluded/pending 후보 분리",
-        "선언된 최종 비용의 정확한 장바구니·revision 결합 및 낡은 검색 가격 복원 차단",
-        "계획 패치의 원자적 검증과 속성·절차별 개정 권한",
-        "부작용 없는 구매 검사와 정확한 승인 대상 snapshot",
-        "구매 적격성 후 순위·동률 처리 및 구매/거절 절차 분리",
-        "복수 견적 유지와 상품·SKU·필드별 변경 시점 검사",
-        "추론 전용 제한 재시도·근거 보존 문맥·종료 시간 배분",
-        "프로필 재분류·읽기 쉬운 질문·제한 재질문·관측된 참조와 단위 연결"
+        "Request-derived lexicographic and Pareto objectives",
+        "Unknown units remain unresolved",
+        "Exact basket arithmetic and scoped payable evidence",
+        "Four initial samples with comparison priority",
+        "Observed-field clarification with per-property answer provenance",
+        "Current item, SKU, quantity and payable-cost eligibility",
+        "Persistent revisions, explicit field binding and semantic uncertainty",
+        "Positive product-kind membership and discovered inventory coverage",
+        "Separate hard-exclusion and optimality evidence",
+        "Objective-specific dominance, final-total and bounded joint search",
+        "Canonical requirement/procedure fingerprints and exact approval snapshots",
+        "Atomic critical patches with field-specific repair diagnostics",
+        "Dependency-aware queues, bounded inference and identical-envelope recovery",
+        "Context limits and record-only latency telemetry; no measured performance claim"
       ],
       "preflight": {
-        "bytes": 172790,
-        "sha256": "ee97bcbd16d9af21bd04e289210d1c8403feea3d1098185b5ce558d63e06e481",
+        "bytes": 261659,
+        "sha256": "694a83c7c365627c7986523d024418fe732140ff6f27d1ca111e133a7ef33095",
         "safety_limit_bytes": 900000,
-        "headroom_bytes": 727210,
+        "headroom_bytes": 638341,
         "utf8": true,
         "syntax": true,
         "single_entry_point": true,
@@ -153,7 +152,7 @@
     },
     {
       "family": "mixed_adaptive",
-      "title": "혼합 적응형",
+      "title": "Mixed adaptive strategy",
       "artifact": "miners/03_mixed_adaptive/agent.py",
       "role": "development_candidate",
       "development_baseline": {
@@ -192,31 +191,30 @@
         }
       ],
       "mechanisms": [
-        "REIGN: 현재 세계의 검색·변경·최종 점검",
-        "Ken: 질문 계획·부정 조건·호환 및 참조 요구"
+        "REIGN: observed search, changes and final checks",
+        "Ken: question planning, exclusions and references"
       ],
       "enhancements": [
-        "요구·절차·장바구니 revision 분리",
-        "최신 증거만 stale 상태 해제",
-        "수량 변경 뒤 승인 재요구",
-        "질문 및 종료 예산의 의존관계 예약",
-        "5개 초기 표본과 변경·질문 우선 큐",
-        "실제 관측 속성 키·요청 힌트·품목 간 질문 배분과 답변 출처 원장",
-        "필수 승인 예산을 보존하는 단일 속성 질문",
-        "현재 가격·수량별 eligible/excluded/pending 후보 분리",
-        "선언된 최종 비용의 정확한 장바구니·revision 결합 및 낡은 검색 가격 복원 차단",
-        "계획 패치의 원자적 검증과 속성·절차별 개정 권한",
-        "부작용 없는 구매 검사와 정확한 승인 대상 snapshot",
-        "구매 적격성 후 순위·동률 처리 및 구매/거절 절차 분리",
-        "복수 견적 유지와 상품·SKU·필드별 변경 시점 검사",
-        "추론 전용 제한 재시도·근거 보존 문맥·종료 시간 배분",
-        "프로필 재분류·읽기 쉬운 질문·제한 재질문·관측된 참조와 단위 연결"
+        "Separate request, procedure and basket revisions",
+        "Fresh evidence required to clear stale facts",
+        "Exact approval snapshots and question reserves",
+        "Five initial samples with change and clarification priority",
+        "Observed-field clarification with per-property answer provenance",
+        "Current item, SKU, quantity and payable-cost eligibility",
+        "Persistent revisions, explicit field binding and semantic uncertainty",
+        "Positive product-kind membership and discovered inventory coverage",
+        "Separate hard-exclusion and optimality evidence",
+        "Objective-specific dominance, final-total and bounded joint search",
+        "Canonical requirement/procedure fingerprints and exact approval snapshots",
+        "Atomic critical patches with field-specific repair diagnostics",
+        "Dependency-aware queues, bounded inference and identical-envelope recovery",
+        "Context limits and record-only latency telemetry; no measured performance claim"
       ],
       "preflight": {
-        "bytes": 172789,
-        "sha256": "1fead359ca03308cc660493427dd9394e23e7a7e0f75125d3143cd419504ea79",
+        "bytes": 261658,
+        "sha256": "605a10fde4860efa415fc217d40bd26a08d85202995236a5e8765fb323f8a6d7",
         "safety_limit_bytes": 900000,
-        "headroom_bytes": 727211,
+        "headroom_bytes": 638342,
         "utf8": true,
         "syntax": true,
         "single_entry_point": true,

@@ -43,7 +43,7 @@ Build the three self-contained submission candidates with
 `python3 prepare_miners.py`; their exact source provenance, hashes and byte
 counts are in `miners/registry.json`. Their functional basis and conflict
 analysis are in `notes/strategy-families-ko.md`. Shared code lives in
-`profile_support.py`, `strategy_engine.py`, `clarification.py` and
+`profile_support.py`, `strategy_engine.py`, `clarification.py`, `decision_support.py` and
 `mining_runtime.py`. Current outputs are experimental development candidates
 derived from the unchanged frozen v1 files, not automatically promoted bases.
 `agent.py` is the earlier regression baseline, not the current submission file.

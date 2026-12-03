@@ -165,6 +165,34 @@ class Ranking:
     unresolved: tuple[CandidateKey, ...]
     globally_proven: bool = False
     best: tuple[CandidateKey, ...] = ()
+    pruned: tuple[CandidateKey, ...] = ()
+
+
+@dataclass(frozen=True)
+class ObjectiveEvidence:
+    """Adapter-certified objective values for one exact item/quantity scope.
+
+    Numeric axes require a Measure or explicit amount/unit record. ``exact``
+    false means optimistic bounds in each criterion's direction, never actual
+    values with which a candidate can win. The adapter verifies source,
+    freshness, SKU, discounts and any basket coupling before constructing it.
+    """
+
+    values: tuple[Any, ...]
+    item: str = "1"
+    quantity: int = 1
+    exact: bool = True
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.values, tuple):
+            raise ValueError("objective values require an explicit tuple")
+        if not isinstance(self.item, (str, int)) or isinstance(self.item, bool) or not str(self.item):
+            raise ValueError("objective evidence requires an item scope")
+        if isinstance(self.quantity, bool) or not isinstance(self.quantity, int) or self.quantity < 1:
+            raise ValueError("objective evidence requires a positive quantity")
+        if not isinstance(self.exact, bool):
+            raise ValueError("objective evidence exact flag must be boolean")
+        object.__setattr__(self, "item", str(self.item))
 
 
 @dataclass(frozen=True)
@@ -441,64 +469,118 @@ class StrategyEngine:
             (satisfied if result is True else failed if result is False else unknown).append(constraint.field)
         return Assessment("fail" if failed else "unknown" if unknown else "pass", tuple(failed), tuple(unknown), tuple(satisfied))
 
-    def _rank_values(self, key: CandidateKey, criteria: tuple[Criterion, ...]) -> tuple[Decimal, ...] | None:
+    def _constraint_assessment(self, key: CandidateKey, item: str, constraint_assessments) -> Assessment:
+        """Use adapter-verified semantics only for this candidate/item pair."""
+        raw = self.evaluate(key, item=item)
+        scoped = (key, str(item))
+        if key not in self.candidates or not self.requirements_known or constraint_assessments is None or scoped not in constraint_assessments:
+            return raw
+        supplied = constraint_assessments[scoped]
+        if not isinstance(supplied, Assessment) or not isinstance(supplied.status, str) or supplied.status not in {"pass", "fail", "unknown"}:
+            return Assessment("unknown", unknown=("scoped constraint evidence is invalid",))
+        return supplied
+
+    def _objective_axes(self, key: CandidateKey, criteria: tuple[Criterion, ...], *, item: str = "1", quantity: int = 1, objective_values: Mapping[CandidateKey, ObjectiveEvidence] | None = None):
+        evidence = objective_values.get(key) if objective_values is not None else None
+        if objective_values is not None and (not isinstance(evidence, ObjectiveEvidence) or evidence.item != item or evidence.quantity != quantity or len(evidence.values) != len(criteria)):
+            return tuple((None, None) for _ in criteria), False
         output = []
-        for criterion in criteria:
-            value, unit = self._field(key, criterion.field)
+        for index, criterion in enumerate(criteria):
+            value, unit = (evidence.values[index], "") if evidence is not None else self._field(key, criterion.field)
             if criterion.order:
                 matches = [index for index, option in enumerate(criterion.order) if self._compare(value, option, "eq", unit) is True]
                 if not matches:
-                    return None
+                    output.append((None, None))
+                    continue
                 number = Decimal(matches[0])
+                dimension = ("ordinal",)
             else:
+                if evidence is not None and not isinstance(value, Measure) and not (isinstance(value, Mapping) and "amount" in value and isinstance(value.get("unit"), str)):
+                    output.append((None, None))
+                    continue
                 numeric = measure(value, unit)
                 if numeric is None:
-                    return None
+                    output.append((None, None))
+                    continue
                 scale = self.unit_scales.get(numeric.unit)
                 number = numeric.amount * scale[1] if scale else numeric.amount
-            output.append(number if criterion.direction == "min" else -number)
-        return tuple(output)
+                dimension = ("supplied", scale[0]) if scale else ("literal", numeric.unit)
+            output.append((number if criterion.direction == "min" else -number, dimension))
+        return tuple(output), evidence.exact if evidence is not None else True
 
-    def rank(self, keys: Iterable[CandidateKey], criteria: Iterable[Criterion] = (), *, item: str = "1", pareto: bool = False, coverage_complete: bool = False, eligibility: Mapping[CandidateKey, Assessment] | None = None) -> Ranking:
+    def _rank_values(self, key: CandidateKey, criteria: tuple[Criterion, ...]) -> tuple[Decimal, ...] | None:
+        axes, _ = self._objective_axes(key, criteria)
+        return tuple(number for number, _ in axes) if all(number is not None for number, _ in axes) else None
+
+    @staticmethod
+    def _cannot_improve(axes, selected_axes, *, pareto: bool) -> bool:
+        """Use only comparable known axes, never infer an unknown value."""
+        comparisons = []
+        for (number, dimension), (selected, selected_dimension) in zip(axes, selected_axes):
+            comparable = number is not None and dimension == selected_dimension
+            comparison = (number > selected) - (number < selected) if comparable else None
+            if pareto:
+                if comparison == 1:
+                    return True  # A worse axis rules out domination.
+                comparisons.append(comparison)
+            else:
+                if comparison is None:
+                    return False
+                if comparison:
+                    return comparison == 1  # Earlier axes already tied.
+        return all(comparison == 0 for comparison in comparisons) if pareto else True
+
+    def rank(self, keys: Iterable[CandidateKey], criteria: Iterable[Criterion] = (), *, item: str = "1", quantity: int = 1, pareto: bool = False, coverage_complete: bool = False, eligibility: Mapping[CandidateKey, Assessment] | None = None, selected: CandidateKey | None = None, objective_values: Mapping[CandidateKey, ObjectiveEvidence] | None = None, constraint_assessments: Mapping[tuple[CandidateKey, str], Assessment] | None = None) -> Ranking:
         """Rank hard-feasible offers, optionally intersecting purchase evidence.
 
         The live adapter supplies stock/cost/quantity assessments for the same
         item and SKU scope. An absent assessment is unknown, never permission
         to omit a potentially better offer. This cannot override constraints.
         ``best`` retains objective ties; identifiers only stabilize display.
+        With a fully verified selected candidate, unresolved alternatives may
+        be pruned only if their objective evidence proves they cannot improve
+        it. Pruning never changes their purchase assessment. Coverage remains
+        an independent adapter proof. Overrides never fall back to unit price.
+        Pareto pruning proves the selected member only, so it cannot certify
+        the entire returned verified frontier as globally complete.
         """
         criteria = tuple(criteria)
-        rejected, unresolved, feasible = [], [], []
-        units_seen: dict[str, str] = {}
-        incompatible_units = False
-        for key in dict.fromkeys(keys):
-            assessment = self.evaluate(key, item=item)
+        keys = tuple(dict.fromkeys(keys))
+        item = str(item)
+        if isinstance(quantity, bool) or not isinstance(quantity, int) or quantity < 1:
+            return Ranking((), (), keys)
+        rejected, unresolved, feasible, pruned = [], [], [], []
+        records = {}
+        for key in keys:
+            assessment = self._constraint_assessment(key, item, constraint_assessments)
             purchase = eligibility.get(key) if eligibility is not None else assessment
+            axes, exact = self._objective_axes(key, criteria, item=item, quantity=quantity, objective_values=objective_values)
+            records[key] = (assessment, purchase, axes, exact)
+        selected_record = records.get(selected)
+        selected_axes = None
+        if selected_record is not None:
+            assessment, purchase, axes, exact = selected_record
+            if assessment.passed and isinstance(purchase, Assessment) and purchase.passed and exact and all(number is not None for number, _ in axes):
+                selected_axes = axes
+        units_seen = [dimension for _, dimension in selected_axes] if selected_axes is not None else None
+        incompatible_units = False
+        for key in keys:
+            assessment, purchase, axes, exact = records[key]
             if assessment.status == "fail" or isinstance(purchase, Assessment) and purchase.status == "fail":
                 rejected.append(key)
                 continue
-            if not assessment.passed or not isinstance(purchase, Assessment) or not purchase.passed:
-                unresolved.append(key)
+            complete = exact and all(number is not None for number, _ in axes)
+            incompatible = complete and units_seen is not None and any(dimension != previous for (_, dimension), previous in zip(axes, units_seen))
+            if not assessment.passed or not isinstance(purchase, Assessment) or not purchase.passed or not complete or incompatible:
+                if selected_axes is not None and key != selected and self._cannot_improve(axes, selected_axes, pareto=pareto):
+                    pruned.append(key)
+                else:
+                    unresolved.append(key)
+                    incompatible_units |= incompatible and selected_axes is None
                 continue
-            values = self._rank_values(key, criteria)
-            if values is None:
-                unresolved.append(key)
-                continue
-            incompatible = False
-            for criterion in criteria:
-                if criterion.order:
-                    continue
-                value, unit = self._field(key, criterion.field)
-                number = measure(value, unit)
-                scale = self.unit_scales.get(number.unit)
-                dimension = scale[0] if scale else "literal:" + number.unit
-                previous = units_seen.setdefault(criterion.field, dimension)
-                incompatible |= previous != dimension
-            if incompatible:
-                incompatible_units = True
-                unresolved.append(key)
-            else:
-                feasible.append((values, key))
+            if units_seen is None:
+                units_seen = [dimension for _, dimension in axes]
+            feasible.append((tuple(number for number, _ in axes), key))
         if incompatible_units:
             unresolved.extend(key for _, key in feasible)
             feasible = []
@@ -506,7 +588,7 @@ class StrategyEngine:
             feasible = [(values, key) for values, key in feasible if not any(all(a <= b for a, b in zip(other, values)) and any(a < b for a, b in zip(other, values)) for other, other_key in feasible if other_key != key)]
         feasible.sort(key=lambda pair: (pair[0], pair[1]))
         best = tuple(key for values, key in feasible if pareto or values == feasible[0][0])
-        return Ranking(tuple(key for _, key in feasible), tuple(rejected), tuple(unresolved), bool(coverage_complete and not unresolved), best)
+        return Ranking(tuple(key for _, key in feasible), tuple(rejected), tuple(unresolved), bool(coverage_complete and not unresolved and not (pareto and pruned)), best, tuple(pruned))
 
     def cost_evidence(self, lines: Iterable[CartLine], *, mandatory_charges: Iterable[Any] = (), final_total: Any = _ABSENT, unit: str = "", complete: bool = True, source_id: str = "") -> CostEvidence:
         """Bind tool-derived charges/quote to current exact lines and revisions.
@@ -527,7 +609,7 @@ class StrategyEngine:
     def _line_scope(lines: Iterable[CartLine]) -> str:
         return _stable(sorted(((line.item, line.identifier, line.sku, line.quantity) for line in lines), key=_stable))
 
-    def candidate_visibility(self, keys: Iterable[CandidateKey], *, item: str = "1", quantity: int = 1, budget: Any = None, unit: str = "", voucher: VoucherRule | None = None, same_seller: bool = False, cost_by_key: Mapping[CandidateKey, CostEvidence] | None = None) -> CatalogVisibility:
+    def candidate_visibility(self, keys: Iterable[CandidateKey], *, item: str = "1", quantity: int = 1, budget: Any = None, unit: str = "", voucher: VoucherRule | None = None, same_seller: bool = False, cost_by_key: Mapping[CandidateKey, CostEvidence] | None = None, constraint_assessments: Mapping[tuple[CandidateKey, str], Assessment] | None = None) -> CatalogVisibility:
         """Preview exact item/SKU/quantity alternatives without observing a cart.
 
         Other requested item scopes are not treated as missing from this local
@@ -540,21 +622,21 @@ class StrategyEngine:
             if isinstance(quantity, bool) or not isinstance(quantity, int) or quantity < 1:
                 result = Assessment("unknown", unknown=("requested quantity is unresolved",))
             else:
-                result = self._assess_cart((CartLine(key[0], key[1], quantity, item),), budget=budget, unit=unit, expected_quantities={item: quantity}, same_seller=same_seller, voucher=voucher, cost_evidence=(cost_by_key or {}).get(key), require_money=True, required_items={item})
+                result = self._assess_cart((CartLine(key[0], key[1], quantity, item),), budget=budget, unit=unit, expected_quantities={item: quantity}, same_seller=same_seller, voucher=voucher, cost_evidence=(cost_by_key or {}).get(key), require_money=True, required_items={item}, constraint_assessments=constraint_assessments)
             assessments[key] = result
             (eligible if result.passed else excluded if result.status == "fail" else pending).append(key)
         return CatalogVisibility(tuple(eligible), tuple(excluded), tuple(pending), assessments, item, quantity, _label(unit), self.requirement_revision)
 
-    def assess_cart(self, lines: Iterable[CartLine], *, budget: Any = None, unit: str = "", expected_quantities: Mapping[str, int] | None = None, same_seller: bool = False, voucher: VoucherRule | None = None, require_stock: bool = True, cost_evidence: CostEvidence | None = None) -> Assessment:
+    def assess_cart(self, lines: Iterable[CartLine], *, budget: Any = None, unit: str = "", expected_quantities: Mapping[str, int] | None = None, same_seller: bool = False, voucher: VoucherRule | None = None, require_stock: bool = True, cost_evidence: CostEvidence | None = None, constraint_assessments: Mapping[tuple[CandidateKey, str], Assessment] | None = None) -> Assessment:
         lines = tuple(lines)
         self.observe_cart(lines)
-        return self.preview_cart(lines, budget=budget, unit=unit, expected_quantities=expected_quantities, same_seller=same_seller, voucher=voucher, require_stock=require_stock, cost_evidence=cost_evidence)
+        return self.preview_cart(lines, budget=budget, unit=unit, expected_quantities=expected_quantities, same_seller=same_seller, voucher=voucher, require_stock=require_stock, cost_evidence=cost_evidence, constraint_assessments=constraint_assessments)
 
-    def preview_cart(self, lines: Iterable[CartLine], *, budget: Any = None, unit: str = "", expected_quantities: Mapping[str, int] | None = None, same_seller: bool = False, voucher: VoucherRule | None = None, require_stock: bool = True, cost_evidence: CostEvidence | None = None) -> Assessment:
+    def preview_cart(self, lines: Iterable[CartLine], *, budget: Any = None, unit: str = "", expected_quantities: Mapping[str, int] | None = None, same_seller: bool = False, voucher: VoucherRule | None = None, require_stock: bool = True, cost_evidence: CostEvidence | None = None, constraint_assessments: Mapping[tuple[CandidateKey, str], Assessment] | None = None) -> Assessment:
         """Assess final invariants without changing approvals, cart or reviews."""
-        return self._assess_cart(tuple(lines), budget=budget, unit=unit, expected_quantities=expected_quantities, same_seller=same_seller, voucher=voucher, require_stock=require_stock, cost_evidence=cost_evidence)
+        return self._assess_cart(tuple(lines), budget=budget, unit=unit, expected_quantities=expected_quantities, same_seller=same_seller, voucher=voucher, require_stock=require_stock, cost_evidence=cost_evidence, constraint_assessments=constraint_assessments)
 
-    def _assess_cart(self, lines: tuple[CartLine, ...], *, budget: Any = None, unit: str = "", expected_quantities: Mapping[str, int] | None = None, same_seller: bool = False, voucher: VoucherRule | None = None, require_stock: bool = True, cost_evidence: CostEvidence | None = None, require_money: bool = False, required_items: set[str] | None = None) -> Assessment:
+    def _assess_cart(self, lines: tuple[CartLine, ...], *, budget: Any = None, unit: str = "", expected_quantities: Mapping[str, int] | None = None, same_seller: bool = False, voucher: VoucherRule | None = None, require_stock: bool = True, cost_evidence: CostEvidence | None = None, require_money: bool = False, required_items: set[str] | None = None, constraint_assessments: Mapping[tuple[CandidateKey, str], Assessment] | None = None) -> Assessment:
         failed, unknown, satisfied = [], [], []
         if not lines:
             return Assessment("unknown", unknown=("cart is empty",))
@@ -574,7 +656,7 @@ class StrategyEngine:
                 failed.append("quantity must be a positive integer")
                 continue
             quantities[line.item] = quantities.get(line.item, 0) + line.quantity
-            result = self.evaluate(line.key, item=line.item)
+            result = self._constraint_assessment(line.key, line.item, constraint_assessments)
             failed.extend(result.failures)
             unknown.extend(result.unknown)
             stock, _ = self._field(line.key, "@stock")
@@ -769,4 +851,4 @@ class StrategyEngine:
         return self._reviews.get(self.review_key(lines)) is True
 
 
-__all__ = ["Assessment", "CandidateKey", "CandidateState", "CartLine", "Constraint", "Criterion", "Decision", "Measure", "POLICIES", "PolicyConfig", "Procedure", "Ranking", "StrategyEngine", "VoucherRule", "measure", "parse_amount"]
+__all__ = ["Assessment", "CandidateKey", "CandidateState", "CartLine", "Constraint", "Criterion", "Decision", "Measure", "ObjectiveEvidence", "POLICIES", "PolicyConfig", "Procedure", "Ranking", "StrategyEngine", "VoucherRule", "measure", "parse_amount"]

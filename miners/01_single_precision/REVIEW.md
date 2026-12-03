@@ -1,4 +1,4 @@
-> **Current review status (2026-12-03):** Wesley reviewed the `b7d8c6c` candidates after the original `5e7da36` audit. The [verified findings and remediation decisions](../../notes/wesley-review-decisions.md) identify remaining defects and qualify earlier completion claims. This review change specifies fixes; it does not implement them. Historical findings and implementation records below are preserved.
+> **Current review status (2026-12-03):** The [Wesley implementation record](../../notes/wesley-remediation.md) documents the rebuilt candidate, regression results and remaining semantic limits. The [verified decisions](../../notes/wesley-review-decisions.md) preserve the findings against `b7d8c6c`. Historical findings and implementation records below are preserved; their source lines, hashes and counts refer to their original snapshots.
 
 # 과거 감사 기록 — reviewed commit `5e7da36`
 

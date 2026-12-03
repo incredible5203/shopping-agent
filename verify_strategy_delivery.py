@@ -230,7 +230,7 @@ def verify() -> dict[str, Any]:
             baseline_sources[version] = {"agent_version_id": version, **item}
         artifacts.append({"family": family, "path": str(path.relative_to(ROOT)), **preflight, "role": entry["role"], "development_baseline_id": development["baseline_id"], "baseline_versions": [base["version"] for base in baselines]})
     require(len({artifact["sha256"] for artifact in artifacts}) == 3, "submission artifacts are byte-identical across families")
-    for name in ("profile_support.py", "strategy_engine.py", "clarification.py", "mining_runtime.py", "prepare_miners.py", "verify_strategy_delivery.py"):
+    for name in ("profile_support.py", "strategy_engine.py", "clarification.py", "decision_support.py", "mining_runtime.py", "prepare_miners.py", "verify_strategy_delivery.py"):
         item = info(ROOT / name)
         inputs[item["path"]] = item["sha256"]
 

@@ -4,11 +4,11 @@ import json
 
 import pytest
 
-from test_mining_runtime import approval, buy, cart_observation, complete_approval, fresh_state, observe, plan, projection, record, requirement, runtime
+from test_mining_runtime import approval, buy, cart_observation, complete_approval, certified_coverage, fresh_state, observe, plan, projection, record, requirement, runtime
 from test_live_candidate_updates import capture_quote, current_state, quote_binding
 
 
-@pytest.mark.parametrize("field", ["requirements", "roles", "work", "drops", "changes", "labels", "clarification_results", "cost_quotes", "procedure_actions"])
+@pytest.mark.parametrize("field", ["requirements", "roles", "drops", "changes", "clarification_results", "cost_quotes", "procedure_actions"])
 def test_invalid_plan_is_atomic_and_does_not_remove_previous_requirements(field):
     state = fresh_state()
     before = copy.deepcopy(state.requirements)
@@ -19,11 +19,12 @@ def test_invalid_plan_is_atomic_and_does_not_remove_previous_requirements(field)
     assert state.engine.requirement_revision == revision
 
 
-def test_late_invalid_work_benefit_does_not_partly_install_a_new_plan():
+def test_bad_advisory_work_does_not_discard_valid_critical_state():
     state = fresh_state()
-    with pytest.raises(ValueError):
-        state.apply({"requirements_complete": True, "work": [{"tool_name": "ReadItem", "args": {"id": "a"}, "benefit": None}]}, 1)
-    assert state.last_plan_step == 0
+    before = copy.deepcopy(state.requirements)
+    state.apply({"requirements_complete": True, "work": [{"tool_name": "ReadItem", "args": {"id": "a"}, "benefit": None}]}, 1)
+    assert state.last_plan_step == 1 and state.requirements == before
+    assert state.work == [] and state.advisory_diagnostics
     assert state.plan["requirements_complete"] is True
 
 
@@ -74,8 +75,12 @@ def test_unrelated_answer_cannot_drop_or_weaken_purchase_procedure():
 def test_explicit_same_field_value_revision_is_allowed_without_staling_store_facts():
     state = fresh_state()
     observe(state, record(attributes={"color": "blue"}))
-    observe(state, {"answer": "Blue instead."}, name="AskShopper", args={"message": "Has the color changed?"}, step=2)
-    state.apply({"requirements_complete": True, "requirements": [requirement(value="blue", source_id="2", quote="Blue")], "changes": [{"source_id": "2", "quote": "Blue"}]}, 2)
+    update = {"item": "1", "field": "color", "op": "eq", "value": "blue", "hard": True, "action": "replace", "intent_quote": "red"}
+    observe(state, {"revision": update}, name="AskShopper", args={"message": "Has the color changed?"}, step=2)
+    authority = {"source_id": "2", "path": ["revision"]}
+    revised = requirement(value="blue", source_id="2", quote="blue")
+    permission = {"id": "requested-color", "source_id": "2", "quote": "blue", "authority": authority}
+    state.apply({"requirements_complete": True, "requirements": [revised], "requirement_updates": [permission], "changes": [{"source_id": "2", "quote": "blue"}]}, 2)
     assert state.requirements["requested-color"]["value"] == "blue"
     assert not state.engine.candidates[("a", "")].stale
     assert buy(state)[0] is True
@@ -83,9 +88,10 @@ def test_explicit_same_field_value_revision_is_allowed_without_staling_store_fac
 
 def test_explicit_named_field_withdrawal_is_distinct_from_an_approval_yes():
     state = fresh_state()
-    observe(state, {"answer": "Remove the color requirement."}, name="AskShopper", args={"message": "Any requirement changes?"}, step=1)
-    permission = {"id": "requested-color", "item": "1", "field": "color", "action": "withdraw", "source_id": "1", "quote": "Remove the color requirement"}
-    state.apply({"requirements_complete": True, "drops": [{"id": "requested-color", "source_id": "1", "quote": "Remove the color requirement"}], "requirement_updates": [permission]}, 1)
+    withdrawal = {"item": "1", "field": "color", "op": "eq", "value": "red", "hard": True, "action": "withdraw", "intent_quote": "red"}
+    observe(state, {"revision": withdrawal}, name="AskShopper", args={"message": "Any requirement changes?"}, step=1)
+    permission = {"id": "requested-color", "source_id": "1", "quote": "withdraw", "authority": {"source_id": "1", "path": ["revision"]}}
+    state.apply({"requirements_complete": True, "drops": [{"id": "requested-color", "source_id": "1", "quote": "withdraw"}], "requirement_updates": [permission]}, 1)
     assert state.requirements == {}
 
 
@@ -149,9 +155,7 @@ def test_independent_candidate_quotes_remain_valid_together():
 
 
 def coverage(state, ids, *, source=5):
-    state.sources[str(source)] = {"role": "environment", "value": {"total": len(ids), "has_more": False}}
-    proof = {"source_id": str(source), "quote": "total", "total_path": ["total"], "has_more_path": ["has_more"], "seen_ids": ids}
-    state.apply({"requirements_complete": True, "coverage_complete": True, "coverage_evidence": proof, "decline_evidence": proof}, source)
+    certified_coverage(state, ids, source=source)
 
 
 @pytest.mark.parametrize("unavailable", ["stock", "budget"])
@@ -203,8 +207,11 @@ def test_cart_tool_mentioning_checkout_is_not_automatically_terminal():
 
 
 def test_initial_unresolved_rule_can_be_resolved_from_original_request():
-    state = fresh_state(money_unit="")
-    state.apply({"requirements_complete": True, "money_unit": "credits", "rule_corrections": [{"field": "money_unit", "source_id": "query", "quote": "credits"}]}, 1)
+    from test_mining_runtime import QUERY, TOOLS
+    query = json.dumps({"request": QUERY, "rules": {"unit": {"field": "money_unit", "value": "credits", "action": "correct"}}})
+    state = runtime.LivePlan(query, copy.deepcopy(TOOLS), "mixed_adaptive")
+    state.apply(plan(money_unit=""), 0)
+    state.apply({"requirements_complete": True, "money_unit": "credits", "rule_corrections": [{"field": "money_unit", "source_id": "query", "quote": "credits", "authority": {"source_id": "query", "path": ["rules", "unit"]}}]}, 1)
     assert state.plan["money_unit"] == "credits"
     assert not state.constraint_diagnostics
 

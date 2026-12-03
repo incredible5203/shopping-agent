@@ -1,9 +1,10 @@
 # Wesley review: verified findings and remediation decisions
 
-Decision date: 2026-12-03. Status: **review complete; remediation specified,
-not implemented by this change**. The three current candidates remain the
-artifacts from `b7d8c6c`. Passing the existing offline suite does not close
-the findings below.
+Decision date: 2026-12-03. Status: **remediation implemented and rebuilt**.
+The [implementation record](wesley-remediation.md) describes the delivered
+behavior, tests, current candidate sizes and remaining semantic limits.
+This document preserves the findings and decisions against `b7d8c6c`;
+its historical evidence and hashes are not current artifact identifiers.
 
 Reconfirmed after Wesley's reply in `fc01a8f`. The
 [reply assessment](wesley-reply-assessment.md) settles C1–C8, including
@@ -32,7 +33,7 @@ Shared fixes belong in `mining_runtime.py`, `strategy_engine.py`,
 `prepare_miners.py`. Preserve all frozen `baselines/v1/agent.py` files and
 the [baseline manifest](../miners/baselines.json).
 
-| Current candidate | UTF-8 bytes | SHA-256 |
+| Reviewed candidate at `b7d8c6c` | UTF-8 bytes | SHA-256 |
 |---|---:|---|
 | single_precision | 172,791 | `5d9dd54e8eec4f53ad5ac4d1aa17379c47a750f83fe368a1c9ea56a98f62b572` |
 | multi_optimizer | 172,790 | `ee97bcbd16d9af21bd04e289210d1c8403feea3d1098185b5ce558d63e06e481` |
@@ -51,7 +52,7 @@ will change on rebuild.
 
 ## Decisions on W1–W16
 
-“Confirmed” means the current code exhibits the reported behavior. It does
+“Confirmed” means the reviewed `b7d8c6c` code exhibits the reported behavior. It does
 not mean every proposed fix or impact statement in the review is accepted.
 
 | ID | Verification and decision | Required change |

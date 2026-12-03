@@ -1,4 +1,4 @@
-> **Historical remediation record:** This document describes the `b7d8c6c` implementation following the original `5e7da36` audit. The [Wesley review decisions](wesley-review-decisions.md) supersede claims that the affected areas are fully resolved. The 344-test result and artifact hashes remain valid for that snapshot; the newly specified fixes are not implemented by the review change.
+> **Historical remediation record:** This document describes the `b7d8c6c` implementation following the original `5e7da36` audit. The 344-test result and artifact hashes remain valid for that snapshot. The [Wesley implementation record](wesley-remediation.md) describes the subsequent fixes and current validation; use its stated semantic limits when assessing completion claims below.
 
 # 세 후보의 리뷰 정정과 코드 보강
 

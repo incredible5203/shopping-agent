@@ -6,9 +6,11 @@ The reply confirms the previous decisions and adds conditions C1–C8.
 This document settles those conditions and updates the
 [implementation decision record](wesley-review-decisions.md).
 
-**Status: specification finalized; production remediation remains open.**
-The current three candidates are still the unchanged `b7d8c6c` artifacts.
-No additional miner family or baseline promotion is required.
+**Status: specification implemented in the rebuilt development candidates.**
+The [implementation and validation record](wesley-remediation.md) documents
+the delivered behavior and remaining semantic limits. Counterexamples below
+describe the reviewed `b7d8c6c` snapshot. No additional miner family or
+baseline promotion was required.
 
 ## Disposition of the eight conditions
 

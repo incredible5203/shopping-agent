@@ -77,6 +77,8 @@ def approval(**changes):
 
 def plan(**changes):
     return {
+        "item_intents": [{"item": str(item), "kind": "item", "generic": True, "source_id": "query", "quote": "item"} for item in changes.get("expected_quantities", {"1": 1})],
+        **({"objective": {"kind": "unit_price" if changes.get("criteria", [{}])[0].get("field") == "@price" else "attributes", "scope": "item", "source_id": "query", "quote": "red"}} if changes.get("criteria") else {}),
         "requirements_complete": True,
         "requirements": [requirement()],
         "expected_quantities": {"1": 1}, "budget": 100,
@@ -123,6 +125,17 @@ def record(**changes):
 
 def buy(state, **changes):
     return state.guard("Finish", {"mode": "buy", "id": "a", "quantity": 1, **changes}, steps_left=12)
+
+
+def certified_coverage(state, ids, *, source=4, item="1"):
+    """An explicit synthetic contract, not arbitrary keyword completeness."""
+    state.tools["FindItems"]["function"]["evidence_contract"] = {"certificate_paths": [["inventory_scope"]]}
+    args = {"query": "complete requested inventory"}
+    observation = {"items": [{"id": key, "title": "Example item"} for key in ids], "total": len(ids), "has_more": False, "inventory_scope": {"kind": state.decision_evidence().intents[item]["kind"], "complete_scope": True, "tool": "FindItems", "args": args}}
+    observe(state, observation, name="FindItems", args=args, step=source)
+    proof = {"item": item, "source_id": str(source), "quote": "total", "total_path": ["total"], "has_more_path": ["has_more"], "seen_ids": ids, "authority": {"source_id": str(source), "path": ["inventory_scope"]}}
+    state.apply({"requirements_complete": True, "coverage_complete": True, "coverage_evidence": proof, "decline_evidence": proof}, source)
+    return proof
 
 
 def projection(source_id):
@@ -209,8 +222,8 @@ def test_same_query_cannot_rewrite_constraint_identity_or_hardness(rewrite):
 
 def test_new_shopper_response_can_explicitly_change_budget():
     state = fresh_state()
-    observe(state, {"value": "You may spend 120 credits."}, name="AskShopper", args={"message": "Can I spend more?"}, step=1)
-    state.apply(plan(budget=120, rule_updates=[{"field": "budget", "source_id": "1", "quote": "120 credits"}]), 1)
+    observe(state, {"revision": {"field": "budget", "value": 120, "action": "replace"}}, name="AskShopper", args={"message": "Can I spend more?"}, step=1)
+    state.apply(plan(budget=120, rule_updates=[{"field": "budget", "source_id": "1", "quote": "120", "authority": {"source_id": "1", "path": ["revision"]}}]), 1)
     assert state.plan["budget"] == 120
     assert not state.constraint_diagnostics
 
@@ -237,8 +250,7 @@ def test_incomplete_or_untyped_coverage_is_not_a_proof(total, more, seen_ids):
 def test_exhausted_observed_catalog_can_support_declining_all_failed_candidates():
     state = fresh_state(coverage_complete=True)
     observe(state, record(attributes={"color": "blue"}))
-    state.sources["2"] = {"role": "environment", "value": {"total": 1, "has_more": False}}
-    state.plan["decline_evidence"] = {"source_id": "2", "quote": "total", "total_path": ["total"], "has_more_path": ["has_more"], "seen_ids": ["a"]}
+    certified_coverage(state, ["a"], source=2)
     assert state.guard("Finish", {"mode": "decline"}, steps_left=12)[0] is True
 
 
@@ -411,8 +423,7 @@ def test_ranking_optimizes_only_hard_feasible_candidates_and_requires_coverage()
     assert buy(state, id="b")[0] is False  # Best objective cannot cancel a hard color failure.
     assert buy(state, id="a")[0] is False  # Feasible, but inferior to the observed red candidate.
     assert buy(state, id="c")[0] is False  # Even the observed optimum needs scope coverage.
-    state.sources["4"] = {"role": "environment", "value": {"total": 3, "has_more": False}}
-    state.plan.update(coverage_complete=True, coverage_evidence={"source_id": "4", "quote": "total", "total_path": ["total"], "has_more_path": ["has_more"], "seen_ids": ["a", "b", "c"]})
+    certified_coverage(state, ["a", "b", "c"], source=4)
     assert buy(state, id="c")[0] is True
 
 
@@ -505,12 +516,13 @@ def test_actor_batch_is_reduced_to_one_action_and_never_runs_after_finish(monkey
     assert proxy.environment_calls[0]["action"]["args"] == {"id": "a"}
 
 
-def test_ambiguous_environment_response_does_not_replay_mutation(monkeypatch):
+def test_ambiguous_environment_response_only_redelivers_the_identical_envelope(monkeypatch):
     compiled = plan(work=[{"kind": "verify", "tool_name": "ReadItem", "args": {"id": "a"}}])
-    proxy = install_proxy(monkeypatch, compiled, [None])
+    proxy = install_proxy(monkeypatch, compiled, [None, None, None])
     with pytest.raises(RuntimeError, match="ambiguous environment result"):
         runtime.run_episode(episode())
-    assert len(proxy.environment_calls) == 1
+    assert len(proxy.environment_calls) == 3
+    assert all(call == proxy.environment_calls[0] for call in proxy.environment_calls)
 
 
 def test_already_finished_episode_makes_no_proxy_or_inference_call(monkeypatch):

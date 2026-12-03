@@ -16,8 +16,9 @@ from typing import Any
 
 from src.agent.proxy_client import ProxyClient
 from profile_support import Product, StoreProfile, ToolCatalog, _schema_errors, _first, _ID_KEYS, _key, _decode
-from strategy_engine import StrategyEngine, Constraint, Criterion, CartLine, Procedure, VoucherRule, Assessment, parse_amount, _stable
+from strategy_engine import StrategyEngine, Constraint, Criterion, CartLine, Procedure, VoucherRule, Assessment, parse_amount, _stable, _label, _ABSENT
 from clarification import ClarificationLedger
+from decision_support import DecisionEvidence
 
 BUILD_FAMILY = "mixed_adaptive"
 FAMILY_SETTINGS = {
@@ -55,6 +56,20 @@ Requirements may carry reference:[observed_product_id,observed_sku],reference_fi
 changes may carry keys:[[actual_id,actual_sku]],fields:[exact_property_or_@price_@stock_@seller]; scope only what the actual environment change establishes. Shopper-only changes revise requirements and approvals, not store facts. Unscoped actual store events remain conservative. clarification_candidates may carry item_label,field_label as verbatim phrases from the query/observations and retry_source_id for one actual unhelpful response; preserve exact internal field identity. Questions about unresolved comparison criteria can be prioritized in multi_optimizer. Exhaustion proofs may carry item to identify a specific requested item."""
 
 
+_PLANNER += """\nCurrent evidence protocol (takes precedence over earlier abbreviated shapes):
+Represent EVERY requested item kind using item_intents:[{item,kind,generic:boolean,qualifiers:object,source_id,quote}]. kind must be a phrase in the actual shopper quote. generic:true is only for a genuinely generic item/product request, never a named kind. Preserve component/use qualifiers. Routing candidate_items is not evidence that a candidate belongs or does not belong to an item. Provisional profile labels steer work and do not establish purchase membership.
+For named kinds, supply membership_evidence:[{id,sku,item,source_id,quote,authority:{source_id,path}}]. The actual authority record must bind kind,field and member_values/nonmember_values; use @title/@category only for their actual observed text. It must preserve qualifiers. Titles containing the requested word do not prove that an accessory is the requested product. Environment certificates are authoritative ONLY at exact paths listed by that actual supplied tool function's evidence_contract.certificate_paths. Never manufacture that extension or a certificate. An actual shopper/contract structured relation can supply authority too. Without proof, request a runtime-authored confirmation using evidence_questions:[{kind:membership,id,sku,item,tool_name,args,message_path}]. The runtime supplies the question. A yes/no response establishes only this exact product-kind relation, not purchase approval. Every question keeps approval/reapproval and finish reserves.
+coverage_evidence/decline_evidence additionally need authority:{source_id,path} into an actual record with {kind,complete_scope:true,tool,args} covering the exact observed call. Seen IDs must be from this result, and earlier pending hits remain relevant. Count/has_more alone or a narrow keyword zero does not establish relevant inventory coverage. To exclude unopened entries use search_exclusions:[{id,sku,item,source_id,quote,path,id_path,sku_path,field,field_path,authority}]; the actual contract must declare kind,authoritative_exclusions:true,fields:[...], and all_variants_excluded:true before a parent-row failure may exclude unopened variants. Missing or stale fields never prove failure. Only hard failure supports decline; inability to beat an incumbent does not.
+An optional unit-price suffix certificate must actually guarantee authoritative_price_bounds:true,all_variants_bound:true,order:{field:@price,direction:min,unit,quantity},valid_through_step and complete scope. Supply rows_path,row_id_path,row_sku_path,row_price_path on the coverage proof. These are actual response paths, never planner-generated prices, validity windows, order semantics or discounts. Such bounds do not prove final-total or joint-basket optimality. A hard exclusion using field:@payable_total needs an actual payable lower bound at field_path and explicit payable_lower_bounds:true,discounts_included:true,basket_coupling_included:true,quantity,unit in that authority record. It excludes only when the bound strictly exceeds the actual comparable budget. Ordinary numeric exclusions use only actually declared field_units.
+objective:{kind:attributes|unit_price|payable_total,scope:item|basket,source_id,quote} explicitly states the actual request. Do not equate unit price with payable total. A global cheapest-basket request uses payable_total/basket. Joint search is bounded; unsupported or unfinished objectives remain unresolved. Never omit an objective to force a finish.
+Binding corrections use binding_corrections:[{id,field,authority:{source_id,path}}] and retain original source/quote, item/component, operator, value, unit, hardness and references. The actual shopper/contract authority record must contain that full unchanged decision tuple with the new field plus action:bind,intent_quote:original quote. Matching values or tokens do not prove field identity. Alternatively propose binding_questions:[{id,field,tool_name,args,message_path}], whose runtime-authored question can establish a fresh confirmation_source_id for the correction. One successful automatic rebind per stable intent revision is allowed. Unobserved field binding stays unknown; numeric thresholds, excluded values and every one_of alternative need not occur in inventory.
+Changes in requirement value/withdrawal outside an actual single-field question need requirement_updates authority pointing into the SAME actual fresh shopper source. That record must carry action:replace|withdraw,intent_quote and the full new decision tuple. A single-field clarification's exact scalar answer can replace its own value only. If a response contains an additional ambiguous revision, add pending_revisions:[{id,source_id,quote}] for each possible affected requirement; apply independent supported answers separately. Pending changes survive omission. Negation or mere mention is not a revision. Approval replies cannot authorize unrelated changes.
+Protected request rules (budget, money_unit, expected_quantities, same_seller, criteria, pareto, questions_limit, voucher) use rule_updates:[{field,source_id,quote,authority:{source_id,path}}]. That SAME actual fresh shopper source must contain {field,value,action:replace} with the canonical intended value. rule_corrections use the same shape but an actual original query/contract source containing action:correct; correction cannot roll back a later shopper replacement. A coinciding quoted number cannot authorize a rule change. unresolved.request_rules and other persistent pending state must be resolved from actual evidence; an omitted patch does not clear them.
+Literal interpretation cannot be selected by a planner flag or inventory equality. A requirement authority may point to an actual complete decision record declaring matching:exact and the appropriate normalization:label|identity. For a scoped semantic relation use value_resolutions:[{id,actual_value,expected_value,authority:{source_id,path}}]; the actual shopper/contract record must include the complete same decision tuple and actual_value,expected_value,relation:equal|different. These bind only that actual pair. Existing @price/@stock/@seller facts, stock, quantities, budget, freshness and process gates remain mandatory. Unknown semantic overlap stays pending; do not broaden one_of from inventory prevalence.
+Arbitrary opening remains environment evidence. A genuine material authority issue can be recorded as opening_claims:[{id,source_id:opening,quote,status:pending}]. Generic store/product imperatives are not shopper instructions and must not be flagged merely to block finishing. Resolve genuine claims with evidence_questions:[{kind:opening,claim_id,tool_name,args,message_path}]. Runtime confirmation creates a separately sourced confirmed_opening:<id> shopper statement; the original observation is preserved. No budget means a dependent outcome stays unresolved. Explicit policy.opening_contract shopper paths are supplied authority, never invented by the planner.
+"""
+
+
 def _path(value: Any, parts: Any) -> Any:
     if parts is None:
         return None
@@ -69,6 +84,14 @@ def _path(value: Any, parts: Any) -> Any:
 def _model() -> str:
     provider = getenv("INFERENCE_PROVIDER", "chutes")
     return getenv("SANDBOX_MODEL") or ("deepseek/deepseek-v3.2" if provider == "openrouter" else "deepseek-ai/DeepSeek-V3.2-TEE")
+
+
+class PlanValidationError(ValueError):
+    """A bounded, field-specific repair diagnostic without partial plan commits."""
+
+    def __init__(self, path: str, reason: str, expected: str = ""):
+        self.path, self.reason, self.expected = path, reason, expected
+        super().__init__(path + ": " + reason + ("; expected " + expected if expected else ""))
 
 
 class LivePlan:
@@ -117,6 +140,20 @@ class LivePlan:
         self.approval_snapshots: dict[str, str] = {}
         self.cart_dirty = False
         self.requirement_floor = 0
+        self.advisory_diagnostics: list[str] = []
+        self.pending_revisions: dict[str, dict[str, Any]] = {}
+        self.pending_change_sources: dict[str, dict[str, Any]] = {}
+        self.unbound_requirements: set[str] = set()
+        self.intent_records: dict[str, dict[str, Any]] = {}
+        self.binding_history: list[dict[str, Any]] = []
+        self.binding_successes: set[tuple[str, str]] = set()
+        self.binding_question_actions: dict[str, dict[str, Any]] = {}
+        self.value_resolutions: dict[str, dict[str, Any]] = {}
+        self.request_compiled = False
+        self.revision_steps: dict[str, int] = {}
+        self.pending_rule_revisions: dict[str, dict[str, Any]] = {}
+        self.protected_rule_steps: dict[str, int] = {}
+        self.protected_rule_evidence: dict[str, dict[str, Any]] = {}
 
     def grounded(self, entry: dict[str, Any], *, shopper_only: bool = True) -> bool:
         source = self.sources.get(str(entry.get("source_id")))
@@ -135,11 +172,14 @@ class LivePlan:
         best = max(len(r.get("when_args", {})) for r in matches)
         selected = [r for r in matches if len(r.get("when_args", {})) == best]
         result = dict(selected[0]) if len({r.get("role") for r in selected}) == 1 else {"role": "unknown"}
-        if self.question_actions.get(_stable((name, args))) and result.get("role") == "message":
+        if (self.question_actions.get(_stable((name, args))) or hasattr(self, "_decision_evidence") and self._decision_evidence.question_actions.get(_stable((name, args)))) and result.get("role") == "message":
             # A preference question cannot complete an approval just because
             # the world uses the same shopper-message tool for both.
             result.pop("procedure_id", None)
         identifier = result.get("procedure_id")
+        if _stable((name, args)) in self.binding_question_actions:
+            result.pop("procedure_id", None)
+            identifier = None
         binding = self.procedure_actions.get(str(identifier))
         if identifier and (binding is None or binding[0] != _stable((name, args)) or binding[1] < self.approval_floor):
             result.pop("procedure_id", None)
@@ -147,13 +187,100 @@ class LivePlan:
 
     def apply(self, patch: dict[str, Any], step: int) -> None:
         """Validate and stage a patch; malformed model output cannot partly commit."""
-        self.validate_patch(patch)
+        patch, advisory = self.clean_advisory(patch)
+        try:
+            self.validate_patch(patch)
+        except (ValueError, TypeError, KeyError):
+            self.quarantine_invalid_changes(patch, step)
+            raise
         staged = deepcopy(self, {id(self.sources): self.sources, id(self.tools): self.tools, id(self.catalog): self.catalog})
-        staged._apply(patch, step)
+        staged.advisory_diagnostics = advisory
+        try:
+            staged._apply(patch, step)
+        except (ValueError, TypeError, KeyError):
+            self.quarantine_invalid_changes(patch, step)
+            raise
         self.__dict__.update(staged.__dict__)
+
+    def clean_advisory(self, patch: Any) -> tuple[Any, list[str]]:
+        if not isinstance(patch, dict):
+            return patch, []
+        patch, warnings = dict(patch), []
+        for key in ("work", "labels"):
+            if key not in patch:
+                continue
+            rows, clean = patch[key], []
+            if not isinstance(rows, list):
+                warnings.append(key + ": discarded advisory value; expected array of objects")
+                patch[key] = []
+                continue
+            for index, row in enumerate(rows):
+                valid = isinstance(row, dict)
+                if valid and key == "work":
+                    benefit = row.get("benefit", 0)
+                    valid = isinstance(row.get("tool_name"), str) and not isinstance(benefit, bool) and isinstance(benefit, (int, float)) and (not isinstance(benefit, float) or math.isfinite(benefit)) and isinstance(row.get("args", {}), dict) and isinstance(row.get("required", False), bool)
+                elif valid:
+                    fields = row.get("evidence_fields", [])
+                    valid = isinstance(row.get("label"), str) and isinstance(fields, list) and all(isinstance(field, str) and field for field in fields)
+                if valid:
+                    valid = all(not name.endswith("_path") or value is None or isinstance(value, list) and all(not isinstance(part, bool) and isinstance(part, (str, int)) for part in value) for name, value in row.items())
+                if valid:
+                    clean.append(row)
+                else:
+                    warnings.append(f"{key}[{index}]: discarded malformed advisory record")
+            patch[key] = clean
+        return patch, warnings[:20]
 
     @staticmethod
     def validate_patch(patch: Any) -> None:
+        def fail(path, reason, expected):
+            raise PlanValidationError(path, reason, expected)
+        if not isinstance(patch, dict):
+            fail("$", "invalid plan", "JSON object")
+        for key in ("binding_corrections", "binding_questions", "pending_revisions", "value_resolutions"):
+            if key in patch and (not isinstance(patch[key], list) or any(not isinstance(row, dict) for row in patch[key])):
+                fail(key, "invalid record collection", "array of objects")
+        for key in ("requirements", "requirement_updates", "procedure_updates", "rule_updates", "rule_corrections", "binding_corrections", "value_resolutions"):
+            for index, row in enumerate(patch.get(key, []) if isinstance(patch.get(key, []), list) else []):
+                if isinstance(row, dict) and "authority" in row:
+                    authority = row["authority"]
+                    if not isinstance(authority, dict) or not isinstance(authority.get("path"), list) or any(isinstance(part, bool) or not isinstance(part, (str, int)) for part in authority["path"]):
+                        fail(f"{key}[{index}].authority.path", "invalid authority reference", "source_id and an array path into actual shopper/contract data")
+        for key in ("roles", "procedure_actions", "clarification_candidates", "binding_questions"):
+            for index, row in enumerate(patch.get(key, []) if isinstance(patch.get(key, []), list) else []):
+                if not isinstance(row, dict):
+                    continue
+                tool_key = "tool" if key == "roles" else "tool_name"
+                if not isinstance(row.get(tool_key), str):
+                    fail(f"{key}[{index}].{tool_key}", "invalid tool binding", "actual tool name string")
+                if key != "roles" and not isinstance(row.get("args"), dict):
+                    fail(f"{key}[{index}].args", "invalid action arguments", "object")
+        for index, row in enumerate(patch.get("procedures", []) if isinstance(patch.get("procedures", []), list) else []):
+            if isinstance(row, dict) and (not isinstance(row.get("depends_on", []), list) or any(not isinstance(value, str) or not value for value in row.get("depends_on", []))):
+                fail(f"procedures[{index}].depends_on", "invalid procedure dependencies", "array of nonempty procedure identifiers")
+        for index, row in enumerate(patch.get("changes", []) if isinstance(patch.get("changes", []), list) else []):
+            if not isinstance(row, dict):
+                continue
+            if "fields" in row and (not isinstance(row["fields"], list) or any(not isinstance(field, str) or not field.strip() for field in row["fields"])):
+                fail(f"changes[{index}].fields", "invalid change scope", "array of nonempty exact field names")
+            if "keys" in row and (not isinstance(row["keys"], list) or not row["keys"] or any(not isinstance(key, list) or len(key) != 2 or not isinstance(key[0], str) or not key[0] or not isinstance(key[1], str) for key in row["keys"])):
+                fail(f"changes[{index}].keys", "invalid listing scope", "nonempty array of [product_id, sku] string pairs")
+        # Validate each critical field independently to preserve its repair path.
+        for key, value in patch.items():
+            if key in {"requirements", "procedures", "criteria"} and isinstance(value, list):
+                for index, row in enumerate(value):
+                    try:
+                        LivePlan._validate_legacy_patch({key: [row]})
+                    except (ValueError, TypeError, KeyError) as error:
+                        suffix = ".op" if key == "requirements" and isinstance(row, dict) and row.get("op", "eq") not in {"eq", "ne", "lt", "le", "gt", "ge", "one_of"} else ".direction" if key == "criteria" and isinstance(row, dict) and row.get("direction", "min") not in {"min", "max"} else ""
+                        fail(f"{key}[{index}]" + suffix, str(error)[:160], "a typed " + key + " record")
+            try:
+                LivePlan._validate_legacy_patch({key: value})
+            except (ValueError, TypeError, KeyError, OverflowError) as error:
+                fail(key, str(error)[:160], "a typed " + key + " value")
+
+    @staticmethod
+    def _validate_legacy_patch(patch: Any) -> None:
         if not isinstance(patch, dict):
             raise ValueError("a structured plan must be an object")
         lists = ("requirements", "drops", "procedures", "procedure_drops", "procedure_updates", "roles", "work", "changes", "labels", "completed_procedures", "procedure_actions", "cost_quotes", "clarification_candidates", "clarification_results", "rule_updates", "rule_corrections", "requirement_updates", "unit_relations")
@@ -206,29 +333,213 @@ class LivePlan:
                 raise ValueError("procedure declarations need typed flags and dependencies")
             Procedure(str(row.get("identifier", "")), tuple(row.get("depends_on", [])), row.get("steps", 1), row.get("questions", 0), row.get("required", True), row.get("terminal", False), row.get("repeat_on_change", False), str(row.get("applies_to", "both")))
 
+    @staticmethod
+    def canonical_value(value: Any) -> Any:
+        if isinstance(value, bool) or value is None:
+            return value
+        if isinstance(value, (int, float)):
+            number = parse_amount(value)
+            return ("number", str(number.amount.normalize())) if number else ("invalid-number", str(value))
+        if isinstance(value, dict):
+            return tuple(sorted((str(key), LivePlan.canonical_value(part)) for key, part in value.items()))
+        if isinstance(value, (list, tuple)):
+            return tuple(LivePlan.canonical_value(part) for part in value)
+        if isinstance(value, (set, frozenset)):
+            return tuple(sorted((LivePlan.canonical_value(part) for part in value), key=str))
+        return value
+
+    @staticmethod
+    def requirement_decision(row: dict[str, Any], *, field: bool = True) -> tuple:
+        values = (row.get("field", "") if field else "", str(row.get("item", "1")), row.get("op", "eq"), LivePlan.canonical_value(row.get("value")), _label(row.get("unit", "")), row.get("hard", True), LivePlan.canonical_value(row.get("reference")), row.get("reference_field", ""))
+        return values
+
+    @staticmethod
+    def procedure_decision(row: dict[str, Any]) -> tuple:
+        return (str(row.get("identifier", "")), tuple(row.get("depends_on", [])), row.get("steps", 1), row.get("questions", 0), row.get("required", True), row.get("terminal", False), row.get("repeat_on_change", False), row.get("applies_to", "both"))
+
+    @staticmethod
+    def canonical_rule(key: str, value: Any) -> Any:
+        if key == "money_unit":
+            return _label(value)
+        if key == "criteria":
+            return tuple((row["field"], row.get("direction", "min"), LivePlan.canonical_value(row.get("order", []))) for row in value)
+        if key == "voucher" and isinstance(value, dict):
+            row = dict(value)
+            if row.get("eligible_keys") is not None:
+                row["eligible_keys"] = frozenset(tuple(key) for key in row["eligible_keys"])
+            return LivePlan.canonical_value(VoucherRule(**row).__dict__)
+        return LivePlan.canonical_value(value)
+
+    def quarantine_invalid_changes(self, patch: Any, step: int) -> None:
+        """Latch actual unresolved events, independently of rejected plan content."""
+        if not isinstance(patch, dict) or not isinstance(patch.get("changes"), list):
+            return
+        for change in patch["changes"]:
+            if not isinstance(change, dict) or not self.grounded(change, shopper_only=False):
+                continue
+            source_id = str(change.get("source_id", ""))
+            source = self.sources.get(source_id, {})
+            if source_id in self.used_change_sources or source_id == "query" or source.get("role") != "environment":
+                continue
+            keys = change.get("keys")
+            known = [tuple(key) for key in keys if isinstance(key, list) and len(key) == 2 and all(isinstance(part, str) for part in key)] if isinstance(keys, list) else []
+            scoped = known if known and len(known) == len(keys) and all(key in self.engine.candidates for key in known) else None
+            self.pending_change_sources[source_id] = {"source_id": source_id, "quote": change["quote"], "keys": scoped}
+            floor = int(source_id) if source_id.isdigit() else step
+            self.engine.note_event(scoped)
+            if scoped is None:
+                self.event_floor = max(self.event_floor, floor)
+            else:
+                for identifier, sku in scoped:
+                    self.fact_floors[(identifier, sku, "*")] = max(self.fact_floors.get((identifier, sku, "*"), -1), floor)
+                    for output in ("price", "in_stock"):
+                        self.offer_floors[(identifier, sku, output)] = max(self.offer_floors.get((identifier, sku, output), -1), floor)
+            self.approval_floor = max(self.approval_floor, step)
+            self.process_dirty = True
+            self.engine.set_requirements(self.engine.requirements, complete=False)
+
+    def authority_record(self, entry: dict[str, Any]) -> dict[str, Any] | None:
+        authority = entry.get("authority")
+        if not isinstance(authority, dict) or not isinstance(authority.get("path"), list):
+            return None
+        path = authority["path"]
+        if any(isinstance(part, bool) or not isinstance(part, (str, int)) for part in path):
+            return None
+        source = self.sources.get(str(authority.get("source_id")), {})
+        if source.get("role") not in {"shopper", "contract"}:
+            return None
+        record = _path(_decode(source.get("value")), path)
+        return record if isinstance(record, dict) else None
+
+    def authority_matches(self, entry: dict[str, Any], target: dict[str, Any], action: str, previous: dict[str, Any] | None = None) -> bool:
+        record = self.authority_record(entry)
+        intent = self.intent_records.get(str((previous or target).get("id")), previous or target)
+        return bool(record and record.get("action") == action and record.get("intent_quote") == intent.get("quote") and self.requirement_decision(record) == self.requirement_decision(target))
+
+    def exact_answer(self, source_id: str, entry: dict[str, Any], expected: Any) -> bool:
+        source = self.sources.get(source_id, {})
+        value = _decode(source.get("value"))
+        path = entry.get("value_path")
+        if path is not None:
+            value = _path(value, path)
+        elif isinstance(value, dict) and set(value) == {"value"}:
+            value = value["value"]
+        return self.canonical_value(value) == self.canonical_value(expected)
+
+    def field_is_observed(self, requirement: dict[str, Any]) -> bool:
+        item, field = str(requirement.get("item", "1")), requirement.get("field")
+        for key, candidate in self.engine.candidates.items():
+            product = self.profile.products.get(key[0])
+            if product is None or not product.opened or product.stale or self.decision_evidence().member(self, key, item) == "nonmember":
+                continue
+            if field in candidate.attributes or field in {"@price", "@stock", "@seller"}:
+                return True
+        return False
+
+    def refresh_requirement_state(self) -> None:
+        self.unbound_requirements = {identifier for identifier, row in self.requirements.items() if not self.field_is_observed(row)}
+        complete = self.request_compiled and not (self.constraint_diagnostics or self.pending_revisions or self.pending_rule_revisions or self.pending_change_sources or self.unbound_requirements)
+        self.engine.set_requirements(self.engine.requirements, complete=bool(complete))
+
+    def rule_permission(self, entry: dict[str, Any], key: str, value: Any, action: str) -> bool:
+        source_id = str(entry.get("source_id", ""))
+        source = self.sources.get(source_id, {})
+        record = self.authority_record(entry)
+        if entry.get("field") != key or str(entry.get("authority", {}).get("source_id")) != source_id or not self.grounded(entry, shopper_only=False) or not record or record.get("field") != key or record.get("action") != action or "value" not in record:
+            return False
+        try:
+            if self.canonical_rule(key, record["value"]) != self.canonical_rule(key, value):
+                return False
+        except (ValueError, TypeError, KeyError):
+            return False
+        if action == "replace":
+            return source.get("role") == "shopper" and source_id.isdigit() and int(source_id) > self.protected_rule_steps.get(key, -1)
+        return action == "correct" and self.protected_rule_steps.get(key, -1) < 0 and (source_id == "query" or source.get("role") == "contract")
+
+    def latch_revision(self, identifier: str, entry: dict[str, Any]) -> None:
+        source_id = str(entry.get("source_id", ""))
+        previous = self.pending_revisions.get(identifier, {})
+        old_source = str(previous.get("source_id", ""))
+        if source_id.isdigit() and int(source_id) > self.revision_steps.get(identifier, -1) and (not old_source.isdigit() or int(source_id) >= int(old_source)):
+            self.pending_revisions[identifier] = deepcopy(entry)
+
+    def literal_authority(self, requirement: dict[str, Any], actual_value: Any = None) -> str | None:
+        record = self.authority_record(requirement)
+        if record and record.get("matching") == "exact" and self.requirement_decision(record) == self.requirement_decision(requirement):
+            return str(requirement["authority"]["source_id"])
+        return None
+
+    def interpretation_decision(self, row: dict[str, Any]) -> tuple:
+        record = self.authority_record(row)
+        mode = ("exact", record.get("normalization", "label")) if record and record.get("matching") == "exact" and self.requirement_decision(record) == self.requirement_decision(row) else None
+        return self.requirement_decision(row), mode
+
+    def compare_requirement(self, row: dict[str, Any], actual: Any, actual_unit: str = "") -> bool | None:
+        expected, expected_unit = row.get("value"), row.get("unit", "")
+        reference = row.get("reference")
+        if reference is not None:
+            expected, expected_unit = self.engine._field(tuple(map(str, reference)), row.get("reference_field") or row["field"])
+        op = row.get("op", "eq")
+        values = expected if op == "one_of" and isinstance(expected, (list, tuple)) else [expected]
+        results = []
+        for value in values:
+            result = None if actual is _ABSENT or value is _ABSENT else self.engine._compare(actual, value, "eq" if op == "one_of" else op, actual_unit, expected_unit)
+            resolution = self.value_resolutions.get(_stable((str(row.get("id", "")), actual, value)))
+            resolved = bool(resolution and resolution.get("decision") == self.requirement_decision(row) and resolution.get("relation") in {"equal", "different"})
+            if resolved and op in {"eq", "ne", "one_of"}:
+                result = (resolution["relation"] == "different") if op == "ne" else (resolution["relation"] == "equal")
+            record = self.authority_record(row)
+            literal = self.literal_authority(row, actual)
+            if literal and isinstance(actual, str) and isinstance(value, str) and op in {"eq", "ne", "one_of"}:
+                normalization = record.get("normalization", "label") if record else "label"
+                if normalization == "identity":
+                    result = actual != value if op == "ne" else actual == value
+                elif normalization != "label":
+                    result = None
+            if not resolved and not literal and isinstance(actual, str) and isinstance(value, str) and _label(actual) != _label(value) and op in {"eq", "ne", "one_of"}:
+                left, right = set(_label(actual).split()), set(_label(value).split())
+                if left and right and (left < right or right < left):
+                    result = None
+            results.append(result)
+        return True if op == "one_of" and True in results else None if op == "one_of" and None in results else False if op == "one_of" else results[0]
+
+    def semantic_assessment(self, key: tuple[str, str], item: str, base: Assessment) -> Assessment:
+        """Preserve literal engine comparisons; unresolved overlap cannot exclude."""
+        if not self.engine.requirements_known:
+            return base
+        fields = {row["field"] for row in self.requirements.values() if str(row.get("item", "1")) == str(item) and row.get("hard", True) is True}
+        failed = [field for field in base.failures if field not in fields]
+        unknown = [field for field in base.unknown if field not in fields]
+        satisfied = [field for field in base.satisfied if field not in fields]
+        if base.status == "unknown" and not base.unknown:
+            unknown.append("independent purchase evidence is unresolved")
+        for row in self.requirements.values():
+            if str(row.get("item", "1")) != str(item) or row.get("hard", True) is not True:
+                continue
+            actual, actual_unit = self.engine._field(key, row["field"])
+            result = self.compare_requirement(row, actual, actual_unit)
+            (satisfied if result is True else failed if result is False else unknown).append(row["field"])
+        return Assessment("fail" if failed else "unknown" if unknown else "pass", tuple(failed), tuple(unknown), tuple(satisfied))
+
     def revision_allowed(self, previous: dict[str, Any], newer: dict[str, Any], patch: dict[str, Any], *, withdrawing: bool = False) -> bool:
+        if withdrawing:
+            newer = {**previous, **newer}
         source_id = str(newer.get("source_id", ""))
         if source_id == "query" or not self.grounded(newer):
             return False
-        field, item = previous.get("field"), str(previous.get("item", "1"))
-        scoped = any(q.item == item and q.field == field and self.question_attempt_sources.get(q.identifier) == source_id for q in self.clarifications.questions.values())
-        source = self.sources.get(source_id, {})
-        # A question about another field (or an approval) is not a revision of
-        # this field. Unscoped edits need an explicit, field-naming permission.
-        permission = next((p for p in patch.get("requirement_updates", []) if str(p.get("id")) == str(previous.get("id")) and p.get("field") == field and str(p.get("item", "1")) == item and str(p.get("source_id")) == source_id and self.grounded(p) and p.get("action") == ("withdraw" if withdrawing else "replace") and str(field).casefold() in p["quote"].casefold()), None)
-        if any(previous.get(key, "eq" if key == "op" else "") != newer.get(key, "eq" if key == "op" else "") for key in ("op", "unit")) and permission is None:
+        if not source_id.isdigit() or int(source_id) <= self.revision_steps.get(str(previous.get("id", "")), -1):
             return False
-        question_text = _stable(source.get("args", {})).casefold()
-        field_question = source.get("kind") == "message" and str(field).casefold() in question_text and source_id not in self.procedure_attempts.values()
-        if withdrawing or newer.get("hard", True) is not True:
-            return permission is not None
+        field, item = previous.get("field"), str(previous.get("item", "1"))
         if (newer.get("field"), str(newer.get("item", "1"))) != (field, item):
             return False
-        value = newer.get("value")
-        values = value if isinstance(value, list) else [value]
-        text = _stable(source.get("value", "")).casefold()
-        supported = values and all(isinstance(v, (str, int, float, bool)) and str(v).casefold() in text for v in values)
-        return bool(supported and (scoped or field_question or permission))
+        action = "withdraw" if withdrawing else "replace"
+        permission = next((entry for entry in patch.get("requirement_updates", []) if str(entry.get("id")) == str(previous.get("id")) and str(entry.get("source_id")) == source_id and str(entry.get("authority", {}).get("source_id")) == source_id and self.grounded(entry) and self.authority_matches(entry, previous if withdrawing else newer, action, previous)), None)
+        if permission is not None:
+            return True
+        if withdrawing or newer.get("hard", True) is not True or any(previous.get(key, "eq" if key == "op" else "" if key in {"unit", "reference_field"} else None) != newer.get(key, "eq" if key == "op" else "" if key in {"unit", "reference_field"} else None) for key in ("op", "unit", "reference", "reference_field")):
+            return False
+        scoped = any(q.item == item and q.field == field and self.question_attempt_sources.get(q.identifier) == source_id for q in self.clarifications.questions.values())
+        return bool(scoped and source_id not in self.procedure_attempts.values() and self.exact_answer(source_id, newer, newer.get("value")))
 
     def cart_fingerprint(self, lines: list[CartLine]) -> str:
         quote = self.cost_quotes.get(self.engine._line_scope(lines))
@@ -239,7 +550,11 @@ class LivePlan:
         identifier = str(previous.get("identifier", ""))
         if source_id == "query" or not self.grounded(update):
             return False
-        return any(str(p.get("id")) == identifier and str(p.get("source_id")) == source_id and p.get("action") == ("withdraw" if withdrawing else "replace") and self.grounded(p) and identifier.casefold() in p["quote"].casefold() for p in patch.get("procedure_updates", []))
+        for permission in patch.get("procedure_updates", []):
+            record = self.authority_record(permission)
+            if str(permission.get("id")) == identifier and str(permission.get("source_id")) == source_id and str(permission.get("authority", {}).get("source_id")) == source_id and self.grounded(permission) and record and record.get("action") == ("withdraw" if withdrawing else "replace") and self.procedure_decision(record) == self.procedure_decision(previous if withdrawing else update):
+                return True
+        return False
 
     def _apply(self, patch: dict[str, Any], step: int) -> None:
         if not isinstance(patch, dict):
@@ -247,6 +562,36 @@ class LivePlan:
         self.current_step = step
         old_requirements = dict(self.requirements)
         self.constraint_diagnostics = []
+        if "requirements_complete" in patch:
+            self.request_compiled = patch["requirements_complete"] is True
+        for pending in patch.get("pending_revisions", []):
+            identifier, source_id = str(pending.get("id", "")), str(pending.get("source_id", ""))
+            if identifier and source_id != "query" and self.grounded(pending):
+                self.latch_revision(identifier, pending)
+        for correction in patch.get("binding_corrections", []):
+            identifier = str(correction.get("id", ""))
+            previous = self.requirements.get(identifier)
+            if previous is None or not isinstance(correction.get("field"), str):
+                self.constraint_diagnostics.append("binding correction needs a known intent and observed field")
+                continue
+            newer = {**previous, "field": correction["field"]}
+            if newer["field"] == previous["field"]:
+                continue
+            intent_key = (identifier, _stable(self.requirement_decision(previous, field=False)))
+            source_id = str(correction.get("confirmation_source_id", ""))
+            source = self.sources.get(source_id, {})
+            question = self.binding_question_actions.get(_stable((source.get("tool"), source.get("args"))))
+            confirmation = _path(_decode(source.get("value")), correction.get("value_path")) if correction.get("value_path") is not None else _decode(source.get("value"))
+            if isinstance(confirmation, dict) and set(confirmation) == {"value"}:
+                confirmation = confirmation["value"]
+            affirmative = confirmation is True or isinstance(confirmation, str) and confirmation.strip().casefold() == "yes"
+            confirmed = bool(question and source_id.isdigit() and int(source_id) > question.get("registered_step", step) and question.get("id") == identifier and question.get("field") == newer["field"] and question.get("before") == self.requirement_decision(previous) and source.get("role") == "shopper" and source_id not in self.procedure_attempts.values() and affirmative)
+            if intent_key in self.binding_successes or not self.field_is_observed(newer) or not (self.authority_matches(correction, newer, "bind", previous) or confirmed):
+                self.constraint_diagnostics.append("binding correction lacks current field-identity authority")
+                continue
+            self.binding_successes.add(intent_key)
+            self.binding_history.append({"id": identifier, "before": previous["field"], "after": newer["field"], "authority": deepcopy(correction.get("authority")), "confirmation_source_id": source_id})
+            self.requirements[identifier] = newer
         nonrequirements = set()
         for answer in patch.get("clarification_results", []):
             identifier, source_id = str(answer.get("id", "")), str(answer.get("source_id", ""))
@@ -259,8 +604,10 @@ class LivePlan:
                 previous = self.requirements.get(str(drop.get("id")))
                 if previous and self.revision_allowed(previous, drop, patch, withdrawing=True):
                     self.requirements.pop(str(drop.get("id")), None)
+                    self.pending_revisions.pop(str(drop.get("id")), None)
                 elif previous:
                     self.constraint_diagnostics.append("withdrawal needs explicit field-scoped evidence")
+                    self.latch_revision(str(drop.get("id")), drop)
         for requirement in patch.get("requirements", []):
             identifier = str(requirement.get("id") or "")
             if not identifier or not self.grounded(requirement):
@@ -274,10 +621,22 @@ class LivePlan:
             if not isinstance(requirement.get("hard", True), bool):
                 self.constraint_diagnostics.append("requirement hard flag must be boolean")
                 continue
-            if previous and any(previous.get(k, True if k == "hard" else None) != requirement.get(k, True if k == "hard" else None) for k in ("field", "hard", "value", "op", "unit", "item")):
+            if previous and self.requirement_decision(previous) != self.requirement_decision(requirement):
                 if not self.revision_allowed(previous, requirement, patch, withdrawing=previous.get("hard", True) is True and requirement.get("hard", True) is False):
                     self.constraint_diagnostics.append("requirement revision lacks evidence for its original field")
+                    if str(requirement.get("source_id")) != "query":
+                        self.latch_revision(identifier, requirement)
                     continue
+            pending = self.pending_revisions.get(identifier)
+            if pending and self.revision_allowed(previous or requirement, requirement, patch):
+                pending_source, new_source = str(pending.get("source_id", "")), str(requirement.get("source_id", ""))
+                if new_source.isdigit() and (not pending_source.isdigit() or int(new_source) >= int(pending_source)):
+                    self.pending_revisions.pop(identifier, None)
+            if previous is None or self.requirement_decision(previous) != self.requirement_decision(requirement):
+                source_id = str(requirement.get("source_id", ""))
+                if source_id.isdigit():
+                    self.revision_steps[identifier] = int(source_id)
+            self.intent_records.setdefault(identifier, deepcopy(requirement))
             self.requirements[identifier] = requirement
         constraints = []
         for identifier, requirement in self.requirements.items():
@@ -289,9 +648,11 @@ class LivePlan:
                 constraints.append(Constraint(field=str(requirement["field"]), value=requirement.get("value"), op=str(requirement.get("op", "eq")), item=str(requirement.get("item", "1")), unit=str(requirement.get("unit", "")), reference=bound_reference, reference_field=str(requirement.get("reference_field", "")), hard=requirement.get("hard", True)))
             except (KeyError, TypeError, ValueError):
                 self.constraint_diagnostics.append("invalid requirement: " + identifier)
-        complete = patch.get("requirements_complete") is True and not self.constraint_diagnostics
+        complete = self.request_compiled and not (self.constraint_diagnostics or self.pending_revisions or self.pending_rule_revisions or self.pending_change_sources) and all(self.field_is_observed(row) for row in self.requirements.values())
         self.engine.set_requirements(constraints, complete=complete)
-        if old_requirements != self.requirements:
+        if {key: self.interpretation_decision(row) for key, row in old_requirements.items()} != {key: self.interpretation_decision(row) for key, row in self.requirements.items()}:
+            if {key: self.requirement_decision(row) for key, row in old_requirements.items()} == {key: self.requirement_decision(row) for key, row in self.requirements.items()}:
+                self.engine.note_event(keys=[], requirements_changed=True)
             self.process_dirty = True
             self.approval_floor = max(self.approval_floor, step)
             self.requirement_floor = max(self.requirement_floor, step)
@@ -323,7 +684,7 @@ class LivePlan:
             for entry in self.procedure_specs.values():
                 procedures.append(Procedure(str(entry["identifier"]), tuple(entry.get("depends_on", [])), entry.get("steps", 1), entry.get("questions", 0), entry.get("required", True), entry.get("terminal", False), entry.get("repeat_on_change", False), str(entry.get("applies_to", "both"))))
             self.engine.set_procedures(procedures)
-            if old_procedure_specs != self.procedure_specs:
+            if {key: self.procedure_decision(row) for key, row in old_procedure_specs.items()} != {key: self.procedure_decision(row) for key, row in self.procedure_specs.items()}:
                 self.approval_floor = max(self.approval_floor, step)
         except (ValueError, KeyError, TypeError) as error:
             raise ValueError("procedural plan is unresolved") from error
@@ -334,16 +695,31 @@ class LivePlan:
                 continue
             if key not in self.protected_rules:
                 self.protected_rules[key] = patch[key]
-            elif _stable(self.protected_rules[key]) != _stable(patch[key]):
-                permission = next((entry for entry in patch.get("rule_updates", []) if entry.get("field") == key and str(entry.get("source_id")) != "query" and self.grounded(entry)), None)
-                correction = next((entry for entry in patch.get("rule_corrections", []) if entry.get("field") == key and str(entry.get("source_id")) == "query" and self.grounded(entry) and (self.protected_rules[key] in (None, "", {}, []) or isinstance(patch[key], (str, int, float)) and str(patch[key]).casefold() in entry["quote"].casefold())), None)
+            elif key in self.pending_rule_revisions or self.canonical_rule(key, self.protected_rules[key]) != self.canonical_rule(key, patch[key]):
+                permission = next((entry for entry in patch.get("rule_updates", []) if self.rule_permission(entry, key, patch[key], "replace")), None)
+                correction = next((entry for entry in patch.get("rule_corrections", []) if self.rule_permission(entry, key, patch[key], "correct")), None)
                 if permission or correction:
+                    evidence = permission or correction
+                    pending = self.pending_rule_revisions.get(key)
+                    source_id = str(evidence["source_id"])
+                    if pending and (not source_id.isdigit() or int(source_id) < int(pending["source_id"])):
+                        self.constraint_diagnostics.append("request rule has a newer unresolved revision: " + key)
+                        continue
                     self.protected_rules[key] = patch[key]
+                    self.protected_rule_evidence[key] = deepcopy(evidence)
+                    if permission:
+                        self.protected_rule_steps[key] = int(source_id)
+                    self.pending_rule_revisions.pop(key, None)
                     self.engine.note_event(keys=[], requirements_changed=True)
                     self.approval_floor = max(self.approval_floor, step)
                     self.requirement_floor = max(self.requirement_floor, step)
                 else:
                     self.constraint_diagnostics.append("request rule cannot be silently rewritten: " + key)
+                    for entry in patch.get("rule_updates", []):
+                        source_id = str(entry.get("source_id", ""))
+                        pending = self.pending_rule_revisions.get(key, {})
+                        if entry.get("field") == key and source_id.isdigit() and int(source_id) > self.protected_rule_steps.get(key, -1) and int(source_id) >= int(pending.get("source_id", -1)) and self.grounded(entry):
+                            self.pending_rule_revisions[key] = {**deepcopy(entry), "value": deepcopy(patch[key])}
         self.plan = {**self.plan, **patch, **self.protected_rules, "roles": safe_roles}
         for relation in patch.get("unit_relations", []):
             if self.grounded(relation, shopper_only=False):
@@ -368,6 +744,8 @@ class LivePlan:
                 if source["role"] != "shopper":
                     keys = change.get("keys")
                     fields = change.get("fields", [])
+                    if keys is not None and any(tuple(key) not in self.engine.candidates for key in keys):
+                        raise PlanValidationError("changes.keys", "scope references an unobserved listing", "actual observed [product_id, sku] pairs")
                     scoped = [tuple(map(str, key)) for key in keys if isinstance(key, list) and len(key) == 2 and tuple(map(str, key)) in self.engine.candidates] if isinstance(keys, list) else None
                     self.engine.note_event(scoped, fields=fields)
                     if scoped is None:
@@ -382,12 +760,32 @@ class LivePlan:
                     if scoped is None or any(key in self.engine._cart_keys for key in scoped):
                         self.approval_floor = max(self.approval_floor, step)
                 self.used_change_sources.add(source_id)
+                self.pending_change_sources.pop(source_id, None)
                 self.process_dirty = True
         self.sync_records()
+        for resolution in patch.get("value_resolutions", []):
+            identifier = str(resolution.get("id", ""))
+            requirement = self.requirements.get(identifier)
+            record = self.authority_record(resolution)
+            actual, expected = resolution.get("actual_value"), resolution.get("expected_value")
+            values = requirement.get("value") if requirement and requirement.get("op") == "one_of" else [requirement.get("value")] if requirement else []
+            if requirement and record and self.requirement_decision(record) == self.requirement_decision(requirement) and record.get("relation") in {"equal", "different"} and self.canonical_value(record.get("actual_value")) == self.canonical_value(actual) and self.canonical_value(record.get("expected_value")) == self.canonical_value(expected) and any(self.canonical_value(value) == self.canonical_value(expected) for value in values):
+                observed = any(self.engine._field(key, requirement["field"])[0] == actual for key in self.engine.candidates if self.field_is_observed(requirement))
+                if observed:
+                    key = _stable((identifier, actual, expected))
+                    decision = {"decision": self.requirement_decision(requirement), "relation": record["relation"], "source_id": str(resolution["authority"]["source_id"])}
+                    old = self.value_resolutions.get(key)
+                    if old is None or (old["decision"], old["relation"]) != (decision["decision"], decision["relation"]):
+                        self.engine.note_event(keys=[], requirements_changed=True)
+                        self.approval_floor = max(self.approval_floor, step)
+                        self.requirement_floor = max(self.requirement_floor, step)
+                    self.value_resolutions[key] = decision
+        self.refresh_requirement_state()
+        self.decision_evidence().compile(self, patch, step)
         for label in patch.get("labels", []):
             product = self.profile.products.get(str(label.get("id")))
             fields = label.get("evidence_fields", [])
-            if product and product.opened and isinstance(label.get("label"), str) and label["label"].strip() and fields and all(field in product.attributes for field in fields):
+            if product and product.opened and isinstance(label.get("label"), str) and label["label"].strip() and fields:
                 self.profile.set_label(product.identifier, label["label"].strip(), fields)
         projection = patch.get("cart_projection")
         if isinstance(projection, dict) and str(projection.get("source_id")) == self.last_cart_source:
@@ -421,7 +819,7 @@ class LivePlan:
                 if isinstance(action.get("lines"), list):
                     try:
                         lines = [CartLine(str(row["id"]), str(row.get("sku", "")), row["quantity"], str(row["item"])) for row in action["lines"]]
-                        assessed = self.engine.preview_cart(lines, budget=self.plan.get("budget"), unit=str(self.plan.get("money_unit", "")), expected_quantities=self.plan.get("expected_quantities", {}), same_seller=self.plan.get("same_seller") is True, voucher=self.voucher_rule(), cost_evidence=self.current_cost(lines))
+                        assessed = self.engine.preview_cart(lines, budget=self.plan.get("budget"), unit=str(self.plan.get("money_unit", "")), expected_quantities=self.plan.get("expected_quantities", {}), same_seller=self.plan.get("same_seller") is True, voucher=self.voucher_rule(), cost_evidence=self.current_cost(lines), constraint_assessments=self.constraint_assessments())
                         if assessed.passed and all(line.key in self.active_keys(line.item) for line in lines):
                             self.procedure_proposals[identifier] = lines
                     except (KeyError, TypeError, ValueError):
@@ -517,6 +915,30 @@ class LivePlan:
                 continue
             self.question_actions[_stable((name, args))] = question.identifier
             self.work.append({"kind": "question", "required": False, "benefit": 1 / (index + 1), "age": max(0, self.current_step - self.question_registered_steps[question.identifier]), "tool_name": name, "args": args})
+        for entry in patch.get("binding_questions", []):
+            identifier, field = str(entry.get("id", "")), entry.get("field")
+            previous = self.requirements.get(identifier)
+            name, args, parts = entry.get("tool_name"), entry.get("args"), entry.get("message_path")
+            if previous is None or not isinstance(field, str) or not self.field_is_observed({**previous, "field": field}):
+                continue
+            if name not in self.tools or not isinstance(args, dict) or not isinstance(parts, list) or not parts or self.catalog.roles.get(name) != "message":
+                continue
+            args = deepcopy(args)
+            target = args
+            message = ("You requested " + json.dumps(self.intent_records.get(identifier, previous).get("quote", ""), ensure_ascii=False) + ". For requested item " + json.dumps(str(previous.get("item", "1"))) + ", should that same requirement bind to the observed property " + json.dumps(field, ensure_ascii=False) + " with operator " + json.dumps(previous.get("op", "eq")) + ", value " + json.dumps(previous.get("value"), ensure_ascii=False) + " and unit " + json.dumps(previous.get("unit", ""), ensure_ascii=False) + "? Answer yes or no; no other condition is withdrawn.")
+            try:
+                for part in parts[:-1]:
+                    target = target[int(part)] if isinstance(target, list) else target[part]
+                target[int(parts[-1]) if isinstance(target, list) else parts[-1]] = message
+            except (TypeError, ValueError, KeyError, IndexError):
+                continue
+            if _schema_errors(args, self.tools[name]["function"].get("parameters", {})):
+                continue
+            signature = _stable((name, args))
+            if any(_stable((source.get("tool"), source.get("args"))) == signature for source in self.sources.values()):
+                continue
+            self.binding_question_actions[signature] = {"id": identifier, "field": field, "before": self.requirement_decision(previous), "registered_step": self.current_step}
+            self.work.append({"kind": "question", "required": False, "benefit": 1, "age": 0, "tool_name": name, "args": args})
 
     def compile_costs(self, patch: dict[str, Any], step: int) -> None:
         policy = patch.get("cost_policy")
@@ -594,13 +1016,22 @@ class LivePlan:
             return self.engine.cost_evidence(lines, unit=str(self.plan.get("money_unit", "")), complete=False, source_id="unresolved")
         return None
 
+    def decision_evidence(self):
+        if not hasattr(self, "_decision_evidence"):
+            self._decision_evidence = DecisionEvidence()
+        return self._decision_evidence
+
+    def constraint_assessments(self):
+        """Only sourced semantic hard-constraint results; no stock/cost override."""
+        return {(key, str(item)): self.semantic_assessment(key, str(item), self.engine.evaluate(key, item=str(item))) for key in self.engine.candidates for item in self.plan.get("expected_quantities", {})}
+
     def active_keys(self, item: str) -> list[tuple[str, str]]:
         quantities = self.plan.get("expected_quantities", {})
-        mappings = self.plan.get("candidate_items", {})
         output = []
         for key in self.engine.candidates:
-            assigned = mappings.get(key[0], item if len(quantities) == 1 else None)
-            if str(assigned) != str(item):
+            # Routing proposals cannot exclude competing products. Actual
+            # per-item membership is checked from independent evidence.
+            if self.decision_evidence().member(self, key, item) == "nonmember":
                 continue
             # A parent metadata row is not a purchasable default SKU when the
             # adapter explicitly observed a variant inventory for that item.
@@ -620,13 +1051,13 @@ class LivePlan:
             return {key: Assessment("unknown", unknown=("voucher applicability is unresolved",)) for key in keys}
         coupled = len(quantities) > 1 and voucher is not None
         costs = {key: cost for key in keys if (cost := self.current_cost([CartLine(*key, quantity, item)])) is not None} if include_cost else {}
-        view = self.engine.candidate_visibility(keys, item=item, quantity=quantity, budget=None if coupled else self.plan.get("budget"), unit=str(self.plan.get("money_unit", "")), voucher=None if coupled else voucher, same_seller=self.plan.get("same_seller") is True, cost_by_key=costs)
+        view = self.engine.candidate_visibility(keys, item=item, quantity=quantity, budget=None if coupled else self.plan.get("budget"), unit=str(self.plan.get("money_unit", "")), voucher=None if coupled else voucher, same_seller=self.plan.get("same_seller") is True, cost_by_key=costs, constraint_assessments=self.constraint_assessments())
         results = dict(view.assessments)
         others = [line for line in (context if context is not None else self.cart) if line.item != item] if context is not None or not self.cart_dirty else []
         for key, result in list(results.items()):
             lines = [*others, CartLine(*key, quantity, item)]
             if others and {line.item for line in lines} == set(quantities):
-                results[key] = self.engine.preview_cart(lines, budget=self.plan.get("budget"), unit=str(self.plan.get("money_unit", "")), expected_quantities=quantities, same_seller=self.plan.get("same_seller") is True, voucher=voucher, cost_evidence=self.current_cost(lines) if include_cost else None)
+                results[key] = self.engine.preview_cart(lines, budget=self.plan.get("budget"), unit=str(self.plan.get("money_unit", "")), expected_quantities=quantities, same_seller=self.plan.get("same_seller") is True, voucher=voucher, cost_evidence=self.current_cost(lines) if include_cost else None, constraint_assessments=self.constraint_assessments())
                 continue
             if self.plan.get("same_seller") is True and others:
                 sellers = [self.engine._field(line.key, "@seller")[0] for line in lines]
@@ -637,6 +1068,15 @@ class LivePlan:
                     results[key] = Assessment("unknown", result.failures, result.unknown + ("partial cart seller is unresolved",), result.satisfied)
             if coupled and results[key].passed:
                 results[key] = Assessment("unknown", unknown=("coupled basket costs need the full basket",))
+        for key, result in list(results.items()):
+            if hasattr(self, "semantic_assessment"):
+                result = self.semantic_assessment(key, str(item), result)
+                results[key] = result
+            if result.status == "fail":
+                continue
+            membership = self.decision_evidence().member(self, key, item)
+            if membership != "member":
+                results[key] = Assessment("fail" if membership == "nonmember" else "unknown", result.failures + (("product kind does not match the requested item",) if membership == "nonmember" else ()), result.unknown + (("requested product membership is unresolved",) if membership == "unresolved" else ()), result.satisfied)
         return results
 
     def candidate_views(self) -> dict[str, Any]:
@@ -846,6 +1286,9 @@ class LivePlan:
             # A fresh shopper response must be compiled before any finish.
             self.process_dirty = True
         self.sync_records()
+        self.decision_evidence().observe(self, observation, str(step), full_role, args)
+        if hasattr(self, "refresh_requirement_state"):
+            self.refresh_requirement_state()
         if any(self.engine.candidates[key].revision != revision for key, revision in before_revisions.items()):
             self.engine._invalidate_procedures()
             self.approval_floor = max(self.approval_floor, step)
@@ -903,6 +1346,17 @@ class LivePlan:
             decision = self.engine.schedule(action, steps_left=steps_left, questions_left=schedule_questions, outcome=outcome)
         if not decision.allowed:
             return False, decision.reason
+        if kind == "message":
+            permitted, reason = self.decision_evidence().question_allowed(self, {**role, "tool": name}, args)
+            if not permitted:
+                return False, reason
+            signature = _stable((name, args))
+            binding = self.binding_question_actions.get(signature)
+            if binding:
+                previous = self.requirements.get(binding["id"])
+                answered = any(source.get("role") == "shopper" and _stable((source.get("tool"), source.get("args"))) == signature for source in self.sources.values())
+                if answered or previous is None or binding["before"] != self.requirement_decision(previous) or not self.field_is_observed({**previous, "field": binding["field"]}):
+                    return False, "the field-binding question is answered or no longer describes current intent and fields"
         question_id = self.question_actions.get(_stable((name, args))) if kind == "message" else None
         if question_id and not self.clarifications.can_ask(question_id):
             return False, "this property question already has an observation; retain its uncertainty rather than repeat it"
@@ -928,7 +1382,7 @@ class LivePlan:
                     return False, "an unverified or currently unaffordable item cannot enter the cart"
                 cost = self.current_cost([line])
                 if cost is not None and not coupled:
-                    preview = self.engine.candidate_visibility([line.key], item=line.item, quantity=line.quantity, budget=self.plan.get("budget"), unit=str(self.plan.get("money_unit", "")), voucher=voucher, cost_by_key={line.key: cost})
+                    preview = self.engine.candidate_visibility([line.key], item=line.item, quantity=line.quantity, budget=self.plan.get("budget"), unit=str(self.plan.get("money_unit", "")), voucher=voucher, cost_by_key={line.key: cost}, constraint_assessments=self.constraint_assessments())
                     if line.key in preview.excluded:
                         return False, "known payable costs already violate the request"
             if not lines:
@@ -937,6 +1391,12 @@ class LivePlan:
             return True, "nonterminal action ready"
         if self.constraint_diagnostics or self.plan.get("requirements_complete") is not True:
             return False, "the requirement/procedure plan is unresolved"
+        if getattr(self, "pending_revisions", {}) or getattr(self, "pending_change_sources", {}) or getattr(self, "pending_rule_revisions", {}):
+            return False, "an observed revision or store change remains unresolved"
+        if self.decision_evidence().opening_claims:
+            return False, "a material opening claim still needs authority or shopper confirmation"
+        if any(str(item) not in self.decision_evidence().intents for item in self.plan.get("expected_quantities", {})):
+            return False, "the requested item kind is not represented"
         if self.process_dirty or self.cart_dirty:
             return False, "new shopper or cart evidence must be compiled before finishing"
         if kind == "decline":
@@ -948,12 +1408,13 @@ class LivePlan:
             quantities = self.plan.get("expected_quantities", {})
             if not quantities:
                 return False, "decline needs the requested item scope"
-            total = _path(self.sources[str(proof["source_id"])]["value"], proof.get("total_path"))
             scoped_item = str(proof.get("item", next(iter(quantities)) if len(quantities) == 1 else ""))
             if scoped_item not in quantities:
                 return False, "decline evidence must identify the exhausted requested item"
+            if self.decision_evidence().pending_ids(self, scoped_item):
+                return False, "decline cannot ignore discovered unopened or disputed candidates"
             assessments = self.item_assessments(scoped_item, quantities[scoped_item])
-            if (not assessments and total != 0) or any(result.status != "fail" for result in assessments.values()):
+            if any(result.status != "fail" and not self.decision_evidence().hard_excluded(self, key, scoped_item) for key, result in assessments.items()):
                 return False, "decline cannot replace unknown or feasible candidates"
             return True, "decline procedure is ready"
         lines = self.terminal_lines(args, role)
@@ -963,9 +1424,13 @@ class LivePlan:
             return False, "voucher applicability is unresolved"
         if any(line.key not in self.active_keys(line.item) for line in lines):
             return False, "a parent metadata record or unassigned SKU is not a purchase candidate"
-        assessment = self.engine.preview_cart(lines, budget=self.plan.get("budget"), unit=str(self.plan.get("money_unit", "")), expected_quantities=self.plan.get("expected_quantities", {}), same_seller=self.plan.get("same_seller") is True, voucher=voucher, cost_evidence=self.current_cost(lines))
+        assessment = self.engine.preview_cart(lines, budget=self.plan.get("budget"), unit=str(self.plan.get("money_unit", "")), expected_quantities=self.plan.get("expected_quantities", {}), same_seller=self.plan.get("same_seller") is True, voucher=voucher, cost_evidence=self.current_cost(lines), constraint_assessments=self.constraint_assessments())
         if not assessment.passed:
             return False, _stable({"failed": assessment.failures, "unknown": assessment.unknown})
+        for line in lines:
+            local = self.item_assessments(line.item, line.quantity, context=lines).get(line.key)
+            if local is None or not local.passed:
+                return False, "selected item membership or semantic constraints are unresolved"
         fingerprint = self.cart_fingerprint(lines)
         for identifier, procedure in self.engine.procedures.items():
             if procedure.required and procedure.repeat_on_change and procedure.applies_to in {"both", "buy"} and identifier in self.engine.completed and self.approval_snapshots.get(identifier) != fingerprint:
@@ -973,17 +1438,9 @@ class LivePlan:
         decision = self.engine.schedule(Procedure("finish", required=False, terminal=True), steps_left=steps_left, questions_left=questions_left, outcome="buy")
         if not decision.allowed:
             return False, decision.reason
-        criteria = [Criterion(str(c["field"]), str(c.get("direction", "min")), tuple(c.get("order", []))) for c in self.plan.get("criteria", [])]
-        if criteria:
-            for line in lines:
-                keys = self.active_keys(line.item)
-                eligibility = self.item_assessments(line.item, line.quantity, context=lines)
-                ranking = self.engine.rank(keys, criteria, item=line.item, pareto=self.plan.get("pareto") is True, eligibility=eligibility)
-                if ranking.unresolved or not ranking.ranked or line.key not in ranking.best:
-                    return False, "the chosen item is not the best fully verified observed candidate"
-            proof = self.plan.get("coverage_evidence")
-            if not self.coverage_proven(proof):
-                return False, "an optimum among observed candidates does not prove search coverage"
+        optimal, reason = self.decision_evidence().optimum(self, lines)
+        if not optimal:
+            return False, reason
         return True, "typed final invariants passed"
 
     def coverage_proven(self, proof: Any) -> bool:
@@ -992,18 +1449,33 @@ class LivePlan:
         This certifies the reported result set only. The model still has to
         establish that the actual query/filter covers the requested scope.
         """
-        if not isinstance(proof, dict) or str(proof.get("source_id")) == "query" or self.plan.get("coverage_complete") is not True or not self.grounded(proof, shopper_only=False):
-            return False
-        source = self.sources.get(str(proof.get("source_id")), {})
-        if source.get("role") != "environment" or proof.get("total_path") is None or proof.get("has_more_path") is None:
-            return False
-        total = _path(source.get("value"), proof["total_path"])
-        more = _path(source.get("value"), proof["has_more_path"])
-        ids = proof.get("seen_ids")
-        return isinstance(total, int) and not isinstance(total, bool) and total >= 0 and more is False and isinstance(ids, list) and len(set(map(str, ids))) >= total and all(str(identifier) in self.profile.products for identifier in ids)
+        quantities = self.plan.get("expected_quantities", {})
+        item = str(proof.get("item", next(iter(quantities)) if len(quantities) == 1 else "")) if isinstance(proof, dict) else ""
+        return self.decision_evidence().coverage(self, proof, item)
 
 
-def run_episode(problem_data: dict[str, Any], family: str = BUILD_FAMILY) -> list[dict[str, Any]]:
+def run_episode(problem_data: dict[str, Any], family: str = BUILD_FAMILY, *, telemetry=None) -> list[dict[str, Any]]:
+    import sys
+    telemetry_rows = telemetry_dropped = 0
+
+    def record_event(event, **values):
+        nonlocal telemetry_rows, telemetry_dropped
+        # Metadata only: never emit shopper text, arguments, or raw observations.
+        if telemetry_rows >= 512 and event != "episode":
+            telemetry_dropped += 1
+            return
+        telemetry_rows += 1
+        if event == "episode":
+            values["omitted_telemetry_events"] = telemetry_dropped
+        row = {"event": event, "family": family, **values}
+        if telemetry is not None:
+            telemetry.append(row)
+        else:
+            try:
+                print(json.dumps({"oro_telemetry": row}, ensure_ascii=False), file=sys.stderr)
+            except (OSError, ValueError):
+                pass
+
     policy = problem_data["environment"]["policy_view"]
     if policy.get("finished"):
         return []
@@ -1022,6 +1494,8 @@ def run_episode(problem_data: dict[str, Any], family: str = BUILD_FAMILY) -> lis
     if policy.get("opening") is not None:
         state.profile.ingest(policy["opening"], role="opening", source="opening")
         state.sources["opening"] = {"role": "environment", "kind": "opening", "value": policy["opening"]}
+        if hasattr(state, "decision_evidence"):
+            state.decision_evidence().opening(state, policy)
     dialogue = []
     calls = step = invalid = 0
     must_refresh = False
@@ -1031,12 +1505,13 @@ def run_episode(problem_data: dict[str, Any], family: str = BUILD_FAMILY) -> lis
     observed_actions: dict[str, str] = {}
     last_refresh_attempt = -1
     context_limit = 420_000
+    actor_failures = 0
 
     class PlanningFailure(RuntimeError):
         pass
 
     def note(message):
-        feedback.append(message)
+        feedback.append(str(message).replace("\n", " ")[:600])
         del feedback[:-8]
 
     def finishing():
@@ -1063,6 +1538,8 @@ def run_episode(problem_data: dict[str, Any], family: str = BUILD_FAMILY) -> lis
         cited_sources(state.procedure_specs, required)
         cited_sources(state.plan, required)
         cited_sources(state.clarifications.summary(), required)
+        unresolved = {"requirements": state.pending_revisions, "request_rules": state.pending_rule_revisions, "store_changes": state.pending_change_sources, "field_bindings": sorted(state.unbound_requirements)}
+        cited_sources(unresolved, required)
         for quote in state.cost_quotes.values():
             evidence = quote.get("evidence")
             if evidence is not None:
@@ -1073,10 +1550,20 @@ def run_episode(problem_data: dict[str, Any], family: str = BUILD_FAMILY) -> lis
         selected.update((key, state.sources[key]) for key in recent)
         opened = [{"id": p.identifier, "title": p.title, "category": p.category, "attributes": p.attributes} for p in state.profile.opened]
         value = {"query": policy["query"], "tools": tools, "source_aliases": {"tools": "The complete tool contract is context.tools; source_id=tools remains valid."}, "sources": selected, "previous_plan": {key: val for key, val in state.plan.items() if key not in {"notes", "work"}}, "remaining_work": state.work, "requirements": state.requirements, "guard_feedback": [*state.constraint_diagnostics, *feedback], "store": state.profile.summary(), "candidate_views": state.candidate_views(), "clarification_inventory": state.question_inventory(), "clarifications": state.clarifications.summary(), "opened": opened, "steps_left": max_steps-step, "seconds_left": max(0, deadline-time.monotonic()), "family": family, "work_order": state.engine.config.work_order, "initial_sample_target": sample_target, "sampling_now": len(state.profile.opened) < sample_target and max_steps-step > reserve and not finishing(), "finish_reserve": reserve, "phase": "finish" if finishing() else "develop", "terminal_blocked_until_refresh": must_refresh}
+        if hasattr(state, "decision_evidence"):
+            value["decision_evidence"] = state.decision_evidence().summary()
+        value["unresolved"] = unresolved
         while len(json.dumps(value, ensure_ascii=False).encode()) > context_limit and recent:
             selected.pop(recent.pop(0), None)
         value["omitted_source_ids"] = [key for key in state.sources if key not in selected and key != "tools"]
         if len(json.dumps(value, ensure_ascii=False).encode()) > context_limit:
+            # Remove duplicate presentations, never the underlying cited source.
+            value["opened"] = [{"id": row["id"]} for row in opened]
+            value["clarification_inventory"] = {"omitted_duplicate_view": True, "source_ids": list(selected)}
+            value["duplicate_views_compacted"] = True
+        size = len(json.dumps(value, ensure_ascii=False).encode())
+        record_event("context", step=step, phase=value["phase"], bytes=size, required_sources=len(required), omitted_sources=len(value["omitted_source_ids"]), token_count=None)
+        if size > context_limit:
             raise PlanningFailure("required evidence exceeds the bounded model context; retain uncertainty")
         return value
 
@@ -1091,20 +1578,140 @@ def run_episode(problem_data: dict[str, Any], family: str = BUILD_FAMILY) -> lis
                 raise PlanningFailure("episode inference/time budget exhausted")
             proxy.timeout = min(15 if finishing() else 45, max(.1, remaining - 8))
             calls += 1
+            started = time.monotonic()
+            outcome = "invalid_envelope"
             try:
                 result = proxy.post("/inference/chat/completions", json_data=payload)
                 choices = result.get("choices") if isinstance(result, dict) else None
                 message = choices[0].get("message") if isinstance(choices, list) and choices and isinstance(choices[0], dict) else None
                 if isinstance(message, dict):
+                    outcome = "success"
                     return message
                 error = "inference returned an invalid response envelope"
             except Exception as caught:
+                outcome = type(caught).__name__
                 error = "inference transport failed: " + type(caught).__name__
-            # Only inference is retried. Environment mutations below use one
-            # transport call, including when its outcome is ambiguous.
+            finally:
+                record_event("inference", step=step, phase="finish" if finishing() else "develop", purpose="planner" if payload.get("response_format") else "actor", model=payload.get("model"), payload_bytes=len(json.dumps(payload, ensure_ascii=False).encode()), output_tokens=payload.get("max_tokens"), attempt=attempt+1, timeout=proxy.timeout, elapsed_seconds=max(0, time.monotonic()-started), outcome=outcome)
             if attempt + 1 < attempts and deadline - time.monotonic() > 10:
                 time.sleep(min(.25 * (attempt + 1), max(0, deadline-time.monotonic()-9)))
         raise PlanningFailure(error)
+
+    def deliver(name, args, expected_step):
+        """Redeliver only the identical idempotent session envelope, at most 3x."""
+        envelope = {**binding, "step": expected_step, "action": {"name": name, "args": deepcopy(args)}}
+        for attempt in range(3):
+            if deadline-time.monotonic() <= 1:
+                break
+            proxy.timeout = min(10 if finishing() else 20, max(.1, deadline-time.monotonic()-1))
+            started = time.monotonic()
+            error = None
+            try:
+                verbose = getattr(proxy, "post_verbose", None) or getattr(proxy, "post_result", None)
+                if callable(verbose):
+                    response = verbose("/environment/call", json_data=deepcopy(envelope))
+                    result, error = getattr(response, "data", None), getattr(response, "error", None)
+                    if isinstance(response, dict) and ("data" in response or "error" in response):
+                        result, error = response.get("data"), response.get("error")
+                else:
+                    result = proxy.post("/environment/call", json_data=deepcopy(envelope))
+            except OSError as caught:
+                result, error = None, {"kind": "network", "exception": type(caught).__name__}
+            valid = isinstance(result, dict) and isinstance(result.get("finished"), bool) and "observation" in result
+            mismatch = isinstance(result, dict) and ("step" in result and (isinstance(result["step"], bool) or not isinstance(result["step"], int) or result["step"] != expected_step) or any(key in result and result[key] != value for key, value in binding.items()))
+            record_event("environment_delivery", step=expected_step, attempt=attempt+1, elapsed_seconds=max(0, time.monotonic()-started), outcome="success" if valid and not mismatch else "mismatched_envelope" if mismatch else "unresolved", status=error.get("status") if isinstance(error, dict) else None)
+            if valid and not mismatch:
+                return result
+            if mismatch:
+                record_event("episode", step=step, outcome="delivery_mismatch", outstanding_step=expected_step)
+                raise RuntimeError("ambiguous environment result: response does not match the outstanding envelope")
+            permanent = False
+            if isinstance(error, dict):
+                status = error.get("status")
+                body = error.get("body")
+                if isinstance(body, str):
+                    try:
+                        body = json.loads(body)
+                    except ValueError:
+                        body = {"message": body}
+                detail = body.get("detail", body) if isinstance(body, dict) else {}
+                text = json.dumps(detail, ensure_ascii=False).casefold()
+                permanent = (isinstance(status, int) and 400 <= status < 500 and status not in {408, 429}) or isinstance(detail, dict) and detail.get("environment_error") is True or any(word in text for word in ("quarantined", "finalized", "invalid session", "episode has finished", "key exhausted", "step reused", "session sequence"))
+            if permanent:
+                record_event("episode", step=step, outcome="delivery_permanently_rejected", outstanding_step=expected_step)
+                raise RuntimeError("environment delivery rejected permanently; outstanding action was not changed")
+            if attempt < 2 and deadline-time.monotonic() > 2:
+                time.sleep(min(.25 * (attempt+1), max(0, deadline-time.monotonic()-1)))
+        record_event("episode", step=step, outcome="delivery_unresolved", outstanding_step=expected_step)
+        raise RuntimeError("ambiguous environment result after bounded identical-envelope recovery")
+
+    def optional_metadata(patch):
+        if not isinstance(patch, dict):
+            raise ValueError("plan: expected JSON object")
+        patch = deepcopy(patch)
+        for key in ("work", "labels"):
+            if key in patch and (not isinstance(patch[key], list) or any(not isinstance(row, dict) for row in patch[key])):
+                note(key + ": expected array of objects; optional suggestions omitted")
+                patch.pop(key)
+        valid_work = []
+        for index, row in enumerate(patch.get("work", [])):
+            benefit, args = row.get("benefit", 0), row.get("args", {})
+            reason = None
+            if isinstance(benefit, bool) or not isinstance(benefit, (int, float)) or not math.isfinite(benefit):
+                reason = "benefit: expected finite number"
+            elif not isinstance(args, dict):
+                reason = "args: expected object"
+            elif row.get("tool_name") not in catalog.tools:
+                reason = "tool_name: expected supplied tool"
+            elif _schema_errors(args, catalog.tools[row["tool_name"]]["function"].get("parameters", {})):
+                reason = "args: violates supplied schema"
+            if reason:
+                note(f"work[{index}].{reason}; optional suggestion omitted")
+            else:
+                valid_work.append(row)
+        if "work" in patch:
+            patch["work"] = valid_work
+        valid_labels = []
+        for index, row in enumerate(patch.get("labels", [])):
+            fields = row.get("evidence_fields")
+            if not isinstance(row.get("label"), str) or not isinstance(fields, list) or not fields or any(not isinstance(field, str) or not field for field in fields):
+                note(f"labels[{index}]: expected label text and observed evidence-field array; optional suggestion omitted")
+            else:
+                valid_labels.append(row)
+        if "labels" in patch:
+            patch["labels"] = valid_labels
+        if "notes" in patch and not isinstance(patch["notes"], str):
+            patch.pop("notes")
+            note("notes: expected text; optional metadata omitted")
+        return patch
+
+    def task_candidates(task):
+        args = task.get("args") or {}
+        role = state.role(task.get("tool_name"), args)
+        identifier = _path(args, role.get("id_path")) if role.get("id_path") else _first(args, _ID_KEYS - {"sku"})
+        sku = _path(args, role.get("sku_path")) if role.get("sku_path") else _first(args, {"sku", "variant id"})
+        return {(str(identifier), str(sku or ""))} if identifier is not None else set()
+
+    def invalidated(task, changed_keys, request_changed, cart_changed):
+        dependencies = task.get("depends_on")
+        inferred = task_candidates(task)
+        def touches(keys):
+            return any(key in changed_keys or not key[1] and any(other[0] == key[0] for other in changed_keys) for key in keys)
+        if touches(inferred):
+            return True
+        if isinstance(dependencies, dict):
+            keys = dependencies.get("candidates", [])
+            sources = dependencies.get("sources", [])
+            if not isinstance(keys, list) or not isinstance(sources, list) or any(not isinstance(key, list) or len(key) != 2 for key in keys):
+                return True
+            declared = {tuple(map(str, key)) for key in keys}
+            for source_id in sources:
+                source = state.sources.get(str(source_id), {})
+                declared.update(task_candidates({"tool_name": source.get("tool"), "args": source.get("args", {})}))
+            return bool(touches(declared) or request_changed and dependencies.get("requirements") is not False or cart_changed and dependencies.get("cart") is not False)
+        # Unannotated optional work retains its original alternatives meaning.
+        # Required work is still invalidated by changed arguments or request.
+        return task.get("required") is not True or request_changed or cart_changed
 
     def refresh():
         nonlocal must_refresh, queue_needs_refresh, last_refresh_attempt
@@ -1112,26 +1719,54 @@ def run_episode(problem_data: dict[str, Any], family: str = BUILD_FAMILY) -> lis
         for repair in range(2):
             try:
                 snapshot = context()
-                answer = inference({"model": _model(), "messages": [{"role": "system", "content": _PLANNER + "\nUse the supplied family/work_order/sample target. In phase=finish, prioritize remaining required procedures and a verified finish within seconds_left; never invent infeasibility or bypass a guard. source_aliases identifies contracts supplied once. Omitted sources are not evidence of absence."}, {"role": "user", "content": json.dumps(snapshot, ensure_ascii=False)}], "response_format": {"type": "json_object"}, "temperature": 0, "max_tokens": 2500 if finishing() else 5000})
+                answer = inference({"model": _model(), "messages": [{"role": "system", "content": _PLANNER + "\nUse the supplied family/work_order/sample target. In phase=finish, prioritize remaining required procedures and a verified finish within seconds_left; never invent infeasibility or bypass a guard. source_aliases identifies contracts supplied once. Omitted sources are not evidence of absence. work[].depends_on may be {sources:[actual source ids],candidates:[[id,sku]],requirements:boolean,cart:boolean}. Declare independent discovery explicitly with empty dependencies; use requirements:false/cart:false only when the action and its arguments do not depend on them. Actual referenced arguments still invalidate on changed evidence, including required work. Unannotated optional work remains a set of alternatives."}, {"role": "user", "content": json.dumps(snapshot, ensure_ascii=False)}], "response_format": {"type": "json_object"}, "temperature": 0, "max_tokens": 2500 if finishing() else 5000})
                 content = answer.get("content")
                 if not isinstance(content, str):
                     raise ValueError("planner content must be JSON text")
                 if content.startswith("```"):
                     content = content.split("\n", 1)[-1].rsplit("```", 1)[0]
-                state.apply(json.loads(content), step)
+                state.apply(optional_metadata(json.loads(content)), step)
                 must_refresh = state.process_dirty
                 if not must_refresh:
                     pending_sources.clear()
                 queue_needs_refresh = False
                 return True
             except (ValueError, TypeError, KeyError, AttributeError, IndexError, PlanningFailure) as error:
-                note("Plan refresh retained the last valid plan: " + type(error).__name__)
+                detail = str(error).replace("\n", " ")[:400]
+                note("Plan refresh retained the last valid plan: " + type(error).__name__ + ": " + detail)
+                record_event("plan_repair", step=step, attempt=repair+1, error_class=type(error).__name__)
                 if calls >= 80 or deadline-time.monotonic() <= 8:
                     break
         return False
 
     if not refresh():
-        return dialogue
+        # One schema-derived search is a bounded bootstrap, never a purchase,
+        # question, invented-id lookup, or an assumed complete request plan.
+        # Procedurally worded requests need a valid plan before discovery.
+        bootstrap = None
+        if max_steps > reserve+1 and not re.search(r"\b(?:before|after|first|must|only|do not|don't|then|until|prior|permission|consent|confirm|disclose|approval|approve|agree|acknowledge|authorization|ask|message)\b", str(policy["query"]), re.I):
+            for name, field in catalog.query_fields.items():
+                args = {field: str(policy["query"])}
+                if catalog.roles.get(name) == "search" and not _schema_errors(args, catalog.tools[name]["function"].get("parameters", {})):
+                    bootstrap = (name, args)
+                    break
+        if bootstrap is None:
+            record_event("episode", step=step, outcome="initial_plan_unresolved")
+            return dialogue
+        name, args = bootstrap
+        result = deliver(name, args, 1)
+        step = 1
+        role = {"tool": name, "role": "search"}
+        state.observe(result["observation"], name, args, step, role, catalog)
+        dialogue.append({"role": "assistant", "content": "", "tool_call": {"id": "bootstrap_1", "type": "function", "function": {"name": name, "arguments": json.dumps(args)}}, "environment_result": result})
+        if result["finished"]:
+            record_event("episode", step=step, outcome="finished")
+            return dialogue
+        must_refresh = True
+        pending_sources.add("1")
+        if not refresh():
+            record_event("episode", step=step, outcome="bootstrap_plan_unresolved")
+            return dialogue
     while step < max_steps and time.monotonic() < deadline - 8:
         if (step - state.last_plan_step >= settings["refresh_interval"] or state.process_dirty or queue_needs_refresh or must_refresh) and last_refresh_attempt != step:
             refresh()
@@ -1170,7 +1805,14 @@ def run_episode(problem_data: dict[str, Any], family: str = BUILD_FAMILY) -> lis
                 proposed = answer.get("tool_calls")
             except PlanningFailure as error:
                 note(str(error))
-                break
+                actor_failures += 1
+                record_event("actor_recovery", step=step, consecutive_failures=actor_failures)
+                if actor_failures >= 3 or calls >= 80 or deadline-time.monotonic() <= 9:
+                    break
+                time.sleep(min(.5 * actor_failures, max(0, deadline-time.monotonic()-9)))
+                refresh()
+                continue
+            actor_failures = 0
             if not isinstance(proposed, list) or not proposed or not isinstance(proposed[0], dict):
                 invalid += 1
                 note("Choose exactly one schema-valid supplied tool; no environment step was used.")
@@ -1205,14 +1847,14 @@ def run_episode(problem_data: dict[str, Any], family: str = BUILD_FAMILY) -> lis
         invalid = 0
         chosen = {"id": str(chosen.get("id") or "action_"+str(step+1)), "type": "function", "function": {"name": name, "arguments": json.dumps(args, ensure_ascii=False)}}
         before = _stable((state.profile.version, state.engine.requirement_revision, state.engine.procedure_revision, [(key, value.revision) for key, value in state.engine.candidates.items()]))
-        step += 1
-        proxy.timeout = min(10 if finishing() else 20, max(.1, deadline-time.monotonic()-1))
-        result = proxy.post("/environment/call", json_data={**binding, "step": step, "action": {"name": name, "args": args}})
-        if not isinstance(result, dict) or not isinstance(result.get("finished"), bool) or "observation" not in result:
-            raise RuntimeError("ambiguous environment result; no mutation was replayed")
+        previous_revisions = {key: value.revision for key, value in state.engine.candidates.items()}
+        previous_request = state.engine.requirement_revision
+        result = deliver(name, args, step+1)
+        step += 1  # Advance and ingest exactly once, after a matched response.
         state.observe(result["observation"], name, args, step, role, catalog)
         dialogue.append({"role": "assistant", "content": "", "tool_call": chosen, "environment_result": result})
         if result["finished"]:
+            record_event("episode", step=step, inference_calls=calls, outcome="finished")
             break
         kind = state.sources[str(step)].get("kind")
         if kind == "message" or state.process_dirty:
@@ -1224,10 +1866,16 @@ def run_episode(problem_data: dict[str, Any], family: str = BUILD_FAMILY) -> lis
         changed = before != after or observed_actions.get(action_key) != observation_key
         observed_actions[action_key] = observation_key
         if changed and state.work:
-            remaining = [task for task in state.work if task.get("required") is True]
+            changed_keys = {key for key, value in state.engine.candidates.items() if previous_revisions.get(key) != value.revision}
+            request_changed = kind == "message" or previous_request != state.engine.requirement_revision
+            cart_changed = kind in {"cart_add", "cart_remove", "cart_view"} and state.cart_dirty
+            remaining = [task for task in state.work if not invalidated(task, changed_keys, request_changed, cart_changed)]
             if len(remaining) != len(state.work):
                 state.work = remaining
                 queue_needs_refresh = True
+                record_event("queue_invalidated", step=step, remaining=len(remaining))
+    if not dialogue or not dialogue[-1]["environment_result"]["finished"]:
+        record_event("episode", step=step, inference_calls=calls, outcome="unresolved")
     return dialogue
 
 
