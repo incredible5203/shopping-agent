@@ -28,6 +28,20 @@ Validate miner changes with the private offline tests and archive changes with
 `python3 winners/verify_archive.py`. A passing offline test is not a measured
 race score; record live/practice evaluation evidence separately.
 
+## Inference cost policy
+
+Use non-thinking inference for miner planning, action selection, reply
+interpretation and recovery. The user selected this default to control cost.
+Do not automatically enable thinking or switch to a reasoning-only model for
+difficult inputs, retries or deadline pressure. A thinking-enabled exception
+requires an explicit user instruction. Keep structured outputs concise and
+retain deterministic verification and bounded retries.
+
+Implement disabling through the selected provider/model's supported request
+contract; do not invent a universal flag or treat an omitted flag as proof
+that provider-side thinking is disabled. See `notes/inference-cost-policy.md`
+for the current configuration gap and the next-update acceptance criteria.
+
 ## Current submission families
 
 The user designated the three prepared agents as the development baselines
