@@ -1,0 +1,35 @@
+{
+  "recorded_at_utc": "2026-12-03T08:55:50.063243+00:00",
+  "offline_tests": {
+    "command": "PYTHONPATH=/tmp/oro-private-test-deps python3 -m pytest -q private/oro/tests/test_agent.py",
+    "passed": 37,
+    "failed": 0,
+    "independent_review_passed": true,
+    "dependencies": {
+      "pytest": "9.2.0",
+      "requests": "2.34.2"
+    }
+  },
+  "private_agent_sha256": "0eb3060c277e783f8a5958c8bfd726f8c0f20cc2727ef3647c84202a4ce7bc14",
+  "test_source_sha256": "cf9063220c37a4b4fb4dcb1f3423665688b15cdcc11a75644144814a492dd399",
+  "python_syntax_checks": "passed",
+  "archive_verification": {
+    "versions": 181,
+    "downloaded_bytes": 70832652,
+    "race_records": 232,
+    "race_statuses": {
+      "RACE_COMPLETE": 227,
+      "CANCELLED": 5
+    },
+    "top_events": 175,
+    "source_findings": 918,
+    "manual_findings": 46,
+    "local_links_checked": 7956,
+    "source_executed": false,
+    "released_feedback_episodes": 180
+  },
+  "paid_inference_performed": false,
+  "winner_source_executed": false,
+  "network_submission_performed": false,
+  "practice_or_race_score_measured": false
+}

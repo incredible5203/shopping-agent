@@ -1,0 +1,44 @@
+{
+  "family": "multi_optimizer",
+  "title": "다중 속성 최적화형",
+  "artifact": "miners/02_multi_optimizer/agent.py",
+  "derivation": "Reviewed winner mechanisms independently reimplemented; original winner files are preserved as research baselines. This is not a literal source fork or a measured performance descendant.",
+  "baseline_sources": [
+    {
+      "version": "06abd4ae-ccb0-7c12-8000-e2827802cc51",
+      "path": "winners/research/raw-leaders/06abd4ae-ccb0-7c12-8000-e2827802cc51/agent.py",
+      "sha256": "0b6acea9898912da9d7a3b71123085ea799dde789c10e779a7bc3dce0fec68ca",
+      "name": "Destroyer"
+    },
+    {
+      "version": "06ab8109-0710-7746-8000-ecd14be745d1",
+      "path": "winners/agents/06ab8109-0710-7746-8000-ecd14be745d1/agent.py",
+      "sha256": "652da085b9bb94eb1d8c875412ca59b9b208c07e44db3d93f598c61952b2a985",
+      "name": "C.RONALDO"
+    }
+  ],
+  "mechanisms": [
+    "Destroyer: 조건·순위·근거 단계 분리",
+    "C.RONALDO: 후보 회수 범위 보완"
+  ],
+  "enhancements": [
+    "하드 조건 교집합 후 요청 순서 비교",
+    "단위 불명은 unknown",
+    "Decimal 장바구니·쿠폰 계산",
+    "고정 색상·상품·단위 표 제거",
+    "4개 초기 표본과 비교 우선 큐"
+  ],
+  "preflight": {
+    "bytes": 92883,
+    "sha256": "346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9",
+    "safety_limit_bytes": 900000,
+    "headroom_bytes": 807117,
+    "utf8": true,
+    "syntax": true,
+    "single_entry_point": true,
+    "local_static_checks": true,
+    "server_acceptance_guaranteed": false
+  },
+  "practice_evaluated": false,
+  "submitted": false
+}

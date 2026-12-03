@@ -1,0 +1,28 @@
+{
+  "recorded_at_utc": "2026-12-03T09:37:09.797267+00:00",
+  "command": "PYTHONPATH=/tmp/oro-private-test-deps python3 -m pytest -q private/oro/tests",
+  "result": "153 passed in 0.69s",
+  "exit_code": 0,
+  "counts": {
+    "historical_profile": 37,
+    "strategy_engine": 55,
+    "runtime_integration": 50,
+    "submission_artifacts": 11
+  },
+  "scope": "Offline mocks only. No archived winner imported/executed, network, practice scoring, paid inference, or live submission. Test success does not establish a race score.",
+  "source_sha256": {
+    "tests/test_strategy_engine.py": "e7eb9cb6eb5b81538cb43d6db82ce5554ab3be51ae6373a67d863a0b28cd956a",
+    "tests/test_agent.py": "cf9063220c37a4b4fb4dcb1f3423665688b15cdcc11a75644144814a492dd399",
+    "tests/test_mining_runtime.py": "0c01b40f1bfdf661a675aa3061f14943bcec51decfedd2a42af3209e00782400",
+    "tests/test_submission_artifacts.py": "8217cd2ed38dd50ff0d666f8038b5ff74cda0637586b19dedd1bbc6132edfd20",
+    "profile_support.py": "06b30df882bdfca131c4241763f5bc3cfc7fd56e8531f261674557b937464096",
+    "strategy_engine.py": "6a1ea293d09334875456bbaf05fa7f925f2af31f83d97271a83194e602433052",
+    "mining_runtime.py": "80610e0743ef8105708c4d4c974f6e803600634a946a9bf06305d48ab98e7e2f",
+    "prepare_miners.py": "eb829767097014846657badbf6fdd10cc63738f1c24e8e364b61e255c8e02fca"
+  },
+  "artifact_sha256": {
+    "miners/01_single_precision/agent.py": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a",
+    "miners/02_multi_optimizer/agent.py": "346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9",
+    "miners/03_mixed_adaptive/agent.py": "2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73"
+  }
+}

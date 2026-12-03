@@ -1,0 +1,42 @@
+{
+  "family": "single_precision",
+  "title": "단일 속성 정밀형",
+  "artifact": "miners/01_single_precision/agent.py",
+  "derivation": "Reviewed winner mechanisms independently reimplemented; original winner files are preserved as research baselines. This is not a literal source fork or a measured performance descendant.",
+  "baseline_sources": [
+    {
+      "version": "06ab8109-0710-7746-8000-ecd14be745d1",
+      "path": "winners/agents/06ab8109-0710-7746-8000-ecd14be745d1/agent.py",
+      "sha256": "652da085b9bb94eb1d8c875412ca59b9b208c07e44db3d93f598c61952b2a985",
+      "name": "C.RONALDO"
+    },
+    {
+      "version": "06aa2d6f-df02-7958-8000-680be7bc9809",
+      "path": "winners/agents/06aa2d6f-df02-7958-8000-680be7bc9809/agent.py",
+      "sha256": "1b80ab250173aa41d34b2500ddd4c5ca2177494404eedb9b08ce807b5a7d7ce7",
+      "name": "hioro"
+    }
+  ],
+  "mechanisms": [
+    "C.RONALDO: 관측 기반 검색 확장",
+    "hioro: 속성별 결정론 검증"
+  ],
+  "enhancements": [
+    "어느 하드 조건도 순위 벌점으로 바꾸지 않음",
+    "동적 속성명과 사실 출처",
+    "3개 초기 표본과 검증 우선 큐"
+  ],
+  "preflight": {
+    "bytes": 92884,
+    "sha256": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a",
+    "safety_limit_bytes": 900000,
+    "headroom_bytes": 807116,
+    "utf8": true,
+    "syntax": true,
+    "single_entry_point": true,
+    "local_static_checks": true,
+    "server_acceptance_guaranteed": false
+  },
+  "practice_evaluated": false,
+  "submitted": false
+}

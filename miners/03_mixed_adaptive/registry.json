@@ -1,0 +1,44 @@
+{
+  "family": "mixed_adaptive",
+  "title": "혼합 적응형",
+  "artifact": "miners/03_mixed_adaptive/agent.py",
+  "derivation": "Reviewed winner mechanisms independently reimplemented; original winner files are preserved as research baselines. This is not a literal source fork or a measured performance descendant.",
+  "baseline_sources": [
+    {
+      "version": "06b105ae-7172-74b7-8000-55560959112a",
+      "path": "winners/agents/06b105ae-7172-74b7-8000-55560959112a/agent.py",
+      "sha256": "83e6908e9bf4b25032b8486d5f79ea58e90014dbf43e6f256b3a6c76d3319a30",
+      "name": "REIGN"
+    },
+    {
+      "version": "06b09b00-4a6a-7ea4-8000-24cdb7213321",
+      "path": "winners/agents/06b09b00-4a6a-7ea4-8000-24cdb7213321/agent.py",
+      "sha256": "e4bb720f55c10c164c911ca8100e69f5e409c9e22b4e863c5cb3be9993137994",
+      "name": "Ken"
+    }
+  ],
+  "mechanisms": [
+    "REIGN: 현재 세계의 검색·변경·최종 점검",
+    "Ken: 질문 계획·부정 조건·호환 및 참조 요구"
+  ],
+  "enhancements": [
+    "요구·절차·장바구니 revision 분리",
+    "최신 증거만 stale 상태 해제",
+    "수량 변경 뒤 승인 재요구",
+    "질문 및 종료 예산의 의존관계 예약",
+    "5개 초기 표본과 변경·질문 우선 큐"
+  ],
+  "preflight": {
+    "bytes": 92882,
+    "sha256": "2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73",
+    "safety_limit_bytes": 900000,
+    "headroom_bytes": 807118,
+    "utf8": true,
+    "syntax": true,
+    "single_entry_point": true,
+    "local_static_checks": true,
+    "server_acceptance_guaranteed": false
+  },
+  "practice_evaluated": false,
+  "submitted": false
+}

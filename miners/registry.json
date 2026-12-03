@@ -1,0 +1,136 @@
+{
+  "strategy_count": 3,
+  "source_size_policy": "UTF-8 byte length strictly below 900000, no encoding/compression/exec packing",
+  "entries": [
+    {
+      "family": "single_precision",
+      "title": "단일 속성 정밀형",
+      "artifact": "miners/01_single_precision/agent.py",
+      "derivation": "Reviewed winner mechanisms independently reimplemented; original winner files are preserved as research baselines. This is not a literal source fork or a measured performance descendant.",
+      "baseline_sources": [
+        {
+          "version": "06ab8109-0710-7746-8000-ecd14be745d1",
+          "path": "winners/agents/06ab8109-0710-7746-8000-ecd14be745d1/agent.py",
+          "sha256": "652da085b9bb94eb1d8c875412ca59b9b208c07e44db3d93f598c61952b2a985",
+          "name": "C.RONALDO"
+        },
+        {
+          "version": "06aa2d6f-df02-7958-8000-680be7bc9809",
+          "path": "winners/agents/06aa2d6f-df02-7958-8000-680be7bc9809/agent.py",
+          "sha256": "1b80ab250173aa41d34b2500ddd4c5ca2177494404eedb9b08ce807b5a7d7ce7",
+          "name": "hioro"
+        }
+      ],
+      "mechanisms": [
+        "C.RONALDO: 관측 기반 검색 확장",
+        "hioro: 속성별 결정론 검증"
+      ],
+      "enhancements": [
+        "어느 하드 조건도 순위 벌점으로 바꾸지 않음",
+        "동적 속성명과 사실 출처",
+        "3개 초기 표본과 검증 우선 큐"
+      ],
+      "preflight": {
+        "bytes": 92884,
+        "sha256": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a",
+        "safety_limit_bytes": 900000,
+        "headroom_bytes": 807116,
+        "utf8": true,
+        "syntax": true,
+        "single_entry_point": true,
+        "local_static_checks": true,
+        "server_acceptance_guaranteed": false
+      },
+      "practice_evaluated": false,
+      "submitted": false
+    },
+    {
+      "family": "multi_optimizer",
+      "title": "다중 속성 최적화형",
+      "artifact": "miners/02_multi_optimizer/agent.py",
+      "derivation": "Reviewed winner mechanisms independently reimplemented; original winner files are preserved as research baselines. This is not a literal source fork or a measured performance descendant.",
+      "baseline_sources": [
+        {
+          "version": "06abd4ae-ccb0-7c12-8000-e2827802cc51",
+          "path": "winners/research/raw-leaders/06abd4ae-ccb0-7c12-8000-e2827802cc51/agent.py",
+          "sha256": "0b6acea9898912da9d7a3b71123085ea799dde789c10e779a7bc3dce0fec68ca",
+          "name": "Destroyer"
+        },
+        {
+          "version": "06ab8109-0710-7746-8000-ecd14be745d1",
+          "path": "winners/agents/06ab8109-0710-7746-8000-ecd14be745d1/agent.py",
+          "sha256": "652da085b9bb94eb1d8c875412ca59b9b208c07e44db3d93f598c61952b2a985",
+          "name": "C.RONALDO"
+        }
+      ],
+      "mechanisms": [
+        "Destroyer: 조건·순위·근거 단계 분리",
+        "C.RONALDO: 후보 회수 범위 보완"
+      ],
+      "enhancements": [
+        "하드 조건 교집합 후 요청 순서 비교",
+        "단위 불명은 unknown",
+        "Decimal 장바구니·쿠폰 계산",
+        "고정 색상·상품·단위 표 제거",
+        "4개 초기 표본과 비교 우선 큐"
+      ],
+      "preflight": {
+        "bytes": 92883,
+        "sha256": "346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9",
+        "safety_limit_bytes": 900000,
+        "headroom_bytes": 807117,
+        "utf8": true,
+        "syntax": true,
+        "single_entry_point": true,
+        "local_static_checks": true,
+        "server_acceptance_guaranteed": false
+      },
+      "practice_evaluated": false,
+      "submitted": false
+    },
+    {
+      "family": "mixed_adaptive",
+      "title": "혼합 적응형",
+      "artifact": "miners/03_mixed_adaptive/agent.py",
+      "derivation": "Reviewed winner mechanisms independently reimplemented; original winner files are preserved as research baselines. This is not a literal source fork or a measured performance descendant.",
+      "baseline_sources": [
+        {
+          "version": "06b105ae-7172-74b7-8000-55560959112a",
+          "path": "winners/agents/06b105ae-7172-74b7-8000-55560959112a/agent.py",
+          "sha256": "83e6908e9bf4b25032b8486d5f79ea58e90014dbf43e6f256b3a6c76d3319a30",
+          "name": "REIGN"
+        },
+        {
+          "version": "06b09b00-4a6a-7ea4-8000-24cdb7213321",
+          "path": "winners/agents/06b09b00-4a6a-7ea4-8000-24cdb7213321/agent.py",
+          "sha256": "e4bb720f55c10c164c911ca8100e69f5e409c9e22b4e863c5cb3be9993137994",
+          "name": "Ken"
+        }
+      ],
+      "mechanisms": [
+        "REIGN: 현재 세계의 검색·변경·최종 점검",
+        "Ken: 질문 계획·부정 조건·호환 및 참조 요구"
+      ],
+      "enhancements": [
+        "요구·절차·장바구니 revision 분리",
+        "최신 증거만 stale 상태 해제",
+        "수량 변경 뒤 승인 재요구",
+        "질문 및 종료 예산의 의존관계 예약",
+        "5개 초기 표본과 변경·질문 우선 큐"
+      ],
+      "preflight": {
+        "bytes": 92882,
+        "sha256": "2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73",
+        "safety_limit_bytes": 900000,
+        "headroom_bytes": 807118,
+        "utf8": true,
+        "syntax": true,
+        "single_entry_point": true,
+        "local_static_checks": true,
+        "server_acceptance_guaranteed": false
+      },
+      "practice_evaluated": false,
+      "submitted": false
+    }
+  ]
+}
