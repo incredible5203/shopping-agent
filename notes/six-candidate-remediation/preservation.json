@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "valid": true,
+  "previous_delivery_commit": "8b3d444df549114d6b650a027c711b7c47469362",
+  "source_input_commit": "85eba17e9990f7ca47f59e145008ee957f3ce0e7",
+  "preservation_index": {
+    "path": "notes/six-candidate-remediation/before.json",
+    "bytes": 594190,
+    "sha256": "401380ecfbf8e015bd989c4ac1bc0c2124a86d3da5bc8d698e7ac409e4f8ccec"
+  },
+  "preserved_indexed_files": 2891,
+  "preserved_previous_delivery_report": {
+    "path": "notes/strategy-delivery-validation.json",
+    "bytes": 130549,
+    "sha256": "69eca2b4d6d9e501b50bea253fcf7fa0749e03d38b05dd4d94f780bdb38f61e4"
+  },
+  "review_history_files": 16,
+  "review_history_source_commit": "e66d4db3dd354f1db56e6cfc01be130d0de422b5",
+  "frozen_baseline_comparisons": [
+    {
+      "family": "single_precision",
+      "slot": "repaired_primary",
+      "artifact": {
+        "path": "miners/01_single_precision/agent.py",
+        "bytes": 230201,
+        "sha256": "e7d09ebccf56f9dbf6d5d2d63a5f649d42d78a39676584bb5b017fbb400f0f40"
+      },
+      "baseline_artifact": "miners/01_single_precision/baselines/v1/agent.py",
+      "baseline_sha256": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a",
+      "baseline_bytes": 92884,
+      "candidate_differs_from_frozen_base": true,
+      "byte_delta_from_frozen_base": 137317,
+      "comparison_scope": "Identity, size and byte difference only; not a measured performance comparison."
+    },
+    {
+      "family": "single_precision",
+      "slot": "independent_alternative",
+      "artifact": {
+        "path": "miners/01_single_precision/agent_v1.py",
+        "bytes": 150560,
+        "sha256": "4c3c69a62611312446a22ce8e4ec6336dc325259f667e3a4e5c917af668179a6"
+      },
+      "baseline_artifact": "miners/01_single_precision/baselines/v1/agent.py",
+      "baseline_sha256": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a",
+      "baseline_bytes": 92884,
+      "candidate_differs_from_frozen_base": true,
+      "byte_delta_from_frozen_base": 57676,
+      "comparison_scope": "Identity, size and byte difference only; not a measured performance comparison."
+    },
+    {
+      "family": "multi_optimizer",
+      "slot": "repaired_primary",
+      "artifact": {
+        "path": "miners/02_multi_optimizer/agent.py",
+        "bytes": 211001,
+        "sha256": "7c7a08ad53f722dfff33d8271b1f41198cc57763a82de1f76d8fbb00541351fb"
+      },
+      "baseline_artifact": "miners/02_multi_optimizer/baselines/v1/agent.py",
+      "baseline_sha256": "346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9",
+      "baseline_bytes": 92883,
+      "candidate_differs_from_frozen_base": true,
+      "byte_delta_from_frozen_base": 118118,
+      "comparison_scope": "Identity, size and byte difference only; not a measured performance comparison."
+    },
+    {
+      "family": "multi_optimizer",
+      "slot": "independent_alternative",
+      "artifact": {
+        "path": "miners/02_multi_optimizer/agent_v1.py",
+        "bytes": 128487,
+        "sha256": "4182afe18b3f81f1669978a2b1e37430b76505fcf950bb839c860bc9564439bd"
+      },
+      "baseline_artifact": "miners/02_multi_optimizer/baselines/v1/agent.py",
+      "baseline_sha256": "346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9",
+      "baseline_bytes": 92883,
+      "candidate_differs_from_frozen_base": true,
+      "byte_delta_from_frozen_base": 35604,
+      "comparison_scope": "Identity, size and byte difference only; not a measured performance comparison."
+    },
+    {
+      "family": "mixed_adaptive",
+      "slot": "repaired_primary",
+      "artifact": {
+        "path": "miners/03_mixed_adaptive/agent.py",
+        "bytes": 388006,
+        "sha256": "75d9054e7a0cf02c4f6931e2f6ce965d0fb6d087fbd19e86d2fad8964b6cea81"
+      },
+      "baseline_artifact": "miners/03_mixed_adaptive/baselines/v1/agent.py",
+      "baseline_sha256": "2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73",
+      "baseline_bytes": 92882,
+      "candidate_differs_from_frozen_base": true,
+      "byte_delta_from_frozen_base": 295124,
+      "comparison_scope": "Identity, size and byte difference only; not a measured performance comparison."
+    },
+    {
+      "family": "mixed_adaptive",
+      "slot": "independent_alternative",
+      "artifact": {
+        "path": "miners/03_mixed_adaptive/agent_v1.py",
+        "bytes": 106016,
+        "sha256": "05cc8d6ceac2487d52c4ecefece4fc9849e13c7da9b38897072713ea30cdd3ea"
+      },
+      "baseline_artifact": "miners/03_mixed_adaptive/baselines/v1/agent.py",
+      "baseline_sha256": "2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73",
+      "baseline_bytes": 92882,
+      "candidate_differs_from_frozen_base": true,
+      "byte_delta_from_frozen_base": 13134,
+      "comparison_scope": "Identity, size and byte difference only; not a measured performance comparison."
+    }
+  ],
+  "public_reference_commit": "cded183d1f67b74677a2e5600734a5b1064f9e90",
+  "public_reference_clean": true,
+  "archived_sources_executed": false
+}

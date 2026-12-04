@@ -1,0 +1,564 @@
+{
+  "schema_version": 1,
+  "status": "implemented_and_verified_offline",
+  "branch": "master",
+  "source_input_commit": "85eba17e9990f7ca47f59e145008ee957f3ce0e7",
+  "previous_delivery_commit": "8b3d444df549114d6b650a027c711b7c47469362",
+  "review_commit": "3aeecaca518479ce0840c89cd4baa1ea60f17933",
+  "inventory": {
+    "path": "miners/six-candidates.json",
+    "bytes": 20695,
+    "sha256": "72d16a63499c98b51b5be4dcce4c94a67e9a47c6bc911eb42711d77bf3203d60"
+  },
+  "candidate_count": 6,
+  "family_count": 3,
+  "current_candidates": [
+    {
+      "family": "single_precision",
+      "slot": "repaired_primary",
+      "implementation_id": "single_precision.verification_fsm.v4",
+      "source": {
+        "path": "implementations/single_precision/agent.py",
+        "bytes": 230201,
+        "sha256": "e7d09ebccf56f9dbf6d5d2d63a5f649d42d78a39676584bb5b017fbb400f0f40"
+      },
+      "artifact": {
+        "path": "miners/01_single_precision/agent.py",
+        "bytes": 230201,
+        "sha256": "e7d09ebccf56f9dbf6d5d2d63a5f649d42d78a39676584bb5b017fbb400f0f40"
+      },
+      "development_baseline": {
+        "family": "single_precision",
+        "baseline_id": "single_precision.v1",
+        "artifact": "miners/01_single_precision/baselines/v1/agent.py",
+        "sha256": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a",
+        "bytes": 92884,
+        "original_artifact": "miners/01_single_precision/agent.py",
+        "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+      }
+    },
+    {
+      "family": "single_precision",
+      "slot": "independent_alternative",
+      "implementation_id": "single_precision.obligation_graph.v2",
+      "source": {
+        "path": "implementations/single_precision/alternate.py",
+        "bytes": 150560,
+        "sha256": "4c3c69a62611312446a22ce8e4ec6336dc325259f667e3a4e5c917af668179a6"
+      },
+      "artifact": {
+        "path": "miners/01_single_precision/agent_v1.py",
+        "bytes": 150560,
+        "sha256": "4c3c69a62611312446a22ce8e4ec6336dc325259f667e3a4e5c917af668179a6"
+      },
+      "development_baseline": {
+        "family": "single_precision",
+        "baseline_id": "single_precision.v1",
+        "artifact": "miners/01_single_precision/baselines/v1/agent.py",
+        "sha256": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a",
+        "bytes": 92884,
+        "original_artifact": "miners/01_single_precision/agent.py",
+        "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+      }
+    },
+    {
+      "family": "multi_optimizer",
+      "slot": "repaired_primary",
+      "implementation_id": "multi_optimizer.constraint_table.v4",
+      "source": {
+        "path": "implementations/multi_optimizer/agent.py",
+        "bytes": 211001,
+        "sha256": "7c7a08ad53f722dfff33d8271b1f41198cc57763a82de1f76d8fbb00541351fb"
+      },
+      "artifact": {
+        "path": "miners/02_multi_optimizer/agent.py",
+        "bytes": 211001,
+        "sha256": "7c7a08ad53f722dfff33d8271b1f41198cc57763a82de1f76d8fbb00541351fb"
+      },
+      "development_baseline": {
+        "family": "multi_optimizer",
+        "baseline_id": "multi_optimizer.v1",
+        "artifact": "miners/02_multi_optimizer/baselines/v1/agent.py",
+        "sha256": "346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9",
+        "bytes": 92883,
+        "original_artifact": "miners/02_multi_optimizer/agent.py",
+        "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+      }
+    },
+    {
+      "family": "multi_optimizer",
+      "slot": "independent_alternative",
+      "implementation_id": "multi_optimizer.basket_frontier.v2",
+      "source": {
+        "path": "implementations/multi_optimizer/alternate.py",
+        "bytes": 128487,
+        "sha256": "4182afe18b3f81f1669978a2b1e37430b76505fcf950bb839c860bc9564439bd"
+      },
+      "artifact": {
+        "path": "miners/02_multi_optimizer/agent_v1.py",
+        "bytes": 128487,
+        "sha256": "4182afe18b3f81f1669978a2b1e37430b76505fcf950bb839c860bc9564439bd"
+      },
+      "development_baseline": {
+        "family": "multi_optimizer",
+        "baseline_id": "multi_optimizer.v1",
+        "artifact": "miners/02_multi_optimizer/baselines/v1/agent.py",
+        "sha256": "346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9",
+        "bytes": 92883,
+        "original_artifact": "miners/02_multi_optimizer/agent.py",
+        "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+      }
+    },
+    {
+      "family": "mixed_adaptive",
+      "slot": "repaired_primary",
+      "implementation_id": "mixed_adaptive.orchestrator.v4",
+      "source": {
+        "path": "implementations/mixed_adaptive/agent.py",
+        "bytes": 388006,
+        "sha256": "75d9054e7a0cf02c4f6931e2f6ce965d0fb6d087fbd19e86d2fad8964b6cea81"
+      },
+      "artifact": {
+        "path": "miners/03_mixed_adaptive/agent.py",
+        "bytes": 388006,
+        "sha256": "75d9054e7a0cf02c4f6931e2f6ce965d0fb6d087fbd19e86d2fad8964b6cea81"
+      },
+      "development_baseline": {
+        "family": "mixed_adaptive",
+        "baseline_id": "mixed_adaptive.v1",
+        "artifact": "miners/03_mixed_adaptive/baselines/v1/agent.py",
+        "sha256": "2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73",
+        "bytes": 92882,
+        "original_artifact": "miners/03_mixed_adaptive/agent.py",
+        "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+      }
+    },
+    {
+      "family": "mixed_adaptive",
+      "slot": "independent_alternative",
+      "implementation_id": "mixed_adaptive.transaction_workflow.v2",
+      "source": {
+        "path": "implementations/mixed_adaptive/alternate.py",
+        "bytes": 106016,
+        "sha256": "05cc8d6ceac2487d52c4ecefece4fc9849e13c7da9b38897072713ea30cdd3ea"
+      },
+      "artifact": {
+        "path": "miners/03_mixed_adaptive/agent_v1.py",
+        "bytes": 106016,
+        "sha256": "05cc8d6ceac2487d52c4ecefece4fc9849e13c7da9b38897072713ea30cdd3ea"
+      },
+      "development_baseline": {
+        "family": "mixed_adaptive",
+        "baseline_id": "mixed_adaptive.v1",
+        "artifact": "miners/03_mixed_adaptive/baselines/v1/agent.py",
+        "sha256": "2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73",
+        "bytes": 92882,
+        "original_artifact": "miners/03_mixed_adaptive/agent.py",
+        "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+      }
+    }
+  ],
+  "build_input_bindings": [
+    {
+      "path": "candidate_structure.py",
+      "bytes": 6204,
+      "sha256": "c813d23d326111b1bd87d7d814700ae49b761d8237111ccd06ccca1c22f49e80"
+    },
+    {
+      "path": "implementations/mixed_adaptive/agent.py",
+      "bytes": 388006,
+      "sha256": "75d9054e7a0cf02c4f6931e2f6ce965d0fb6d087fbd19e86d2fad8964b6cea81"
+    },
+    {
+      "path": "implementations/mixed_adaptive/alternate.py",
+      "bytes": 106016,
+      "sha256": "05cc8d6ceac2487d52c4ecefece4fc9849e13c7da9b38897072713ea30cdd3ea"
+    },
+    {
+      "path": "implementations/multi_optimizer/agent.py",
+      "bytes": 211001,
+      "sha256": "7c7a08ad53f722dfff33d8271b1f41198cc57763a82de1f76d8fbb00541351fb"
+    },
+    {
+      "path": "implementations/multi_optimizer/alternate.py",
+      "bytes": 128487,
+      "sha256": "4182afe18b3f81f1669978a2b1e37430b76505fcf950bb839c860bc9564439bd"
+    },
+    {
+      "path": "implementations/single_precision/agent.py",
+      "bytes": 230201,
+      "sha256": "e7d09ebccf56f9dbf6d5d2d63a5f649d42d78a39676584bb5b017fbb400f0f40"
+    },
+    {
+      "path": "implementations/single_precision/alternate.py",
+      "bytes": 150560,
+      "sha256": "4c3c69a62611312446a22ce8e4ec6336dc325259f667e3a4e5c917af668179a6"
+    },
+    {
+      "path": "miners/01_single_precision/README.md",
+      "bytes": 3082,
+      "sha256": "a17bd41c9a5154dc02a653339bde9f98f2669504232d976f524e549ff5372e4a"
+    },
+    {
+      "path": "miners/01_single_precision/agent.py",
+      "bytes": 230201,
+      "sha256": "e7d09ebccf56f9dbf6d5d2d63a5f649d42d78a39676584bb5b017fbb400f0f40"
+    },
+    {
+      "path": "miners/01_single_precision/baselines/v1/agent.py",
+      "bytes": 92884,
+      "sha256": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a"
+    },
+    {
+      "path": "miners/01_single_precision/controls/reviewed_agent_v1/README.md",
+      "bytes": 2330,
+      "sha256": "d11debb90a7f72a0fe0a2b6186b0b15505972f04fb3f2a6c06f20206e9b3c02b"
+    },
+    {
+      "path": "miners/01_single_precision/controls/reviewed_agent_v1/REVIEW_Wesley_agent_v1.md",
+      "bytes": 20492,
+      "sha256": "567db77eaeed639f311276fa7e7173a3430f49eefa634a27059ab3559fe6e703"
+    },
+    {
+      "path": "miners/01_single_precision/controls/reviewed_agent_v1/agent.py",
+      "bytes": 197752,
+      "sha256": "4cfa75d88b2cea95643ab422e504ca1837ab8e45bd1c60af9d6427f5126a7b9b"
+    },
+    {
+      "path": "miners/01_single_precision/controls/reviewed_agent_v1/agent_v1.py",
+      "bytes": 197752,
+      "sha256": "4cfa75d88b2cea95643ab422e504ca1837ab8e45bd1c60af9d6427f5126a7b9b"
+    },
+    {
+      "path": "miners/01_single_precision/controls/reviewed_agent_v1/registry.json",
+      "bytes": 3811,
+      "sha256": "c2457793a6575d8dcdf30a4cafd0f1b5c11dcb7e38cbdc0490b724785fbe20b7"
+    },
+    {
+      "path": "miners/01_single_precision/registry.json",
+      "bytes": 3811,
+      "sha256": "ada28ff0788710550af49dec3893e30a1bc68f2c2d19919b90af9571e89135d0"
+    },
+    {
+      "path": "miners/02_multi_optimizer/README.md",
+      "bytes": 3104,
+      "sha256": "d57a25c09174a1b2fb0f6eb10617eef2330c692a6a21c721b74879e044769e19"
+    },
+    {
+      "path": "miners/02_multi_optimizer/agent.py",
+      "bytes": 211001,
+      "sha256": "7c7a08ad53f722dfff33d8271b1f41198cc57763a82de1f76d8fbb00541351fb"
+    },
+    {
+      "path": "miners/02_multi_optimizer/baselines/v1/agent.py",
+      "bytes": 92883,
+      "sha256": "346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9"
+    },
+    {
+      "path": "miners/02_multi_optimizer/controls/reviewed_agent_v1/README.md",
+      "bytes": 2353,
+      "sha256": "9058144f3bf76ad9fce2a70d76b15a662d9a6622800a3abfe2b26b85547c0bb5"
+    },
+    {
+      "path": "miners/02_multi_optimizer/controls/reviewed_agent_v1/REVIEW_Wesley_agent_v1.md",
+      "bytes": 22043,
+      "sha256": "5d24b127fe3b276b7497972737801e75062c57e6b6069f8885a0e625d9eba079"
+    },
+    {
+      "path": "miners/02_multi_optimizer/controls/reviewed_agent_v1/agent.py",
+      "bytes": 180792,
+      "sha256": "012e17c8fa5d22ce8f978a4a2e7525d41c40156d316868a804aeb4771bd93044"
+    },
+    {
+      "path": "miners/02_multi_optimizer/controls/reviewed_agent_v1/agent_v1.py",
+      "bytes": 180792,
+      "sha256": "012e17c8fa5d22ce8f978a4a2e7525d41c40156d316868a804aeb4771bd93044"
+    },
+    {
+      "path": "miners/02_multi_optimizer/controls/reviewed_agent_v1/registry.json",
+      "bytes": 3829,
+      "sha256": "312c9245594fa846b61e47a07a63f3c04ae267248e30c65880bb4e4de6b3ba82"
+    },
+    {
+      "path": "miners/02_multi_optimizer/registry.json",
+      "bytes": 3829,
+      "sha256": "79279b1b124d804f75a601658dd0d0bf0ffa76fa82d37a0b4962972c71f5aa61"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/README.md",
+      "bytes": 3090,
+      "sha256": "9421b383d03889c4ac747d1146a3ae9bd30fee82d54753709949a10d736ef3f0"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/agent.py",
+      "bytes": 388006,
+      "sha256": "75d9054e7a0cf02c4f6931e2f6ce965d0fb6d087fbd19e86d2fad8964b6cea81"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/baselines/v1/agent.py",
+      "bytes": 92882,
+      "sha256": "2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/controls/preserved_round3/README.md",
+      "bytes": 3437,
+      "sha256": "0528f61a8169dac63116bc967680b375ed935f7ddd3ddb4e727bb76952a55cba"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/controls/preserved_round3/agent.py",
+      "bytes": 272012,
+      "sha256": "71e26ed46429e72c15c760314adb71fcd1c7466208fa5a94daa3edc67abd4394"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/controls/preserved_round3/refactor-control.v1.json",
+      "bytes": 893,
+      "sha256": "2e43456bfa783e28d3952700d455f83e51d2dfb84927d07e9d63464164be442f"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/controls/preserved_round3/registry.json",
+      "bytes": 4069,
+      "sha256": "0c4088b9d71a47d728813747370b5cc3252f09a7db797aa549ec9a93d1afb7eb"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/controls/reviewed_agent_v1/README.md",
+      "bytes": 2340,
+      "sha256": "ccf3d5a475a92fa42529276c46737ea4e2d739778e725234b2a44621d899d1bd"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/controls/reviewed_agent_v1/REVIEW_Wesley_agent_v1.md",
+      "bytes": 21262,
+      "sha256": "0cdfc3967bd37464bfe9dafb9b55212fe1e144f74bc7d2f7d80bf637a4ee376a"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/controls/reviewed_agent_v1/agent.py",
+      "bytes": 371771,
+      "sha256": "1c6ca9c726a69693eb8665c37b52e8194709dcdbdf49566669e42144b2fa4e3b"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/controls/reviewed_agent_v1/agent_v1.py",
+      "bytes": 371771,
+      "sha256": "1c6ca9c726a69693eb8665c37b52e8194709dcdbdf49566669e42144b2fa4e3b"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/controls/reviewed_agent_v1/registry.json",
+      "bytes": 4015,
+      "sha256": "6f5919d07c3aec6386285cbe73e1c9e3f408a3445b5c597b244815a13451174d"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/registry.json",
+      "bytes": 4015,
+      "sha256": "28d7a14590ef16ab729d7f55202603841eaef5373a98c5aeb6d13af72d6bd7e8"
+    },
+    {
+      "path": "miners/baselines.json",
+      "bytes": 1764,
+      "sha256": "c1390e1c8ad466f930e172bd0edf90c9519eca937e14fe2371e63098b67b24cf"
+    },
+    {
+      "path": "miners/refactor-control.json",
+      "bytes": 1596,
+      "sha256": "b7fa485d87971972904317fd5395b4c679652dcd72ff02ce5429249640b007bf"
+    },
+    {
+      "path": "miners/registry.json",
+      "bytes": 14364,
+      "sha256": "c096d5f0749f362208ba10d2f1fd98505505bcc4092deb1cceb21edb7b783398"
+    },
+    {
+      "path": "miners/reviewed-v1-preservation.json",
+      "bytes": 4543,
+      "sha256": "7537b04a275c051963099f6cadf4152317f90b8fa657a7ea9a34673c9e4afc81"
+    },
+    {
+      "path": "notes/six-agent-delivery/previous-review-candidates-v1.json",
+      "bytes": 10220,
+      "sha256": "3a27409045eea942edf0584bc8b1fdcd5bc0d2b1e8c581c59aba83ffe9da7115"
+    },
+    {
+      "path": "prepare_miners.py",
+      "bytes": 33208,
+      "sha256": "68e0d0f0314a5275e6c507b73d16176b8eec11ea5b1859ed923f448388951f90"
+    },
+    {
+      "path": "prepare_six_miners.py",
+      "bytes": 7786,
+      "sha256": "e0860fdb24d49831527afd5e2b06acec33ba3a03c690ed5f5cf81a91238e4de0"
+    },
+    {
+      "path": "review_history.py",
+      "bytes": 2960,
+      "sha256": "1abfe16fa6cc878170aed874f116661970274f374be5348677c604d12578e336"
+    }
+  ],
+  "regression_tests": [
+    {
+      "path": "tests/test_delivery_evidence_output.py",
+      "bytes": 1278,
+      "sha256": "5eaee85dc19c5eb49b194ca3e43a8a9959f4a9cdc21a2cc70a3edb06bbafaf06"
+    },
+    {
+      "path": "tests/test_independent_family_contracts.py",
+      "bytes": 85752,
+      "sha256": "95be790e19652176dc90207884f7669e3249f11b99f6a4070531d1d7ab51eac9"
+    },
+    {
+      "path": "tests/test_mixed_alternate_contracts.py",
+      "bytes": 21925,
+      "sha256": "93051acc347f2bfec045a4791264ee4688ac75acb295680a199abf3feb2d2bfe"
+    },
+    {
+      "path": "tests/test_mixed_round4_remediation.py",
+      "bytes": 39137,
+      "sha256": "857d8231b1395ef167899376c4c37b5cff9b0a762ab27662c8a0ea33ab9af6ba"
+    },
+    {
+      "path": "tests/test_mixed_six_remediation.py",
+      "bytes": 36263,
+      "sha256": "b73c4f8545a77e3572b4591736492d9291cd4b47354a315a8a955e7859b3dcd8"
+    },
+    {
+      "path": "tests/test_multi_optimizer_v2.py",
+      "bytes": 24650,
+      "sha256": "a74721d6916218440a11a7da6278537ac1159d7e844b4827ebf53b6adc335784"
+    },
+    {
+      "path": "tests/test_multi_six_remediation.py",
+      "bytes": 35853,
+      "sha256": "522fb60f9eb2c4d4ceb1649cd6c577185a0b09375c90b186cac08eec5340dd8a"
+    },
+    {
+      "path": "tests/test_single_precision_v2.py",
+      "bytes": 21686,
+      "sha256": "6a6ad37779d815e67ae632ba2b4c670a0bd6a9c0371ca092762751e803a0c46b"
+    },
+    {
+      "path": "tests/test_single_six_remediation.py",
+      "bytes": 40526,
+      "sha256": "2983e7605585c37cf8a94c955c9043ae098e39f43310b5dd13c55af509ab5cd5"
+    }
+  ],
+  "documentation": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 15405,
+      "sha256": "fa4736daea282c4c75dcfd6e4c1954905869b99b89371565730b1ee34070dae8"
+    },
+    {
+      "path": "notes/six-candidate-remediation.md",
+      "bytes": 11981,
+      "sha256": "0cec2fc186e3562d0823fbac1510a271a99fe86bcf97ce05e7e4825e77c62bc7"
+    },
+    {
+      "path": "implementations/mixed_adaptive/ALTERNATE.md",
+      "bytes": 9620,
+      "sha256": "20986aac9dffff46b7a0ef31e6a50b05db70550df78881f74218217c7c6a8189"
+    },
+    {
+      "path": "implementations/mixed_adaptive/README.md",
+      "bytes": 18590,
+      "sha256": "baba693a2c60df68a7fce4c02ec4ccac5638c916baaee63bfdb769b5aca5bf02"
+    },
+    {
+      "path": "implementations/multi_optimizer/ALTERNATE.md",
+      "bytes": 10362,
+      "sha256": "4453e5d5a99a0056bd102cef9b3cb12f7be1ebcc15155d253b05b2c818bc4847"
+    },
+    {
+      "path": "implementations/multi_optimizer/README.md",
+      "bytes": 24205,
+      "sha256": "e786c768de77c83b48604cdb5b9ab2650eb1d567718194af7a05a9ad954587a7"
+    },
+    {
+      "path": "implementations/single_precision/ALTERNATE.md",
+      "bytes": 7582,
+      "sha256": "85719b6a8555a579fb719130b8aa6a4ff6f87f7717beca7e91da1d0d7497edd2"
+    },
+    {
+      "path": "implementations/single_precision/README.md",
+      "bytes": 24591,
+      "sha256": "4477ee56c63e2be69daf78ac58c7e9d6bcc987e84b6e4c33a6f3591d928b51c5"
+    },
+    {
+      "path": "notes/six-candidate-remediation/single.md",
+      "bytes": 15025,
+      "sha256": "839af965653da4f61a5e2320cd41b7bbe084fdb365317e7d87603fdfc9e5ab3f"
+    },
+    {
+      "path": "notes/six-candidate-remediation/multi.md",
+      "bytes": 16627,
+      "sha256": "34101e8553ca123f312e66aa4006598ead80be35789671514e80f75028966089"
+    },
+    {
+      "path": "notes/six-candidate-remediation/mixed.md",
+      "bytes": 14928,
+      "sha256": "8988a43add95be349e1c46f34e80b9f4ed1188cd5a004c82237823db5b7359d3"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "notes/six-candidate-remediation/before.json",
+      "bytes": 594190,
+      "sha256": "401380ecfbf8e015bd989c4ac1bc0c2124a86d3da5bc8d698e7ac409e4f8ccec"
+    },
+    {
+      "path": "notes/six-candidate-remediation/preservation.json",
+      "bytes": 5016,
+      "sha256": "73e410cfeda40e8d5723dff35f155f9dfe4685e45ed1acb9afb96939dc8664f5"
+    },
+    {
+      "path": "notes/six-candidate-remediation/full-suite.xml",
+      "bytes": 803506,
+      "sha256": "0a32e4023c8bbd5e5a1b57787130c325ddfd5381a758a00dae12b25fd3a0f140"
+    },
+    {
+      "path": "notes/six-candidate-remediation/delivery-validation.json",
+      "bytes": 130786,
+      "sha256": "7bb3f4ecd694e532b99e9a011a13a15c367532ccbe534045b7f3303b2561b8d0"
+    },
+    {
+      "path": "notes/six-candidate-remediation/structure.json",
+      "bytes": 10750,
+      "sha256": "11371e6c81b24b30f416fc84d725dce227d41b249ed068aa2fff1d5c1f9ba84c"
+    }
+  ],
+  "validation": {
+    "complete_artifact_suite": {
+      "tests": 2669,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "elapsed_seconds_junit": 166.426,
+    "command": "env ORO_PARITY_ARTIFACTS=1 PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q tests --basetemp /tmp/oro-six-remediation-complete --junitxml notes/six-candidate-remediation/full-suite.xml -o junit_family=legacy --tb=short",
+    "new_regression_file_case_counts": {
+      "tests/test_single_six_remediation.py": 226,
+      "tests/test_multi_six_remediation.py": 166,
+      "tests/test_mixed_six_remediation.py": 89,
+      "tests/test_delivery_evidence_output.py": 2
+    },
+    "new_regression_file_cases": 483,
+    "focused_source_passed": {
+      "single": 707,
+      "multi": 651,
+      "mixed": 284
+    },
+    "focused_counts_overlap_full_suite": true,
+    "six_build_check_passed": true,
+    "approved_model_and_preflight_passed_for_all_six": true,
+    "strict_per_source_byte_limit": 900000,
+    "largest_source_bytes": 388006,
+    "preserved_indexed_files": 2891,
+    "previous_delivery_report_unchanged": true,
+    "review_history_check_passed": true,
+    "pair_count": 15,
+    "distinct_normalized_architectures": 6
+  },
+  "originality_scope": "All local candidate pairs; identifier/literal normalization and code/prompt fingerprints only. Does not reproduce ORO's detector or prove originality, reachability, performance or acceptance.",
+  "public_reference_commit": "cded183d1f67b74677a2e5600734a5b1064f9e90",
+  "public_reference_clean": true,
+  "archived_source_executed": false,
+  "live_inference_or_race_run": false,
+  "baseline_promoted": false,
+  "registered_or_submitted": false,
+  "scope_limit": "Scripted offline executor checks and local structure metrics; not measured extraction accuracy, race improvement or server integrity/acceptance clearance."
+}

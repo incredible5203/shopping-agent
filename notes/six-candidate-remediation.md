@@ -1,8 +1,8 @@
 # Six-candidate remediation and validation
 
-Status: all six source repairs are implemented and have passed their focused
-source gates. The committed build and complete artifact-level validation are
-pending; this record will be finalized after those gates.
+Status: implemented, rebuilt from committed inputs and verified offline. All six
+current candidates are prepared for Wesley's renewed review. This does not
+constitute a live score, baseline promotion or submission acceptance.
 
 ## Scope and provenance
 
@@ -31,6 +31,25 @@ The FSM, obligation graph, constraint table, heap/frontier, broad orchestrator
 and transactional workflow retain independent implementations. Shared external
 world fixtures and expected behaviors do not turn one implementation into an
 import, wrapper or renamed copy of another.
+
+## Current generated review files
+
+All six use source-input checkpoint `85eba17e9990f7ca47f59e145008ee957f3ce0e7` on `master`.
+The [six-candidate inventory](../miners/six-candidates.json) binds their complete
+source/artifact hashes, architecture identities, inference contracts and frozen
+family baseline identities. Generated files equal those committed sources byte
+for byte; the `agent_v1.py` filename identifies the current independent
+alternative, not an overwritten historical v1 base.
+
+| Family | Primary artifact | UTF-8 bytes | Alternative artifact | UTF-8 bytes |
+| --- | --- | ---: | --- | ---: |
+| Single precision | [agent.py](../miners/01_single_precision/agent.py) | 230201 | [agent_v1.py](../miners/01_single_precision/agent_v1.py) | 150560 |
+| Multi optimizer | [agent.py](../miners/02_multi_optimizer/agent.py) | 211001 | [agent_v1.py](../miners/02_multi_optimizer/agent_v1.py) | 128487 |
+| Mixed adaptive | [agent.py](../miners/03_mixed_adaptive/agent.py) | 388006 | [agent_v1.py](../miners/03_mixed_adaptive/agent_v1.py) | 106016 |
+
+Each readable standalone source is strictly below 900000 bytes and has exactly
+one synchronous `agent_main`. The largest retains 511994 bytes of headroom.
+There is no encoding, compression, dynamic execution or dead padding to fit.
 
 ## Required repair groups
 
@@ -91,30 +110,80 @@ review/probe evidence is unchanged.
 
 ## Validation and build workflow
 
-Focused regression suites first exercise the current source modules. Their
-loaders also accept `ORO_PARITY_ARTIFACTS=1` to exercise the generated delivery
-paths after rebuilding. They contain corrected positive outcomes and adversarial
-controls, including conditions that must remain unresolved safely.
+The complete suite ran against the generated filenames with
+`ORO_PARITY_ARTIFACTS=1`: **2669 passed in 166.46 seconds**, zero failures,
+errors or skipped cases. Raw evidence:
+[full-suite.xml](six-candidate-remediation/full-suite.xml).
 
-The complete final suite, preservation checks, source-size/model checks and
-15-pair structural comparison are recorded after implementation. Until that
-evidence is present, this draft makes no claim that the six repairs are complete.
+```bash
+env ORO_PARITY_ARTIFACTS=1 PYTHONPATH=/tmp/oro-private-test-deps \
+  PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q tests \
+  --basetemp /tmp/oro-six-remediation-complete \
+  --junitxml notes/six-candidate-remediation/full-suite.xml \
+  -o junit_family=legacy --tb=short
+```
+
+The new source-aware regression files also run unchanged at artifact paths:
+
+| New test file | Collected cases in the full artifact run |
+| --- | ---: |
+| `tests/test_single_six_remediation.py` | 226 |
+| `tests/test_multi_six_remediation.py` | 166 |
+| `tests/test_mixed_six_remediation.py` | 89 |
+| `tests/test_delivery_evidence_output.py` | 2 |
+
+These contribute 483 cases. Existing tests also gained billing parameterizations
+and shared parity coverage. The earlier assessment's 2177-case result is
+preserved separately; it is not overwritten. Focused source runs passed 707
+single, 651 multi and 284 mixed cases. Those commands overlap the full suite and
+one another; their counts must not be added as distinct coverage.
+
+The regression worlds include both successful completion and deliberately
+unresolved outcomes. Actual entrypoints test full-source contrast/negation,
+model-omitted conditional tails, separately required clauses, exact withdrawal,
+strict money bounds, and declared nested shopper statements after definite
+no-order refusal. Unconditional budget changes retain successful recovery with
+fresh consent. Missing conditions are not tested as safe merely because another
+unrelated gate happens to block purchase. Source text is checked independently
+of decoded `conditions_accounted`, revision or unresolved flags.
+
+| Final gate | Evidence and scope |
+| --- | --- |
+| Six reproducible builds | `prepare_six_miners.py --check` passes against the inventory's committed inputs; all six generated files equal their own source. |
+| Static source/model policy | The builders validate all six UTF-8/Python sources, entrypoint, size and approved non-thinking OpenRouter role/pin controls. |
+| Family delivery/archive validation | [delivery-validation.json](six-candidate-remediation/delivery-validation.json) passes the three primary family registries, designated bases and static research/archive checks, including 274 available raw-leader sources. Archived source was never executed. |
+| Historical preservation | [preservation.json](six-candidate-remediation/preservation.json) verifies all 2891 indexed historical files, the additional unchanged prior delivery report, 16 reviewed snapshot files and all three frozen bases; the six size/identity comparisons do not measure performance. |
+| Independent structure | [structure.json](six-candidate-remediation/structure.json) records all 15 pairs and six distinct normalized architectures. |
+| Bound evidence set | [manifest.json](six-candidate-remediation/manifest.json) binds the current inventory, sources, artifacts, tests, documentation and new evidence with SHA-256. |
+
+Within-family structural Jaccard values are 0.027835 for single, 0.035111 for
+multi and 0.010344 for mixed; corresponding prompt-shingle values are 0.030340,
+0.040574 and 0.002188. Seven normalized helper/math function shapes coincide in
+the multi pair (path assignment, schema validation, normalization, aggregation,
+retention, dominance and quote membership); neither other pair has an identical
+normalized function of the report's minimum size. These are transparent local
+fingerprints, not a reconstruction of the server detector or a proof of
+originality clearance.
 
 Build sequence on `master`:
 
 ```bash
 python3 prepare_miners.py
 # Commit exact changed source, builders and primary build inputs.
-python3 prepare_six_miners.py --source-commit <committed-input-checkpoint>
+python3 prepare_six_miners.py --source-commit 85eba17
 python3 prepare_six_miners.py --check
 python3 review_history.py --check
 python3 verify_strategy_delivery.py --output notes/six-candidate-remediation/delivery-validation.json
+python3 candidate_structure.py --output notes/six-candidate-remediation/structure.json
 ```
 
-The delivery verifier's new report is saved under this remediation's evidence
-directory; the prior validation report remains historical evidence. Repeated
-six-candidate checks reuse the manifest's source checkpoint and must not rewrite
-its provenance to a later unrelated commit.
+The source/input commit is `85eba17` (`Repair six independent miners and add
+behavioral regressions`). Generated alternatives, the updated six-candidate
+inventory and final evidence are recorded in the subsequent delivery commit.
+Repeated checks reuse the manifest's source checkpoint; they do not rewrite
+provenance to a later documentation commit. The previous validation report and
+original assessment/review manifests remain historical bytes. The public
+reference checkout remains clean at its inspected commit.
 
 ## Remaining boundaries
 
