@@ -1,0 +1,597 @@
+{
+  "schema_version": 1,
+  "status": "implemented_and_verified_offline",
+  "branch": "master",
+  "starting_commit": "44d2347a49cf66aba5f81fc2bb46596856a91084",
+  "review_commit": "77844117512407fcfa671abd730d967c71f15c8b",
+  "first_source_input_commit": "6583078e9cc2ee7b15576785090cf6716d15312a",
+  "source_input_commit": "d017022438be9dd40bcf8b6ae7ce965fa1774b50",
+  "candidate_count": 6,
+  "candidate_filenames": [
+    "agent.py",
+    "agent_v1.py"
+  ],
+  "full_artifact_suite": {
+    "schema_version": 1,
+    "status": "passed",
+    "source_input_commit": "d017022438be9dd40bcf8b6ae7ce965fa1774b50",
+    "artifact_parity_enabled": true,
+    "tests": 3036,
+    "passed": 3036,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pytest_reported_duration_seconds": 197.0,
+    "junit_duration_seconds": 196.951,
+    "new_regression_cases": 367,
+    "new_regression_case_counts": {
+      "tests/test_single_r2_remediation.py": 136,
+      "tests/test_multi_r2_remediation.py": 112,
+      "tests/test_mixed_r2_remediation.py": 119
+    },
+    "command": "env ORO_PARITY_ARTIFACTS=1 PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q tests --basetemp /tmp/oro-r2-remediation-final --junitxml notes/six-candidate-r2-remediation/full-suite.xml -o junit_family=legacy --tb=short",
+    "inventory": {
+      "path": "miners/six-candidates.json",
+      "bytes": 20695,
+      "sha256": "2f8c00b32ef4711cc313654f62bad14e6732fa8ff57a5be570e122f02153b911"
+    },
+    "xml": {
+      "path": "notes/six-candidate-r2-remediation/full-suite.xml",
+      "bytes": 884014,
+      "sha256": "d8dc725ea47ccded0f282b5036baf14eee8d78e0b2f91d573b91fc0fc4111b39"
+    },
+    "candidates": [
+      {
+        "family": "single_precision",
+        "slot": "repaired_primary",
+        "artifact": "miners/01_single_precision/agent.py",
+        "source": {
+          "path": "implementations/single_precision/agent.py",
+          "bytes": 244514,
+          "sha256": "98a72407d0c2ca7557dfc2787183e03ccc639b3366c518a0ffc8cc60f23941c3"
+        },
+        "implementation_id": "single_precision.verification_fsm.v5"
+      },
+      {
+        "family": "single_precision",
+        "slot": "independent_alternative",
+        "artifact": "miners/01_single_precision/agent_v1.py",
+        "source": {
+          "path": "implementations/single_precision/alternate.py",
+          "bytes": 163154,
+          "sha256": "283a36dd564e11c316196e5457653a553efc0ccbce47d3edb903ecfb1a4160ec"
+        },
+        "implementation_id": "single_precision.obligation_graph.v3"
+      },
+      {
+        "family": "multi_optimizer",
+        "slot": "repaired_primary",
+        "artifact": "miners/02_multi_optimizer/agent.py",
+        "source": {
+          "path": "implementations/multi_optimizer/agent.py",
+          "bytes": 232703,
+          "sha256": "4d76ba5024354dadc827b275a930b6ed2550b6f927550f8994962ab6c7c47f88"
+        },
+        "implementation_id": "multi_optimizer.constraint_table.v5"
+      },
+      {
+        "family": "multi_optimizer",
+        "slot": "independent_alternative",
+        "artifact": "miners/02_multi_optimizer/agent_v1.py",
+        "source": {
+          "path": "implementations/multi_optimizer/alternate.py",
+          "bytes": 149511,
+          "sha256": "92e5692841749d9549b4090a0a543b475982d70fff7ce6a9b45b2d626326aeda"
+        },
+        "implementation_id": "multi_optimizer.basket_frontier.v3"
+      },
+      {
+        "family": "mixed_adaptive",
+        "slot": "repaired_primary",
+        "artifact": "miners/03_mixed_adaptive/agent.py",
+        "source": {
+          "path": "implementations/mixed_adaptive/agent.py",
+          "bytes": 401810,
+          "sha256": "31e9d96795668b6c50624762eea9cdc36d2b6bfd96e97a296b56da9a60fb74ec"
+        },
+        "implementation_id": "mixed_adaptive.orchestrator.v5"
+      },
+      {
+        "family": "mixed_adaptive",
+        "slot": "independent_alternative",
+        "artifact": "miners/03_mixed_adaptive/agent_v1.py",
+        "source": {
+          "path": "implementations/mixed_adaptive/alternate.py",
+          "bytes": 125807,
+          "sha256": "551767a666568080294b075e87044500d8d6786c0b285b129b575aa2a2d5c59c"
+        },
+        "implementation_id": "mixed_adaptive.transaction_workflow.v3"
+      }
+    ],
+    "scope": "Scripted offline tests of successful completion and deliberate safe-stop worlds. Case counts do not measure live tasks, race score or server acceptance."
+  },
+  "static_checks": {
+    "six_file_build_check": "passed",
+    "review_history_files": 16,
+    "delivery_validation_valid": true,
+    "distinct_normalized_architectures": 6,
+    "local_structural_pairs": 15,
+    "server_acceptance_guaranteed": false
+  },
+  "preservation": {
+    "original_git_witnesses": 3267,
+    "unchanged_original_files": 3231,
+    "authorized_changed_original_files": 36,
+    "protected_original_files_unchanged": 3151,
+    "removed_original_files": [],
+    "report": {
+      "path": "notes/six-candidate-r2-remediation/preservation.json",
+      "bytes": 32590,
+      "sha256": "f3b0a2c7f2106167c95ec1ab49b5d97ca83b62177b69b61d1fe0123f43ec692d"
+    }
+  },
+  "first_artifact_run": {
+    "status": "failed",
+    "passed": 3008,
+    "failed": 14,
+    "total": 3022,
+    "preserved_inventory": {
+      "path": "notes/six-candidate-r2-remediation/first-build-inventory.json",
+      "bytes": 20695,
+      "sha256": "14a46c6e8617d08a1d0422eb75818702736beba57bc27a42814092623ad23770"
+    },
+    "preserved_xml": {
+      "path": "notes/six-candidate-r2-remediation/first-artifact-suite.xml",
+      "bytes": 903682,
+      "sha256": "85e5550f8700067beed53ff39b85687ed7a3c6b7827c1c1783b103ed6dc5152b"
+    },
+    "preserved_failure_index": {
+      "path": "notes/six-candidate-r2-remediation/first-artifact-suite.json",
+      "bytes": 11941,
+      "sha256": "bcee2769b77a88b75168a1e08092b41c5e819028c9e7300ba4cf18af3c4ab289"
+    }
+  },
+  "scope": "Exact current byte bindings, committed source provenance and scripted offline verification. Original reviews/probes/bases/controls remain historical. No archived winner execution, paid inference, live practice, wallet action, registration, submission, external feedback message or push.",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 17697,
+      "sha256": "f626e1a65ad0c966e98b120cc7d7baa3a8d73d9d06996abfe40e69068ff70b59"
+    },
+    {
+      "path": "candidate_structure.py",
+      "bytes": 6204,
+      "sha256": "c813d23d326111b1bd87d7d814700ae49b761d8237111ccd06ccca1c22f49e80"
+    },
+    {
+      "path": "implementations/mixed_adaptive/ALTERNATE.md",
+      "bytes": 9626,
+      "sha256": "058c234cbb2b4cc3dd3f0124918dba258773cf5e0c8b5ed5455b5a320628b281"
+    },
+    {
+      "path": "implementations/mixed_adaptive/README.md",
+      "bytes": 18596,
+      "sha256": "2b9743a0d80fbfb2652221e38ef148fe89cf574e99940269f79d7b79d3f591a7"
+    },
+    {
+      "path": "implementations/mixed_adaptive/agent.py",
+      "bytes": 401810,
+      "sha256": "31e9d96795668b6c50624762eea9cdc36d2b6bfd96e97a296b56da9a60fb74ec"
+    },
+    {
+      "path": "implementations/mixed_adaptive/alternate.py",
+      "bytes": 125807,
+      "sha256": "551767a666568080294b075e87044500d8d6786c0b285b129b575aa2a2d5c59c"
+    },
+    {
+      "path": "implementations/multi_optimizer/ALTERNATE.md",
+      "bytes": 10368,
+      "sha256": "422d7da0628df0c058a6bfb627fdf113b861f2c34e13b278dd9438dd20a31e72"
+    },
+    {
+      "path": "implementations/multi_optimizer/README.md",
+      "bytes": 24211,
+      "sha256": "5838cb02b3f34cf8dedf17a480b7eec27ad8124167b498a7fff179838e20a81f"
+    },
+    {
+      "path": "implementations/multi_optimizer/agent.py",
+      "bytes": 232703,
+      "sha256": "4d76ba5024354dadc827b275a930b6ed2550b6f927550f8994962ab6c7c47f88"
+    },
+    {
+      "path": "implementations/multi_optimizer/alternate.py",
+      "bytes": 149511,
+      "sha256": "92e5692841749d9549b4090a0a543b475982d70fff7ce6a9b45b2d626326aeda"
+    },
+    {
+      "path": "implementations/single_precision/ALTERNATE.md",
+      "bytes": 7588,
+      "sha256": "3e3870300b3b20d2a7ec9a8445f28e37a6a2253424fa78c56b09362e839d9090"
+    },
+    {
+      "path": "implementations/single_precision/README.md",
+      "bytes": 24597,
+      "sha256": "f890c1010efb439b936dca05a2f48edb7429a5de52a77b8cb63fd10e327adde0"
+    },
+    {
+      "path": "implementations/single_precision/agent.py",
+      "bytes": 244514,
+      "sha256": "98a72407d0c2ca7557dfc2787183e03ccc639b3366c518a0ffc8cc60f23941c3"
+    },
+    {
+      "path": "implementations/single_precision/alternate.py",
+      "bytes": 163154,
+      "sha256": "283a36dd564e11c316196e5457653a553efc0ccbce47d3edb903ecfb1a4160ec"
+    },
+    {
+      "path": "miners/01_single_precision/README.md",
+      "bytes": 3085,
+      "sha256": "544b73385dade7d6ff9540d547f2bd1ce7dd7d5a86460feab3fd1942a477086a"
+    },
+    {
+      "path": "miners/01_single_precision/agent.py",
+      "bytes": 244514,
+      "sha256": "98a72407d0c2ca7557dfc2787183e03ccc639b3366c518a0ffc8cc60f23941c3"
+    },
+    {
+      "path": "miners/01_single_precision/agent_v1.py",
+      "bytes": 163154,
+      "sha256": "283a36dd564e11c316196e5457653a553efc0ccbce47d3edb903ecfb1a4160ec"
+    },
+    {
+      "path": "miners/01_single_precision/baselines/v1/agent.py",
+      "bytes": 92884,
+      "sha256": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a"
+    },
+    {
+      "path": "miners/01_single_precision/controls/reviewed_agent_v1/README.md",
+      "bytes": 2330,
+      "sha256": "d11debb90a7f72a0fe0a2b6186b0b15505972f04fb3f2a6c06f20206e9b3c02b"
+    },
+    {
+      "path": "miners/01_single_precision/controls/reviewed_agent_v1/REVIEW_Wesley_agent_v1.md",
+      "bytes": 20492,
+      "sha256": "567db77eaeed639f311276fa7e7173a3430f49eefa634a27059ab3559fe6e703"
+    },
+    {
+      "path": "miners/01_single_precision/controls/reviewed_agent_v1/agent.py",
+      "bytes": 197752,
+      "sha256": "4cfa75d88b2cea95643ab422e504ca1837ab8e45bd1c60af9d6427f5126a7b9b"
+    },
+    {
+      "path": "miners/01_single_precision/controls/reviewed_agent_v1/agent_v1.py",
+      "bytes": 197752,
+      "sha256": "4cfa75d88b2cea95643ab422e504ca1837ab8e45bd1c60af9d6427f5126a7b9b"
+    },
+    {
+      "path": "miners/01_single_precision/controls/reviewed_agent_v1/registry.json",
+      "bytes": 3811,
+      "sha256": "c2457793a6575d8dcdf30a4cafd0f1b5c11dcb7e38cbdc0490b724785fbe20b7"
+    },
+    {
+      "path": "miners/01_single_precision/registry.json",
+      "bytes": 3811,
+      "sha256": "3f23a81cfb7a824e8741914d8988e8cf5ef3a8e2208adac1daca8f9ff98a9aab"
+    },
+    {
+      "path": "miners/02_multi_optimizer/README.md",
+      "bytes": 3107,
+      "sha256": "684dc619dc5775b0e14ce32fc442bd6a759ce4e92afa647367a86030a8836aff"
+    },
+    {
+      "path": "miners/02_multi_optimizer/agent.py",
+      "bytes": 232703,
+      "sha256": "4d76ba5024354dadc827b275a930b6ed2550b6f927550f8994962ab6c7c47f88"
+    },
+    {
+      "path": "miners/02_multi_optimizer/agent_v1.py",
+      "bytes": 149511,
+      "sha256": "92e5692841749d9549b4090a0a543b475982d70fff7ce6a9b45b2d626326aeda"
+    },
+    {
+      "path": "miners/02_multi_optimizer/baselines/v1/agent.py",
+      "bytes": 92883,
+      "sha256": "346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9"
+    },
+    {
+      "path": "miners/02_multi_optimizer/controls/reviewed_agent_v1/README.md",
+      "bytes": 2353,
+      "sha256": "9058144f3bf76ad9fce2a70d76b15a662d9a6622800a3abfe2b26b85547c0bb5"
+    },
+    {
+      "path": "miners/02_multi_optimizer/controls/reviewed_agent_v1/REVIEW_Wesley_agent_v1.md",
+      "bytes": 22043,
+      "sha256": "5d24b127fe3b276b7497972737801e75062c57e6b6069f8885a0e625d9eba079"
+    },
+    {
+      "path": "miners/02_multi_optimizer/controls/reviewed_agent_v1/agent.py",
+      "bytes": 180792,
+      "sha256": "012e17c8fa5d22ce8f978a4a2e7525d41c40156d316868a804aeb4771bd93044"
+    },
+    {
+      "path": "miners/02_multi_optimizer/controls/reviewed_agent_v1/agent_v1.py",
+      "bytes": 180792,
+      "sha256": "012e17c8fa5d22ce8f978a4a2e7525d41c40156d316868a804aeb4771bd93044"
+    },
+    {
+      "path": "miners/02_multi_optimizer/controls/reviewed_agent_v1/registry.json",
+      "bytes": 3829,
+      "sha256": "312c9245594fa846b61e47a07a63f3c04ae267248e30c65880bb4e4de6b3ba82"
+    },
+    {
+      "path": "miners/02_multi_optimizer/registry.json",
+      "bytes": 3829,
+      "sha256": "94726a0d16824b0042570ba63ffcff57ac2ccc467e62f752d2e9493d3c9ffb77"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/README.md",
+      "bytes": 3093,
+      "sha256": "317fb70a85dd68a3db6d7d72ed25b06d51bdd7b2f4bef2978d81c87feae32df3"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/agent.py",
+      "bytes": 401810,
+      "sha256": "31e9d96795668b6c50624762eea9cdc36d2b6bfd96e97a296b56da9a60fb74ec"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/agent_v1.py",
+      "bytes": 125807,
+      "sha256": "551767a666568080294b075e87044500d8d6786c0b285b129b575aa2a2d5c59c"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/baselines/v1/agent.py",
+      "bytes": 92882,
+      "sha256": "2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/controls/preserved_round3/README.md",
+      "bytes": 3437,
+      "sha256": "0528f61a8169dac63116bc967680b375ed935f7ddd3ddb4e727bb76952a55cba"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/controls/preserved_round3/agent.py",
+      "bytes": 272012,
+      "sha256": "71e26ed46429e72c15c760314adb71fcd1c7466208fa5a94daa3edc67abd4394"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/controls/preserved_round3/refactor-control.v1.json",
+      "bytes": 893,
+      "sha256": "2e43456bfa783e28d3952700d455f83e51d2dfb84927d07e9d63464164be442f"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/controls/preserved_round3/registry.json",
+      "bytes": 4069,
+      "sha256": "0c4088b9d71a47d728813747370b5cc3252f09a7db797aa549ec9a93d1afb7eb"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/controls/reviewed_agent_v1/README.md",
+      "bytes": 2340,
+      "sha256": "ccf3d5a475a92fa42529276c46737ea4e2d739778e725234b2a44621d899d1bd"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/controls/reviewed_agent_v1/REVIEW_Wesley_agent_v1.md",
+      "bytes": 21262,
+      "sha256": "0cdfc3967bd37464bfe9dafb9b55212fe1e144f74bc7d2f7d80bf637a4ee376a"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/controls/reviewed_agent_v1/agent.py",
+      "bytes": 371771,
+      "sha256": "1c6ca9c726a69693eb8665c37b52e8194709dcdbdf49566669e42144b2fa4e3b"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/controls/reviewed_agent_v1/agent_v1.py",
+      "bytes": 371771,
+      "sha256": "1c6ca9c726a69693eb8665c37b52e8194709dcdbdf49566669e42144b2fa4e3b"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/controls/reviewed_agent_v1/registry.json",
+      "bytes": 4015,
+      "sha256": "6f5919d07c3aec6386285cbe73e1c9e3f408a3445b5c597b244815a13451174d"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/registry.json",
+      "bytes": 4015,
+      "sha256": "c87e8c024b3447836f7c8c4ed49572d6936ecc3e24b0e78d6dd5f8604f7e6c13"
+    },
+    {
+      "path": "miners/baselines.json",
+      "bytes": 1764,
+      "sha256": "c1390e1c8ad466f930e172bd0edf90c9519eca937e14fe2371e63098b67b24cf"
+    },
+    {
+      "path": "miners/refactor-control.json",
+      "bytes": 1596,
+      "sha256": "b7fa485d87971972904317fd5395b4c679652dcd72ff02ce5429249640b007bf"
+    },
+    {
+      "path": "miners/registry.json",
+      "bytes": 14364,
+      "sha256": "c6f83323c43884cee0a687554daf6e5b2242d5a6378c28777709a9db2c5cc914"
+    },
+    {
+      "path": "miners/reviewed-v1-preservation.json",
+      "bytes": 4543,
+      "sha256": "7537b04a275c051963099f6cadf4152317f90b8fa657a7ea9a34673c9e4afc81"
+    },
+    {
+      "path": "miners/six-candidates.json",
+      "bytes": 20695,
+      "sha256": "2f8c00b32ef4711cc313654f62bad14e6732fa8ff57a5be570e122f02153b911"
+    },
+    {
+      "path": "notes/six-agent-delivery/previous-review-candidates-v1.json",
+      "bytes": 10220,
+      "sha256": "3a27409045eea942edf0584bc8b1fdcd5bc0d2b1e8c581c59aba83ffe9da7115"
+    },
+    {
+      "path": "notes/six-candidate-r2-remediation.md",
+      "bytes": 13772,
+      "sha256": "3f750d65cb953ec6d7d883899f55747316e0369204f1a6d5fdb8e16062b45bd9"
+    },
+    {
+      "path": "notes/six-candidate-r2-remediation/before.json",
+      "bytes": 895507,
+      "sha256": "371f6a2b1a89f5c57fbd5800d86ec145e85260fdc56f7291d6a11770ee3c6a31"
+    },
+    {
+      "path": "notes/six-candidate-r2-remediation/delivery-validation.json",
+      "bytes": 130873,
+      "sha256": "10db82bede68ee97d450f7abe5011c7690f260c7342a2b2b261d2d64140e27a1"
+    },
+    {
+      "path": "notes/six-candidate-r2-remediation/first-artifact-suite.json",
+      "bytes": 11941,
+      "sha256": "bcee2769b77a88b75168a1e08092b41c5e819028c9e7300ba4cf18af3c4ab289"
+    },
+    {
+      "path": "notes/six-candidate-r2-remediation/first-artifact-suite.xml",
+      "bytes": 903682,
+      "sha256": "85e5550f8700067beed53ff39b85687ed7a3c6b7827c1c1783b103ed6dc5152b"
+    },
+    {
+      "path": "notes/six-candidate-r2-remediation/first-build-delivery-validation.json",
+      "bytes": 130873,
+      "sha256": "e32ea4ea12b3530724f9f50889fd7d915001491627407b7990f1b56a25c3c5f4"
+    },
+    {
+      "path": "notes/six-candidate-r2-remediation/first-build-inventory.json",
+      "bytes": 20695,
+      "sha256": "14a46c6e8617d08a1d0422eb75818702736beba57bc27a42814092623ad23770"
+    },
+    {
+      "path": "notes/six-candidate-r2-remediation/first-build-multi-oracle.json",
+      "bytes": 1185,
+      "sha256": "4013165e50a0b8043a3dda3fb56ebe245f3253b1cf0664965878e8fb7402bdca"
+    },
+    {
+      "path": "notes/six-candidate-r2-remediation/first-build-multi-oracle.out",
+      "bytes": 162,
+      "sha256": "d76655a5059e4a67de7dacd04909048869989f92a86a92cb799cf0f4d732888f"
+    },
+    {
+      "path": "notes/six-candidate-r2-remediation/first-build-preservation.json",
+      "bytes": 23011,
+      "sha256": "c29f864662040aaee8892ef7306c0658a9284754a80fbe707eebd3f6409c78a1"
+    },
+    {
+      "path": "notes/six-candidate-r2-remediation/first-build-structure.json",
+      "bytes": 10773,
+      "sha256": "6d98c1480c4fb3192bafa94ba11dc7dc0bf7cb8fe2757f06c15d46c817c0be33"
+    },
+    {
+      "path": "notes/six-candidate-r2-remediation/full-suite.json",
+      "bytes": 3776,
+      "sha256": "3305bbfc5d37cec3d64400090a7b76e4c04d53736259f7a20ae232b33934044d"
+    },
+    {
+      "path": "notes/six-candidate-r2-remediation/full-suite.xml",
+      "bytes": 884014,
+      "sha256": "d8dc725ea47ccded0f282b5036baf14eee8d78e0b2f91d573b91fc0fc4111b39"
+    },
+    {
+      "path": "notes/six-candidate-r2-remediation/mixed.md",
+      "bytes": 11689,
+      "sha256": "e3e938b3770fc4191730791ca44d66ad5b2acc092f60b168f676c086f2da498f"
+    },
+    {
+      "path": "notes/six-candidate-r2-remediation/multi-oracle.json",
+      "bytes": 1185,
+      "sha256": "ef4b216baa69f2d146af7597f5a490fa6fefd60d0b5cd8c8feebf4349e09cb72"
+    },
+    {
+      "path": "notes/six-candidate-r2-remediation/multi-oracle.out",
+      "bytes": 162,
+      "sha256": "0fd15957d24dc66f7b615bdaf7bbf2e7653e4a123cefa505302859385a6aa74d"
+    },
+    {
+      "path": "notes/six-candidate-r2-remediation/multi.md",
+      "bytes": 14754,
+      "sha256": "236bd473320001d10fe7346039ce181947b74ac7f6daf27d506199032953cda8"
+    },
+    {
+      "path": "notes/six-candidate-r2-remediation/preservation.json",
+      "bytes": 32590,
+      "sha256": "f3b0a2c7f2106167c95ec1ab49b5d97ca83b62177b69b61d1fe0123f43ec692d"
+    },
+    {
+      "path": "notes/six-candidate-r2-remediation/single.md",
+      "bytes": 13740,
+      "sha256": "7dc40bdf0bc96452c2916ab0d985aab0045ff53e48ef41c07d40c4263fb3f17c"
+    },
+    {
+      "path": "notes/six-candidate-r2-remediation/structure.json",
+      "bytes": 10774,
+      "sha256": "cb8000c301323a86a7f465d7d6910a62e11838290b3658d86fbad929978a2486"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-feedback.md",
+      "bytes": 12809,
+      "sha256": "0b9948556a874712e3a17396431450894c19215a76306d991a3ffb4e8c213658"
+    },
+    {
+      "path": "prepare_miners.py",
+      "bytes": 33211,
+      "sha256": "da888ae026ddf3c790a3047cbc806696bb7b294c8de19a9d61b72aee428bb987"
+    },
+    {
+      "path": "prepare_six_miners.py",
+      "bytes": 7786,
+      "sha256": "fd6ba0e18869081ab92d1eee98eacef5099274461670d559ec1778cc38172f87"
+    },
+    {
+      "path": "review_history.py",
+      "bytes": 2960,
+      "sha256": "1abfe16fa6cc878170aed874f116661970274f374be5348677c604d12578e336"
+    },
+    {
+      "path": "tests/test_independent_family_contracts.py",
+      "bytes": 85885,
+      "sha256": "88fd5dbcaa75662ef1b1079a530e87c0946526a685dad7d429767f482d7d1068"
+    },
+    {
+      "path": "tests/test_mixed_alternate_contracts.py",
+      "bytes": 21925,
+      "sha256": "d6cc3cb920c1f30618280aa7d1a9d95ac72e6bdddd6c22112e5893604234b29e"
+    },
+    {
+      "path": "tests/test_mixed_r2_remediation.py",
+      "bytes": 28760,
+      "sha256": "9935aa87a913abb1118a58dbcf562e0bdf6164ccfac991061a5890b997b12f55"
+    },
+    {
+      "path": "tests/test_mixed_six_remediation.py",
+      "bytes": 36479,
+      "sha256": "5df64ae27be0404f3d7be36cda504daf913af0a78551cedb2afbc19475f9d9ca"
+    },
+    {
+      "path": "tests/test_multi_r2_remediation.py",
+      "bytes": 20081,
+      "sha256": "c37c1c1defd311e9b4b8288fafdba27f86ce3dfa338312d14b99a501f44c9962"
+    },
+    {
+      "path": "tests/test_multi_six_remediation.py",
+      "bytes": 35836,
+      "sha256": "cab6a17e02f07ead5059909a39e0a81d8e9c9832b70219eb1a54d70a04a807d8"
+    },
+    {
+      "path": "tests/test_multi_v2_remediation.py",
+      "bytes": 13544,
+      "sha256": "37d37cd12dc2884438e0e5c3b71c1611afee6b597105cc0cdf5bd92566d5a162"
+    },
+    {
+      "path": "tests/test_single_r2_remediation.py",
+      "bytes": 25688,
+      "sha256": "9da7d7d25c864c57d9dad9bfa9bd14eab57226396da1e18b91ae0af390073a13"
+    },
+    {
+      "path": "tests/test_single_six_remediation.py",
+      "bytes": 40585,
+      "sha256": "8d8077ffdcb585d3b02a5d660437138fbdd851e34465caaf179894cfc0947068"
+    },
+    {
+      "path": "tests/test_single_v2_remediation.py",
+      "bytes": 17190,
+      "sha256": "b7693b07cf3f4d9b3e9f6f4332c87b22d20e1fe0186872d8d9bb36c9cd47d333"
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 # Second six-candidate remediation and validation
 
-Status: all six final sources are frozen after the multi-family follow-up
-repairs. The source-bound multi gate passes 868 cases, including the shared
-contracts omitted by the first selected gate. The second committed-input build
-and complete rebuilt-artifact delivery gates are pending.
+Status: implemented and verified offline. All six candidates are rebuilt from
+committed inputs; the complete generated-artifact suite passes **3036 tests**,
+including **367 new regression cases**. Size, model policy, source/artifact
+identity, preserved history and all 15 local structural pairs are verified.
 
 ## Scope and provenance
 
@@ -26,7 +26,9 @@ suite exposed 14 multi-family completion regressions (3008 passing cases).
 [failure index](six-candidate-r2-remediation/first-artifact-suite.json) and
 [first build inventory](six-candidate-r2-remediation/first-build-inventory.json)
 preserve that run rather than overwriting it as a pass. The follow-up repairs
-retain the original behavioral assertions. Final delivery remains pending.
+retain the original behavioral assertions. The final six-file inventory is
+rebuilt from the exact committed inputs at
+`d017022438be9dd40bcf8b6ae7ce965fa1774b50`. Its complete artifact suite passes.
 
 | Family | Primary revision | Independent alternative revision | Implementation record |
 | --- | --- | --- | --- |
@@ -34,11 +36,24 @@ retain the original behavioral assertions. Final delivery remains pending.
 | Multi optimizer | `multi_optimizer.constraint_table.v5` | `multi_optimizer.basket_frontier.v3` | [Multi](six-candidate-r2-remediation/multi.md) |
 | Mixed adaptive | `mixed_adaptive.orchestrator.v5` | `mixed_adaptive.transaction_workflow.v3` | [Mixed](six-candidate-r2-remediation/mixed.md) |
 
+| Current built candidate | UTF-8 bytes | Headroom below 900000 |
+| --- | ---: | ---: |
+| `miners/01_single_precision/agent.py` | 244514 | 655486 |
+| `miners/01_single_precision/agent_v1.py` | 163154 | 736846 |
+| `miners/02_multi_optimizer/agent.py` | 232703 | 667297 |
+| `miners/02_multi_optimizer/agent_v1.py` | 149511 | 750489 |
+| `miners/03_mixed_adaptive/agent.py` | 401810 | 498190 |
+| `miners/03_mixed_adaptive/agent_v1.py` | 125807 | 774193 |
+
+[The current inventory](../miners/six-candidates.json) binds the source,
+artifact, architecture identity, approved model policy and unchanged frozen
+development baseline for each row.
+
 ## Implemented packages
 
 The family records state the final implementation, tests, exact source hashes
-and remaining limits for every settled package. Pending delivery work is not
-reported as complete in this draft.
+and remaining limits for every settled package. All settled packages are
+implemented in both relevant independent sources.
 
 - Account for actual shopper clauses in their question/source context, including
   property replies, approval/rejection, revisions and declared nested events.
@@ -117,17 +132,16 @@ during a prebuild family command. No behavioral assertion changes. The
 specialist parity module must also be included in source gates so both versions
 receive every shared external contract before rebuilding.
 
-Any further necessary existing-fixture change will be documented here with its
-contractual reason. New behavioral tests must include successful completion and
-adversarial controls; safe noncompletion alone does not demonstrate that normal
-answers work. Archived defect probes remain unchanged.
+The new behavioral tests include successful completion and adversarial controls;
+safe noncompletion alone does not demonstrate that normal answers work.
+Archived defect probes remain unchanged.
 
 ## Validation and build workflow
 
 New family regression loaders support `ORO_PARITY_ARTIFACTS=1`, allowing the
 same worlds and assertions to run at the final six delivery paths. Source-focused
 gates precede committed-input packaging. The final complete artifact suite,
-source-size/model checks, preservation and 15-pair structural evidence are pending.
+source-size/model checks, preservation and 15-pair structural checks all pass.
 
 | Initial prepackaging selected gate | Passed | New round-two cases |
 | --- | ---: | ---: |
@@ -143,7 +157,7 @@ rebuilt-artifact suite below is the delivery gate. The first run contained 353
 new cases. Fourteen additional multi safety cases bring the final new corpus to
 367 cases: 136 single, 112 multi and 119 mixed. The corrected final-source multi
 gate passes 868 cases with 318 unrelated cases deselected; the dedicated new
-multi corpus passes all 112 cases. All 367 new cases will also run with artifact
+multi corpus passes all 112 cases. All 367 new cases also pass with artifact
 parity enabled. The final-source multi oracle checks seeds 0 through 119 per
 implementation: each gives 103 optimal purchases and 17 infeasible `OK-NONE`
 worlds, with no invalid/nonoptimal/unfinished feasible outcome. See its
@@ -158,12 +172,34 @@ python3 prepare_six_miners.py --check
 python3 review_history.py --check
 python3 verify_strategy_delivery.py --output notes/six-candidate-r2-remediation/delivery-validation.json
 python3 candidate_structure.py --output notes/six-candidate-r2-remediation/structure.json
+env ORO_PARITY_ARTIFACTS=1 PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1 \
+  python3 -m pytest -q tests --basetemp /tmp/oro-r2-remediation-final \
+  --junitxml notes/six-candidate-r2-remediation/full-suite.xml -o junit_family=legacy --tb=short
 ```
 
-All six readable UTF-8 files must remain strictly below 900000 bytes, have one
-synchronous `agent_main`, and pass the approved OpenRouter non-thinking model
-contract. The final inventory must retain each original `development_baseline`.
-New reports are saved separately from every historical result.
+The test command records the actual temporary dependency path used in this
+workspace; a configured development environment can supply those dependencies
+normally. Both successful completion and deliberate safe-stop worlds are counted
+as test cases, not as 3036 completed shopping episodes or independent live tasks.
+
+## Final delivery evidence
+
+| Gate | Final result and evidence |
+| --- | --- |
+| Complete rebuilt-artifact regression suite | **3036 passed in 197.00 seconds**, zero failures, errors or skips; [XML](six-candidate-r2-remediation/full-suite.xml), [bound summary](six-candidate-r2-remediation/full-suite.json). |
+| New paired safety/completion corpus | **367 passed** in that same complete run: 136 single, 112 multi, 119 mixed; the three new `tests/test_*_r2_remediation.py` files. |
+| Reproducible six-file build | `prepare_six_miners.py --check` passes against committed input `d017022`; all six artifact bytes and SHA-256 hashes equal their standalone source. [Inventory](../miners/six-candidates.json). |
+| Source, size and inference contract | All six are readable UTF-8, strictly below 900000 bytes and have one synchronous `agent_main`. Approved OpenRouter roles and explicit non-thinking controls remain; pin, billing, deadline and two-Sonnet-dispatch policies retain their bounds. |
+| Primary delivery/research provenance | [Delivery validation](six-candidate-r2-remediation/delivery-validation.json) is valid. Archive verification is static; no archived agent was executed. |
+| Pairwise local structure | [Structure report](six-candidate-r2-remediation/structure.json): six distinct normalized architectures, all 15 pairs recorded. This is local evidence, not server integrity clearance. |
+| Historical preservation | [Preservation report](six-candidate-r2-remediation/preservation.json): all 3267 original Git witnesses verified; 3231 original paths unchanged, 36 justified current paths updated, none removed. All 3151 protected original files and the six baseline identities remain unchanged. Review-history check preserves its 16 designated files. |
+| Public reference | Clean at `cded183d1f67b74677a2e5600734a5b1064f9e90`; no public source changes. |
+
+[The evidence manifest](six-candidate-r2-remediation/manifest.json) binds the
+final six candidates, sources, tests, records, current reports and the retained
+failed first run. Frozen baseline comparisons establish identity and byte
+differences, not a measured improvement over those baselines. No source was
+changed after the successful complete artifact gate.
 
 ## Limits
 

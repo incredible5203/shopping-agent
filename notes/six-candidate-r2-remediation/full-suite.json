@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "source_input_commit": "d017022438be9dd40bcf8b6ae7ce965fa1774b50",
+  "artifact_parity_enabled": true,
+  "tests": 3036,
+  "passed": 3036,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "pytest_reported_duration_seconds": 197.0,
+  "junit_duration_seconds": 196.951,
+  "new_regression_cases": 367,
+  "new_regression_case_counts": {
+    "tests/test_single_r2_remediation.py": 136,
+    "tests/test_multi_r2_remediation.py": 112,
+    "tests/test_mixed_r2_remediation.py": 119
+  },
+  "command": "env ORO_PARITY_ARTIFACTS=1 PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q tests --basetemp /tmp/oro-r2-remediation-final --junitxml notes/six-candidate-r2-remediation/full-suite.xml -o junit_family=legacy --tb=short",
+  "inventory": {
+    "path": "miners/six-candidates.json",
+    "bytes": 20695,
+    "sha256": "2f8c00b32ef4711cc313654f62bad14e6732fa8ff57a5be570e122f02153b911"
+  },
+  "xml": {
+    "path": "notes/six-candidate-r2-remediation/full-suite.xml",
+    "bytes": 884014,
+    "sha256": "d8dc725ea47ccded0f282b5036baf14eee8d78e0b2f91d573b91fc0fc4111b39"
+  },
+  "candidates": [
+    {
+      "family": "single_precision",
+      "slot": "repaired_primary",
+      "artifact": "miners/01_single_precision/agent.py",
+      "source": {
+        "path": "implementations/single_precision/agent.py",
+        "bytes": 244514,
+        "sha256": "98a72407d0c2ca7557dfc2787183e03ccc639b3366c518a0ffc8cc60f23941c3"
+      },
+      "implementation_id": "single_precision.verification_fsm.v5"
+    },
+    {
+      "family": "single_precision",
+      "slot": "independent_alternative",
+      "artifact": "miners/01_single_precision/agent_v1.py",
+      "source": {
+        "path": "implementations/single_precision/alternate.py",
+        "bytes": 163154,
+        "sha256": "283a36dd564e11c316196e5457653a553efc0ccbce47d3edb903ecfb1a4160ec"
+      },
+      "implementation_id": "single_precision.obligation_graph.v3"
+    },
+    {
+      "family": "multi_optimizer",
+      "slot": "repaired_primary",
+      "artifact": "miners/02_multi_optimizer/agent.py",
+      "source": {
+        "path": "implementations/multi_optimizer/agent.py",
+        "bytes": 232703,
+        "sha256": "4d76ba5024354dadc827b275a930b6ed2550b6f927550f8994962ab6c7c47f88"
+      },
+      "implementation_id": "multi_optimizer.constraint_table.v5"
+    },
+    {
+      "family": "multi_optimizer",
+      "slot": "independent_alternative",
+      "artifact": "miners/02_multi_optimizer/agent_v1.py",
+      "source": {
+        "path": "implementations/multi_optimizer/alternate.py",
+        "bytes": 149511,
+        "sha256": "92e5692841749d9549b4090a0a543b475982d70fff7ce6a9b45b2d626326aeda"
+      },
+      "implementation_id": "multi_optimizer.basket_frontier.v3"
+    },
+    {
+      "family": "mixed_adaptive",
+      "slot": "repaired_primary",
+      "artifact": "miners/03_mixed_adaptive/agent.py",
+      "source": {
+        "path": "implementations/mixed_adaptive/agent.py",
+        "bytes": 401810,
+        "sha256": "31e9d96795668b6c50624762eea9cdc36d2b6bfd96e97a296b56da9a60fb74ec"
+      },
+      "implementation_id": "mixed_adaptive.orchestrator.v5"
+    },
+    {
+      "family": "mixed_adaptive",
+      "slot": "independent_alternative",
+      "artifact": "miners/03_mixed_adaptive/agent_v1.py",
+      "source": {
+        "path": "implementations/mixed_adaptive/alternate.py",
+        "bytes": 125807,
+        "sha256": "551767a666568080294b075e87044500d8d6786c0b285b129b575aa2a2d5c59c"
+      },
+      "implementation_id": "mixed_adaptive.transaction_workflow.v3"
+    }
+  ],
+  "scope": "Scripted offline tests of successful completion and deliberate safe-stop worlds. Case counts do not measure live tasks, race score or server acceptance."
+}

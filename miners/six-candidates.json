@@ -2,7 +2,7 @@
   "schema_version": 1,
   "status": "prepared_for_wesley_review",
   "branch": "master",
-  "source_commit": "6583078e9cc2ee7b15576785090cf6716d15312a",
+  "source_commit": "d017022438be9dd40bcf8b6ae7ce965fa1774b50",
   "family_count": 3,
   "candidate_count": 6,
   "candidates_per_family": 2,
@@ -36,13 +36,13 @@
     },
     {
       "path": "implementations/multi_optimizer/agent.py",
-      "bytes": 231695,
-      "sha256": "37d7ba1eec87c5c9d7c170a106fa5e0c09222ca1e8dd7f8a7c591bdc32ee204c"
+      "bytes": 232703,
+      "sha256": "4d76ba5024354dadc827b275a930b6ed2550b6f927550f8994962ab6c7c47f88"
     },
     {
       "path": "implementations/multi_optimizer/alternate.py",
-      "bytes": 148532,
-      "sha256": "58ad0b7a6045598bddcd6df4fe024011050210cbf312506a992ed7227d13cdbe"
+      "bytes": 149511,
+      "sha256": "92e5692841749d9549b4090a0a543b475982d70fff7ce6a9b45b2d626326aeda"
     },
     {
       "path": "implementations/single_precision/agent.py",
@@ -102,12 +102,12 @@
     {
       "path": "miners/02_multi_optimizer/README.md",
       "bytes": 3107,
-      "sha256": "153a5fd20b802392dee5cfd6f46992e41700c867424f3e8c1743ab233fead075"
+      "sha256": "684dc619dc5775b0e14ce32fc442bd6a759ce4e92afa647367a86030a8836aff"
     },
     {
       "path": "miners/02_multi_optimizer/agent.py",
-      "bytes": 231695,
-      "sha256": "37d7ba1eec87c5c9d7c170a106fa5e0c09222ca1e8dd7f8a7c591bdc32ee204c"
+      "bytes": 232703,
+      "sha256": "4d76ba5024354dadc827b275a930b6ed2550b6f927550f8994962ab6c7c47f88"
     },
     {
       "path": "miners/02_multi_optimizer/baselines/v1/agent.py",
@@ -142,7 +142,7 @@
     {
       "path": "miners/02_multi_optimizer/registry.json",
       "bytes": 3829,
-      "sha256": "1440736dada9fbe6dd5fa39787b4a2b814277805a6a42cd73eb50e7e91cf0bf2"
+      "sha256": "94726a0d16824b0042570ba63ffcff57ac2ccc467e62f752d2e9493d3c9ffb77"
     },
     {
       "path": "miners/03_mixed_adaptive/README.md",
@@ -222,7 +222,7 @@
     {
       "path": "miners/registry.json",
       "bytes": 14364,
-      "sha256": "8c4ae231f97e4c866d15f77357f7fcd3154396a73088931fb0a9c22442290ce2"
+      "sha256": "c6f83323c43884cee0a687554daf6e5b2242d5a6378c28777709a9db2c5cc914"
     },
     {
       "path": "miners/reviewed-v1-preservation.json",
@@ -361,8 +361,8 @@
       "artifact": "miners/02_multi_optimizer/agent.py",
       "source": {
         "path": "implementations/multi_optimizer/agent.py",
-        "bytes": 231695,
-        "sha256": "37d7ba1eec87c5c9d7c170a106fa5e0c09222ca1e8dd7f8a7c591bdc32ee204c"
+        "bytes": 232703,
+        "sha256": "4d76ba5024354dadc827b275a930b6ed2550b6f927550f8994962ab6c7c47f88"
       },
       "implementation_id": "multi_optimizer.constraint_table.v5",
       "development_baseline": {
@@ -375,10 +375,10 @@
         "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
       },
       "preflight": {
-        "bytes": 231695,
-        "sha256": "37d7ba1eec87c5c9d7c170a106fa5e0c09222ca1e8dd7f8a7c591bdc32ee204c",
+        "bytes": 232703,
+        "sha256": "4d76ba5024354dadc827b275a930b6ed2550b6f927550f8994962ab6c7c47f88",
         "safety_limit_bytes": 900000,
-        "headroom_bytes": 668305,
+        "headroom_bytes": 667297,
         "utf8": true,
         "syntax": true,
         "single_entry_point": true,
@@ -405,7 +405,7 @@
         },
         "model_override": "approved_roles_only"
       },
-      "normalized_architecture_sha256": "1a375b9dbf6aca7ac50ee169c26f17d33973a712ed074e401570ff50c47b7471"
+      "normalized_architecture_sha256": "e97cd509777f02acf9a6c9476f0ec0bbac4fe5ca0e421a4bdb269d643026040f"
     },
     {
       "family": "multi_optimizer",
@@ -413,8 +413,8 @@
       "artifact": "miners/02_multi_optimizer/agent_v1.py",
       "source": {
         "path": "implementations/multi_optimizer/alternate.py",
-        "bytes": 148532,
-        "sha256": "58ad0b7a6045598bddcd6df4fe024011050210cbf312506a992ed7227d13cdbe"
+        "bytes": 149511,
+        "sha256": "92e5692841749d9549b4090a0a543b475982d70fff7ce6a9b45b2d626326aeda"
       },
       "implementation_id": "multi_optimizer.basket_frontier.v3",
       "development_baseline": {
@@ -427,10 +427,10 @@
         "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
       },
       "preflight": {
-        "bytes": 148532,
-        "sha256": "58ad0b7a6045598bddcd6df4fe024011050210cbf312506a992ed7227d13cdbe",
+        "bytes": 149511,
+        "sha256": "92e5692841749d9549b4090a0a543b475982d70fff7ce6a9b45b2d626326aeda",
         "safety_limit_bytes": 900000,
-        "headroom_bytes": 751468,
+        "headroom_bytes": 750489,
         "utf8": true,
         "syntax": true,
         "single_entry_point": true,
@@ -457,7 +457,7 @@
         },
         "model_override": "approved_roles_only"
       },
-      "normalized_architecture_sha256": "5fce00dc6ea2a5addfecf8b34b03626cff2ae6af6634f88940e6b4f2d8623fcf"
+      "normalized_architecture_sha256": "ea8ec99a6de5a83d1ab56a2c379f6df40710cf2693002a25b5c478bf85d06913"
     },
     {
       "family": "mixed_adaptive",

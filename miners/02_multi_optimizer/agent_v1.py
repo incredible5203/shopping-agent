@@ -289,6 +289,7 @@ class FrontierLedger:
     def __init__(self,request,interfaces,compiled):
         self.request=request;self.tools={x['function']['name']:deepcopy(x['function']) for x in interfaces};self.plan=deepcopy(compiled)
         self.items={};self.rules={};self.actions=[];self.duties={};self.epoch=0;self.offers={};self.journal={};self.members={};self.labels={};self.answers={};self.derived={};self.stock_readings={};self.scopes={};self.quotes={};self.cart=None;self.cart_dirty=False;self.consent=None;self.done={};self.pending=[];self.events=0;self.read_failures=set();self.profile_version=0;self.revision=0
+        self.instruction_coverage={}
         self._validate()
         self.bindings={};self.conversions={}
 
@@ -985,9 +986,12 @@ class FrontierLedger:
         def witnessed(part):
             withdrawn=report.get('withdrawn_detail')
             if withdrawn and in_source(withdrawn,part) and re.search(r'\b(?:withdraw|drop|remove)\b',part,re.I) and not re.search(r"\b(?:do not|don.t|never|unless|if|maybe)\b",part,re.I):return True
+            if plain_boolean(part) is not None:return True
             if entry.get('question_kind') in ('meaning','relation','membership') and re.fullmatch(r"I (?:am not sure(?: what you mean)?|do not know|don't know|am unsure)",part,re.I):return True
             plain=re.sub(r"\b(it|that|there)'s\b",r'\1 is',part,flags=re.I)
             if not words_in(plain)-syntax:return True
+            for neutral in report.get('no_preference',[]):
+                if self.reply_scope_matches(source,neutral['item'],part) and re.search(r'\bno\s+preference\b',part,re.I) and not words_in(plain)-(syntax|words_in(neutral['field'])):return True
             if self.budget and re.fullmatch(r"(?:do not|don't|never)\s+(?:lower|change|replace)\s+(?:my|the)?\s*budget\s+to\s+[0-9]+(?:\.[0-9]+)?(?:\s+"+re.escape(self.budget['unit'])+r")?",part,re.I):return True
             for update in report.get('changes',[]):
                 target=update.get('target','')
@@ -1028,6 +1032,11 @@ class FrontierLedger:
                 excluded=bool(re.search(r'\b(?:not|without|different from)\s+(?:be\s+)?'+re.escape(phrase)+r'(?!\w)',part,re.I))
                 if op in ('eq','ne') and excluded!=(op=='ne'):continue
                 vocabulary=syntax|words_in(phrase)|words_in(rule['field'])
+                if op in ('lt','le','gt','ge'):
+                    forms={'ge':r'at least|no less than','gt':r'more than|greater than|above|over','le':r'at most|up to|no more than','lt':r'below|under|less than'}
+                    bound=re.search(r'\b(?:'+forms[op]+r')\s+'+re.escape(phrase)+r'(?!\w)',part,re.I)
+                    if not bound:continue
+                    vocabulary|=words_in(bound[0])|words_in(rule.get('unit',''))
                 if not words_in(part)-vocabulary:return True
             return any(re.search(r'(?<!\w)'+re.escape(it['kind'])+r'(?!\w)',part,re.I) and not words_in(part)-(syntax|words_in(it['kind'])) for it in self.items.values())
         # Every minimal source component needs its own live witness. Neither a
@@ -1363,11 +1372,13 @@ class BasketFrontierAgent:
         if kind=='membership' and answer is not None and not self.state.offers[key]['parent']:self.state.members[(item,key,self.state.offers[key]['stamp'])]=answer
         if kind=='preference' and parsed:
             value=parsed.get('clarification',{});field=predicate
-            if value.get('status')=='no_preference' and in_source(value.get('quote'),response):self.preference_fields[(item,field)]='no_preference'
+            if value.get('status')=='no_preference' and in_source(value.get('quote'),response):
+                self.preference_fields[(item,field)]='no_preference'
+                self.state.instruction_coverage.setdefault(source,{'witnesses':[]}).setdefault('no_preference',[]).append({'item':str(item),'field':field})
             elif value.get('status')=='answered' and in_source(value.get('quote'),response) and value.get('op') in ('eq','ne','lt','le','gt','ge','one_of') and 'value' in value:
                 name='preference:'+item+':'+field;self.state.rules[name]={'key':name,'item':item,'field':field,'op':value['op'],'value':deepcopy(value['value']),'unit':value.get('unit',''),'hard':value.get('hard',True),'quote':value['quote'],'source':source};self.preference_fields[(item,field)]='answered';self.state.epoch+=1;self.state.consent=None;self.state.quotes.clear()
         unrepresented=self.state.retain_instruction(source,(parsed or {}).get('clauses'))
-        if self.state.epoch!=before:answer=None
+        if self.state.epoch!=before and kind!='opening':answer=None
         if kind=='approval':
             conditional=actual and re.search(r'\b(?:if|unless|provided|except|but|must be|must not|as long as|only when|on condition)\b',re.sub(r'\bnot a problem\b','',actual,flags=re.I),re.I)
             question=actual and ('?' in actual or re.match(r'\s*(?:what|which|who|where|when|why|how)\b',actual,re.I))
