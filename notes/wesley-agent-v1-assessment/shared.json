@@ -1,0 +1,252 @@
+{
+  "assessment_commit": "fdb05b34de70965d0fa6c49cde55b45ad9ef4f54",
+  "review_delivery_commit": "16a1062",
+  "scope": "Read-only hash/static audit of our candidates and public contracts; no agent execution, network or paid inference.",
+  "candidates": [
+    {
+      "family": "single_precision",
+      "path": "miners/01_single_precision/agent_v1.py",
+      "bytes": 197752,
+      "sha256": "4cfa75d88b2cea95643ab422e504ca1837ab8e45bd1c60af9d6427f5126a7b9b"
+    },
+    {
+      "family": "multi_optimizer",
+      "path": "miners/02_multi_optimizer/agent_v1.py",
+      "bytes": 180792,
+      "sha256": "012e17c8fa5d22ce8f978a4a2e7525d41c40156d316868a804aeb4771bd93044"
+    },
+    {
+      "family": "mixed_adaptive",
+      "path": "miners/03_mixed_adaptive/agent_v1.py",
+      "bytes": 371771,
+      "sha256": "1c6ca9c726a69693eb8665c37b52e8194709dcdbdf49566669e42144b2fa4e3b"
+    }
+  ],
+  "checkpoint_bindings_unchanged": 56,
+  "delivery_verifier_valid": true,
+  "active_families": 3,
+  "public_contract_bindings": [
+    {
+      "path": "docs/miner-guide.md",
+      "bytes": 9792,
+      "sha256": "8ad6bc5e25addfa98157f17820de1c9822136910f712143bf04d895f9ee9b318"
+    },
+    {
+      "path": "subnet/validator/session_registry.py",
+      "bytes": 22231,
+      "sha256": "8679a0c7790e0db3205fe4bb90105012eb03ae9bd855fbe42d43b91dda81211e"
+    },
+    {
+      "path": "subnet/tests/world_pack_fixture.py",
+      "bytes": 8086,
+      "sha256": "50b78cda45524657f62f817d1837818494345e6777163b5dbdcd6e561e18dd98"
+    }
+  ],
+  "recorded_fixtures": [
+    {
+      "file": {
+        "path": "trajectory-viewer/tests/fixtures/oro-episodes/TF5-ranking-200000.json",
+        "bytes": 135924,
+        "sha256": "ee6f44634489bf73b512e988fff95b5a926c52cf711bf3a31f948872429d2141"
+      },
+      "provenance": {
+        "catalog_epoch": "lazada-schema-b-100k-2026-08-20",
+        "catalog_sha256": "2f38a0b48dba18e86b3bd5bdebb6463068bb7e0e192eea415ddd6df9c74dafbc",
+        "contract_version": "oro.env.v3",
+        "pack_sha256": "52d00715a80f988c7d848865c051f27f0ceedaba946491959e5a604d93cb40e2",
+        "result_schema_version": "v2",
+        "runtime_version": "0.2.0",
+        "search_index_epoch": "lazada-schema-b-100k-8b8399b6",
+        "search_index_sha256": "8b8399b6bcabeb1d1c16774112a4c6e734694de643531cee569d3ed656995dd8",
+        "tool_contract_version": "oro_task_tools_v2",
+        "verifier_version": "0.3.0"
+      },
+      "add_to_cart": {
+        "description": "Add a specific variant to the cart.",
+        "name": "add_to_cart",
+        "parameters": {
+          "properties": {
+            "product_id": {
+              "type": "string"
+            },
+            "sku": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "product_id",
+            "sku"
+          ],
+          "type": "object"
+        }
+      },
+      "inspect_cart": {
+        "description": "Inspect the current cart.",
+        "name": "inspect_cart",
+        "parameters": {
+          "properties": {},
+          "required": [],
+          "type": "object"
+        }
+      },
+      "place_test_order": {
+        "description": "Place the order for a variant in the cart. Ends the session. When the shopper asked for a reason, include structured justification claims grounded in viewed facts.",
+        "name": "place_test_order",
+        "parameters": {
+          "properties": {
+            "justification": {
+              "properties": {
+                "claims": {
+                  "items": {
+                    "properties": {
+                      "evidence": {
+                        "description": "Short source phrase from view/compare/inspect_stock.",
+                        "type": "string"
+                      },
+                      "field": {
+                        "description": "One of category, resolution, refresh_rate, screen_size, price, in_stock, brand, streaming, microphone, privacy_cover, autofocus, hdr.",
+                        "type": "string"
+                      },
+                      "value": {
+                        "description": "The claimed value, e.g. Webcams, 4k, 49.98, true, Adesso.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "field",
+                      "value"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "summary": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "product_id": {
+              "type": "string"
+            },
+            "sku": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "type": "object"
+        }
+      },
+      "add_declares_quantity": false,
+      "nonempty_observed_cart_rows": 2,
+      "observed_cart_rows_with_quantity": 0,
+      "parent_variant_record_observed": true,
+      "stockout_event_observed": true
+    },
+    {
+      "file": {
+        "path": "trajectory-viewer/tests/fixtures/oro-episodes/TF6-recovery-200000.json",
+        "bytes": 49993,
+        "sha256": "e525a376dbe6d07704c6a1170dd6e0e57f5ecb721c31fadbc500709f98dafaa7"
+      },
+      "provenance": {
+        "catalog_epoch": "lazada-schema-b-100k-2026-08-20",
+        "catalog_sha256": "2f38a0b48dba18e86b3bd5bdebb6463068bb7e0e192eea415ddd6df9c74dafbc",
+        "contract_version": "oro.env.v3",
+        "pack_sha256": "52d00715a80f988c7d848865c051f27f0ceedaba946491959e5a604d93cb40e2",
+        "result_schema_version": "v2",
+        "runtime_version": "0.2.0",
+        "search_index_epoch": "lazada-schema-b-100k-8b8399b6",
+        "search_index_sha256": "8b8399b6bcabeb1d1c16774112a4c6e734694de643531cee569d3ed656995dd8",
+        "tool_contract_version": "oro_task_tools_v2",
+        "verifier_version": "0.3.0"
+      },
+      "add_to_cart": {
+        "description": "Add a specific variant to the cart.",
+        "name": "add_to_cart",
+        "parameters": {
+          "properties": {
+            "product_id": {
+              "type": "string"
+            },
+            "sku": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "product_id",
+            "sku"
+          ],
+          "type": "object"
+        }
+      },
+      "inspect_cart": {
+        "description": "Inspect the current cart.",
+        "name": "inspect_cart",
+        "parameters": {
+          "properties": {},
+          "required": [],
+          "type": "object"
+        }
+      },
+      "place_test_order": {
+        "description": "Place the order for a variant in the cart. Ends the session. When the shopper asked for a reason, include structured justification claims grounded in viewed facts.",
+        "name": "place_test_order",
+        "parameters": {
+          "properties": {
+            "justification": {
+              "properties": {
+                "claims": {
+                  "items": {
+                    "properties": {
+                      "evidence": {
+                        "description": "Short source phrase from view/compare/inspect_stock.",
+                        "type": "string"
+                      },
+                      "field": {
+                        "description": "One of category, resolution, refresh_rate, screen_size, price, in_stock, brand, streaming, microphone, privacy_cover, autofocus, hdr.",
+                        "type": "string"
+                      },
+                      "value": {
+                        "description": "The claimed value, e.g. Webcams, 4k, 49.98, true, Adesso.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "field",
+                      "value"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "summary": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "product_id": {
+              "type": "string"
+            },
+            "sku": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "type": "object"
+        }
+      },
+      "add_declares_quantity": false,
+      "nonempty_observed_cart_rows": 5,
+      "observed_cart_rows_with_quantity": 0,
+      "parent_variant_record_observed": true,
+      "stockout_event_observed": true
+    }
+  ],
+  "contract_limits": [
+    "The miner guide's don't-run guarantee names unknown tools, invalid arguments and budget rejection; it does not classify every arbitrary business error object.",
+    "SessionRegistry forwards the runtime observation and session.finished independently; finished:false alone does not establish no order effect.",
+    "Historical recorded fixtures establish observed tool shapes, not a universal contract or current live-world failure rate."
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "status": "assessment_complete_no_miner_code_changes",
+  "review_commit": "fdb05b34de70965d0fa6c49cde55b45ad9ef4f54",
+  "review_delivery_commit": "16a1062",
+  "branch": "master",
+  "test_command": "env PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q tests --basetemp /tmp/oro-wesley-agent-v1-assessment-tests --junitxml notes/wesley-agent-v1-assessment/suite.xml -o junit_family=legacy",
+  "test_summary": {
+    "tests": 1409,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "independent_probe_record_counts": {
+    "single": 69,
+    "multi": 48,
+    "mixed": 87
+  },
+  "probe_record_total": 204,
+  "probe_count_scope": "Mixture of current-snapshot actual-entrypoint scenarios and direct helper/control checks; not additional pytest tests or live tasks.",
+  "original_review5_probes_replayed": false,
+  "delivery_verifier_valid": true,
+  "checkpoint_bindings_unchanged": 56,
+  "previously_tracked_files_changed": [],
+  "miner_code_changed": false,
+  "paid_inference_used": false,
+  "structural_utility_attempt": {
+    "completed": false,
+    "reason": "Full pairwise utility stopped before output; numeric review matrix not independently reproduced. Read-only delivery verification confirms three distinct normalized AST identities."
+  },
+  "original_inputs": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 13164,
+      "sha256": "55c14ffb445bd84daea9b74d6ccfbd4bb165ea1b366d52cc5c218211de8b016d"
+    },
+    {
+      "path": "implementations/mixed_adaptive/agent.py",
+      "bytes": 371771,
+      "sha256": "1c6ca9c726a69693eb8665c37b52e8194709dcdbdf49566669e42144b2fa4e3b"
+    },
+    {
+      "path": "implementations/multi_optimizer/agent.py",
+      "bytes": 180792,
+      "sha256": "012e17c8fa5d22ce8f978a4a2e7525d41c40156d316868a804aeb4771bd93044"
+    },
+    {
+      "path": "implementations/single_precision/agent.py",
+      "bytes": 197752,
+      "sha256": "4cfa75d88b2cea95643ab422e504ca1837ab8e45bd1c60af9d6427f5126a7b9b"
+    },
+    {
+      "path": "miners/01_single_precision/REVIEW_Wesley_agent_v1.md",
+      "bytes": 20492,
+      "sha256": "567db77eaeed639f311276fa7e7173a3430f49eefa634a27059ab3559fe6e703"
+    },
+    {
+      "path": "miners/01_single_precision/agent.py",
+      "bytes": 197752,
+      "sha256": "4cfa75d88b2cea95643ab422e504ca1837ab8e45bd1c60af9d6427f5126a7b9b"
+    },
+    {
+      "path": "miners/01_single_precision/agent_v1.py",
+      "bytes": 197752,
+      "sha256": "4cfa75d88b2cea95643ab422e504ca1837ab8e45bd1c60af9d6427f5126a7b9b"
+    },
+    {
+      "path": "miners/02_multi_optimizer/REVIEW_Wesley_agent_v1.md",
+      "bytes": 22043,
+      "sha256": "5d24b127fe3b276b7497972737801e75062c57e6b6069f8885a0e625d9eba079"
+    },
+    {
+      "path": "miners/02_multi_optimizer/agent.py",
+      "bytes": 180792,
+      "sha256": "012e17c8fa5d22ce8f978a4a2e7525d41c40156d316868a804aeb4771bd93044"
+    },
+    {
+      "path": "miners/02_multi_optimizer/agent_v1.py",
+      "bytes": 180792,
+      "sha256": "012e17c8fa5d22ce8f978a4a2e7525d41c40156d316868a804aeb4771bd93044"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/REVIEW_Wesley_agent_v1.md",
+      "bytes": 21262,
+      "sha256": "0cdfc3967bd37464bfe9dafb9b55212fe1e144f74bc7d2f7d80bf637a4ee376a"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/agent.py",
+      "bytes": 371771,
+      "sha256": "1c6ca9c726a69693eb8665c37b52e8194709dcdbdf49566669e42144b2fa4e3b"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/agent_v1.py",
+      "bytes": 371771,
+      "sha256": "1c6ca9c726a69693eb8665c37b52e8194709dcdbdf49566669e42144b2fa4e3b"
+    },
+    {
+      "path": "miners/review-candidates-v1.json",
+      "bytes": 10220,
+      "sha256": "3a27409045eea942edf0584bc8b1fdcd5bc0d2b1e8c581c59aba83ffe9da7115"
+    },
+    {
+      "path": "notes/semantic-recovery-update/manifest.json",
+      "bytes": 15269,
+      "sha256": "7794019607cbba99e62d03db9bbac1448fc50efff3c5df84cc203b7af192eaf5"
+    }
+  ],
+  "new_evidence": [
+    {
+      "path": "notes/wesley-agent-v1-assessment.md",
+      "bytes": 12892,
+      "sha256": "ecaa70ef7ffa726a48bc74396490b05835044a064ebb3e484cf50f705c6851eb"
+    },
+    {
+      "path": "notes/wesley-agent-v1-assessment/mixed.md",
+      "bytes": 28557,
+      "sha256": "9794bbe8b2cd8b62fcc921acdcbdd4a819fd038a85d9eb5b2160597331afa5a9"
+    },
+    {
+      "path": "notes/wesley-agent-v1-assessment/multi.md",
+      "bytes": 33343,
+      "sha256": "0e5ac6df7c86d1e46ee9c4c65b66f3b94b7e8f9c66df6c379334bb68cac61ab8"
+    },
+    {
+      "path": "notes/wesley-agent-v1-assessment/probe_mixed.json",
+      "bytes": 22806,
+      "sha256": "c75edcae86139976e9203f782ea48c2dc9aa709285fd396949c910202b048dd0"
+    },
+    {
+      "path": "notes/wesley-agent-v1-assessment/probe_mixed.py",
+      "bytes": 18173,
+      "sha256": "6382e6ac3376609c59fae651e14849c86e45f5b29de8367e8241b235e103d9ef"
+    },
+    {
+      "path": "notes/wesley-agent-v1-assessment/probe_multi.json",
+      "bytes": 197297,
+      "sha256": "5b56908c6da55efdf448722e795bd993be25fd52f61ad9fd82ca94b6aa109537"
+    },
+    {
+      "path": "notes/wesley-agent-v1-assessment/probe_multi.py",
+      "bytes": 22690,
+      "sha256": "fbd09efd39725a11cd3f2985a614682d17cd4d5e27dba479aac756de8b0b5fd6"
+    },
+    {
+      "path": "notes/wesley-agent-v1-assessment/probe_shared.py",
+      "bytes": 4361,
+      "sha256": "4f4238b56d199b79b1fc099800676f71343d51e2ecae3f06f6ce69dfd17f6aea"
+    },
+    {
+      "path": "notes/wesley-agent-v1-assessment/probe_single.json",
+      "bytes": 63768,
+      "sha256": "a247deeaea25bb8d88b09c5632bb247ff8919eb2e257a93f9be043104f83aadf"
+    },
+    {
+      "path": "notes/wesley-agent-v1-assessment/probe_single.py",
+      "bytes": 22095,
+      "sha256": "ba4e1edf4279a28dbcfed45219bc17869bc4d6b7a113bcc4fd1c3f58ceae14bb"
+    },
+    {
+      "path": "notes/wesley-agent-v1-assessment/shared.json",
+      "bytes": 9050,
+      "sha256": "7a0ea9f08a5c90c6ea05063881fb06de93e25dd7f9479dfdbf4c7e4285f765ba"
+    },
+    {
+      "path": "notes/wesley-agent-v1-assessment/single.md",
+      "bytes": 27709,
+      "sha256": "1f8ffeec579c8efcb5c4683a4e03cfc6b1b46d6de655615ad2f165c429f5c50f"
+    },
+    {
+      "path": "notes/wesley-agent-v1-assessment/suite.xml",
+      "bytes": 364215,
+      "sha256": "6f070484e552406f11f16f776eec54983b8776904785eef58a7abb880fdeb0f8"
+    }
+  ]
+}

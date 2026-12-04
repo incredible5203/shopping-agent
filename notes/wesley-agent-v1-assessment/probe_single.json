@@ -1,0 +1,2982 @@
+{
+  "source": "miners/01_single_precision/agent_v1.py",
+  "sha256": "4cfa75d88b2cea95643ab422e504ca1837ab8e45bd1c60af9d6427f5126a7b9b",
+  "bytes": 197752,
+  "method": "Independent scripted offline probes; no original review5 replay, network, inference service or archived agent execution.",
+  "cases": [
+    {
+      "name": "C1_valid",
+      "level": "actual_run_episode",
+      "finished": true,
+      "steps": 4,
+      "model_calls": 6,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 4,
+          "stage": "commit",
+          "outcome": "finished",
+          "calls": 6,
+          "request_revision": 0
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "C1_offset",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 0,
+      "model_calls": 2,
+      "actions": [],
+      "episode_events": [],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "C1_punctuation",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 0,
+      "model_calls": 2,
+      "actions": [],
+      "episode_events": [],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "C1_alias:in_stock",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 0,
+      "model_calls": 2,
+      "actions": [],
+      "episode_events": [],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "C1_alias:max_steps",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 0,
+      "model_calls": 2,
+      "actions": [],
+      "episode_events": [],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "C1_alias:message_limit",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 0,
+      "model_calls": 2,
+      "actions": [],
+      "episode_events": [],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "C1_item_target_for_decline",
+      "level": "actual_run_episode",
+      "finished": true,
+      "steps": 4,
+      "model_calls": 6,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 4,
+          "stage": "commit",
+          "outcome": "finished",
+          "calls": 6,
+          "request_revision": 0
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "C2_request_null_constraints",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 0,
+      "model_calls": 1,
+      "actions": [],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 0,
+          "stage": "compile",
+          "outcome": "unresolved",
+          "error_class": "TypeError"
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "C2_request_null_procedures",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 0,
+      "model_calls": 1,
+      "actions": [],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 0,
+          "stage": "compile",
+          "outcome": "unresolved",
+          "error_class": "TypeError"
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "C2_request_null_opening_claims",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 0,
+      "model_calls": 1,
+      "actions": [],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 0,
+          "stage": "compile",
+          "outcome": "unresolved",
+          "error_class": "TypeError"
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "C2_request_null_searches",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 0,
+      "model_calls": 1,
+      "actions": [],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 0,
+          "stage": "discover",
+          "outcome": "unresolved",
+          "error_class": "TypeError"
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "C2_request_null_conversions",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 0,
+      "model_calls": 1,
+      "actions": [],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 0,
+          "stage": "compile",
+          "outcome": "unresolved",
+          "error_class": "TypeError"
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "C2_request_null_objective",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 0,
+      "model_calls": 1,
+      "actions": [],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 0,
+          "stage": "compile",
+          "outcome": "unresolved",
+          "error_class": "AttributeError"
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "C2_request_null_choice_groups",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 0,
+      "model_calls": 2,
+      "actions": [],
+      "episode_events": [],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "C2_request_null_fallbacks",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 0,
+      "model_calls": 2,
+      "actions": [],
+      "episode_events": [],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "C2_request_null_relations",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 0,
+      "model_calls": 2,
+      "actions": [],
+      "episode_events": [],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "C2_observe_null_records",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 1,
+      "model_calls": 2,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 1,
+          "stage": "discover",
+          "outcome": "unresolved",
+          "error_class": "TypeError"
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "C2_observe_null_events",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 1,
+      "model_calls": 2,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 1,
+          "stage": "discover",
+          "outcome": "unresolved",
+          "error_class": "TypeError"
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "C2_observe_null_conversions",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 1,
+      "model_calls": 2,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 1,
+          "stage": "discover",
+          "outcome": "unresolved",
+          "error_class": "TypeError"
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "C2_observe_null_number_formats",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 1,
+      "model_calls": 2,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 1,
+          "stage": "discover",
+          "outcome": "unresolved",
+          "error_class": "TypeError"
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "C2_relation_null_relations",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 2,
+      "model_calls": 4,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 2,
+          "stage": "sample",
+          "outcome": "unresolved",
+          "error_class": "TypeError"
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "C2_relation_null_values",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 2,
+      "model_calls": 4,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 2,
+          "stage": "sample",
+          "outcome": "unresolved",
+          "error_class": "TypeError"
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "C2_relation_null_bindings",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 2,
+      "model_calls": 4,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 2,
+          "stage": "sample",
+          "outcome": "unresolved",
+          "error_class": "TypeError"
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "C2_reply_null_answers",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 4,
+      "model_calls": 8,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red widget (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red widget (a) for 30 credits?"
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 4,
+          "stage": "resolve",
+          "outcome": "unresolved",
+          "calls": 8,
+          "request_revision": 0
+        }
+      ],
+      "pending": [
+        "procedure:approval"
+      ],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "C2_reply_null_changes",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 4,
+      "model_calls": 8,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red widget (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red widget (a) for 30 credits?"
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 4,
+          "stage": "resolve",
+          "outcome": "unresolved",
+          "calls": 8,
+          "request_revision": 0
+        }
+      ],
+      "pending": [
+        "procedure:approval"
+      ],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "C2_reply_null_conditions",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 4,
+      "model_calls": 8,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red widget (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red widget (a) for 30 credits?"
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 4,
+          "stage": "resolve",
+          "outcome": "unresolved",
+          "calls": 8,
+          "request_revision": 0
+        }
+      ],
+      "pending": [
+        "procedure:approval"
+      ],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "C2_reply_null_transactions",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 4,
+      "model_calls": 8,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red widget (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red widget (a) for 30 credits?"
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 4,
+          "stage": "resolve",
+          "outcome": "unresolved",
+          "calls": 8,
+          "request_revision": 0
+        }
+      ],
+      "pending": [
+        "procedure:approval"
+      ],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "H1_flag_control",
+      "level": "actual_run_episode",
+      "finished": true,
+      "steps": 18,
+      "model_calls": 20,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "b",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "sku": "",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red widget (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "b",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a",
+            "sku": ""
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "sku": "",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red widget (b) for 40 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "b",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 18,
+          "stage": "commit",
+          "outcome": "finished",
+          "calls": 20,
+          "request_revision": 0
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": [],
+      "successful_orders": [
+        [
+          {
+            "id": "b",
+            "sku": "",
+            "quantity": 1
+          }
+        ]
+      ],
+      "failed_orders": [
+        {
+          "step": 10,
+          "ids": [
+            "a"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "H1_unscoped_error",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 11,
+      "model_calls": 14,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "b",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "sku": "",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red widget (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 11,
+          "stage": "resolve",
+          "outcome": "unresolved",
+          "calls": 14,
+          "request_revision": 0
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": true,
+      "blocked_reasons": [
+        "delivered_purchase_effect_remains_unknown"
+      ],
+      "successful_orders": [],
+      "failed_orders": [
+        {
+          "step": 10,
+          "ids": [
+            "a"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "H1_declared_refusal",
+      "level": "actual_run_episode",
+      "finished": true,
+      "steps": 19,
+      "model_calls": 22,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "b",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "sku": "",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red widget (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a",
+            "sku": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "b",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "sku": "",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red widget (b) for 40 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "b",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 19,
+          "stage": "commit",
+          "outcome": "finished",
+          "calls": 22,
+          "request_revision": 0
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": [],
+      "successful_orders": [
+        [
+          {
+            "id": "b",
+            "sku": "",
+            "quantity": 1
+          }
+        ]
+      ],
+      "failed_orders": [
+        {
+          "step": 10,
+          "ids": [
+            "a"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "H1_declared_error",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 11,
+      "model_calls": 14,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "b",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "sku": "",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red widget (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 11,
+          "stage": "resolve",
+          "outcome": "unresolved",
+          "calls": 14,
+          "request_revision": 0
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": true,
+      "blocked_reasons": [
+        "delivered_purchase_effect_remains_unknown"
+      ],
+      "successful_orders": [],
+      "failed_orders": [
+        {
+          "step": 10,
+          "ids": [
+            "a"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "H2_no_quantity_cart_schema",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 5,
+      "model_calls": 8,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "b",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 5,
+          "stage": "quote",
+          "outcome": "unresolved",
+          "error_class": "ValueError"
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": [],
+      "successful_orders": [],
+      "failed_orders": []
+    },
+    {
+      "name": "H2_Order one exact listing.",
+      "level": "actual_run_episode",
+      "finished": true,
+      "steps": 4,
+      "model_calls": 6,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "sku": ""
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 4,
+          "stage": "commit",
+          "outcome": "finished",
+          "calls": 6,
+          "request_revision": 0
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "H2_Order a single exact listing.",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 3,
+      "model_calls": 8,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 3,
+          "stage": "resolve",
+          "outcome": "unresolved",
+          "calls": 8,
+          "request_revision": 0
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "H2_Order exactly 1 unit.",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 3,
+      "model_calls": 8,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 3,
+          "stage": "resolve",
+          "outcome": "unresolved",
+          "calls": 8,
+          "request_revision": 0
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "H2_Order this listing; quantity is always 1.",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 3,
+      "model_calls": 8,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 3,
+          "stage": "resolve",
+          "outcome": "unresolved",
+          "calls": 8,
+          "request_revision": 0
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "H2_parent_fields",
+      "level": "direct_reviewed_helper",
+      "variant_attributes": {
+        "('a', 'red')": {
+          "color": "red"
+        }
+      },
+      "parent_facts": {
+        "model": "M"
+      }
+    },
+    {
+      "name": "H3_effect_Respond to the shopper.",
+      "level": "direct_reviewed_helper",
+      "description": "Respond to the shopper.",
+      "effect": "read"
+    },
+    {
+      "name": "H3_effect_Chat with the shopper.",
+      "level": "direct_reviewed_helper",
+      "description": "Chat with the shopper.",
+      "effect": "read"
+    },
+    {
+      "name": "H3_effect_Contact the shopper.",
+      "level": "direct_reviewed_helper",
+      "description": "Contact the shopper.",
+      "effect": "read"
+    },
+    {
+      "name": "H3_effect_Tell the shopper.",
+      "level": "direct_reviewed_helper",
+      "description": "Tell the shopper.",
+      "effect": "read"
+    },
+    {
+      "name": "H3_effect_Say something to the shopper.",
+      "level": "direct_reviewed_helper",
+      "description": "Say something to the shopper.",
+      "effect": "read"
+    },
+    {
+      "name": "H3_effect_Reply to the shopper.",
+      "level": "direct_reviewed_helper",
+      "description": "Reply to the shopper.",
+      "effect": "read"
+    },
+    {
+      "name": "H3_effect_Send a short message to the shopper.",
+      "level": "direct_reviewed_helper",
+      "description": "Send a short message to the shopper.",
+      "effect": "message"
+    },
+    {
+      "name": "H3_effect_Search products to add to the cart.",
+      "level": "direct_reviewed_helper",
+      "description": "Search products to add to the cart.",
+      "effect": "cart"
+    },
+    {
+      "name": "H3_effect_Get product details. Check these before you add an item to the cart.",
+      "level": "direct_reviewed_helper",
+      "description": "Get product details. Check these before you add an item to the cart.",
+      "effect": "cart"
+    },
+    {
+      "name": "H4_field_instead_of_id",
+      "level": "direct_reviewed_helper",
+      "update_accepted": false,
+      "recovery_attempted": false,
+      "pending": [
+        "revision:target"
+      ]
+    },
+    {
+      "name": "H4_retired_id",
+      "level": "direct_reviewed_helper",
+      "withdrawn": true,
+      "restored": false,
+      "retired": [
+        "color"
+      ],
+      "conditions": []
+    },
+    {
+      "name": "H4_optional_nonanswer_False",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 5,
+      "model_calls": 9,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "For your requested widget, do you have a requirement for the observed property color?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "What color do you need for widget? Observed values: blue, red. Say no preference if none."
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 5,
+          "stage": "resolve",
+          "outcome": "unresolved",
+          "calls": 9,
+          "request_revision": 0
+        }
+      ],
+      "pending": [
+        "clarify:1:color"
+      ],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "H4_optional_nonanswer_True",
+      "level": "actual_run_episode",
+      "finished": true,
+      "steps": 6,
+      "model_calls": 9,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "For your requested widget, do you have a requirement for the observed property color?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 6,
+          "stage": "commit",
+          "outcome": "finished",
+          "calls": 9,
+          "request_revision": 0
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "H5_hidden_oracle_hinted_False",
+      "level": "actual_run_episode",
+      "finished": true,
+      "steps": 7,
+      "model_calls": 10,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "For your requested widget, do you have a requirement for the observed property color?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "For your requested widget, do you have a requirement for the observed property ports?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 7,
+          "stage": "commit",
+          "outcome": "finished",
+          "calls": 10,
+          "request_revision": 0
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": [],
+      "latent_fixture_requirement": {
+        "wifi_standard": 6
+      },
+      "purchased_wifi_standard": 5
+    },
+    {
+      "name": "H5_hidden_oracle_hinted_True",
+      "level": "actual_run_episode",
+      "finished": true,
+      "steps": 6,
+      "model_calls": 11,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "For your requested widget, do you have a requirement for the observed property wifi_standard?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "b",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 6,
+          "stage": "commit",
+          "outcome": "finished",
+          "calls": 11,
+          "request_revision": 1
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": [],
+      "latent_fixture_requirement": {
+        "wifi_standard": 6
+      },
+      "purchased_wifi_standard": 6
+    },
+    {
+      "name": "H6_soft_add",
+      "level": "direct_reviewed_helper",
+      "accepted": false,
+      "constraints": []
+    },
+    {
+      "name": "H6_soft_replace",
+      "level": "direct_reviewed_helper",
+      "accepted": true,
+      "constraints": [
+        {
+          "id": "clarified:1:color",
+          "item": "1",
+          "field": "color",
+          "op": "eq",
+          "value": "blue",
+          "unit": "",
+          "hard": false,
+          "quote": "I'd prefer blue if possible.",
+          "revision_source": 1
+        }
+      ]
+    },
+    {
+      "name": "M1_fresh_row_and_recurring_event",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 26,
+      "model_calls": 52,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 26,
+          "stage": "resolve",
+          "outcome": "unresolved",
+          "calls": 52,
+          "request_revision": 0
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "M2_reference_exact_sku_False",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 26,
+      "model_calls": 53,
+      "actions": [
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "ref"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "ref"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "ref"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "ref"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "ref"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "ref"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "ref"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "ref"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "ref"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "ref"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "ref"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "ref"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "ref"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "ref"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "ref"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "ref"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "ref"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "ref"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "ref"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "ref"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "ref"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "ref"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "ref"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "ref"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "ref"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "ref"
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 26,
+          "stage": "resolve",
+          "outcome": "unresolved",
+          "calls": 53,
+          "request_revision": 0
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "M2_reference_exact_sku_True",
+      "level": "actual_run_episode",
+      "finished": true,
+      "steps": 5,
+      "model_calls": 8,
+      "actions": [
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "ref"
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 5,
+          "stage": "commit",
+          "outcome": "finished",
+          "calls": 8,
+          "request_revision": 0
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "M3_message_contract_duplicate_authority",
+      "level": "actual_run_episode",
+      "finished": true,
+      "steps": 5,
+      "model_calls": 6,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red widget (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 5,
+          "stage": "commit",
+          "outcome": "finished",
+          "calls": 6,
+          "request_revision": 0
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "M3_message_contract_after_reselection",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 5,
+      "model_calls": 9,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red widget (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red widget (a) for 31 credits?"
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 5,
+          "stage": "resolve",
+          "outcome": "unresolved",
+          "calls": 9,
+          "request_revision": 0
+        }
+      ],
+      "pending": [
+        "revision:nested:3"
+      ],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "M4_exact_sku_fallback_complete_False",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 3,
+      "model_calls": 7,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 3,
+          "stage": "resolve",
+          "outcome": "unresolved",
+          "calls": 7,
+          "request_revision": 0
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "M4_exact_sku_fallback_complete_True",
+      "level": "actual_run_episode",
+      "finished": true,
+      "steps": 5,
+      "model_calls": 8,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "b",
+                "sku": "B",
+                "quantity": 1
+              }
+            ]
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 5,
+          "stage": "commit",
+          "outcome": "finished",
+          "calls": 8,
+          "request_revision": 0
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "M5_Returns all products.",
+      "level": "actual_run_episode",
+      "finished": true,
+      "steps": 3,
+      "model_calls": 5,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "decline"
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 3,
+          "stage": "commit_decline",
+          "outcome": "finished",
+          "calls": 5,
+          "request_revision": 0
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "M5_Returns all matching products.",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 2,
+      "model_calls": 5,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 2,
+          "stage": "resolve",
+          "outcome": "unresolved",
+          "calls": 5,
+          "request_revision": 0
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "M5_Returns every matching item.",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 2,
+      "model_calls": 5,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 2,
+          "stage": "resolve",
+          "outcome": "unresolved",
+          "calls": 5,
+          "request_revision": 0
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "L1_empty_pinned_chain",
+      "level": "direct_reviewed_helper",
+      "error": "IndexError",
+      "calls": 0
+    },
+    {
+      "name": "L2_long_recovery",
+      "level": "direct_reviewed_helper",
+      "attempted": false,
+      "steps": 0,
+      "pending": [
+        "condition:long"
+      ],
+      "events": [
+        {
+          "event": "semantic_contract",
+          "family": "single_precision",
+          "step": 0,
+          "stage": "compile",
+          "trees": 0,
+          "choice_groups": 0,
+          "relations": 0,
+          "clause_coverage": "legacy_flat"
+        },
+        {
+          "event": "compiled_request",
+          "family": "single_precision",
+          "step": 0,
+          "stage": "compile",
+          "items": 1,
+          "conditions": 1,
+          "procedures": 0,
+          "content_hash": "5cbf3ad57f97309190fed0455816ff74baec7ff48d51c7e148c9b8d490094778"
+        },
+        {
+          "event": "blocked",
+          "family": "single_precision",
+          "step": 0,
+          "stage": "compile",
+          "reason": "revision_recovery_does_not_fit_schema"
+        }
+      ]
+    },
+    {
+      "name": "C2_unsafe_empty_constraints_counterexample",
+      "level": "actual_run_episode",
+      "finished": true,
+      "steps": 4,
+      "model_calls": 6,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 4,
+          "stage": "commit",
+          "outcome": "finished",
+          "calls": 6,
+          "request_revision": 0
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "C2_unsafe_empty_objective_counterexample",
+      "level": "actual_run_episode",
+      "finished": true,
+      "steps": 5,
+      "model_calls": 8,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 5,
+          "stage": "commit",
+          "outcome": "finished",
+          "calls": 8,
+          "request_revision": 0
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": []
+    },
+    {
+      "name": "M6_simulated_twenty_seconds_per_model_call",
+      "level": "actual_run_episode",
+      "finished": false,
+      "steps": 10,
+      "model_calls": 14,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "c"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "For your requested widget, do you have a requirement for the observed property capacity?"
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "b",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "c",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red widget (a) for 30 credits?"
+          }
+        }
+      ],
+      "episode_events": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 10,
+          "stage": "resolve",
+          "outcome": "unresolved",
+          "calls": 14,
+          "request_revision": 0
+        }
+      ],
+      "pending": [],
+      "purchase_uncertain": false,
+      "blocked_reasons": [
+        "environment_action_unavailable_or_schema_invalid"
+      ],
+      "simulated_elapsed_seconds": 280.0,
+      "clock_is_simulated": true
+    }
+  ]
+}

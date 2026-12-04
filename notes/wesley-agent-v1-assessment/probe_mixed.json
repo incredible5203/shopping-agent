@@ -1,0 +1,810 @@
+{
+  "cases": [
+    {
+      "case": "F1.off_by_one",
+      "result": {
+        "accepted": false,
+        "path": "clauses",
+        "reason": "invalid quoted span or target"
+      }
+    },
+    {
+      "case": "F1.final_punctuation_omitted",
+      "result": {
+        "accepted": true,
+        "clause_unresolved": false
+      }
+    },
+    {
+      "case": "F1.missing_canonical_step_target",
+      "result": {
+        "accepted": false,
+        "path": "clauses",
+        "reason": "invalid quoted span or target"
+      }
+    },
+    {
+      "case": "F1.inventory_false_sets_clause_pending",
+      "result": true
+    },
+    {
+      "case": "F1.flag_alone_does_not_clear_clause_pending",
+      "result": true
+    },
+    {
+      "case": "F1.valid_ledger_and_inventory_true_clear_pending",
+      "result": false
+    },
+    {
+      "case": "F1.entrypoint_repeated_bad_ledger",
+      "result": {
+        "actor_calls": 0,
+        "finished": false,
+        "outcome": "initial_plan_unresolved",
+        "planner_calls": 2,
+        "purchases": [],
+        "steps": 0
+      }
+    },
+    {
+      "case": "F1.repair_feedback",
+      "result": [
+        [],
+        [
+          "Plan refresh retained the last valid plan: PlanValidationError: clauses: invalid quoted span or target; expected exact initial source span and current scoped targets"
+        ]
+      ]
+    },
+    {
+      "case": "Low.actual_planner_prompt_bytes",
+      "result": 26304
+    },
+    {
+      "case": "F2.polarity:Yes.",
+      "result": true
+    },
+    {
+      "case": "F2.polarity:No.",
+      "result": false
+    },
+    {
+      "case": "F2.polarity:No thanks.",
+      "result": false
+    },
+    {
+      "case": "F2.polarity:Not a problem, go ahead",
+      "result": null
+    },
+    {
+      "case": "F2.polarity:Yes, please proceed.",
+      "result": null
+    },
+    {
+      "case": "F2.polarity:Yes, that's correct.",
+      "result": null
+    },
+    {
+      "case": "F2.polarity:Yes, I approve the purchase.",
+      "result": null
+    },
+    {
+      "case": "F2.polarity:Yes, it does.",
+      "result": null
+    },
+    {
+      "case": "F2.polarity:Okay, buy it.",
+      "result": null
+    },
+    {
+      "case": "F2.polarity:No, thanks.",
+      "result": null
+    },
+    {
+      "case": "F2.polarity:No, keep red.",
+      "result": null
+    },
+    {
+      "case": "F2.polarity:Nope.",
+      "result": null
+    },
+    {
+      "case": "F2.polarity:No problem, but please hurry.",
+      "result": false
+    },
+    {
+      "case": "F2.polarity:No worries, but could you confirm the price?",
+      "result": false
+    },
+    {
+      "case": "F2.polarity:No need to ask again, just buy it.",
+      "result": false
+    },
+    {
+      "case": "F2.polarity:Yes, that's my requirement.",
+      "result": null
+    },
+    {
+      "case": "F2.polarity:Yes, but not red.",
+      "result": null
+    },
+    {
+      "case": "F2.polarity:Only if below 50 credits.",
+      "result": null
+    },
+    {
+      "case": "F2.entrypoint:Yes.",
+      "result": {
+        "actor_calls": 3,
+        "finished": true,
+        "outcome": "finished",
+        "planner_calls": 6,
+        "purchases": [
+          "a"
+        ],
+        "steps": 8
+      }
+    },
+    {
+      "case": "F2.entrypoint:Yes, please proceed.",
+      "result": {
+        "actor_calls": 10,
+        "finished": false,
+        "outcome": "unresolved",
+        "planner_calls": 10,
+        "purchases": [],
+        "steps": 8
+      }
+    },
+    {
+      "case": "F2.entrypoint:No problem, but please hurry.",
+      "result": {
+        "actor_calls": 10,
+        "finished": false,
+        "outcome": "unresolved",
+        "planner_calls": 8,
+        "purchases": [],
+        "steps": 6
+      }
+    },
+    {
+      "case": "F2.combined_idiom_membership",
+      "result": "nonmember"
+    },
+    {
+      "case": "F2.changed_identity_reopens_membership",
+      "result": "unresolved"
+    },
+    {
+      "case": "F3.blocking_confirmation_competes_with_approval",
+      "result": {
+        "guard": [
+          false,
+          "questions reserved for required process"
+        ],
+        "pending": [
+          "budget"
+        ],
+        "questions_limit": 2,
+        "questions_used": 1
+      }
+    },
+    {
+      "case": "F3.budget_confirmation:Yes.",
+      "result": {
+        "budget": 80,
+        "pending": [],
+        "repeat_guard": [
+          false,
+          "this revision confirmation already has a response"
+        ]
+      }
+    },
+    {
+      "case": "F3.budget_confirmation:No.",
+      "result": {
+        "budget": 100,
+        "pending": [],
+        "repeat_guard": [
+          false,
+          "this revision confirmation already has a response"
+        ]
+      }
+    },
+    {
+      "case": "F3.budget_confirmation:Yes, that's correct.",
+      "result": {
+        "budget": 100,
+        "pending": [
+          "budget"
+        ],
+        "repeat_guard": [
+          false,
+          "this revision confirmation already has a response"
+        ]
+      }
+    },
+    {
+      "case": "F3.budget_confirmation:Yes, please change it.",
+      "result": {
+        "budget": 100,
+        "pending": [
+          "budget"
+        ],
+        "repeat_guard": [
+          false,
+          "this revision confirmation already has a response"
+        ]
+      }
+    },
+    {
+      "case": "F3.budget_confirmation:No, keep it at 100.",
+      "result": {
+        "budget": 100,
+        "pending": [
+          "budget"
+        ],
+        "repeat_guard": [
+          false,
+          "this revision confirmation already has a response"
+        ]
+      }
+    },
+    {
+      "case": "F3.budget_confirmation:No, thanks.",
+      "result": {
+        "budget": 100,
+        "pending": [
+          "budget"
+        ],
+        "repeat_guard": [
+          false,
+          "this revision confirmation already has a response"
+        ]
+      }
+    },
+    {
+      "case": "F3.negated_change:keep red, not blue:None",
+      "result": {
+        "buy_guard": [
+          false,
+          "an observed revision or store change remains unresolved"
+        ],
+        "color": "red",
+        "pending": [
+          "requested-color"
+        ],
+        "question": "You said \"keep red, not blue\". Change requested-color from [\"color\",\"1\",\"eq\",\"red\",\"\",true,null,\"\"] to {\"field\":\"color\",\"hard\":true,\"id\":\"requested-color\",\"item\":\"1\",\"op\":\"eq\",\"quote\":\"keep red, not blue\",\"source_id\":\"2\",\"value\":\"blue\"}? Yes/no. All other requirements remain."
+      }
+    },
+    {
+      "case": "F3.negated_change:keep red, not blue:Yes.",
+      "result": {
+        "buy_guard": [
+          true,
+          "typed final invariants passed"
+        ],
+        "color": "blue",
+        "pending": [],
+        "question": "You said \"keep red, not blue\". Change requested-color from [\"color\",\"1\",\"eq\",\"red\",\"\",true,null,\"\"] to {\"field\":\"color\",\"hard\":true,\"id\":\"requested-color\",\"item\":\"1\",\"op\":\"eq\",\"quote\":\"keep red, not blue\",\"source_id\":\"2\",\"value\":\"blue\"}? Yes/no. All other requirements remain."
+      }
+    },
+    {
+      "case": "F3.negated_change:keep red, not blue:No.",
+      "result": {
+        "buy_guard": [
+          false,
+          "{\"failed\":[\"color\"],\"unknown\":[]}"
+        ],
+        "color": "red",
+        "pending": [],
+        "question": "You said \"keep red, not blue\". Change requested-color from [\"color\",\"1\",\"eq\",\"red\",\"\",true,null,\"\"] to {\"field\":\"color\",\"hard\":true,\"id\":\"requested-color\",\"item\":\"1\",\"op\":\"eq\",\"quote\":\"keep red, not blue\",\"source_id\":\"2\",\"value\":\"blue\"}? Yes/no. All other requirements remain."
+      }
+    },
+    {
+      "case": "F3.negated_change:keep red, not blue:Yes, keep red.",
+      "result": {
+        "buy_guard": [
+          false,
+          "an observed revision or store change remains unresolved"
+        ],
+        "color": "red",
+        "pending": [
+          "requested-color"
+        ],
+        "question": "You said \"keep red, not blue\". Change requested-color from [\"color\",\"1\",\"eq\",\"red\",\"\",true,null,\"\"] to {\"field\":\"color\",\"hard\":true,\"id\":\"requested-color\",\"item\":\"1\",\"op\":\"eq\",\"quote\":\"keep red, not blue\",\"source_id\":\"2\",\"value\":\"blue\"}? Yes/no. All other requirements remain."
+      }
+    },
+    {
+      "case": "F3.negated_change:Do not switch to blue.:None",
+      "result": {
+        "buy_guard": [
+          false,
+          "the requirement/procedure plan is unresolved"
+        ],
+        "color": "red",
+        "pending": [
+          "requested-color"
+        ],
+        "question": "You said \"Do not switch to blue.\". Change requested-color from [\"color\",\"1\",\"eq\",\"red\",\"\",true,null,\"\"] to {\"field\":\"color\",\"hard\":true,\"id\":\"requested-color\",\"item\":\"1\",\"op\":\"eq\",\"quote\":\"Do not switch to blue.\",\"source_id\":\"2\",\"value\":\"blue\"}? Yes/no. All other requirements remain."
+      }
+    },
+    {
+      "case": "F3.negated_change:Do not switch to blue.:Yes.",
+      "result": {
+        "buy_guard": [
+          true,
+          "typed final invariants passed"
+        ],
+        "color": "blue",
+        "pending": [],
+        "question": "You said \"Do not switch to blue.\". Change requested-color from [\"color\",\"1\",\"eq\",\"red\",\"\",true,null,\"\"] to {\"field\":\"color\",\"hard\":true,\"id\":\"requested-color\",\"item\":\"1\",\"op\":\"eq\",\"quote\":\"Do not switch to blue.\",\"source_id\":\"2\",\"value\":\"blue\"}? Yes/no. All other requirements remain."
+      }
+    },
+    {
+      "case": "F3.negated_change:Do not switch to blue.:No.",
+      "result": {
+        "buy_guard": [
+          false,
+          "{\"failed\":[\"color\"],\"unknown\":[]}"
+        ],
+        "color": "red",
+        "pending": [],
+        "question": "You said \"Do not switch to blue.\". Change requested-color from [\"color\",\"1\",\"eq\",\"red\",\"\",true,null,\"\"] to {\"field\":\"color\",\"hard\":true,\"id\":\"requested-color\",\"item\":\"1\",\"op\":\"eq\",\"quote\":\"Do not switch to blue.\",\"source_id\":\"2\",\"value\":\"blue\"}? Yes/no. All other requirements remain."
+      }
+    },
+    {
+      "case": "F3.negated_change:Do not switch to blue.:Yes, keep red.",
+      "result": {
+        "buy_guard": [
+          false,
+          "an observed revision or store change remains unresolved"
+        ],
+        "color": "red",
+        "pending": [
+          "requested-color"
+        ],
+        "question": "You said \"Do not switch to blue.\". Change requested-color from [\"color\",\"1\",\"eq\",\"red\",\"\",true,null,\"\"] to {\"field\":\"color\",\"hard\":true,\"id\":\"requested-color\",\"item\":\"1\",\"op\":\"eq\",\"quote\":\"Do not switch to blue.\",\"source_id\":\"2\",\"value\":\"blue\"}? Yes/no. All other requirements remain."
+      }
+    },
+    {
+      "case": "F4.flagged_stockout",
+      "result": {
+        "ambiguous": false,
+        "effect": "refused",
+        "retry_guard": [
+          false,
+          "this failed action needs fresh affected evidence or a different alternative"
+        ]
+      }
+    },
+    {
+      "case": "F4.unflagged_out_of_stock",
+      "result": {
+        "ambiguous": true,
+        "effect": "unknown",
+        "retry_guard": [
+          false,
+          "a delivered terminal action has an unknown business effect; reconcile its actual outcome before another mutation"
+        ]
+      }
+    },
+    {
+      "case": "F4.explicit_error_sentence",
+      "result": {
+        "ambiguous": true,
+        "effect": "unknown",
+        "retry_guard": [
+          false,
+          "a delivered terminal action has an unknown business effect; reconcile its actual outcome before another mutation"
+        ]
+      }
+    },
+    {
+      "case": "F4.failed_ordered_false",
+      "result": {
+        "ambiguous": true,
+        "effect": "unknown",
+        "retry_guard": [
+          false,
+          "a delivered terminal action has an unknown business effect; reconcile its actual outcome before another mutation"
+        ]
+      }
+    },
+    {
+      "case": "F4.unknown_error",
+      "result": {
+        "ambiguous": true,
+        "effect": "unknown",
+        "retry_guard": [
+          false,
+          "a delivered terminal action has an unknown business effect; reconcile its actual outcome before another mutation"
+        ]
+      }
+    },
+    {
+      "case": "F4.actual_contract_unflagged_error",
+      "result": "refused"
+    },
+    {
+      "case": "F4.entrypoint:flagged",
+      "result": {
+        "actor_calls": 4,
+        "finished": true,
+        "outcome": "finished",
+        "planner_calls": 12,
+        "purchases": [
+          "b"
+        ],
+        "steps": 14
+      }
+    },
+    {
+      "case": "F4.entrypoint:unflagged",
+      "result": {
+        "actor_calls": 11,
+        "finished": false,
+        "outcome": "unresolved",
+        "planner_calls": 15,
+        "purchases": [],
+        "steps": 13
+      }
+    },
+    {
+      "case": "F4.entrypoint:declared_unflagged",
+      "result": {
+        "actor_calls": 4,
+        "finished": true,
+        "outcome": "finished",
+        "planner_calls": 12,
+        "purchases": [
+          "b"
+        ],
+        "steps": 14
+      }
+    },
+    {
+      "case": "F5.TF6_schema_and_provenance",
+      "result": {
+        "catalog_roles": {
+          "add_to_cart": "other",
+          "compare": "search",
+          "filter": "search",
+          "inspect_cart": "unknown",
+          "inspect_stock": "unknown",
+          "message": "message",
+          "place_test_order": "other",
+          "remove_from_cart": "other",
+          "search": "search",
+          "view": "unknown"
+        },
+        "provenance": {
+          "catalog_epoch": "lazada-schema-b-100k-2026-08-20",
+          "catalog_sha256": "2f38a0b48dba18e86b3bd5bdebb6463068bb7e0e192eea415ddd6df9c74dafbc",
+          "contract_version": "oro.env.v3",
+          "pack_sha256": "52d00715a80f988c7d848865c051f27f0ceedaba946491959e5a604d93cb40e2",
+          "result_schema_version": "v2",
+          "runtime_version": "0.2.0",
+          "search_index_epoch": "lazada-schema-b-100k-8b8399b6",
+          "search_index_sha256": "8b8399b6bcabeb1d1c16774112a4c6e734694de643531cee569d3ed656995dd8",
+          "tool_contract_version": "oro_task_tools_v2",
+          "verifier_version": "0.3.0"
+        },
+        "sha256": "e525a376dbe6d07704c6a1170dd6e0e57f5ecb721c31fadbc500709f98dafaa7",
+        "tools": {
+          "add_to_cart": {
+            "description": "Add a specific variant to the cart.",
+            "properties": [
+              "product_id",
+              "sku"
+            ],
+            "required": [
+              "product_id",
+              "sku"
+            ]
+          },
+          "compare": {
+            "description": "Compare up to 5 products side by side, including raw product facts.",
+            "properties": [
+              "product_ids"
+            ],
+            "required": [
+              "product_ids"
+            ]
+          },
+          "filter": {
+            "description": "Filter the catalog by structured constraints. Returns up to 10 candidates.",
+            "properties": [
+              "brand",
+              "category",
+              "in_stock",
+              "k",
+              "max_price"
+            ],
+            "required": []
+          },
+          "inspect_cart": {
+            "description": "Inspect the current cart.",
+            "properties": [],
+            "required": []
+          },
+          "inspect_stock": {
+            "description": "Check the CURRENT stock and price of a specific variant. Use this to verify before ordering.",
+            "properties": [
+              "product_id",
+              "sku"
+            ],
+            "required": [
+              "product_id",
+              "sku"
+            ]
+          },
+          "message": {
+            "description": "Send a short message to the shopper.",
+            "properties": [
+              "content"
+            ],
+            "required": [
+              "content"
+            ]
+          },
+          "place_test_order": {
+            "description": "Place the order for a variant in the cart. Ends the session. When the shopper asked for a reason, include structured justification claims grounded in viewed facts.",
+            "properties": [
+              "justification",
+              "product_id",
+              "sku"
+            ],
+            "required": []
+          },
+          "remove_from_cart": {
+            "description": "Remove a variant from the cart.",
+            "properties": [
+              "product_id",
+              "sku"
+            ],
+            "required": [
+              "product_id",
+              "sku"
+            ]
+          },
+          "search": {
+            "description": "Full-text search the catalog. Returns up to 10 products.",
+            "properties": [
+              "in_stock",
+              "k",
+              "query"
+            ],
+            "required": [
+              "query"
+            ]
+          },
+          "view": {
+            "description": "View one product, raw product facts, and its variants (sku, current price, current stock).",
+            "properties": [
+              "product_id"
+            ],
+            "required": [
+              "product_id"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "case": "F5.actual_no_quantity_add_guard",
+      "result": [
+        false,
+        "cart additions need observed product, variant and quantity argument bindings"
+      ]
+    },
+    {
+      "case": "F5.one_unit_description:Order one listing.",
+      "result": 1
+    },
+    {
+      "case": "F5.one_unit_description:Place an order for one listing.",
+      "result": 0
+    },
+    {
+      "case": "F5.one_unit_description:Purchase a single listing and finish.",
+      "result": 0
+    },
+    {
+      "case": "F5.one_unit_description:Order the listing (one unit)",
+      "result": 0
+    },
+    {
+      "case": "F5.cart_based_terminal_uses_actual_quantity",
+      "result": 1
+    },
+    {
+      "case": "F6.cartless_phase:approval",
+      "result": [
+        false,
+        "this duty requires an actual current cart"
+      ]
+    },
+    {
+      "case": "F6.cartless_phase:selection",
+      "result": [
+        true,
+        "nonterminal action ready"
+      ]
+    },
+    {
+      "case": "F6.cartless_phase:initial",
+      "result": [
+        true,
+        "nonterminal action ready"
+      ]
+    },
+    {
+      "case": "F7.stock:in_stock",
+      "result": {
+        "actual_quantity_gate": "unknown",
+        "fact": null,
+        "stock_eq_true": "unknown",
+        "stock_ge_1": "unknown"
+      }
+    },
+    {
+      "case": "F7.stock:In stock (12 units)",
+      "result": {
+        "actual_quantity_gate": "unknown",
+        "fact": null,
+        "stock_eq_true": "unknown",
+        "stock_ge_1": "unknown"
+      }
+    },
+    {
+      "case": "F7.stock:yes",
+      "result": {
+        "actual_quantity_gate": "unknown",
+        "fact": null,
+        "stock_eq_true": "unknown",
+        "stock_ge_1": "unknown"
+      }
+    },
+    {
+      "case": "F7.stock:Available now",
+      "result": {
+        "actual_quantity_gate": "unknown",
+        "fact": null,
+        "stock_eq_true": "unknown",
+        "stock_ge_1": "unknown"
+      }
+    },
+    {
+      "case": "F7.stock:Only 2 left",
+      "result": {
+        "actual_quantity_gate": "pass",
+        "fact": 2,
+        "stock_eq_true": "fail",
+        "stock_ge_1": "pass"
+      }
+    },
+    {
+      "case": "F7.stock:In stock",
+      "result": {
+        "actual_quantity_gate": "pass",
+        "fact": true,
+        "stock_eq_true": "pass",
+        "stock_ge_1": "unknown"
+      }
+    },
+    {
+      "case": "F8.role:Contact the shopper with a question.",
+      "result": "unknown"
+    },
+    {
+      "case": "F8.role:Reply to the user.",
+      "result": "unknown"
+    },
+    {
+      "case": "F8.role:Talk to the customer.",
+      "result": "unknown"
+    },
+    {
+      "case": "F8.role:Send text to the shopper.",
+      "result": "unknown"
+    },
+    {
+      "case": "F8.role:Send a short note to the buyer.",
+      "result": "unknown"
+    },
+    {
+      "case": "F8.role:Send a message to the shopper.",
+      "result": "message"
+    },
+    {
+      "case": "F9.combined_max_length:100:Red widget",
+      "result": {
+        "diagnostics": [],
+        "messages": [
+          "Does Red widget (a) itself meet your requested widget, and may I buy 1 for 90 credits? Yes/no."
+        ],
+        "work_count": 1
+      }
+    },
+    {
+      "case": "F9.combined_max_length:100:Red widget with a substantially longer observed descriptive catalog title",
+      "result": {
+        "diagnostics": [
+          "evidence question cannot fit the actual message schema"
+        ],
+        "messages": [],
+        "work_count": 0
+      }
+    },
+    {
+      "case": "F9.combined_max_length:200:Red widget",
+      "result": {
+        "diagnostics": [],
+        "messages": [
+          "Does Red widget (a) itself meet your requested widget, and may I buy 1 for 90 credits? Yes/no."
+        ],
+        "work_count": 1
+      }
+    },
+    {
+      "case": "F9.combined_max_length:200:Red widget with a substantially longer observed descriptive catalog title",
+      "result": {
+        "diagnostics": [],
+        "messages": [
+          "Does Red widget with a substantially longer observed descriptive catalog title (a) itself meet your requested widget, and may I buy 1 for 90 credits? Yes/no."
+        ],
+        "work_count": 1
+      }
+    },
+    {
+      "case": "F10.reply_scope:LED only.",
+      "result": {
+        "installed": true,
+        "pending": []
+      }
+    },
+    {
+      "case": "F10.reply_scope:LED only. I would prefer a long cable too.",
+      "result": {
+        "installed": false,
+        "pending": [
+          "technology"
+        ]
+      }
+    },
+    {
+      "case": "Low.sonnet_pin_initial_models",
+      "result": [
+        "anthropic/claude-sonnet-5"
+      ]
+    },
+    {
+      "case": "Low.sonnet_pin_two_calls_models",
+      "result": []
+    },
+    {
+      "case": "Low.repeated_reads_and_payload",
+      "result": {
+        "actor_calls": 21,
+        "finished": false,
+        "identical_searches": 26,
+        "outcome": "unresolved",
+        "planner_calls": 17,
+        "planner_calls_per_step": 0.6538461538461539,
+        "purchases": [],
+        "request_bytes": {
+          "max": 40335,
+          "min": 9563
+        },
+        "steps": 26
+      }
+    }
+  ],
+  "limits": [
+    "Independent reproductions; uncommitted review5 scripts were unavailable.",
+    "Scripted observations do not measure model quality, hidden-task prevalence or live performance."
+  ],
+  "probe_cases": 87,
+  "sha256": "1c6ca9c726a69693eb8665c37b52e8194709dcdbdf49566669e42144b2fa4e3b",
+  "target": "miners/03_mixed_adaptive/agent_v1.py"
+}
