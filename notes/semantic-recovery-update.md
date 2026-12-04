@@ -11,6 +11,11 @@ Status: Stage A implemented in all three families; the joint offline gate
 passed. Refinement branches must start from the recorded completed checkpoint,
 not the pre-update commit. Optional refinement code has not been implemented.
 
+Implementation commit: `bc9b6d4ddd8d925ad10637d1e0c212ac2c6cafd3`.
+The [source and evidence manifest](semantic-recovery-update/manifest.json)
+binds the tested inputs. The completed checkpoint is named by the local tag
+`semantic-recovery-ready-v1`; its branch-creation record is added separately.
+
 | Family | Current submission | UTF-8 bytes | Source and artifact SHA-256 |
 | --- | --- | ---: | --- |
 | Single precision | [agent.py](../miners/01_single_precision/agent.py) | 197,752 | `4cfa75d88b2cea95643ab422e504ca1837ab8e45bd1c60af9d6427f5126a7b9b` |
