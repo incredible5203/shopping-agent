@@ -1,6 +1,6 @@
 # Independent multi-attribute optimizer
 
-Implementation identity: `multi_optimizer.constraint_table.v2`.
+Implementation identity: `multi_optimizer.constraint_table.v3`.
 
 `agent.py` is the readable, self-contained source for the multi-optimizer
 submission. It is an independent replacement of the designated family's
@@ -267,3 +267,74 @@ Full-frontier output is retained as a distinct result; an interface without a
 declared frontier-delivery action cannot be replaced by buying one member.
 No live inference, practice world, wallet, registration or submission is
 performed by the implementation tests.
+
+## Reviewed-v1 repairs and the second current candidate
+
+The December 4 repair retains the constraint-table and bounded recursive
+basket-search architecture. `alternate.py` is a separately authored best-first
+basket frontier, identified as `multi_optimizer.basket_frontier.v1`; its design,
+scope and limitations are documented in [ALTERNATE.md](ALTERNATE.md). The delivery
+builder maps the repaired source to `agent.py` and the alternative to
+`agent_v1.py`. Previously reviewed snapshots, frozen development bases, original
+reviews and historical evidence are preserved separately by the repository
+workflow. Reusing the generated filename does not promote or overwrite a base.
+
+The accepted scope in `notes/wesley-agent-v1-assessment/multi.md` is addressed as
+follows. These are implementation claims backed by the named offline cases;
+unsupported extensions of the review remain rejected or unresolved.
+
+| Review scope | Current behavior |
+| --- | --- |
+| H1, scoped M2 | Qualified approval cannot authorize an unchecked condition, including an adversarial typed yes for an unmet payable bound. A bounded scope clarification can establish that a harmless reminder adds no new requirement, followed by a separate fresh purchase approval. Its answer cannot itself approve the order. With one message remaining, an actual factual total and a fresh exact consent question can share that message. |
+| H2, H3 | Ordered atom answers are recorded and successful proposals are deduplicated. Parent records cannot become purchasable SKUs by identity confirmation. Meaning questions name the atomic comparison, with enclosing Boolean evaluation kept separate; only literal clear yes/no establishes an atomic verdict. Explanatory negative replies cannot be reduced to their first token and inverted by NOT. |
+| H4 | Optional field generation ranks actual distinguishing values and observed coverage before later hint selection. This is a bounded routing change, not a proof of undisclosed-need recall. Questions remain scoped to one actual field. |
+| H5 | A fresh requirement may remain represented while its field is unknown. Newly relevant opened raw records are interpreted once again under that requirement. Optional `facts` bind a predicate and exact field/value to the actual listing and request quote, allowing source-backed title/description evidence without treating an absent field as false. Positive substrings within negative descriptions cannot establish the positive property. |
+| H6 | Grounded `current_records:{quote}` supports authoritative full-current search records and schedules declared offer reads. Bare IDs are retained as identity-only candidates. `reply_contract:{quote,path,metadata:[paths]}` permits only declared transport metadata to be removed; other siblings remain material. A grounded `variant_membership` cart mode supports quantity-less one-variant add/order interfaces, without guessing increments or representing quantity two. Positive purchase descriptions requiring cart presence are retained as preconditions. |
+| H7 | Unique exact quotes can recover their own spans; repeated quotes still require a correct span. Compiler repair includes the actual validation error. Explicit incomplete coverage, unresolved clauses, invalid required actions and uncovered operators remain blocking. A complete span ledger is provenance/coverage evidence, not proof of arbitrary natural-language completeness. |
+| H8 | Optional `availability` interpretations are tied to the exact full raw stock text, current offer/source and request revision. Negative, uncertain and unsupported numeric readings cannot become available stock. Shared physical quantities use this same current evidence. |
+| Scoped M4, M5 | A safe price-only incumbent bound improves a demonstrated joint-proof case while preserving unknown for unsupported or exhausted proofs. Selected/reference label questions retain both exact components and revisions. Empty/non-record reads invalidate the affected offer rather than all store evidence and are not endlessly retried. |
+| L1, scoped L2, L4 | Query refinement respects an actual schema default and never deliberately shrinks it. Physical cart quantities remain aggregated by exact SKU; logical purchase lines remain representable where the actual order schema allows them. Guarded exits emit a terminal blocked reason. |
+
+M1's blanket business-error repair remains rejected: arbitrary delivered
+`error`/`refusal` data and `finished:false` do not prove that no external order
+occurred. Recovery retains grounded no-order result contracts and the existing
+explicit recoverable path. Negated guarantees and untrusted nested seller text
+do not grant no-effect or shopper authority. M3's unsupported monetary conversion
+remains explicit unknown; the agent does not equate different literal currency
+units. L3's unavailable exact dominated-accessory trace is not claimed repaired
+or reproduced. Source-backed product-unit conversions remain distinct from a
+complete monetary-total conversion contract.
+
+After a genuine request revision, initial planned searches are eligible again
+under the new request epoch. Old summaries cannot restore stale current facts,
+and neither a new question answer nor a revision preserves approval for a
+changed basket, quantity or current payable amount. Actual cart removal,
+addition, inspection, stock refresh and fresh consent remain on the execution
+path for stockout recovery, including postapproval and definitive purchase
+rejection cases.
+
+The new tests are `tests/test_multi_v2_remediation.py` (26 cases) and
+`tests/test_multi_alternate_contracts.py` (84 comparative cases). The frozen
+source gate on December 4 passed **482 tests**, with 208 other-family parity
+cases deselected, using:
+
+```bash
+env PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1 \
+  python3 -m pytest -q \
+  tests/test_multi_alternate_contracts.py \
+  tests/test_multi_v2_remediation.py \
+  tests/test_multi_optimizer_v2.py \
+  tests/test_multi_round4_remediation.py \
+  tests/test_multi_semantic_update.py \
+  tests/test_specialist_candidate_parity.py \
+  -k 'multi_optimizer or not test_specialist_candidate_parity'
+```
+
+That total includes all 208 common behavioral cases for this family's primary
+and alternative, with the same external worlds, assertions and budgets. The
+regressions exercise actual entrypoints where appropriate, plus one direct
+joint-proof bound case. All inference is scripted. Passing these checks does
+not establish live loss frequency, lower inference cost, a better race score,
+server acceptance or universal natural-language correctness. Unknown effects,
+incomplete inventories, insufficient procedure/message budgets, unsupported
+contracts and exhausted proof work continue to prevent an unsound finish.

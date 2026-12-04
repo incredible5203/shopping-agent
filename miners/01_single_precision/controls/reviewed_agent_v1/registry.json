@@ -1,0 +1,102 @@
+{
+  "family": "single_precision",
+  "title": "Single-attribute precision",
+  "artifact": "miners/01_single_precision/agent.py",
+  "role": "development_candidate",
+  "development_baseline": {
+    "family": "single_precision",
+    "baseline_id": "single_precision.v1",
+    "artifact": "miners/01_single_precision/baselines/v1/agent.py",
+    "sha256": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a",
+    "bytes": 92884,
+    "original_artifact": "miners/01_single_precision/agent.py",
+    "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+  },
+  "derivation": "Reviewed winner mechanisms independently reimplemented; original winner files are preserved as research baselines. This is not a literal source fork or a measured performance descendant.",
+  "baseline_sources_role": "historical_research_donors",
+  "baseline_sources": [
+    {
+      "version": "06ab8109-0710-7746-8000-ecd14be745d1",
+      "path": "winners/agents/06ab8109-0710-7746-8000-ecd14be745d1/agent.py",
+      "sha256": "652da085b9bb94eb1d8c875412ca59b9b208c07e44db3d93f598c61952b2a985",
+      "name": "C.RONALDO"
+    },
+    {
+      "version": "06aa2d6f-df02-7958-8000-680be7bc9809",
+      "path": "winners/agents/06aa2d6f-df02-7958-8000-680be7bc9809/agent.py",
+      "sha256": "1b80ab250173aa41d34b2500ddd4c5ca2177494404eedb9b08ce807b5a7d7ce7",
+      "name": "hioro"
+    }
+  ],
+  "feature_sources": [
+    {
+      "version": "06b04862-d027-72e3-8000-e940138627b3",
+      "name": "child",
+      "path": "winners/research/raw-leaders/06b04862-d027-72e3-8000-e940138627b3/agent.py",
+      "sha256": "b4261eed9381afbdbf7db3f58e88300ebbea701e5bd0e53c9dd1e670c1d5e74c",
+      "review": "winners/notes/child-hidden-needs-ko.md",
+      "adoption": "Independent observed-field question ledger, one-property questions and item fairness. No learned winner coefficients or claim of established hidden-needs superiority."
+    }
+  ],
+  "mechanisms": [
+    "C.RONALDO: observation-driven retrieval",
+    "hioro: per-attribute verification"
+  ],
+  "enhancements": [
+    "Versioned single_precision.verification_fsm.v2",
+    "Observed store profiling and per-item evidence",
+    "Hard conditions, objectives and duties remain separate",
+    "Grouped eligibility, item choices, fallback and scoped relations",
+    "Typed source-grounded revisions and nonterminal action outcomes",
+    "Current payable costs, revisions and fresh approval",
+    "Approved non-thinking model roles and bounded recovery"
+  ],
+  "inference_policy": {
+    "provider": "openrouter",
+    "roles": {
+      "LIGHT": "anthropic/claude-haiku-5.5",
+      "SPECIALIST": "anthropic/claude-sonnet-5",
+      "FALLBACK": "openai/gpt-6-luna"
+    },
+    "reasoning_controls": {
+      "anthropic/claude-haiku-5.5": {
+        "enabled": false
+      },
+      "anthropic/claude-sonnet-5": {
+        "enabled": false
+      },
+      "openai/gpt-6-luna": {
+        "effort": "none"
+      }
+    },
+    "model_override": "approved_roles_only"
+  },
+  "preflight": {
+    "bytes": 197752,
+    "sha256": "4cfa75d88b2cea95643ab422e504ca1837ab8e45bd1c60af9d6427f5126a7b9b",
+    "safety_limit_bytes": 900000,
+    "headroom_bytes": 702248,
+    "utf8": true,
+    "syntax": true,
+    "single_entry_point": true,
+    "local_static_checks": true,
+    "server_acceptance_guaranteed": false
+  },
+  "practice_evaluated": false,
+  "submitted": false,
+  "implementation": {
+    "id": "single_precision.verification_fsm.v2",
+    "kind": "independent",
+    "sources": [
+      {
+        "path": "implementations/single_precision/agent.py",
+        "bytes": 197752,
+        "sha256": "4cfa75d88b2cea95643ab422e504ca1837ab8e45bd1c60af9d6427f5126a7b9b"
+      }
+    ]
+  },
+  "inference_configuration": {
+    "pin_environment": "ORO_MINER_MODEL_PIN",
+    "reference_model_environment_ignored": true
+  }
+}

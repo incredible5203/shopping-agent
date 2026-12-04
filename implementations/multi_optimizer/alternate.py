@@ -1,0 +1,1286 @@
+"""Independent best-first basket frontier for observed ORO shopping worlds.
+
+This implementation has its own ledger, propagation rules and controller. The
+JSON boundary is intentionally compatible with the external shopping fixtures;
+no optimizer implementation or private runtime is imported.
+"""
+from __future__ import annotations
+
+from copy import deepcopy
+from decimal import Decimal, InvalidOperation
+from heapq import heappop, heappush
+from os import getenv
+import hashlib
+import json
+import re
+import sys
+import time
+
+from src.agent.proxy_client import ProxyClient
+
+BUILD_FAMILY = 'multi_optimizer'
+IMPLEMENTATION_ID = 'multi_optimizer.basket_frontier.v1'
+MISSING = object()
+
+
+def stable(obj):
+    return json.dumps(obj,ensure_ascii=False,sort_keys=True,default=str,separators=(',',':'))
+
+
+def path_read(obj,route,otherwise=MISSING):
+    if not isinstance(route,list):return otherwise
+    cursor=obj
+    for token in route:
+        if type(token) not in (str,int):return otherwise
+        try:cursor=cursor[int(token)] if isinstance(cursor,list) else cursor[token]
+        except (KeyError,IndexError,TypeError,ValueError):return otherwise
+    return cursor
+
+
+def path_write(obj,route,value):
+    if not isinstance(route,list) or not route:raise ValueError('missing writable argument route')
+    current=obj
+    for token in route[:-1]:
+        if isinstance(current,list):current=current[int(token)]
+        else:current=current.setdefault(token,{})
+    current[int(route[-1]) if isinstance(current,list) else route[-1]]=deepcopy(value)
+
+
+def dec(value):
+    if type(value) not in (str,int,float,Decimal):return None
+    if isinstance(value,str) and not re.fullmatch(r'[-+]?(?:\d+(?:\.\d*)?|\.\d+)',value.strip()):return None
+    try:
+        result=Decimal(str(value));return result if result.is_finite() else None
+    except (InvalidOperation,ValueError):return None
+
+
+def words(value):
+    return ' '.join(value.casefold().split()) if isinstance(value,str) else value
+
+
+def in_source(fragment,source):
+    return isinstance(fragment,str) and bool(fragment.strip()) and fragment in (source if isinstance(source,str) else stable(source))
+
+
+def scalar_reply(value):
+    while isinstance(value,dict) and len(value)==1:
+        key=next(iter(value))
+        if key not in ('reply','message','answer','response','text','value'):return None
+        value=value[key]
+    return value if isinstance(value,str) else None
+
+
+def plain_boolean(value):
+    if type(value) is bool:return value
+    text=scalar_reply(value)
+    if text is None:return None
+    text=words(text).strip(' .!')
+    if text in ('yes','approved','go ahead','yes, go ahead','yes, go ahead and buy it','not a problem, go ahead'):return True
+    if text in ('no','no, do not buy it',"no, don't buy it"):return False
+    return None
+
+
+def argument_ok(value,rule,root=None,depth=0):
+    if not isinstance(rule,dict) or depth>40:return False
+    if root is None:root=rule
+    reference=rule.get('$ref')
+    if reference:
+        if not reference.startswith('#/'):return False
+        resolved=path_read(root,[part.replace('~1','/').replace('~0','~') for part in reference[2:].split('/')])
+        if resolved is MISSING:return False
+        return argument_ok(value,{**resolved,**{k:v for k,v in rule.items() if k!='$ref'}},root,depth+1)
+    if 'enum' in rule and value not in rule['enum'] or 'const' in rule and value!=rule['const']:return False
+    for key in ('allOf','anyOf','oneOf'):
+        if key in rule:
+            votes=sum(argument_ok(value,sub,root,depth+1) for sub in rule[key])
+            if key=='allOf' and votes!=len(rule[key]) or key=='anyOf' and not votes or key=='oneOf' and votes!=1:return False
+    if 'not' in rule and argument_ok(value,rule['not'],root,depth+1):return False
+    types=rule.get('type');types=[types] if isinstance(types,str) else types
+    if types:
+        signatures={'object':isinstance(value,dict),'array':isinstance(value,list),'string':isinstance(value,str),'boolean':type(value) is bool,'integer':type(value) is int,'number':type(value) in (int,float,Decimal) and dec(value) is not None,'null':value is None}
+        if not any(signatures.get(kind,False) for kind in types):return False
+    if isinstance(value,dict):
+        if any(name not in value for name in rule.get('required',[])):return False
+        properties=rule.get('properties',{})
+        for name,child in value.items():
+            sub=properties.get(name,rule.get('additionalProperties',{}))
+            if sub is False or isinstance(sub,dict) and not argument_ok(child,sub,root,depth+1):return False
+    elif isinstance(value,list):
+        if len(value)<rule.get('minItems',0) or len(value)>rule.get('maxItems',100000):return False
+        if rule.get('uniqueItems') and len({stable(x) for x in value})!=len(value):return False
+        if any(not argument_ok(x,rule.get('items',{}),root,depth+1) for x in value):return False
+    elif isinstance(value,str):
+        if not rule.get('minLength',0)<=len(value)<=rule.get('maxLength',1000000):return False
+        if rule.get('pattern') and re.search(rule['pattern'],value) is None:return False
+    elif type(value) in (int,float,Decimal):
+        n=dec(value)
+        if n is None:return False
+        for key in ('minimum','maximum','exclusiveMinimum','exclusiveMaximum'):
+            if key in rule:
+                bound=dec(rule[key])
+                if key=='minimum' and n<bound or key=='maximum' and n>bound or key=='exclusiveMinimum' and n<=bound or key=='exclusiveMaximum' and n>=bound:return False
+    return True
+
+
+def tri_and(states):
+    return -1 if -1 in states else 0 if 0 in states else 1
+
+
+def atomic(actual,expected,operator,unit='',expected_unit='',exact=False):
+    if actual is MISSING or actual is None:return 0
+    if expected_unit and words(unit)!=words(expected_unit):return 0
+    if operator=='one_of':
+        if not isinstance(expected,list):return 0
+        results=[atomic(actual,x,'eq',unit,expected_unit,exact) for x in expected]
+        return 1 if 1 in results else 0 if 0 in results else -1
+    if operator not in ('eq','ne','lt','le','gt','ge'):return 0
+    if type(actual) is bool and type(expected) is bool:
+        if operator not in ('eq','ne'):return 0
+        return 1 if (actual==expected)==(operator=='eq') else -1
+    a,b=dec(actual),dec(expected)
+    if a is not None and b is not None:
+        return 1 if {'eq':a==b,'ne':a!=b,'lt':a<b,'le':a<=b,'gt':a>b,'ge':a>=b}[operator] else -1
+    if isinstance(actual,str) and isinstance(expected,str) and operator in ('eq','ne'):
+        if exact:return 1 if (actual==expected)==(operator=='eq') else -1
+        if words(actual)==words(expected):return 1 if operator=='eq' else -1
+    return 0
+
+
+class InferenceModelPolicy:
+    LIGHT = 'anthropic/claude-haiku-5.5'
+    SPECIALIST = 'anthropic/claude-sonnet-5'
+    FALLBACK = 'openai/gpt-6-luna'
+    OPENROUTER_CONTROLS = {LIGHT:{'enabled':False},SPECIALIST:{'enabled':False},FALLBACK:{'effort':'none'}}
+
+    def __init__(self):
+        provider=(getenv('INFERENCE_PROVIDER') or 'openrouter').strip().lower()
+        self.pin=(getenv('ORO_MINER_MODEL_PIN') or '').strip()
+        if provider not in ('','openrouter') or self.pin and self.pin not in self.OPENROUTER_CONTROLS:raise ValueError('unsupported explicit inference configuration')
+        self.specialized=0;self.unknown_billing=False;self.disabled=set();self.bad_shapes=set();self.total=Decimal(0);self.indeterminate=0
+
+    def candidates(self,purpose,shape,urgent):
+        if self.pin:return [self.pin,self.pin] if self.pin not in self.disabled and (self.pin,shape) not in self.bad_shapes else []
+        route=[self.LIGHT,self.FALLBACK]
+        if purpose=='reply' and not urgent and not self.unknown_billing and self.specialized<2:route=[self.SPECIALIST,self.LIGHT]
+        return [model for model in route if model not in self.disabled and (model,shape) not in self.bad_shapes]
+
+    def pack(self,model,messages,budget):
+        if model not in self.OPENROUTER_CONTROLS:raise ValueError('unapproved model')
+        request={'model':model,'messages':messages,'response_format':{'type':'json_object'},'max_tokens':min(2500,budget) if model==self.SPECIALIST else budget,'reasoning':dict(self.OPENROUTER_CONTROLS[model])}
+        if len(stable(request).encode())+request['max_tokens']+34816>1000000:raise ValueError('context reserve exhausted')
+        return request
+
+    def account(self,body,delivered,explicit_rejection=False):
+        usage=body.get('usage',{}) if isinstance(body,dict) else {}
+        billed=dec(usage.get('cost'))
+        if billed is not None and billed>=0:self.total+=billed
+        elif not explicit_rejection:self.unknown_billing=True
+        if not delivered and not explicit_rejection:self.indeterminate+=1
+        return {'cost_usd':str(billed) if billed is not None else None,'reported_cost_usd':str(self.total),'cost_unknown':billed is None and not explicit_rejection,'delivered':delivered,'transport_cost_unknown':self.indeterminate}
+
+    def unpack(self,body,model):
+        if not isinstance(body,dict) or body.get('error'):raise ValueError('inference failed')
+        reported=body.get('model',model)
+        if reported!=model and not re.fullmatch(re.escape(model)+r'-\d{8}',str(reported)):raise ValueError('returned model differs')
+        choices=body.get('choices',[])
+        if not choices:raise ValueError('missing inference choice')
+        choice=choices[0];message=choice.get('message',{})
+        if choice.get('finish_reason') in ('length','content_filter','error') or message.get('refusal'):raise ValueError('incomplete or refused inference')
+        if any(message.get(key) for key in ('reasoning','reasoning_content','reasoning_details')):self.disabled.add(model);raise ValueError('thinking was observed')
+        usage=body.get('usage',{})
+        if any((dec(section.get('reasoning_tokens')) or 0)>0 for section in (usage,usage.get('completion_tokens_details',{}),usage.get('output_tokens_details',{})) if isinstance(section,dict)):self.disabled.add(model);raise ValueError('thinking tokens were observed')
+        content=message.get('content')
+        if not isinstance(content,str) or re.match(r'\s*<(?:think|analysis)>',content,re.I):raise ValueError('JSON content required')
+        obj=json.loads(content)
+        if not isinstance(obj,dict):raise ValueError('typed object required')
+        return obj
+
+
+COMPILE = """Extract a shopping constraint-table contract for a best-first basket frontier. Return JSON, without reasoning. Use only this request and supplied interfaces. Keep hard requirements distinct from preferences, objectives and duties. Unknown facts stay unknown. Schema: complete:boolean,unresolved:[],items:[{key,kind,quote,quantity,generic,qualifiers?}],predicates:[{key,item,field,op:eq|ne|lt|le|gt|ge|one_of,value,unit,hard,quote,reference?:{id,sku,field}}],budget:{value,unit,quote}|null,same_seller:{value,quote}|null,question_limit:{value,quote}|null,objective:{mode:none|lexicographic|pareto|frontier,scope:item|basket,criteria:[{field,direction,order?}],quote},voucher?:{kind:fixed|fraction|percent,discount,threshold,unit,quote,cap?,eligible_keys?,same_seller?,must_apply?,strict_threshold?},duties:[{key,kind:approval|message|read,quote,action:{tool,args},when?,depends_on:[],exact_text?,expects_reply?,repeat_on_change?}],actions:[{role:search|detail|offer|message|purchase|decline|quote|cart_add|cart_remove|cart_view|procedure,tool,args,item?,slots:{id:[keys],sku:[keys],quantity:[keys],lines:[keys],message:[keys]},records:{rows:[keys],id:[keys],sku:[keys],title:[keys],category:[keys],attributes:[keys],fields:{field:[keys]},units:[keys],price:[keys],unit:[keys],stock:[keys],seller:[keys],variants?:object,parent?:[keys]},scope?:{description_quote,total:[keys],has_more:[keys],next:[keys],cursor_arg:[keys]},payable?:{description_quote,total:[keys],unit:[keys],lines:[keys],id:[keys],sku:[keys],quantity:[keys],charges:[keys],complete:[keys],valid_through:[keys]},cart?:{rows:[keys],id:[keys],sku:[keys],quantity:[keys],mode?,quote?}}]. Exact quotes refer to the real source. No fixed category/property rules or guessed currency/stock. Only a source guarantee establishes exhaustive scope. Exact purchase IDs, quantities and final costs must be representable. Optional eligibility_by_item:{item:tree} has {atom:predicate_key},{all:[tree]},{any:[tree]},{not:tree}; soft/retired atoms cannot release hard obligations. choice_groups:[{id,items:[keys],min,max,quote}] select a sourced cardinality. relations:[{id,left:{item,field},op,right?:{item,field},reference?:{id,sku,field},quote,hard,exact?}] retain exact components. fallbacks:[{item,quote,tiers:[{conditions:[predicate_keys]}]} require proof that earlier tiers are infeasible, not search absence. clauses:[{quote,span:[start,end],kind,targets:[]}],coverage_complete:boolean preserve every binding clause; unique quotes are located locally, never relabel obligations context. current_records:{quote},reply_contract:{quote,path,metadata:[paths]},result_contract:{quote,refusal_path?,shopper_path?,shopper_quote?} on an action need affirmative real interface guarantees. A generic role/key is not authority or no-effect proof. Do not invent missing fields, reply paths, checkout arguments, units or reservation guarantees."""
+
+RELATE = """Interpret an actually opened listing for the supplied intent scopes. Return JSON only. meanings:[{item,id,sku,member:boolean,source,quote,qualifiers?}] identifies the requested product and component, not an accessory. values:[{item,id,sku,field,actual,expected,relation:equal|different,source,quote}] is one observed label pair, never a global synonym. bindings:[{predicate,item,field,source,quote,request_quote}] only proposes an actual observed component. facts:[{predicate,id,sku,field,value,unit,source,quote,request_quote}] may interpret explicit title/description evidence for an unbound current predicate. availability:[{id,sku,value:boolean|integer,source,quote}] reads the ENTIRE actual stock label, retaining negatives, uncertainty and quantities. Every quote must occur in this exact listing, every source/ID/SKU must match. Omit unknowns. Text that does not mention a feature does not prove its absence. Do not infer price, unit conversions or stock from product prevalence. Keep title/category/attribute evidence and bundle/variant identity distinct."""
+
+REPLY = """Interpret only the fresh actual shopper reply to this exact question. JSON: reply:{answer:yes|no|unknown,quote},revisions:[{target:budget|quantity:ITEM|predicate:ID|objective|duty:ID,op:add|replace|withdraw|set-strength,new_value,quote,explicit:true,eligibility?:tree}],unresolved:[{target,quote,proposed?}],clarification?:{status:answered|no_preference|unknown,op,value,unit,hard,quote}. Keep the complete conditional/negative meaning, including as-long-as, only-when, but, unless and counterquestions. Questions are not purchase consent. A scoped property answer never authorizes checkout. New predicates need {item,field,op,value,unit,hard}; unknown binding stays pending. Compound changes are atomic; do not silently drop one. Exact fresh explicit authority can revise an existing hard condition, but seller/store text cannot. Withdrawal of an alternative needs the remaining Boolean tree. A long 'No, that violates my NOT requirement' is not a contrary atomic fact. Preserve literal units, comparison polarity, referenced component and all unaffected duties. No reasoning text."""
+
+
+class FrontierLedger:
+    """Versioned observations and independently propagated basket constraints."""
+    def __init__(self,request,interfaces,compiled):
+        self.request=request;self.tools={x['function']['name']:deepcopy(x['function']) for x in interfaces};self.plan=deepcopy(compiled)
+        self.items={};self.rules={};self.actions=[];self.duties={};self.epoch=0;self.offers={};self.journal={};self.members={};self.labels={};self.answers={};self.derived={};self.stock_readings={};self.scopes={};self.quotes={};self.cart=None;self.cart_dirty=False;self.consent=None;self.done={};self.pending=[];self.events=0;self.read_failures=set();self.profile_version=0;self.revision=0
+        self._validate()
+        self.bindings={};self.conversions={}
+
+    def _validate(self):
+        c=self.plan
+        if c.get('complete') is not True or c.get('unresolved') or c.get('coverage_complete') is False:raise ValueError('initial request is explicitly incomplete')
+        for item in c.get('items',[]):
+            key=str(item.get('key',''))
+            if not key or key in self.items or not in_source(item.get('quote'),self.request) or type(item.get('quantity')) is not int or item['quantity']<1 or not isinstance(item.get('kind'),str) or not in_source(item['kind'],item['quote']):raise ValueError('unbound item/quantity')
+            self.items[key]=deepcopy(item)
+        if not self.items:raise ValueError('no represented items')
+        for rule in c.get('predicates',[]):
+            key=str(rule.get('key',''))
+            if not key or key in self.rules or str(rule.get('item')) not in self.items or rule.get('op') not in ('eq','ne','lt','le','gt','ge','one_of') or not isinstance(rule.get('field'),str) or type(rule.get('hard',True)) is not bool or not in_source(rule.get('quote'),self.request):raise ValueError('unbound predicate')
+            self.rules[key]=deepcopy(rule)
+        self.budget=deepcopy(c.get('budget'));self.objective=deepcopy(c.get('objective') or {'mode':'none','scope':'item','criteria':[]});self.seller=deepcopy(c.get('same_seller'));self.question_limit=deepcopy(c.get('question_limit'));self.voucher=deepcopy(c.get('voucher'))
+        if self.budget and (dec(self.budget.get('value')) is None or not self.budget.get('unit') or not in_source(self.budget.get('quote'),self.request)):raise ValueError('budget needs its actual unit and quote')
+        if self.objective.get('mode') not in ('none','lexicographic','pareto','frontier') or self.objective.get('scope') not in ('item','basket'):raise ValueError('unknown optimization contract')
+        if self.objective['mode']!='none' and (not in_source(self.objective.get('quote'),self.request) or not self.objective.get('criteria')):raise ValueError('optimization is not sourced')
+        for rule in (self.seller,self.question_limit,self.voucher):
+            if rule and not in_source(rule.get('quote'),self.request):raise ValueError('unsourced basket rule')
+        if self.question_limit and (type(self.question_limit.get('value')) is not int or self.question_limit['value']<0):raise ValueError('invalid message allowance')
+        if self.voucher and (self.voucher.get('kind') not in ('fixed','fraction','percent') or dec(self.voucher.get('discount')) is None or dec(self.voucher.get('discount'))<0 or dec(self.voucher.get('threshold',0)) is None or dec(self.voucher.get('threshold',0))<0 or not self.voucher.get('unit')):raise ValueError('unsupported voucher')
+        self.trees=deepcopy(c.get('eligibility_by_item',c.get('eligibility',{})));self.owned={key:set() for key in self.items}
+        def verify(node,item,depth=0):
+            if not isinstance(node,dict) or len(node)!=1 or depth>20:raise ValueError('invalid Boolean tree')
+            tag=next(iter(node));part=node[tag]
+            if tag=='atom':
+                if str(part) not in self.rules or str(self.rules[str(part)]['item'])!=item or self.rules[str(part)].get('hard',True) is False or self.rules[str(part)].get('retired'):raise ValueError('invalid/inactive Boolean atom')
+                return {str(part)}
+            if tag=='not':return verify(part,item,depth+1)
+            if tag not in ('all','any') or not isinstance(part,list) or not 1<=len(part)<=64:raise ValueError('invalid Boolean group')
+            result=set()
+            for child in part:result|=verify(child,item,depth+1)
+            return result
+        for item,tree in self.trees.items():
+            if item not in self.items:raise ValueError('unknown tree item')
+            self.owned[item]=verify(tree,item)
+        self.groups=deepcopy(c.get('choice_groups',[]));grouped=set()
+        for group in self.groups:
+            ids=group.get('items',[])
+            if not ids or len(set(ids))!=len(ids) or set(ids)-set(self.items) or set(ids)&grouped or type(group.get('min')) is not int or type(group.get('max')) is not int or not 1<=group['min']<=group['max']<=len(ids) or not in_source(group.get('quote'),self.request):raise ValueError('invalid item-choice cardinality')
+            grouped|=set(ids)
+        self.optional=grouped;self.fallback={}
+        for fallback in c.get('fallbacks',[]):
+            item=str(fallback.get('item'));tiers=fallback.get('tiers',[])
+            if item not in self.items or item in self.fallback or not 2<=len(tiers)<=8 or not in_source(fallback.get('quote'),self.request):raise ValueError('unbound ordered preference')
+            used=set()
+            for tier in tiers:
+                if not isinstance(tier.get('conditions'),list):raise ValueError('fallback conditions need IDs')
+                for key in tier['conditions']:
+                    if key not in self.rules or str(self.rules[key]['item'])!=item or key in self.owned[item]:raise ValueError('fallback atom has wrong scope')
+                    used.add(key)
+            self.fallback[item]=deepcopy(fallback);self.owned[item]|=used
+        self.relations=deepcopy(c.get('relations',[]))
+        for row in self.relations:
+            if not in_source(row.get('quote'),self.request) or row.get('op') not in ('eq','ne','lt','le','gt','ge') or type(row.get('hard',True)) is not bool:raise ValueError('unbound selected relation')
+            if str(row.get('left',{}).get('item')) not in self.items or not row['left'].get('field'):raise ValueError('invalid relation left component')
+            if row.get('right') and (str(row['right'].get('item')) not in self.items or not row['right'].get('field')) or not row.get('right') and not (row.get('reference',{}).get('id') and row['reference'].get('field')):raise ValueError('invalid relation right component')
+        for action in c.get('actions',[]):
+            if action.get('tool') not in self.tools or action.get('role') not in ('search','detail','offer','quote','message','purchase','decline','procedure','cart_add','cart_remove','cart_view') or not isinstance(action.get('args',{}),dict):raise ValueError('unsupported action descriptor')
+            self._declarations(action);self.actions.append(deepcopy(action))
+        if not self.action('purchase'):raise ValueError('no purchase operation')
+        if any(a['role']=='purchase' and re.search(r'\b(?:variant|products?|items?)\b[^.]*\bin (?:the |your )?cart\b',self.tools[a['tool']].get('description',''),re.I) for a in self.actions):self.plan['requires_cart']=True
+        scope=c.get('decline_scope')
+        if scope is not None:
+            count=re.search(r'\bafter\s+(?:exactly\s+|at most\s+)?(\d+)\s+(?:searches|queries)\b',scope.get('quote',''),re.I)
+            if not in_source(scope.get('quote'),self.request) or not count or not re.search(r'\bdecline\b',scope['quote'],re.I) or re.search(r"\b(?:do not|don't|never)\s+decline\b",scope['quote'],re.I) or scope.get('stop')!='all_observed_fail' or not isinstance(scope.get('searches'),list) or len(scope['searches'])!=int(count.group(1)) or not scope['searches']:raise ValueError('unbound search stopping rule')
+            if any(not any(a['role']=='search' and a['tool']==row.get('tool') and stable(a.get('args',{}))==stable(row.get('args',{})) for a in self.actions) for row in scope['searches']):raise ValueError('bounded stop requires actual queries')
+        for duty in c.get('duties',[]):
+            key=str(duty.get('key',''))
+            if not key or key in self.duties or not in_source(duty.get('quote'),self.request) or duty.get('kind') not in ('read','approval','message') or not self.valid(duty.get('action')):raise ValueError('invalid required procedure')
+            effect=self.effect(duty['action'])
+            if duty['kind']=='read' and effect!='read' or duty['kind'] in ('approval','message') and effect!='message':raise ValueError('procedure has wrong effect')
+            if duty.get('exact_text') and not in_source(duty['exact_text'],self.request):raise ValueError('fixed procedure text not requested')
+            if duty.get('when')=='before_search' and duty['kind']=='message' and re.search(r'\b(?:chosen|selected|picked)\b',duty['quote'],re.I):raise ValueError('selection cannot be reported before search')
+            self.duties[key]=deepcopy(duty)
+        def ancestors(key,trail):
+            if key in trail or key not in self.duties:raise ValueError('cyclic or missing procedure dependency')
+            for dep in self.duties[key].get('depends_on',[]):ancestors(dep,trail|{key})
+        for key in self.duties:ancestors(key,set())
+        coverage=set();targets=set(self.items)|set(self.rules)|set(self.duties)|{'budget','objective','same_seller','question_limit','stock','max_steps','decline_scope'}
+        for clause in c.get('clauses',[]):
+            quote=clause.get('quote');span=clause.get('span')
+            if isinstance(quote,str) and quote and self.request.count(quote)==1:span=[self.request.index(quote),self.request.index(quote)+len(quote)]
+            if not isinstance(span,list) or len(span)!=2 or any(type(n) is not int for n in span) or not 0<=span[0]<span[1]<=len(self.request) or self.request[span[0]:span[1]]!=quote or clause.get('kind') not in ('condition','item','quantity','objective','procedure','context','preference') or set(clause.get('targets',[]))-targets:raise ValueError('unresolved clause: '+stable(clause))
+            coverage.update(range(*span))
+        if c.get('coverage_complete') is True and (not c.get('clauses') or any(i not in coverage for i,ch in enumerate(self.request) if not ch.isspace())):raise ValueError('uncovered request text: '+''.join(ch for i,ch in enumerate(self.request) if i not in coverage)[:500])
+
+    def _declarations(self,action):
+        desc=self.tools[action['tool']].get('description','')
+        current=action.get('current_records')
+        if current and (not in_source(current.get('quote'),desc) or not re.search(r'\bcurrent\b',current['quote'],re.I) or not re.search(r'\b(?:full|complete)\b',current['quote'],re.I) or re.search(r'\bnot\s+(?:current|full|complete)',current['quote'],re.I)):raise ValueError('current full records not guaranteed')
+        result=action.get('result_contract',{})
+        if result:
+            q=result.get('quote')
+            if not in_source(q,desc):raise ValueError('result declaration not quoted')
+            if 'refusal_path' in result and (not result['refusal_path'] or not re.search(r'\b(?:reject\w*|refus\w*)\b',q,re.I) or not re.search(r'\b(?:no orders?|no purchases?|not placed|not accepted|not applied)\b',q,re.I) or re.search(r'\b(?:not|never)\s+(?:mean|imply|guarantee|a rejection|a refusal)\b|\b(?:may|might|could)\b',q,re.I)):raise ValueError('no definitive no-effect guarantee')
+            if 'shopper_path' in result:
+                q=result.get('shopper_quote',q)
+                if not in_source(q,desc) or not re.search(r'\b(?:shopper|customer|buyer)\b',q,re.I) or not re.search(r'\b(?:instructions?|revisions?|repl(?:y|ies)|messages?)\b',q,re.I) or re.search(r'\bnot\s+(?:a |the )?(?:shopper|customer|buyer)',q,re.I):raise ValueError('nested shopper authority not declared')
+            for key in ('refusal_path','shopper_path'):
+                if key in result and (not isinstance(result[key],list) or not result[key] or any(isinstance(x,str) and x not in result.get('shopper_quote',result['quote']) for x in result[key])):raise ValueError('result path not named')
+        reply=action.get('reply_contract')
+        if reply:
+            q=reply.get('quote','')
+            if not in_source(q,desc) or not re.search(r'\bshopper\b',q,re.I) or not re.search(r'\b(?:reply|answer)\b',q,re.I) or re.search(r'\bnot\s+(?:a |the )?shopper',q,re.I):raise ValueError('reply authority not declared')
+            for route in [reply.get('path'),*reply.get('metadata',[])]:
+                if not isinstance(route,list) or not route or any(str(x) not in q for x in route):raise ValueError('undeclared reply metadata route')
+            if reply.get('metadata') and 'metadata' not in q.casefold():raise ValueError('metadata is not declared')
+
+    def valid(self,concrete):
+        return isinstance(concrete,dict) and concrete.get('tool') in self.tools and argument_ok(concrete.get('args',{}),self.tools[concrete['tool']].get('parameters',{}))
+
+    def action(self,role,item=None):
+        return next((a for a in self.actions if a['role']==role and (item is None or str(a.get('item',item)) in (str(item),'*'))),None)
+
+    def effect(self,concrete):
+        if not isinstance(concrete,dict) or concrete.get('tool') not in self.tools:return 'unknown'
+        desc=self.tools[concrete['tool']].get('description','')
+        matching=[a['role'] for a in self.actions if a['tool']==concrete['tool'] and all(concrete.get('args',{}).get(k,MISSING)==v for k,v in a.get('args',{}).items())]
+        if any(x in matching for x in ('purchase','decline')) or re.search(r'^\s*(?:buy|order|purchase|checkout|decline|place the order)\b|\bends? the (?:session|episode)\b',desc,re.I):return 'terminal'
+        if any(x in matching for x in ('cart_add','cart_remove')) or re.search(r'\b(?:add|remove|update|set)\b[^.]*\bcart\b',desc,re.I):return 'cart'
+        if re.search(r'\b(?:message|send|ask|talk|chat|contact)\b[^.]*\b(?:shopper|customer|buyer)\b',desc,re.I):return 'message'
+        return 'read'
+
+    @staticmethod
+    def physical(lines):
+        quantities={}
+        for line in lines:
+            key=(str(line['id']),str(line.get('sku','')));quantities[key]=quantities.get(key,0)+line['quantity']
+        return quantities
+
+    def concrete(self,action,offer=None,lines=None,text=None):
+        if not action:return None
+        args=deepcopy(action.get('args',{}));slots=action.get('slots',{})
+        if offer is not None:
+            for field,value in (('id',offer['key'][0]),('sku',offer['key'][1])):
+                if field in slots:path_write(args,slots[field],value)
+        if lines is not None:
+            if 'lines' in slots:
+                physical=self.physical(lines)
+                projected=[]
+                line_schema=path_read(self.tools[action['tool']].get('parameters',{}),sum((['properties',str(x)] for x in slots['lines']),[]),{})
+                allowed=line_schema.get('items',{}).get('properties')
+                for (identifier,sku),quantity in physical.items():
+                    row={'id':identifier,'sku':sku,'quantity':quantity}
+                    if action.get('line_slots'):
+                        mapped=deepcopy(action.get('line_args',{}))
+                        for k,route in action['line_slots'].items():
+                            if k in row:path_write(mapped,route,row[k])
+                        row=mapped
+                    elif isinstance(allowed,dict):row={k:v for k,v in row.items() if k in allowed}
+                    projected.append(row)
+                path_write(args,slots['lines'],projected)
+            elif len(lines)==1:
+                if action['role']=='purchase' and 'quantity' not in slots and lines[0]['quantity']!=1:return None
+                for k in ('id','sku','quantity'):
+                    if k in slots:path_write(args,slots[k],lines[0].get(k,''))
+            elif not (action['role']=='purchase' and self.plan.get('requires_cart') and self.cart==self.physical(lines) and not self.cart_dirty and re.search(r'\bcart\b',self.tools[action['tool']].get('description',''),re.I)):return None
+        if text is not None:
+            if 'message' not in slots:return None
+            path_write(args,slots['message'],text)
+        result={'tool':action['tool'],'args':args}
+        return result if self.valid(result) else None
+
+    def signature(self,lines):
+        return stable((self.epoch,[(str(l['item']),l['id'],l.get('sku',''),l['quantity'],self.offers[(l['id'],l.get('sku',''))]['stamp']) for l in lines]))
+
+    def profile(self):
+        groups={}
+        for offer in self.offers.values():
+            if offer['ready'] and not offer['parent']:groups.setdefault(offer['category'] or 'unknown',[]).append({'source':offer['source'],'fields':sorted(offer['fields']),'title':offer['title']})
+        named=set(groups)-{'unknown'}
+        return {'outcome':next(iter(named)) if len(named)==1 else 'mixed' if named else 'unknown','confidence':min(1,sum(map(len,groups.values()))/4),'categories':groups,'revision':self.profile_version,'provisional':True,'strategy_mode':'cross_category_frontier' if len(named)>1 else 'observed_constraint_propagation'}
+
+    def ingest(self,action,observation,step):
+        source=str(step);self.journal[source]={'role':action['role'],'observation':deepcopy(observation),'step':step,'action':deepcopy(action)}
+        if isinstance(observation,dict) and observation.get('error') is not None:
+            identifier=path_read(action.get('args',{}),action.get('slots',{}).get('id'))
+            if action['role'] in ('detail','offer'):
+                for key,offer in self.offers.items():
+                    if identifier is not MISSING and key[0]==str(identifier):offer['ready']=False;offer['stock']=None;offer['price']=None;self.read_failures.add(key)
+            self.consent=None;self.quotes.clear();return []
+        mapping=action.get('records',{});rows=path_read(observation,mapping.get('rows',[]),[])
+        if isinstance(rows,dict):rows=[rows]
+        if not isinstance(rows,list):rows=[]
+        payloads=[]
+        for raw in rows:
+            if type(raw) in (str,int):payloads.append(({'__id':raw},{'id':['__id']},False));continue
+            if not isinstance(raw,dict):continue
+            variants=mapping.get('variants',{});children=path_read(raw,variants.get('rows')) if isinstance(variants,dict) else MISSING
+            payloads.append((raw,mapping,isinstance(children,list) and bool(children)))
+            if isinstance(children,list):
+                for child in children:
+                    if not isinstance(child,dict):continue
+                    merged=deepcopy(raw);projection=deepcopy(mapping)
+                    for field,route in variants.items():
+                        if field in ('rows','fields','attributes') or not isinstance(route,list):continue
+                        value=path_read(child,route)
+                        if value is not MISSING:
+                            target=projection.setdefault(field,route);path_write(merged,target,value)
+                    if variants.get('attributes') and mapping.get('attributes'):
+                        a=path_read(raw,mapping['attributes'],{});b=path_read(child,variants['attributes'],{})
+                        if isinstance(a,dict) and isinstance(b,dict):path_write(merged,mapping['attributes'],{**a,**b})
+                    for field,route in variants.get('fields',{}).items():
+                        value=path_read(child,route)
+                        if value is not MISSING:
+                            destination=projection.setdefault('fields',{}).setdefault(field,route);path_write(merged,destination,value)
+                    payloads.append((merged,projection,False))
+        seen=[]
+        for raw,projection,parent in payloads:
+            identifier=path_read(raw,projection.get('id'));sku=path_read(raw,projection.get('sku'),'')
+            if type(identifier) not in (str,int) or type(sku) not in (str,int):continue
+            key=(str(identifier),str(sku));seen.append(key)
+            if action['role']=='search' and key in self.offers and self.offers[key]['ready'] and not action.get('current_records'):continue
+            attrs=path_read(raw,projection.get('attributes'),{});fields=deepcopy(attrs) if isinstance(attrs,dict) else {}
+            fields.update({name:path_read(raw,route) for name,route in projection.get('fields',{}).items() if path_read(raw,route) is not MISSING})
+            unit=path_read(raw,projection.get('unit'),'')
+            if not unit and projection.get('unit_literal') and in_source(projection.get('unit_quote'),self.tools[action['tool']].get('description','')) and projection['unit_literal'] in projection['unit_quote']:unit=projection['unit_literal']
+            offer={'key':key,'raw':deepcopy(raw),'fields':fields,'units':path_read(raw,projection.get('units'),{}),'title':str(path_read(raw,projection.get('title'),'')),'category':str(path_read(raw,projection.get('category'),'')),'price':dec(path_read(raw,projection.get('price'))),'currency':str(unit or ''),'stock':path_read(raw,projection.get('stock'),None),'seller':path_read(raw,projection.get('seller'),None),'parent':parent or path_read(raw,projection.get('parent'),False) is True,'ready':action['role'] in ('detail','offer') or bool(action.get('current_records')),'source':source}
+            offer['number_format']=path_read(raw,projection.get('number_format'),{})
+            if not isinstance(offer['units'],dict):offer['units']={}
+            stamp=stable({k:v for k,v in offer.items() if k not in ('source','raw')});old=self.offers.get(key);offer['stamp']=stamp
+            if old and old['stamp']!=stamp:self.consent=None;self.quotes.clear();self.revision+=1
+            self.offers[key]=offer
+            if offer['ready'] and (not old or old['stamp']!=stamp):self.profile_version+=1
+            conversion=mapping.get('conversions',{});entries=path_read(observation,conversion.get('rows'),[]) if isinstance(conversion,dict) else []
+            for entry in entries if isinstance(entries,list) else []:
+                frm=path_read(entry,conversion.get('from'));to=path_read(entry,conversion.get('to'));factor=dec(path_read(entry,conversion.get('factor')));dimension=path_read(entry,conversion.get('dimension'))
+                if isinstance(frm,str) and isinstance(to,str) and factor is not None and factor>0 and isinstance(dimension,str) and dimension:self.conversions[(key,stamp,frm,to)]=factor
+        if action['role'] in ('detail','offer') and not seen:
+            identifier=path_read(action.get('args',{}),action.get('slots',{}).get('id'))
+            for key,offer in self.offers.items():
+                if identifier is not MISSING and key[0]==str(identifier):offer['ready']=False;offer['stock']=None;offer['price']=None;self.read_failures.add(key)
+            self.consent=None;self.quotes.clear()
+        if action.get('scope'):
+            declaration=action['scope'];desc=self.tools[action['tool']].get('description','');q=declaration.get('description_quote')
+            total=path_read(observation,declaration.get('total'));more=path_read(observation,declaration.get('has_more'))
+            promise=in_source(q,desc) and bool(re.search(r'\b(?:exhaust\w*|all products|entire catalog)\b',q or '',re.I)) and not re.search(r'\b(?:not exhaustive|top|up to|bm25)\b',q or '',re.I)
+            filters=[v for k,v in action.get('args',{}).items() if re.search(r'query|search|filter|keyword',k,re.I) and v not in ('',None,{},[])]
+            if filters and not re.search(r'\brequested catalog(?:ue)?\b',q or '',re.I):promise=False
+            chain=stable((action['tool'],{k:v for k,v in action.get('args',{}).items() if k not in set(declaration.get('cursor_arg',[]))},self.epoch,self.revision));prior=self.scopes.get(chain,{'seen':set(),'valid':True,'total':total,'cursors':set()})
+            prior['seen'].update(seen);prior['valid']=prior['valid'] and promise and type(total) is int and total>=0 and type(more) is bool and prior['total']==total
+            if declaration.get('args') and stable(path_read(observation,declaration['args']))!=stable(action.get('args',{})):prior['valid']=False
+            if declaration.get('cursor_arg'):
+                cursor=stable(path_read(action.get('args',{}),declaration['cursor_arg'],None));next_cursor=path_read(observation,declaration.get('next'))
+                if cursor in prior['cursors'] or prior.get('next') is not None and cursor!=prior['next']:prior['valid']=False
+                prior['cursors'].add(cursor)
+                if more is True:
+                    if next_cursor is MISSING or next_cursor is None or stable(next_cursor) in prior['cursors']:prior['valid']=False
+                    else:
+                        follow=deepcopy(action);path_write(follow.setdefault('args',{}),declaration['cursor_arg'],next_cursor)
+                        if prior['valid'] and self.valid({'tool':follow['tool'],'args':follow['args']}) and not any(a['tool']==follow['tool'] and stable(a.get('args',{}))==stable(follow['args']) for a in self.actions):self.actions.append(follow)
+                prior['next']=stable(next_cursor) if next_cursor is not MISSING else None
+            prior['complete']=prior['valid'] and more is False and len(prior['seen'])==total;prior['item']=str(action.get('item','*'));prior['epoch']=self.epoch;self.scopes[chain]=prior
+        if action.get('cart'):
+            spec=action['cart'];cart_rows=path_read(observation,spec.get('rows'));physical={}
+            if isinstance(cart_rows,list):
+                valid=True
+                for row in cart_rows:
+                    identifier=path_read(row,spec.get('id',['id']));sku=path_read(row,spec.get('sku',['sku']),'');quantity=path_read(row,spec.get('quantity',['quantity']))
+                    if quantity is MISSING and spec.get('mode')=='variant_membership':
+                        purchase=self.action('purchase');add=self.action('cart_add');pdesc=self.tools[purchase['tool']].get('description','') if purchase else '';adesc=self.tools[add['tool']].get('description','') if add else ''
+                        if in_source(spec.get('quote'),self.tools[action['tool']].get('description','')) and re.search(r'\bvariant\b[^.]*\bcart\b',pdesc,re.I) and re.search(r'\badd\b[^.]*\bvariant\b',adesc,re.I) and all('quantity' not in a.get('slots',{}) for a in (purchase,add)):quantity=1
+                    if identifier is MISSING or type(quantity) is not int or quantity<1:valid=False;break
+                    key=(str(identifier),str(sku));physical[key]=physical.get(key,0)+quantity
+                if valid:self.cart=physical;self.cart_dirty=False
+        if action['role'] in ('cart_add','cart_remove'):self.cart_dirty=True
+        if action.get('payable'):self.capture_quote(action,observation,step)
+        events=action.get('records',{}).get('events')
+        if isinstance(events,dict) and events.get('kind')=='store' and path_read(observation,events.get('path')) is not MISSING:
+            self.revision+=1;self.consent=None;self.quotes.clear()
+            for offer in self.offers.values():offer['ready']=False
+        return seen
+
+    def relate(self,evidence,source):
+        for row in evidence.get('meanings',[]):
+            key=(str(row.get('id','')),str(row.get('sku','')));offer=self.offers.get(key);item=str(row.get('item',''))
+            if offer and item in self.items and offer['ready'] and offer['source']==source and str(row.get('source'))==source and type(row.get('member')) is bool and in_source(row.get('quote'),offer['raw']) and (not self.items[item].get('qualifiers') or row.get('qualifiers')==self.items[item]['qualifiers']):self.members[(item,key,offer['stamp'])]=row['member']
+        for row in evidence.get('values',[]):
+            key=(str(row.get('id','')),str(row.get('sku','')));offer=self.offers.get(key)
+            if not offer or offer['source']!=source or str(row.get('source'))!=source or row.get('relation') not in ('equal','different') or not in_source(row.get('quote'),offer['raw']):continue
+            actual,_=self.value(offer,row.get('field'))
+            if actual is MISSING or row.get('actual',actual)!=actual:continue
+            for name,rule in self.rules.items():
+                if str(rule['item'])==str(row.get('item')) and rule['field']==row.get('field') and stable(rule.get('value'))==stable(row.get('expected')):self.labels[(str(rule['item']),key,offer['stamp'],name,self.epoch)]=row['relation']
+        for row in evidence.get('availability',[]):
+            key=(str(row.get('id','')),str(row.get('sku','')));offer=self.offers.get(key);value=row.get('value');quote=row.get('quote')
+            if not offer or offer['source']!=source or str(row.get('source'))!=source or quote!=offer['stock'] or not isinstance(quote,str) or not (type(value) is bool or type(value) is int and value>=0):continue
+            if value is not False and re.search(r'\b(?:not|no|out of|unavailable|sold out|backorder|preorder|unknown|may|pending|usually|normally|possibly|might)\b',quote,re.I):continue
+            if type(value) is int and str(value) not in quote:continue
+            self.stock_readings[(key,offer['stamp'])]=value
+        for row in evidence.get('bindings',[]):
+            key=(str(row.get('id','')),str(row.get('sku','')))
+            matches=[offer for offer in self.offers.values() if offer['ready'] and offer['source']==source and row.get('field') in offer['fields']]
+            rule=self.rules.get(str(row.get('predicate','')))
+            if rule and str(rule['item'])==str(row.get('item')) and str(row.get('source'))==source and row.get('request_quote')==rule['quote']:
+                for offer in matches:
+                    if in_source(row.get('quote'),offer['raw']):self.bindings[(str(row['predicate']),offer['key'],offer['stamp'],self.epoch)]=deepcopy(row)
+        for row in evidence.get('facts',[]):
+            key=(str(row.get('id','')),str(row.get('sku','')));offer=self.offers.get(key);rule=self.rules.get(str(row.get('predicate','')))
+            if not offer or not rule or offer['source']!=source or str(row.get('source'))!=source or row.get('field')!=rule['field'] or row.get('request_quote')!=rule['quote'] or not in_source(row.get('quote'),offer['raw']) or 'value' not in row:continue
+            if row['value'] is True and re.search(r'\b(?:not|no|without)\b',row['quote'],re.I):continue
+            if row['value'] is True:
+                location=stable(offer['raw']).find(row['quote'])
+                if location>=0 and re.search(r'\b(?:not|no|without)\s*$',stable(offer['raw'])[:location],re.I):continue
+            self.derived[(key,offer['stamp'],self.epoch,rule['field'])]=(deepcopy(row['value']),row.get('unit',''))
+
+    def value(self,offer,field):
+        if not offer:return MISSING,''
+        if field=='@price':return offer['price'],offer['currency']
+        if field=='@stock':return self.stock_readings.get((offer['key'],offer['stamp']),offer['stock']),''
+        if field=='@seller':return offer['seller'],''
+        if field=='@title':return offer['title'],''
+        if field=='@category':return offer['category'],''
+        if field in offer['fields']:
+            value=offer['fields'][field];unit=str(offer['units'].get(field,''));fmt=offer.get('number_format',{})
+            if isinstance(value,str) and isinstance(fmt,dict) and fmt.get('decimal_separator') in ('.',','):
+                decimal=fmt['decimal_separator'];group=fmt.get('group_separator',fmt.get('grouping_separator',''))
+                if group in ('',',','.',' ','\u00a0') and group!=decimal:
+                    text=value.strip()
+                    if unit and text.endswith(unit):text=text[:-len(unit)].strip()
+                    if group:text=text.replace(group,'')
+                    parsed=dec(text.replace(decimal,'.'))
+                    if parsed is not None:value=parsed
+            return value,unit
+        return self.derived.get((offer['key'],offer['stamp'],self.epoch,field),(MISSING,''))
+
+    def predicate(self,name,offer,force=False):
+        rule=self.rules[name]
+        if rule.get('retired') or not force and rule.get('hard',True) is False:return 1
+        current=self.answers.get((str(rule['item']),offer['key'],offer['stamp'],name,self.epoch))
+        if current is not None:return current
+        actual,unit=self.value(offer,rule['field']);expected=rule.get('value');expected_unit=rule.get('unit','')
+        if rule.get('reference'):
+            ref=rule['reference'];other=self.offers.get((str(ref['id']),str(ref.get('sku',''))))
+            if not other or not other['ready']:return 0
+            expected,expected_unit=self.value(other,ref['field'])
+            if expected is MISSING:return 0
+        factor=self.conversions.get((offer['key'],offer['stamp'],unit,expected_unit))
+        if unit!=expected_unit and factor is not None and dec(actual) is not None:actual=dec(actual)*factor;unit=expected_unit
+        result=atomic(actual,expected,rule['op'],unit,expected_unit,rule.get('exact') is True)
+        label=self.labels.get((str(rule['item']),offer['key'],offer['stamp'],name,self.epoch))
+        if not result and label and rule['op'] in ('eq','ne'):result=1 if (label=='equal')==(rule['op']=='eq') else -1
+        return result
+
+    def tree(self,node,offer):
+        tag=next(iter(node));part=node[tag]
+        if tag=='atom':
+            rule=self.rules[str(part)]
+            return 0 if rule.get('retired') or rule.get('hard',True) is False else self.predicate(str(part),offer)
+        if tag=='not':return -self.tree(part,offer)
+        values=[self.tree(child,offer) for child in part]
+        return tri_and(values) if tag=='all' else 1 if 1 in values else 0 if 0 in values else -1
+
+    def tier_states(self,item,offer):
+        fallback=self.fallback.get(item)
+        return [tri_and([self.predicate(name,offer,True) for name in tier['conditions'] if not self.rules[name].get('retired')]) for tier in fallback['tiers']] if fallback else [1]
+
+    def unary(self,item,key):
+        offer=self.offers[key];reasons=[];votes=[]
+        if not offer['ready'] or offer['parent']:votes.append(0);reasons.append('current purchasable SKU')
+        stock,_=self.value(offer,'@stock');quantity=self.items[item]['quantity']
+        votes.append(-1 if stock is False or dec(stock) is not None and dec(stock)<quantity else 1 if stock is True or dec(stock) is not None else 0)
+        if votes[-1]!=1:reasons.append('stock')
+        generic=self.items[item].get('generic') is True and words(self.items[item]['kind']) in ('item','product') and not self.items[item].get('qualifiers')
+        member=True if generic else self.members.get((item,key,offer['stamp']))
+        votes.append(0 if member is None or offer['parent'] else 1 if member else -1)
+        if votes[-1]!=1:reasons.append('membership')
+        for name,rule in self.rules.items():
+            if str(rule['item'])==item and name not in self.owned[item] and rule.get('hard',True) and not rule.get('retired'):
+                verdict=self.predicate(name,offer);votes.append(verdict)
+                if verdict!=1:reasons.append(name)
+        if item in self.trees:
+            verdict=self.tree(self.trees[item],offer);votes.append(verdict)
+            if verdict!=1:reasons.extend(name for name in self.owned[item] if self.predicate(name,offer)!=1)
+        if item in self.fallback:
+            tiers=self.tier_states(item,offer);votes.append(1 if 1 in tiers else 0 if 0 in tiers else -1)
+        return tri_and(votes),reasons
+
+    def subtotal(self,lines):
+        total=Decimal(0);unit=None;eligible=Decimal(0);sellers=set();eligible_sellers=set();v=self.voucher
+        eligible_keys=None if not v or v.get('eligible_keys') is None else {tuple(map(str,key)) for key in v['eligible_keys']}
+        for line in lines:
+            offer=self.offers[(line['id'],line.get('sku',''))]
+            if offer['price'] is None or offer['price']<0 or not offer['currency'] or unit is not None and words(unit)!=words(offer['currency']):return None,''
+            unit=offer['currency'];amount=offer['price']*line['quantity'];total+=amount;sellers.add(stable(offer['seller']))
+            if eligible_keys is None or offer['key'] in eligible_keys:eligible+=amount;eligible_sellers.add(stable(offer['seller']))
+        if v:
+            if words(v['unit'])!=words(unit):return None,''
+            met=eligible>dec(v.get('threshold',0)) if v.get('strict_threshold') else eligible>=dec(v.get('threshold',0))
+            allowed=not v.get('same_seller') or len(eligible_sellers)==1 and 'null' not in eligible_sellers
+            if v.get('same_seller') and 'null' in eligible_sellers:return None,''
+            applied=eligible>0 and met and allowed
+            if v.get('must_apply') and not applied:return None,''
+            if applied:
+                factor=dec(v['discount'])
+                if v['kind']=='percent' and factor>100 or v['kind']=='fraction' and factor>1:return None,''
+                discount=factor if v['kind']=='fixed' else eligible*factor/(100 if v['kind']=='percent' else 1)
+                if 'cap' in v:
+                    cap=dec(v['cap'])
+                    if cap is None or cap<0:return None,''
+                    discount=min(discount,cap)
+                total-=min(eligible,discount)
+        return total,unit or ''
+
+    def price(self,lines,step):
+        quote=self.quotes.get(self.signature(lines))
+        if quote and (quote['until'] is None or step<=quote['until']):return quote['amount'],quote['unit']
+        if self.plan.get('requires_quote') or self.action('quote') or any(a.get('payable') for a in self.actions if a['role']=='cart_view'):return None,''
+        return self.subtotal(lines)
+
+    def capture_quote(self,action,observation,step):
+        spec=action['payable'];lines=action.get('_lines');amount=dec(path_read(observation,spec.get('total')));unit=path_read(observation,spec.get('unit'))
+        if not lines or amount is None or amount<0 or not isinstance(unit,str) or not in_source(spec.get('description_quote'),self.tools[action['tool']].get('description','')):return
+        if spec.get('complete') and path_read(observation,spec['complete']) is not True:return
+        rows=path_read(observation,spec.get('lines'))
+        if not isinstance(rows,list):return
+        echoed=[]
+        for row in rows:
+            identifier=path_read(row,spec.get('id',['id']));sku=path_read(row,spec.get('sku',['sku']),'');quantity=path_read(row,spec.get('quantity',['quantity']))
+            if identifier is MISSING or type(quantity) is not int or quantity<1:return
+            echoed.append({'id':str(identifier),'sku':str(sku),'quantity':quantity})
+        if self.physical(echoed)!=self.physical(lines):return
+        if action['role']=='cart_view' and (self.cart_dirty or self.cart!=self.physical(lines)):return
+        base,base_unit=self.subtotal(lines);charges=path_read(observation,spec.get('charges'),[]);extra=Decimal(0)
+        if base is None or words(base_unit)!=words(unit) or not isinstance(charges,list):return
+        for charge in charges:
+            fee=dec(charge.get('amount')) if isinstance(charge,dict) else dec(charge)
+            if fee is None or fee<0 or isinstance(charge,dict) and words(charge.get('unit',unit))!=words(unit):return
+            extra+=fee
+        if amount<base+extra:return
+        until=path_read(observation,spec.get('valid_through'),None)
+        if until is not None and (type(until) is not int or until<step):return
+        signature=self.signature(lines);old=self.quotes.get(signature)
+        if old and (old['amount']!=amount or words(old['unit'])!=words(unit)):
+            self.consent=None;self.done={name:value for name,value in self.done.items() if self.duties[name]['kind']!='approval'}
+        self.quotes[signature]={'amount':amount,'unit':unit,'until':until,'source':str(step)}
+
+    def relation(self,row,selected):
+        left=row['left'];right=row.get('right');ref=row.get('reference')
+        a=selected.get(str(left['item']));b=selected.get(str(right['item'])) if right else self.offers.get((str(ref['id']),str(ref.get('sku',''))))
+        if a is None or right and b is None:return 1
+        if not b or not b['ready']:return 0
+        av,au=self.value(a,left['field']);bv,bu=self.value(b,right['field'] if right else ref['field'])
+        key=stable((row,a['key'],a['stamp'],b['key'],b['stamp'],self.epoch))
+        return self.answers.get(key,atomic(av,bv,row['op'],au,bu,row.get('exact') is True))
+
+    def basket(self,lines,step,partial=False):
+        selected={str(line['item']) for line in lines};votes=[];reasons=[]
+        if not partial:
+            if set(self.items)-self.optional-selected or any(not g['min']<=len(selected&set(g['items']))<=g['max'] for g in self.groups):return -1,['item cardinality']
+        elif any(len(selected&set(g['items']))>g['max'] for g in self.groups):return -1,['item cardinality']
+        for line in lines:
+            if line['quantity']!=self.items[str(line['item'])]['quantity']:return -1,['quantity']
+            verdict,why=self.unary(str(line['item']),(line['id'],line.get('sku','')));votes.append(verdict);reasons.extend(why)
+        for key,quantity in self.physical(lines).items():
+            stock,_=self.value(self.offers[key],'@stock')
+            if dec(stock) is not None and dec(stock)<quantity:return -1,['combined stock']
+        offers={str(line['item']):self.offers[(line['id'],line.get('sku',''))] for line in lines}
+        if self.seller and self.seller.get('value'):
+            sellers=[offer['seller'] for offer in offers.values()]
+            votes.append(-1 if len({stable(x) for x in sellers if x is not None})>1 else 0 if None in sellers else 1)
+        for row in self.relations:
+            if row.get('hard',True):votes.append(self.relation(row,offers))
+        if not partial:
+            amount,unit=self.price(lines,step)
+            if amount is None:votes.append(0);reasons.append('payable')
+            elif self.budget:
+                verdict=0 if words(unit)!=words(self.budget['unit']) else -1 if amount>dec(self.budget['value']) else 1;votes.append(verdict)
+                if verdict!=1:reasons.append('budget/unit')
+        return tri_and(votes),reasons
+
+    def complete(self,item):
+        kind=self.items[item]['kind'];qualifiers=self.items[item].get('qualifiers',{})
+        for scope in self.scopes.values():
+            other=self.items.get(scope['item'])
+            if scope.get('complete') and scope['epoch']==self.epoch and (scope['item'] in (item,'*') or other and words(other['kind'])==words(kind) and other.get('qualifiers',{})==qualifiers):return True
+        return False
+
+    def bounded_stop(self):
+        scope=self.plan.get('decline_scope')
+        if not scope or self.pending:return False
+        observed=set()
+        for event in self.journal.values():
+            if event['role']!='search':continue
+            action=event.get('action',{});raw=event['observation']
+            if isinstance(raw,dict) and raw.get('error') is not None:continue
+            if isinstance(path_read(raw,action.get('records',{}).get('rows')),list):observed.add(stable((action.get('tool'),action.get('args',{}))))
+        return all(stable((row['tool'],row['args'])) in observed for row in scope['searches'])
+
+    def vector(self,lines,step):
+        data=[]
+        if self.objective.get('scope')=='item' and len(lines)>1:
+            for line in sorted(lines,key=lambda l:str(l['item'])):
+                part=self.vector([line],step)
+                if part is None:return None
+                data.extend(part)
+            return tuple(data)
+        for criterion in self.objective.get('criteria',[]):
+            if criterion['field']=='@payable_total':value,unit=self.price(lines,step)
+            elif len(lines)==1:value,unit=self.value(self.offers[(lines[0]['id'],lines[0].get('sku',''))],criterion['field'])
+            else:return None
+            if criterion.get('order'):
+                ranks=[i for i,x in enumerate(criterion['order']) if words(x)==words(value)]
+                if not ranks:return None
+                n=Decimal(ranks[0])
+            else:n=dec(value)
+            if n is None:return None
+            data.append((n if criterion.get('direction','min')=='min' else -n,words(unit)))
+        return tuple(data)
+
+    def compare(self,left,right,step):
+        if self.objective.get('scope')=='item' and {str(l['item']) for l in left}!={str(l['item']) for l in right}:return None
+        a,b=self.vector(left,step),self.vector(right,step)
+        if a is None or b is None or len(a)!=len(b) or any(x[1]!=y[1] for x,y in zip(a,b)):return None
+        signs=[(x[0]>y[0])-(x[0]<y[0]) for x,y in zip(a,b)]
+        if self.objective['mode']=='lexicographic' and self.objective['scope']=='basket' or self.objective['mode']=='lexicographic' and len(left)==1:return next((s for s in signs if s),0)
+        return -1 if all(s<=0 for s in signs) and any(s<0 for s in signs) else 1 if all(s>=0 for s in signs) and any(s>0 for s in signs) else 0 if not any(signs) else None
+
+    def fallback_rank(self,lines):
+        ranks={}
+        for line in lines:
+            item=str(line['item'])
+            if item in self.fallback:
+                states=self.tier_states(item,self.offers[(line['id'],line.get('sku',''))]);rank=next((i for i,x in enumerate(states) if x==1),None)
+                ranks[item]=None if rank is None or 0 in states[:rank] else rank
+        return ranks
+
+    def frontier(self,step,limit=20000):
+        if self.pending:return {'state':'unknown','lines':[],'reason':'unresolved shopper update','pending':[]}
+        domains={}
+        for item in self.items:
+            options=[{'item':item,'id':key[0],'sku':key[1],'quantity':self.items[item]['quantity']} for key in self.offers if self.unary(item,key)[0]!=-1]
+            domains[item]=([None] if item in self.optional else [])+sorted(options,key=lambda l:(self.offers[(l['id'],l['sku'])]['price'] is None,self.offers[(l['id'],l['sku'])]['price'] or Decimal(0),l['id'],l['sku']))
+        order=sorted(domains,key=lambda item:(len(domains[item]),item));queue=[];serial=0;heappush(queue,(Decimal(0),serial,0,[]));ready=[];unknown=[];visited=0
+        while queue and visited<limit:
+            _,_,depth,lines=heappop(queue);visited+=1
+            if self.basket(lines,step,partial=True)[0]==-1:continue
+            if depth==len(order):
+                result,_=self.basket(lines,step)
+                if result==1:ready.append(lines)
+                elif result==0:unknown.append(lines)
+                continue
+            for choice in domains[order[depth]]:
+                expanded=lines if choice is None else [*lines,choice];bound,_=self.subtotal(expanded);serial+=1
+                heappush(queue,(bound if bound is not None else Decimal(0),serial,depth+1,expanded))
+        if queue:return {'state':'unknown','lines':ready[0] if ready else [],'pending':unknown,'reason':'frontier proof work bound','visited':visited}
+        if not ready:return {'state':'infeasible' if (all(self.complete(item) for item in self.items) or self.bounded_stop()) and not unknown else 'unknown','lines':[],'pending':unknown,'reason':'no verified basket','visited':visited}
+        if self.fallback:
+            ranked=[(lines,self.fallback_rank(lines)) for lines in ready]
+            def dominates(a,b):return set(a)==set(b) and all(a[x] is not None and b[x] is not None and a[x]<=b[x] for x in a) and any(a[x]<b[x] for x in a)
+            frontier=[pair for pair in ranked if not any(dominates(other[1],pair[1]) for other in ranked)]
+            priorities={stable(pair[1]) for pair in frontier}
+            ranks=frontier[0][1]
+            if len(priorities)>1 or any(v is None for v in ranks.values()):return {'state':'unknown','lines':frontier[0][0],'pending':unknown,'reason':'fallback priorities unresolved'}
+            if any(v>0 for v in ranks.values()):
+                if not all(self.complete(item) for item in self.items):return {'state':'unknown','lines':frontier[0][0],'pending':unknown,'reason':'preferred tiers lack complete coverage'}
+                for lines in unknown:
+                    other=self.fallback_rank(lines)
+                    if set(other)!=set(ranks) or any(other.get(x) is None or other[x]<ranks[x] for x in ranks):return {'state':'unknown','lines':frontier[0][0],'pending':unknown,'reason':'possible higher preference tier'}
+            ready=[pair[0] for pair in frontier]
+        selected=ready[0]
+        if self.objective['mode']!='none':
+            for lines in ready[1:]:
+                if self.compare(lines,selected,step)==-1:selected=lines
+            if not all(self.complete(item) for item in self.items):return {'state':'unknown','lines':selected,'pending':unknown,'reason':'global inventory scope is incomplete'}
+            if self.vector(selected,step) is None or any(self.compare(lines,selected,step) in (None,-1) for lines in ready+unknown):return {'state':'unknown','lines':selected,'pending':unknown,'reason':'potentially competitive unknown basket'}
+            if self.objective['mode']=='frontier':return {'state':'unknown','lines':selected,'pending':unknown,'reason':'full frontier output contract is absent'}
+        else:
+            def preference(lines):return sum(self.predicate(name,self.offers[(line['id'],line.get('sku',''))],True)==1 for line in lines for name,r in self.rules.items() if str(r['item'])==str(line['item']) and r.get('hard',True) is False and not r.get('retired'))
+            selected=max(ready,key=preference)
+        return {'state':'ready','lines':selected,'pending':unknown,'reason':'frontier exhausted with verified selection','visited':visited}
+
+    def revise(self,changes,source):
+        evidence=self.journal.get(source)
+        if not evidence or evidence['role']!='message' or not isinstance(changes,list) or not changes:raise ValueError('fresh shopper authority required')
+        text=scalar_reply(evidence['observation']);snapshot=deepcopy((self.items,self.rules,self.budget,self.objective,self.duties,self.trees,self.owned,self.fallback))
+        touched=set()
+        try:
+            for change in changes:
+                target=change.get('target');quote=change.get('quote');op=change.get('op',change.get('action','replace'));value=change.get('new_value',change.get('value'))
+                if target in touched or not isinstance(target,str) or change.get('explicit') is not True or not in_source(quote,text) or op not in ('add','replace','withdraw','set-strength'):raise ValueError('invalid atomic revision')
+                touched.add(target)
+                context=re.split(r'[.!?;\n]',text[:text.find(quote)])[-1]+' '+quote
+                if re.search(r"\b(?:do not|don't|never)\s+(?:drop|withdraw|remove|change|set|add|lower)\b|\b(?:maybe|perhaps|unless|if)\b",context,re.I):raise ValueError('unasserted update')
+                if target=='budget' and op=='replace':
+                    if not isinstance(value,dict) or dec(value.get('value')) is None or not value.get('unit'):raise ValueError('budget unit unresolved')
+                    self.budget={**deepcopy(value),'quote':quote,'source':source}
+                elif target.startswith('quantity:') and op=='replace':
+                    item=target.split(':',1)[1]
+                    if item not in self.items or type(value) is not int or value<1:raise ValueError('invalid quantity')
+                    self.items[item]['quantity']=value
+                elif target.startswith('predicate:'):
+                    name=target.split(':',1)[1];old=self.rules.get(name)
+                    if op=='add' or old is None:
+                        if op not in ('add','replace') or old is not None or not isinstance(value,dict) or str(value.get('item')) not in self.items or value.get('op') not in ('eq','ne','lt','le','gt','ge','one_of') or not isinstance(value.get('field'),str) or 'value' not in value:raise ValueError('new predicate unresolved')
+                        self.rules[name]={**deepcopy(value),'key':name,'quote':quote,'source':source}
+                    elif op=='replace':self.rules[name]={**old,'value':deepcopy(value),'source':source,'revision_quote':quote}
+                    else:
+                        item=str(old['item']);tree=self.trees.get(item)
+                        def inside(node,alternative=False):
+                            tag=next(iter(node));part=node[tag]
+                            if tag=='atom':return str(part)==name and alternative
+                            if tag=='not':return inside(part,True)
+                            return any(inside(child,alternative or tag=='any') for child in part)
+                        if tree and inside(tree) and 'eligibility' not in change:raise ValueError('remaining alternative formula required')
+                        if op=='withdraw':
+                            if not re.search(r'\b(?:drop|withdraw|remove|no longer|back burner)\b',quote,re.I):raise ValueError('withdrawal not explicit')
+                            self.rules[name]={**old,'retired':True,'hard':False,'source':source}
+                        else:
+                            strength=value.get('hard') if isinstance(value,dict) else value
+                            if type(strength) is not bool or not re.search(r'\b(?:prefer|optional|soft|back burner)\b' if not strength else r'\b(?:must|required|hard|non-negotiable)\b',quote,re.I):raise ValueError('strength unresolved')
+                            self.rules[name]={**old,'hard':strength,'source':source}
+                        if 'eligibility' in change:
+                            def atoms(node):
+                                tag=next(iter(node));part=node[tag]
+                                if tag=='atom':
+                                    rule=self.rules.get(str(part))
+                                    if not rule or str(rule['item'])!=item or rule.get('retired') or rule.get('hard',True) is False:raise ValueError('invalid remaining atom')
+                                    return {str(part)}
+                                if tag=='not':return atoms(part)
+                                if tag not in ('all','any') or not part:raise ValueError('invalid remaining formula')
+                                return set().union(*(atoms(child) for child in part))
+                            self.owned[item]=atoms(change['eligibility']);self.trees[item]=deepcopy(change['eligibility'])
+                        elif tree and self.rules[name].get('hard',True) is False:
+                            def prune(node):
+                                tag=next(iter(node));part=node[tag]
+                                if tag=='atom':return None if str(part)==name else node
+                                children=[kept for child in part if (kept:=prune(child)) is not None]
+                                return {tag:children} if children else None
+                            kept=prune(tree)
+                            if kept is None:self.trees.pop(item,None)
+                            else:self.trees[item]=kept
+                            self.owned[item].discard(name)
+                elif target=='objective':
+                    if op=='withdraw':self.objective={'mode':'none','scope':self.objective['scope'],'criteria':[]}
+                    elif isinstance(value,dict) and value.get('mode') in ('none','lexicographic','pareto','frontier') and value.get('scope') in ('item','basket') and isinstance(value.get('criteria'),list):self.objective=deepcopy(value)
+                    else:raise ValueError('objective unresolved')
+                elif target.startswith('duty:'):
+                    name=target.split(':',1)[1]
+                    if op=='withdraw' and name in self.duties and not any(name in d.get('depends_on',[]) for k,d in self.duties.items() if k!=name):self.duties.pop(name)
+                    elif isinstance(value,dict) and self.valid(value.get('action')) and value.get('kind') in ('message','approval','read') and not value.get('depends_on') and value.get('when')!='before_search' and (not value.get('exact_text') or in_source(value['exact_text'],text)):self.duties[name]={**deepcopy(value),'key':name,'quote':quote}
+                    else:raise ValueError('procedure revision unresolved')
+                else:raise ValueError('unsupported scoped revision')
+        except (ValueError,TypeError,KeyError,AttributeError):
+            self.items,self.rules,self.budget,self.objective,self.duties,self.trees,self.owned,self.fallback=snapshot
+            raise ValueError('atomic request update remains unresolved')
+        now=(self.items,self.rules,self.budget,self.objective,self.duties,self.trees,self.owned,self.fallback)
+        if stable(snapshot)!=stable(now):
+            self.epoch+=1;self.consent=None;self.quotes.clear();self.done={key:value for key,value in self.done.items() if key in self.duties and not self.duties[key].get('repeat_on_change',True)}
+            return True
+        return False
+
+
+class BasketFrontierAgent:
+    def __init__(self,problem,telemetry=None):
+        self.view=problem['environment']['policy_view'];self.binding=deepcopy(problem['environment']['binding']);self.request=str(self.view['query']);self.tools=self.view['tools'];self.maximum=int(self.view.get('max_steps',0));self.step=0;self.finished=False;self.messages=0;self.inferences=0;self.policy=InferenceModelPolicy();self.proxy=ProxyClient(timeout=45,max_retries=1);self.end=time.monotonic()+270;self.state=None;self.history=[];self.telemetry=telemetry;self.searches=set();self.checked={};self.questions=set();self.extractions=set();self.rejections=set();self.refinements=0;self.preference_fields={};self.last_effect='unknown';self.reconfirm=set();self.delivered=set();self.search_epoch=None
+
+    def emit(self,event,**values):
+        row={'event':event,'family':BUILD_FAMILY,'implementation':IMPLEMENTATION_ID,**values}
+        if self.telemetry is not None:self.telemetry.append(row)
+        else:print(json.dumps({'oro_telemetry':row},default=str),file=sys.stderr)
+
+    def infer(self,purpose,data,validator=None):
+        prompt=COMPILE if purpose=='compile' else RELATE if purpose=='relate' else REPLY
+        shape=hashlib.sha256(stable((purpose,sorted(data),tuple((t['function']['name'],sorted(t['function'].get('parameters',{}).get('properties',{}))) for t in self.tools))).encode()).hexdigest()
+        models=self.policy.candidates('reply' if purpose=='reply' and data.get('kind')!='preference' else purpose,shape,self.maximum-self.step<=3 or self.end-time.monotonic()<45)
+        messages=[{'role':'system','content':prompt},{'role':'user','content':stable(data)}]
+        last='no compatible model'
+        for model in models[:2]:
+            if self.inferences>=80 or self.end-time.monotonic()<8:break
+            self.inferences+=1
+            if model==self.policy.SPECIALIST:self.policy.specialized+=1
+            request=self.policy.pack(model,messages,5000 if purpose=='compile' else 1800);body=None;explicit=False
+            try:
+                verbose=getattr(self.proxy,'post_verbose',None)
+                if callable(verbose):
+                    transport=verbose('/inference/chat/completions',json_data=request);body=getattr(transport,'data',None);error=getattr(transport,'error',None)
+                else:body=self.proxy.post('/inference/chat/completions',json_data=request);error=None
+                err=body.get('error',{}) if isinstance(body,dict) else {};status=err.get('code') if isinstance(err,dict) else None
+                if error is not None or err:
+                    if isinstance(status,str) and status.isdigit():status=int(status)
+                    explicit=type(status) is int and 400<=status<500
+                    if status in (400,422):self.policy.bad_shapes.add((model,shape))
+                    raise ValueError('provider result is not successful')
+                answer=self.policy.unpack(body,model)
+                if validator:validator(answer)
+                return answer
+            except (ValueError,TypeError,KeyError,IndexError,AttributeError) as exc:
+                last=str(exc);messages[-1]={'role':'user','content':stable({**data,'repair':{'detail':last[:1200],'instruction':'Repair this sourced obligation without dropping uncertainty or a hard clause.'}})}
+            finally:self.emit('inference',purpose=purpose,model=model,thinking_requested=False,**self.policy.account(body,body is not None,explicit))
+        raise ValueError('bounded inference unresolved: '+last)
+
+    def call(self,action,concrete,terminal=False):
+        if self.finished or self.step>=self.maximum or self.end-time.monotonic()<2 or not concrete or not self.state.valid(concrete):raise ValueError('action is unavailable')
+        effect=self.state.effect(concrete)
+        if effect=='terminal' and (not terminal or action['role'] not in ('purchase','decline')) or effect=='cart' and action['role'] not in ('cart_add','cart_remove') or action['role']=='message' and effect!='message':raise ValueError('effect cannot be relabelled')
+        if effect=='message' and self.state.question_limit and self.messages>=self.state.question_limit['value']:raise ValueError('shopper allowance exhausted')
+        envelope={**self.binding,'step':self.step+1,'action':{'name':concrete['tool'],'args':deepcopy(concrete['args'])}};accepted=None
+        for _ in range(2):
+            verbose=getattr(self.proxy,'post_verbose',None)
+            if callable(verbose):transport=verbose('/environment/call',json_data=deepcopy(envelope));body=getattr(transport,'data',None);error=getattr(transport,'error',None)
+            else:body=self.proxy.post('/environment/call',json_data=deepcopy(envelope));error=None
+            if error is not None or not isinstance(body,dict) or 'observation' not in body or type(body.get('finished')) is not bool:continue
+            if 'step' in body and body['step']!=envelope['step']:continue
+            nested=body.get('binding',{})
+            if not isinstance(nested,dict) or any(k in body and body[k]!=v or k in nested and nested[k]!=v for k,v in self.binding.items()):continue
+            accepted=body;break
+        if accepted is None:raise ValueError('delivery unknown; alternative dispatch forbidden')
+        self.step+=1;self.finished=accepted['finished'];self.messages+=effect=='message';spec={**deepcopy(action),**concrete};seen=self.state.ingest(spec,accepted['observation'],self.step)
+        self.history.append({'role':'assistant','content':'','tool_call':{'id':f'frontier-{self.step}','type':'function','function':{'name':concrete['tool'],'arguments':stable(concrete['args'])}},'environment_result':accepted})
+        contract=action.get('result_contract',{});refusal=path_read(accepted['observation'],contract.get('refusal_path'));error=accepted['observation'].get('error') if isinstance(accepted['observation'],dict) else None
+        rejected=refusal is not MISSING and refusal not in (None,False,'',[]) or error is not None and accepted['observation'].get('recoverable') is True
+        self.last_effect='terminal' if self.finished else 'rejected' if rejected else 'unknown' if effect=='terminal' else 'observed'
+        self.emit('action_outcome',effect=self.last_effect,terminal=self.finished)
+        if not self.finished:
+            shopper=path_read(accepted['observation'],contract.get('shopper_path'))
+            if isinstance(shopper,list) and all(isinstance(s,str) for s in shopper):shopper='\n'.join(shopper)
+            if isinstance(shopper,str) and shopper and stable((action['tool'],shopper)) not in self.delivered:
+                self.delivered.add(stable((action['tool'],shopper)));source=str(self.step)+':shopper';self.state.journal[source]={'role':'message','observation':shopper,'step':self.step,'parent':str(self.step),'path':contract['shopper_path']}
+                self.interpret_reply(shopper,'event','Interpret these delivered shopper instructions, without requesting consent.',source)
+        if not self.finished and action['role']=='search' and action.get('current_records'):
+            for key in seen[:8]:self.describe_offer(key)
+        return accepted
+
+    def describe_offer(self,key):
+        offer=self.state.offers[key];marker=(key,offer['stamp'],self.state.epoch)
+        if marker in self.extractions or not offer['ready']:return False
+        self.extractions.add(marker)
+        interpretation=self.infer('relate',{'source':offer['source'],'observation':offer['raw'],'items':self.state.items,'predicates':self.state.rules,'store_profile':self.state.profile()})
+        self.state.relate(interpretation,offer['source']);return True
+
+    def read(self,key,item):
+        action=self.state.action('detail',item) or self.state.action('offer',item)
+        if action is None:action=next((a for a in self.state.actions if a['role']=='search' and a.get('current_records')),None)
+        concrete=self.state.concrete(action,offer=self.state.offers[key])
+        if not concrete or key in self.state.read_failures:return False
+        result=self.call(action,concrete)
+        if not result['finished']:
+            opened=[candidate for candidate,offer in self.state.offers.items() if offer['source']==str(self.step) and offer['ready'] and not offer['parent']]
+            for candidate in opened[:16]:self.describe_offer(candidate)
+        return True
+
+    def allowance(self,reserve=True):
+        required=sum(d['kind']=='approval' and key not in self.state.done for key,d in self.state.duties.items()) if reserve else 0
+        return (self.state.question_limit['value']-self.messages if self.state.question_limit else 1000)-required
+
+    def interpret_reply(self,response,kind,question,source):
+        answer=self.infer('reply',{'kind':kind,'question':question,'reply':response,'current_requirements':self.state.rules,'budget':self.state.budget,'items':self.state.items})
+        if not isinstance(answer.get('reply',{}),dict) or not isinstance(answer.get('revisions',[]),list) or any(not isinstance(x,dict) for x in answer.get('revisions',[])):raise ValueError('malformed reply interpretation')
+        changes=answer.get('revisions',[])
+        if changes:
+            try:self.state.revise(changes,source)
+            except ValueError:self.state.pending.append({'changes':deepcopy(changes),'source':source,'quote':scalar_reply(response),'attempted':False})
+        for row in answer.get('unresolved',[]):
+            if isinstance(row,dict) and in_source(row.get('quote'),response):self.state.pending.append({**row,'source':source,'attempted':False})
+        return answer
+
+    def ask(self,text,kind,lines=None,item=None,key=None,predicate=None,relation=None,duty=None,revision=None,opening=None):
+        scope=self.state.signature(lines) if lines else stable((self.state.epoch,key,self.state.offers[key]['stamp'] if key in self.state.offers else None,predicate,relation))
+        marker=stable((text,kind,scope))
+        if marker in self.questions or self.maximum-self.step<=1 or self.allowance(kind not in ('approval','procedure'))<=0:return None
+        self.questions.add(marker);action=self.state.action('message')
+        if duty and self.state.duties[duty].get('action'):
+            fixed=self.state.duties[duty]['action'];action=next((a for a in self.state.actions if a['role']=='message' and a['tool']==fixed['tool']),None)
+            if action:action={**action,'args':deepcopy(fixed['args'])}
+        concrete=self.state.concrete(action,text=text)
+        if not concrete:return None
+        before=self.state.epoch;result=self.call(action,concrete);response=result['observation']
+        if self.finished:return None
+        declaration=action.get('reply_contract')
+        if declaration and isinstance(response,dict):
+            paths=[declaration['path'],*declaration.get('metadata',[])]
+            def covered(obj,prefix=()):return list(prefix) in paths or isinstance(obj,dict) and bool(obj) and all(covered(v,(*prefix,k)) for k,v in obj.items())
+            if covered(response):response=path_read(response,declaration['path'],response)
+        source=str(self.step);literal=plain_boolean(response);parsed=None
+        if literal is None or kind in ('approval','preference'):
+            parsed=self.interpret_reply(response,kind,text,source)
+        proposition=parsed.get('reply',{}) if parsed else {};answer=literal
+        if parsed and in_source(proposition.get('quote'),response):
+            model_answer={'yes':True,'no':False,'unknown':None}.get(proposition.get('answer'))
+            answer=model_answer if literal is None or literal is model_answer else None
+        actual=scalar_reply(response)
+        if isinstance(response,dict) and len(response)!=1:answer=None;self.state.pending.append({'target':'compound reply','quote':stable(response),'attempted':True})
+        if self.state.epoch!=before:answer=None
+        if kind=='consent_scope':answer=literal
+        if kind=='binding' and answer is not None:
+            rule=self.state.rules[predicate];proposal=self.state.bindings.get((predicate,key,self.state.offers[key]['stamp'],self.state.epoch))
+            if proposal:
+                if answer:
+                    rule.update(original_field=rule.get('original_field',rule['field']),field=proposal['field'],binding_source=source);self.state.epoch+=1;self.state.consent=None;self.state.quotes.clear()
+                self.state.bindings.pop((predicate,key,self.state.offers[key]['stamp'],before),None)
+        if kind=='revision' and revision is not None and answer is not None:
+            if answer is False:self.state.pending=[x for x in self.state.pending if x is not revision]
+            else:
+                changes=revision.get('changes') or [{'target':revision['target'],'new_value':revision.get('proposed'),'op':'replace','explicit':True}]
+                try:
+                    self.state.revise([{**row,'quote':actual or scalar_reply(response)} for row in changes],source)
+                    self.state.pending=[x for x in self.state.pending if x is not revision]
+                except (ValueError,KeyError):pass
+        if kind=='opening' and opening is not None and answer is not None:
+            if answer is True:
+                value=opening.get('predicate',{})
+                if str(value.get('item')) not in self.state.items or value.get('op') not in ('eq','ne','lt','le','gt','ge','one_of') or not isinstance(value.get('field'),str) or 'value' not in value:return None
+                name='opening:'+str(opening.get('key',len(self.state.rules)));self.state.rules[name]={**deepcopy(value),'key':name,'hard':True,'quote':opening['quote'],'source':source};self.state.epoch+=1;self.state.consent=None;self.state.quotes.clear()
+        if kind in ('meaning','relation'):
+            answer=literal
+            if answer is not None:
+                if predicate:
+                    offer=self.state.offers[key];rule=self.state.rules[predicate]
+                    if rule.get('reference'):
+                        ref=rule['reference'];other=self.state.offers.get((str(ref['id']),str(ref.get('sku',''))))
+                        if not other or not other['ready'] or self.state.value(other,ref['field'])[0] is MISSING:answer=None
+                    if answer is not None:self.state.answers[(str(rule['item']),key,offer['stamp'],predicate,self.state.epoch)]=1 if answer else -1
+                elif relation:
+                    selected={str(line['item']):self.state.offers[(line['id'],line.get('sku',''))] for line in lines};a=selected[str(relation['left']['item'])];right=relation.get('right');ref=relation.get('reference');b=selected.get(str(right['item'])) if right else self.state.offers.get((str(ref['id']),str(ref.get('sku',''))))
+                    if b:self.state.answers[stable((relation,a['key'],a['stamp'],b['key'],b['stamp'],self.state.epoch))]=1 if answer else -1
+        if kind=='membership' and answer is not None and not self.state.offers[key]['parent']:self.state.members[(item,key,self.state.offers[key]['stamp'])]=answer
+        if kind=='preference' and parsed:
+            value=parsed.get('clarification',{});field=predicate
+            if value.get('status')=='no_preference' and in_source(value.get('quote'),response):self.preference_fields[(item,field)]='no_preference'
+            elif value.get('status')=='answered' and in_source(value.get('quote'),response) and value.get('op') in ('eq','ne','lt','le','gt','ge','one_of') and 'value' in value:
+                name='preference:'+item+':'+field;self.state.rules[name]={'key':name,'item':item,'field':field,'op':value['op'],'value':deepcopy(value['value']),'unit':value.get('unit',''),'hard':value.get('hard',True),'quote':value['quote'],'source':source};self.preference_fields[(item,field)]='answered';self.state.epoch+=1;self.state.consent=None;self.state.quotes.clear()
+        if kind=='approval':
+            conditional=actual and re.search(r'\b(?:if|unless|provided|except|but|must be|must not|as long as|only when|on condition)\b',re.sub(r'\bnot a problem\b','',actual,flags=re.I),re.I)
+            question=actual and ('?' in actual or re.match(r'\s*(?:what|which|who|where|when|why|how)\b',actual,re.I))
+            if conditional or question:answer=None
+            if conditional:
+                amount,unit=self.state.price(lines,self.step)
+                for op,num,money in re.findall(r'\b(under|below|less than|at most|no more than)\s+(\d+(?:\.\d+)?)\s+([^.!?;,]+)',actual,re.I):
+                    if amount is not None and words(money.strip())==words(unit) and (amount>dec(num) or amount==dec(num) and op.casefold() in ('under','below','less than')):self.state.pending.append({'target':'unmet consent condition','quote':actual,'attempted':True})
+            if answer is True and self.state.epoch==before and not self.state.pending:
+                self.state.consent=self.state.signature(lines)
+                if duty:self.state.done[duty]=self.state.consent
+            elif (question or conditional) and scope not in self.reconfirm and not self.state.pending:
+                self.reconfirm.add(scope)
+                if conditional:
+                    clarified=self.ask('You said '+stable(actual)+'. Is that only a reminder of the existing requirements, with no additional condition? If there is a new condition, state it. This answer does not authorize an order.','consent_scope',lines)
+                    if clarified and clarified['answer'] is True:
+                        self.questions.discard(marker)
+                        return self.ask(text,kind,lines,duty=duty)
+                    return {'answer':None,'parsed':parsed,'response':response,'source':source,'changed':False}
+                return self.ask('The exact proposed order is '+self.describe(lines)+'. You said '+stable(actual)+'. May I buy this exact order only if all your stated requirements are satisfied?',kind,lines,duty=duty)
+        return {'answer':answer,'parsed':parsed,'response':response,'source':source,'changed':self.state.epoch!=before}
+
+    def describe(self,lines):
+        parts=[]
+        for line in lines:
+            offer=self.state.offers[(line['id'],line.get('sku',''))];parts.append(f"{line['quantity']} x {offer['title']} (ID {line['id']}"+(f", SKU {line['sku']}" if line.get('sku') else '')+')')
+        amount,unit=self.state.price(lines,self.step)
+        return ', '.join(parts)+(f'; final payable {amount} {unit}' if amount is not None else '; final payable remains unknown')
+
+    def phase(self,duty):
+        if duty.get('when'):return duty['when']
+        quote=duty.get('quote','')
+        if duty['kind']=='message' and re.search(r'\b(?:selected|chosen|picked)\b',quote,re.I):return 'after_selection'
+        return 'before_buy' if duty['kind']=='approval' else 'before_search'
+
+    def duty(self,name,lines):
+        duty=self.state.duties[name]
+        if any(dep not in self.state.done for dep in duty.get('depends_on',[])):return False
+        if duty['kind']=='approval':
+            text=duty.get('exact_text') or 'May I buy '+self.describe(lines)+'?'
+            result=self.ask(text,'approval',lines,duty=name)
+            return bool(result and (result['answer'] is True or result['changed']))
+        concrete=deepcopy(duty['action'])
+        if self.state.effect(concrete)=='message':
+            action=next((a for a in self.state.actions if a['role']=='message' and a['tool']==concrete['tool']),None)
+            text=duty.get('exact_text') or ('I selected '+self.describe(lines)+'.' if lines and self.phase(duty)!='before_search' else path_read(concrete['args'],(action or {}).get('slots',{}).get('message')))
+            if not isinstance(text,str):return False
+            result=self.ask(text,'procedure' if duty.get('expects_reply') else 'information',lines,duty=name)
+            if not result or duty.get('expects_reply') and result['answer'] is not True:return False
+        else:
+            descriptor=next((a for a in self.state.actions if a['tool']==concrete['tool'] and a['role'] in ('detail','offer')),{'role':'procedure','tool':concrete['tool']})
+            result=self.call(descriptor,concrete)
+            if isinstance(result['observation'],dict) and result['observation'].get('error') is not None:return False
+        self.state.done[name]=self.state.signature(lines) if lines else stable(concrete)
+        return True
+
+    def reconcile(self,lines):
+        expected=self.state.physical(lines);view=self.state.action('cart_view')
+        if self.state.cart is None or self.state.cart_dirty:
+            concrete=self.state.concrete(view)
+            if concrete:self.call({**view,'_lines':lines},concrete);return True
+            return False
+        for key,quantity in list(self.state.cart.items()):
+            if expected.get(key)!=quantity:
+                action=self.state.action('cart_remove');offer=self.state.offers.get(key,{'key':key});concrete=self.state.concrete(action,offer=offer,lines=[{'id':key[0],'sku':key[1],'quantity':quantity,'item':'cart'}])
+                if concrete:self.call(action,concrete);self.state.consent=None;self.state.quotes.clear();return True
+                return False
+        for key,quantity in expected.items():
+            if self.state.cart.get(key,0)<quantity:
+                action=self.state.action('cart_add');increment=quantity if action and action.get('quantity_mode')=='set' else quantity-self.state.cart.get(key,0);line={'item':'cart','id':key[0],'sku':key[1],'quantity':increment};concrete=self.state.concrete(action,offer=self.state.offers[key],lines=[line])
+                if concrete:self.call(action,concrete);self.state.consent=None;self.state.quotes.clear();return True
+                return False
+        return False
+
+    def optional_preference(self):
+        reserve=1+len(self.state.items)+int(self.state.action('quote') is not None)+sum(key not in self.state.done for key in self.state.duties)
+        if self.allowance()<=0 or self.maximum-self.step<=reserve+2:return False
+        candidates=[]
+        for item in self.state.items:
+            offers=[offer for key,offer in self.state.offers.items() if offer['ready'] and not offer['parent'] and self.state.unary(item,key)[0]!=-1]
+            fields=set().union(*(set(offer['fields']) for offer in offers)) if offers else set();explicit={rule['field'] for rule in self.state.rules.values() if str(rule['item'])==item}
+            for field in fields-explicit:
+                if (item,field) in self.preference_fields:continue
+                values=list(dict.fromkeys(stable(offer['fields'][field]) for offer in offers if field in offer['fields']))
+                if len(values)>1:candidates.append((-len(values),-sum(field in offer['fields'] for offer in offers),item,field,values))
+        if not candidates:return False
+        _,_,item,field,values=min(candidates);self.preference_fields[(item,field)]='asked'
+        result=self.ask(f"For your requested {self.state.items[item]['kind']}, any preference for observed property {field}? Observed values: {', '.join(values)[:120]}.",'preference',item=item,predicate=field)
+        return result is not None
+
+    def acquire(self,decision):
+        for rule in list(self.state.rules.values())+self.state.relations:
+            ref=rule.get('reference')
+            if ref:
+                key=(str(ref['id']),str(ref.get('sku','')))
+                if key not in self.state.offers and in_source(key[0],self.request):self.state.offers[key]={'key':key,'raw':{},'fields':{},'units':{},'title':'','category':'','price':None,'currency':'','stock':None,'seller':None,'parent':False,'ready':False,'source':'','stamp':''}
+                if key in self.state.offers and not self.state.offers[key]['ready'] and self.read(key,next(iter(self.state.items))):return True
+        for item in self.state.items:
+            for key,offer in self.state.offers.items():
+                if not offer['ready'] and not offer['parent'] and key not in self.state.read_failures and self.state.unary(item,key)[0]!=-1 and self.read(key,item):return True
+        for lines in decision.get('pending',[]) or ([decision['lines']] if decision.get('lines') else []):
+            for line in lines:
+                item=str(line['item']);key=(line['id'],line.get('sku',''));offer=self.state.offers[key]
+                if offer['parent'] or not offer['ready']:continue
+                verdict,reasons=self.state.unary(item,key)
+                if verdict==-1:continue
+                if 'membership' in reasons:
+                    result=self.ask(f"Is {offer['title']} (ID {key[0]}) the requested {self.state.items[item]['kind']}?",'membership',item=item,key=key)
+                    if result:return True
+                for name in reasons:
+                    if name not in self.state.rules:continue
+                    rule=self.state.rules[name];actual,unit=self.state.value(offer,rule['field']);expected=rule.get('value')
+                    if rule.get('reference'):
+                        ref=rule['reference'];other=self.state.offers.get((str(ref['id']),str(ref.get('sku',''))));expected=self.state.value(other,ref['field'])[0] if other and other['ready'] else MISSING
+                    if actual is MISSING:
+                        proposal=self.state.bindings.get((name,key,offer['stamp'],self.state.epoch))
+                        if proposal:
+                            result=self.ask(f"For the requested {self.state.items[item]['kind']}, does condition '{rule['quote']}' refer to observed {proposal['field']} {rule['op']} {rule.get('value')} {rule.get('unit','')}? All other requirements remain.",'binding',item=item,key=key,predicate=name)
+                            if result:return True
+                        if self.describe_offer(key):return True
+                        continue
+                    if actual is None:continue
+                    if expected is MISSING or expected is None:continue
+                    if rule.get('unit') and words(unit)!=words(rule['unit']) and not (isinstance(actual,str) and rule['unit'] in actual):continue
+                    result=self.ask(f"Atomic comparison for {offer['title']} (ID {key[0]}): is {rule['field']}={actual} {rule['op']} {expected} {rule.get('unit','')}? Reply Yes or No only about that atom; NOT is applied separately.",'meaning',item=item,key=key,predicate=name)
+                    if result:return True
+            selected={str(line['item']):self.state.offers[(line['id'],line.get('sku',''))] for line in lines}
+            for row in self.state.relations:
+                if row.get('hard',True) and self.state.relation(row,selected)==0:
+                    a=selected.get(str(row['left']['item']));right=row.get('right');ref=row.get('reference');b=selected.get(str(right['item'])) if right else self.state.offers.get((str(ref['id']),str(ref.get('sku',''))))
+                    if not a or not b or not b['ready']:continue
+                    av,au=self.state.value(a,row['left']['field']);bv,bu=self.state.value(b,right['field'] if right else ref['field'])
+                    if av is MISSING or bv is MISSING or av is None or bv is None or au!=bu:continue
+                    result=self.ask(f"For exact components {a['key']} {row['left']['field']}={av} and {b['key']} {(right or ref)['field']}={bv}, is the atomic relation {row['op']} true?",'relation',lines,relation=row)
+                    if result:return True
+            if all(self.state.unary(str(line['item']),(line['id'],line.get('sku','')))[0]==1 for line in lines) and self.state.price(lines,self.step)[0] is None:
+                if self.state.plan.get('requires_cart') and (self.state.cart_dirty or self.state.cart!=self.state.physical(lines)):
+                    if self.reconcile(lines):return True
+                action=self.state.action('quote') or self.state.action('cart_view')
+                concrete=self.state.concrete(action,lines=lines) if action and action['role']=='quote' else self.state.concrete(action)
+                if concrete:self.call({**action,'_lines':lines},concrete);return True
+        return False
+
+    def refine(self):
+        if self.refinements>=3 or self.maximum-self.step<=5:return False
+        for item,intent in self.state.items.items():
+            base=self.state.action('search',item)
+            if not base:continue
+            schema=self.state.tools[base['tool']].get('parameters',{});names=[name for name,rule in schema.get('properties',{}).items() if rule.get('type')=='string' and re.search(r'query|search|keyword',name,re.I)]
+            if len(names)!=1:continue
+            phrases=[intent['kind'],intent.get('quote','')]+[str(rule['value']) for rule in self.state.rules.values() if str(rule['item'])==item and rule['op'] in ('eq','one_of') and isinstance(rule.get('value'),str)]
+            for phrase in dict.fromkeys(phrases):
+                if not in_source(phrase,self.request):continue
+                action=deepcopy(base);action.setdefault('args',{})[names[0]]=phrase;concrete=self.state.concrete(action)
+                marker=stable(concrete)
+                if concrete and marker not in self.searches:self.searches.add(marker);self.refinements+=1;self.call(action,concrete);return True
+        return False
+
+    def run(self):
+        self.emit('inference_policy',thinking_requested=False,reference_model_ignored=bool(getenv('SANDBOX_MODEL')),pin=bool(self.policy.pin))
+        contract=self.infer('compile',{'request':self.request,'tools':self.tools,'opening':self.view.get('opening')},validator=lambda c:FrontierLedger(self.request,self.tools,c));self.state=FrontierLedger(self.request,self.tools,contract)
+        # Opening facts do not receive shopper authority from a model label.
+        openings=[claim for claim in contract.get('opening_claims',[]) if in_source(claim.get('quote'),path_read(self.view.get('opening'),claim.get('path')))]
+        while not self.finished and self.step<self.maximum and self.end-time.monotonic()>8:
+            before=self.step
+            if self.search_epoch!=self.state.epoch:self.searches.clear();self.search_epoch=self.state.epoch
+            if openings:
+                claim=openings.pop(0);result=self.ask('Does this opening statement express your own requirement: '+stable(claim['quote'])+'?','opening',opening=claim)
+                if result and result['answer'] is not None:continue
+                self.emit('blocked',reason='opening shopper authority unresolved');break
+            proposal=next((row for row in self.state.pending if not row.get('attempted')),None)
+            if proposal:
+                proposal['attempted']=True
+                rows=proposal.get('changes') or [proposal]
+                description='; '.join(str(row.get('target'))+' from '+stable(self.state.budget if row.get('target')=='budget' else self.state.rules.get(str(row.get('target','')).split(':')[-1]))+' to '+stable(row.get('new_value',row.get('proposed'))) for row in rows)
+                if self.ask('Please confirm only these proposed changes: '+description+'. All other requirements remain.','revision',revision=proposal):continue
+            early=next((name for name,d in self.state.duties.items() if name not in self.state.done and self.phase(d)=='before_search' and d['kind']!='approval' and all(dep in self.state.done for dep in d.get('depends_on',[]))),None)
+            if early:
+                if self.duty(early,[]):continue
+                self.emit('blocked',reason='required initial procedure unresolved');break
+            search=next((a for a in self.state.actions if a['role']=='search' and stable(self.state.concrete(a)) not in self.searches),None)
+            if search and self.maximum-self.step>3:
+                concrete=self.state.concrete(search)
+                if concrete:self.searches.add(stable(concrete));self.call(search,concrete);continue
+            sample=[(key,offer) for key,offer in self.state.offers.items() if not offer['ready'] and not offer['parent'] and key not in self.state.read_failures]
+            opened=sum(o['ready'] and not o['parent'] for o in self.state.offers.values())
+            if sample and opened<4 and self.maximum-self.step>max(4,2+len(self.state.items)):
+                known={field for o in self.state.offers.values() if o['ready'] for field in o['fields']};profile=self.state.profile();counts={name:len(rows) for name,rows in profile['categories'].items()};sample.sort(key=lambda pair:((counts.get(pair[1]['category'],0) if profile['outcome']=='mixed' else 0),-len(set(pair[1]['fields'])-known),pair[1]['price'] is None,pair[1]['price'] or Decimal(0),pair[0]))
+                if self.read(sample[0][0],next(iter(self.state.items))):self.emit('store_profile',**self.state.profile());continue
+            if not self.state.pending and self.optional_preference():continue
+            decision=self.state.frontier(self.step)
+            if decision['state']=='ready':
+                lines=decision['lines'];signature=self.state.signature(lines)
+                for name,duty in self.state.duties.items():
+                    if name in self.state.done and self.phase(duty)!='before_search' and duty.get('repeat_on_change',True) and self.state.done[name]!=signature:self.state.done.pop(name)
+                due=[name for name in self.state.duties if name not in self.state.done]
+                first=next((name for name in due if self.phase(self.state.duties[name]) in ('after_selection','before_cart')),None)
+                if first:
+                    if self.duty(first,lines):continue
+                    self.emit('blocked',reason='required selected procedure unresolved');break
+                if self.state.plan.get('requires_cart') and (self.state.cart_dirty or self.state.cart!=self.state.physical(lines)):
+                    if self.reconcile(lines):continue
+                    self.emit('blocked',reason='actual cart could not be established');break
+                approved=self.state.consent==signature;stage=(signature,approved);checked=self.checked.setdefault(stage,set())
+                missing=next((line for line in lines if (line['id'],line.get('sku','')) not in checked),None)
+                if missing:
+                    key=(missing['id'],missing.get('sku',''))
+                    if self.read(key,str(missing['item'])):checked.add(key);continue
+                    if not self.state.action('detail') and not self.state.action('offer') and self.state.offers[key]['ready']:
+                        checked.add(key)
+                    else:self.emit('blocked',reason='current selected offer unavailable');break
+                if due:
+                    next_duty=next((name for name in due if all(dep in self.state.done for dep in self.state.duties[name].get('depends_on',[])) and (self.phase(self.state.duties[name])!='after_approval' or approved) and (self.phase(self.state.duties[name])!='after_cart' or self.state.cart==self.state.physical(lines) and not self.state.cart_dirty)),None)
+                    if next_duty and self.duty(next_duty,lines):continue
+                    self.emit('blocked',reason='required consent or procedure unresolved');break
+                if any(d['kind']=='approval' for d in self.state.duties.values()) and self.state.consent!=signature:continue
+                if self.state.basket(lines,self.step)[0]!=1 or self.state.pending:self.emit('blocked',reason='final proof changed');break
+                action=self.state.action('purchase');concrete=self.state.concrete(action,lines=lines)
+                context=stable((concrete,signature))
+                if not concrete or context in self.rejections:self.emit('blocked',reason='purchase representation or unchanged rejection');break
+                result=self.call(action,concrete,terminal=True)
+                if self.finished:break
+                if self.last_effect!='rejected':self.emit('blocked',reason='order effect remains unknown');break
+                self.rejections.add(context);self.state.consent=None;self.state.quotes.clear();self.checked.clear();self.state.done={name:value for name,value in self.state.done.items() if not self.state.duties[name].get('repeat_on_change',True)}
+                for line in lines:
+                    offer=self.state.offers[(line['id'],line.get('sku',''))];offer['ready']=False;offer['stock']=None
+                self.state.cart_dirty=bool(self.state.plan.get('requires_cart'));continue
+            if decision['state']=='infeasible' and not self.state.pending:
+                action=self.state.action('decline');concrete=self.state.concrete(action)
+                if concrete:
+                    if any(name not in self.state.done for name,d in self.state.duties.items() if d['kind']!='approval' and d.get('applies_to','both') in ('both','decline')):self.emit('blocked',reason='decline procedure unresolved');break
+                    self.call(action,concrete,terminal=True)
+                break
+            if self.maximum-self.step<=2 or not (self.acquire(decision) or self.refine()):self.emit('blocked',reason=decision['reason']);break
+            if self.step==before and self.inferences>=80:break
+        return self.history
+
+
+def run_episode(problem_data,family=BUILD_FAMILY,*,telemetry=None):
+    if family!=BUILD_FAMILY:raise ValueError('one fixed family per artifact')
+    if problem_data['environment']['policy_view'].get('finished'):return []
+    agent=None
+    try:
+        agent=BasketFrontierAgent(problem_data,telemetry);return agent.run()
+    except (ValueError,TypeError,KeyError,IndexError,AttributeError) as error:
+        if agent:agent.emit('blocked',reason=str(error)[:500],error_class=type(error).__name__)
+        return agent.history if agent else []
+
+
+def agent_main(problem_data):
+    return run_episode(problem_data)

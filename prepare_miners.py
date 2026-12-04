@@ -18,9 +18,9 @@ APPROVED_MODEL_ROLES = {
     "FALLBACK": "openai/gpt-6-luna",
 }
 IMPLEMENTATIONS = {
-    "single_precision": {"id": "single_precision.verification_fsm.v2", "kind": "independent", "sources": ["implementations/single_precision/agent.py"]},
-    "multi_optimizer": {"id": "multi_optimizer.constraint_table.v2", "kind": "independent", "sources": ["implementations/multi_optimizer/agent.py"]},
-    "mixed_adaptive": {"id": "mixed_adaptive.orchestrator.v2", "kind": "orchestration", "sources": ["implementations/mixed_adaptive/agent.py"], "manifest": "miners/refactor-control.json"},
+    "single_precision": {"id": "single_precision.verification_fsm.v3", "kind": "independent", "sources": ["implementations/single_precision/agent.py"]},
+    "multi_optimizer": {"id": "multi_optimizer.constraint_table.v3", "kind": "independent", "sources": ["implementations/multi_optimizer/agent.py"]},
+    "mixed_adaptive": {"id": "mixed_adaptive.orchestrator.v3", "kind": "orchestration", "sources": ["implementations/mixed_adaptive/agent.py"], "manifest": "miners/refactor-control.json"},
 }
 LEGACY_MODULES = ("profile_support.py", "strategy_engine.py", "clarification.py", "decision_support.py", "mining_runtime.py")
 FAMILIES = {
@@ -320,6 +320,10 @@ offline checks do not certify server acceptance or race performance.
 def render_independent_readme(spec, baseline, source, role, implementation):
     mechanism = "verification state machine" if implementation["id"].startswith("single_precision") else "candidate-table constraint and optimization engine" if implementation["kind"] == "independent" else "broad evidence and procedure orchestrator"
     origin = "an independent" if implementation["kind"] == "independent" else "a separately versioned"
+    alternate = ROOT / "implementations" / baseline["family"] / "alternate.py"
+    alternatives = ""
+    if alternate.is_file():
+        alternatives = """\n## Two current review candidates\n\n[agent.py](agent.py) retains this repaired architecture.\n[agent_v1.py](agent_v1.py) is the independent alternative, built from\n`implementations/""" + baseline["family"] + """/alternate.py`. The filename was explicitly\nselected by the user; it is not the earlier reviewed v1 snapshot. That original\nis preserved under `controls/reviewed_agent_v1/` with Git witnesses.\nThe [six-candidate manifest](../six-candidates.json) identifies the six current\nreview targets across three families. See the [delivery decision](../../notes/six-agent-delivery.md).\nBuild/check both slots with `python3 prepare_six_miners.py` after the active\nsource/artifact inputs are committed. Neither slot is automatically registered.\n"""
     return f"""# {spec['title']}
 
 Current implementation: **`{implementation['id']}`**, {origin} {mechanism}.
@@ -355,16 +359,18 @@ See the [round-three plan](../../notes/wesley-round3-decisions.md) and
 [implementation and validation record](../../notes/round4-remediation.md)
 for earlier behavioral coverage, measurements and limitations. The
 [semantic and recovery update](../../notes/semantic-recovery-update.md)
-records grouped requirements, scoped revisions, result contracts and current
+records grouped requirements, scoped revisions, result contracts and earlier
 validation. The [branch-count decision](../../notes/miner-branch-counts.md)
-keeps one refinement candidate per family and three active submissions.
+records three families with two current review options in each family.
 Offline checks do not
 establish race performance, multi-hotkey originality clearance or server
 acceptance. No live submission or automatic baseline promotion is implied.
-"""
+{alternatives}
+""".rstrip() + "\n"
 
 
-def main(families: list[str] | None = None):
+def prepare_outputs(families: list[str] | None = None) -> dict[Path, bytes]:
+    """Render and validate selected active outputs without changing any file."""
     selected = list(families) if families is not None else [family for family in FAMILIES if IMPLEMENTATIONS[family]["kind"] != "preserved"]
     if not selected or len(set(selected)) != len(selected) or any(family not in FAMILIES for family in selected):
         raise ValueError("select distinct supported families")
@@ -434,11 +440,19 @@ def main(families: list[str] | None = None):
     # prepared successfully before any current candidate is changed.
     for path in outputs:
         validate_output_destination(path)
+    return outputs
+
+
+def main(families: list[str] | None = None):
+    outputs = prepare_outputs(families)
     for path, payload in outputs.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(payload)
-    for family, (source, preflight, _, _) in prepared.items():
-        print(f"{family}: {len(source):,} bytes, headroom {preflight['headroom_bytes']:,}")
+    for family, spec in FAMILIES.items():
+        path = ROOT / "miners" / spec["directory"] / "agent.py"
+        if path in outputs:
+            size = len(outputs[path])
+            print(f"{family}: {size:,} bytes, headroom {MAX_SOURCE_BYTES-size:,}")
 
 
 if __name__ == "__main__":

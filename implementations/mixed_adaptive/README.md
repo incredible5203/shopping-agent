@@ -1,7 +1,7 @@
-# Mixed adaptive orchestrator v2
+# Mixed adaptive orchestrator v3
 
 Standalone build input: `agent.py`. Family: `mixed_adaptive`. Implementation:
-`mixed_adaptive.orchestrator.v2`.
+`mixed_adaptive.orchestrator.v3`.
 
 This source derives from the preserved 272,012-byte mixed control with SHA-256
 `71e26ed46429e72c15c760314adb71fcd1c7466208fa5a94daa3edc67abd4394`.
@@ -116,8 +116,8 @@ it does not import either specialist implementation.
   grouped atom needs a grounded grouping update before it can prove eligibility.
 - `clauses` records exact Python character spans for the full initial request,
   scope and represented targets. Explicit incomplete/unresolved coverage blocks
-  both terminal outcomes. This deterministic ledger detects omissions and bad
-  offsets, but does not establish that a natural-language clause was understood.
+  both terminal outcomes. This deterministic ledger detects omissions and repairs uniquely grounded
+  mechanical offsets, but does not establish that a natural-language clause was understood.
 - `choice_groups` controls selected item cardinality. `fallbacks` requires
   current complete-scope evidence that every earlier tier is unavailable under
   the full hard basket, cost, relation and stock constraints. `relations` checks
@@ -172,3 +172,51 @@ retirement, unknown logic and preserved finishing reserves. Natural extraction
 and provider inference quality, live performance and unseen interface contracts
 remain unmeasured. Unsupported compound relation/objective interpretations keep
 uncertainty rather than inventing acceptance or no-fit.
+
+## Current six-candidate repair checkpoint
+
+The repaired primary is `agent.py`, identified as
+`mixed_adaptive.orchestrator.v3`. The independently authored transaction
+interpreter is `alternate.py`, identified as
+`mixed_adaptive.transaction_workflow.v1`; see [ALTERNATE.md](ALTERNATE.md).
+The builder publishes those sources as `agent.py` and `agent_v1.py` respectively.
+The earlier reviewed v1 is an archived control, not the new alternate source.
+
+The primary retains its broad planner/actor, LivePlan intent graph, observed
+store profile and staged procedure engine. It does not import an alternate or a
+specialist family. The accepted scopes in the independent Wesley assessment
+are implemented as follows:
+
+| Finding | Targeted primary change | New evidence |
+| --- | --- | --- |
+| F1 | Recover exact offsets from a unique verbatim quote; separate request/clause completeness from inventory completeness; accept canonical runtime-limit/stock/finish targets; expose omitted text/valid target diagnostics. Missing substantive operators also block coverage. | `test_unique_quote_offsets_inventory_namespace_and_runtime_targets`, omitted-tail/target/operator tests |
+| F2 | Recognize bounded whole-response consent idioms, ordinary Yes and denial, retaining real conditions/questions/withdrawals. | Four positive real-controller idioms and conditional negatives |
+| F3 | Interpret a complete literal same-unit spending statement directly; use plain old-to-new questions, scoped ordinary answers and one bounded simpler retry. Distinguish revision from purchase approval and retain the last real approval reserve. | Direct spending, scoped confirmation, reserve and retry tests |
+| F4 | Recognize a literal definite no-order error sentence, preserving declared result-contract refusals. Uncertain/negated receipt failures stay unknown; accepted unfinished orders remain sticky. | Literal-refusal vs unknown real-controller tests; existing declared-refusal and accepted controls |
+| F5 | Adapt documented one-unit mutations and reconcile quantity-less cart/quote rows from actual scoped operation/cart evidence. Represent a distinct supplied nonordering finish after an accepted order. | `SingularWorld` real controller, absent-default negative, separate-finish positive |
+| F6 | Report a cart-dependent phase with no cart-view capability at compilation; retain valid cartless selection approval. | Cartless capability/selection test |
+| F7 | Normalize supported strings only through actual stock bindings and separate availability from numeric quantity/shared stock. | Grounded stock string/quantity matrix |
+| F8 | Support additional actual shopper-message descriptions and side-by-side raw product facts. | Four opaque-name message descriptions and raw-fact comparison controls |
+| F9 | Use a genuinely shorter exact combined membership/purchase proposition; include bounded advisory diagnostics in model context. Fixed wording stays exact. | Long-title combined question test; context includes `advisory_diagnostics` |
+| F10 | Interpret a complete independently quoted sentence separately from a later soft preference; retain real conditions over their clause. | Independent LED clause and conditional negative |
+
+Same-context redundant reads are bounded while actual approval/request/cart
+changes permit fresh reads. Finite-identity fallback optimization and a wholesale
+planner-prompt rewrite are not claimed: ordinary lower tiers still require
+complete relevant scope. The specialist pin still obeys its two-attempt cap.
+
+Additional focused command:
+
+```bash
+PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1 \
+  python3 -m pytest -q tests/test_mixed_v2_remediation.py \
+  tests/test_mixed_alternate_contracts.py tests/test_mixed_candidate_parity.py \
+  tests/test_mixed_round4_remediation.py tests/test_mixed_semantic_update.py
+```
+
+The scripted protocol adapters use the actual supplied request, tool schemas,
+shopper replies and environment results. They establish the asserted runtime
+contracts, not natural-language extraction accuracy, live score, paid latency,
+measured cost savings, integrity-detector acceptance or server acceptance.
+With insufficient messages to confirm an ambiguous revision and obtain mandatory
+purchase approval, pending intent remains pending and buying is blocked.

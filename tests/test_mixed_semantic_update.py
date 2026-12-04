@@ -241,7 +241,7 @@ def test_negated_seller_declaration_cannot_create_shopper_authority(mixed,descri
 def test_explicit_incomplete_clause_coverage_blocks_purchase(mixed):
     query='Buy one red item, spend at most 100 credits.'
     value=state(mixed,query)
-    value.apply({'requirements_complete':True,'coverage_complete':False,'clauses':[{'span':[0,len(query)],'quote':query,'kind':'hard','targets':['requested-color']}]},0)
+    value.apply({'requirements_complete':True,'request_coverage_complete':False,'clauses':[{'span':[0,len(query)],'quote':query,'kind':'hard','targets':['requested-color']}]},0)
     observe(value,record(currency='credits'))
     assert basket(value,mixed,[mixed.CartLine('a','',1,'1')]).status=='unknown'
 
@@ -425,14 +425,15 @@ def test_plain_withdrawal_gets_exact_confirmation_and_tombstone(mixed):
     assert 'requested-color' not in value.requirements and 'requested-color' in value.retired_requirements
 
 
-def test_initial_coverage_accepts_full_scope_and_rejects_bad_offsets(mixed):
+def test_initial_coverage_accepts_full_scope_and_repairs_unique_quote_offsets(mixed):
     query='Buy one red item, spend at most 100 credits.'
     value=state(mixed,query)
     value.apply({'clauses':[{'span':[0,len(query)],'quote':query,'kind':'hard','targets':['requested-color','budget','1']}]},0)
     observe(value,record(currency='credits'))
     assert basket(value,mixed,[mixed.CartLine('a','',1,'1')]).passed
-    with pytest.raises(ValueError):
-        value.apply({'clauses':[{'span':[1,len(query)],'quote':query,'kind':'hard','targets':['requested-color']}]},1)
+    value.apply({'clauses':[{'span':[1,len(query)],'quote':query,'kind':'hard','targets':['requested-color']}]},1)
+    assert value.clauses[0]['span']==[0,len(query)]
+    assert basket(value,mixed,[mixed.CartLine('a','',1,'1')]).passed
 
 
 def test_actual_recovery_reserve_protects_optional_probe(mixed):

@@ -115,7 +115,17 @@ def test_delivered_review_filename_runs_actual_entrypoint_offline(family, monkey
     from test_mixed_round4_remediation import CartWorld, ScriptedProxy
 
     path = PRIVATE / "miners" / build.FAMILIES[family]["directory"] / "agent_v1.py"
-    assert path.read_bytes() == build.bundle(family)
+    if (PRIVATE / "miners/reviewed-v1-preservation.json").exists():
+        # This contract belongs to the original reviewed v1 generation.
+        # The user selected the same filename for a new independent candidate;
+        # execute the exact archived original, never silently change its target.
+        import review_history
+        archive = review_history.preserve(check=True)
+        original = str(path.relative_to(PRIVATE))
+        row = next(row for row in archive["files"] if row["original_path"] == original)
+        path = PRIVATE / row["path"]
+    else:
+        assert path.read_bytes() == build.bundle(family)
     spec = importlib.util.spec_from_file_location("oro_review_v1_" + family, path)
     module = importlib.util.module_from_spec(spec)
     monkeypatch.setitem(sys.modules, spec.name, module)

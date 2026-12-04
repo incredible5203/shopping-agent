@@ -20,6 +20,13 @@ def git(*arguments: str) -> bytes:
 def main(version: str = "v1", check: bool = False) -> dict:
     if not re.fullmatch(r"v[1-9][0-9]*", version):
         raise ValueError("review version must be v followed by a positive integer")
+    if version == "v1" and (build.ROOT / "miners/reviewed-v1-preservation.json").exists():
+        if not check:
+            raise ValueError("v1 is an archived historical review; use prepare_six_miners.py for the six current candidates")
+        import review_history
+        archived = review_history.preserve(check=True)
+        print(json.dumps({"historical_review_archive_verified": True, "files": len(archived["files"])}))
+        return archived
     branch = git("symbolic-ref", "--short", "HEAD").decode().strip()
     if branch != "master":
         raise ValueError("prepare review candidates on master")

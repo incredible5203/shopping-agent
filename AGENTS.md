@@ -213,3 +213,28 @@ the completed checkpoint distinct from frozen v1 bases. The initial refinement
 round has one candidate slot per family, as recorded in
 `notes/miner-branch-counts.md`; neither integration branches nor preserved
 controls add active submission families.
+
+## Six current review candidates
+
+The user explicitly requested six current candidates, named `agent.py` and
+`agent_v1.py` in each family, with independent implementations within each pair.
+The repaired primary source remains `implementations/<family>/agent.py`;
+`implementations/<family>/alternate.py` is the independently authored alternative.
+Do not implement it by copying, renaming or wrapping another engine/prompt.
+Keep all required behavior and approved non-thinking inference controls.
+
+The earlier reviewed v1 snapshots are preserved under each family's
+`controls/reviewed_agent_v1/`; `miners/reviewed-v1-preservation.json` binds those
+bytes to their original Git objects. The user authorized reusing the generated
+filename after preservation. Original reviews and old manifests are historical
+records and must not be rewritten. Frozen development bases and the original
+mixed round-three control retain their prior protection.
+
+Build primary outputs with `prepare_miners.py`, then build/check the six current
+candidates with `prepare_six_miners.py` from committed source inputs on master.
+The primary registry still has three families; `miners/six-candidates.json`
+identifies all six current review targets. Check all 15 candidate pairs with
+`candidate_structure.py`; local metrics are not a server acceptance guarantee.
+Keep the original probe/evidence bytes: their old file targets can be resolved
+from the preservation map or their recorded Git checkpoint. The current decision
+and final coverage belong in `notes/six-agent-delivery.md`.

@@ -22,7 +22,7 @@ from typing import Any
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = 'multi_optimizer'
-IMPLEMENTATION_ID = 'multi_optimizer.constraint_table.v2'
+IMPLEMENTATION_ID = 'multi_optimizer.constraint_table.v3'
 ABSENT = object()
 
 
@@ -380,6 +380,10 @@ class CandidateTable:
         self.local_errors = {}
         self.retired = {}
         self.result_sources = {}
+        self.condition_answers = {}
+        self.text_facts = {}
+        self.availability = {}
+        self.relation_answers = {}
         self._validate_contract()
 
     def _validate_contract(self):
@@ -465,6 +469,8 @@ class CandidateTable:
             self.actions.append(deepcopy(action))
         if not any(a['role'] == 'purchase' for a in self.actions):
             raise ValueError('purchase contract unresolved')
+        if any(a['role']=='purchase' and re.search(r'\b(?:variant|products?|items?)\b[^.]*\bin (?:the |your )?cart\b',self.tools[a['tool']].get('description',''),re.I) for a in self.actions):
+            self.contract['requires_cart']=True
         scope=c.get('decline_scope')
         if scope is not None:
             phrase=scope.get('quote') if isinstance(scope,dict) else None
@@ -564,17 +570,39 @@ class CandidateTable:
             targets=set(self.predicates)|set(self.items)|set(self.duties)|{str(row.get('id',row.get('key',''))) for row in self.choice_groups+self.relations+c.get('fallbacks',[])}|{'budget','objective','same_seller','question_limit'}
             for clause in clauses:
                 span=clause.get('span'); quote=clause.get('quote')
+                if isinstance(quote,str) and quote and self.query.count(quote)==1:
+                    start=self.query.index(quote);span=[start,start+len(quote)];clause['span']=span
                 if not isinstance(span,list) or len(span)!=2 or any(type(i) is not int for i in span) or not 0<=span[0]<span[1]<=len(self.query) or self.query[span[0]:span[1]]!=quote or clause.get('kind') not in {'condition','item','quantity','objective','procedure','context','preference','unresolved'} or not isinstance(clause.get('targets',[]),list) or any(key not in targets for key in clause.get('targets',[])) or clause.get('item') is not None and str(clause['item']) not in self.items:
-                    raise ValueError('clause span or scoped target is not grounded')
+                    raise ValueError('clause span or scoped target is not grounded: '+canonical(clause))
                 if clause['kind']=='unresolved':
                     raise ValueError('an explicitly unresolved clause blocks completion')
                 covered.update(range(*span))
             if c.get('coverage_complete') is True and (any(i not in covered for i,ch in enumerate(self.query) if not ch.isspace()) or any(row['kind']=='unresolved' for row in clauses)):
-                raise ValueError('whole-request coverage has gaps or unresolved clauses')
+                missing=''.join(ch for i,ch in enumerate(self.query) if i not in covered)
+                raise ValueError('whole-request coverage has gaps or unresolved clauses; uncovered text: '+missing[:600])
         elif c.get('coverage_complete') is True:
             raise ValueError('coverage_complete requires a complete clause ledger')
         for action in self.actions:
             description=self.tools[action['tool']].get('description','')
+            full=action.get('current_records')
+            if full is not None and (not isinstance(full,dict) or not quoted(full.get('quote'),description) or not re.search(r'\bcurrent\b',full['quote'],re.I) or not re.search(r'\b(?:full|complete)\b[^.]*\b(?:facts|records|listings|attributes)\b',full['quote'],re.I) or re.search(r'\b(?:not|never)\s+(?:full|complete|current)',full['quote'],re.I)):
+                raise ValueError('full current search records require an affirmative actual interface declaration')
+            reply=action.get('reply_contract')
+            if reply is not None:
+                q=reply.get('quote','') if isinstance(reply,dict) else ''
+                if not quoted(q,description) or not isinstance(reply.get('path'),list) or not reply['path'] or not re.search(r'\b(?:shopper|customer|buyer)\b',q,re.I) or not re.search(r'\b(?:reply|answer|message)\b',q,re.I) or re.search(r'\b(?:not|never)\s+(?:a |the )?(?:shopper|customer|buyer)',q,re.I):
+                    raise ValueError('reply path requires an affirmative shopper reply declaration')
+                paths=[reply['path'],*reply.get('metadata',[])]
+                if any(not isinstance(path,list) or not path or any(not isinstance(part,str) or part not in q for part in path) for path in paths) or reply.get('metadata') and not re.search(r'\bmetadata\b',q,re.I):
+                    raise ValueError('reply and metadata paths must be named by the actual declaration')
+            if action.get('cart',{}).get('mode')=='variant_membership':
+                q=action['cart'].get('quote')
+                purchase=next((a for a in self.actions if a['role']=='purchase'),{})
+                add=next((a for a in self.actions if a['role']=='cart_add'),{})
+                pdesc=self.tools.get(purchase.get('tool'),{}).get('description','')
+                adesc=self.tools.get(add.get('tool'),{}).get('description','')
+                if not quoted(q,description) or not re.search(r'\bcart\b',q,re.I) or not re.search(r'\bvariant\b[^.]*\bcart\b',pdesc,re.I) or not re.search(r'\badd\b[^.]*\bvariant\b',adesc,re.I) or any('quantity' in a.get('slots',{}) for a in (purchase,add)):
+                    raise ValueError('variant cart membership needs matching quantity-less add and order contracts')
             matching=action.get('matching')
             if matching is not None and (not isinstance(matching,dict) or not quoted(matching.get('quote'),description) or matching.get('mode') not in {'any','all','unknown'}):
                 raise ValueError('search matching profile must be interface-grounded')
@@ -604,6 +632,9 @@ class CandidateTable:
     def predicate_result(self,predicate,offer):
         if predicate.get('hard',True) is False:
             return 'pass'
+        confirmed=self.condition_answers.get((str(predicate['item']),*offer.key,predicate['key']))
+        if confirmed and confirmed['revision']==offer.revision and confirmed['request_revision']==self.request_revision:
+            return confirmed['verdict']
         actual,unit=self.value(offer,predicate['field'])
         expected=predicate.get('value')
         reference=predicate.get('reference')
@@ -731,6 +762,8 @@ class CandidateTable:
                 put(args,slots['lines'],output)
             elif len(lines) == 1:
                 line=lines[0]
+                if action.get('role')=='purchase' and 'quantity' not in slots and line['quantity']!=1:
+                    return None
                 for name in ('id','sku','quantity'):
                     if name in slots:
                         put(args,slots[name],line[name])
@@ -780,7 +813,7 @@ class CandidateTable:
         self.source_steps[source]=self.step
         self.source_roles[source]=action['role']
         self.source_actions[source]=canonical({'tool':action['tool'],'args':action.get('args',{})})
-        self.action_log.append({'source':source,'step':self.step,'tool':action['tool'],'args':deepcopy(action.get('args',{})),'role':action['role'],'store_revision':self.store_revision})
+        self.action_log.append({'source':source,'step':self.step,'tool':action['tool'],'args':deepcopy(action.get('args',{})),'role':action['role'],'store_revision':self.store_revision,'request_revision':self.request_revision})
         if isinstance(observation,dict) and observation.get('error') is not None:
             self.local_errors[canonical((action['tool'],action.get('args',{})))]=source
             self.approved=None
@@ -804,7 +837,10 @@ class CandidateTable:
         base_mapping=mapping
         for raw in rows:
             if not isinstance(raw,dict):
-                continue
+                if isinstance(raw,(str,int)) and not isinstance(raw,bool):
+                    raw={'__observed_id':raw};mapping={**mapping,'id':['__observed_id']}
+                else:
+                    continue
             variant_spec=mapping.get('variants',{})
             variants=at(raw,variant_spec.get('rows')) if isinstance(variant_spec,dict) else ABSENT
             expanded.append((raw,mapping,isinstance(variants,list) and bool(variants)))
@@ -847,7 +883,7 @@ class CandidateTable:
             self.discovered.setdefault(key,set()).add(source)
             old=self.offers.get(key)
             # Search summaries never rejuvenate an already opened offer.
-            if old and old.opened and action['role']=='search':
+            if old and old.opened and action['role']=='search' and not action.get('current_records'):
                 continue
             values={name:at(raw,path) for name,path in mapping.get('fields',{}).items() if at(raw,path) is not ABSENT}
             attributes=at(raw,mapping.get('attributes'))
@@ -858,7 +894,7 @@ class CandidateTable:
             currency=at(raw,mapping.get('unit'),'')
             if not currency and mapping.get('unit_literal') and quoted(mapping.get('unit_quote'),self.tools[action['tool']].get('description','')) and mapping['unit_literal'] in mapping['unit_quote']:
                 currency=mapping['unit_literal']
-            offer=Offer(key[0],key[1],values,units,str(at(raw,mapping.get('title'),'')),str(at(raw,mapping.get('category'),'')),number(at(raw,mapping.get('price'))),str(currency or ''),at(raw,mapping.get('stock'),None),at(raw,mapping.get('seller'),None),action['role'] in {'detail','offer'},self.step,source,deepcopy(mapping),deepcopy(raw),at(raw,mapping.get('parent'),False) is True)
+            offer=Offer(key[0],key[1],values,units,str(at(raw,mapping.get('title'),'')),str(at(raw,mapping.get('category'),'')),number(at(raw,mapping.get('price'))),str(currency or ''),at(raw,mapping.get('stock'),None),at(raw,mapping.get('seller'),None),action['role'] in {'detail','offer'} or action['role']=='search' and bool(action.get('current_records')),self.step,source,deepcopy(mapping),deepcopy(raw),at(raw,mapping.get('parent'),False) is True)
             offer.parent=offer.parent or parent_record
             formatting=at(raw,mapping.get('number_format'),{})
             if isinstance(formatting,dict):
@@ -907,6 +943,8 @@ class CandidateTable:
                     description=self.tools[action['tool']].get('description','')
                     if quantity is ABSENT and re.search(r'\beach\b[^.]*\brow\b[^.]*\b(?:one|1) unit\b',description,re.I):
                         quantity=1
+                    if quantity is ABSENT and cart.get('mode')=='variant_membership':
+                        quantity=1
                     if identifier is ABSENT or type(quantity) is not int or quantity<=0:
                         actual=None
                         break
@@ -921,18 +959,13 @@ class CandidateTable:
         if action['role'] in {'detail','offer'} and not seen:
             # A requested current read returned no scoped offer. Earlier facts
             # cannot silently become the answer to that fresh read or event.
-            self.store_revision+=1
+            identifier=at(action.get('args',{}),action.get('slots',{}).get('id'))
             for offer in self.offers.values():
-                offer.opened=False
-                offer.price=None
-                offer.stock=None
-                offer.revision=self.step
+                if identifier is ABSENT or offer.identifier!=str(identifier):continue
+                offer.opened=False;offer.price=None;offer.stock=None;offer.revision=self.step
             self.approved=None
             self.quotes.clear()
-            self.members.clear()
-            self.value_relations.clear()
-            for scope in self.scopes.values():
-                scope['complete']=False
+            self.local_errors[canonical((action['tool'],action.get('args',{})))]=source
         return seen
 
     @staticmethod
@@ -1087,6 +1120,9 @@ class CandidateTable:
         if field=='@category':
             return offer.category,''
         value=offer.values.get(field,ABSENT)
+        evidence=self.text_facts.get((*offer.key,field))
+        if value is ABSENT and evidence and evidence['revision']==offer.revision and evidence['request_revision']==self.request_revision:
+            return evidence['value'],evidence.get('unit','')
         unit=str(offer.units.get(field,''))
         if isinstance(value,str) and offer.number_format:
             fmt=offer.number_format
@@ -1102,6 +1138,12 @@ class CandidateTable:
                 if converted is not None:
                     value=converted
         return value,unit
+
+    def stock_value(self,offer):
+        evidence=self.availability.get(offer.key)
+        if evidence and evidence['revision']==offer.revision and evidence['request_revision']==self.request_revision:
+            return evidence['value']
+        return offer.stock
 
     def convert(self,value,source_unit,target_unit):
         if normalized(source_unit)==normalized(target_unit):
@@ -1158,6 +1200,21 @@ class CandidateTable:
         """Store scoped interpreted relations separately from raw evidence."""
         if source not in self.sources:
             return
+        for row in interpretation.get('availability',[]):
+            key=(str(row.get('id','')),str(row.get('sku','')));offer=self.offers.get(key)
+            value=row.get('value');quote=row.get('quote')
+            if not offer or offer.source!=source or str(row.get('source'))!=source or not isinstance(offer.stock,str) or quote!=offer.stock or not (type(value) is bool or type(value) is int and value>=0):continue
+            if value is not False and re.search(r'\b(?:not|no|out of|unavailable|sold out|backorder|preorder|unknown|may|pending|usually|normally|possibly|might)\b',quote,re.I):continue
+            if type(value) is int and str(value) not in quote:continue
+            self.availability[key]={'value':value,'revision':offer.revision,'request_revision':self.request_revision,'source':source,'quote':quote}
+        for row in interpretation.get('facts',[]):
+            key=(str(row.get('id','')),str(row.get('sku','')));offer=self.offers.get(key)
+            predicate=self.predicates.get(str(row.get('predicate','')))
+            if not offer or not predicate or offer.source!=source or str(row.get('source'))!=source or row.get('field')!=predicate['field'] or row.get('request_quote')!=predicate['quote'] or not quoted(row.get('quote'),offer.raw) or 'value' not in row:continue
+            if self.value(offer,predicate['field'])[0] is not ABSENT:continue
+            if row['value'] is True and re.search(r'\b(?:not|no|without)\b',row['quote'],re.I):continue
+            if row['value'] is True and re.search(r'\b(?:not|no|without)\s+'+re.escape(row['quote']),canonical(offer.raw),re.I):continue
+            self.text_facts[(*key,predicate['field'])]={'value':deepcopy(row['value']),'unit':row.get('unit',''),'revision':offer.revision,'request_revision':self.request_revision,'source':source,'quote':row['quote']}
         for row in interpretation.get('meanings',[]):
             key=(str(row.get('id','')),str(row.get('sku','')))
             item=str(row.get('item',''))
@@ -1201,9 +1258,12 @@ class CandidateTable:
         unknown=[]
         if not offer.opened or offer.parent:
             unknown.append('full purchasable SKU')
-        if offer.stock is False or number(offer.stock) is not None and number(offer.stock)<quantity:
+        stock=offer.stock
+        reading=self.availability.get(offer.key)
+        if reading and reading['revision']==offer.revision and reading['request_revision']==self.request_revision:stock=reading['value']
+        if stock is False or number(stock) is not None and number(stock)<quantity:
             failed.append('stock')
-        elif offer.stock is not True and number(offer.stock) is None:
+        elif stock is not True and number(stock) is None:
             unknown.append('stock')
         owned=self.expression_atoms.get(item,set()) | self.fallbacks.get(item,{}).get('atoms',set())
         for predicate in self.predicates.values():
@@ -1324,7 +1384,7 @@ class CandidateTable:
             usage[key]=usage.get(key,0)+line['quantity']
         for key,quantity in usage.items():
             offer=self.offers.get(key)
-            if offer and number(offer.stock) is not None and number(offer.stock)<quantity:
+            if offer and number(self.stock_value(offer)) is not None and number(self.stock_value(offer))<quantity:
                 failed.append('combined stock')
         if self.same_seller and self.same_seller.get('value'):
             sellers=[self.offers[k].seller for k in keys if k in self.offers]
@@ -1343,6 +1403,9 @@ class CandidateTable:
             other=selected[str(right['item'])] if right else self.offers.get((reference['id'],reference.get('sku','')))
             b,bu=self.value(other,right['field'] if right else reference['field']) if other and other.opened else (ABSENT,'')
             verdict=self.relation(a,b,row['op'],au,bu)
+            if other:
+                signature=canonical((row,selected[str(left['item'])].key,selected[str(left['item'])].revision,other.key,other.revision,self.request_revision))
+                verdict=self.relation_answers.get(signature,verdict)
             if row.get('exact') is True and isinstance(a,str) and isinstance(b,str) and row['op'] in {'eq','ne'}:
                 verdict='pass' if (a==b)==(row['op']=='eq') else 'fail'
             if verdict!='pass':
@@ -1443,11 +1506,20 @@ class CandidateTable:
     def bounded_baskets(self,domains,limit):
         """Prune proven partial infeasibility before visiting basket leaves."""
         progress={'visited':0,'truncated':False,'pruned':0}
+        price_bound=self.objective.get('mode')=='lexicographic' and len(self.objective.get('criteria',[]))==1 and self.objective['criteria'][0].get('field')=='@price' and self.objective['criteria'][0].get('direction','min')=='min' and not self.fallbacks and not self.voucher and not self.action('quote') and not any(p.get('hard',True) is False for p in self.predicates.values())
+        if price_bound and all(domain and all(line is not None and self.offers[(line['id'],line.get('sku',''))].price is not None for line in domain) for domain in domains):
+            domains=[sorted(domain,key=lambda line:self.offers[(line['id'],line.get('sku',''))].price) for domain in domains]
+        else:price_bound=False
         def branch(index,partial):
             if progress['visited']>=limit:
                 progress['truncated']=True
                 return
             progress['visited']+=1
+            if price_bound and progress.get('incumbent') is not None:
+                optimistic=[*partial,*(domain[0] for domain in domains[index:])]
+                if self.compare(optimistic,progress['incumbent']) in {0,1}:
+                    progress['pruned']+=1
+                    return
             sellers=set()
             usage={}
             price=Decimal(0)
@@ -1456,7 +1528,7 @@ class CandidateTable:
                 key=(line['id'],line.get('sku',''))
                 offer=self.offers[key]
                 usage[key]=usage.get(key,0)+line['quantity']
-                if number(offer.stock) is not None and number(offer.stock)<usage[key]:
+                if number(self.stock_value(offer)) is not None and number(self.stock_value(offer))<usage[key]:
                     progress['pruned']+=1
                     return
                 if offer.seller is not None:
@@ -1490,6 +1562,7 @@ class CandidateTable:
             verdict=self.basket_assessment(lines)
             if verdict['status']=='pass':
                 ready.append(lines)
+                if 'incumbent' not in progress or self.compare(lines,progress['incumbent'])==-1:progress['incumbent']=lines
                 if self.objective['mode']=='none' and not self.fallbacks and not any(p.get('hard',True) is False for p in self.predicates.values()):
                     break
             elif verdict['status']=='unknown':
@@ -1678,8 +1751,6 @@ class CandidateTable:
             if old is None:
                 if not isinstance(value,dict) or str(value.get('item')) not in self.items or not isinstance(value.get('field'),str) or value.get('op') not in {'eq','ne','lt','le','gt','ge','one_of'} or 'value' not in value or type(value.get('hard',True)) is not bool:
                     raise ValueError('new predicate requires a complete typed intent')
-                if not any(o.opened and not o.parent and value['field'] in o.values and self.member(str(value['item']),o.key)!='fail' for o in self.offers.values()):
-                    raise ValueError('new predicate requires an observed item field')
                 self.predicates[key]={**deepcopy(value),'key':key,'quote':quote,'source':source,'tier':'interpreted'}
             else:
                 if canonical(old.get('value'))==canonical(value):
@@ -1723,6 +1794,10 @@ _INTERPRET += """ Explicit revisions additionally use op:add|replace|withdraw|se
 
 _RELATE = """Interpret an actually opened listing against the exact current shopper intents. Return JSON only: {meanings:[{item,id,sku,member:boolean,source,quote,qualifiers?:object}],values:[{item,id,sku,field,actual,expected,relation:equal|different,source,quote}],bindings:[{predicate,item,field,source,quote,request_quote}]}. Bindings only propose one exact observed property for a currently unbound intent; runtime confirmation is still required. Preserve component identity and the complete original request quote; a matching value is not proof of the same field. Use the supplied actual source ID and a verbatim quote from that listing. Preserve every component, bundle and use qualifier; a product accessory is not the requested product. Unknown/ambiguous meanings are omitted, not guessed. For value relations bind the exact observed field and actual/expected pair; equal words in different component fields are not evidence of field identity. Numeric/unit/stock/price rules are checked separately; do not infer unit conversions. The result is recorded as interpreted evidence, never as an environment certificate. No fixed product, property or synonym table is supplied. Inspect title/category/description and actual attribute fields for contradictions. Do not treat seller names, IDs, money units or inventory prevalence as product nature or shopper requirements."""
 
+_RELATE += """ Optional availability:[{id,sku,source,quote,value:boolean|integer}] reads the entire exact stock string, preserving negatives, uncertainty and numeric quantity. Optional facts:[{predicate,id,sku,field,value,unit,source,quote,request_quote}] binds an existing unbound shopper predicate to explicit actual title/description text. Quote the full asserted property including negation, preserve the exact requested component, and omit absent/ambiguous evidence. A missing property is not false and a positive substring inside a negative sentence is not evidence."""
+_COMPILE += """ Runtime recovers unique quote spans locally; repeated quotes require a correct span. Reserved clause targets include budget, objective, same_seller, question_limit plus represented item/predicate/duty IDs. Never label binding obligations as context to bypass coverage. Action current_records:{quote} declares full CURRENT record search only when the actual description guarantees it. reply_contract:{quote,path,metadata:[paths]} names the actual shopper reply and explicitly declared transport-only metadata. cart:{rows,id,sku,mode:variant_membership,quote} is a quantity-less exact-variant membership contract only with matching quantity-less add/order interfaces; it never implies add increments. Ordinary quantified carts remain quantified."""
+_INTERPRET += """ Preserve every condition of consent, including 'as long as', 'only when', 'provided', and full negative explanations. A meaning question is an atomic comparison: its enclosing NOT is applied by the table. Do not interpret 'No, that violates my negative requirement' as a contrary atomic fact. Return a precise unresolved proposition rather than guessing missing Boolean scope or missing evidence."""
+
 
 class OptimizerEpisode:
     def __init__(self,problem_data,telemetry=None):
@@ -1751,6 +1826,8 @@ class OptimizerEpisode:
         self.fixed_duty_text_sent={}
         self.delivered_statements=set()
         self.last_outcome=None
+        self.consent_reconfirmations=set()
+        self.rebound_sources=set()
 
     def reserve(self,optional_change=False):
         """Reserve concrete finishing work before optional acquisition/questions."""
@@ -1905,7 +1982,7 @@ class OptimizerEpisode:
                 failure=type(error).__name__
                 # The next bounded attempt repairs the same sourced operation;
                 # do not accept malformed semantic JSON or fabricate quote text.
-                payload['messages'][-1]['content']=json.dumps({**data,'repair':{'error_class':type(error).__name__,'instruction':'Return the declared typed schema with exact original source quotes; preserve unresolved obligations.'}},ensure_ascii=False,default=str)
+                payload['messages'][-1]['content']=json.dumps({**data,'repair':{'error_class':type(error).__name__,'detail':str(error)[:1600],'instruction':'Repair this exact failed obligation from source. Unique quote spans are computed locally. Preserve explicit incomplete coverage, unresolved needs and required actions.'}},ensure_ascii=False,default=str)
             finally:
                 accounting=self.model.account(result,outcome)
                 self.emit('inference',purpose=purpose,model=model,thinking_requested=False,shape=shape,status=status if type(status) is int else None,outcome=outcome,payload_bytes=size,output_budget=request['max_tokens'],elapsed_seconds=max(0,time.monotonic()-started),specialist_attempts=self.model.specialist_attempts,**budget,**accounting)
@@ -1960,11 +2037,16 @@ class OptimizerEpisode:
         self.finished=result['finished']
         if effect=='message':
             self.table.questions+=1
-        self.table.ingest({**action_spec,**concrete},result['observation'],str(self.step),self.step)
+        seen=self.table.ingest({**action_spec,**concrete},result['observation'],str(self.step),self.step)
         outcome=self.consume_result({**action_spec,**concrete},result['observation'],self.finished,str(self.step))
         if cart_context is not None and outcome['effect']=='rejected':
             self.rejected_actions.add(cart_context)
         self.dialogue.append({'role':'assistant','content':'','tool_call':{'id':f'candidate-table-{self.step}','type':'function','function':{'name':concrete['tool'],'arguments':json.dumps(concrete['args'])}},'environment_result':result})
+        if not self.finished and action_spec.get('role')=='search' and action_spec.get('current_records'):
+            for key in seen[:8]:
+                offer=self.table.offers[key]
+                interpreted=self.infer('relate',{'source':str(self.step),'observation':offer.raw,'items':self.table.items,'predicates':self.table.predicates,'store_profile':self.table.profile()})
+                self.table.interpret_records(interpreted,str(self.step))
         return result
 
     @staticmethod
@@ -1987,8 +2069,9 @@ class OptimizerEpisode:
             return False
         return None
 
-    def ask(self,text,kind,lines=None,item=None,key=None,duty=None,clarification=None,predicate=None,revision=None,binding=None,opening=None):
-        proposal=canonical((kind,text,lines,self.table.request_revision))
+    def ask(self,text,kind,lines=None,item=None,key=None,duty=None,clarification=None,predicate=None,revision=None,binding=None,opening=None,relation=None):
+        proof=self.table.offer_signature(self.table.offers[key]) if key in self.table.offers else None
+        proposal=canonical((kind,text,lines,self.table.request_revision,proof))
         prior=self.proposal_replies.get(proposal)
         if prior is not None:
             self.emit('question_blocked',reason='identical resolved or unresolved proposal already asked')
@@ -2020,6 +2103,13 @@ class OptimizerEpisode:
         result=self.call(action,concrete)
         source=str(self.step)
         response=result['observation']
+        declaration=action.get('reply_contract')
+        if declaration and isinstance(response,dict):
+            allowed=[declaration['path'],*declaration.get('metadata',[])]
+            def covered(value,path=()):
+                if list(path) in allowed:return True
+                return isinstance(value,dict) and bool(value) and all(covered(child,(*path,name)) for name,child in value.items())
+            if covered(response):response=at(response,declaration['path'],response)
         if result['finished']:
             return False
         answer=self.simple_answer(response)
@@ -2078,17 +2168,42 @@ class OptimizerEpisode:
         guard_text=re.sub(r"\bif (?:that helps|you please|that'?s okay with you|that is okay with you)\b",'',actual_text or '',flags=re.I)
         if kind in {'approval','combined'} and actual_text and ('?' in actual_text or re.match(r'\s*(?:what|which|who|where|when|why|how)\b',actual_text,re.I)):
             answer=None
-        if guard_text and re.search(r'\b(?:if|unless|provided|except|but|must not|must be)\b',guard_text,re.I):
+        if guard_text and re.search(r'\b(?:if|unless|provided|except|but|must not|must be|as long as|so long as|only when|on condition)\b',guard_text,re.I):
             answer=None
             if kind=='information' and self.table.request_revision==old_revision:
                 self.table.pending.append({'target':'informational_reply_condition','source':source,'quote':actual_text,'attempted':True})
+        if kind in {'approval','combined'} and actual_text and lines:
+            amount,unit=self.table.payable(lines)
+            for mode,value,money in re.findall(r'\b(under|below|less than|at most|no more than)\s+(\d+(?:\.\d+)?)\s+([^.!?;,]+)',actual_text,re.I):
+                if normalized(money.strip())==normalized(unit) and amount is not None:
+                    bound=number(value)
+                    if amount>bound or amount==bound and mode.casefold() in {'under','below','less than'}:
+                        answer=None
+                        self.table.pending.append({'target':'consent_condition','quote':actual_text,'source':source,'attempted':True,'reason':'the actual payable amount contradicts this explicit approval condition'})
         if answer is not None and kind in {'membership','combined'}:
             self.table.confirm_member(item,key,answer,source,canonical(concrete))
+        if kind=='consent_scope' and revision is not None:
+            answer=literal_answer
+            revision['answer']=answer
         if answer is not None and kind=='meaning' and predicate is not None:
             offer=self.table.offers[key]
-            equal=answer if predicate['op']=='eq' else not answer if predicate['op']=='ne' else None
-            if equal is not None:
-                self.table.value_relations[(str(item),*key,predicate['key'])]={'relation':'equal' if equal else 'different','source':source,'quote':canonical(response),'revision':offer.revision,'request_revision':self.table.request_revision,'tier':'confirmed'}
+            # Only an unambiguous answer to the explicitly atomic comparison
+            # supplies a verdict. A model's no-only reading of a longer
+            # explanation must not invert a nested NOT requirement.
+            answer=literal_answer
+            if predicate.get('reference'):
+                reference=predicate['reference'];ref=self.table.offers.get((str(reference['id']),str(reference.get('sku',''))))
+                if not ref or not ref.opened or self.table.value(ref,reference['field'])[0] is ABSENT:answer=None
+            if answer is not None:
+                self.table.condition_answers[(str(item),*key,predicate['key'])]={'verdict':'pass' if answer else 'fail','source':source,'quote':canonical(response),'revision':offer.revision,'request_revision':self.table.request_revision}
+                equal=answer if predicate['op']=='eq' else not answer if predicate['op']=='ne' else None
+                if equal is not None:self.table.value_relations[(str(item),*key,predicate['key'])]={'relation':'equal' if equal else 'different','source':source,'quote':canonical(response),'revision':offer.revision,'request_revision':self.table.request_revision,'tier':'confirmed'}
+        if kind=='relation' and relation is not None and literal_answer is not None:
+            selected={str(line['item']):self.table.offers[(line['id'],line.get('sku',''))] for line in lines}
+            left=relation['left'];right=relation.get('right');ref=relation.get('reference');a=selected[str(left['item'])];b=selected.get(str(right['item'])) if right else self.table.offers.get((str(ref['id']),str(ref.get('sku',''))))
+            if b:
+                signature=canonical((relation,a.key,a.revision,b.key,b.revision,self.table.request_revision))
+                self.table.relation_answers[signature]='pass' if literal_answer else 'fail'
         if answer is not None and kind=='revision' and revision is not None:
             if answer is True and revision.get('proposed_rows'):
                 try:
@@ -2118,10 +2233,10 @@ class OptimizerEpisode:
             self.table.binding_proposals.pop(predicate['key'],None)
         if answer is not None and kind=='opening' and opening is not None:
             if answer is True:
-                proposal=opening.get('predicate',{})
-                if str(proposal.get('item')) in self.table.items and isinstance(proposal.get('field'),str) and proposal.get('op') in {'eq','ne','lt','le','gt','ge','one_of'} and 'value' in proposal:
+                opening_predicate=opening.get('predicate',{})
+                if str(opening_predicate.get('item')) in self.table.items and isinstance(opening_predicate.get('field'),str) and opening_predicate.get('op') in {'eq','ne','lt','le','gt','ge','one_of'} and 'value' in opening_predicate:
                     identifier='opening:'+opening['key']
-                    self.table.predicates[identifier]={**deepcopy(proposal),'key':identifier,'hard':True,'quote':opening['quote'],'source':source,'opening_source':'opening','opening_path':opening['path'],'confirmation_question':canonical(concrete),'tier':'confirmed'}
+                    self.table.predicates[identifier]={**deepcopy(opening_predicate),'key':identifier,'hard':True,'quote':opening['quote'],'source':source,'opening_source':'opening','opening_path':opening['path'],'confirmation_question':canonical(concrete),'tier':'confirmed'}
                     self.table.request_revision+=1
                     self.table.approved=None
                     self.table.quotes.clear()
@@ -2140,14 +2255,26 @@ class OptimizerEpisode:
             # One factual response answers an identity/price counterquestion; it
             # is never consent and never silently replaces the approval duty.
             if actual_text and '?' in actual_text and lines:
+                limit=self.table.question_limit
+                if limit and limit['value']-self.table.questions==1:
+                    return self.ask('The proposed order is '+self.describe(lines)+'. May I buy this exact order?',kind,lines,item,key,duty)
                 if self.send_information('The proposed order is '+self.describe(lines)+'. Please state what you want changed.'):
                     # The informational reply cannot itself approve purchase.
                     # One fresh exact approval may follow the factual answer.
                     self.proposal_replies.pop(proposal,None)
                     return self.ask(text,kind,lines,item,key,duty,clarification,predicate,revision,binding,opening)
+            consent_key=self.table.approval_key(lines) if lines else None
+            guarded=actual_text and re.search(r'\b(?:if|unless|provided|except|but|must not|must be|as long as|so long as|only when)\b',actual_text,re.I)
+            if guarded and consent_key not in self.consent_reconfirmations and not self.table.pending:
+                self.consent_reconfirmations.add(consent_key)
+                scoped={}
+                self.ask('You said '+canonical(actual_text)+'. Does that add no new requirement and only refer to the already stated requirements? If it adds a condition, state it. This clarification does not approve a purchase.','consent_scope',lines,revision=scoped)
+                if scoped.get('answer') is True:
+                    self.proposal_replies.pop(proposal,None)
+                    return self.ask(text,kind,lines,item,key,duty)
             return False
-        if answer is None and kind!='preference':
-            self.proposal_replies[proposal]='unknown'
+        if kind!='preference':
+            self.proposal_replies[proposal]='unknown' if answer is None else 'answered'
         return answer is True or kind not in {'approval','combined'} and answer is not None or self.table.request_revision>old_revision
 
     def describe(self,lines):
@@ -2168,11 +2295,15 @@ class OptimizerEpisode:
 
     def available_detail(self,key,item):
         offer=self.table.offers[key]
-        action=self.table.action('detail',item)
+        action=self.table.action('detail',item) or self.table.action('offer',item)
+        if action is None:action=next((a for a in self.table.actions if a['role']=='search' and a.get('current_records')),None)
         concrete=self.table.instantiate(action,offer=offer)
         if not concrete:
             return False
         result=self.call(action,concrete)
+        if not self.table.offers[key].opened:
+            self.failed_details.add(key)
+            return True
         if self.last_outcome['effect']=='rejected' or isinstance(result['observation'],dict) and result['observation'].get('error') is not None:
             self.failed_details.add(key)
             self.emit('local_action_error',role='detail')
@@ -2237,6 +2368,7 @@ class OptimizerEpisode:
             self.emit('acquisition_mode',item_hash=hashlib.sha256(str(item).encode()).hexdigest(),profile_revision=self.table.profile_revision,mode=self.table.profile()['strategy_mode'],competitive_count=len(competitive))
             for key in competitive:
                 offer=self.table.offers[key]
+                if offer.parent:continue
                 if not offer.opened and key not in self.failed_details:
                     return self.available_detail(key,item)
         result=self.table.best_basket()
@@ -2251,6 +2383,7 @@ class OptimizerEpisode:
             for line in lines:
                 item,key=line['item'],(line['id'],line.get('sku',''))
                 offer=self.table.offers[key]
+                if offer.parent:continue
                 verdict=self.table.assess(item,key)
                 if verdict['status']=='fail':
                     continue
@@ -2268,14 +2401,37 @@ class OptimizerEpisode:
                     if predicate['key'] in verdict['unknown']:
                         actual,_=self.table.value(offer,predicate['field'])
                         proposal=self.table.binding_proposals.get(predicate['key'])
+                        if actual is ABSENT:
+                            rebinding=(self.table.request_revision,offer.revision,item,key,predicate['key'])
+                            if rebinding not in self.rebound_sources:
+                                self.rebound_sources.add(rebinding)
+                                interpreted=self.infer('relate',{'source':offer.source,'observation':offer.raw,'items':self.table.items,'predicates':self.table.predicates,'store_profile':self.table.profile()})
+                                self.table.interpret_records(interpreted,offer.source)
+                                return True
                         if actual is ABSENT and proposal is not None:
                             text=f"For {self.table.items[item]['kind']}, does '{predicate['quote']}' mean observed {proposal['field']} {predicate['op']} {predicate.get('value')} {predicate.get('unit','')}? Other conditions stay unchanged."
                             return self.ask(text,'binding',item=item,key=key,predicate=predicate,binding=proposal)
-                        if actual is not ABSENT:
-                            text=f"For {offer.title} ({offer.identifier}), does {predicate['field']}={actual} satisfy your condition {predicate['op']} {predicate.get('value')} {predicate.get('unit','')}?"
+                        if actual is not ABSENT and actual is not None:
+                            expected=predicate.get('value')
+                            if predicate.get('reference'):
+                                reference=predicate['reference'];ref=self.table.offers.get((str(reference['id']),str(reference.get('sku',''))))
+                                expected=self.table.value(ref,reference['field'])[0] if ref and ref.opened else ABSENT
+                                if expected is ABSENT or expected is None:continue
+                            actual_unit=self.table.value(offer,predicate['field'])[1]
+                            if predicate.get('unit') and normalized(actual_unit)!=normalized(predicate['unit']) and not (isinstance(actual,str) and predicate['unit'] in actual):continue
+                            text=f"Atomic fact only for {offer.title} ({offer.identifier}): is {predicate['field']}={actual} {predicate['op']} {expected} {predicate.get('unit','')}? Answer Yes or No to this comparison alone; any enclosing NOT is applied separately."
                             resolved=self.ask(text,'meaning',item=item,key=key,predicate=predicate)
                             # Meaning needs a typed pair-specific record; never rewrite hard predicates from a yes.
                             return resolved
+            selected={str(line['item']):self.table.offers[(line['id'],line.get('sku',''))] for line in lines}
+            for relation in self.table.relations:
+                if relation.get('hard',True) is False:continue
+                left=relation['left'];right=relation.get('right');ref=relation.get('reference');a=selected.get(str(left['item']));b=selected.get(str(right['item'])) if right else self.table.offers.get((str(ref['id']),str(ref.get('sku',''))))
+                if not a or not b or not b.opened:continue
+                av,au=self.table.value(a,left['field']);bv,bu=self.table.value(b,right['field'] if right else ref['field'])
+                signature=canonical((relation,a.key,a.revision,b.key,b.revision,self.table.request_revision))
+                if av is not ABSENT and bv is not ABSENT and av is not None and bv is not None and au==bu and signature not in self.table.relation_answers and self.table.relation(av,bv,relation['op'],au,bu)=='unknown':
+                    return self.ask(f"For exact components {a.key} {left['field']}={av} and {b.key} {(right or ref)['field']}={bv}, is the atomic relation {relation['op']} true?",'relation',lines,relation=relation)
             quote=self.table.action('quote')
             if quote and quote.get('requires_actual_cart') and self.table.contract.get('requires_cart') and (self.table.cart is None or self.table.cart_dirty or self.table.aggregate_lines(self.table.cart)!=self.table.aggregate_lines(lines)):
                 if self.prepare_cart(lines):
@@ -2361,7 +2517,8 @@ class OptimizerEpisode:
                 for item in self.table.items:
                     offers=[o for o in self.table.offers.values() if o.opened and not o.parent and self.table.assess(item,o.key,include_membership=False)['status']!='fail' and self.table.member(item,o.key)!='fail']
                     fields=set().union(*(set(o.values) for o in offers)) if offers else set()
-                    for field_name in sorted(fields-explicit):
+                    ranked=sorted(fields-explicit,key=lambda name:(-len({canonical(o.values[name]) for o in offers if name in o.values}),-sum(name in o.values for o in offers),name))
+                    for field_name in ranked:
                         values={canonical(o.values[field_name]) for o in offers if field_name in o.values}
                         if len(values)>1:
                             key='observed:'+item+':'+field_name
@@ -2408,8 +2565,13 @@ class OptimizerEpisode:
             for count_name,rule in schema.get('properties',{}).items():
                 if rule.get('type')=='integer' and re.fullmatch(r'k|limit|page_size',count_name,re.I) and observed_count:
                     expanded=deepcopy(base)
-                    expanded['args'][count_name]=min(rule.get('maximum',observed_count*2),observed_count*2)
-                    if expanded['args'][count_name]>base.get('args',{}).get(count_name,0) and (expanded['tool'],canonical(expanded['args'])) not in searched and self.table.valid_action(expanded):
+                    current=base.get('args',{}).get(count_name,rule.get('default'))
+                    if type(current) is not int:
+                        current=rule.get('maximum')
+                        if type(current) is not int:continue
+                        current-=1
+                    expanded['args'][count_name]=min(rule.get('maximum',max(current+1,observed_count*2)),max(current+1,observed_count*2))
+                    if expanded['args'][count_name]>current and (expanded['tool'],canonical(expanded['args'])) not in searched and self.table.valid_action(expanded):
                         self.refinement_count+=1
                         self.call(expanded,self.table.instantiate(expanded))
                         return True
@@ -2556,7 +2718,7 @@ class OptimizerEpisode:
                     continue
                 self.emit('blocked',reason='material opening authority remains unresolved')
                 break
-            searched={a['tool']+canonical(a['args']) for a in self.table.action_log if a['role']=='search' and a['store_revision']==self.table.store_revision}
+            searched={a['tool']+canonical(a['args']) for a in self.table.action_log if a['role']=='search' and a['store_revision']==self.table.store_revision and a.get('request_revision')==self.table.request_revision}
             search=next((a for a in self.table.actions if a['role']=='search' and a['tool']+canonical(a.get('args',{})) not in searched),None)
             if search and self.maximum-self.step>3:
                 concrete=self.table.instantiate(search)
@@ -2612,19 +2774,23 @@ class OptimizerEpisode:
                 if approval:
                     key,duty=approval
                     if any(dep not in self.table.completed for dep in duty.get('depends_on',[])):
+                        self.emit('blocked',reason='required approval dependency remains incomplete')
                         break
                     if not self.execute_duty(key,duty,lines):
+                        self.emit('blocked',reason='required purchase consent remains unresolved or refused')
                         break
                     continue
                 after=next(((k,d) for k,d in due if d['kind']!='approval' and all(dep in self.table.completed for dep in d.get('depends_on',[]))),None)
                 if after:
                     if self.execute_duty(*after,lines):
                         continue
+                    self.emit('blocked',reason='required final procedure remains unresolved')
                     break
                 # All terminal paths share the table's hard, payable and procedure gates.
                 if self.refresh_expiring_quote(lines):
                     continue
                 if self.table.basket_assessment(lines)['status']!='pass' or self.table.pending or due:
+                    self.emit('blocked',reason='final basket, request or procedure verification remains unresolved')
                     break
                 if any(d['kind']=='approval' and self.duty_phase(d)!='before_cart' for d in self.table.duties.values()) and self.table.approved!=self.table.approval_key(lines):
                     self.table.completed={k:v for k,v in self.table.completed.items() if self.table.duties[k]['kind']!='approval' or self.duty_phase(self.table.duties[k])=='before_cart'}

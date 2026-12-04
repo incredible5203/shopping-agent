@@ -48,7 +48,7 @@
         "hioro: per-attribute verification"
       ],
       "enhancements": [
-        "Versioned single_precision.verification_fsm.v2",
+        "Versioned single_precision.verification_fsm.v3",
         "Observed store profiling and per-item evidence",
         "Hard conditions, objectives and duties remain separate",
         "Grouped eligibility, item choices, fallback and scoped relations",
@@ -77,10 +77,10 @@
         "model_override": "approved_roles_only"
       },
       "preflight": {
-        "bytes": 197752,
-        "sha256": "4cfa75d88b2cea95643ab422e504ca1837ab8e45bd1c60af9d6427f5126a7b9b",
+        "bytes": 212740,
+        "sha256": "1f8adf52d9b9b206ff93dd91e07f41a78a7c4774a16cfe8d38d3c2c39ebe82b4",
         "safety_limit_bytes": 900000,
-        "headroom_bytes": 702248,
+        "headroom_bytes": 687260,
         "utf8": true,
         "syntax": true,
         "single_entry_point": true,
@@ -90,13 +90,13 @@
       "practice_evaluated": false,
       "submitted": false,
       "implementation": {
-        "id": "single_precision.verification_fsm.v2",
+        "id": "single_precision.verification_fsm.v3",
         "kind": "independent",
         "sources": [
           {
             "path": "implementations/single_precision/agent.py",
-            "bytes": 197752,
-            "sha256": "4cfa75d88b2cea95643ab422e504ca1837ab8e45bd1c60af9d6427f5126a7b9b"
+            "bytes": 212740,
+            "sha256": "1f8adf52d9b9b206ff93dd91e07f41a78a7c4774a16cfe8d38d3c2c39ebe82b4"
           }
         ]
       },
@@ -150,7 +150,7 @@
         "C.RONALDO: retrieval coverage"
       ],
       "enhancements": [
-        "Versioned multi_optimizer.constraint_table.v2",
+        "Versioned multi_optimizer.constraint_table.v3",
         "Observed store profiling and per-item evidence",
         "Hard conditions, objectives and duties remain separate",
         "Grouped eligibility, item choices, fallback and scoped relations",
@@ -179,10 +179,10 @@
         "model_override": "approved_roles_only"
       },
       "preflight": {
-        "bytes": 180792,
-        "sha256": "012e17c8fa5d22ce8f978a4a2e7525d41c40156d316868a804aeb4771bd93044",
+        "bytes": 198850,
+        "sha256": "f75a7b8bb14bd6f5470c8251f67bee904287d1ac0b8a5d0a9b3d9b09f599ce08",
         "safety_limit_bytes": 900000,
-        "headroom_bytes": 719208,
+        "headroom_bytes": 701150,
         "utf8": true,
         "syntax": true,
         "single_entry_point": true,
@@ -192,13 +192,13 @@
       "practice_evaluated": false,
       "submitted": false,
       "implementation": {
-        "id": "multi_optimizer.constraint_table.v2",
+        "id": "multi_optimizer.constraint_table.v3",
         "kind": "independent",
         "sources": [
           {
             "path": "implementations/multi_optimizer/agent.py",
-            "bytes": 180792,
-            "sha256": "012e17c8fa5d22ce8f978a4a2e7525d41c40156d316868a804aeb4771bd93044"
+            "bytes": 198850,
+            "sha256": "f75a7b8bb14bd6f5470c8251f67bee904287d1ac0b8a5d0a9b3d9b09f599ce08"
           }
         ]
       },
@@ -252,7 +252,7 @@
         "Ken: question planning, exclusions and references"
       ],
       "enhancements": [
-        "Versioned mixed_adaptive.orchestrator.v2",
+        "Versioned mixed_adaptive.orchestrator.v3",
         "Observed store profiling and per-item evidence",
         "Hard conditions, objectives and duties remain separate",
         "Grouped eligibility, item choices, fallback and scoped relations",
@@ -281,10 +281,10 @@
         "model_override": "approved_roles_only"
       },
       "preflight": {
-        "bytes": 371771,
-        "sha256": "1c6ca9c726a69693eb8665c37b52e8194709dcdbdf49566669e42144b2fa4e3b",
+        "bytes": 382512,
+        "sha256": "50f2ad94ddd2eed1e63e753ccfa6a23baaf3288cfc1ab8df242da40b63c85da6",
         "safety_limit_bytes": 900000,
-        "headroom_bytes": 528229,
+        "headroom_bytes": 517488,
         "utf8": true,
         "syntax": true,
         "single_entry_point": true,
@@ -294,13 +294,13 @@
       "practice_evaluated": false,
       "submitted": false,
       "implementation": {
-        "id": "mixed_adaptive.orchestrator.v2",
+        "id": "mixed_adaptive.orchestrator.v3",
         "kind": "orchestration",
         "sources": [
           {
             "path": "implementations/mixed_adaptive/agent.py",
-            "bytes": 371771,
-            "sha256": "1c6ca9c726a69693eb8665c37b52e8194709dcdbdf49566669e42144b2fa4e3b"
+            "bytes": 382512,
+            "sha256": "50f2ad94ddd2eed1e63e753ccfa6a23baaf3288cfc1ab8df242da40b63c85da6"
           }
         ],
         "preserved_control": {
@@ -317,35 +317,35 @@
   ],
   "implementations": {
     "single_precision": {
-      "id": "single_precision.verification_fsm.v2",
+      "id": "single_precision.verification_fsm.v3",
       "kind": "independent",
       "sources": [
         {
           "path": "implementations/single_precision/agent.py",
-          "bytes": 197752,
-          "sha256": "4cfa75d88b2cea95643ab422e504ca1837ab8e45bd1c60af9d6427f5126a7b9b"
+          "bytes": 212740,
+          "sha256": "1f8adf52d9b9b206ff93dd91e07f41a78a7c4774a16cfe8d38d3c2c39ebe82b4"
         }
       ]
     },
     "multi_optimizer": {
-      "id": "multi_optimizer.constraint_table.v2",
+      "id": "multi_optimizer.constraint_table.v3",
       "kind": "independent",
       "sources": [
         {
           "path": "implementations/multi_optimizer/agent.py",
-          "bytes": 180792,
-          "sha256": "012e17c8fa5d22ce8f978a4a2e7525d41c40156d316868a804aeb4771bd93044"
+          "bytes": 198850,
+          "sha256": "f75a7b8bb14bd6f5470c8251f67bee904287d1ac0b8a5d0a9b3d9b09f599ce08"
         }
       ]
     },
     "mixed_adaptive": {
-      "id": "mixed_adaptive.orchestrator.v2",
+      "id": "mixed_adaptive.orchestrator.v3",
       "kind": "orchestration",
       "sources": [
         {
           "path": "implementations/mixed_adaptive/agent.py",
-          "bytes": 371771,
-          "sha256": "1c6ca9c726a69693eb8665c37b52e8194709dcdbdf49566669e42144b2fa4e3b"
+          "bytes": 382512,
+          "sha256": "50f2ad94ddd2eed1e63e753ccfa6a23baaf3288cfc1ab8df242da40b63c85da6"
         }
       ],
       "preserved_control": {

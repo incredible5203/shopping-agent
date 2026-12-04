@@ -1,0 +1,102 @@
+{
+  "family": "multi_optimizer",
+  "title": "Multi-attribute optimization",
+  "artifact": "miners/02_multi_optimizer/agent.py",
+  "role": "development_candidate",
+  "development_baseline": {
+    "family": "multi_optimizer",
+    "baseline_id": "multi_optimizer.v1",
+    "artifact": "miners/02_multi_optimizer/baselines/v1/agent.py",
+    "sha256": "346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9",
+    "bytes": 92883,
+    "original_artifact": "miners/02_multi_optimizer/agent.py",
+    "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+  },
+  "derivation": "Reviewed winner mechanisms independently reimplemented; original winner files are preserved as research baselines. This is not a literal source fork or a measured performance descendant.",
+  "baseline_sources_role": "historical_research_donors",
+  "baseline_sources": [
+    {
+      "version": "06abd4ae-ccb0-7c12-8000-e2827802cc51",
+      "path": "winners/research/raw-leaders/06abd4ae-ccb0-7c12-8000-e2827802cc51/agent.py",
+      "sha256": "0b6acea9898912da9d7a3b71123085ea799dde789c10e779a7bc3dce0fec68ca",
+      "name": "Destroyer"
+    },
+    {
+      "version": "06ab8109-0710-7746-8000-ecd14be745d1",
+      "path": "winners/agents/06ab8109-0710-7746-8000-ecd14be745d1/agent.py",
+      "sha256": "652da085b9bb94eb1d8c875412ca59b9b208c07e44db3d93f598c61952b2a985",
+      "name": "C.RONALDO"
+    }
+  ],
+  "feature_sources": [
+    {
+      "version": "06b04862-d027-72e3-8000-e940138627b3",
+      "name": "child",
+      "path": "winners/research/raw-leaders/06b04862-d027-72e3-8000-e940138627b3/agent.py",
+      "sha256": "b4261eed9381afbdbf7db3f58e88300ebbea701e5bd0e53c9dd1e670c1d5e74c",
+      "review": "winners/notes/child-hidden-needs-ko.md",
+      "adoption": "Independent observed-field question ledger, one-property questions and item fairness. No learned winner coefficients or claim of established hidden-needs superiority."
+    }
+  ],
+  "mechanisms": [
+    "Destroyer: constraint, ranking and evidence stages",
+    "C.RONALDO: retrieval coverage"
+  ],
+  "enhancements": [
+    "Versioned multi_optimizer.constraint_table.v2",
+    "Observed store profiling and per-item evidence",
+    "Hard conditions, objectives and duties remain separate",
+    "Grouped eligibility, item choices, fallback and scoped relations",
+    "Typed source-grounded revisions and nonterminal action outcomes",
+    "Current payable costs, revisions and fresh approval",
+    "Approved non-thinking model roles and bounded recovery"
+  ],
+  "inference_policy": {
+    "provider": "openrouter",
+    "roles": {
+      "LIGHT": "anthropic/claude-haiku-5.5",
+      "SPECIALIST": "anthropic/claude-sonnet-5",
+      "FALLBACK": "openai/gpt-6-luna"
+    },
+    "reasoning_controls": {
+      "anthropic/claude-haiku-5.5": {
+        "enabled": false
+      },
+      "anthropic/claude-sonnet-5": {
+        "enabled": false
+      },
+      "openai/gpt-6-luna": {
+        "effort": "none"
+      }
+    },
+    "model_override": "approved_roles_only"
+  },
+  "preflight": {
+    "bytes": 180792,
+    "sha256": "012e17c8fa5d22ce8f978a4a2e7525d41c40156d316868a804aeb4771bd93044",
+    "safety_limit_bytes": 900000,
+    "headroom_bytes": 719208,
+    "utf8": true,
+    "syntax": true,
+    "single_entry_point": true,
+    "local_static_checks": true,
+    "server_acceptance_guaranteed": false
+  },
+  "practice_evaluated": false,
+  "submitted": false,
+  "implementation": {
+    "id": "multi_optimizer.constraint_table.v2",
+    "kind": "independent",
+    "sources": [
+      {
+        "path": "implementations/multi_optimizer/agent.py",
+        "bytes": 180792,
+        "sha256": "012e17c8fa5d22ce8f978a4a2e7525d41c40156d316868a804aeb4771bd93044"
+      }
+    ]
+  },
+  "inference_configuration": {
+    "pin_environment": "ORO_MINER_MODEL_PIN",
+    "reference_model_environment_ignored": true
+  }
+}

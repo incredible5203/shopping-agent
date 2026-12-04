@@ -1,0 +1,37 @@
+{
+  "witness_commit": "e66d4db3dd354f1db56e6cfc01be130d0de422b5",
+  "scope": "Original manifest bindings verified against their pre-update Git witness; historical manifests are unchanged. Current source paths may legitimately differ after this update.",
+  "checks": [
+    {
+      "manifest": "notes/semantic-recovery-update/manifest.json",
+      "binding_set": "files",
+      "bindings_verified_in_git": 56,
+      "current_paths_changed": [
+        "AGENTS.md",
+        "README.md",
+        "implementations/mixed_adaptive/agent.py",
+        "implementations/multi_optimizer/agent.py",
+        "implementations/single_precision/agent.py",
+        "prepare_miners.py",
+        "tests/test_mixed_semantic_update.py"
+      ]
+    },
+    {
+      "manifest": "notes/wesley-agent-v1-assessment/manifest.json",
+      "binding_set": "original_inputs",
+      "bindings_verified_in_git": 15,
+      "current_paths_changed": [
+        "AGENTS.md",
+        "implementations/mixed_adaptive/agent.py",
+        "implementations/multi_optimizer/agent.py",
+        "implementations/single_precision/agent.py"
+      ]
+    },
+    {
+      "manifest": "notes/wesley-agent-v1-assessment/manifest.json",
+      "binding_set": "new_evidence",
+      "bindings_verified_in_git": 13,
+      "current_paths_changed": []
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 # Mixed adaptive strategy
 
-Current implementation: **`mixed_adaptive.orchestrator.v2`**, a separately versioned broad evidence and procedure orchestrator.
-The standalone submission candidate is [agent.py](agent.py): **371,771
+Current implementation: **`mixed_adaptive.orchestrator.v3`**, a separately versioned broad evidence and procedure orchestrator.
+The standalone submission candidate is [agent.py](agent.py): **382,512
 UTF-8 bytes**, strictly below 900,000. Status: `development_candidate`.
 
 The designated development base remains **`mixed_adaptive.v1`**;
@@ -33,9 +33,21 @@ See the [round-three plan](../../notes/wesley-round3-decisions.md) and
 [implementation and validation record](../../notes/round4-remediation.md)
 for earlier behavioral coverage, measurements and limitations. The
 [semantic and recovery update](../../notes/semantic-recovery-update.md)
-records grouped requirements, scoped revisions, result contracts and current
+records grouped requirements, scoped revisions, result contracts and earlier
 validation. The [branch-count decision](../../notes/miner-branch-counts.md)
-keeps one refinement candidate per family and three active submissions.
+records three families with two current review options in each family.
 Offline checks do not
 establish race performance, multi-hotkey originality clearance or server
 acceptance. No live submission or automatic baseline promotion is implied.
+
+## Two current review candidates
+
+[agent.py](agent.py) retains this repaired architecture.
+[agent_v1.py](agent_v1.py) is the independent alternative, built from
+`implementations/mixed_adaptive/alternate.py`. The filename was explicitly
+selected by the user; it is not the earlier reviewed v1 snapshot. That original
+is preserved under `controls/reviewed_agent_v1/` with Git witnesses.
+The [six-candidate manifest](../six-candidates.json) identifies the six current
+review targets across three families. See the [delivery decision](../../notes/six-agent-delivery.md).
+Build/check both slots with `python3 prepare_six_miners.py` after the active
+source/artifact inputs are committed. Neither slot is automatically registered.

@@ -4,15 +4,16 @@ All miner development lives in this private repository. `../../public/oro` is
 the read-only upstream reference. Winner records and original downloaded code
 remain under [`winners/`](winners/README.md).
 
-The December 3, 2026 investigation prepares **three functional submission
-candidates**. Each directory contains one self-contained `agent.py`, its
-registry, baseline source identities and SHA-256, and enhancement notes:
+The current delivery prepares **six review candidates across three families**.
+Each directory contains a repaired `agent.py` and an independently implemented
+`agent_v1.py`. The [six-candidate decision](notes/six-agent-delivery.md) explains
+the architecture choices, historical filename migration and validation.
 
-| Functional family | Current experimental candidate | Historical research donors |
-| --- | --- | --- |
-| Single-attribute precision | [`miners/01_single_precision/agent.py`](miners/01_single_precision/agent.py) | C.RONALDO, hioro |
-| Multi-attribute optimization | [`miners/02_multi_optimizer/agent.py`](miners/02_multi_optimizer/agent.py) | Destroyer, C.RONALDO |
-| Mixed adaptive | [`miners/03_mixed_adaptive/agent.py`](miners/03_mixed_adaptive/agent.py) | REIGN, Ken |
+| Functional family | Repaired primary | Independent alternative | Historical research donors |
+| --- | --- | --- | --- |
+| Single-attribute precision | [agent.py](miners/01_single_precision/agent.py) | [agent_v1.py](miners/01_single_precision/agent_v1.py) | C.RONALDO, hioro |
+| Multi-attribute optimization | [agent.py](miners/02_multi_optimizer/agent.py) | [agent_v1.py](miners/02_multi_optimizer/agent_v1.py) | Destroyer, C.RONALDO |
+| Mixed adaptive | [agent.py](miners/03_mixed_adaptive/agent.py) | [agent_v1.py](miners/03_mixed_adaptive/agent_v1.py) | REIGN, Ken |
 
 Start with the [Korean implementation and conflict analysis](notes/strategy-families-ko.md),
 [competition classification and functional evidence](winners/notes/competition-strategy-taxonomy-ko.md),
@@ -20,7 +21,8 @@ Start with the [Korean implementation and conflict analysis](notes/strategy-fami
 and [Ken's wins, versions and weaknesses](winners/notes/ken-lineage-ko.md).
 Also read the [child question-module audit](winners/notes/child-hidden-needs-ko.md)
 and [specific requirements, consolidation and candidate counts](notes/competition-requirements-and-variants-ko.md).
-The [registry](miners/registry.json) records current sizes, roles and provenance.
+The [primary registry](miners/registry.json) records three primary family outputs;
+the [six-candidate manifest](miners/six-candidates.json) records all review targets.
 
 For CLI deployment with the `emerald` wallet, follow the
 [registration and submission procedure](notes/cli-registration-and-submission.md).
@@ -69,8 +71,8 @@ and corrects the selection-dependent procedure finding.
 The [pre-branch semantic update](notes/semantic-recovery-update.md) records the
 subsequent scoped logic, requirement changes, nonterminal outcomes and recovery
 implementation. The [branch-count decision](notes/miner-branch-counts.md)
-reserves one refinement candidate per family after the joint checkpoint;
-the active family count remains three.
+now records two review candidates per family, for six files across three
+families. The earlier branch inventory remains historical context.
 
 Single runs an incremental verification state machine from
 [`implementations/single_precision/`](implementations/single_precision/README.md).
@@ -112,6 +114,12 @@ python3 winners/verify_archive.py
 python3 winners/research/validate_strategy_research.py
 python3 verify_strategy_delivery.py
 ```
+
+For all six current files, follow the committed-input workflow in the
+[delivery decision](notes/six-agent-delivery.md), then run
+`python3 prepare_six_miners.py --check`. Set `ORO_PARITY_ARTIFACTS=1` when
+running the two candidate-parity suites to execute the generated filenames
+instead of their implementation sources.
 
 `prepare_miners.py` rebuilds all three active families by default;
 `--families single_precision`, `--families multi_optimizer` or

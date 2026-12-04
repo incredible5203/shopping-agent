@@ -321,3 +321,56 @@ contracts. They include the unchanged historical probe's tool description and
 wrapper shape with exactly one rejected order followed by B and fresh approval;
 the original research script/results remain unchanged. Live LLM parsing,
 unseen contracts, live scores and provider acceptance are not measured here.
+
+## Current review remediation and second independent candidate
+
+The current primary source identifies itself as
+`single_precision.verification_fsm.v3`. The unchanged historical reviewed
+`agent_v1.py` is evidence, not the implementation input to overwrite. The final
+packaging workflow preserves those historical bytes before mapping the repaired
+primary and independent alternative to the requested `agent.py` / `agent_v1.py`
+review filenames. `alternate.py` implements
+`single_precision.obligation_graph.v1`; see `ALTERNATE.md` for its different journal,
+dependency-graph scheduling and verification design.
+
+The primary now derives spans from unique verbatim quotes, publishes accepted
+clause targets, repairs typed-null extraction fields from their source, and emits
+an episode outcome on failed compilation. It does not convert an unknown
+constraint/objective into an empty one. Uncovered comparison/logical/arithmetic
+operators still block; only harmless separator punctuation can be omitted.
+
+Actual no-order error/refusal contracts take precedence over a tentative purchase
+uncertainty latch. Generic business errors and `finished:false` do not establish
+no effect. Message-result evidence is deduplicated against the same ordinary
+reply, preserving real nested shopper changes instead of replaying approval as a
+new revision. Ordinary affirmative shopper messaging and incidental cart wording
+are recognized while explicit combined mutation/purchase tools retain their gates.
+
+Schema-grounded single-unit cart/order shapes, including numeric/single wording,
+work without inventing a quantity slot. Unit-only insertion requires known cart
+state and real cart reconciliation; quantity two cannot take that path. Declared
+invariant parent facts retain provenance and variant overrides; parent offers are
+not inherited. References without a SKU resolve only when unambiguous or when the
+actual referenced field agrees across all opened variants; futile reacquisition
+is bounded. A finite exact product/SKU fallback tier can be discharged without
+pretending a color/model search exhausted the store.
+
+Unresolved field-name targets get a uniquely scoped confirmation, retired
+requirements can be explicitly restored, and sourced soft `add` hedges preserve
+their softness. Counterquestions and silence never become no preference.
+Observed-field questioning can use more than two useful questions when actual
+step/message/time/inference reserves permit. Recurring event notices are
+reconciled with fresh records; explicit stale/after-record events still invalidate.
+Affirmative `all matching products/every matching item` guarantees retain their
+actual scope. Essential interpretation/quote/approval/refresh calls receive a
+latency-aware finishing reserve; an empty pinned model route reports a safe
+diagnostic without an indexing error. Short source-scoped recovery wording fits
+small message limits where possible, and display wording retains literal units.
+
+The new desired-behavior/adversarial tests are
+`tests/test_single_v2_remediation.py`; the original single regression files remain
+unchanged. Both candidates run against identical external contract worlds through
+`tests/test_specialist_candidate_parity.py`. Passing these offline checks does not
+measure a live score, discovery rate or future price/stock guarantee. Ambiguous
+identity, missing cost/authority, exhausted question reserves and incomplete global
+inventory remain unresolved rather than weakening a hard condition or objective.
