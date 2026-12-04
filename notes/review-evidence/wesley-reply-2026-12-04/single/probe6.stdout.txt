@@ -1,0 +1,14 @@
+SANDBOX_MODEL=deepseek -> BUY w1 {'anthropic/claude-haiku-5.5': 8, 'anthropic/claude-sonnet-5': 2}
+INFERENCE_PROVIDER='chutes' -> UNFINISHED steps 0 model_calls 0 [{'event': 'episode', 'family': 'single_precision', 'outcome': 'inference_configuration_unresolved', 'reason': 'OpenRouter is the only supported inference provider'}]
+INFERENCE_PROVIDER='OpenRouter' -> BUY w1 steps 7 model_calls 10 [{'event': 'episode', 'family': 'single_precision', 'step': 7, 'stage': 'commit', 'outcome': 'finished', 'calls': 10, 'request_revision': 0}]
+INFERENCE_PROVIDER=' openrouter ' -> BUY w1 steps 7 model_calls 10 [{'event': 'episode', 'family': 'single_precision', 'step': 7, 'stage': 'commit', 'outcome': 'finished', 'calls': 10, 'request_revision': 0}]
+first call -> 503: outcome=BUY w1 models={'anthropic/claude-haiku-5.5': 10, 'openai/gpt-6-luna': 1} indeterminate=1 sonnet_used=False
+first call -> 429: outcome=BUY w1 models={'anthropic/claude-haiku-5.5': 8, 'openai/gpt-6-luna': 1, 'anthropic/claude-sonnet-5': 2} indeterminate=0 sonnet_used=True
+first call -> 502: outcome=BUY w1 models={'anthropic/claude-haiku-5.5': 10, 'openai/gpt-6-luna': 1} indeterminate=1 sonnet_used=False
+first call -> None: outcome=BUY w1 models={'anthropic/claude-haiku-5.5': 8, 'anthropic/claude-sonnet-5': 2} indeterminate=0 sonnet_used=True
+observe after 400: {}
+relation shape: {}
+observe again: {}
+calls: [('anthropic/claude-haiku-5.5', 'single.observe'), ('openai/gpt-6-luna', 'single.observe'), ('anthropic/claude-haiku-5.5', 'single.relation'), ('openai/gpt-6-luna', 'single.observe')]
+incompatible: [('anthropic/claude-haiku-5.5', '4e7b43df')]
+two 400s on observe content #1 -> None ; later different observe content -> None ; calls [('anthropic/claude-haiku-5.5', 'single.observe'), ('openai/gpt-6-luna', 'single.observe')]

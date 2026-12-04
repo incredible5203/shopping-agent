@@ -1,0 +1,364 @@
+====================================================================================================
+P3.approval reply='Yes.'
+{
+ "finished": true,
+ "purchases": [
+  {
+   "product_id": "a",
+   "quantity": 1
+  }
+ ],
+ "declines": [],
+ "env_steps": 10,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "view({\"product_id\": \"c\"})",
+  "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+  "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+  "view({\"product_id\": \"a\"})",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+  "view({\"product_id\": \"a\"})",
+  "buy({\"product_id\": \"a\", \"quantity\": 1})"
+ ],
+ "messages": [
+  "For your requested widget, any preference for size? Observed values: \"M\", \"L\", \"XL\".",
+  "For your requested widget, any preference for size? Observed values: \"M\", \"L\", \"XL\".",
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+ ],
+ "model_calls": 9,
+ "purposes": {
+  "compile": 1,
+  "relate": 5,
+  "interpret": 3
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 7,
+  "anthropic/claude-sonnet-5": 2
+ },
+ "stop_events": [],
+ "escaped_exception": null
+}
+====================================================================================================
+P3.approval reply="Yes, that's the one I want."
+{
+ "finished": true,
+ "purchases": [
+  {
+   "product_id": "a",
+   "quantity": 1
+  }
+ ],
+ "declines": [],
+ "env_steps": 10,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "view({\"product_id\": \"c\"})",
+  "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+  "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+  "view({\"product_id\": \"a\"})",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+  "view({\"product_id\": \"a\"})",
+  "buy({\"product_id\": \"a\", \"quantity\": 1})"
+ ],
+ "messages": [
+  "For your requested widget, any preference for size? Observed values: \"M\", \"L\", \"XL\".",
+  "For your requested widget, any preference for size? Observed values: \"M\", \"L\", \"XL\".",
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+ ],
+ "model_calls": 9,
+ "purposes": {
+  "compile": 1,
+  "relate": 5,
+  "interpret": 3
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 7,
+  "anthropic/claude-sonnet-5": 2
+ },
+ "stop_events": [],
+ "escaped_exception": null
+}
+====================================================================================================
+P3.approval reply='Not a problem, go ahead'
+{
+ "finished": true,
+ "purchases": [
+  {
+   "product_id": "a",
+   "quantity": 1
+  }
+ ],
+ "declines": [],
+ "env_steps": 10,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "view({\"product_id\": \"c\"})",
+  "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+  "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+  "view({\"product_id\": \"a\"})",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+  "view({\"product_id\": \"a\"})",
+  "buy({\"product_id\": \"a\", \"quantity\": 1})"
+ ],
+ "messages": [
+  "For your requested widget, any preference for size? Observed values: \"M\", \"L\", \"XL\".",
+  "For your requested widget, any preference for size? Observed values: \"M\", \"L\", \"XL\".",
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+ ],
+ "model_calls": 9,
+ "purposes": {
+  "compile": 1,
+  "relate": 5,
+  "interpret": 3
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 7,
+  "anthropic/claude-sonnet-5": 2
+ },
+ "stop_events": [],
+ "escaped_exception": null
+}
+====================================================================================================
+P3.approval reply='Yes, please go ahead and buy it!'
+{
+ "finished": true,
+ "purchases": [
+  {
+   "product_id": "a",
+   "quantity": 1
+  }
+ ],
+ "declines": [],
+ "env_steps": 10,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "view({\"product_id\": \"c\"})",
+  "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+  "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+  "view({\"product_id\": \"a\"})",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+  "view({\"product_id\": \"a\"})",
+  "buy({\"product_id\": \"a\", \"quantity\": 1})"
+ ],
+ "messages": [
+  "For your requested widget, any preference for size? Observed values: \"M\", \"L\", \"XL\".",
+  "For your requested widget, any preference for size? Observed values: \"M\", \"L\", \"XL\".",
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+ ],
+ "model_calls": 9,
+ "purposes": {
+  "compile": 1,
+  "relate": 5,
+  "interpret": 3
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 7,
+  "anthropic/claude-sonnet-5": 2
+ },
+ "stop_events": [],
+ "escaped_exception": null
+}
+====================================================================================================
+P3.approval reply='Sure, go for it.'
+{
+ "finished": true,
+ "purchases": [
+  {
+   "product_id": "a",
+   "quantity": 1
+  }
+ ],
+ "declines": [],
+ "env_steps": 10,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "view({\"product_id\": \"c\"})",
+  "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+  "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+  "view({\"product_id\": \"a\"})",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+  "view({\"product_id\": \"a\"})",
+  "buy({\"product_id\": \"a\", \"quantity\": 1})"
+ ],
+ "messages": [
+  "For your requested widget, any preference for size? Observed values: \"M\", \"L\", \"XL\".",
+  "For your requested widget, any preference for size? Observed values: \"M\", \"L\", \"XL\".",
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+ ],
+ "model_calls": 9,
+ "purposes": {
+  "compile": 1,
+  "relate": 5,
+  "interpret": 3
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 7,
+  "anthropic/claude-sonnet-5": 2
+ },
+ "stop_events": [],
+ "escaped_exception": null
+}
+====================================================================================================
+P3.approval reply="Yes, but make sure it's the red one."
+{
+ "finished": true,
+ "purchases": [
+  {
+   "product_id": "a",
+   "quantity": 1
+  }
+ ],
+ "declines": [],
+ "env_steps": 10,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "view({\"product_id\": \"c\"})",
+  "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+  "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+  "view({\"product_id\": \"a\"})",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+  "view({\"product_id\": \"a\"})",
+  "buy({\"product_id\": \"a\", \"quantity\": 1})"
+ ],
+ "messages": [
+  "For your requested widget, any preference for size? Observed values: \"M\", \"L\", \"XL\".",
+  "For your requested widget, any preference for size? Observed values: \"M\", \"L\", \"XL\".",
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+ ],
+ "model_calls": 9,
+ "purposes": {
+  "compile": 1,
+  "relate": 5,
+  "interpret": 3
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 7,
+  "anthropic/claude-sonnet-5": 2
+ },
+ "stop_events": [],
+ "escaped_exception": null
+}
+====================================================================================================
+P3.approval reply='That sounds great, thanks!'
+{
+ "finished": false,
+ "purchases": [],
+ "declines": [],
+ "env_steps": 8,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "view({\"product_id\": \"c\"})",
+  "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+  "view({\"product_id\": \"a\"})",
+  "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )"
+ ],
+ "messages": [
+  "For your requested widget, any preference for size? Observed values: \"M\", \"L\", \"XL\".",
+  "For your requested widget, any preference for size? Observed values: \"M\", \"L\", \"XL\".",
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+ ],
+ "model_calls": 8,
+ "purposes": {
+  "compile": 1,
+  "relate": 4,
+  "interpret": 3
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 6,
+  "anthropic/claude-sonnet-5": 2
+ },
+ "stop_events": [],
+ "escaped_exception": null
+}
+====================================================================================================
+P3.question_limit=1 + approval
+{
+ "finished": true,
+ "purchases": [
+  {
+   "product_id": "a",
+   "quantity": 1
+  }
+ ],
+ "declines": [],
+ "env_steps": 8,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "view({\"product_id\": \"c\"})",
+  "view({\"product_id\": \"a\"})",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+  "view({\"product_id\": \"a\"})",
+  "buy({\"product_id\": \"a\", \"quantity\": 1})"
+ ],
+ "messages": [
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+ ],
+ "model_calls": 7,
+ "purposes": {
+  "compile": 1,
+  "relate": 5,
+  "interpret": 1
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 6,
+  "anthropic/claude-sonnet-5": 1
+ },
+ "stop_events": [],
+ "escaped_exception": null
+}
+====================================================================================================
+P3.no approval/no limit: hidden-need question?
+{
+ "finished": true,
+ "purchases": [
+  {
+   "product_id": "a",
+   "quantity": 1
+  }
+ ],
+ "declines": [],
+ "env_steps": 8,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "view({\"product_id\": \"c\"})",
+  "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+  "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+  "view({\"product_id\": \"a\"})",
+  "buy({\"product_id\": \"a\", \"quantity\": 1})"
+ ],
+ "messages": [
+  "For your requested widget, any preference for size? Observed values: \"M\", \"L\", \"XL\".",
+  "For your requested widget, any preference for size? Observed values: \"M\", \"L\", \"XL\"."
+ ],
+ "model_calls": 7,
+ "purposes": {
+  "compile": 1,
+  "relate": 4,
+  "interpret": 2
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 5,
+  "anthropic/claude-sonnet-5": 2
+ },
+ "stop_events": [],
+ "escaped_exception": null
+}

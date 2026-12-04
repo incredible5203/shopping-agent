@@ -1,0 +1,198 @@
+====================================================================================================
+P2.a) worse rivals b=30,c=40 unknown membership
+{
+ "finished": true,
+ "purchases": [
+  {
+   "product_id": "a",
+   "quantity": 1
+  }
+ ],
+ "declines": [],
+ "env_steps": 6,
+ "actions": [
+  "search({\"query\": \"\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "view({\"product_id\": \"c\"})",
+  "view({\"product_id\": \"a\"})",
+  "buy({\"product_id\": \"a\", \"quantity\": 1})"
+ ],
+ "messages": [],
+ "model_calls": 5,
+ "purposes": {
+  "compile": 1,
+  "relate": 4
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 5
+ },
+ "stop_events": [],
+ "escaped_exception": null
+}
+====================================================================================================
+P2.b) better rival b=10 unknown membership
+{
+ "finished": true,
+ "purchases": [
+  {
+   "product_id": "b",
+   "quantity": 1
+  }
+ ],
+ "declines": [],
+ "env_steps": 6,
+ "actions": [
+  "search({\"query\": \"\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "message({\"content\": \"Is Gizmo B (b) the requested widget?\"})",
+  "view({\"product_id\": \"b\"})",
+  "buy({\"product_id\": \"b\", \"quantity\": 1})"
+ ],
+ "messages": [
+  "Is Gizmo B (b) the requested widget?"
+ ],
+ "model_calls": 4,
+ "purposes": {
+  "compile": 1,
+  "relate": 3
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 4
+ },
+ "stop_events": [],
+ "escaped_exception": null
+}
+====================================================================================================
+P2.c) exact tie b=20 unknown membership
+{
+ "finished": true,
+ "purchases": [
+  {
+   "product_id": "a",
+   "quantity": 1
+  }
+ ],
+ "declines": [],
+ "env_steps": 5,
+ "actions": [
+  "search({\"query\": \"\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "view({\"product_id\": \"a\"})",
+  "buy({\"product_id\": \"a\", \"quantity\": 1})"
+ ],
+ "messages": [],
+ "model_calls": 4,
+ "purposes": {
+  "compile": 1,
+  "relate": 3
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 4
+ },
+ "stop_events": [],
+ "escaped_exception": null
+}
+====================================================================================================
+P2.e) unknown-price rival
+{
+ "finished": false,
+ "purchases": [],
+ "declines": [],
+ "env_steps": 4,
+ "actions": [
+  "search({\"query\": \"\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "message({\"content\": \"Is Gizmo B (b) the requested widget?\"})"
+ ],
+ "messages": [
+  "Is Gizmo B (b) the requested widget?"
+ ],
+ "model_calls": 3,
+ "purposes": {
+  "compile": 1,
+  "relate": 2
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 3
+ },
+ "stop_events": [
+  {
+   "event": "blocked",
+   "family": "multi_optimizer",
+   "implementation": "multi_optimizer.constraint_table.v2",
+   "reason": "potentially competitive unknown basket"
+  }
+ ],
+ "escaped_exception": null
+}
+====================================================================================================
+P2.d) tie on price, better rating tie-breaker, unknown membership
+{
+ "finished": true,
+ "purchases": [
+  {
+   "product_id": "b",
+   "quantity": 1
+  }
+ ],
+ "declines": [],
+ "env_steps": 6,
+ "actions": [
+  "search({\"query\": \"\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "message({\"content\": \"Is Gizmo B (b) the requested widget?\"})",
+  "view({\"product_id\": \"b\"})",
+  "buy({\"product_id\": \"b\", \"quantity\": 1})"
+ ],
+ "messages": [
+  "Is Gizmo B (b) the requested widget?"
+ ],
+ "model_calls": 4,
+ "purposes": {
+  "compile": 1,
+  "relate": 3
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 4
+ },
+ "stop_events": [],
+ "escaped_exception": null
+}
+====================================================================================================
+P2.f) @payable_total objective: a 20+40 ship vs b 30+0
+{
+ "finished": true,
+ "purchases": [
+  {
+   "product_id": "b",
+   "quantity": 1
+  }
+ ],
+ "declines": [],
+ "env_steps": 7,
+ "actions": [
+  "search({\"query\": \"\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "quote({\"lines\": [{\"id\": \"a\", \"quantity\": 1}]})",
+  "quote({\"lines\": [{\"id\": \"b\", \"quantity\": 1}]})",
+  "view({\"product_id\": \"b\"})",
+  "buy({\"product_id\": \"b\", \"quantity\": 1})"
+ ],
+ "messages": [],
+ "model_calls": 4,
+ "purposes": {
+  "compile": 1,
+  "relate": 3
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 4
+ },
+ "stop_events": [],
+ "escaped_exception": null
+}

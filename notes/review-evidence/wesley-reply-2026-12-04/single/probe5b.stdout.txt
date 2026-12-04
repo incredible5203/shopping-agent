@@ -1,0 +1,10 @@
+title_len= 10 approval=False -> BUY 06ada360-cfaa-71e4-8000-5597b72a21e4 msg_lengths=[89, 89] blocked=[] seq=['search(red widget)', 'view_item(06ada360-cfaa-71e4-8000-5597b72a21e4)', 'ask_shopper', 'view_item(06ada360-cfaa-71e4-8000-5597b72a21e4)', 'ask_shopper', 'order(06ada360-cfaa-71e4-8000-5597b72a21e4)']
+title_len= 10 approval=True  -> BUY 06ada360-cfaa-71e4-8000-5597b72a21e4 msg_lengths=[111] blocked=[] seq=['search(red widget)', 'view_item(06ada360-cfaa-71e4-8000-5597b72a21e4)', 'view_item(06ada360-cfaa-71e4-8000-5597b72a21e4)', 'ask_shopper', 'order(06ada360-cfaa-71e4-8000-5597b72a21e4)']
+title_len=137 approval=False -> UNFINISHED msg_lengths=[] blocked=['essential_question_does_not_fit_supplied_schema'] seq=['search(red widget)', 'view_item(06ada360-cfaa-71e4-8000-5597b72a21e4)']
+title_len=137 approval=True  -> UNFINISHED msg_lengths=[] blocked=[] seq=['search(red widget)', 'view_item(06ada360-cfaa-71e4-8000-5597b72a21e4)', 'view_item(06ada360-cfaa-71e4-8000-5597b72a21e4)']
+joint approval wording length: 238
+membership wording length: 216
+stock_key=stock     limit=None -> BUY 06ada3 questions=2 seq=['search(red widget)', 'view_item(06ada360-cfaa-71e4-8000-5597b72a21e4)', 'ask_shopper', 'view_item(06ada360-cfaa-71e4-8000-5597b72a21e4)', 'ask_shopper', 'order(06ada360-cfaa-71e4-8000-5597b72a21e4)']
+stock_key=stock     limit=1    -> UNFINISHED questions=1 seq=['search(red widget)', 'view_item(06ada360-cfaa-71e4-8000-5597b72a21e4)', 'ask_shopper', 'view_item(06ada360-cfaa-71e4-8000-5597b72a21e4)']
+stock_key=in_stock  limit=None -> BUY 06ada3 questions=1 seq=['search(red widget)', 'view_item(06ada360-cfaa-71e4-8000-5597b72a21e4)', 'ask_shopper', 'view_item(06ada360-cfaa-71e4-8000-5597b72a21e4)', 'order(06ada360-cfaa-71e4-8000-5597b72a21e4)']
+stock_key=in_stock  limit=1    -> BUY 06ada3 questions=1 seq=['search(red widget)', 'view_item(06ada360-cfaa-71e4-8000-5597b72a21e4)', 'ask_shopper', 'view_item(06ada360-cfaa-71e4-8000-5597b72a21e4)', 'order(06ada360-cfaa-71e4-8000-5597b72a21e4)']

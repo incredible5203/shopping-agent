@@ -1,0 +1,855 @@
+{
+  "python": "3.12.15 (main, Oct 10 2026, 12:30:33) [GCC 13.3.0]",
+  "replayed_script_count": 18,
+  "additional_seed_replays": 5,
+  "normalization": [
+    "Only JSON elapsed_seconds numeric values replaced with <TIMING>",
+    "Only object-repr addresses after ' at ' and immediately before '>' replaced with <ADDRESS>; arbitrary hexadecimal literals retained"
+  ],
+  "comparison_order": "Child tee preserves separate raw stdout and nonempty stderr. comparison_stream_order exactly reconstructs the captured combined process output; all stream concatenations asserted, no heuristic reordering.",
+  "audit": [
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/harness.py",
+      "sha256": "e53fb707e198bc64a7b5d73394249330daa2b6d4da58aa4bef778f82aa1492a7",
+      "imports": [
+        "__future__",
+        "collections",
+        "copy",
+        "importlib.util",
+        "json",
+        "os",
+        "pathlib",
+        "re",
+        "sys",
+        "types"
+      ],
+      "flagged_calls": []
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe1_plain_purchase.py",
+      "sha256": "16bd6ddc69179ee013a4cbc5cdd31782c2d36e827429b663624bc3cd832fb35a",
+      "imports": [
+        "harness"
+      ],
+      "flagged_calls": []
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe1b_record_shapes.py",
+      "sha256": "1625604f33ea62a36da33e060ee90ae062e4b8b112b0a69d146d431054fb1a17",
+      "imports": [
+        "harness"
+      ],
+      "flagged_calls": []
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe2_budget_revision.py",
+      "sha256": "e5d09adf917bad79eb97d6d673d0174424dc36ae8b77bdf80c2732c12b1f60fa",
+      "imports": [
+        "harness"
+      ],
+      "flagged_calls": []
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe3_value_revision.py",
+      "sha256": "c9b1faa3a9f093da20289a85863fede77e370f8e5e9b7d1515a204999f3a9e88",
+      "imports": [
+        "harness",
+        "re"
+      ],
+      "flagged_calls": []
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe4_decline_cheapest.py",
+      "sha256": "816f93fc1bcb56d9fa9fb9986adb94fca427d8eea8340f0cc1e15d0d0ca9b0dd",
+      "imports": [
+        "harness"
+      ],
+      "flagged_calls": []
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe4b_decline_budget_gap.py",
+      "sha256": "135b0798cf094ee23350c77b873c5a7f8608944e0011253fabf859d6d5e6d423",
+      "imports": [
+        "harness",
+        "probe4_decline_cheapest"
+      ],
+      "flagged_calls": []
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe5_message_length.py",
+      "sha256": "3df51bc900f7aef92f73ceea05436a0c59a57dcb01a4461425b19648113bdd35",
+      "imports": [
+        "harness"
+      ],
+      "flagged_calls": []
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe5b_revision_churn.py",
+      "sha256": "0beec0c4574ee46275acf0cc7539758d95114c6c31b49d983d2a67df590be0e4",
+      "imports": [
+        "harness",
+        "probe5_message_length"
+      ],
+      "flagged_calls": []
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe6_routing.py",
+      "sha256": "0e356d061b6fb1fc47b9188597769f02286663863241b446dd000d8b6035835d",
+      "imports": [
+        "harness",
+        "os",
+        "types"
+      ],
+      "flagged_calls": []
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe7_hidden_needs.py",
+      "sha256": "d73ec1ed33d1bdc68716d3b0e3398dc83f954d5a8efc96aa2b96c9c5fc9829e6",
+      "imports": [
+        "harness",
+        "re"
+      ],
+      "flagged_calls": []
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe8_robustness.py",
+      "sha256": "f890116b751f43049b39945ed800fcaf74e21b44dc91b32d1ad81a93bd965b9f",
+      "imports": [
+        "harness",
+        "itertools",
+        "types"
+      ],
+      "flagged_calls": []
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe8d_overflow.py",
+      "sha256": "198a3739eca7c672ba3d6de301f3fbc4f77115eb41233a3135abf7b03ab5e786",
+      "imports": [
+        "harness"
+      ],
+      "flagged_calls": []
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe9_approval_identity.py",
+      "sha256": "c56beceee8f7e994f3e583eba22a0f2b75781aafb15eeb1689841794678a1512",
+      "imports": [
+        "harness",
+        "re"
+      ],
+      "flagged_calls": []
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe10_verbose_approval.py",
+      "sha256": "2ed49ba0c75baf1a785e728c72b06069230cd1b2e8b26c8d5f62d71a40a1296b",
+      "imports": [
+        "harness"
+      ],
+      "flagged_calls": []
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe11_tool_shapes.py",
+      "sha256": "7816d4fe7cc312897ebb8da40500934448155a6987e7c0fbe957407039a4a75e",
+      "imports": [
+        "copy",
+        "harness"
+      ],
+      "flagged_calls": []
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe12_cart_checkout.py",
+      "sha256": "4f21bca6d30eb997cd48cd5f2f4daf2c9dacb4726514c9ebe8aa8e44767a6e73",
+      "imports": [
+        "copy",
+        "harness"
+      ],
+      "flagged_calls": []
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe13_pending_latch.py",
+      "sha256": "72ffb7e112c87995def4185339ffb20fe594c465eca883f8a583bd73631aed5c",
+      "imports": [
+        "harness"
+      ],
+      "flagged_calls": []
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe14_opening_ids.py",
+      "sha256": "648ba1e2a55d27d2bfcac64659411ade35576c9b16e3872bf575cffba9e67382",
+      "imports": [
+        "harness"
+      ],
+      "flagged_calls": []
+    }
+  ],
+  "inputs_unchanged": true,
+  "input_sha256": {
+    "implementations/single_precision/agent.py": "d4c6b2e66f922a80a68a66a89c6039067e6c19d868ad89083d1c203ed528e4be",
+    "miners/01_single_precision/agent.py": "d4c6b2e66f922a80a68a66a89c6039067e6c19d868ad89083d1c203ed528e4be",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe1b.out": "9eb54db137b344e791239365a4782fc011a82b91cb9bdb724c22ceb642046c01",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe12_cart_checkout.py": "4f21bca6d30eb997cd48cd5f2f4daf2c9dacb4726514c9ebe8aa8e44767a6e73",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe8_robustness.py": "f890116b751f43049b39945ed800fcaf74e21b44dc91b32d1ad81a93bd965b9f",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe4.out": "7ac2e9261d8154b4300cc335d616d7f10d60ea08f35b447af0226c6a294875a2",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe11_tool_shapes.py": "7816d4fe7cc312897ebb8da40500934448155a6987e7c0fbe957407039a4a75e",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe4b.out": "7a81b390268984eaa3786f165d4010afbb45c0ba29251ab603cb110903229f33",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe8d.out": "8347e181dd4c77b3f1ccf7bf718dcf3b010cd2158ecd0446d32ad315643296dd",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe7_seeds.out": "fd7d3373407694a220c84b5192cd75c2624cab09778655eb92c3957a626c462d",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe14.out": "34ce1bf22bf5b342e325ab8c479b4383a802f5e6a41d59254a96dbf5b40197a9",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe5b_revision_churn.py": "0beec0c4574ee46275acf0cc7539758d95114c6c31b49d983d2a67df590be0e4",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe2_budget_revision.py": "e5d09adf917bad79eb97d6d673d0174424dc36ae8b77bdf80c2732c12b1f60fa",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe13_pending_latch.py": "72ffb7e112c87995def4185339ffb20fe594c465eca883f8a583bd73631aed5c",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe9_approval_identity.py": "c56beceee8f7e994f3e583eba22a0f2b75781aafb15eeb1689841794678a1512",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe5_message_length.py": "3df51bc900f7aef92f73ceea05436a0c59a57dcb01a4461425b19648113bdd35",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe10.out": "ab55e5b24ec51ebfaa25af11d4fc50c01b3030521f763bc0730f8d9e28b8e6f4",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe14_opening_ids.py": "648ba1e2a55d27d2bfcac64659411ade35576c9b16e3872bf575cffba9e67382",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe8.out": "0c08d62f8c04c99a0dd678ae9eed106c0128cc567a76e1598e125632260839f1",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe9.out": "89035181d1a8d1e3c08d20bcc511312d29fa8b5c399659664cd21cac65273131",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe1b_record_shapes.py": "1625604f33ea62a36da33e060ee90ae062e4b8b112b0a69d146d431054fb1a17",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe12.out": "37725562be8770a894b9683065564f67d2bb9f33e77560b62bce3b07bb95883c",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe8d_overflow.py": "198a3739eca7c672ba3d6de301f3fbc4f77115eb41233a3135abf7b03ab5e786",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe5.out": "7706ceef21389748d0ef4961e318b7312e0733936f25e89c781e4aaf242fda6d",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe1_plain_purchase.py": "16bd6ddc69179ee013a4cbc5cdd31782c2d36e827429b663624bc3cd832fb35a",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe2.out": "af6324c35affb87f654aa7c7a72bcf34930f00adb640b635c3134011161b62b0",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe4_decline_cheapest.py": "816f93fc1bcb56d9fa9fb9986adb94fca427d8eea8340f0cc1e15d0d0ca9b0dd",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe4b_decline_budget_gap.py": "135b0798cf094ee23350c77b873c5a7f8608944e0011253fabf859d6d5e6d423",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/harness.py": "e53fb707e198bc64a7b5d73394249330daa2b6d4da58aa4bef778f82aa1492a7",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe6.out": "0c7931e366b21587e0d3afa1f5043e4f78728c45804ce8915c4d9429cd3a90fd",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe7_hidden_needs.py": "d73ec1ed33d1bdc68716d3b0e3398dc83f954d5a8efc96aa2b96c9c5fc9829e6",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe7.out": "5c9b9378834df3a485d3b8c20d4e8230dd6d523e11db94a71b1464985ab0a680",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe3.out": "0c966f05a0a40989f79aa55a86cc8815cfb73ed0ecd45495cd48499814b22952",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe6_routing.py": "0e356d061b6fb1fc47b9188597769f02286663863241b446dd000d8b6035835d",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe1.out": "1064030ff132ee2b2373a9d8181fbdd44c7e57608840e36be70a02309836f561",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe13.out": "d2914d379ac6bc31e64c4b55801e7bb7c91ce951df65d2b0ffc1bc208c2b2da1",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe5b.out": "e092997ddf45d96cfc9de2f74d285eaf592395250e82787db4097f317655f07b",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe10_verbose_approval.py": "2ed49ba0c75baf1a785e728c72b06069230cd1b2e8b26c8d5f62d71a40a1296b",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe11.out": "79039d541dd862759e48aaeef4e5842aa504dfe92c7872432f8b2bb2018a6df2",
+    "notes/review-evidence/wesley-probes/round4-1211214/single/probe3_value_revision.py": "c9b1faa3a9f093da20289a85863fede77e370f8e5e9b7d1515a204999f3a9e88",
+    "notes/wesley-round4-reply.md": "41c1f143cc9e7a0fe4254583e3b6b83a781c39bd0369f86ec721ce4437799cfb",
+    "notes/review-evidence/wesley-probes/README.md": "6bd0a983104ca862f72771c9e19ff5a1304420ab5d1b225ad64fbac867e69de4",
+    "notes/review-evidence/wesley-round4-2026-12-03/manifest.json": "2b273ed2327e31caa681de9cb05e2041222b82082fea986eca7c2d13f9085a12",
+    "notes/review-evidence/wesley-round4-2026-12-03/stockout-probes.py": "d8d3727372084c3eb6c03263a765465ce1280bb6096398feb6983fec5fa20fc4",
+    "notes/review-evidence/wesley-round4-2026-12-03/single-probes.py": "10836488f10c09bea63e511792cb66046b17303a53e92436afd2849acbe6d64a",
+    "notes/review-evidence/wesley-round4-2026-12-03/mixed-probes.py": "7e775ecbb264281b86324c2c52dbbe82f8c10d6a7cfbdd93a92b19e142a271cf",
+    "notes/review-evidence/wesley-round4-2026-12-03/mixed-decisions.json": "08392f7dab76729fe4e5eba20457be31e60e80b9b7da368ccf15dc4d4aa743d9",
+    "notes/review-evidence/wesley-round4-2026-12-03/single-results.json": "e67bbe210a63d5572966160029f1b3cb3cc6a3725d647bcff23c9484920b7313",
+    "notes/review-evidence/wesley-round4-2026-12-03/stockout-results.json": "a67aa0dcd1a7208bd3c14ccd0b3d88196e3db3d2c748d4436b953d03514ca2f7",
+    "notes/review-evidence/wesley-round4-2026-12-03/multi-probes.py": "e42f83c7448483a29f02b77ed33f6f92b03ba3874dd17f5b255b4a52a9fdf9d4",
+    "notes/review-evidence/wesley-round4-2026-12-03/multi-assessment.md": "a522b7e7c97c3ec9b04f208b596b6d014803e38c110565507427aa0281a1adc2",
+    "notes/review-evidence/wesley-round4-2026-12-03/multi-results.json": "75d92de8d59efc6a2f243390cabbbf990be2d40df245f9031071eec3cd4e64f9",
+    "notes/review-evidence/wesley-round4-2026-12-03/single-assessment.md": "eb70f677c1d6fb8534b8236ae1f01c5f9db91f37dee765580556b6a8032795e4",
+    "notes/review-evidence/wesley-round4-2026-12-03/baseline-suite.json": "c7503572f6183d0651f4d9490275ad2ff1fcb7cf337701e1906e84fa2ebdc3a0",
+    "notes/review-evidence/wesley-round4-2026-12-03/baseline-suite.xml": "17764f7b7e6b63648714e92ef198297bcb9a5b77109646bde42cf4e00ce344fc",
+    "notes/review-evidence/wesley-round4-2026-12-03/mixed-results.json": "2f70f34a336378d80fe848442808b3ada2e889413b47d43c9f59df95c1b5cca9"
+  },
+  "counts": {
+    "exact_after_narrow_timing_address_normalization": 15,
+    "exact_after_identified_imported_sibling_prefix": 2,
+    "hash_seed_variation_reproduced_all_saved_seed_cases": 1
+  },
+  "replays": [
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/single/probe1_plain_purchase.py",
+      "seed": 0,
+      "exit_code": 0,
+      "raw_stdout": "probe1.stdout.txt",
+      "raw_stderr": null,
+      "comparison_stream_order": [
+        "stdout"
+      ],
+      "guard": {
+        "network_attempts": [],
+        "winner_exec_attempts": [],
+        "write_attempts_outside_evidence": [],
+        "subprocess_attempts": []
+      },
+      "raw_comparison_sha256": "1064030ff132ee2b2373a9d8181fbdd44c7e57608840e36be70a02309836f561",
+      "normalized_sha256": "1064030ff132ee2b2373a9d8181fbdd44c7e57608840e36be70a02309836f561",
+      "saved_output": "notes/review-evidence/wesley-probes/round4-1211214/single/probe1.out",
+      "saved_sha256": "1064030ff132ee2b2373a9d8181fbdd44c7e57608840e36be70a02309836f561",
+      "normalized_full_match": true,
+      "normalized_saved_lines": 278,
+      "replay_lines": 278,
+      "classification": "exact_after_narrow_timing_address_normalization"
+    },
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/single/probe1b_record_shapes.py",
+      "seed": 0,
+      "exit_code": 0,
+      "raw_stdout": "probe1b.stdout.txt",
+      "raw_stderr": null,
+      "comparison_stream_order": [
+        "stdout"
+      ],
+      "guard": {
+        "network_attempts": [],
+        "winner_exec_attempts": [],
+        "write_attempts_outside_evidence": [],
+        "subprocess_attempts": []
+      },
+      "raw_comparison_sha256": "9eb54db137b344e791239365a4782fc011a82b91cb9bdb724c22ceb642046c01",
+      "normalized_sha256": "9eb54db137b344e791239365a4782fc011a82b91cb9bdb724c22ceb642046c01",
+      "saved_output": "notes/review-evidence/wesley-probes/round4-1211214/single/probe1b.out",
+      "saved_sha256": "9eb54db137b344e791239365a4782fc011a82b91cb9bdb724c22ceb642046c01",
+      "normalized_full_match": true,
+      "normalized_saved_lines": 8,
+      "replay_lines": 8,
+      "classification": "exact_after_narrow_timing_address_normalization"
+    },
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/single/probe2_budget_revision.py",
+      "seed": 0,
+      "exit_code": 0,
+      "raw_stdout": "probe2.stdout.txt",
+      "raw_stderr": null,
+      "comparison_stream_order": [
+        "stdout"
+      ],
+      "guard": {
+        "network_attempts": [],
+        "winner_exec_attempts": [],
+        "write_attempts_outside_evidence": [],
+        "subprocess_attempts": []
+      },
+      "raw_comparison_sha256": "af6324c35affb87f654aa7c7a72bcf34930f00adb640b635c3134011161b62b0",
+      "normalized_sha256": "af6324c35affb87f654aa7c7a72bcf34930f00adb640b635c3134011161b62b0",
+      "saved_output": "notes/review-evidence/wesley-probes/round4-1211214/single/probe2.out",
+      "saved_sha256": "af6324c35affb87f654aa7c7a72bcf34930f00adb640b635c3134011161b62b0",
+      "normalized_full_match": true,
+      "normalized_saved_lines": 206,
+      "replay_lines": 206,
+      "classification": "exact_after_narrow_timing_address_normalization"
+    },
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/single/probe3_value_revision.py",
+      "seed": 0,
+      "exit_code": 0,
+      "raw_stdout": "probe3.stdout.txt",
+      "raw_stderr": null,
+      "comparison_stream_order": [
+        "stdout"
+      ],
+      "guard": {
+        "network_attempts": [],
+        "winner_exec_attempts": [],
+        "write_attempts_outside_evidence": [],
+        "subprocess_attempts": []
+      },
+      "raw_comparison_sha256": "0c966f05a0a40989f79aa55a86cc8815cfb73ed0ecd45495cd48499814b22952",
+      "normalized_sha256": "0c966f05a0a40989f79aa55a86cc8815cfb73ed0ecd45495cd48499814b22952",
+      "saved_output": "notes/review-evidence/wesley-probes/round4-1211214/single/probe3.out",
+      "saved_sha256": "0c966f05a0a40989f79aa55a86cc8815cfb73ed0ecd45495cd48499814b22952",
+      "normalized_full_match": true,
+      "normalized_saved_lines": 83,
+      "replay_lines": 83,
+      "classification": "exact_after_narrow_timing_address_normalization"
+    },
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/single/probe4_decline_cheapest.py",
+      "seed": 0,
+      "exit_code": 0,
+      "raw_stdout": "probe4.stdout.txt",
+      "raw_stderr": null,
+      "comparison_stream_order": [
+        "stdout"
+      ],
+      "guard": {
+        "network_attempts": [],
+        "winner_exec_attempts": [],
+        "write_attempts_outside_evidence": [],
+        "subprocess_attempts": []
+      },
+      "raw_comparison_sha256": "7ac2e9261d8154b4300cc335d616d7f10d60ea08f35b447af0226c6a294875a2",
+      "normalized_sha256": "7ac2e9261d8154b4300cc335d616d7f10d60ea08f35b447af0226c6a294875a2",
+      "saved_output": "notes/review-evidence/wesley-probes/round4-1211214/single/probe4.out",
+      "saved_sha256": "7ac2e9261d8154b4300cc335d616d7f10d60ea08f35b447af0226c6a294875a2",
+      "normalized_full_match": true,
+      "normalized_saved_lines": 12,
+      "replay_lines": 12,
+      "classification": "exact_after_narrow_timing_address_normalization"
+    },
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/single/probe4b_decline_budget_gap.py",
+      "seed": 0,
+      "exit_code": 0,
+      "raw_stdout": "probe4b.stdout.txt",
+      "raw_stderr": null,
+      "comparison_stream_order": [
+        "stdout"
+      ],
+      "guard": {
+        "network_attempts": [],
+        "winner_exec_attempts": [],
+        "write_attempts_outside_evidence": [],
+        "subprocess_attempts": []
+      },
+      "raw_comparison_sha256": "b68bc7ff32513fb450fbf252a1646d1176f13e7d6c18384634364fb7f3318635",
+      "normalized_sha256": "b68bc7ff32513fb450fbf252a1646d1176f13e7d6c18384634364fb7f3318635",
+      "saved_output": "notes/review-evidence/wesley-probes/round4-1211214/single/probe4b.out",
+      "saved_sha256": "7a81b390268984eaa3786f165d4010afbb45c0ba29251ab603cb110903229f33",
+      "normalized_full_match": false,
+      "normalized_saved_lines": 2,
+      "replay_lines": 14,
+      "sibling_prefix": {
+        "sibling": "probe4",
+        "matches_sibling_replay_exactly": true,
+        "prefix_lines": 12,
+        "remaining_matches_saved": true
+      },
+      "classification": "exact_after_identified_imported_sibling_prefix",
+      "normalized_diff": "probe4b.normalized.diff"
+    },
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/single/probe5_message_length.py",
+      "seed": 0,
+      "exit_code": 0,
+      "raw_stdout": "probe5.stdout.txt",
+      "raw_stderr": null,
+      "comparison_stream_order": [
+        "stdout"
+      ],
+      "guard": {
+        "network_attempts": [],
+        "winner_exec_attempts": [],
+        "write_attempts_outside_evidence": [],
+        "subprocess_attempts": []
+      },
+      "raw_comparison_sha256": "7706ceef21389748d0ef4961e318b7312e0733936f25e89c781e4aaf242fda6d",
+      "normalized_sha256": "7706ceef21389748d0ef4961e318b7312e0733936f25e89c781e4aaf242fda6d",
+      "saved_output": "notes/review-evidence/wesley-probes/round4-1211214/single/probe5.out",
+      "saved_sha256": "7706ceef21389748d0ef4961e318b7312e0733936f25e89c781e4aaf242fda6d",
+      "normalized_full_match": true,
+      "normalized_saved_lines": 6,
+      "replay_lines": 6,
+      "classification": "exact_after_narrow_timing_address_normalization"
+    },
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/single/probe5b_revision_churn.py",
+      "seed": 0,
+      "exit_code": 0,
+      "raw_stdout": "probe5b.stdout.txt",
+      "raw_stderr": null,
+      "comparison_stream_order": [
+        "stdout"
+      ],
+      "guard": {
+        "network_attempts": [],
+        "winner_exec_attempts": [],
+        "write_attempts_outside_evidence": [],
+        "subprocess_attempts": []
+      },
+      "raw_comparison_sha256": "2dad2b74ae5c53bd73c25a75d93e1a7de65cbfd035ec94a116613751cb2d1db1",
+      "normalized_sha256": "2dad2b74ae5c53bd73c25a75d93e1a7de65cbfd035ec94a116613751cb2d1db1",
+      "saved_output": "notes/review-evidence/wesley-probes/round4-1211214/single/probe5b.out",
+      "saved_sha256": "e092997ddf45d96cfc9de2f74d285eaf592395250e82787db4097f317655f07b",
+      "normalized_full_match": false,
+      "normalized_saved_lines": 4,
+      "replay_lines": 10,
+      "sibling_prefix": {
+        "sibling": "probe5",
+        "matches_sibling_replay_exactly": true,
+        "prefix_lines": 6,
+        "remaining_matches_saved": true
+      },
+      "classification": "exact_after_identified_imported_sibling_prefix",
+      "normalized_diff": "probe5b.normalized.diff"
+    },
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/single/probe6_routing.py",
+      "seed": 0,
+      "exit_code": 0,
+      "raw_stdout": "probe6.stdout.txt",
+      "raw_stderr": null,
+      "comparison_stream_order": [
+        "stdout"
+      ],
+      "guard": {
+        "network_attempts": [],
+        "winner_exec_attempts": [],
+        "write_attempts_outside_evidence": [],
+        "subprocess_attempts": []
+      },
+      "raw_comparison_sha256": "0c7931e366b21587e0d3afa1f5043e4f78728c45804ce8915c4d9429cd3a90fd",
+      "normalized_sha256": "0c7931e366b21587e0d3afa1f5043e4f78728c45804ce8915c4d9429cd3a90fd",
+      "saved_output": "notes/review-evidence/wesley-probes/round4-1211214/single/probe6.out",
+      "saved_sha256": "0c7931e366b21587e0d3afa1f5043e4f78728c45804ce8915c4d9429cd3a90fd",
+      "normalized_full_match": true,
+      "normalized_saved_lines": 14,
+      "replay_lines": 14,
+      "classification": "exact_after_narrow_timing_address_normalization"
+    },
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/single/probe7_hidden_needs.py",
+      "seed": 0,
+      "exit_code": 0,
+      "raw_stdout": "probe7.stdout.txt",
+      "raw_stderr": null,
+      "comparison_stream_order": [
+        "stdout"
+      ],
+      "guard": {
+        "network_attempts": [],
+        "winner_exec_attempts": [],
+        "write_attempts_outside_evidence": [],
+        "subprocess_attempts": []
+      },
+      "raw_comparison_sha256": "ace7355a5d385789730c1d25d94d5f7d567ceb40b017238384376d77ebfee080",
+      "normalized_sha256": "ace7355a5d385789730c1d25d94d5f7d567ceb40b017238384376d77ebfee080",
+      "saved_output": "notes/review-evidence/wesley-probes/round4-1211214/single/probe7.out",
+      "saved_sha256": "5c9b9378834df3a485d3b8c20d4e8230dd6d523e11db94a71b1464985ab0a680",
+      "normalized_full_match": false,
+      "normalized_saved_lines": 5,
+      "replay_lines": 5,
+      "classification": "hash_seed_variation_reproduced_all_saved_seed_cases",
+      "normalized_diff": "probe7.normalized.diff",
+      "controlled_seed_lines_match": true,
+      "normalized_differing_line_numbers": [
+        4
+      ]
+    },
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/single/probe8_robustness.py",
+      "seed": 0,
+      "exit_code": 0,
+      "raw_stdout": "probe8.stdout.txt",
+      "raw_stderr": "probe8.stderr.txt",
+      "comparison_stream_order": [
+        "stderr",
+        "stdout"
+      ],
+      "guard": {
+        "network_attempts": [],
+        "winner_exec_attempts": [],
+        "write_attempts_outside_evidence": [],
+        "subprocess_attempts": []
+      },
+      "raw_comparison_sha256": "15f6435756ceb3a533163ba59005c95fce2de897f5a1fc36e28446c7ebfffb5f",
+      "normalized_sha256": "546dab4326d757454d6b062ce3e70552d7620a2300fb46af6d1386d1967aff95",
+      "saved_output": "notes/review-evidence/wesley-probes/round4-1211214/single/probe8.out",
+      "saved_sha256": "0c08d62f8c04c99a0dd678ae9eed106c0128cc567a76e1598e125632260839f1",
+      "normalized_full_match": true,
+      "normalized_saved_lines": 45,
+      "replay_lines": 45,
+      "classification": "exact_after_narrow_timing_address_normalization"
+    },
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/single/probe8d_overflow.py",
+      "seed": 0,
+      "exit_code": 0,
+      "raw_stdout": "probe8d.stdout.txt",
+      "raw_stderr": null,
+      "comparison_stream_order": [
+        "stdout"
+      ],
+      "guard": {
+        "network_attempts": [],
+        "winner_exec_attempts": [],
+        "write_attempts_outside_evidence": [],
+        "subprocess_attempts": []
+      },
+      "raw_comparison_sha256": "8347e181dd4c77b3f1ccf7bf718dcf3b010cd2158ecd0446d32ad315643296dd",
+      "normalized_sha256": "8347e181dd4c77b3f1ccf7bf718dcf3b010cd2158ecd0446d32ad315643296dd",
+      "saved_output": "notes/review-evidence/wesley-probes/round4-1211214/single/probe8d.out",
+      "saved_sha256": "8347e181dd4c77b3f1ccf7bf718dcf3b010cd2158ecd0446d32ad315643296dd",
+      "normalized_full_match": true,
+      "normalized_saved_lines": 1,
+      "replay_lines": 1,
+      "classification": "exact_after_narrow_timing_address_normalization"
+    },
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/single/probe9_approval_identity.py",
+      "seed": 0,
+      "exit_code": 0,
+      "raw_stdout": "probe9.stdout.txt",
+      "raw_stderr": null,
+      "comparison_stream_order": [
+        "stdout"
+      ],
+      "guard": {
+        "network_attempts": [],
+        "winner_exec_attempts": [],
+        "write_attempts_outside_evidence": [],
+        "subprocess_attempts": []
+      },
+      "raw_comparison_sha256": "89035181d1a8d1e3c08d20bcc511312d29fa8b5c399659664cd21cac65273131",
+      "normalized_sha256": "89035181d1a8d1e3c08d20bcc511312d29fa8b5c399659664cd21cac65273131",
+      "saved_output": "notes/review-evidence/wesley-probes/round4-1211214/single/probe9.out",
+      "saved_sha256": "89035181d1a8d1e3c08d20bcc511312d29fa8b5c399659664cd21cac65273131",
+      "normalized_full_match": true,
+      "normalized_saved_lines": 3,
+      "replay_lines": 3,
+      "classification": "exact_after_narrow_timing_address_normalization"
+    },
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/single/probe10_verbose_approval.py",
+      "seed": 0,
+      "exit_code": 0,
+      "raw_stdout": "probe10.stdout.txt",
+      "raw_stderr": null,
+      "comparison_stream_order": [
+        "stdout"
+      ],
+      "guard": {
+        "network_attempts": [],
+        "winner_exec_attempts": [],
+        "write_attempts_outside_evidence": [],
+        "subprocess_attempts": []
+      },
+      "raw_comparison_sha256": "ab55e5b24ec51ebfaa25af11d4fc50c01b3030521f763bc0730f8d9e28b8e6f4",
+      "normalized_sha256": "ab55e5b24ec51ebfaa25af11d4fc50c01b3030521f763bc0730f8d9e28b8e6f4",
+      "saved_output": "notes/review-evidence/wesley-probes/round4-1211214/single/probe10.out",
+      "saved_sha256": "ab55e5b24ec51ebfaa25af11d4fc50c01b3030521f763bc0730f8d9e28b8e6f4",
+      "normalized_full_match": true,
+      "normalized_saved_lines": 8,
+      "replay_lines": 8,
+      "classification": "exact_after_narrow_timing_address_normalization"
+    },
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/single/probe11_tool_shapes.py",
+      "seed": 0,
+      "exit_code": 0,
+      "raw_stdout": "probe11.stdout.txt",
+      "raw_stderr": null,
+      "comparison_stream_order": [
+        "stdout"
+      ],
+      "guard": {
+        "network_attempts": [],
+        "winner_exec_attempts": [],
+        "write_attempts_outside_evidence": [],
+        "subprocess_attempts": []
+      },
+      "raw_comparison_sha256": "79039d541dd862759e48aaeef4e5842aa504dfe92c7872432f8b2bb2018a6df2",
+      "normalized_sha256": "79039d541dd862759e48aaeef4e5842aa504dfe92c7872432f8b2bb2018a6df2",
+      "saved_output": "notes/review-evidence/wesley-probes/round4-1211214/single/probe11.out",
+      "saved_sha256": "79039d541dd862759e48aaeef4e5842aa504dfe92c7872432f8b2bb2018a6df2",
+      "normalized_full_match": true,
+      "normalized_saved_lines": 8,
+      "replay_lines": 8,
+      "classification": "exact_after_narrow_timing_address_normalization"
+    },
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/single/probe12_cart_checkout.py",
+      "seed": 0,
+      "exit_code": 0,
+      "raw_stdout": "probe12.stdout.txt",
+      "raw_stderr": null,
+      "comparison_stream_order": [
+        "stdout"
+      ],
+      "guard": {
+        "network_attempts": [],
+        "winner_exec_attempts": [],
+        "write_attempts_outside_evidence": [],
+        "subprocess_attempts": []
+      },
+      "raw_comparison_sha256": "37725562be8770a894b9683065564f67d2bb9f33e77560b62bce3b07bb95883c",
+      "normalized_sha256": "37725562be8770a894b9683065564f67d2bb9f33e77560b62bce3b07bb95883c",
+      "saved_output": "notes/review-evidence/wesley-probes/round4-1211214/single/probe12.out",
+      "saved_sha256": "37725562be8770a894b9683065564f67d2bb9f33e77560b62bce3b07bb95883c",
+      "normalized_full_match": true,
+      "normalized_saved_lines": 28,
+      "replay_lines": 28,
+      "classification": "exact_after_narrow_timing_address_normalization"
+    },
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/single/probe13_pending_latch.py",
+      "seed": 0,
+      "exit_code": 0,
+      "raw_stdout": "probe13.stdout.txt",
+      "raw_stderr": null,
+      "comparison_stream_order": [
+        "stdout"
+      ],
+      "guard": {
+        "network_attempts": [],
+        "winner_exec_attempts": [],
+        "write_attempts_outside_evidence": [],
+        "subprocess_attempts": []
+      },
+      "raw_comparison_sha256": "d2914d379ac6bc31e64c4b55801e7bb7c91ce951df65d2b0ffc1bc208c2b2da1",
+      "normalized_sha256": "d2914d379ac6bc31e64c4b55801e7bb7c91ce951df65d2b0ffc1bc208c2b2da1",
+      "saved_output": "notes/review-evidence/wesley-probes/round4-1211214/single/probe13.out",
+      "saved_sha256": "d2914d379ac6bc31e64c4b55801e7bb7c91ce951df65d2b0ffc1bc208c2b2da1",
+      "normalized_full_match": true,
+      "normalized_saved_lines": 2,
+      "replay_lines": 2,
+      "classification": "exact_after_narrow_timing_address_normalization"
+    },
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/single/probe14_opening_ids.py",
+      "seed": 0,
+      "exit_code": 0,
+      "raw_stdout": "probe14.stdout.txt",
+      "raw_stderr": null,
+      "comparison_stream_order": [
+        "stdout"
+      ],
+      "guard": {
+        "network_attempts": [],
+        "winner_exec_attempts": [],
+        "write_attempts_outside_evidence": [],
+        "subprocess_attempts": []
+      },
+      "raw_comparison_sha256": "34ce1bf22bf5b342e325ab8c479b4383a802f5e6a41d59254a96dbf5b40197a9",
+      "normalized_sha256": "34ce1bf22bf5b342e325ab8c479b4383a802f5e6a41d59254a96dbf5b40197a9",
+      "saved_output": "notes/review-evidence/wesley-probes/round4-1211214/single/probe14.out",
+      "saved_sha256": "34ce1bf22bf5b342e325ab8c479b4383a802f5e6a41d59254a96dbf5b40197a9",
+      "normalized_full_match": true,
+      "normalized_saved_lines": 1,
+      "replay_lines": 1,
+      "classification": "exact_after_narrow_timing_address_normalization"
+    }
+  ],
+  "probe7_controlled_seeds": [
+    {
+      "seed": 0,
+      "raw_stdout": "probe7.stdout.txt",
+      "lines": [
+        "nested attributes, answer 'It needs a 5V input.'        -> BUY r2     CORRECT    msgs=['For your requested red router, do you have a requirement for the observed property input_voltage?', 'May I place the order for this item?']",
+        "nested attributes, answer 'Yes, I do.'                  -> BUY r1     WRONG/NONE msgs=['For your requested red router, do you have a requirement for the observed property input_voltage?', 'May I place the order for this item?']",
+        "nested attributes, value formatted '5 V' in catalog     -> UNFINISHED WRONG/NONE msgs=['For your requested red router, do you have a requirement for the observed property input_voltage?']",
+        "flat record, attributes_path=[] (whole record)          -> BUY r2     CORRECT    msgs=['For your requested red router, do you have a requirement for the observed property input_voltage?', 'For your requested red router, do you have a requirement for the observed property id?', 'May I place the order for this item?']",
+        "flat record, attributes_path omitted                    -> BUY r1     WRONG/NONE msgs=['May I place the order for this item?']"
+      ],
+      "saved_seed_line_exact_match": true,
+      "flat_whole_record_line": "flat record, attributes_path=[] (whole record)          -> BUY r2     CORRECT    msgs=['For your requested red router, do you have a requirement for the observed property input_voltage?', 'For your requested red router, do you have a requirement for the observed property id?', 'May I place the order for this item?']"
+    },
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/single/probe7_hidden_needs.py",
+      "seed": 1,
+      "exit_code": 0,
+      "raw_stdout": "probe7.seed1.stdout.txt",
+      "raw_stderr": null,
+      "comparison_stream_order": [
+        "stdout"
+      ],
+      "guard": {
+        "network_attempts": [],
+        "winner_exec_attempts": [],
+        "write_attempts_outside_evidence": [],
+        "subprocess_attempts": []
+      },
+      "raw_comparison_sha256": "95d6c7475e6648a51327ce8a51341b2d7a3298ddbabb94f0e84ba6bc5ee83535",
+      "normalized_sha256": "95d6c7475e6648a51327ce8a51341b2d7a3298ddbabb94f0e84ba6bc5ee83535",
+      "lines": [
+        "nested attributes, answer 'It needs a 5V input.'        -> BUY r2     CORRECT    msgs=['For your requested red router, do you have a requirement for the observed property input_voltage?', 'May I place the order for this item?']",
+        "nested attributes, answer 'Yes, I do.'                  -> BUY r1     WRONG/NONE msgs=['For your requested red router, do you have a requirement for the observed property input_voltage?', 'May I place the order for this item?']",
+        "nested attributes, value formatted '5 V' in catalog     -> UNFINISHED WRONG/NONE msgs=['For your requested red router, do you have a requirement for the observed property input_voltage?']",
+        "flat record, attributes_path=[] (whole record)          -> BUY r1     WRONG/NONE msgs=['For your requested red router, do you have a requirement for the observed property price?', 'For your requested red router, do you have a requirement for the observed property id?', 'May I place the order for this item?']",
+        "flat record, attributes_path omitted                    -> BUY r1     WRONG/NONE msgs=['May I place the order for this item?']"
+      ],
+      "saved_seed_line_exact_match": true,
+      "flat_whole_record_line": "flat record, attributes_path=[] (whole record)          -> BUY r1     WRONG/NONE msgs=['For your requested red router, do you have a requirement for the observed property price?', 'For your requested red router, do you have a requirement for the observed property id?', 'May I place the order for this item?']"
+    },
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/single/probe7_hidden_needs.py",
+      "seed": 2,
+      "exit_code": 0,
+      "raw_stdout": "probe7.seed2.stdout.txt",
+      "raw_stderr": null,
+      "comparison_stream_order": [
+        "stdout"
+      ],
+      "guard": {
+        "network_attempts": [],
+        "winner_exec_attempts": [],
+        "write_attempts_outside_evidence": [],
+        "subprocess_attempts": []
+      },
+      "raw_comparison_sha256": "48d56b89a8ebbec87ef377e792b8583d2a84cf95f79ddd2a1a202aa5daa50d5a",
+      "normalized_sha256": "48d56b89a8ebbec87ef377e792b8583d2a84cf95f79ddd2a1a202aa5daa50d5a",
+      "lines": [
+        "nested attributes, answer 'It needs a 5V input.'        -> BUY r2     CORRECT    msgs=['For your requested red router, do you have a requirement for the observed property input_voltage?', 'May I place the order for this item?']",
+        "nested attributes, answer 'Yes, I do.'                  -> BUY r1     WRONG/NONE msgs=['For your requested red router, do you have a requirement for the observed property input_voltage?', 'May I place the order for this item?']",
+        "nested attributes, value formatted '5 V' in catalog     -> UNFINISHED WRONG/NONE msgs=['For your requested red router, do you have a requirement for the observed property input_voltage?']",
+        "flat record, attributes_path=[] (whole record)          -> BUY r2     CORRECT    msgs=['For your requested red router, do you have a requirement for the observed property price?', 'For your requested red router, do you have a requirement for the observed property input_voltage?', 'May I place the order for this item?']",
+        "flat record, attributes_path omitted                    -> BUY r1     WRONG/NONE msgs=['May I place the order for this item?']"
+      ],
+      "saved_seed_line_exact_match": true,
+      "flat_whole_record_line": "flat record, attributes_path=[] (whole record)          -> BUY r2     CORRECT    msgs=['For your requested red router, do you have a requirement for the observed property price?', 'For your requested red router, do you have a requirement for the observed property input_voltage?', 'May I place the order for this item?']"
+    },
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/single/probe7_hidden_needs.py",
+      "seed": 3,
+      "exit_code": 0,
+      "raw_stdout": "probe7.seed3.stdout.txt",
+      "raw_stderr": null,
+      "comparison_stream_order": [
+        "stdout"
+      ],
+      "guard": {
+        "network_attempts": [],
+        "winner_exec_attempts": [],
+        "write_attempts_outside_evidence": [],
+        "subprocess_attempts": []
+      },
+      "raw_comparison_sha256": "ace7355a5d385789730c1d25d94d5f7d567ceb40b017238384376d77ebfee080",
+      "normalized_sha256": "ace7355a5d385789730c1d25d94d5f7d567ceb40b017238384376d77ebfee080",
+      "lines": [
+        "nested attributes, answer 'It needs a 5V input.'        -> BUY r2     CORRECT    msgs=['For your requested red router, do you have a requirement for the observed property input_voltage?', 'May I place the order for this item?']",
+        "nested attributes, answer 'Yes, I do.'                  -> BUY r1     WRONG/NONE msgs=['For your requested red router, do you have a requirement for the observed property input_voltage?', 'May I place the order for this item?']",
+        "nested attributes, value formatted '5 V' in catalog     -> UNFINISHED WRONG/NONE msgs=['For your requested red router, do you have a requirement for the observed property input_voltage?']",
+        "flat record, attributes_path=[] (whole record)          -> BUY r2     CORRECT    msgs=['For your requested red router, do you have a requirement for the observed property input_voltage?', 'For your requested red router, do you have a requirement for the observed property id?', 'May I place the order for this item?']",
+        "flat record, attributes_path omitted                    -> BUY r1     WRONG/NONE msgs=['May I place the order for this item?']"
+      ],
+      "saved_seed_line_exact_match": true,
+      "flat_whole_record_line": "flat record, attributes_path=[] (whole record)          -> BUY r2     CORRECT    msgs=['For your requested red router, do you have a requirement for the observed property input_voltage?', 'For your requested red router, do you have a requirement for the observed property id?', 'May I place the order for this item?']"
+    },
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/single/probe7_hidden_needs.py",
+      "seed": 4,
+      "exit_code": 0,
+      "raw_stdout": "probe7.seed4.stdout.txt",
+      "raw_stderr": null,
+      "comparison_stream_order": [
+        "stdout"
+      ],
+      "guard": {
+        "network_attempts": [],
+        "winner_exec_attempts": [],
+        "write_attempts_outside_evidence": [],
+        "subprocess_attempts": []
+      },
+      "raw_comparison_sha256": "c0bd1ad3b41d66e7cf337fc49736f44888ecbc4a52b4f556e235df7f5fc872b0",
+      "normalized_sha256": "c0bd1ad3b41d66e7cf337fc49736f44888ecbc4a52b4f556e235df7f5fc872b0",
+      "lines": [
+        "nested attributes, answer 'It needs a 5V input.'        -> BUY r2     CORRECT    msgs=['For your requested red router, do you have a requirement for the observed property input_voltage?', 'May I place the order for this item?']",
+        "nested attributes, answer 'Yes, I do.'                  -> BUY r1     WRONG/NONE msgs=['For your requested red router, do you have a requirement for the observed property input_voltage?', 'May I place the order for this item?']",
+        "nested attributes, value formatted '5 V' in catalog     -> UNFINISHED WRONG/NONE msgs=['For your requested red router, do you have a requirement for the observed property input_voltage?']",
+        "flat record, attributes_path=[] (whole record)          -> BUY r1     WRONG/NONE msgs=['For your requested red router, do you have a requirement for the observed property title?', 'For your requested red router, do you have a requirement for the observed property id?', 'May I place the order for this item?']",
+        "flat record, attributes_path omitted                    -> BUY r1     WRONG/NONE msgs=['May I place the order for this item?']"
+      ],
+      "saved_seed_line_exact_match": true,
+      "flat_whole_record_line": "flat record, attributes_path=[] (whole record)          -> BUY r1     WRONG/NONE msgs=['For your requested red router, do you have a requirement for the observed property title?', 'For your requested red router, do you have a requirement for the observed property id?', 'May I place the order for this item?']"
+    },
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/single/probe7_hidden_needs.py",
+      "seed": 5,
+      "exit_code": 0,
+      "raw_stdout": "probe7.seed5.stdout.txt",
+      "raw_stderr": null,
+      "comparison_stream_order": [
+        "stdout"
+      ],
+      "guard": {
+        "network_attempts": [],
+        "winner_exec_attempts": [],
+        "write_attempts_outside_evidence": [],
+        "subprocess_attempts": []
+      },
+      "raw_comparison_sha256": "95d6c7475e6648a51327ce8a51341b2d7a3298ddbabb94f0e84ba6bc5ee83535",
+      "normalized_sha256": "95d6c7475e6648a51327ce8a51341b2d7a3298ddbabb94f0e84ba6bc5ee83535",
+      "lines": [
+        "nested attributes, answer 'It needs a 5V input.'        -> BUY r2     CORRECT    msgs=['For your requested red router, do you have a requirement for the observed property input_voltage?', 'May I place the order for this item?']",
+        "nested attributes, answer 'Yes, I do.'                  -> BUY r1     WRONG/NONE msgs=['For your requested red router, do you have a requirement for the observed property input_voltage?', 'May I place the order for this item?']",
+        "nested attributes, value formatted '5 V' in catalog     -> UNFINISHED WRONG/NONE msgs=['For your requested red router, do you have a requirement for the observed property input_voltage?']",
+        "flat record, attributes_path=[] (whole record)          -> BUY r1     WRONG/NONE msgs=['For your requested red router, do you have a requirement for the observed property price?', 'For your requested red router, do you have a requirement for the observed property id?', 'May I place the order for this item?']",
+        "flat record, attributes_path omitted                    -> BUY r1     WRONG/NONE msgs=['May I place the order for this item?']"
+      ],
+      "saved_seed_line_exact_match": true,
+      "flat_whole_record_line": "flat record, attributes_path=[] (whole record)          -> BUY r1     WRONG/NONE msgs=['For your requested red router, do you have a requirement for the observed property price?', 'For your requested red router, do you have a requirement for the observed property id?', 'May I place the order for this item?']"
+    }
+  ],
+  "controlled_seed_matches": 6,
+  "limits": "Synthetic scripted model/store probes, not production regression expectations or live correctness/performance. No prior archived agent/winner source is executed.",
+  "normalization_recheck": "All original raw captures re-compared without rerunning probes after narrowing the address rule; all classifications unchanged."
+}

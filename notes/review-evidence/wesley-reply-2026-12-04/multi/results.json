@@ -1,0 +1,4054 @@
+{
+  "scope": "All eleven committed multi p*.py scripts; harness is only an imported dependency, and summarize is not executed.",
+  "reviewed_runtime_sha256": "787bf830b87d9d5567b54cfbe87a00073b32c0a3a75e71ff6f3f44299210dcdf",
+  "runtime_source_artifact_equal": true,
+  "normalization": [
+    {
+      "field": "JSON elapsed_seconds numeric value",
+      "replacement": "<TIMING>"
+    },
+    {
+      "field": "object repr address immediately after ' at ' and before '>'",
+      "replacement": "<ADDRESS>"
+    }
+  ],
+  "capture": "stdout and stderr share one pipe to retain original combined .out behavior and order; raw .stdout files are unnormalized",
+  "network": "Denied in workers by Python audit hook; all store and inference replies are scripted original fixtures.",
+  "original_inputs_unchanged": true,
+  "input_sha256": {
+    "implementations/multi_optimizer/agent.py": "787bf830b87d9d5567b54cfbe87a00073b32c0a3a75e71ff6f3f44299210dcdf",
+    "miners/02_multi_optimizer/agent.py": "787bf830b87d9d5567b54cfbe87a00073b32c0a3a75e71ff6f3f44299210dcdf",
+    "notes/review-evidence/wesley-probes/round4-1211214/multi/harness.py": "064a3e84d63727bced055c5d8ffeb1712972b5ff8086fc3e7a3cc05a76975826",
+    "notes/wesley-round4-reply.md": "41c1f143cc9e7a0fe4254583e3b6b83a781c39bd0369f86ec721ce4437799cfb",
+    "notes/review-evidence/wesley-probes/README.md": "6bd0a983104ca862f72771c9e19ff5a1304420ab5d1b225ad64fbac867e69de4",
+    "notes/review-evidence/wesley-probes/round4-1211214/multi/p01_optimum_plain.py": "832eeee603562ddc9a00206a4a083265e5a45a5245081062edb81a563673afd5",
+    "notes/review-evidence/wesley-probes/round4-1211214/multi/p02_mo2.py": "c1d7dc9b00cdfe7de9f4be0c0c041a73ec46bf5dfc7b94159d464352905e2044",
+    "notes/review-evidence/wesley-probes/round4-1211214/multi/p03_named_kind.py": "214810b11cd40c04979b56e5cac83098c9f19eead2662c89bd37a3fd80487441",
+    "notes/review-evidence/wesley-probes/round4-1211214/multi/p04_baskets_decline.py": "a1b483726947b58972f1443f68131680411d957bf3d4bb8d1e0881020dee27ae",
+    "notes/review-evidence/wesley-probes/round4-1211214/multi/p04b_cart.py": "570738e41635c6df3298580c0cc3c65f4dc1e1d8560b952a01371e915e57f58d",
+    "notes/review-evidence/wesley-probes/round4-1211214/multi/p05_budget_revision.py": "1fd20700ff10ae1ec6b54a8549044248b6f7d585073a7cc176e01b109b5f21f2",
+    "notes/review-evidence/wesley-probes/round4-1211214/multi/p07_routing.py": "d7ce554c32a1ad8e3c2a01f979dfdbe10a3e7f3ccdf8ed1dbfc9e985030737ed",
+    "notes/review-evidence/wesley-probes/round4-1211214/multi/p08_hidden_needs.py": "6d686ef495555eb3dfcdcb1c8d681f5d68f69de20750bc026953fef12749d825",
+    "notes/review-evidence/wesley-probes/round4-1211214/multi/p09_robustness.py": "8600ec943daa4cfe2452b0f3684e4ceefc34c8dca332290979def6b7bfccd7c6",
+    "notes/review-evidence/wesley-probes/round4-1211214/multi/p10_realistic.py": "48a21d190450986328002b5040c7a3fab6f92aef02474f603d38fb481f5cb33c",
+    "notes/review-evidence/wesley-probes/round4-1211214/multi/p11_extra.py": "233cdbc5fcfbb26b4cc45482de1400fe60e2a6678ecbf6cc407fa7228ca2336f",
+    "notes/review-evidence/wesley-probes/round4-1211214/multi/p01.out": "049df051746c569ec89697312de36496b67ac75ddba3012d17bb3830ea3226b2",
+    "notes/review-evidence/wesley-probes/round4-1211214/multi/p02.out": "612336acd65ec1b587ced2e4afacd51434b130592aa204080af3d6787fcdf6c9",
+    "notes/review-evidence/wesley-probes/round4-1211214/multi/p03.out": "7a3c4a65ef83f83cdb4fabea4d3f39c5f9fb4ed18cb5baa56e3596b87e252e20",
+    "notes/review-evidence/wesley-probes/round4-1211214/multi/p04.out": "8511f0a7b536a862181c64a3367867360f7d846137ae7097fa6257633825d3b7",
+    "notes/review-evidence/wesley-probes/round4-1211214/multi/p04b.out": "ddd22a1c7d233b2b96611decbe65f1b14da52505bf1c551fc5873af41836e8c5",
+    "notes/review-evidence/wesley-probes/round4-1211214/multi/p05.out": "3acef2299fa510599d93e2b2dc61533216d6ef2a29b247a476b494e8ac38d5e2",
+    "notes/review-evidence/wesley-probes/round4-1211214/multi/p07.out": "0bc8bd5baebcf094eec4d9da3d2b7c04dae199bf72202bf28b6693fe2c8eea6a",
+    "notes/review-evidence/wesley-probes/round4-1211214/multi/p08.out": "f595e85d7edc2a0b3a9bd9056137114ec76b671b4ca034c99c2fbe9d67371bf6",
+    "notes/review-evidence/wesley-probes/round4-1211214/multi/p09.out": "e1db30b5729f0b1580f4d3e4a5783b84ee3367db3a6a58953164ef8934e1d076",
+    "notes/review-evidence/wesley-probes/round4-1211214/multi/p10.out": "ff276935b0c65c4eea1a3f02f6f6ee69a313a686c1d5e82a0577d2ecea4355da",
+    "notes/review-evidence/wesley-probes/round4-1211214/multi/p11.out": "8d7752e0c927a8ec2d10b62513b59315e024959d0f36a000cf787be4c09e7374"
+  },
+  "counts": {
+    "scripts": 11,
+    "exit_zero": 11,
+    "raw_matches": 10,
+    "normalized_matches": 11,
+    "normalized_mismatches": 0,
+    "case_blocks_including_import_side_effects": 94,
+    "json_case_blocks_including_import_side_effects": 93,
+    "unique_case_titles": 88,
+    "unique_json_episode_cases": 87,
+    "unique_text_table_cases": 1,
+    "duplicate_import_case_blocks": 6
+  },
+  "results": [
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/multi/p01_optimum_plain.py",
+      "saved_output": "notes/review-evidence/wesley-probes/round4-1211214/multi/p01.out",
+      "script_sha256": "832eeee603562ddc9a00206a4a083265e5a45a5245081062edb81a563673afd5",
+      "saved_output_sha256": "049df051746c569ec89697312de36496b67ac75ddba3012d17bb3830ea3226b2",
+      "raw_replay": "notes/review-evidence/wesley-reply-2026-12-04/multi/raw/p01_optimum_plain.stdout",
+      "raw_replay_sha256": "049df051746c569ec89697312de36496b67ac75ddba3012d17bb3830ea3226b2",
+      "exit_code": 0,
+      "raw_equal": true,
+      "raw_diff": null,
+      "normalized_equal": true,
+      "normalized_diff": null,
+      "case_blocks": 6,
+      "json_case_blocks": 6,
+      "cases": [
+        {
+          "title": "P1.0 control: named-kind red widget, no objective, plain BM25 tools",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 6,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [],
+            "model_calls": 5,
+            "purposes": {
+              "compile": 1,
+              "relate": 4
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 5
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P1.1 cheapest, BM25 search, no scope",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 4,
+            "actions": [
+              "search({\"query\": \"red widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})"
+            ],
+            "messages": [],
+            "model_calls": 4,
+            "purposes": {
+              "compile": 1,
+              "relate": 3
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 4
+            },
+            "stop_events": [
+              {
+                "event": "blocked",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "reason": "complete relevant inventory is not established"
+              }
+            ],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P1.2 cheapest, BM25 search, scope quoting real description",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 4,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})"
+            ],
+            "messages": [],
+            "model_calls": 4,
+            "purposes": {
+              "compile": 1,
+              "relate": 3
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 4
+            },
+            "stop_events": [
+              {
+                "event": "blocked",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "reason": "complete relevant inventory is not established"
+              }
+            ],
+            "escaped_exception": null,
+            "scopes": {}
+          }
+        },
+        {
+          "title": "P1.3 cheapest, three BM25 query variants",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 6,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "search({\"query\": \"red widget\"})",
+              "search({\"query\": \"cheap widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})"
+            ],
+            "messages": [],
+            "model_calls": 4,
+            "purposes": {
+              "compile": 1,
+              "relate": 3
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 4
+            },
+            "stop_events": [
+              {
+                "event": "blocked",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "reason": "complete relevant inventory is not established"
+              }
+            ],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P1.4 cheapest, hypothetical full-catalog enumeration tool with total/has_more (not an ordinary ORO tool)",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "b",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 6,
+            "actions": [
+              "search({\"query\": \"\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})",
+              "view({\"product_id\": \"b\"})",
+              "buy({\"product_id\": \"b\", \"quantity\": 1})"
+            ],
+            "messages": [],
+            "model_calls": 5,
+            "purposes": {
+              "compile": 1,
+              "relate": 4
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 5
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P1.5 full enumeration tool whose description mentions \"at most 50 per page\"",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 4,
+            "actions": [
+              "search({\"query\": \"\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})"
+            ],
+            "messages": [],
+            "model_calls": 4,
+            "purposes": {
+              "compile": 1,
+              "relate": 3
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 4
+            },
+            "stop_events": [
+              {
+                "event": "blocked",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "reason": "complete relevant inventory is not established"
+              }
+            ],
+            "escaped_exception": null
+          }
+        }
+      ]
+    },
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/multi/p02_mo2.py",
+      "saved_output": "notes/review-evidence/wesley-probes/round4-1211214/multi/p02.out",
+      "script_sha256": "c1d7dc9b00cdfe7de9f4be0c0c041a73ec46bf5dfc7b94159d464352905e2044",
+      "saved_output_sha256": "612336acd65ec1b587ced2e4afacd51434b130592aa204080af3d6787fcdf6c9",
+      "raw_replay": "notes/review-evidence/wesley-reply-2026-12-04/multi/raw/p02_mo2.stdout",
+      "raw_replay_sha256": "612336acd65ec1b587ced2e4afacd51434b130592aa204080af3d6787fcdf6c9",
+      "exit_code": 0,
+      "raw_equal": true,
+      "raw_diff": null,
+      "normalized_equal": true,
+      "normalized_diff": null,
+      "case_blocks": 6,
+      "json_case_blocks": 6,
+      "cases": [
+        {
+          "title": "P2.a) worse rivals b=30,c=40 unknown membership",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 6,
+            "actions": [
+              "search({\"query\": \"\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [],
+            "model_calls": 5,
+            "purposes": {
+              "compile": 1,
+              "relate": 4
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 5
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P2.b) better rival b=10 unknown membership",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "b",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 6,
+            "actions": [
+              "search({\"query\": \"\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "message({\"content\": \"Is Gizmo B (b) the requested widget?\"})",
+              "view({\"product_id\": \"b\"})",
+              "buy({\"product_id\": \"b\", \"quantity\": 1})"
+            ],
+            "messages": [
+              "Is Gizmo B (b) the requested widget?"
+            ],
+            "model_calls": 4,
+            "purposes": {
+              "compile": 1,
+              "relate": 3
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 4
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P2.c) exact tie b=20 unknown membership",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 5,
+            "actions": [
+              "search({\"query\": \"\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [],
+            "model_calls": 4,
+            "purposes": {
+              "compile": 1,
+              "relate": 3
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 4
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P2.e) unknown-price rival",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 4,
+            "actions": [
+              "search({\"query\": \"\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "message({\"content\": \"Is Gizmo B (b) the requested widget?\"})"
+            ],
+            "messages": [
+              "Is Gizmo B (b) the requested widget?"
+            ],
+            "model_calls": 3,
+            "purposes": {
+              "compile": 1,
+              "relate": 2
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 3
+            },
+            "stop_events": [
+              {
+                "event": "blocked",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "reason": "potentially competitive unknown basket"
+              }
+            ],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P2.d) tie on price, better rating tie-breaker, unknown membership",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "b",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 6,
+            "actions": [
+              "search({\"query\": \"\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "message({\"content\": \"Is Gizmo B (b) the requested widget?\"})",
+              "view({\"product_id\": \"b\"})",
+              "buy({\"product_id\": \"b\", \"quantity\": 1})"
+            ],
+            "messages": [
+              "Is Gizmo B (b) the requested widget?"
+            ],
+            "model_calls": 4,
+            "purposes": {
+              "compile": 1,
+              "relate": 3
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 4
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P2.f) @payable_total objective: a 20+40 ship vs b 30+0",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "b",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 7,
+            "actions": [
+              "search({\"query\": \"\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "quote({\"lines\": [{\"id\": \"a\", \"quantity\": 1}]})",
+              "quote({\"lines\": [{\"id\": \"b\", \"quantity\": 1}]})",
+              "view({\"product_id\": \"b\"})",
+              "buy({\"product_id\": \"b\", \"quantity\": 1})"
+            ],
+            "messages": [],
+            "model_calls": 4,
+            "purposes": {
+              "compile": 1,
+              "relate": 3
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 4
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        }
+      ]
+    },
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/multi/p03_named_kind.py",
+      "saved_output": "notes/review-evidence/wesley-probes/round4-1211214/multi/p03.out",
+      "script_sha256": "214810b11cd40c04979b56e5cac83098c9f19eead2662c89bd37a3fd80487441",
+      "saved_output_sha256": "7a3c4a65ef83f83cdb4fabea4d3f39c5f9fb4ed18cb5baa56e3596b87e252e20",
+      "raw_replay": "notes/review-evidence/wesley-reply-2026-12-04/multi/raw/p03_named_kind.stdout",
+      "raw_replay_sha256": "7a3c4a65ef83f83cdb4fabea4d3f39c5f9fb4ed18cb5baa56e3596b87e252e20",
+      "exit_code": 0,
+      "raw_equal": true,
+      "raw_diff": null,
+      "normalized_equal": true,
+      "normalized_diff": null,
+      "case_blocks": 9,
+      "json_case_blocks": 9,
+      "cases": [
+        {
+          "title": "P3.approval reply='Yes.'",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 10,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})",
+              "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+              "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [
+              "For your requested widget, any preference for size? Observed values: \"M\", \"L\", \"XL\".",
+              "For your requested widget, any preference for size? Observed values: \"M\", \"L\", \"XL\".",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+            ],
+            "model_calls": 9,
+            "purposes": {
+              "compile": 1,
+              "relate": 5,
+              "interpret": 3
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 7,
+              "anthropic/claude-sonnet-5": 2
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P3.approval reply=\"Yes, that's the one I want.\"",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 10,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})",
+              "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+              "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [
+              "For your requested widget, any preference for size? Observed values: \"M\", \"L\", \"XL\".",
+              "For your requested widget, any preference for size? Observed values: \"M\", \"L\", \"XL\".",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+            ],
+            "model_calls": 9,
+            "purposes": {
+              "compile": 1,
+              "relate": 5,
+              "interpret": 3
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 7,
+              "anthropic/claude-sonnet-5": 2
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P3.approval reply='Not a problem, go ahead'",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 10,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})",
+              "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+              "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [
+              "For your requested widget, any preference for size? Observed values: \"M\", \"L\", \"XL\".",
+              "For your requested widget, any preference for size? Observed values: \"M\", \"L\", \"XL\".",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+            ],
+            "model_calls": 9,
+            "purposes": {
+              "compile": 1,
+              "relate": 5,
+              "interpret": 3
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 7,
+              "anthropic/claude-sonnet-5": 2
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P3.approval reply='Yes, please go ahead and buy it!'",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 10,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})",
+              "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+              "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [
+              "For your requested widget, any preference for size? Observed values: \"M\", \"L\", \"XL\".",
+              "For your requested widget, any preference for size? Observed values: \"M\", \"L\", \"XL\".",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+            ],
+            "model_calls": 9,
+            "purposes": {
+              "compile": 1,
+              "relate": 5,
+              "interpret": 3
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 7,
+              "anthropic/claude-sonnet-5": 2
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P3.approval reply='Sure, go for it.'",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 10,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})",
+              "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+              "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [
+              "For your requested widget, any preference for size? Observed values: \"M\", \"L\", \"XL\".",
+              "For your requested widget, any preference for size? Observed values: \"M\", \"L\", \"XL\".",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+            ],
+            "model_calls": 9,
+            "purposes": {
+              "compile": 1,
+              "relate": 5,
+              "interpret": 3
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 7,
+              "anthropic/claude-sonnet-5": 2
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P3.approval reply=\"Yes, but make sure it's the red one.\"",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 10,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})",
+              "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+              "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [
+              "For your requested widget, any preference for size? Observed values: \"M\", \"L\", \"XL\".",
+              "For your requested widget, any preference for size? Observed values: \"M\", \"L\", \"XL\".",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+            ],
+            "model_calls": 9,
+            "purposes": {
+              "compile": 1,
+              "relate": 5,
+              "interpret": 3
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 7,
+              "anthropic/claude-sonnet-5": 2
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P3.approval reply='That sounds great, thanks!'",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 8,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})",
+              "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )"
+            ],
+            "messages": [
+              "For your requested widget, any preference for size? Observed values: \"M\", \"L\", \"XL\".",
+              "For your requested widget, any preference for size? Observed values: \"M\", \"L\", \"XL\".",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+            ],
+            "model_calls": 8,
+            "purposes": {
+              "compile": 1,
+              "relate": 4,
+              "interpret": 3
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 6,
+              "anthropic/claude-sonnet-5": 2
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P3.question_limit=1 + approval",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 8,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+            ],
+            "model_calls": 7,
+            "purposes": {
+              "compile": 1,
+              "relate": 5,
+              "interpret": 1
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 6,
+              "anthropic/claude-sonnet-5": 1
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P3.no approval/no limit: hidden-need question?",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 8,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})",
+              "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+              "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [
+              "For your requested widget, any preference for size? Observed values: \"M\", \"L\", \"XL\".",
+              "For your requested widget, any preference for size? Observed values: \"M\", \"L\", \"XL\"."
+            ],
+            "model_calls": 7,
+            "purposes": {
+              "compile": 1,
+              "relate": 4,
+              "interpret": 2
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 5,
+              "anthropic/claude-sonnet-5": 2
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        }
+      ]
+    },
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/multi/p04_baskets_decline.py",
+      "saved_output": "notes/review-evidence/wesley-probes/round4-1211214/multi/p04.out",
+      "script_sha256": "a1b483726947b58972f1443f68131680411d957bf3d4bb8d1e0881020dee27ae",
+      "saved_output_sha256": "8511f0a7b536a862181c64a3367867360f7d846137ae7097fa6257633825d3b7",
+      "raw_replay": "notes/review-evidence/wesley-reply-2026-12-04/multi/raw/p04_baskets_decline.stdout",
+      "raw_replay_sha256": "8511f0a7b536a862181c64a3367867360f7d846137ae7097fa6257633825d3b7",
+      "exit_code": 0,
+      "raw_equal": true,
+      "raw_diff": null,
+      "normalized_equal": true,
+      "normalized_diff": null,
+      "case_blocks": 8,
+      "json_case_blocks": 7,
+      "cases": [
+        {
+          "title": "P4.1 two items, no objective, plain BM25",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 8,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "search({\"query\": \"gadget\"})",
+              "view({\"product_id\": \"g0\"})",
+              "view({\"product_id\": \"w0\"})",
+              "view({\"product_id\": \"w1\"})",
+              "view({\"product_id\": \"w2\"})",
+              "view({\"product_id\": \"w0\"})",
+              "view({\"product_id\": \"g0\"})"
+            ],
+            "messages": [],
+            "model_calls": 7,
+            "purposes": {
+              "compile": 1,
+              "relate": 6
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 7
+            },
+            "stop_events": [
+              {
+                "event": "blocked",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "reason": "purchase schema cannot represent exact basket"
+              }
+            ],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P4.2 two items, cheapest joint total, plain BM25",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 22,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "search({\"query\": \"gadget\"})",
+              "view({\"product_id\": \"g0\"})",
+              "view({\"product_id\": \"w0\"})",
+              "view({\"product_id\": \"w1\"})",
+              "view({\"product_id\": \"w2\"})",
+              "view({\"product_id\": \"w3\"})",
+              "view({\"product_id\": \"w4\"})",
+              "view({\"product_id\": \"w5\"})",
+              "view({\"product_id\": \"w6\"})",
+              "view({\"product_id\": \"w7\"})",
+              "view({\"product_id\": \"w8\"})",
+              "view({\"product_id\": \"w9\"})",
+              "view({\"product_id\": \"g1\"})",
+              "view({\"product_id\": \"g2\"})",
+              "view({\"product_id\": \"g3\"})",
+              "view({\"product_id\": \"g4\"})",
+              "view({\"product_id\": \"g5\"})",
+              "view({\"product_id\": \"g6\"})",
+              "view({\"product_id\": \"g7\"})",
+              "view({\"product_id\": \"g8\"})",
+              "view({\"product_id\": \"g9\"})"
+            ],
+            "messages": [],
+            "model_calls": 21,
+            "purposes": {
+              "compile": 1,
+              "relate": 20
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 21
+            },
+            "stop_events": [
+              {
+                "event": "blocked",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "reason": "complete relevant inventory is not established"
+              }
+            ],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P4.3 two items, same seller, plain BM25",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 8,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "search({\"query\": \"gadget\"})",
+              "view({\"product_id\": \"g0\"})",
+              "view({\"product_id\": \"w0\"})",
+              "view({\"product_id\": \"w1\"})",
+              "view({\"product_id\": \"w2\"})",
+              "view({\"product_id\": \"w0\"})",
+              "view({\"product_id\": \"g0\"})"
+            ],
+            "messages": [],
+            "model_calls": 7,
+            "purposes": {
+              "compile": 1,
+              "relate": 6
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 7
+            },
+            "stop_events": [
+              {
+                "event": "blocked",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "reason": "purchase schema cannot represent exact basket"
+              }
+            ],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P4.4 three items, 10 BM25 hits each, no objective, max_steps=40",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 27,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "search({\"query\": \"gadget\"})",
+              "search({\"query\": \"doohickey\"})",
+              "view({\"product_id\": \"d0\"})",
+              "view({\"product_id\": \"d1\"})",
+              "view({\"product_id\": \"d2\"})",
+              "view({\"product_id\": \"d3\"})",
+              "view({\"product_id\": \"d4\"})",
+              "view({\"product_id\": \"d5\"})",
+              "view({\"product_id\": \"d6\"})",
+              "view({\"product_id\": \"d7\"})",
+              "view({\"product_id\": \"d8\"})",
+              "view({\"product_id\": \"d9\"})",
+              "view({\"product_id\": \"w0\"})",
+              "view({\"product_id\": \"w1\"})",
+              "view({\"product_id\": \"w2\"})",
+              "view({\"product_id\": \"w3\"})",
+              "view({\"product_id\": \"w4\"})",
+              "view({\"product_id\": \"w5\"})",
+              "view({\"product_id\": \"w6\"})",
+              "view({\"product_id\": \"w7\"})",
+              "view({\"product_id\": \"w8\"})",
+              "view({\"product_id\": \"w9\"})",
+              "view({\"product_id\": \"g0\"})",
+              "view({\"product_id\": \"w0\"})",
+              "view({\"product_id\": \"g0\"})",
+              "view({\"product_id\": \"d0\"})"
+            ],
+            "messages": [],
+            "model_calls": 25,
+            "purposes": {
+              "compile": 1,
+              "relate": 24
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 25
+            },
+            "stop_events": [
+              {
+                "event": "blocked",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "reason": "purchase schema cannot represent exact basket"
+              }
+            ],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P4.5 table: 30 unopened summaries, 3 items, no budget -> unknown joint proof budget exceeded {'visited': 4096, 'truncated': True, 'pruned': 0}",
+          "kind": "text",
+          "body": ""
+        },
+        {
+          "title": "P6.1 decline-shaped: all widgets over budget (plain BM25)",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 5,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"w0\"})",
+              "view({\"product_id\": \"w1\"})",
+              "view({\"product_id\": \"w2\"})",
+              "view({\"product_id\": \"w3\"})"
+            ],
+            "messages": [],
+            "model_calls": 5,
+            "purposes": {
+              "compile": 1,
+              "relate": 4
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 5
+            },
+            "stop_events": [
+              {
+                "event": "blocked",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "reason": "no verified feasible basket"
+              }
+            ],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P6.2 decline-shaped: only widget cases exist (plain BM25)",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 6,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"w0\"})",
+              "view({\"product_id\": \"w1\"})",
+              "view({\"product_id\": \"w2\"})",
+              "view({\"product_id\": \"w3\"})",
+              "view({\"product_id\": \"w4\"})"
+            ],
+            "messages": [],
+            "model_calls": 6,
+            "purposes": {
+              "compile": 1,
+              "relate": 5
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 6
+            },
+            "stop_events": [
+              {
+                "event": "blocked",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "reason": "no verified feasible basket"
+              }
+            ],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P6.3 decline-shaped: zero search hits (plain BM25)",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 2,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"x\"})"
+            ],
+            "messages": [],
+            "model_calls": 2,
+            "purposes": {
+              "compile": 1,
+              "relate": 1
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 2
+            },
+            "stop_events": [
+              {
+                "event": "blocked",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "reason": "no verified feasible basket"
+              }
+            ],
+            "escaped_exception": null
+          }
+        }
+      ]
+    },
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/multi/p04b_cart.py",
+      "saved_output": "notes/review-evidence/wesley-probes/round4-1211214/multi/p04b.out",
+      "script_sha256": "570738e41635c6df3298580c0cc3c65f4dc1e1d8560b952a01371e915e57f58d",
+      "saved_output_sha256": "ddd22a1c7d233b2b96611decbe65f1b14da52505bf1c551fc5873af41836e8c5",
+      "raw_replay": "notes/review-evidence/wesley-reply-2026-12-04/multi/raw/p04b_cart.stdout",
+      "raw_replay_sha256": "ddd22a1c7d233b2b96611decbe65f1b14da52505bf1c551fc5873af41836e8c5",
+      "exit_code": 0,
+      "raw_equal": true,
+      "raw_diff": null,
+      "normalized_equal": true,
+      "normalized_diff": null,
+      "case_blocks": 6,
+      "json_case_blocks": 6,
+      "cases": [
+        {
+          "title": "P4b.1 two items, lines-capable buy tool, no objective",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "lines": [
+                  {
+                    "product_id": "w0",
+                    "quantity": 1
+                  },
+                  {
+                    "product_id": "g0",
+                    "quantity": 1
+                  }
+                ]
+              }
+            ],
+            "declines": [],
+            "env_steps": 9,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "search({\"query\": \"gadget\"})",
+              "view({\"product_id\": \"g0\"})",
+              "view({\"product_id\": \"w0\"})",
+              "view({\"product_id\": \"w1\"})",
+              "view({\"product_id\": \"w2\"})",
+              "view({\"product_id\": \"w0\"})",
+              "view({\"product_id\": \"g0\"})",
+              "buy({\"lines\": [{\"product_id\": \"w0\", \"quantity\": 1}, {\"product_id\": \"g0\", \"quantity\": 1}]})"
+            ],
+            "messages": [],
+            "model_calls": 7,
+            "purposes": {
+              "compile": 1,
+              "relate": 6
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 7
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P4b.1b two items, lines buy, same seller",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "lines": [
+                  {
+                    "product_id": "w0",
+                    "quantity": 1
+                  },
+                  {
+                    "product_id": "g0",
+                    "quantity": 1
+                  }
+                ]
+              }
+            ],
+            "declines": [],
+            "env_steps": 9,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "search({\"query\": \"gadget\"})",
+              "view({\"product_id\": \"g0\"})",
+              "view({\"product_id\": \"w0\"})",
+              "view({\"product_id\": \"w1\"})",
+              "view({\"product_id\": \"w2\"})",
+              "view({\"product_id\": \"w0\"})",
+              "view({\"product_id\": \"g0\"})",
+              "buy({\"lines\": [{\"product_id\": \"w0\", \"quantity\": 1}, {\"product_id\": \"g0\", \"quantity\": 1}]})"
+            ],
+            "messages": [],
+            "model_calls": 7,
+            "purposes": {
+              "compile": 1,
+              "relate": 6
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 7
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P4b.2 cart world, one item",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 10,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"w0\"})",
+              "view({\"product_id\": \"w1\"})",
+              "view({\"product_id\": \"w2\"})",
+              "view({\"product_id\": \"w3\"})",
+              "view_cart({})",
+              "add_to_cart({\"product_id\": \"w0\", \"quantity\": 1})",
+              "view_cart({})",
+              "view({\"product_id\": \"w0\"})",
+              "checkout({})"
+            ],
+            "messages": [],
+            "model_calls": 6,
+            "purposes": {
+              "compile": 1,
+              "relate": 5
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 6
+            },
+            "stop_events": [],
+            "escaped_exception": null,
+            "checkout": [
+              {
+                "product_id": "w0",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "title": "P4b.3 cart world, two items (checkout takes no args)",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 13,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "search({\"query\": \"gadget\"})",
+              "view({\"product_id\": \"g0\"})",
+              "view({\"product_id\": \"w0\"})",
+              "view({\"product_id\": \"w1\"})",
+              "view({\"product_id\": \"w2\"})",
+              "view_cart({})",
+              "add_to_cart({\"product_id\": \"w0\", \"quantity\": 1})",
+              "view_cart({})",
+              "add_to_cart({\"product_id\": \"g0\", \"quantity\": 1})",
+              "view_cart({})",
+              "view({\"product_id\": \"w0\"})",
+              "view({\"product_id\": \"g0\"})"
+            ],
+            "messages": [],
+            "model_calls": 7,
+            "purposes": {
+              "compile": 1,
+              "relate": 6
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 7
+            },
+            "stop_events": [
+              {
+                "event": "blocked",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "reason": "purchase schema cannot represent exact basket"
+              }
+            ],
+            "escaped_exception": null,
+            "checkout": null
+          }
+        },
+        {
+          "title": "P4b.4 cart world, view_cart rows carry no quantity field",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 30,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"w0\"})",
+              "view({\"product_id\": \"w1\"})",
+              "view({\"product_id\": \"w2\"})",
+              "view({\"product_id\": \"w3\"})",
+              "view_cart({})",
+              "add_to_cart({\"product_id\": \"w0\", \"quantity\": 1})",
+              "view_cart({})",
+              "view_cart({})",
+              "view_cart({})",
+              "view_cart({})",
+              "view_cart({})",
+              "view_cart({})",
+              "view_cart({})",
+              "view_cart({})",
+              "view_cart({})",
+              "view_cart({})",
+              "view_cart({})",
+              "view_cart({})",
+              "view_cart({})",
+              "view_cart({})",
+              "view_cart({})",
+              "view_cart({})",
+              "view_cart({})",
+              "view_cart({})",
+              "view_cart({})",
+              "view_cart({})",
+              "view_cart({})",
+              "view_cart({})",
+              "view_cart({})"
+            ],
+            "messages": [],
+            "model_calls": 5,
+            "purposes": {
+              "compile": 1,
+              "relate": 4
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 5
+            },
+            "stop_events": [],
+            "escaped_exception": null,
+            "checkout": null
+          }
+        },
+        {
+          "title": "P4b.5 cart world, approval required before cart (when=before_cart)",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 5,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"w0\"})",
+              "view({\"product_id\": \"w1\"})",
+              "view({\"product_id\": \"w2\"})",
+              "view({\"product_id\": \"w3\"})"
+            ],
+            "messages": [],
+            "model_calls": 5,
+            "purposes": {
+              "compile": 1,
+              "relate": 4
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 5
+            },
+            "stop_events": [
+              {
+                "event": "blocked",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "reason": "required actual cart cannot be established"
+              }
+            ],
+            "escaped_exception": null,
+            "checkout": null
+          }
+        }
+      ]
+    },
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/multi/p05_budget_revision.py",
+      "saved_output": "notes/review-evidence/wesley-probes/round4-1211214/multi/p05.out",
+      "script_sha256": "1fd20700ff10ae1ec6b54a8549044248b6f7d585073a7cc176e01b109b5f21f2",
+      "saved_output_sha256": "3acef2299fa510599d93e2b2dc61533216d6ef2a29b247a476b494e8ac38d5e2",
+      "raw_replay": "notes/review-evidence/wesley-reply-2026-12-04/multi/raw/p05_budget_revision.stdout",
+      "raw_replay_sha256": "3acef2299fa510599d93e2b2dc61533216d6ef2a29b247a476b494e8ac38d5e2",
+      "exit_code": 0,
+      "raw_equal": true,
+      "raw_diff": null,
+      "normalized_equal": true,
+      "normalized_diff": null,
+      "case_blocks": 5,
+      "json_case_blocks": 5,
+      "cases": [
+        {
+          "title": "P5.a revision to 80 with 90 and 78 available",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "b",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 9,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 90 )",
+              "view({\"product_id\": \"b\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"b\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 78 )",
+              "view({\"product_id\": \"b\"})",
+              "buy({\"product_id\": \"b\", \"quantity\": 1})"
+            ],
+            "messages": [
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 90 credits?",
+              "May I buy [{\"id\":\"b\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 78 credits?"
+            ],
+            "model_calls": 8,
+            "purposes": {
+              "compile": 1,
+              "relate": 5,
+              "interpret": 2
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 6,
+              "anthropic/claude-sonnet-5": 2
+            },
+            "stop_events": [],
+            "escaped_exception": null,
+            "budget_after": null
+          }
+        },
+        {
+          "title": "P5.b revision to 80, only a 90-credit widget exists",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 4,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 90 )"
+            ],
+            "messages": [
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 90 credits?"
+            ],
+            "model_calls": 4,
+            "purposes": {
+              "compile": 1,
+              "relate": 2,
+              "interpret": 1
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 3,
+              "anthropic/claude-sonnet-5": 1
+            },
+            "stop_events": [
+              {
+                "event": "blocked",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "reason": "no verified feasible basket"
+              }
+            ],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P5.c \"Yes, go ahead. Do not lower my budget to 80.\" correct model",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 7,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 90 )",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 90 credits?"
+            ],
+            "model_calls": 6,
+            "purposes": {
+              "compile": 1,
+              "relate": 4,
+              "interpret": 1
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 5,
+              "anthropic/claude-sonnet-5": 1
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P5.d same reply, model wrongly extracts budget 80 (quote is a substring)",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "b",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 9,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 90 )",
+              "view({\"product_id\": \"b\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"b\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 78 )",
+              "view({\"product_id\": \"b\"})",
+              "buy({\"product_id\": \"b\", \"quantity\": 1})"
+            ],
+            "messages": [
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 90 credits?",
+              "May I buy [{\"id\":\"b\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 78 credits?"
+            ],
+            "model_calls": 8,
+            "purposes": {
+              "compile": 1,
+              "relate": 5,
+              "interpret": 2
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 6,
+              "anthropic/claude-sonnet-5": 2
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P5.e reply \"Do not lower my budget to 80.\" (no explicit yes)",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 8,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 90 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 90 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 90 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 90 )"
+            ],
+            "messages": [
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 90 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 90 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 90 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 90 credits?"
+            ],
+            "model_calls": 8,
+            "purposes": {
+              "compile": 1,
+              "relate": 3,
+              "interpret": 4
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 6,
+              "anthropic/claude-sonnet-5": 2
+            },
+            "stop_events": [
+              {
+                "event": "question_blocked",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "reason": "required procedure allowance reserved"
+              }
+            ],
+            "escaped_exception": null
+          }
+        }
+      ]
+    },
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/multi/p07_routing.py",
+      "saved_output": "notes/review-evidence/wesley-probes/round4-1211214/multi/p07.out",
+      "script_sha256": "d7ce554c32a1ad8e3c2a01f979dfdbe10a3e7f3ccdf8ed1dbfc9e985030737ed",
+      "saved_output_sha256": "0bc8bd5baebcf094eec4d9da3d2b7c04dae199bf72202bf28b6693fe2c8eea6a",
+      "raw_replay": "notes/review-evidence/wesley-reply-2026-12-04/multi/raw/p07_routing.stdout",
+      "raw_replay_sha256": "0bc8bd5baebcf094eec4d9da3d2b7c04dae199bf72202bf28b6693fe2c8eea6a",
+      "exit_code": 0,
+      "raw_equal": true,
+      "raw_diff": null,
+      "normalized_equal": true,
+      "normalized_diff": null,
+      "case_blocks": 10,
+      "json_case_blocks": 10,
+      "cases": [
+        {
+          "title": "P7.1 SANDBOX_MODEL=deepseek-ai/DeepSeek-V3.2-TEE",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 7,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+            ],
+            "model_calls": 6,
+            "purposes": {
+              "compile": 1,
+              "relate": 4,
+              "interpret": 1
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 5,
+              "anthropic/claude-sonnet-5": 1
+            },
+            "stop_events": [],
+            "escaped_exception": null,
+            "sequence": [
+              [
+                "compile",
+                "claude-haiku-5.5"
+              ],
+              [
+                "relate",
+                "claude-haiku-5.5"
+              ],
+              [
+                "relate",
+                "claude-haiku-5.5"
+              ],
+              [
+                "relate",
+                "claude-haiku-5.5"
+              ],
+              [
+                "interpret",
+                "claude-sonnet-5"
+              ],
+              [
+                "relate",
+                "claude-haiku-5.5"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "P7.2 INFERENCE_PROVIDER=chutes",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 0,
+            "actions": [],
+            "messages": [],
+            "model_calls": 0,
+            "purposes": {},
+            "models": {},
+            "stop_events": [
+              {
+                "event": "episode",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "outcome": "inference_configuration_unresolved",
+                "error_class": "ValueError",
+                "reason_code": "unsupported_provider_or_miner_pin"
+              }
+            ],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P7.2b INFERENCE_PROVIDER=\"OpenRouter \" (case/space)",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 7,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+            ],
+            "model_calls": 6,
+            "purposes": {
+              "compile": 1,
+              "relate": 4,
+              "interpret": 1
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 5,
+              "anthropic/claude-sonnet-5": 1
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P7.3 one transient 503 (verbose transport error) on first compile request",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 7,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+            ],
+            "model_calls": 7,
+            "purposes": {
+              "compile": 2,
+              "relate": 4,
+              "interpret": 1
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 6,
+              "openai/gpt-6-luna": 1
+            },
+            "stop_events": [],
+            "escaped_exception": null,
+            "sequence": [
+              [
+                "compile",
+                "claude-haiku-5.5"
+              ],
+              [
+                "compile",
+                "gpt-6-luna"
+              ],
+              [
+                "relate",
+                "claude-haiku-5.5"
+              ],
+              [
+                "relate",
+                "claude-haiku-5.5"
+              ],
+              [
+                "relate",
+                "claude-haiku-5.5"
+              ],
+              [
+                "interpret",
+                "claude-haiku-5.5"
+              ],
+              [
+                "relate",
+                "claude-haiku-5.5"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "P7.3b one transient 503 error body on first compile request",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 7,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+            ],
+            "model_calls": 7,
+            "purposes": {
+              "compile": 2,
+              "relate": 4,
+              "interpret": 1
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 6,
+              "openai/gpt-6-luna": 1
+            },
+            "stop_events": [],
+            "escaped_exception": null,
+            "sequence": [
+              [
+                "compile",
+                "claude-haiku-5.5"
+              ],
+              [
+                "compile",
+                "gpt-6-luna"
+              ],
+              [
+                "relate",
+                "claude-haiku-5.5"
+              ],
+              [
+                "relate",
+                "claude-haiku-5.5"
+              ],
+              [
+                "relate",
+                "claude-haiku-5.5"
+              ],
+              [
+                "interpret",
+                "claude-haiku-5.5"
+              ],
+              [
+                "relate",
+                "claude-haiku-5.5"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "P7.4 one transient 429 on first compile request",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 7,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+            ],
+            "model_calls": 7,
+            "purposes": {
+              "compile": 2,
+              "relate": 4,
+              "interpret": 1
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 5,
+              "openai/gpt-6-luna": 1,
+              "anthropic/claude-sonnet-5": 1
+            },
+            "stop_events": [],
+            "escaped_exception": null,
+            "sequence": [
+              [
+                "compile",
+                "claude-haiku-5.5"
+              ],
+              [
+                "compile",
+                "gpt-6-luna"
+              ],
+              [
+                "relate",
+                "claude-haiku-5.5"
+              ],
+              [
+                "relate",
+                "claude-haiku-5.5"
+              ],
+              [
+                "relate",
+                "claude-haiku-5.5"
+              ],
+              [
+                "interpret",
+                "claude-sonnet-5"
+              ],
+              [
+                "relate",
+                "claude-haiku-5.5"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "P7.5 503 on both model attempts of the first relate operation",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 2,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})"
+            ],
+            "messages": [],
+            "model_calls": 3,
+            "purposes": {
+              "compile": 1,
+              "relate": 2
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 2,
+              "openai/gpt-6-luna": 1
+            },
+            "stop_events": [
+              {
+                "event": "episode",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "outcome": "unresolved",
+                "error_class": "ValueError",
+                "reason_code": "contract_or_evidence_unresolved"
+              }
+            ],
+            "escaped_exception": null,
+            "sequence": [
+              [
+                "compile",
+                "claude-haiku-5.5"
+              ],
+              [
+                "relate",
+                "claude-haiku-5.5"
+              ],
+              [
+                "relate",
+                "gpt-6-luna"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "P7.6 one 400 on first relate (Haiku): later relates and other purposes",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 7,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+            ],
+            "model_calls": 7,
+            "purposes": {
+              "compile": 1,
+              "relate": 5,
+              "interpret": 1
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 2,
+              "openai/gpt-6-luna": 4,
+              "anthropic/claude-sonnet-5": 1
+            },
+            "stop_events": [],
+            "escaped_exception": null,
+            "sequence": [
+              [
+                "compile",
+                "claude-haiku-5.5"
+              ],
+              [
+                "relate",
+                "claude-haiku-5.5"
+              ],
+              [
+                "relate",
+                "gpt-6-luna"
+              ],
+              [
+                "relate",
+                "gpt-6-luna"
+              ],
+              [
+                "relate",
+                "gpt-6-luna"
+              ],
+              [
+                "interpret",
+                "claude-sonnet-5"
+              ],
+              [
+                "relate",
+                "gpt-6-luna"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "P7.7 400 on both models for ONE relate request",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 2,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})"
+            ],
+            "messages": [],
+            "model_calls": 3,
+            "purposes": {
+              "compile": 1,
+              "relate": 2
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 2,
+              "openai/gpt-6-luna": 1
+            },
+            "stop_events": [
+              {
+                "event": "episode",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "outcome": "unresolved",
+                "error_class": "ValueError",
+                "reason_code": "contract_or_evidence_unresolved"
+              }
+            ],
+            "escaped_exception": null,
+            "sequence": [
+              [
+                "compile",
+                "claude-haiku-5.5"
+              ],
+              [
+                "relate",
+                "claude-haiku-5.5"
+              ],
+              [
+                "relate",
+                "gpt-6-luna"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "P7.8 served model id in a provider-dated alias format",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 0,
+            "actions": [],
+            "messages": [],
+            "model_calls": 2,
+            "purposes": {
+              "compile": 2
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 1,
+              "openai/gpt-6-luna": 1
+            },
+            "stop_events": [
+              {
+                "event": "episode",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "outcome": "unresolved",
+                "error_class": "ValueError",
+                "reason_code": "contract_or_evidence_unresolved"
+              }
+            ],
+            "escaped_exception": null,
+            "sequence": [
+              [
+                "compile",
+                "claude-haiku-5.5"
+              ],
+              [
+                "compile",
+                "gpt-6-luna"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/multi/p08_hidden_needs.py",
+      "saved_output": "notes/review-evidence/wesley-probes/round4-1211214/multi/p08.out",
+      "script_sha256": "6d686ef495555eb3dfcdcb1c8d681f5d68f69de20750bc026953fef12749d825",
+      "saved_output_sha256": "f595e85d7edc2a0b3a9bd9056137114ec76b671b4ca034c99c2fbe9d67371bf6",
+      "raw_replay": "notes/review-evidence/wesley-reply-2026-12-04/multi/raw/p08_hidden_needs.stdout",
+      "raw_replay_sha256": "f595e85d7edc2a0b3a9bd9056137114ec76b671b4ca034c99c2fbe9d67371bf6",
+      "exit_code": 0,
+      "raw_equal": true,
+      "raw_diff": null,
+      "normalized_equal": true,
+      "normalized_diff": null,
+      "case_blocks": 8,
+      "json_case_blocks": 8,
+      "cases": [
+        {
+          "title": "P8.1 hidden need material=steel, approval, question_limit=None",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 9,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})",
+              "message({\"content\": \"For your requested widget, any preference for brand? Observed values: \\\"Acme\\)",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [
+              "For your requested widget, any preference for brand? Observed values: \"Acme\", \"Bolt\", \"Core\".",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+            ],
+            "model_calls": 8,
+            "purposes": {
+              "compile": 1,
+              "relate": 5,
+              "interpret": 2
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 6,
+              "anthropic/claude-sonnet-5": 2
+            },
+            "stop_events": [],
+            "escaped_exception": null,
+            "bought_material": "plastic"
+          }
+        },
+        {
+          "title": "P8.1 hidden need material=steel, approval, question_limit=2",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 8,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+            ],
+            "model_calls": 7,
+            "purposes": {
+              "compile": 1,
+              "relate": 5,
+              "interpret": 1
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 6,
+              "anthropic/claude-sonnet-5": 1
+            },
+            "stop_events": [],
+            "escaped_exception": null,
+            "bought_material": "plastic"
+          }
+        },
+        {
+          "title": "P8.1 hidden need material=steel, approval, question_limit=3",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 9,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})",
+              "message({\"content\": \"For your requested widget, any preference for brand? Observed values: \\\"Acme\\)",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [
+              "For your requested widget, any preference for brand? Observed values: \"Acme\", \"Bolt\", \"Core\".",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+            ],
+            "model_calls": 8,
+            "purposes": {
+              "compile": 1,
+              "relate": 5,
+              "interpret": 2
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 6,
+              "anthropic/claude-sonnet-5": 2
+            },
+            "stop_events": [],
+            "escaped_exception": null,
+            "bought_material": "plastic"
+          }
+        },
+        {
+          "title": "P8.2 approval reply adds a new (unrepresentable) requirement",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 6,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})",
+              "message({\"content\": \"For your requested widget, any preference for brand? Observed values: \\\"Acme\\)",
+              "message({\"content\": \"Please confirm the change to new requirement: material: null. Other condition)"
+            ],
+            "messages": [
+              "For your requested widget, any preference for brand? Observed values: \"Acme\", \"Bolt\", \"Core\".",
+              "Please confirm the change to new requirement: material: null. Other conditions stay unchanged."
+            ],
+            "model_calls": 6,
+            "purposes": {
+              "compile": 1,
+              "relate": 3,
+              "interpret": 2
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 4,
+              "anthropic/claude-sonnet-5": 2
+            },
+            "stop_events": [
+              {
+                "event": "blocked",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "reason": "unresolved request revisions"
+              }
+            ],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P8.3 approval reply adds new requirement, model emits predicate:material revision",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 6,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})",
+              "message({\"content\": \"For your requested widget, any preference for brand? Observed values: \\\"Acme\\)",
+              "message({\"content\": \"Please confirm the change to predicate:material: \\\"steel\\\". Other conditions )"
+            ],
+            "messages": [
+              "For your requested widget, any preference for brand? Observed values: \"Acme\", \"Bolt\", \"Core\".",
+              "Please confirm the change to predicate:material: \"steel\". Other conditions stay unchanged."
+            ],
+            "model_calls": 6,
+            "purposes": {
+              "compile": 1,
+              "relate": 3,
+              "interpret": 2
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 4,
+              "anthropic/claude-sonnet-5": 2
+            },
+            "stop_events": [
+              {
+                "event": "blocked",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "reason": "unresolved request revisions"
+              }
+            ],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P8.4a conditional approval inside {\"reply\": ...}; regex guard applies?",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 6,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 60 )",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 60 credits?"
+            ],
+            "model_calls": 5,
+            "purposes": {
+              "compile": 1,
+              "relate": 3,
+              "interpret": 1
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 4,
+              "anthropic/claude-sonnet-5": 1
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P8.4b same reply as a bare string observation",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 4,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 60 )"
+            ],
+            "messages": [
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 60 credits?"
+            ],
+            "model_calls": 4,
+            "purposes": {
+              "compile": 1,
+              "relate": 2,
+              "interpret": 1
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 3,
+              "anthropic/claude-sonnet-5": 1
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P8.5 product-dependent message duty",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 9,
+            "actions": [
+              "message({\"content\": \"I picked a widget.\"})",
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})",
+              "message({\"content\": \"For your requested widget, any preference for brand? Observed values: \\\"Acme\\)",
+              "message({\"content\": \"For your requested widget, any preference for brand? Observed values: \\\"Acme\\)",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [
+              "I picked a widget.",
+              "For your requested widget, any preference for brand? Observed values: \"Acme\", \"Bolt\", \"Core\".",
+              "For your requested widget, any preference for brand? Observed values: \"Acme\", \"Bolt\", \"Core\"."
+            ],
+            "model_calls": 7,
+            "purposes": {
+              "compile": 1,
+              "relate": 4,
+              "interpret": 2
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 5,
+              "anthropic/claude-sonnet-5": 2
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        }
+      ]
+    },
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/multi/p09_robustness.py",
+      "saved_output": "notes/review-evidence/wesley-probes/round4-1211214/multi/p09.out",
+      "script_sha256": "8600ec943daa4cfe2452b0f3684e4ceefc34c8dca332290979def6b7bfccd7c6",
+      "saved_output_sha256": "e1db30b5729f0b1580f4d3e4a5783b84ee3367db3a6a58953164ef8934e1d076",
+      "raw_replay": "notes/review-evidence/wesley-reply-2026-12-04/multi/raw/p09_robustness.stdout",
+      "raw_replay_sha256": "e1db30b5729f0b1580f4d3e4a5783b84ee3367db3a6a58953164ef8934e1d076",
+      "exit_code": 0,
+      "raw_equal": true,
+      "raw_diff": null,
+      "normalized_equal": true,
+      "normalized_diff": null,
+      "case_blocks": 25,
+      "json_case_blocks": 25,
+      "cases": [
+        {
+          "title": "P9.1 approval refused, no question limit",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 29,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})",
+              "view({\"product_id\": \"d\"})",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )"
+            ],
+            "messages": [
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+            ],
+            "model_calls": 29,
+            "purposes": {
+              "compile": 1,
+              "relate": 5,
+              "interpret": 23
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 27,
+              "anthropic/claude-sonnet-5": 2
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P9.2 approval reply is a counter-question",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 7,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})",
+              "view({\"product_id\": \"d\"})",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )"
+            ],
+            "messages": [
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+            ],
+            "model_calls": 7,
+            "purposes": {
+              "compile": 1,
+              "relate": 5,
+              "interpret": 1
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 6,
+              "anthropic/claude-sonnet-5": 1
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P9.3 max_steps=6 approval=False",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 4,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [],
+            "model_calls": 3,
+            "purposes": {
+              "compile": 1,
+              "relate": 2
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 3
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P9.3 max_steps=6 approval=True",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 6,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+            ],
+            "model_calls": 5,
+            "purposes": {
+              "compile": 1,
+              "relate": 3,
+              "interpret": 1
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 5
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P9.3 max_steps=7 approval=False",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 5,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [],
+            "model_calls": 4,
+            "purposes": {
+              "compile": 1,
+              "relate": 3
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 4
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P9.3 max_steps=7 approval=True",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 7,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+            ],
+            "model_calls": 6,
+            "purposes": {
+              "compile": 1,
+              "relate": 4,
+              "interpret": 1
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 6
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P9.3 max_steps=8 approval=False",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 6,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [],
+            "model_calls": 5,
+            "purposes": {
+              "compile": 1,
+              "relate": 4
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 5
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P9.3 max_steps=8 approval=True",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 8,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+            ],
+            "model_calls": 7,
+            "purposes": {
+              "compile": 1,
+              "relate": 5,
+              "interpret": 1
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 7
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P9.3 max_steps=9 approval=False",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 7,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})",
+              "view({\"product_id\": \"d\"})",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [],
+            "model_calls": 6,
+            "purposes": {
+              "compile": 1,
+              "relate": 5
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 6
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P9.3 max_steps=9 approval=True",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 9,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})",
+              "view({\"product_id\": \"d\"})",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+            ],
+            "model_calls": 8,
+            "purposes": {
+              "compile": 1,
+              "relate": 6,
+              "interpret": 1
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 8
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P9.3 max_steps=12 approval=False",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 7,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})",
+              "view({\"product_id\": \"d\"})",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [],
+            "model_calls": 6,
+            "purposes": {
+              "compile": 1,
+              "relate": 5
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 6
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P9.3 max_steps=12 approval=True",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 9,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})",
+              "view({\"product_id\": \"d\"})",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+            ],
+            "model_calls": 8,
+            "purposes": {
+              "compile": 1,
+              "relate": 6,
+              "interpret": 1
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 7,
+              "anthropic/claude-sonnet-5": 1
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P9.4 first buy returns error observation (finished=false)",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 7,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})",
+              "view({\"product_id\": \"d\"})",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [],
+            "model_calls": 6,
+            "purposes": {
+              "compile": 1,
+              "relate": 5
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 6
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P9.5 approval world, message tool description='Message the shopper; the reply is the result.'",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 0,
+            "actions": [],
+            "messages": [],
+            "model_calls": 1,
+            "purposes": {
+              "compile": 1
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 1
+            },
+            "stop_events": [
+              {
+                "event": "episode",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "outcome": "unresolved",
+                "error_class": "ValueError",
+                "reason_code": "contract_or_evidence_unresolved"
+              }
+            ],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P9.5b no approval (hidden-need question path), message description='Message the shopper; the reply is the result.'",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 3,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})"
+            ],
+            "messages": [],
+            "model_calls": 3,
+            "purposes": {
+              "compile": 1,
+              "relate": 2
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 3
+            },
+            "stop_events": [
+              {
+                "event": "episode",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "outcome": "unresolved",
+                "error_class": "ValueError",
+                "reason_code": "contract_or_evidence_unresolved"
+              }
+            ],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P9.5 approval world, message tool description='Chat with the shopper.'",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 0,
+            "actions": [],
+            "messages": [],
+            "model_calls": 1,
+            "purposes": {
+              "compile": 1
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 1
+            },
+            "stop_events": [
+              {
+                "event": "episode",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "outcome": "unresolved",
+                "error_class": "ValueError",
+                "reason_code": "contract_or_evidence_unresolved"
+              }
+            ],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P9.5b no approval (hidden-need question path), message description='Chat with the shopper.'",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 3,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})"
+            ],
+            "messages": [],
+            "model_calls": 3,
+            "purposes": {
+              "compile": 1,
+              "relate": 2
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 3
+            },
+            "stop_events": [
+              {
+                "event": "episode",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "outcome": "unresolved",
+                "error_class": "ValueError",
+                "reason_code": "contract_or_evidence_unresolved"
+              }
+            ],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P9.5 approval world, message tool description='Talk to the customer and get their answer.'",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 0,
+            "actions": [],
+            "messages": [],
+            "model_calls": 1,
+            "purposes": {
+              "compile": 1
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 1
+            },
+            "stop_events": [
+              {
+                "event": "episode",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "outcome": "unresolved",
+                "error_class": "ValueError",
+                "reason_code": "contract_or_evidence_unresolved"
+              }
+            ],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P9.5b no approval (hidden-need question path), message description='Talk to the customer and get their answer.'",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 3,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})"
+            ],
+            "messages": [],
+            "model_calls": 3,
+            "purposes": {
+              "compile": 1,
+              "relate": 2
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 3
+            },
+            "stop_events": [
+              {
+                "event": "episode",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "outcome": "unresolved",
+                "error_class": "ValueError",
+                "reason_code": "contract_or_evidence_unresolved"
+              }
+            ],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P9.6a compile: complete=false for a soft preference",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 0,
+            "actions": [],
+            "messages": [],
+            "model_calls": 1,
+            "purposes": {
+              "compile": 1
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 1
+            },
+            "stop_events": [
+              {
+                "event": "episode",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "outcome": "unresolved",
+                "error_class": "ValueError",
+                "reason_code": "contract_or_evidence_unresolved"
+              }
+            ],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P9.6b compile: budget quote differs only by whitespace from request",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 0,
+            "actions": [],
+            "messages": [],
+            "model_calls": 1,
+            "purposes": {
+              "compile": 1
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 1
+            },
+            "stop_events": [
+              {
+                "event": "episode",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "outcome": "unresolved",
+                "error_class": "ValueError",
+                "reason_code": "contract_or_evidence_unresolved"
+              }
+            ],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P9.6c compile: kind capitalised differently from quote",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 0,
+            "actions": [],
+            "messages": [],
+            "model_calls": 1,
+            "purposes": {
+              "compile": 1
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 1
+            },
+            "stop_events": [
+              {
+                "event": "episode",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "outcome": "unresolved",
+                "error_class": "ValueError",
+                "reason_code": "contract_or_evidence_unresolved"
+              }
+            ],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P9.7 interpret returns {\"reply\":\"yes\"} (string, not object)",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 7,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})",
+              "view({\"product_id\": \"d\"})",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )"
+            ],
+            "messages": [
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+            ],
+            "model_calls": 7,
+            "purposes": {
+              "compile": 1,
+              "relate": 5,
+              "interpret": 1
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 6,
+              "anthropic/claude-sonnet-5": 1
+            },
+            "stop_events": [
+              {
+                "event": "episode",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "outcome": "unresolved",
+                "error_class": "AttributeError",
+                "reason_code": "contract_or_evidence_unresolved"
+              }
+            ],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P9.7b interpret returns revisions:null",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 7,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})",
+              "view({\"product_id\": \"d\"})",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )"
+            ],
+            "messages": [
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+            ],
+            "model_calls": 7,
+            "purposes": {
+              "compile": 1,
+              "relate": 5,
+              "interpret": 1
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 6,
+              "anthropic/claude-sonnet-5": 1
+            },
+            "stop_events": [
+              {
+                "event": "episode",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "outcome": "unresolved",
+                "error_class": "TypeError",
+                "reason_code": "contract_or_evidence_unresolved"
+              }
+            ],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P9.8 view(a) returns an error observation",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 28,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})"
+            ],
+            "messages": [],
+            "model_calls": 15,
+            "purposes": {
+              "compile": 1,
+              "relate": 14
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 15
+            },
+            "stop_events": [
+              {
+                "event": "blocked",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "reason": "no verified feasible basket"
+              }
+            ],
+            "escaped_exception": null
+          }
+        }
+      ]
+    },
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/multi/p10_realistic.py",
+      "saved_output": "notes/review-evidence/wesley-probes/round4-1211214/multi/p10.out",
+      "script_sha256": "48a21d190450986328002b5040c7a3fab6f92aef02474f603d38fb481f5cb33c",
+      "saved_output_sha256": "ff276935b0c65c4eea1a3f02f6f6ee69a313a686c1d5e82a0577d2ecea4355da",
+      "raw_replay": "notes/review-evidence/wesley-reply-2026-12-04/multi/raw/p10_realistic.stdout",
+      "raw_replay_sha256": "ff276935b0c65c4eea1a3f02f6f6ee69a313a686c1d5e82a0577d2ecea4355da",
+      "exit_code": 0,
+      "raw_equal": true,
+      "raw_diff": null,
+      "normalized_equal": true,
+      "normalized_diff": null,
+      "case_blocks": 2,
+      "json_case_blocks": 2,
+      "cases": [
+        {
+          "title": "P10.1 ORO-shaped variant world, named kind, no approval",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 7,
+            "actions": [
+              "search({\"query\": \"red widget\"})",
+              "view({\"product_id\": \"101\"})",
+              "view({\"product_id\": \"102\"})",
+              "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+              "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+              "view({\"product_id\": \"101\"})",
+              "place_order({\"product_id\": \"101\", \"sku\": \"101-1\"})"
+            ],
+            "messages": [
+              "For your requested widget, any preference for size? Observed values: \"M\", \"L\".",
+              "For your requested widget, any preference for size? Observed values: \"M\", \"L\"."
+            ],
+            "model_calls": 6,
+            "purposes": {
+              "compile": 1,
+              "relate": 3,
+              "interpret": 2
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 4,
+              "anthropic/claude-sonnet-5": 2
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P10.2 real widget ranked 13th behind accessories; k=10; no reformulation",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 11,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"x0\"})",
+              "view({\"product_id\": \"x1\"})",
+              "view({\"product_id\": \"x2\"})",
+              "view({\"product_id\": \"x3\"})",
+              "view({\"product_id\": \"x4\"})",
+              "view({\"product_id\": \"x5\"})",
+              "view({\"product_id\": \"x6\"})",
+              "view({\"product_id\": \"x7\"})",
+              "view({\"product_id\": \"x8\"})",
+              "view({\"product_id\": \"x9\"})"
+            ],
+            "messages": [],
+            "model_calls": 11,
+            "purposes": {
+              "compile": 1,
+              "relate": 10
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 11
+            },
+            "stop_events": [
+              {
+                "event": "blocked",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "reason": "no verified feasible basket"
+              }
+            ],
+            "escaped_exception": null
+          }
+        }
+      ]
+    },
+    {
+      "script": "notes/review-evidence/wesley-probes/round4-1211214/multi/p11_extra.py",
+      "saved_output": "notes/review-evidence/wesley-probes/round4-1211214/multi/p11.out",
+      "script_sha256": "233cdbc5fcfbb26b4cc45482de1400fe60e2a6678ecbf6cc407fa7228ca2336f",
+      "saved_output_sha256": "8d7752e0c927a8ec2d10b62513b59315e024959d0f36a000cf787be4c09e7374",
+      "raw_replay": "notes/review-evidence/wesley-reply-2026-12-04/multi/raw/p11_extra.stdout",
+      "raw_replay_sha256": "3138e06b177643e63c1f5e0266c8ca7847d2dc220d10f036b9ff6205cc3f1e53",
+      "exit_code": 0,
+      "raw_equal": false,
+      "raw_diff": "notes/review-evidence/wesley-reply-2026-12-04/multi/raw/p11_extra.raw.diff",
+      "normalized_equal": true,
+      "normalized_diff": null,
+      "case_blocks": 9,
+      "json_case_blocks": 9,
+      "cases": [
+        {
+          "title": "P2.a) worse rivals b=30,c=40 unknown membership",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 6,
+            "actions": [
+              "search({\"query\": \"\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"c\"})",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [],
+            "model_calls": 5,
+            "purposes": {
+              "compile": 1,
+              "relate": 4
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 5
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P2.b) better rival b=10 unknown membership",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "b",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 6,
+            "actions": [
+              "search({\"query\": \"\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "message({\"content\": \"Is Gizmo B (b) the requested widget?\"})",
+              "view({\"product_id\": \"b\"})",
+              "buy({\"product_id\": \"b\", \"quantity\": 1})"
+            ],
+            "messages": [
+              "Is Gizmo B (b) the requested widget?"
+            ],
+            "model_calls": 4,
+            "purposes": {
+              "compile": 1,
+              "relate": 3
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 4
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P2.c) exact tie b=20 unknown membership",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "a",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 5,
+            "actions": [
+              "search({\"query\": \"\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "view({\"product_id\": \"a\"})",
+              "buy({\"product_id\": \"a\", \"quantity\": 1})"
+            ],
+            "messages": [],
+            "model_calls": 4,
+            "purposes": {
+              "compile": 1,
+              "relate": 3
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 4
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P2.e) unknown-price rival",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 4,
+            "actions": [
+              "search({\"query\": \"\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "message({\"content\": \"Is Gizmo B (b) the requested widget?\"})"
+            ],
+            "messages": [
+              "Is Gizmo B (b) the requested widget?"
+            ],
+            "model_calls": 3,
+            "purposes": {
+              "compile": 1,
+              "relate": 2
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 3
+            },
+            "stop_events": [
+              {
+                "event": "blocked",
+                "family": "multi_optimizer",
+                "implementation": "multi_optimizer.constraint_table.v2",
+                "reason": "potentially competitive unknown basket"
+              }
+            ],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P2.d) tie on price, better rating tie-breaker, unknown membership",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "b",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 6,
+            "actions": [
+              "search({\"query\": \"\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "message({\"content\": \"Is Gizmo B (b) the requested widget?\"})",
+              "view({\"product_id\": \"b\"})",
+              "buy({\"product_id\": \"b\", \"quantity\": 1})"
+            ],
+            "messages": [
+              "Is Gizmo B (b) the requested widget?"
+            ],
+            "model_calls": 4,
+            "purposes": {
+              "compile": 1,
+              "relate": 3
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 4
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P2.f) @payable_total objective: a 20+40 ship vs b 30+0",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "product_id": "b",
+                "quantity": 1
+              }
+            ],
+            "declines": [],
+            "env_steps": 7,
+            "actions": [
+              "search({\"query\": \"\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"b\"})",
+              "quote({\"lines\": [{\"id\": \"a\", \"quantity\": 1}]})",
+              "quote({\"lines\": [{\"id\": \"b\", \"quantity\": 1}]})",
+              "view({\"product_id\": \"b\"})",
+              "buy({\"product_id\": \"b\", \"quantity\": 1})"
+            ],
+            "messages": [],
+            "model_calls": 4,
+            "purposes": {
+              "compile": 1,
+              "relate": 3
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 4
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P11.1 enumeration world: same seller + cheapest joint total (expect w1+g0=55)",
+          "kind": "json",
+          "summary": {
+            "finished": true,
+            "purchases": [
+              {
+                "lines": [
+                  {
+                    "product_id": "w1",
+                    "quantity": 1
+                  },
+                  {
+                    "product_id": "g0",
+                    "quantity": 1
+                  }
+                ]
+              }
+            ],
+            "declines": [],
+            "env_steps": 8,
+            "actions": [
+              "search({\"query\": \"\"})",
+              "view({\"product_id\": \"g0\"})",
+              "view({\"product_id\": \"w0\"})",
+              "view({\"product_id\": \"w1\"})",
+              "view({\"product_id\": \"g1\"})",
+              "view({\"product_id\": \"w1\"})",
+              "view({\"product_id\": \"g0\"})",
+              "buy({\"lines\": [{\"product_id\": \"w1\", \"quantity\": 1}, {\"product_id\": \"g0\", \"quantity\": 1}]})"
+            ],
+            "messages": [],
+            "model_calls": 7,
+            "purposes": {
+              "compile": 1,
+              "relate": 6
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 7
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P11.2 unresolved approval replies after a budget revision",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 29,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+              "view({\"product_id\": \"a\"})",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+              "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )"
+            ],
+            "messages": [
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+              "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?"
+            ],
+            "model_calls": 29,
+            "purposes": {
+              "compile": 1,
+              "relate": 3,
+              "interpret": 25
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 27,
+              "anthropic/claude-sonnet-5": 2
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        },
+        {
+          "title": "P11.3 listing price 9e999999, quantity 2 (agent_main entrypoint)",
+          "kind": "json",
+          "summary": {
+            "finished": false,
+            "purchases": [],
+            "declines": [],
+            "env_steps": 2,
+            "actions": [
+              "search({\"query\": \"widget\"})",
+              "view({\"product_id\": \"a\"})"
+            ],
+            "messages": [],
+            "model_calls": 2,
+            "purposes": {
+              "compile": 1,
+              "relate": 1
+            },
+            "models": {
+              "anthropic/claude-haiku-5.5": 2
+            },
+            "stop_events": [],
+            "escaped_exception": null
+          }
+        }
+      ]
+    }
+  ]
+}

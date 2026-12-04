@@ -1,0 +1,8 @@
+baseline: stock int, currency 'credits'                 -> BUY w1     steps=4 calls=6 {'outcome': 'finished'}
+stock as text 'in stock'                                -> UNFINISHED steps=2 calls=4 {'outcome': 'unresolved'}
+stock field absent                                      -> UNFINISHED steps=2 calls=4 {'outcome': 'unresolved'}
+availability text field instead of stock                -> UNFINISHED steps=2 calls=4 {'outcome': 'unresolved'}
+currency field absent (price is a bare number)          -> UNFINISHED steps=2 calls=4 {'outcome': 'unresolved'}
+currency 'credit' vs request 'credits'                  -> UNFINISHED steps=2 calls=4 {'outcome': 'unresolved'}
+budget in 'US cents', currency 'USD cents'              -> UNFINISHED steps=2 calls=4 {'outcome': 'unresolved'}
+budget in 'US cents', currency 'cents'                  -> UNFINISHED steps=2 calls=4 {'outcome': 'unresolved'}

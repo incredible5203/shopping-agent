@@ -1,0 +1,527 @@
+====================================================================================================
+P7.1 SANDBOX_MODEL=deepseek-ai/DeepSeek-V3.2-TEE
+{
+ "finished": true,
+ "purchases": [
+  {
+   "product_id": "a",
+   "quantity": 1
+  }
+ ],
+ "declines": [],
+ "env_steps": 7,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "view({\"product_id\": \"a\"})",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+  "view({\"product_id\": \"a\"})",
+  "buy({\"product_id\": \"a\", \"quantity\": 1})"
+ ],
+ "messages": [
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+ ],
+ "model_calls": 6,
+ "purposes": {
+  "compile": 1,
+  "relate": 4,
+  "interpret": 1
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 5,
+  "anthropic/claude-sonnet-5": 1
+ },
+ "stop_events": [],
+ "escaped_exception": null,
+ "sequence": [
+  [
+   "compile",
+   "claude-haiku-5.5"
+  ],
+  [
+   "relate",
+   "claude-haiku-5.5"
+  ],
+  [
+   "relate",
+   "claude-haiku-5.5"
+  ],
+  [
+   "relate",
+   "claude-haiku-5.5"
+  ],
+  [
+   "interpret",
+   "claude-sonnet-5"
+  ],
+  [
+   "relate",
+   "claude-haiku-5.5"
+  ]
+ ]
+}
+====================================================================================================
+P7.2 INFERENCE_PROVIDER=chutes
+{
+ "finished": false,
+ "purchases": [],
+ "declines": [],
+ "env_steps": 0,
+ "actions": [],
+ "messages": [],
+ "model_calls": 0,
+ "purposes": {},
+ "models": {},
+ "stop_events": [
+  {
+   "event": "episode",
+   "family": "multi_optimizer",
+   "implementation": "multi_optimizer.constraint_table.v2",
+   "outcome": "inference_configuration_unresolved",
+   "error_class": "ValueError",
+   "reason_code": "unsupported_provider_or_miner_pin"
+  }
+ ],
+ "escaped_exception": null
+}
+====================================================================================================
+P7.2b INFERENCE_PROVIDER="OpenRouter " (case/space)
+{
+ "finished": true,
+ "purchases": [
+  {
+   "product_id": "a",
+   "quantity": 1
+  }
+ ],
+ "declines": [],
+ "env_steps": 7,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "view({\"product_id\": \"a\"})",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+  "view({\"product_id\": \"a\"})",
+  "buy({\"product_id\": \"a\", \"quantity\": 1})"
+ ],
+ "messages": [
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+ ],
+ "model_calls": 6,
+ "purposes": {
+  "compile": 1,
+  "relate": 4,
+  "interpret": 1
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 5,
+  "anthropic/claude-sonnet-5": 1
+ },
+ "stop_events": [],
+ "escaped_exception": null
+}
+====================================================================================================
+P7.3 one transient 503 (verbose transport error) on first compile request
+{
+ "finished": true,
+ "purchases": [
+  {
+   "product_id": "a",
+   "quantity": 1
+  }
+ ],
+ "declines": [],
+ "env_steps": 7,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "view({\"product_id\": \"a\"})",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+  "view({\"product_id\": \"a\"})",
+  "buy({\"product_id\": \"a\", \"quantity\": 1})"
+ ],
+ "messages": [
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+ ],
+ "model_calls": 7,
+ "purposes": {
+  "compile": 2,
+  "relate": 4,
+  "interpret": 1
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 6,
+  "openai/gpt-6-luna": 1
+ },
+ "stop_events": [],
+ "escaped_exception": null,
+ "sequence": [
+  [
+   "compile",
+   "claude-haiku-5.5"
+  ],
+  [
+   "compile",
+   "gpt-6-luna"
+  ],
+  [
+   "relate",
+   "claude-haiku-5.5"
+  ],
+  [
+   "relate",
+   "claude-haiku-5.5"
+  ],
+  [
+   "relate",
+   "claude-haiku-5.5"
+  ],
+  [
+   "interpret",
+   "claude-haiku-5.5"
+  ],
+  [
+   "relate",
+   "claude-haiku-5.5"
+  ]
+ ]
+}
+====================================================================================================
+P7.3b one transient 503 error body on first compile request
+{
+ "finished": true,
+ "purchases": [
+  {
+   "product_id": "a",
+   "quantity": 1
+  }
+ ],
+ "declines": [],
+ "env_steps": 7,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "view({\"product_id\": \"a\"})",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+  "view({\"product_id\": \"a\"})",
+  "buy({\"product_id\": \"a\", \"quantity\": 1})"
+ ],
+ "messages": [
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+ ],
+ "model_calls": 7,
+ "purposes": {
+  "compile": 2,
+  "relate": 4,
+  "interpret": 1
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 6,
+  "openai/gpt-6-luna": 1
+ },
+ "stop_events": [],
+ "escaped_exception": null,
+ "sequence": [
+  [
+   "compile",
+   "claude-haiku-5.5"
+  ],
+  [
+   "compile",
+   "gpt-6-luna"
+  ],
+  [
+   "relate",
+   "claude-haiku-5.5"
+  ],
+  [
+   "relate",
+   "claude-haiku-5.5"
+  ],
+  [
+   "relate",
+   "claude-haiku-5.5"
+  ],
+  [
+   "interpret",
+   "claude-haiku-5.5"
+  ],
+  [
+   "relate",
+   "claude-haiku-5.5"
+  ]
+ ]
+}
+====================================================================================================
+P7.4 one transient 429 on first compile request
+{
+ "finished": true,
+ "purchases": [
+  {
+   "product_id": "a",
+   "quantity": 1
+  }
+ ],
+ "declines": [],
+ "env_steps": 7,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "view({\"product_id\": \"a\"})",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+  "view({\"product_id\": \"a\"})",
+  "buy({\"product_id\": \"a\", \"quantity\": 1})"
+ ],
+ "messages": [
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+ ],
+ "model_calls": 7,
+ "purposes": {
+  "compile": 2,
+  "relate": 4,
+  "interpret": 1
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 5,
+  "openai/gpt-6-luna": 1,
+  "anthropic/claude-sonnet-5": 1
+ },
+ "stop_events": [],
+ "escaped_exception": null,
+ "sequence": [
+  [
+   "compile",
+   "claude-haiku-5.5"
+  ],
+  [
+   "compile",
+   "gpt-6-luna"
+  ],
+  [
+   "relate",
+   "claude-haiku-5.5"
+  ],
+  [
+   "relate",
+   "claude-haiku-5.5"
+  ],
+  [
+   "relate",
+   "claude-haiku-5.5"
+  ],
+  [
+   "interpret",
+   "claude-sonnet-5"
+  ],
+  [
+   "relate",
+   "claude-haiku-5.5"
+  ]
+ ]
+}
+====================================================================================================
+P7.5 503 on both model attempts of the first relate operation
+{
+ "finished": false,
+ "purchases": [],
+ "declines": [],
+ "env_steps": 2,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"a\"})"
+ ],
+ "messages": [],
+ "model_calls": 3,
+ "purposes": {
+  "compile": 1,
+  "relate": 2
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 2,
+  "openai/gpt-6-luna": 1
+ },
+ "stop_events": [
+  {
+   "event": "episode",
+   "family": "multi_optimizer",
+   "implementation": "multi_optimizer.constraint_table.v2",
+   "outcome": "unresolved",
+   "error_class": "ValueError",
+   "reason_code": "contract_or_evidence_unresolved"
+  }
+ ],
+ "escaped_exception": null,
+ "sequence": [
+  [
+   "compile",
+   "claude-haiku-5.5"
+  ],
+  [
+   "relate",
+   "claude-haiku-5.5"
+  ],
+  [
+   "relate",
+   "gpt-6-luna"
+  ]
+ ]
+}
+====================================================================================================
+P7.6 one 400 on first relate (Haiku): later relates and other purposes
+{
+ "finished": true,
+ "purchases": [
+  {
+   "product_id": "a",
+   "quantity": 1
+  }
+ ],
+ "declines": [],
+ "env_steps": 7,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "view({\"product_id\": \"a\"})",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+  "view({\"product_id\": \"a\"})",
+  "buy({\"product_id\": \"a\", \"quantity\": 1})"
+ ],
+ "messages": [
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+ ],
+ "model_calls": 7,
+ "purposes": {
+  "compile": 1,
+  "relate": 5,
+  "interpret": 1
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 2,
+  "openai/gpt-6-luna": 4,
+  "anthropic/claude-sonnet-5": 1
+ },
+ "stop_events": [],
+ "escaped_exception": null,
+ "sequence": [
+  [
+   "compile",
+   "claude-haiku-5.5"
+  ],
+  [
+   "relate",
+   "claude-haiku-5.5"
+  ],
+  [
+   "relate",
+   "gpt-6-luna"
+  ],
+  [
+   "relate",
+   "gpt-6-luna"
+  ],
+  [
+   "relate",
+   "gpt-6-luna"
+  ],
+  [
+   "interpret",
+   "claude-sonnet-5"
+  ],
+  [
+   "relate",
+   "gpt-6-luna"
+  ]
+ ]
+}
+====================================================================================================
+P7.7 400 on both models for ONE relate request
+{
+ "finished": false,
+ "purchases": [],
+ "declines": [],
+ "env_steps": 2,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"a\"})"
+ ],
+ "messages": [],
+ "model_calls": 3,
+ "purposes": {
+  "compile": 1,
+  "relate": 2
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 2,
+  "openai/gpt-6-luna": 1
+ },
+ "stop_events": [
+  {
+   "event": "episode",
+   "family": "multi_optimizer",
+   "implementation": "multi_optimizer.constraint_table.v2",
+   "outcome": "unresolved",
+   "error_class": "ValueError",
+   "reason_code": "contract_or_evidence_unresolved"
+  }
+ ],
+ "escaped_exception": null,
+ "sequence": [
+  [
+   "compile",
+   "claude-haiku-5.5"
+  ],
+  [
+   "relate",
+   "claude-haiku-5.5"
+  ],
+  [
+   "relate",
+   "gpt-6-luna"
+  ]
+ ]
+}
+====================================================================================================
+P7.8 served model id in a provider-dated alias format
+{
+ "finished": false,
+ "purchases": [],
+ "declines": [],
+ "env_steps": 0,
+ "actions": [],
+ "messages": [],
+ "model_calls": 2,
+ "purposes": {
+  "compile": 2
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 1,
+  "openai/gpt-6-luna": 1
+ },
+ "stop_events": [
+  {
+   "event": "episode",
+   "family": "multi_optimizer",
+   "implementation": "multi_optimizer.constraint_table.v2",
+   "outcome": "unresolved",
+   "error_class": "ValueError",
+   "reason_code": "contract_or_evidence_unresolved"
+  }
+ ],
+ "escaped_exception": null,
+ "sequence": [
+  [
+   "compile",
+   "claude-haiku-5.5"
+  ],
+  [
+   "compile",
+   "gpt-6-luna"
+  ]
+ ]
+}

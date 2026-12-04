@@ -1,0 +1,1042 @@
+{
+  "schema_version": 1,
+  "assessment_date": "2026-12-04",
+  "recorded_at_utc": "2026-12-04T00:32:49.734084+00:00",
+  "inspected_commit": "07dad854c6440eea42ee9286949b5d28b7eb3999",
+  "reviewed_implementation_commit": "1211214e57a4e30ea80597401f8a15a1a689781b",
+  "scope": "Independent reply assessment and offline replay; finalized decisions only. No miner fixes, paid inference, live grading, wallet action, submission, archived miner execution or remote-history claim.",
+  "original_wesley_files_unchanged": [
+    {
+      "path": "notes/wesley-round4-reply.md",
+      "bytes": 5390,
+      "sha256": "41c1f143cc9e7a0fe4254583e3b6b83a781c39bd0369f86ec721ce4437799cfb",
+      "source_commit": "40ecb7d"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/README.md",
+      "bytes": 5077,
+      "sha256": "6bd0a983104ca862f72771c9e19ff5a1304420ab5d1b225ad64fbac867e69de4",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round1-b7d8c6c/harness.py",
+      "bytes": 7929,
+      "sha256": "01b524812d4a95d73af850e93c1d9a62544f8e6da46554e951ffe41ef187cbf3",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round1-b7d8c6c/probe_p12.out",
+      "bytes": 128,
+      "sha256": "a8b3f07538220037085d600506870efd77cbf6131a5f343558ee02e4e76eb502",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round1-b7d8c6c/probe_p12.py",
+      "bytes": 777,
+      "sha256": "3c6a04ebf2036ab8cccdd9423f19df14d888a7d2c2795c39ad4acac508021e71",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round1-b7d8c6c/probe_run.out",
+      "bytes": 808,
+      "sha256": "d7170316dd127d12d70fd5dc49b5f7db8214e2328765742b463dafdaf322194a",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round1-b7d8c6c/probe_run.py",
+      "bytes": 4893,
+      "sha256": "19b2b0ec251cb088dd413ce3901e929e28ee12a43a1ecc7ef3eba598e750733f",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round1-b7d8c6c/probe_run2.out",
+      "bytes": 300,
+      "sha256": "6c6cc87dbace79bf9897a291bb209015a964469a2c65c63ed70175b8d8b7e297",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round1-b7d8c6c/probe_run2.py",
+      "bytes": 1521,
+      "sha256": "6ead121dcf3f50bde8851e1afdcc052e43c1efa4480dc0095dbb52f7dcd1bf0c",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round1-b7d8c6c/probe_scope.out",
+      "bytes": 262,
+      "sha256": "f412253bed447b78bc46c14874ca4946e12b5365a87244b14b472693a95891ec",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round1-b7d8c6c/probe_scope.py",
+      "bytes": 1569,
+      "sha256": "a0d6db35dbc1e5ef01981262d6f94be8be63800643295512f002288e69a52ceb",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round1-b7d8c6c/probe_state.mixed_adaptive.out",
+      "bytes": 2111,
+      "sha256": "9df3b8f155103050a421c74797e4b7d80b3c6774b63cef44374a2895b85dacaf",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round1-b7d8c6c/probe_state.multi_optimizer.out",
+      "bytes": 2111,
+      "sha256": "9df3b8f155103050a421c74797e4b7d80b3c6774b63cef44374a2895b85dacaf",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round1-b7d8c6c/probe_state.py",
+      "bytes": 10565,
+      "sha256": "1cd40143585375c1cf471f4d10077cfcc469aa2c1271e7d2f8dd9d72656353a2",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round1-b7d8c6c/probe_state.single_precision.out",
+      "bytes": 2111,
+      "sha256": "9df3b8f155103050a421c74797e4b7d80b3c6774b63cef44374a2895b85dacaf",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round2-6280bf1/probe_approval.out",
+      "bytes": 195,
+      "sha256": "d7844da9bd0fe5c163f2968d150a756d8b3ee509454b7ea0b554c98a53dcdca2",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round2-6280bf1/probe_approval.py",
+      "bytes": 1240,
+      "sha256": "11bbac59b76b02b8faec0c5334fac79b6104a31b2de322adb548d2c0fdcf49eb",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round2-6280bf1/probe_competitors.out",
+      "bytes": 556,
+      "sha256": "0aaeb5d7bc28b3c8d239b612fadb9405d811f457e4b4fca211a40b7b29cfaa7d",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round2-6280bf1/probe_competitors.py",
+      "bytes": 2152,
+      "sha256": "5b4509e9e678cfa356e8ea301397c0d32456e5d33cd6bedbc95b7f5eb80cf255",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round2-6280bf1/probe_extra2.out",
+      "bytes": 1335,
+      "sha256": "59505e062b08bbd8988afb57a419b5c3a5db14f5a071a883622be91225d0c551",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round2-6280bf1/probe_extra2.py",
+      "bytes": 1690,
+      "sha256": "836f7984df53b6a8470a573b93e7f44103fb81585940805fa4b8c959bfc9cc6e",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round2-6280bf1/probe_new.out",
+      "bytes": 7995,
+      "sha256": "b22bbdcef1cbeeab9d91c44f1f8796570510c318807eb23b903acb982ede8d8a",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round2-6280bf1/probe_new.py",
+      "bytes": 9569,
+      "sha256": "7f0e27b70dece95a49a8dedafd91367253a0dfdfbbacc989e9b5134b0077ec20",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round3-8fc9fca/probe_routing.out",
+      "bytes": 2772,
+      "sha256": "f82cbdda03c278fcc09d8140c027865c5e465b9b1480c605ea7175fed6e6b0d5",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round3-8fc9fca/probe_routing.py",
+      "bytes": 5795,
+      "sha256": "55439f899ab6f7d38c4e63f2706fe8605ab2d2f99eef10f9b1f92bf8149d4872",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round3-8fc9fca/probe_routing_mixed.out",
+      "bytes": 937,
+      "sha256": "116f385b1d2697695bc7f15c3fb96f0021b6ae82761eb96ddb59a78f4cd988c3",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round3-8fc9fca/probe_routing_mixed.py",
+      "bytes": 5809,
+      "sha256": "a84c1a3d30535dcbe04354c7aa08569692ecd2f96b0cbcfb1b3fb1fa01d863b4",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round3-8fc9fca/probe_specialist.out",
+      "bytes": 396,
+      "sha256": "ae6c57c1d29db922fa01e35d9ba5dba8cd89767a2e70447be798cecf5a7bba1e",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round3-8fc9fca/probe_specialist.py",
+      "bytes": 878,
+      "sha256": "89e6fd42593d1f61aa5aa41487bfe8fb02c6a875ce9fb2cc290c3a711a0c475c",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round3-8fc9fca/probe_specialist_mixed.out",
+      "bytes": 396,
+      "sha256": "ae6c57c1d29db922fa01e35d9ba5dba8cd89767a2e70447be798cecf5a7bba1e",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round3-8fc9fca/probe_specialist_mixed.py",
+      "bytes": 884,
+      "sha256": "02e32636b8f0da900c79d2bc0c306c8f0f441f99ff2551089ebc00248374f07f",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/independence/structure.py",
+      "bytes": 5110,
+      "sha256": "854c5d55608325344153db3c4f505364fc798a9b7f6e82addb2efaae53128897",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/independence/winners_scan.py",
+      "bytes": 2632,
+      "sha256": "6ae87e6bddf65b22755eb39086d8a5b81c5190c9370f2818213bedab393739c4",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/multi/harness.py",
+      "bytes": 14773,
+      "sha256": "064a3e84d63727bced055c5d8ffeb1712972b5ff8086fc3e7a3cc05a76975826",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/multi/p01.out",
+      "bytes": 4607,
+      "sha256": "049df051746c569ec89697312de36496b67ac75ddba3012d17bb3830ea3226b2",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/multi/p01_optimum_plain.py",
+      "bytes": 3953,
+      "sha256": "832eeee603562ddc9a00206a4a083265e5a45a5245081062edb81a563673afd5",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/multi/p02.out",
+      "bytes": 4489,
+      "sha256": "612336acd65ec1b587ced2e4afacd51434b130592aa204080af3d6787fcdf6c9",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/multi/p02_mo2.py",
+      "bytes": 5164,
+      "sha256": "c1d7dc9b00cdfe7de9f4be0c0c041a73ec46bf5dfc7b94159d464352905e2044",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/multi/p03.out",
+      "bytes": 12055,
+      "sha256": "7a3c4a65ef83f83cdb4fabea4d3f39c5f9fb4ed18cb5baa56e3596b87e252e20",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/multi/p03_named_kind.py",
+      "bytes": 2314,
+      "sha256": "214810b11cd40c04979b56e5cac83098c9f19eead2662c89bd37a3fd80487441",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/multi/p04.out",
+      "bytes": 7323,
+      "sha256": "8511f0a7b536a862181c64a3367867360f7d846137ae7097fa6257633825d3b7",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/multi/p04_baskets_decline.py",
+      "bytes": 3923,
+      "sha256": "a1b483726947b58972f1443f68131680411d957bf3d4bb8d1e0881020dee27ae",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/multi/p04b.out",
+      "bytes": 5816,
+      "sha256": "ddd22a1c7d233b2b96611decbe65f1b14da52505bf1c551fc5873af41836e8c5",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/multi/p04b_cart.py",
+      "bytes": 4975,
+      "sha256": "570738e41635c6df3298580c0cc3c65f4dc1e1d8560b952a01371e915e57f58d",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/multi/p05.out",
+      "bytes": 6242,
+      "sha256": "3acef2299fa510599d93e2b2dc61533216d6ef2a29b247a476b494e8ac38d5e2",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/multi/p05_budget_revision.py",
+      "bytes": 3711,
+      "sha256": "1fd20700ff10ae1ec6b54a8549044248b6f7d585073a7cc176e01b109b5f21f2",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/multi/p07.out",
+      "bytes": 10757,
+      "sha256": "0bc8bd5baebcf094eec4d9da3d2b7c04dae199bf72202bf28b6693fe2c8eea6a",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/multi/p07_routing.py",
+      "bytes": 4557,
+      "sha256": "d7ce554c32a1ad8e3c2a01f979dfdbe10a3e7f3ccdf8ed1dbfc9e985030737ed",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/multi/p08.out",
+      "bytes": 9116,
+      "sha256": "f595e85d7edc2a0b3a9bd9056137114ec76b671b4ca034c99c2fbe9d67371bf6",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/multi/p08_hidden_needs.py",
+      "bytes": 5810,
+      "sha256": "6d686ef495555eb3dfcdcb1c8d681f5d68f69de20750bc026953fef12749d825",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/multi/p09.out",
+      "bytes": 26196,
+      "sha256": "e1db30b5729f0b1580f4d3e4a5783b84ee3367db3a6a58953164ef8934e1d076",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/multi/p09_robustness.py",
+      "bytes": 5081,
+      "sha256": "8600ec943daa4cfe2452b0f3684e4ceefc34c8dca332290979def6b7bfccd7c6",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/multi/p10.out",
+      "bytes": 2122,
+      "sha256": "ff276935b0c65c4eea1a3f02f6f6ee69a313a686c1d5e82a0577d2ecea4355da",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/multi/p10_realistic.py",
+      "bytes": 5457,
+      "sha256": "48a21d190450986328002b5040c7a3fab6f92aef02474f603d38fb481f5cb33c",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/multi/p11.out",
+      "bytes": 15267,
+      "sha256": "8d7752e0c927a8ec2d10b62513b59315e024959d0f36a000cf787be4c09e7374",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/multi/p11_extra.py",
+      "bytes": 3311,
+      "sha256": "233cdbc5fcfbb26b4cc45482de1400fe60e2a6678ecbf6cc407fa7228ca2336f",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/multi/summarize.py",
+      "bytes": 850,
+      "sha256": "1020f8e52754b7adcf40f9cf1b4d13ded4ae7d61dc10a0caf360c3f3119e1d37",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/harness.py",
+      "bytes": 15575,
+      "sha256": "e53fb707e198bc64a7b5d73394249330daa2b6d4da58aa4bef778f82aa1492a7",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe1.out",
+      "bytes": 5318,
+      "sha256": "1064030ff132ee2b2373a9d8181fbdd44c7e57608840e36be70a02309836f561",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe10.out",
+      "bytes": 1534,
+      "sha256": "ab55e5b24ec51ebfaa25af11d4fc50c01b3030521f763bc0730f8d9e28b8e6f4",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe10_verbose_approval.py",
+      "bytes": 989,
+      "sha256": "2ed49ba0c75baf1a785e728c72b06069230cd1b2e8b26c8d5f62d71a40a1296b",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe11.out",
+      "bytes": 1505,
+      "sha256": "79039d541dd862759e48aaeef4e5842aa504dfe92c7872432f8b2bb2018a6df2",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe11_tool_shapes.py",
+      "bytes": 2504,
+      "sha256": "7816d4fe7cc312897ebb8da40500934448155a6987e7c0fbe957407039a4a75e",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe12.out",
+      "bytes": 480,
+      "sha256": "37725562be8770a894b9683065564f67d2bb9f33e77560b62bce3b07bb95883c",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe12_cart_checkout.py",
+      "bytes": 1705,
+      "sha256": "4f21bca6d30eb997cd48cd5f2f4daf2c9dacb4726514c9ebe8aa8e44767a6e73",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe13.out",
+      "bytes": 350,
+      "sha256": "d2914d379ac6bc31e64c4b55801e7bb7c91ce951df65d2b0ffc1bc208c2b2da1",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe13_pending_latch.py",
+      "bytes": 1057,
+      "sha256": "72ffb7e112c87995def4185339ffb20fe594c465eca883f8a583bd73631aed5c",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe14.out",
+      "bytes": 116,
+      "sha256": "34ce1bf22bf5b342e325ab8c479b4383a802f5e6a41d59254a96dbf5b40197a9",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe14_opening_ids.py",
+      "bytes": 605,
+      "sha256": "648ba1e2a55d27d2bfcac64659411ade35576c9b16e3872bf575cffba9e67382",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe1_plain_purchase.py",
+      "bytes": 1592,
+      "sha256": "16bd6ddc69179ee013a4cbc5cdd31782c2d36e827429b663624bc3cd832fb35a",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe1b.out",
+      "bytes": 894,
+      "sha256": "9eb54db137b344e791239365a4782fc011a82b91cb9bdb724c22ceb642046c01",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe1b_record_shapes.py",
+      "bytes": 2518,
+      "sha256": "1625604f33ea62a36da33e060ee90ae062e4b8b112b0a69d146d431054fb1a17",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe2.out",
+      "bytes": 4006,
+      "sha256": "af6324c35affb87f654aa7c7a72bcf34930f00adb640b635c3134011161b62b0",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe2_budget_revision.py",
+      "bytes": 2823,
+      "sha256": "e5d09adf917bad79eb97d6d673d0174424dc36ae8b77bdf80c2732c12b1f60fa",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe3.out",
+      "bytes": 3686,
+      "sha256": "0c966f05a0a40989f79aa55a86cc8815cfb73ed0ecd45495cd48499814b22952",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe3_value_revision.py",
+      "bytes": 3263,
+      "sha256": "c9b1faa3a9f093da20289a85863fede77e370f8e5e9b7d1515a204999f3a9e88",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe4.out",
+      "bytes": 1895,
+      "sha256": "7ac2e9261d8154b4300cc335d616d7f10d60ea08f35b447af0226c6a294875a2",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe4_decline_cheapest.py",
+      "bytes": 4941,
+      "sha256": "816f93fc1bcb56d9fa9fb9986adb94fca427d8eea8340f0cc1e15d0d0ca9b0dd",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe4b.out",
+      "bytes": 257,
+      "sha256": "7a81b390268984eaa3786f165d4010afbb45c0ba29251ab603cb110903229f33",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe4b_decline_budget_gap.py",
+      "bytes": 873,
+      "sha256": "135b0798cf094ee23350c77b873c5a7f8608944e0011253fabf859d6d5e6d423",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe5.out",
+      "bytes": 1064,
+      "sha256": "7706ceef21389748d0ef4961e318b7312e0733936f25e89c781e4aaf242fda6d",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe5_message_length.py",
+      "bytes": 1678,
+      "sha256": "3df51bc900f7aef92f73ceea05436a0c59a57dcb01a4461425b19648113bdd35",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe5b.out",
+      "bytes": 960,
+      "sha256": "e092997ddf45d96cfc9de2f74d285eaf592395250e82787db4097f317655f07b",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe5b_revision_churn.py",
+      "bytes": 1267,
+      "sha256": "0beec0c4574ee46275acf0cc7539758d95114c6c31b49d983d2a67df590be0e4",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe6.out",
+      "bytes": 1809,
+      "sha256": "0c7931e366b21587e0d3afa1f5043e4f78728c45804ce8915c4d9429cd3a90fd",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe6_routing.py",
+      "bytes": 4478,
+      "sha256": "0e356d061b6fb1fc47b9188597769f02286663863241b446dd000d8b6035835d",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe7.out",
+      "bytes": 1092,
+      "sha256": "5c9b9378834df3a485d3b8c20d4e8230dd6d523e11db94a71b1464985ab0a680",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe7_hidden_needs.py",
+      "bytes": 3489,
+      "sha256": "d73ec1ed33d1bdc68716d3b0e3398dc83f954d5a8efc96aa2b96c9c5fc9829e6",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe7_seeds.out",
+      "bytes": 1929,
+      "sha256": "fd7d3373407694a220c84b5192cd75c2624cab09778655eb92c3957a626c462d",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe8.out",
+      "bytes": 13475,
+      "sha256": "0c08d62f8c04c99a0dd678ae9eed106c0128cc567a76e1598e125632260839f1",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe8_robustness.py",
+      "bytes": 4928,
+      "sha256": "f890116b751f43049b39945ed800fcaf74e21b44dc91b32d1ad81a93bd965b9f",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe8d.out",
+      "bytes": 106,
+      "sha256": "8347e181dd4c77b3f1ccf7bf718dcf3b010cd2158ecd0446d32ad315643296dd",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe8d_overflow.py",
+      "bytes": 695,
+      "sha256": "198a3739eca7c672ba3d6de301f3fbc4f77115eb41233a3135abf7b03ab5e786",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe9.out",
+      "bytes": 1608,
+      "sha256": "89035181d1a8d1e3c08d20bcc511312d29fa8b5c399659664cd21cac65273131",
+      "source_commit": "07dad85"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/probe9_approval_identity.py",
+      "bytes": 1559,
+      "sha256": "c56beceee8f7e994f3e583eba22a0f2b75781aafb15eeb1689841794678a1512",
+      "source_commit": "07dad85"
+    }
+  ],
+  "runtime_unchanged": [
+    {
+      "path": "miners/01_single_precision/agent.py",
+      "bytes": 119033,
+      "sha256": "d4c6b2e66f922a80a68a66a89c6039067e6c19d868ad89083d1c203ed528e4be"
+    },
+    {
+      "path": "miners/02_multi_optimizer/agent.py",
+      "bytes": 116147,
+      "sha256": "787bf830b87d9d5567b54cfbe87a00073b32c0a3a75e71ff6f3f44299210dcdf"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/agent.py",
+      "bytes": 272012,
+      "sha256": "71e26ed46429e72c15c760314adb71fcd1c7466208fa5a94daa3edc67abd4394"
+    }
+  ],
+  "frozen_baselines_unchanged": [
+    {
+      "family": "single_precision",
+      "baseline_id": "single_precision.v1",
+      "artifact": "miners/01_single_precision/baselines/v1/agent.py",
+      "sha256": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a",
+      "bytes": 92884,
+      "original_artifact": "miners/01_single_precision/agent.py",
+      "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+    },
+    {
+      "family": "multi_optimizer",
+      "baseline_id": "multi_optimizer.v1",
+      "artifact": "miners/02_multi_optimizer/baselines/v1/agent.py",
+      "sha256": "346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9",
+      "bytes": 92883,
+      "original_artifact": "miners/02_multi_optimizer/agent.py",
+      "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+    },
+    {
+      "family": "mixed_adaptive",
+      "baseline_id": "mixed_adaptive.v1",
+      "artifact": "miners/03_mixed_adaptive/baselines/v1/agent.py",
+      "sha256": "2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73",
+      "bytes": 92882,
+      "original_artifact": "miners/03_mixed_adaptive/agent.py",
+      "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+    }
+  ],
+  "mixed_control_manifest": {
+    "path": "miners/refactor-control.json",
+    "bytes": 893,
+    "sha256": "2e43456bfa783e28d3952700d455f83e51d2dfb84927d07e9d63464164be442f"
+  },
+  "previous_evidence_manifest_verified": {
+    "path": "notes/review-evidence/wesley-round4-2026-12-03/manifest.json",
+    "bytes": 12179,
+    "sha256": "2b273ed2327e31caa681de9cb05e2041222b82082fea986eca7c2d13f9085a12",
+    "verified_bound_files": 32
+  },
+  "public_checkout_commit": "cded183d1f67b74677a2e5600734a5b1064f9e90",
+  "context_inputs": [
+    {
+      "path": "winners/research/public-request-taxonomy.json",
+      "bytes": 40423,
+      "sha256": "6bd0f68745880e3fd8bbe737dd71e7b35b7543cb214a90467fbb77553a12be12"
+    },
+    {
+      "path": "../../public/oro/docs/miner-guide.md",
+      "bytes": 9792,
+      "sha256": "8ad6bc5e25addfa98157f17820de1c9822136910f712143bf04d895f9ee9b318"
+    },
+    {
+      "path": "../../public/oro/subnet/tests/world_pack_fixture.py",
+      "bytes": 8086,
+      "sha256": "50b78cda45524657f62f817d1837818494345e6777163b5dbdcd6e561e18dd98"
+    },
+    {
+      "path": "../../public/oro/src/search_engine/worlds.py",
+      "bytes": 12008,
+      "sha256": "0b64952cdf2977933c372ed3a4150356b5c5557925423e6268b89fd55ae2468d"
+    }
+  ],
+  "updated_documents": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 12312,
+      "sha256": "9a6fba9e57399a32b8087e4950b4ea91906c8271650e30bf31d579cbbcec8386"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7230,
+      "sha256": "89b83f800e4ef78a878f8b73e451a71dc1756478da106a9641258da41bd21cab"
+    },
+    {
+      "path": "notes/wesley-round4-decisions.md",
+      "bytes": 22767,
+      "sha256": "cf44bd46712319e980f3bb2ef2ff42087f22baf19ce338b6256cc5bd0d4055e8"
+    },
+    {
+      "path": "notes/wesley-round4-reply-assessment.md",
+      "bytes": 13085,
+      "sha256": "7783ff4753ef2bccfecd7b3abaefa54565868158ddb52a21162cbc3198d8c655"
+    }
+  ],
+  "replay_summary": {
+    "single": {
+      "original_entry_scripts": 18,
+      "normalized_exact": 15,
+      "verified_import_prefix_differences": 2,
+      "hash_seed_difference": 1,
+      "controlled_seed_lines_reproduced": 6,
+      "final_saved_pass_child_executions": 23,
+      "preparation_passes": 3,
+      "preparation_child_executions": 69,
+      "unexplained_mismatches": 0
+    },
+    "multi": {
+      "original_entry_scripts": 11,
+      "raw_exact": 10,
+      "normalized_exact": 11,
+      "unexplained_mismatches": 0,
+      "distinct_scenario_titles": 88,
+      "isolated_table_cases": 1
+    },
+    "decline_scope": {
+      "actual_entrypoint_cases": 4,
+      "indistinguishable_observation_pairs": 2,
+      "determines_shopper_intent": false
+    },
+    "independence": {
+      "core_apis_and_exact_functions": "completed",
+      "long_literal_comparisons": "completed",
+      "archive_sweep_sources": 333,
+      "archive_syntax_skips": 0,
+      "optional_full_near_function_diagnostic": "interrupted; not independently reproduced"
+    }
+  },
+  "validation": {
+    "new_python_files_parsed": 4,
+    "all_new_json": "parsed",
+    "local_markdown_links_checked": 61,
+    "archive_verifier": {
+      "versions": 181,
+      "downloaded_bytes": 70832652,
+      "race_records": 232,
+      "race_statuses": {
+        "RACE_COMPLETE": 227,
+        "CANCELLED": 5
+      },
+      "top_events": 175,
+      "source_findings": 918,
+      "manual_findings": 46,
+      "local_links_checked": 14692,
+      "source_executed": false,
+      "released_feedback_episodes": 180
+    },
+    "staged_whitespace_check": {
+      "result": "All staged files except the byte-preserved raw capture below pass git diff --cached --check.",
+      "preserved_raw_exception": {
+        "path": "notes/review-evidence/wesley-reply-2026-12-04/single/probe2.stdout.txt",
+        "line": 137,
+        "reason": "Original probe prints a trailing space in this scenario label; raw replay bytes are retained for reproducibility rather than edited to satisfy source whitespace style."
+      }
+    }
+  },
+  "limits": [
+    "Offline scripted behavior, including intentionally reproduced defects, is not repaired regression coverage.",
+    "Single preparation repetitions do not expand independent coverage.",
+    "Original fixture grounding, soft intent and literal semantics retain the documented qualifications.",
+    "No fresh full baseline-suite run; previous1070passed evidence is unchanged.",
+    "Numerical AST/text metrics do not establish server clearance or remote uniqueness."
+  ],
+  "new_evidence_files": [
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/decline-scope-probe.py",
+      "bytes": 4477,
+      "sha256": "3a9cb4c3329953fd40e99e96eed65289d0a5cf97b880bf6115b64096dea627eb"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/decline-scope-results.json",
+      "bytes": 28274,
+      "sha256": "f6b795d629ad9d4acb1fd14f8cb18b6ba79ebbcf24c33c460471755df953288a"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/independence/assessment.md",
+      "bytes": 6172,
+      "sha256": "8978fd487544641271c9e53c06d3071d90e23280e3b14f64073693ce2fc41310"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/independence/direct-metrics.json",
+      "bytes": 15704,
+      "sha256": "6ebad502eb842ea1ac2382ce74bdc4e8299567d7cdf531e93f88f1a9be88ea33"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/independence/manifest.json",
+      "bytes": 2076,
+      "sha256": "8f026f6fee447519073de572ab51b012354bde0997e238f2b8d97b69a84192db"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/independence/results.json",
+      "bytes": 151706,
+      "sha256": "9680185a572727227b8b942a489277df11021f74c2411dc6eda2d9d49c204b0f"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/independence/runner.py",
+      "bytes": 9450,
+      "sha256": "e401c7bdfd8cbf07d47c91a673130df0bf5bc7d116089ad51ff645fc9e4108f6"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/independence/structure.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/independence/structure.stdout",
+      "bytes": 4708,
+      "sha256": "e30af90638de5332277f61f692961eb0c59f21886bbb315592420cdb089ae67d"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/independence/winner-receipt.json",
+      "bytes": 68793,
+      "sha256": "10d4fedff985edd899b06ce921ca7d746a48a802491108402a2def527b87d85c"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/independence/winners_scan.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/independence/winners_scan.stdout",
+      "bytes": 281,
+      "sha256": "0da7bc6f2b8aba217974b580edb226934bfbde74dda279eedbea76298ca4d1f8"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/multi/assessment.md",
+      "bytes": 11652,
+      "sha256": "f22060acf0156513e4704dec15897641786ad2d2461a273b60dea16d04e94f30"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/multi/raw/p01_optimum_plain.stdout",
+      "bytes": 4607,
+      "sha256": "049df051746c569ec89697312de36496b67ac75ddba3012d17bb3830ea3226b2"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/multi/raw/p02_mo2.stdout",
+      "bytes": 4489,
+      "sha256": "612336acd65ec1b587ced2e4afacd51434b130592aa204080af3d6787fcdf6c9"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/multi/raw/p03_named_kind.stdout",
+      "bytes": 12055,
+      "sha256": "7a3c4a65ef83f83cdb4fabea4d3f39c5f9fb4ed18cb5baa56e3596b87e252e20"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/multi/raw/p04_baskets_decline.stdout",
+      "bytes": 7323,
+      "sha256": "8511f0a7b536a862181c64a3367867360f7d846137ae7097fa6257633825d3b7"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/multi/raw/p04b_cart.stdout",
+      "bytes": 5816,
+      "sha256": "ddd22a1c7d233b2b96611decbe65f1b14da52505bf1c551fc5873af41836e8c5"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/multi/raw/p05_budget_revision.stdout",
+      "bytes": 6242,
+      "sha256": "3acef2299fa510599d93e2b2dc61533216d6ef2a29b247a476b494e8ac38d5e2"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/multi/raw/p07_routing.stdout",
+      "bytes": 10757,
+      "sha256": "0bc8bd5baebcf094eec4d9da3d2b7c04dae199bf72202bf28b6693fe2c8eea6a"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/multi/raw/p08_hidden_needs.stdout",
+      "bytes": 9116,
+      "sha256": "f595e85d7edc2a0b3a9bd9056137114ec76b671b4ca034c99c2fbe9d67371bf6"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/multi/raw/p09_robustness.stdout",
+      "bytes": 26196,
+      "sha256": "e1db30b5729f0b1580f4d3e4a5783b84ee3367db3a6a58953164ef8934e1d076"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/multi/raw/p10_realistic.stdout",
+      "bytes": 2122,
+      "sha256": "ff276935b0c65c4eea1a3f02f6f6ee69a313a686c1d5e82a0577d2ecea4355da"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/multi/raw/p11_extra.raw.diff",
+      "bytes": 4837,
+      "sha256": "6c2a8dda4c13351582e1f53c1ab10299599a96ba12c0f5dfa990dff52cb5763f"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/multi/raw/p11_extra.stdout",
+      "bytes": 15267,
+      "sha256": "3138e06b177643e63c1f5e0266c8ca7847d2dc220d10f036b9ff6205cc3f1e53"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/multi/results.json",
+      "bytes": 152578,
+      "sha256": "e28bab90200903e0ff4900f2e430bc0f71816e554dce433d83a87499eab58960"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/multi/runner.py",
+      "bytes": 9219,
+      "sha256": "7c5dce0e3ba0ef2ec5503a5d47b782a007e7f05d998756e1196b41ec18b0c6c1"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/single/assessment.md",
+      "bytes": 8926,
+      "sha256": "abb07be45c2ddc683ffe25f4b9be1418ef32419595b2d55b8429fec6239eedf6"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/single/probe1.stdout.txt",
+      "bytes": 5318,
+      "sha256": "1064030ff132ee2b2373a9d8181fbdd44c7e57608840e36be70a02309836f561"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/single/probe10.stdout.txt",
+      "bytes": 1534,
+      "sha256": "ab55e5b24ec51ebfaa25af11d4fc50c01b3030521f763bc0730f8d9e28b8e6f4"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/single/probe11.stdout.txt",
+      "bytes": 1505,
+      "sha256": "79039d541dd862759e48aaeef4e5842aa504dfe92c7872432f8b2bb2018a6df2"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/single/probe12.stdout.txt",
+      "bytes": 480,
+      "sha256": "37725562be8770a894b9683065564f67d2bb9f33e77560b62bce3b07bb95883c"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/single/probe13.stdout.txt",
+      "bytes": 350,
+      "sha256": "d2914d379ac6bc31e64c4b55801e7bb7c91ce951df65d2b0ffc1bc208c2b2da1"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/single/probe14.stdout.txt",
+      "bytes": 116,
+      "sha256": "34ce1bf22bf5b342e325ab8c479b4383a802f5e6a41d59254a96dbf5b40197a9"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/single/probe1b.stdout.txt",
+      "bytes": 894,
+      "sha256": "9eb54db137b344e791239365a4782fc011a82b91cb9bdb724c22ceb642046c01"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/single/probe2.stdout.txt",
+      "bytes": 4006,
+      "sha256": "af6324c35affb87f654aa7c7a72bcf34930f00adb640b635c3134011161b62b0"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/single/probe3.stdout.txt",
+      "bytes": 3686,
+      "sha256": "0c966f05a0a40989f79aa55a86cc8815cfb73ed0ecd45495cd48499814b22952"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/single/probe4.stdout.txt",
+      "bytes": 1895,
+      "sha256": "7ac2e9261d8154b4300cc335d616d7f10d60ea08f35b447af0226c6a294875a2"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/single/probe4b.normalized.diff",
+      "bytes": 2229,
+      "sha256": "644811d33bc5277a516d14c8f13440d4bdfd0cbac07825985508cf594c8f90a4"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/single/probe4b.stdout.txt",
+      "bytes": 2152,
+      "sha256": "b68bc7ff32513fb450fbf252a1646d1176f13e7d6c18384634364fb7f3318635"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/single/probe5.stdout.txt",
+      "bytes": 1064,
+      "sha256": "7706ceef21389748d0ef4961e318b7312e0733936f25e89c781e4aaf242fda6d"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/single/probe5b.normalized.diff",
+      "bytes": 1847,
+      "sha256": "74e14a67ab8cfed8fdd5b0fd99960a24dba5bafa429120d327053fa83e2ff856"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/single/probe5b.stdout.txt",
+      "bytes": 2024,
+      "sha256": "2dad2b74ae5c53bd73c25a75d93e1a7de65cbfd035ec94a116613751cb2d1db1"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/single/probe6.stdout.txt",
+      "bytes": 1809,
+      "sha256": "0c7931e366b21587e0d3afa1f5043e4f78728c45804ce8915c4d9429cd3a90fd"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/single/probe7.controlled-seeds.out",
+      "bytes": 1929,
+      "sha256": "fd7d3373407694a220c84b5192cd75c2624cab09778655eb92c3957a626c462d"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/single/probe7.normalized.diff",
+      "bytes": 1476,
+      "sha256": "41a9835072d330c7d6ea8326e47782230d5bc2a4a657add648251b8aae89aeee"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/single/probe7.seed1.stdout.txt",
+      "bytes": 1081,
+      "sha256": "95d6c7475e6648a51327ce8a51341b2d7a3298ddbabb94f0e84ba6bc5ee83535"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/single/probe7.seed2.stdout.txt",
+      "bytes": 1092,
+      "sha256": "48d56b89a8ebbec87ef377e792b8583d2a84cf95f79ddd2a1a202aa5daa50d5a"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/single/probe7.seed3.stdout.txt",
+      "bytes": 1089,
+      "sha256": "ace7355a5d385789730c1d25d94d5f7d567ceb40b017238384376d77ebfee080"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/single/probe7.seed4.stdout.txt",
+      "bytes": 1081,
+      "sha256": "c0bd1ad3b41d66e7cf337fc49736f44888ecbc4a52b4f556e235df7f5fc872b0"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/single/probe7.seed5.stdout.txt",
+      "bytes": 1081,
+      "sha256": "95d6c7475e6648a51327ce8a51341b2d7a3298ddbabb94f0e84ba6bc5ee83535"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/single/probe7.stdout.txt",
+      "bytes": 1089,
+      "sha256": "ace7355a5d385789730c1d25d94d5f7d567ceb40b017238384376d77ebfee080"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/single/probe8.stderr.txt",
+      "bytes": 11824,
+      "sha256": "23e30ac96329e73d8158f83a40183d58a9a2c2ae24bdf6b25ff654cf82458a72"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/single/probe8.stdout.txt",
+      "bytes": 1656,
+      "sha256": "966c5c6058bafd46b0bc9822dd84525ec6cc8dd0340b889b4d347afd5cf414a4"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/single/probe8d.stdout.txt",
+      "bytes": 106,
+      "sha256": "8347e181dd4c77b3f1ccf7bf718dcf3b010cd2158ecd0446d32ad315643296dd"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/single/probe9.stdout.txt",
+      "bytes": 1608,
+      "sha256": "89035181d1a8d1e3c08d20bcc511312d29fa8b5c399659664cd21cac65273131"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/single/replay.py",
+      "bytes": 13003,
+      "sha256": "c33281ee561a68ccc0c54442621d05b9e9e5404b712cfd359617e485e487e663"
+    },
+    {
+      "path": "notes/review-evidence/wesley-reply-2026-12-04/single/results.json",
+      "bytes": 46389,
+      "sha256": "20a602b7455edb011c73d6ff059105886ca59208e93a1bfcd910f5b46906a62f"
+    }
+  ]
+}

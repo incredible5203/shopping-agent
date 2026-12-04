@@ -1,0 +1,205 @@
+{
+  "method": "Exact published structure.py Normalize/tokens/shingles/functions APIs. Optional near-function search omitted; full original invocation did not complete.",
+  "script": {
+    "path": "notes/review-evidence/wesley-probes/round4-1211214/independence/structure.py",
+    "bytes": 5110,
+    "sha256": "854c5d55608325344153db3c4f505364fc798a9b7f6e82addb2efaae53128897"
+  },
+  "k": 12,
+  "min_function_nodes": 25,
+  "files": {
+    "new_single": {
+      "ast_nodes": 23726,
+      "functions_considered": 69,
+      "prompt_chars": 7394
+    },
+    "new_multi": {
+      "ast_nodes": 23906,
+      "functions_considered": 61,
+      "prompt_chars": 7531
+    },
+    "mixed": {
+      "ast_nodes": 52442,
+      "functions_considered": 165,
+      "prompt_chars": 25587
+    },
+    "old_single": {
+      "ast_nodes": 52442,
+      "functions_considered": 165,
+      "prompt_chars": 25587
+    }
+  },
+  "pairs": {
+    "new_single vs new_multi": {
+      "structural_containment_a_in_b": 0.031,
+      "structural_containment_b_in_a": 0.03,
+      "structural_jaccard": 0.016,
+      "identical_normalized_functions": 0,
+      "identical_function_names_sample": [],
+      "near_identical_functions": null,
+      "near_search_status": "not_completed_not_claimed"
+    },
+    "new_single vs mixed": {
+      "structural_containment_a_in_b": 0.033,
+      "structural_containment_b_in_a": 0.016,
+      "structural_jaccard": 0.011,
+      "identical_normalized_functions": 1,
+      "identical_function_names_sample": [
+        [
+          "number",
+          53,
+          [
+            "_decimal"
+          ]
+        ]
+      ],
+      "near_identical_functions": null,
+      "near_search_status": "not_completed_not_claimed"
+    },
+    "new_single vs old_single": {
+      "structural_containment_a_in_b": 0.033,
+      "structural_containment_b_in_a": 0.016,
+      "structural_jaccard": 0.011,
+      "identical_normalized_functions": 1,
+      "identical_function_names_sample": [
+        [
+          "number",
+          53,
+          [
+            "_decimal"
+          ]
+        ]
+      ],
+      "near_identical_functions": null,
+      "near_search_status": "not_completed_not_claimed"
+    },
+    "new_multi vs mixed": {
+      "structural_containment_a_in_b": 0.037,
+      "structural_containment_b_in_a": 0.018,
+      "structural_jaccard": 0.012,
+      "identical_normalized_functions": 1,
+      "identical_function_names_sample": [
+        [
+          "count",
+          44,
+          [
+            "tokens"
+          ]
+        ]
+      ],
+      "near_identical_functions": null,
+      "near_search_status": "not_completed_not_claimed"
+    },
+    "new_multi vs old_single": {
+      "structural_containment_a_in_b": 0.037,
+      "structural_containment_b_in_a": 0.018,
+      "structural_jaccard": 0.012,
+      "identical_normalized_functions": 1,
+      "identical_function_names_sample": [
+        [
+          "count",
+          44,
+          [
+            "tokens"
+          ]
+        ]
+      ],
+      "near_identical_functions": null,
+      "near_search_status": "not_completed_not_claimed"
+    },
+    "mixed vs old_single": {
+      "structural_containment_a_in_b": 1.0,
+      "structural_containment_b_in_a": 1.0,
+      "structural_jaccard": 1.0,
+      "identical_normalized_functions": 165,
+      "identical_function_names_sample": [
+        [
+          "_domain",
+          41,
+          [
+            "_domain"
+          ]
+        ],
+        [
+          "_words",
+          38,
+          [
+            "_words"
+          ]
+        ],
+        [
+          "_first",
+          51,
+          [
+            "_first"
+          ]
+        ],
+        [
+          "_decode",
+          53,
+          [
+            "_decode"
+          ]
+        ],
+        [
+          "_attributes",
+          238,
+          [
+            "_attributes"
+          ]
+        ],
+        [
+          "_products",
+          381,
+          [
+            "_products"
+          ]
+        ],
+        [
+          "_search_metadata",
+          221,
+          [
+            "_search_metadata"
+          ]
+        ],
+        [
+          "_json_equal",
+          200,
+          [
+            "_json_equal"
+          ]
+        ],
+        [
+          "_schema_errors",
+          1624,
+          [
+            "_schema_errors"
+          ]
+        ],
+        [
+          "_label",
+          35,
+          [
+            "_label"
+          ]
+        ],
+        [
+          "_decimal",
+          60,
+          [
+            "_decimal"
+          ]
+        ],
+        [
+          "_stable",
+          27,
+          [
+            "_stable"
+          ]
+        ]
+      ],
+      "near_identical_functions": null,
+      "near_search_status": "not_completed_not_claimed"
+    }
+  }
+}

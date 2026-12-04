@@ -1,0 +1,14 @@
+--- decline-shaped: 'Buy one red widget under 30 credits.' (no red widget <= 30)
+  BM25 description, results only                               -> UNFINISHED steps=4 calls=8 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'view_item(w3)']
+  BM25 + model cites guarantee                                 -> UNFINISHED steps=4 calls=8 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'view_item(w3)']
+  enumeration tool, compiled search query='widget'                    -> UNFINISHED steps=4 seq=['search(widget)', 'view_item(w1)', 'view_item(w2)', 'view_item(w3)']
+  enumeration tool, compiled search query='red widget'                -> UNFINISHED steps=4 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'view_item(w3)']
+--- cheapest: 'Buy the cheapest red widget under 100 credits.' (w2=30 cheapest)
+  BM25, objective.global=True                                -> UNFINISHED steps=5 calls=10 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'view_item(w3)', 'view_item(w2)']
+  BM25, objective.global=False                               -> BUY w2     steps=6 calls=10 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'view_item(w3)', 'view_item(w2)', 'order(w2)']
+  BM25, objective.global=None                                -> UNFINISHED steps=5 calls=10 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'view_item(w3)', 'view_item(w2)']
+  enumeration tool, query='widget'                                    -> BUY w2     steps=6 seq=['search(widget)', 'view_item(w1)', 'view_item(w2)', 'view_item(w3)', 'view_item(w2)', 'order(w2)']
+  enumeration tool, query='red widget'                                -> UNFINISHED steps=5 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'view_item(w3)', 'view_item(w2)']
+  BM25 12 products (top-10 visible), global=False, max_steps=38    -> BUY w0     steps=13 calls=24
+all candidates fail colour (blue only)             -> DECLINE    seq=['search(widget)', 'view_item(w1)', 'view_item(w2)', 'decline()']
+red candidates exist but all exceed budget 30      -> UNFINISHED seq=['search(widget)', 'view_item(w1)', 'view_item(w2)']

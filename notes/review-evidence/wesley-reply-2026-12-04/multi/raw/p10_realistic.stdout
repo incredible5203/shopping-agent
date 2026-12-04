@@ -1,0 +1,72 @@
+====================================================================================================
+P10.1 ORO-shaped variant world, named kind, no approval
+{
+ "finished": true,
+ "purchases": [],
+ "declines": [],
+ "env_steps": 7,
+ "actions": [
+  "search({\"query\": \"red widget\"})",
+  "view({\"product_id\": \"101\"})",
+  "view({\"product_id\": \"102\"})",
+  "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+  "message({\"content\": \"For your requested widget, any preference for size? Observed values: \\\"M\\\", \\)",
+  "view({\"product_id\": \"101\"})",
+  "place_order({\"product_id\": \"101\", \"sku\": \"101-1\"})"
+ ],
+ "messages": [
+  "For your requested widget, any preference for size? Observed values: \"M\", \"L\".",
+  "For your requested widget, any preference for size? Observed values: \"M\", \"L\"."
+ ],
+ "model_calls": 6,
+ "purposes": {
+  "compile": 1,
+  "relate": 3,
+  "interpret": 2
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 4,
+  "anthropic/claude-sonnet-5": 2
+ },
+ "stop_events": [],
+ "escaped_exception": null
+}
+====================================================================================================
+P10.2 real widget ranked 13th behind accessories; k=10; no reformulation
+{
+ "finished": false,
+ "purchases": [],
+ "declines": [],
+ "env_steps": 11,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"x0\"})",
+  "view({\"product_id\": \"x1\"})",
+  "view({\"product_id\": \"x2\"})",
+  "view({\"product_id\": \"x3\"})",
+  "view({\"product_id\": \"x4\"})",
+  "view({\"product_id\": \"x5\"})",
+  "view({\"product_id\": \"x6\"})",
+  "view({\"product_id\": \"x7\"})",
+  "view({\"product_id\": \"x8\"})",
+  "view({\"product_id\": \"x9\"})"
+ ],
+ "messages": [],
+ "model_calls": 11,
+ "purposes": {
+  "compile": 1,
+  "relate": 10
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 11
+ },
+ "stop_events": [
+  {
+   "event": "blocked",
+   "family": "multi_optimizer",
+   "implementation": "multi_optimizer.constraint_table.v2",
+   "reason": "no verified feasible basket"
+  }
+ ],
+ "escaped_exception": null
+}

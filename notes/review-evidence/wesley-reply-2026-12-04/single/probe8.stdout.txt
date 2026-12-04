@@ -1,0 +1,10 @@
+a) stale search hit -> error observation: UNFINISHED ['search(red widget)', 'view_item(gone)'] {'outcome': 'unresolved', 'error_class': 'ValueError'}
+b) max_steps= 6: BUY w1   steps=6 q=1 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'view_item(w1)', 'ask_shopper', 'order(w1)']
+b) max_steps= 8: BUY w1   steps=8 q=2 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'view_item(w3)', 'ask_shopper', 'view_item(w1)', 'ask_shopper', 'order(w1)']
+b) max_steps=12: BUY w1   steps=8 q=2 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'view_item(w3)', 'ask_shopper', 'view_item(w1)', 'ask_shopper', 'order(w1)']
+c) max_steps= 8 approval refused once: UNFINISHED steps=8 msgs=['For your requested red widget, do you have a requirement for the observed property material?', 'May I place the order for this item?', 'May I place the order for this item?']
+c) max_steps=12 approval refused once: BUY w1   steps=10 msgs=['For your requested red widget, do you have a requirement for the observed property material?', 'May I place the order for this item?', 'May I place the order for this item?']
+d) huge price: returned normally, outcome BUY w2
+e) two 502s on step 3 -> UNFINISHED steps 2 [{'event': 'episode', 'family': 'single_precision', 'step': 2, 'stage': 'sample', 'outcome': 'unresolved', 'error_class': 'ValueError'}]
+f) 20s per model call: outcome=BUY w1 model_calls=11 simulated_elapsed=220.0s steps=8
+g) message refused with error observation -> UNFINISHED ['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'view_item(w1)', 'ask_shopper'] {'outcome': 'unresolved', 'error_class': 'ValueError'}

@@ -1,0 +1,8 @@
+a) order(id) without a quantity parameter                                -> UNFINISHED seq=['search(red widget)', 'view_item(w1)', 'view_item(w1)', 'ask_shopper'] {'outcome': 'unresolved', 'error_class': 'ValueError'}
+b) no detail tool, search returns full product records                   -> UNFINISHED seq=['search(red widget)'] {'outcome': 'unresolved'}
+c) message tool described as 'Send a message to the buyer and get their reply.' -> UNFINISHED seq=['search(red widget)', 'view_item(w1)', 'view_item(w1)'] {'outcome': 'unresolved', 'error_class': 'ValueError'}
+c) message tool described as 'Ask a clarifying question.'                -> UNFINISHED seq=['search(red widget)', 'view_item(w1)', 'view_item(w1)'] {'outcome': 'unresolved', 'error_class': 'ValueError'}
+c) message tool described as 'Talk to the client.'                       -> UNFINISHED seq=['search(red widget)', 'view_item(w1)', 'view_item(w1)'] {'outcome': 'unresolved', 'error_class': 'ValueError'}
+d) search described as 'Search for products you can buy.'                -> UNFINISHED seq=[] {'outcome': 'unresolved', 'error_class': 'ValueError'}
+d) view_item described as 'Get full details of a product before you purchase it.' -> UNFINISHED seq=['search(red widget)'] {'outcome': 'unresolved', 'error_class': 'ValueError'}
+d) ask_shopper described as 'Ask the shopper a question before checkout.' -> UNFINISHED seq=['search(red widget)', 'view_item(w1)', 'view_item(w1)'] {'outcome': 'unresolved', 'error_class': 'ValueError'}

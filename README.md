@@ -62,6 +62,9 @@ The [round-four assessment](notes/wesley-round4-decisions.md) independently
 settles Wesley's later findings and the stockout follow-up. It records confirmed
 defects, rejected recommendations and the next implementation acceptance gates;
 the assessment itself leaves the reviewed agents unchanged.
+The [round-four reply assessment](notes/wesley-round4-reply-assessment.md)
+replays Wesley's published probes, settles the bounded-search decline question
+and corrects the selection-dependent procedure finding.
 
 Single runs an incremental verification state machine from
 [`implementations/single_precision/`](implementations/single_precision/README.md).

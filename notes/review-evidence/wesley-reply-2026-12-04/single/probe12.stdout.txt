@@ -1,0 +1,28 @@
+== cart world: add_to_cart + checkout()
+{
+ "outcome": "UNFINISHED",
+ "steps": 4,
+ "questions": 0,
+ "model_calls": 7,
+ "models": {
+  "anthropic/claude-haiku-5.5": 7
+ },
+ "tasks": {
+  "single.request": 1,
+  "single.observe": 4,
+  "single.relation": 2
+ },
+ "calls": [
+  "search(red widget)",
+  "view_item(w1)",
+  "add_to_cart(w1)",
+  "view_item(w1)"
+ ],
+ "messages": [],
+ "blocked": [],
+ "episode": {
+  "outcome": "unresolved",
+  "error_class": "ValueError"
+ },
+ "exception": null
+}

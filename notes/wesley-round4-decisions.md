@@ -6,12 +6,20 @@ Assessment date: December 3, 2026. Review commit:
 code was modified.** The three original reviews, generated agents, independent
 sources, mixed control and frozen v1 bases remain unchanged.
 
-## Scope reconfirmation
+## Subsequent reply and published probes
 
-The follow-up check still finds `71d803d` as Wesley's latest review in all
-available local references, followed by assessment commit `4a52b8a`. No later
-review was found in the workspace. A remote refresh could not authenticate, so
-this record does not establish whether a newer remote review exists.
+Wesley added [errata and a reply](wesley-round4-reply.md) in `40ecb7d`, followed
+by the [original probe scripts and outputs](review-evidence/wesley-probes/README.md)
+in `07dad85`. The [reply assessment](wesley-round4-reply-assessment.md) records
+their independent replay, an explicit O2 decision and the corrected O13 verdict.
+It supersedes earlier statements that the probe scripts were unavailable.
+
+## Scope reconfirmation recorded at `dd7fcdf`
+
+At that follow-up, `71d803d` was Wesley's latest review in the available local
+references, followed by assessment commit `4a52b8a`. No later review was found
+then; a remote refresh could not authenticate. The subsequent local reply and
+probe commits above are now available and assessed separately.
 
 The three original reviews, 13 runtime/helper inputs and three frozen baseline
 files still match the recorded hashes. All three active agent files are also
@@ -95,8 +103,8 @@ Detailed source locations and counterexamples are in the single assessment.
 
 | ID | Verdict | Settled action or qualification |
 | --- | --- | --- |
-| O1 | Partial | Global cheapest works with exhaustive scope; BM25-only scope remains unknown. Improve retrieval/capability discovery without changing an unqualified objective into an observed-sample objective. |
-| O2 | Partial | Complete infeasible inventory can already decline. Bounded query exhaustion or zero hits cannot prove global no-fit. Compile any expressly authorized bounded-search decline as a distinct scoped duty. |
+| O1 | Partial | Global cheapest works with exhaustive scope; BM25-only scope remains unknown. P1.5 additionally confirms a false scope rejection of "at most 50 per page" despite a full-catalog guarantee, all three rows, total 3 and no continuation. Distinguish page limits from truncated scope; do not replace a global objective with an observed-sample objective. |
+| O2 | Partial | Complete infeasible inventory can already decline. Bounded query exhaustion or zero hits cannot prove global no-fit. The suite-160 sentence "Nothing found? Just say so, and don't offer a substitute" alone does not expressly authorize bounded-search decline. Compile a genuinely explicit search-limited rule as a distinct scoped duty; see the reply assessment for the decision and its reachability cost. |
 | O3 | Confirmed defect; proposed shortcut rejected | Support the upstream message description and ordinary paraphrases through grounded capability interpretation. Retain actual shopper authority and mutation gates. |
 | O4 | Confirmed | Remember proposal-scoped refusal; distinguish current reply progress from an old revision counter; answer a factual counterquestion once; bound identical requests. No is not automatically permanent product ineligibility. |
 | O5 | Confirmed in unsolicited-revision path | Add a typed, source-scoped new-predicate revision and invalidate dependencies. New conditions already work through some clarification/opening paths; preserve those. |
@@ -107,7 +115,7 @@ Detailed source locations and counterexamples are in the single assessment.
 | O10 | Partial | Add bounded query-text refinement from actual request/observations. Dynamic cursor searches already exist, disproving the literal compile-time-only claim. Pagination is not the missing feature. |
 | O11 | Partial | Keep uncertain-dispatch specialist suppression and cross-task availability. Revisit within-task signature granularity only with actual request/error scope evidence; do not assume 503 was free. |
 | O12 | Confirmed | Normalize valid answer wrappers while preserving compound fields; bare/wrapped conditional replies must have identical safety behavior. A wrong extractor with a valid substring quote currently bypasses the wrapped guard. |
-| O13 | Partial | Define and enforce selection/cart/quote/approval-dependent procedure phases. Existing pre-search duties and duty dependencies remain supported. An invented phase field is not evidence that a documented supported path regressed. |
+| O13 | Confirmed representation/scheduling gap | Wesley's actual P8.5 uses no invented phase field. The protocol cannot preserve its selection-dependent requirement, and the message runs before search. Add selection/cart/quote/approval dependencies and evidence-backed selected-product wording; preserve genuine pre-search duties. The earlier invented-field caveat applied to our independent fixture, not Wesley's. |
 | O14 | Confirmed presentation issue | Replace internal line JSON with concise product/SKU/quantity/payable wording when flexible; retain exact fixed text and action binding. Increased real confusion is unmeasured. |
 | O15 | Partial | Retain necessary freshness reads; improve bounded unresolved-preference retries and acquisition priority. Membership can eliminate an unknown-price rival. Specialist allocation is an experiment, not a proven gain. Reject a negated revision even when its positive substring is quoted. |
 

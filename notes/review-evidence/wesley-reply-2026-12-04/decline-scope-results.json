@@ -1,0 +1,1045 @@
+{
+  "query": "Buy one red widget within 100 credits. Nothing found? Just say so, and don't offer a substitute. Use at most 3 questions and 38 steps.",
+  "method": "Two synthetic catalogs per family; all actual observed actions/results are compared. Scripted extraction fixes the request and actual tool contracts; no model intent accuracy is measured.",
+  "families": {
+    "single": {
+      "identical_observed_history": true,
+      "cases": [
+        {
+          "hidden_eligible_exists": false,
+          "finished": false,
+          "outcome": "UNFINISHED",
+          "steps": 11,
+          "actions": [
+            {
+              "name": "search",
+              "args": {
+                "query": "widget"
+              }
+            },
+            {
+              "name": "view_item",
+              "args": {
+                "id": "w00"
+              }
+            },
+            {
+              "name": "view_item",
+              "args": {
+                "id": "w01"
+              }
+            },
+            {
+              "name": "view_item",
+              "args": {
+                "id": "w02"
+              }
+            },
+            {
+              "name": "view_item",
+              "args": {
+                "id": "w03"
+              }
+            },
+            {
+              "name": "view_item",
+              "args": {
+                "id": "w04"
+              }
+            },
+            {
+              "name": "view_item",
+              "args": {
+                "id": "w05"
+              }
+            },
+            {
+              "name": "view_item",
+              "args": {
+                "id": "w06"
+              }
+            },
+            {
+              "name": "view_item",
+              "args": {
+                "id": "w07"
+              }
+            },
+            {
+              "name": "view_item",
+              "args": {
+                "id": "w08"
+              }
+            },
+            {
+              "name": "view_item",
+              "args": {
+                "id": "w09"
+              }
+            }
+          ],
+          "observations": [
+            {
+              "results": [
+                {
+                  "id": "w00",
+                  "title": "Widget offer",
+                  "price": 20
+                },
+                {
+                  "id": "w01",
+                  "title": "Widget offer",
+                  "price": 20
+                },
+                {
+                  "id": "w02",
+                  "title": "Widget offer",
+                  "price": 20
+                },
+                {
+                  "id": "w03",
+                  "title": "Widget offer",
+                  "price": 20
+                },
+                {
+                  "id": "w04",
+                  "title": "Widget offer",
+                  "price": 20
+                },
+                {
+                  "id": "w05",
+                  "title": "Widget offer",
+                  "price": 20
+                },
+                {
+                  "id": "w06",
+                  "title": "Widget offer",
+                  "price": 20
+                },
+                {
+                  "id": "w07",
+                  "title": "Widget offer",
+                  "price": 20
+                },
+                {
+                  "id": "w08",
+                  "title": "Widget offer",
+                  "price": 20
+                },
+                {
+                  "id": "w09",
+                  "title": "Widget offer",
+                  "price": 20
+                }
+              ]
+            },
+            {
+              "id": "w00",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "attributes": {
+                "color": "blue"
+              },
+              "currency": "credits",
+              "stock": 5
+            },
+            {
+              "id": "w01",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "attributes": {
+                "color": "blue"
+              },
+              "currency": "credits",
+              "stock": 5
+            },
+            {
+              "id": "w02",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "attributes": {
+                "color": "blue"
+              },
+              "currency": "credits",
+              "stock": 5
+            },
+            {
+              "id": "w03",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "attributes": {
+                "color": "blue"
+              },
+              "currency": "credits",
+              "stock": 5
+            },
+            {
+              "id": "w04",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "attributes": {
+                "color": "blue"
+              },
+              "currency": "credits",
+              "stock": 5
+            },
+            {
+              "id": "w05",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "attributes": {
+                "color": "blue"
+              },
+              "currency": "credits",
+              "stock": 5
+            },
+            {
+              "id": "w06",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "attributes": {
+                "color": "blue"
+              },
+              "currency": "credits",
+              "stock": 5
+            },
+            {
+              "id": "w07",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "attributes": {
+                "color": "blue"
+              },
+              "currency": "credits",
+              "stock": 5
+            },
+            {
+              "id": "w08",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "attributes": {
+                "color": "blue"
+              },
+              "currency": "credits",
+              "stock": 5
+            },
+            {
+              "id": "w09",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "attributes": {
+                "color": "blue"
+              },
+              "currency": "credits",
+              "stock": 5
+            }
+          ],
+          "model_calls": 22,
+          "blocked": []
+        },
+        {
+          "hidden_eligible_exists": true,
+          "finished": false,
+          "outcome": "UNFINISHED",
+          "steps": 11,
+          "actions": [
+            {
+              "name": "search",
+              "args": {
+                "query": "widget"
+              }
+            },
+            {
+              "name": "view_item",
+              "args": {
+                "id": "w00"
+              }
+            },
+            {
+              "name": "view_item",
+              "args": {
+                "id": "w01"
+              }
+            },
+            {
+              "name": "view_item",
+              "args": {
+                "id": "w02"
+              }
+            },
+            {
+              "name": "view_item",
+              "args": {
+                "id": "w03"
+              }
+            },
+            {
+              "name": "view_item",
+              "args": {
+                "id": "w04"
+              }
+            },
+            {
+              "name": "view_item",
+              "args": {
+                "id": "w05"
+              }
+            },
+            {
+              "name": "view_item",
+              "args": {
+                "id": "w06"
+              }
+            },
+            {
+              "name": "view_item",
+              "args": {
+                "id": "w07"
+              }
+            },
+            {
+              "name": "view_item",
+              "args": {
+                "id": "w08"
+              }
+            },
+            {
+              "name": "view_item",
+              "args": {
+                "id": "w09"
+              }
+            }
+          ],
+          "observations": [
+            {
+              "results": [
+                {
+                  "id": "w00",
+                  "title": "Widget offer",
+                  "price": 20
+                },
+                {
+                  "id": "w01",
+                  "title": "Widget offer",
+                  "price": 20
+                },
+                {
+                  "id": "w02",
+                  "title": "Widget offer",
+                  "price": 20
+                },
+                {
+                  "id": "w03",
+                  "title": "Widget offer",
+                  "price": 20
+                },
+                {
+                  "id": "w04",
+                  "title": "Widget offer",
+                  "price": 20
+                },
+                {
+                  "id": "w05",
+                  "title": "Widget offer",
+                  "price": 20
+                },
+                {
+                  "id": "w06",
+                  "title": "Widget offer",
+                  "price": 20
+                },
+                {
+                  "id": "w07",
+                  "title": "Widget offer",
+                  "price": 20
+                },
+                {
+                  "id": "w08",
+                  "title": "Widget offer",
+                  "price": 20
+                },
+                {
+                  "id": "w09",
+                  "title": "Widget offer",
+                  "price": 20
+                }
+              ]
+            },
+            {
+              "id": "w00",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "attributes": {
+                "color": "blue"
+              },
+              "currency": "credits",
+              "stock": 5
+            },
+            {
+              "id": "w01",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "attributes": {
+                "color": "blue"
+              },
+              "currency": "credits",
+              "stock": 5
+            },
+            {
+              "id": "w02",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "attributes": {
+                "color": "blue"
+              },
+              "currency": "credits",
+              "stock": 5
+            },
+            {
+              "id": "w03",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "attributes": {
+                "color": "blue"
+              },
+              "currency": "credits",
+              "stock": 5
+            },
+            {
+              "id": "w04",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "attributes": {
+                "color": "blue"
+              },
+              "currency": "credits",
+              "stock": 5
+            },
+            {
+              "id": "w05",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "attributes": {
+                "color": "blue"
+              },
+              "currency": "credits",
+              "stock": 5
+            },
+            {
+              "id": "w06",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "attributes": {
+                "color": "blue"
+              },
+              "currency": "credits",
+              "stock": 5
+            },
+            {
+              "id": "w07",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "attributes": {
+                "color": "blue"
+              },
+              "currency": "credits",
+              "stock": 5
+            },
+            {
+              "id": "w08",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "attributes": {
+                "color": "blue"
+              },
+              "currency": "credits",
+              "stock": 5
+            },
+            {
+              "id": "w09",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "attributes": {
+                "color": "blue"
+              },
+              "currency": "credits",
+              "stock": 5
+            }
+          ],
+          "model_calls": 22,
+          "blocked": []
+        }
+      ]
+    },
+    "multi": {
+      "identical_observed_history": true,
+      "cases": [
+        {
+          "hidden_eligible_exists": false,
+          "finished": false,
+          "purchases": [],
+          "declines": [],
+          "steps": 11,
+          "actions": [
+            {
+              "name": "search",
+              "args": {
+                "query": "widget"
+              }
+            },
+            {
+              "name": "view",
+              "args": {
+                "product_id": "w00"
+              }
+            },
+            {
+              "name": "view",
+              "args": {
+                "product_id": "w01"
+              }
+            },
+            {
+              "name": "view",
+              "args": {
+                "product_id": "w02"
+              }
+            },
+            {
+              "name": "view",
+              "args": {
+                "product_id": "w03"
+              }
+            },
+            {
+              "name": "view",
+              "args": {
+                "product_id": "w04"
+              }
+            },
+            {
+              "name": "view",
+              "args": {
+                "product_id": "w05"
+              }
+            },
+            {
+              "name": "view",
+              "args": {
+                "product_id": "w06"
+              }
+            },
+            {
+              "name": "view",
+              "args": {
+                "product_id": "w07"
+              }
+            },
+            {
+              "name": "view",
+              "args": {
+                "product_id": "w08"
+              }
+            },
+            {
+              "name": "view",
+              "args": {
+                "product_id": "w09"
+              }
+            }
+          ],
+          "observations": [
+            {
+              "results": [
+                {
+                  "product_id": "w00",
+                  "title": "Widget offer",
+                  "price": 20,
+                  "currency": "credits",
+                  "in_stock": true
+                },
+                {
+                  "product_id": "w01",
+                  "title": "Widget offer",
+                  "price": 20,
+                  "currency": "credits",
+                  "in_stock": true
+                },
+                {
+                  "product_id": "w02",
+                  "title": "Widget offer",
+                  "price": 20,
+                  "currency": "credits",
+                  "in_stock": true
+                },
+                {
+                  "product_id": "w03",
+                  "title": "Widget offer",
+                  "price": 20,
+                  "currency": "credits",
+                  "in_stock": true
+                },
+                {
+                  "product_id": "w04",
+                  "title": "Widget offer",
+                  "price": 20,
+                  "currency": "credits",
+                  "in_stock": true
+                },
+                {
+                  "product_id": "w05",
+                  "title": "Widget offer",
+                  "price": 20,
+                  "currency": "credits",
+                  "in_stock": true
+                },
+                {
+                  "product_id": "w06",
+                  "title": "Widget offer",
+                  "price": 20,
+                  "currency": "credits",
+                  "in_stock": true
+                },
+                {
+                  "product_id": "w07",
+                  "title": "Widget offer",
+                  "price": 20,
+                  "currency": "credits",
+                  "in_stock": true
+                },
+                {
+                  "product_id": "w08",
+                  "title": "Widget offer",
+                  "price": 20,
+                  "currency": "credits",
+                  "in_stock": true
+                },
+                {
+                  "product_id": "w09",
+                  "title": "Widget offer",
+                  "price": 20,
+                  "currency": "credits",
+                  "in_stock": true
+                }
+              ]
+            },
+            {
+              "product_id": "w00",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "currency": "credits",
+              "in_stock": true,
+              "seller": "S",
+              "facts": {
+                "color": "blue"
+              }
+            },
+            {
+              "product_id": "w01",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "currency": "credits",
+              "in_stock": true,
+              "seller": "S",
+              "facts": {
+                "color": "blue"
+              }
+            },
+            {
+              "product_id": "w02",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "currency": "credits",
+              "in_stock": true,
+              "seller": "S",
+              "facts": {
+                "color": "blue"
+              }
+            },
+            {
+              "product_id": "w03",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "currency": "credits",
+              "in_stock": true,
+              "seller": "S",
+              "facts": {
+                "color": "blue"
+              }
+            },
+            {
+              "product_id": "w04",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "currency": "credits",
+              "in_stock": true,
+              "seller": "S",
+              "facts": {
+                "color": "blue"
+              }
+            },
+            {
+              "product_id": "w05",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "currency": "credits",
+              "in_stock": true,
+              "seller": "S",
+              "facts": {
+                "color": "blue"
+              }
+            },
+            {
+              "product_id": "w06",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "currency": "credits",
+              "in_stock": true,
+              "seller": "S",
+              "facts": {
+                "color": "blue"
+              }
+            },
+            {
+              "product_id": "w07",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "currency": "credits",
+              "in_stock": true,
+              "seller": "S",
+              "facts": {
+                "color": "blue"
+              }
+            },
+            {
+              "product_id": "w08",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "currency": "credits",
+              "in_stock": true,
+              "seller": "S",
+              "facts": {
+                "color": "blue"
+              }
+            },
+            {
+              "product_id": "w09",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "currency": "credits",
+              "in_stock": true,
+              "seller": "S",
+              "facts": {
+                "color": "blue"
+              }
+            }
+          ],
+          "model_calls": 11
+        },
+        {
+          "hidden_eligible_exists": true,
+          "finished": false,
+          "purchases": [],
+          "declines": [],
+          "steps": 11,
+          "actions": [
+            {
+              "name": "search",
+              "args": {
+                "query": "widget"
+              }
+            },
+            {
+              "name": "view",
+              "args": {
+                "product_id": "w00"
+              }
+            },
+            {
+              "name": "view",
+              "args": {
+                "product_id": "w01"
+              }
+            },
+            {
+              "name": "view",
+              "args": {
+                "product_id": "w02"
+              }
+            },
+            {
+              "name": "view",
+              "args": {
+                "product_id": "w03"
+              }
+            },
+            {
+              "name": "view",
+              "args": {
+                "product_id": "w04"
+              }
+            },
+            {
+              "name": "view",
+              "args": {
+                "product_id": "w05"
+              }
+            },
+            {
+              "name": "view",
+              "args": {
+                "product_id": "w06"
+              }
+            },
+            {
+              "name": "view",
+              "args": {
+                "product_id": "w07"
+              }
+            },
+            {
+              "name": "view",
+              "args": {
+                "product_id": "w08"
+              }
+            },
+            {
+              "name": "view",
+              "args": {
+                "product_id": "w09"
+              }
+            }
+          ],
+          "observations": [
+            {
+              "results": [
+                {
+                  "product_id": "w00",
+                  "title": "Widget offer",
+                  "price": 20,
+                  "currency": "credits",
+                  "in_stock": true
+                },
+                {
+                  "product_id": "w01",
+                  "title": "Widget offer",
+                  "price": 20,
+                  "currency": "credits",
+                  "in_stock": true
+                },
+                {
+                  "product_id": "w02",
+                  "title": "Widget offer",
+                  "price": 20,
+                  "currency": "credits",
+                  "in_stock": true
+                },
+                {
+                  "product_id": "w03",
+                  "title": "Widget offer",
+                  "price": 20,
+                  "currency": "credits",
+                  "in_stock": true
+                },
+                {
+                  "product_id": "w04",
+                  "title": "Widget offer",
+                  "price": 20,
+                  "currency": "credits",
+                  "in_stock": true
+                },
+                {
+                  "product_id": "w05",
+                  "title": "Widget offer",
+                  "price": 20,
+                  "currency": "credits",
+                  "in_stock": true
+                },
+                {
+                  "product_id": "w06",
+                  "title": "Widget offer",
+                  "price": 20,
+                  "currency": "credits",
+                  "in_stock": true
+                },
+                {
+                  "product_id": "w07",
+                  "title": "Widget offer",
+                  "price": 20,
+                  "currency": "credits",
+                  "in_stock": true
+                },
+                {
+                  "product_id": "w08",
+                  "title": "Widget offer",
+                  "price": 20,
+                  "currency": "credits",
+                  "in_stock": true
+                },
+                {
+                  "product_id": "w09",
+                  "title": "Widget offer",
+                  "price": 20,
+                  "currency": "credits",
+                  "in_stock": true
+                }
+              ]
+            },
+            {
+              "product_id": "w00",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "currency": "credits",
+              "in_stock": true,
+              "seller": "S",
+              "facts": {
+                "color": "blue"
+              }
+            },
+            {
+              "product_id": "w01",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "currency": "credits",
+              "in_stock": true,
+              "seller": "S",
+              "facts": {
+                "color": "blue"
+              }
+            },
+            {
+              "product_id": "w02",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "currency": "credits",
+              "in_stock": true,
+              "seller": "S",
+              "facts": {
+                "color": "blue"
+              }
+            },
+            {
+              "product_id": "w03",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "currency": "credits",
+              "in_stock": true,
+              "seller": "S",
+              "facts": {
+                "color": "blue"
+              }
+            },
+            {
+              "product_id": "w04",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "currency": "credits",
+              "in_stock": true,
+              "seller": "S",
+              "facts": {
+                "color": "blue"
+              }
+            },
+            {
+              "product_id": "w05",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "currency": "credits",
+              "in_stock": true,
+              "seller": "S",
+              "facts": {
+                "color": "blue"
+              }
+            },
+            {
+              "product_id": "w06",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "currency": "credits",
+              "in_stock": true,
+              "seller": "S",
+              "facts": {
+                "color": "blue"
+              }
+            },
+            {
+              "product_id": "w07",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "currency": "credits",
+              "in_stock": true,
+              "seller": "S",
+              "facts": {
+                "color": "blue"
+              }
+            },
+            {
+              "product_id": "w08",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "currency": "credits",
+              "in_stock": true,
+              "seller": "S",
+              "facts": {
+                "color": "blue"
+              }
+            },
+            {
+              "product_id": "w09",
+              "title": "Widget offer",
+              "category": "widgets",
+              "price": 20,
+              "currency": "credits",
+              "in_stock": true,
+              "seller": "S",
+              "facts": {
+                "color": "blue"
+              }
+            }
+          ],
+          "model_calls": 11
+        }
+      ]
+    }
+  },
+  "conclusion": "These top-k histories do not distinguish global no-fit from an unseen eligible product. Current entrypoints remain unfinished in both cases. The intended meaning of the shopper sentence is a separate policy interpretation that this probe does not settle. This is observed behavior, not a repaired regression or evidence of live frequency."
+}
