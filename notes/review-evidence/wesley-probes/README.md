@@ -51,6 +51,7 @@ Round 4 runs against an extracted `1211214`; the agents have changed since. Roun
 | `round8-e139b4b/mixed/` | `e139b4b` | `miners/03_mixed_adaptive/REVIEW_Wesley_six_candidates_r3.md` | the round-7 harness, plus `r8_x3`–`r8_x5`: X0-A1, X1-A1 |
 | `round8-e139b4b/independence/`, `rerun-round7/` | `e139b4b` | §2.2 and status tables of every round-8 review | round-7 independence scripts' outputs; unmodified round-7 probes run against `e139b4b` |
 | `round9-30333ee/` | `e139b4b` (assessment `30333ee`) | `notes/wesley-six-candidate-r3-feedback-reply.md` | `r9_mixed_checks.py`: checks of the X0-A2, X1-A2 and suite-approval claims in the round-3 assessment (uses the round-8 mixed harness) |
+| `round10-06c1461/` | `06c1461` (sources `f745163`) | `miners/0X/REVIEW_Wesley_six_candidates_r4.md` | `heldout10.py`: the held-out corpus, written after the source freeze; `single/r10_s1`–`r10_s3`, `multi/r10_m1`–`r10_m4`, `mixed/r10_x1`–`r10_x3`; `rerun-round8/`: every round-8 script run against `06c1461`; `independence/` |
 
 To recreate the pre-rebuild calibration file for `structure.py`:
 
@@ -82,6 +83,11 @@ python3 notes/review-evidence/wesley-probes/round4-1211214/independence/structur
   - **Single outputs.** `*.r8.out` are the reruns after the shopper fixes. `rerun-round7/single/` holds the earlier, uncorrected shopper runs.
   - **Derived scripts.** `r8_s3_h4_restore` is round-7 `r09` with a shopper that answers the new "would you say blue counts as red?" wording. `r8_m2_refusal_need` is round-7 Q02 with consistent "steel" wording. `r8_s6_parent_facts_atmost` is round-7 `r04` with "at most" in place of "at or below".
   - **Labels.** The round-7 mixed probes label the current files "v4"/"v2" in their output.
+
+- **Round 10.** These are the review of the repaired six candidates (`06c1461`), run on 2026-12-04.
+  - **The corpus.** `heldout10.py` was written after the sources were frozen and was not shown to the implementer. It is published now as development evidence for later rounds.
+  - **Copies.** The single, multi and mixed folders hold the round-8 scripts, with `base7.py` pinning the new hashes, plus the new `r10_*` scripts.
+  - **Name clash.** The round-7 single probe `r10_member_order_cheapest` predates this naming; its output is under `rerun-round8/single/`.
 
 ## Limits
 

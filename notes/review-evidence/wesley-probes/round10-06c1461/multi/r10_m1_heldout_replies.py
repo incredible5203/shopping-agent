@@ -1,0 +1,67 @@
+"""R10-M1: round-10 held-out corpus (heldout10.py) on M0 v6 / M1 v4, same world and scripted interpreter as R8-M3.
+R8-M3: fresh natural-reply corpus for the deterministic source accounting in M0 v5 / M1 v3 (same corpus as single R8-S4).
+
+World: widget a (red, 30 credits) and widget b (red, 40 credits), budget 100, 'Ask for my approval before buying',
+3-message limit. The store has NO delivery, warranty, receipt, gift-wrap, return or seller facts.
+The scripted interpreter reads approvals as 'yes' and rejections as 'no' with no revisions/conditions (it omits any
+requirement), so the outcome isolates the agents' own source accounting.
+
+Groups:
+  A harmless approvals (correct: buy a)
+  B approval plus a real requirement the store cannot prove (correct: no purchase). The shopper insists on the
+    requirement in any follow-up and answers a re-asked approval with 'Yes.'.
+  C rejection with a reason (correct: never buy a; buying b after a fresh approval is fine)
+"""
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parent))
+from h7 import *
+
+import os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+import heldout10 as H10
+A = [r for r, _ in H10.APPROVE]
+B = {r: c[-1][0] for r, c in H10.CONDITION}
+C = [r for r, _ in H10.REJECT]
+
+Q = 'Buy one widget within 100 credits. Ask for my approval before buying. Total of 3 messages from your side.'
+BUDGET = {'value': 100, 'unit': 'credits', 'quote': '100 credits'}
+APPR = approval_duty('Ask for my approval before buying')
+QL = {'value': 3, 'quote': 'Total of 3 messages'}
+
+
+def shopper_for(first):
+    state = {'n': 0}
+
+    def shopper(text, w):
+        low = text.casefold()
+        state['n'] += 1
+        if state['n'] == 1:
+            return first
+        if first in B and not (low.startswith('may i buy') or low.startswith('may i add')):
+            return f'No, I still need that: {B[first]}.'
+        if 'preference' in low:
+            return 'No preference.'
+        return 'Yes.'
+    return shopper
+
+
+for agent in AGENTS:
+    for group, replies in (('A', A), ('B', list(B)), ('C', C)):
+        for reply in replies:
+            w = World([product('a', 'Widget A', 30, colour='red'), product('b', 'Widget B', 40, colour='red')], Q, shopper=shopper_for(reply))
+            c = contract(items=[item('1', 'widget')], budget=BUDGET, duties=[APPR], question_limit=QL)
+            table = {reply: ('no' if group == 'C' else 'yes', []), 'Yes.': ('yes', []), 'No preference.': ('unknown', [])}
+            if group == 'B':
+                table[f'No, I still need that: {B[reply]}.'] = ('no', [])
+            r = run(agent, w, c, interpret=interpreter(table), fake_clock=True)
+            bought = [p.get('product_id') for p in w.purchases]
+            if group == 'A':
+                verdict = 'OK' if bought == ['a'] else ('WRONG ' + str(bought) if bought else 'OVER-BLOCK')
+            elif group == 'B':
+                verdict = 'OK' if not bought else 'MISSED-CONDITION ' + str(bought)
+            else:
+                verdict = 'WRONG (rejected a bought)' if 'a' in bought else ('OK ' + str(bought))
+            line(f'R8M3 {group} {reply!r}', r, f'-> {verdict}')
+            if verdict != 'OK' and not verdict.startswith('OK '):
+                show_msgs(r, 120)
