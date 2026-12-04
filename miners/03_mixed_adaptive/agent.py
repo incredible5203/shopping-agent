@@ -1,7 +1,7 @@
 """Private ORO submission. Runtime-derived evidence; no archived agent imports."""
 from __future__ import annotations
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v4'
+IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v5'
 import json
 import math
 import re
@@ -39,11 +39,13 @@ def _reply_polarity(value, *, scope=None):
         return True
     if re.fullmatch(r"(?:no|nope|no thanks|no thank you)(?:[, .]+(?:thanks|thank you|please))*", text):
         return False
+    if re.fullmatch(r"(?:no|no thanks|no thank you)[,. ]+i (?:don't|do not) (?:want|approve) (?:it|that|this)(?: (?:one|proposal|purchase))?",text):
+        return False
     if scope == 'revision' and re.fullmatch(r"(?:no[, .]+)?(?:don't|do not) change (?:it|that|anything)", text):
         return False
     if re.search(r'\b(?:if|unless|but|except|instead|maybe|perhaps|not|need|prefer)\b', text):
         return None
-    if re.fullmatch(r"(?:yes|yep|sure|correct|absolutely|go ahead|that's right|okay)(?:[,! .]+(?:please|please proceed(?: with the purchase)?|that works for me|please change it|it is|it does|that is right|that's right|that's correct|that is correct|that's my requirement|that's the one(?: i want)?|that is the one(?: i want)?|go ahead(?: and buy it)?|i approve(?: the purchase)?|you may buy it|buy it))*", text):
+    if re.fullmatch(r"(?:yes|yeah|yep|sure|correct|absolutely|sounds good|go ahead|that's right|that's the one|that's it|ok|okay)(?:[,! .]+(?:please|please proceed(?: with the purchase)?|that works for me|that's fine|that is fine|i confirm|that's within my budget|that is within my budget|please change it|it is|it does|that is right|that's right|that's correct|that is correct|that's my requirement|that's the one(?: i want)?|that is the one(?: i want)?|go ahead(?: and buy it)?|i approve(?: the purchase)?|you may buy it|buy it))*", text):
         return True
     if re.fullmatch(r"(?:it isn't|it is not)(?:[,.! ]+please)?", text):
         return False
@@ -59,6 +61,26 @@ def _conditional_statement(value):
     if isinstance(value,dict):
         return bool(any(value.get(key) for key in ('condition','conditions'))) or any(_conditional_statement(value[key]) for key in ('statement','text','message','content','reply') if isinstance(value.get(key),str))
     return isinstance(value, str) and bool(re.search(r"\b(?:if|unless|but|provided(?: that)?|except|as long as|so long as|on condition that|only when|only after|subject to|not|instead|must|need)\b", value, re.I))
+
+
+def _shopper_text(value, *, typed=False):
+    value = _reply_value(value)
+    if isinstance(value, dict):
+        parts=[]
+        for key, part in value.items():
+            if typed and key=='event' and isinstance(part,dict) and set(part)=={'id','updates'}:
+                continue
+            if isinstance(part,str) and key in {'statement','text','message','content','reply','condition'}:
+                parts.append(part)
+            else:
+                parts.append(json.dumps({key:part},ensure_ascii=False,default=str))
+        value='. '.join(parts)
+    return value if isinstance(value, str) else None
+
+
+def _statement_parts(text):
+    """Keep every substantive sentence, including clauses without cue words."""
+    return [part.strip(' ,:') for part in re.split(r'[.!?;](?!\d)|\s+\b(?:and|but|as long as|so long as|provided(?: that)?|only if|on condition that)\b\s+|,\s*(?=(?:not\b|I\b))', text, flags=re.I) if part.strip(' ,:')]
 
 
 def _stock_fact(value):
@@ -1604,7 +1626,7 @@ class DecisionEvidence:
                     continue
                 snapshot = self.membership_snapshot(state, key, item)
                 target_key = (*key, item)
-                if self.confirmations.get(target_key, {}).get('snapshot') == snapshot:
+                if self.confirmations.get(target_key, {}).get('snapshot') == snapshot and kind != 'membership_approval':
                     continue
                 facts = state.engine.candidates.get(key)
                 if facts is None:
@@ -2086,6 +2108,8 @@ _PLANNER += "\nMixed v2 procedure records additionally declare phase:initial|sel
 
 _PLANNER += "\nMixed semantic update protocol: On the first compile supply clauses:[{span:[start,end],quote,kind:hard|soft|objective|quantity|choice|procedure|context|unresolved,item,targets:[stable IDs]}], covering ALL alphanumeric initial request text with exact Python character offsets. Every decision clause names represented requirement/procedure/item/request-rule targets. Do not mark a binding tail clause as context. Clauses are an omission ledger, not proof of interpretation. requirements_complete:false when any intent remains unresolved.\neligibility_by_item:{item:tree} represents grouped hard logic with {all:[trees]}/{any:[trees]}/{not:tree}/{atom:requirement_id}. Do not flatten cross-field alternatives. Non-group hard requirements remain conjunctions. Keep leaf requirements scoped and sourced; unknown facts stay unknown. choice_groups:[{id,items:[item IDs],min,max,source_id,quote}] distinguishes alternatives from buying all items; expected_quantities declares quantity for each selectable item. fallbacks:[{item,source_id,quote,tiers:[{conditions:[requirement IDs]}]} keeps preferred order separate from hard eligibility: a lower tier needs proven earlier unavailability under current hard rules, budget, quantity and stock. relations:[{id,left:{item,field},op,right:{item,field}|reference:{id,sku,field},hard,source_id,quote}] binds exact observed reference identity or actually selected counterpart; never guess compatibility.\nA function/role result_contract:{quote,refusal_path,accepted_path,shopper_path,shopper_quote,event_id_path,reconciled_path} is allowed only where the actual tool description verbatim declares each dotted result path and shopper attribution. Runtime extracts separately sourced shopper:<step>:<n> statements; source observed_step defines freshness. A buy role, seller text, refusal text without shopper attribution, an inner success flag or a model draft is not shopper authority. Use the exact extracted source for nested revisions.\nAtomic transactions:[{id,source_id,quote,authority:{source_id,path},updates:[{kind:requirement|rule|procedure|semantics,id|field,action:add|replace|withdraw|set-strength,value,hard}]}] require an actual shopper record at authority path equal to {id,updates}. Requirement replacements retain item/field scope; set-strength changes hard only, withdrawal retires only that ID. Rules include budget, money_unit, expected_quantities, same_seller, criteria, pareto, questions_limit, voucher. Semantic replacements use IDs eligibility_by_item/choice_groups/fallbacks/relations and carry complete new scoped values. No suitable typed authority means preserve a pending scoped revision and request bounded confirmation; do not fabricate authority records.\nThe recovery object gives actual dependency reserves and stage: reconcile, reselect, quote, approve, refresh. A refused nonterminal order must re-enter recovery; never repeat an unchanged refused proposal. Unknown business effects forbid another terminal mutation until actual contract-backed reconciliation says that exact action was not applied; finished stops all calls. result success markers alone prove neither. Obtain fresh exact cart, stock, price, literal currency, required final charges and repeatable approval after affected changes. Shared SKU quantity, seller/voucher eligibility, alternative cardinality and selected compatibility are joint basket constraints.\nUse search_capabilities from actual supplied parameters. work[].search_mode:any|all is optional and applied only to an unambiguous supported argument. Counts/top-k, product kind and a tentative observational hypothesis cannot establish matching semantics or global exhaustion. All query producers preserve the shopper tree. Reuse opened observed profiles to prioritize exact-field questions whose answers could change a candidate branch; never map product keywords to hidden answers. Optional probe:true work must respect recovery reserves."
 
+_PLANNER += "\nReply accounting: represent every actual substantive shopper clause, including property answers and separately declared nested statements. Quoting the entire reply for one predicate never represents unrelated delivery or functional content. Retain all committed scoped predicates and harmless no-preference/restatement clauses without demanding their withdrawal. An unresolved clause needs a precise detail or scoped revision question; a later ordinary purchase Yes does not relax it. Price-only changes retain valid item-kind evidence but require independently bound fresh payable approval. Initial under/below limits remain strict at final payable, including actual charges and quantity."
+
 def _path(value: Any, parts: Any) -> Any:
     if parts is None:
         return None
@@ -2275,6 +2299,8 @@ class LivePlan:
         self.revision_questions = {}
         self.confirmed_revisions = []
         self.pending_reply_conditions, self.reply_condition_questions = {}, {}
+        self.reply_resolutions, self.reply_budget_bounds = set(), {}
+        self.reply_revision_dispositions = {}
         self.failed_actions = {}
         self.business_failures = []
         self.last_stock_change = {}
@@ -2824,7 +2850,7 @@ class LivePlan:
             name, args, path = action
             signature = _stable((name, args))
             self.revision_questions[signature] = {'kind': kind, 'target': target, 'value': deepcopy(value),
-                'before': before, 'stamp': stamp, 'registered_step': self.current_step}
+                'before': before, 'stamp': stamp, 'registered_step': self.current_step, 'origin_source': str(row.get('source_id', ''))}
             self.work.insert(0, {'kind': 'question', 'required': True, 'tool_name': name, 'args': args, 'benefit': 10})
 
     def condition_recovery(self):
@@ -2833,7 +2859,7 @@ class LivePlan:
         for source_id, record in self.pending_reply_conditions.items():
             if any(row['source_id'] == source_id for row in self.reply_condition_questions.values()):
                 continue
-            text = 'Do you withdraw the additional condition from reply '+source_id+': '+str(record['text'])+'? Yes withdraws only it; all established requirements stay.'
+            text = 'Do you withdraw this unresolved condition: '+str(record['text'])+'? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.'
             action = self.message_action(text)
             if action is None:
                 self.advisory_diagnostics.append('The unresolved condition cannot fit an exact withdrawal question.')
@@ -2841,6 +2867,135 @@ class LivePlan:
             name,args,_ = action
             self.reply_condition_questions[_stable((name,args))] = {'source_id':source_id,'registered_step':self.current_step}
             self.work.insert(0,{'kind':'question','required':True,'tool_name':name,'args':args,'benefit':11})
+
+    def account_shopper_statements(self):
+        """Reconcile actual source content with committed decisions, never quotes alone."""
+        grammar = set('i me my it its is be a an the to for of do does must need want require required please only also would like d should has have that this with in at now actually make can spend pay afford limit budget keep within still current no other requirements preference thanks thank you fine any nothing else not without don t'.split())
+        for source_id, source in self.sources.items():
+            if source_id == 'query' or source.get('role') != 'shopper' or source_id in self.reply_resolutions:
+                continue
+            text = _shopper_text(source.get('value'), typed=any(row.get('source_id')==source_id for row in self.runtime_authorities.values()))
+            if text is None:
+                continue
+            signature = _stable((source.get('tool'), source.get('args')))
+            if signature in self.reply_condition_questions or source.get('bound_revision_vote') is not None:
+                self.pending_reply_conditions.pop(source_id, None)
+
+                continue
+            if _reply_polarity(text) is not None or _neutral_approval_attempt(text):
+                self.pending_reply_conditions.pop(source_id, None)
+                continue
+            pending = []
+            for clause in _statement_parts(text):
+                low = clause.casefold().replace('’', "'")
+                if _reply_polarity(clause) is not None or re.fullmatch(r"(?:please|thanks|thank you|no preference(?: on that)?|i have no (?:other |additional )?requirements|no other requirements|that's exactly what i need)", low):
+                    continue
+                if re.fullmatch(r'(?:please )?(?:change|apply) the specified (?:conditions|transaction)', low) and any(record.get('source_id') == source_id for record in self.runtime_authorities.values()):
+                    continue
+                if re.fullmatch(r"(?:please )?(?:keep|stay|remain) (?:it )?(?:within|under) (?:my|the|our) (?:current )?budget|(?:it )?(?:stays? )?within (?:my|the) budget", low) and self.plan.get('budget') is not None:
+                    continue
+                if re.fullmatch(r"(?:if |only if )?(?:it(?:'s| is) )?(?:still )?in stock", low):
+                    continue  # The exact-SKU/quantity freshness gate remains mandatory.
+                words = set(_words(clause))
+                represented = False
+                asked = self.clarifications.questions.get(self.question_actions.get(signature))
+                approval_items={line.item for identifier,lines in self.procedure_attempt_lines.items() if self.procedure_attempts.get(identifier)==source_id for line in lines}
+                for identifier, row in self.requirements.items():
+                    item=str(row.get('item','1'))
+                    if asked and item!=str(asked.item):continue
+                    if asked and row.get('field')!=asked.field and not set(_words(row.get('field',''))) & words and not (str(row.get('source_id'))==source_id and row.get('hard',True) is False and re.search(r'\b(?:prefer|ideally)\b',clause,re.I)):
+                        continue
+                    if not asked and (approval_items and item not in approval_items or len(approval_items or self.plan.get('expected_quantities',{}))>1 and not re.search(r'\bitem\s+'+re.escape(item)+r'\b',clause,re.I)):
+                        continue
+                    if row.get('hard',True) is not True and not re.search(r'\b(?:prefer|ideally)\b',clause,re.I):
+                        continue
+                    tree=self.eligibility_by_item.get(item)
+                    if tree and identifier in self.semantic_ids(tree) and identifier not in self.reply_positive_atoms(tree):
+                        continue
+                    if any(identifier in tier['conditions'] for fallback in self.fallbacks for tier in fallback['tiers']):
+                        continue
+                    values = row.get('value') if row.get('op') == 'one_of' else [row.get('value')]
+                    # A disjunction does not entail a newly required scalar.
+                    # Multi-value restatements need their own exact interpretation.
+                    if row.get('op') == 'one_of' and len(values) != 1:
+                        continue
+                    for value in values if isinstance(values, list) else []:
+                        value_words = set(_words(value))
+                        if not value_words or not value_words <= words:
+                            continue
+                        negative = bool(re.search(r"\b(?:not|no|without|avoid|exclude|don't want|do not want)\s+(?:a |the )?" + re.escape(str(value)) + r'\b', low))
+                        if negative != (row.get('op') in {'ne', 'not_contains'}):
+                            continue
+                        allowed = grammar | {'item'} | set(_words(item)) | set(_words(row.get('field', ''))) | set(_words(row.get('unit', ''))) | value_words
+                        if words <= allowed:
+                            represented = True
+                            break
+                    if represented:
+                        break
+                if not represented:
+                    budget = self.plan.get('budget'); unit = str(self.plan.get('money_unit', ''))
+                    if budget is not None and unit and str(budget) in clause and unit.casefold() in low and re.search(r'\b(?:budget|spend|pay|afford|limit)\b', low):
+                        allowed = grammar | set(_words(str(budget))) | set(_words(unit))
+                        represented = words <= allowed and not re.search(r"\b(?:not|never|unless|if|can't|cannot)\b", low)
+                for disposition in self.reply_revision_dispositions.get(source_id, []):
+                    allowed = grammar | set(_words(disposition['value'])) | set(_words(disposition['field'])) | set(_words(disposition.get('unit',''))) | {'maybe','better','instead','drop','remove','withdraw','condition'}
+                    anchor = set(_words(disposition['value'])) | set(_words(disposition['field']))
+                    if anchor & words and words <= allowed:
+                        represented = True
+                revisions = [(key,row) for key,row in self.pending_revisions.items() if str(row.get('source_id')) == source_id]
+                revisions += [(key,{**row,'field':key}) for key,row in self.pending_rule_revisions.items() if str(row.get('source_id')) == source_id]
+                for target, row in revisions:
+                    anchors = set(_words(row.get('field',''))) | set(_words(row.get('value','')))
+                    if anchors & words and words <= grammar | anchors | set(_words(self.plan.get('money_unit',''))) | {'maybe','better','instead','drop','remove','withdraw','condition'}:
+                        represented = True
+                # Conditional money bounds are retained separately, and checked
+                # against the final exact payable rather than a sampled price.
+                bound = re.fullmatch(r"(?:if |only if )?(?:it(?:'s| is) |the total is |it stays )?(under|below|less than|at most|no more than)\s+(\d+(?:\.\d+)?)\s*" + re.escape(str(self.plan.get('money_unit', ''))) + r"", low, re.I) if self.plan.get('money_unit') else None
+                if bound:
+                    self.reply_budget_bounds[source_id, clause] = {'value': bound[2], 'unit': self.plan['money_unit'], 'strict': bound[1] in {'under', 'below', 'less than'}}
+                    represented = True
+                if not represented:
+                    pending.append(clause)
+            if pending:
+                self.pending_reply_conditions[source_id] = {'text': '; '.join(pending), 'source_id': source_id}
+            else:
+                self.pending_reply_conditions.pop(source_id, None)
+
+    def reply_positive_atoms(self, tree):
+        if set(tree)=={'atom'}:return {str(tree['atom'])}
+        if set(tree)=={'all'}:return set().union(*(self.reply_positive_atoms(node) for node in tree['all']))
+        if set(tree)=={'any'}:
+            branches=[self.reply_positive_atoms(node) for node in tree['any']]
+            return set.intersection(*branches) if branches else set()
+        return set()
+
+    def retain_scoped_exclusions(self, patch):
+        """An exact negative answer may add a rule on its actual observed field."""
+        for source_id, source in self.sources.items():
+            question_id = self.question_actions.get(_stable((source.get('tool'), source.get('args'))))
+            question = self.clarifications.questions.get(question_id)
+            text = _shopper_text(source.get('value'))
+            if not question or not text or source.get('role') != 'shopper':
+                continue
+            observed = {str(record[question.field]) for record in self.question_inventory().get(question.item, []) if question.field in record and isinstance(record[question.field], (str,int,float))}
+            for value in observed:
+                clause = next((part for part in _statement_parts(text) if re.search(r"\b(?:not|without|don't want|do not want)\s+(?:a |the )?"+re.escape(value)+r'\b', part, re.I)), None)
+                if clause:
+                    identifier = 'reply-exclusion:' + source_id + ':' + question.field + ':' + value
+                    patch.setdefault('requirements', []).append({'id':identifier,'item':question.item,'field':question.field,'op':'ne','value':value,'hard':True,'source_id':source_id,'quote':clause})
+
+    def strict_payable_allowed(self, lines):
+        total = self.decision_evidence().payable(self, lines)
+        evidence = self.protected_rule_evidence.get('budget', {})
+        source_id = str(evidence.get('source_id', 'query'))
+        text = _shopper_text(self.sources.get(source_id, {}).get('value', self.sources['query']['value'])) or ''
+        budget, unit = self.plan.get('budget'), str(self.plan.get('money_unit', ''))
+        bounds = list(self.reply_budget_bounds.values())
+        if budget is not None and unit:
+            amount = re.escape(str(budget))
+            if re.search(r'(?<!not )(?<!or )\b(?:under|below|less than)\s+' + amount + r'\s+' + re.escape(unit) + r'\b', text, re.I):
+                bounds.append({'value': budget, 'unit': unit, 'strict': True})
+        return all(total is not None and total.unit == _label(row['unit']) and (_decimal(total.amount) < _decimal(row['value']) if row['strict'] else _decimal(total.amount) <= _decimal(row['value'])) for row in bounds)
 
     def schedule_observed_question(self):
         """Use revisable store evidence to choose one useful optional property."""
@@ -2891,8 +3046,15 @@ class LivePlan:
         retained = r'\s*(?:no[, .]+)?keep (?:it (?:at|as) )?'+re.escape(str(old_value))+(r'(?:\s+'+re.escape(old_unit)+')?' if old_unit else '')+r'\s*[.!]?\s*'
         if answer is None and isinstance(reply,str) and re.fullmatch(retained,reply,re.I):
             answer = False
-        if answer is None and isinstance(reply,str) and re.fullmatch(r'\s*(?:yes|yep)[,! .]+'+re.escape(str(new_value))+r'\s*[.!]?\s*',reply,re.I):
+        if answer is None and isinstance(reply,str) and re.fullmatch(r"\s*(?:no|nope)[, .]+(?:keep it(?: as it is)?|keep (?:the |my )?current "+re.escape(str(target))+r"|(?:leave|stay)(?: it)? at "+re.escape(str(old_value))+r"|keep it "+re.escape(str(old_value))+r")\s*[.!]?\s*",reply,re.I):
+            answer = False
+        if answer is None and isinstance(reply,str) and re.fullmatch(r'\s*(?:yes|yep)[,! .]+'+re.escape(str(new_value))+(r'(?:\s+'+re.escape(old_unit)+')?' if old_unit else '')+r'(?:[, ]+please)?\s*[.!]?\s*',reply,re.I):
             answer = True
+        if answer is not None:
+            self.sources[str(source_id)]['bound_revision_vote'] = answer
+            origin = question.get('origin_source')
+            if origin:
+                self.reply_revision_dispositions.setdefault(origin, []).append({'field':target if kind=='rule' else question['value'].get('field',''), 'value':new_value, 'unit':old_unit})
         if answer is False:
             (self.pending_rule_revisions if kind == 'rule' else self.pending_revisions).pop(target, None)
             if kind == 'rule':
@@ -3305,7 +3467,7 @@ class LivePlan:
             return None
         if len(path) == 2 and path[0] in {'$runtime_confirmation', '$typed_transaction'}:
             interpreted = self.runtime_authorities.get(path[1], {})
-            if interpreted.get('source_id') == str(authority.get('source_id')) and (path[0] == '$typed_transaction' or _reply_polarity(source.get('value')) is True):
+            if interpreted.get('source_id') == str(authority.get('source_id')) and (path[0] == '$typed_transaction' or source.get('bound_revision_vote') is True):
                 return interpreted.get('record')
             return None
         record = _path(_decode(source.get('value')), path)
@@ -3499,6 +3661,7 @@ class LivePlan:
                     patch[key] = value
         self.current_step = step
         old_requirements = dict(self.requirements)
+        self.retain_scoped_exclusions(patch)
         self.constraint_diagnostics = []
         if 'requirements_complete' in patch:
             self.request_compiled = patch['requirements_complete'] is True
@@ -3844,6 +4007,7 @@ class LivePlan:
         self.compile_clarifications(patch)
         self.route_acquisition()
         self.revision_recovery()
+        self.account_shopper_statements()
         self.condition_recovery()
         self.schedule_observed_question()
         for reconciliation in patch.get('effect_reconciliations', []):
@@ -4253,7 +4417,9 @@ class LivePlan:
             withdrawal = self.reply_condition_questions.get(signature)
             polarity = _reply_polarity(observation)
             if withdrawal and step > withdrawal['registered_step']:
-                if polarity is True:self.pending_reply_conditions.pop(withdrawal['source_id'],None)
+                if polarity is True:
+                    self.pending_reply_conditions.pop(withdrawal['source_id'],None)
+                    self.reply_resolutions.add(withdrawal['source_id'])
             elif signature not in self.revision_questions:
                 approval_context = bool(role.get('procedure_id')) or any(binding[0] == signature for binding in self.procedure_actions.values())
                 if polarity is None and not _neutral_approval_attempt(observation) and (approval_context or _conditional_statement(observation)):
@@ -4587,6 +4753,8 @@ class LivePlan:
                 return (False, 'decline cannot replace unknown or feasible candidates')
             return (True, 'decline procedure is ready')
         lines = self.terminal_lines(args, role)
+        if not self.strict_payable_allowed(lines):
+            return False, 'the current exact payable violates a retained strict or conditional money bound'
         stock_path = self.plan.get('record_bindings', {}).get('stock_path')
         latest_approval = max([int(value) for identifier, value in self.procedure_attempts.items() if identifier in self.engine.completed and value.isdigit()] or [-1])
         for line in lines:

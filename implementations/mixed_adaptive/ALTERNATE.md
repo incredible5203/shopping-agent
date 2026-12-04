@@ -1,8 +1,8 @@
 # Mixed transaction workflow alternative
 
-Current source identity: **`mixed_adaptive.transaction_workflow.v2`**. The latest changes and checks are
-recorded in [the mixed remediation record](../../notes/six-candidate-remediation/mixed.md)
-and [the six-candidate delivery record](../../notes/six-candidate-remediation.md).
+Current source identity: **`mixed_adaptive.transaction_workflow.v3`**. The latest changes and checks are
+recorded in [the mixed remediation record](../../notes/six-candidate-r2-remediation/mixed.md)
+and [the six-candidate delivery record](../../notes/six-candidate-r2-remediation.md).
 The checkpoint descriptions and test totals below document earlier revisions;
 they do not supersede that current record.
 

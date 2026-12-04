@@ -77,7 +77,7 @@ def test_failed_postapproval_report_is_bounded_and_never_acts_as_consent(engine,
     world.query+=' After approval send me a selected-item report.'
     def compile(c):c['duties'].append({'key':'report','kind':'message','when':'after_approval','depends_on':['approval'],'quote':'After approval send me a selected-item report','action':{'tool':'AskShopper','args':{'message':'Selected item report.'}},'expects_reply':False})
     _,events=run(monkeypatch,engine,world,compile,clock=True)
-    if engine.IMPLEMENTATION_ID.endswith('basket_frontier.v2'):
+    if hasattr(engine, 'BasketFrontierAgent'):
         assert world.purchases
         assert sum(a['name']=='AskShopper' for a in world.calls)>=4
     else:assert not world.purchases and any(e['event'] in ('blocked','episode') for e in events)

@@ -45,11 +45,16 @@ def execute(monkeypatch,world,mutate=None,respond=None,module=None,**options):
 def condition(name,field,value,quote,op='eq',**kw):return {'id':name,'field':field,'value':value,'op':op,'unit':'','hard':True,'quote':quote,**kw}
 
 
-@pytest.mark.parametrize('reply',['Yes, but please be quick.','Yes, if it is still in stock.','Yes. It must be in stock, of course.'])
-def test_qualified_approval_gets_one_fresh_scoped_confirmation(monkeypatch,reply):
+@pytest.mark.parametrize(('reply','messages'),[
+    ('Yes, but please be quick.',3),
+    ('Yes, if it is still in stock.',3),
+    ('Yes. It must be in stock, of course.',1),
+])
+def test_qualified_approval_preserves_exact_stock_and_consent_scope(monkeypatch,reply,messages):
     world=f.World(approval=True,replies=[reply,'Yes.'])
     execute(monkeypatch,world)
-    assert world.purchases and sum(r['name']=='AskShopper' for r in world.calls)==3
+    assert world.purchases and sum(r['name']=='AskShopper' for r in world.calls)==messages
+    assert max(n for n,action in enumerate(world.calls) if action['name']=='ReadItem')>max(n for n,action in enumerate(world.calls) if action['name']=='AskShopper')
 
 
 def test_as_long_as_unmet_price_cannot_be_authorized_by_boolean_or_following_yes(monkeypatch):

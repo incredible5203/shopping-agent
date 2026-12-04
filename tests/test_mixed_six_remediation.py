@@ -120,13 +120,21 @@ class ReaskWorld(CartWorld):
         return super().respond(envelope)
 def test_stale_approval_attempt_can_be_superseded_without_dropping_conditions(alt,monkeypatch):
     world=ReaskWorld();run(alt,world,monkeypatch);assert world.finished and world.bought==['a']
-@pytest.mark.parametrize('reply',['Yes, but not red.','Only if under 50 credits.','Could you confirm the price?'])
-def test_conditions_and_counter_questions_are_not_stale_approval_only(alt,monkeypatch,reply):
+@pytest.mark.parametrize(('reply','completed'),[
+    ('Yes, but not red.',False),
+    ('Only if under 50 credits.',True),
+    ('Could you confirm the price?',False),
+])
+def test_conditions_and_counter_questions_are_not_stale_approval_only(alt,monkeypatch,reply,completed):
     class Conditional(CartWorld):
         def respond(self,envelope):
             if envelope['action']['name']=='AskShopper':self.reply=reply if not self.approval_step else 'Yes.'
             return super().respond(envelope)
-    world=Conditional();run(alt,world,monkeypatch);assert not world.bought
+    world=Conditional();run(alt,world,monkeypatch)
+    if completed:
+        assert world.finished
+        assert sum(call['name']=='AskShopper' for call in world.calls)>=2
+    assert world.bought==(['a'] if completed else [])
 
 @pytest.mark.parametrize('status',[400,429,503])
 def test_provider_failure_uses_luna_with_unknown_billing_and_no_sonnet(alt,monkeypatch,status):

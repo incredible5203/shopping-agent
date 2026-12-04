@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.transaction_workflow.v2'
+IMPLEMENTATION_ID = 'mixed_adaptive.transaction_workflow.v3'
 
 import copy
 import itertools
@@ -73,9 +73,11 @@ def sentence_vote(value):
         return True
     if re.search(r'\b(?:if|unless|but|except|not|instead|maybe|prefer|need)\b', text):
         return None
-    if re.fullmatch(r"(?:yes|yep|sure|correct|okay|go ahead|absolutely)(?:[,! .]+(?:please|please proceed(?: with the purchase)?|go ahead|that works for me|it is|it does|that's correct|that is correct|that's the one i want|i approve(?: the purchase)?|buy it|please change it))*", text):
+    if re.fullmatch(r"(?:yes|yeah|yep|sure|correct|ok|okay|sounds good|go ahead|absolutely|that's the one|that's it)(?:[,! .]+(?:please|please proceed(?: with the purchase)?|go ahead(?: and buy it)?|that works for me|that's fine|that is fine|i confirm|that's within my budget|it is|it does|that's correct|that is correct|that's the one(?: i want)?|i approve(?: the purchase)?|buy it|please change it))*", text):
         return True
     if re.fullmatch(r'(?:no|nope)(?:,? (?:thanks|thank you|please))?', text):
+        return False
+    if re.fullmatch(r"(?:no|no thanks|no thank you)[,. ]+i (?:don't|do not) (?:want|approve) (?:it|that|this)(?: (?:one|proposal|purchase))?",text):
         return False
     return None
 
@@ -204,6 +206,9 @@ def neutral_approval_attempt(value):
     return isinstance(value,str) and bool(re.fullmatch(r"\s*(?:i(?: am|'m) (?:uncertain|unsure)|i (?:do not|don't) know|not sure|uncertain|unsure|maybe|perhaps)[.!]?\s*",value,re.I))
 
 
+INSTRUCTIONS += "\nRepresent every substantive shopper clause on every authoritative channel, including property replies and nested statements; a whole quote attached to one value does not account for unrelated content. Commit all valid clause updates together, keep harmless politeness separate, and never withdraw a represented requirement merely to clear a diagnostic. money_bounds retains source-backed payable restrictions across later offers. Prefer a scoped detail/revision question for unresolved meaning; an ordinary purchase Yes cannot erase an independent condition. A membership_approval question may combine one exact item's membership with the same exact purchase only if actual duty phase, cart evidence, dependencies and prescribed wording allow it. Never change identity/SKU/quantity between its two propositions. Optional null envelopes mean no updates, not permission to omit an actual new requirement; null semantic goal records need bounded typed repair."
+
+
 def scoped_number(value, unit='', number_format=None):
     if isinstance(value,dict):
         if set(value)<= {'amount','unit'} and value.get('unit',unit)==unit:return decimal_value(value.get('amount'))
@@ -267,6 +272,10 @@ class TransactionWorkflow:
         self.target_floors = {}
         self.implicit_units = {}
         self.deliveries=[]
+        self.source_decisions = {}
+        self.resolved_sources = set()
+        self.source_limits = {}
+        self.refused_baskets = set()
         if policy.get('opening') is not None:self.documents['opening']={'role':'store','value':copy.deepcopy(policy['opening']),'step':0}
 
 
@@ -280,9 +289,18 @@ class TransactionWorkflow:
         return self.documents.get(str(source),{}).get('role') == 'shopper'
 
     def install(self, proposal):
+        proposal = copy.deepcopy(proposal)
+        # Null may mean an absent optional envelope, never a missing goal/duty.
+        if isinstance(proposal, dict):
+            for name in ('updates','profile','members','dispositions'):
+                if proposal.get(name, False) is None:proposal[name] = []
         self.protocol_shape(proposal)
         staged=copy.deepcopy(self)
+        staged._installing_batch = True
         staged._install(proposal)
+        staged.complete_negative_answer_rules()
+        staged._installing_batch = False
+        staged.reconcile_sources()
         self.__dict__.update(staged.__dict__)
 
     def protocol_shape(self, proposal):
@@ -327,7 +345,7 @@ class TransactionWorkflow:
             key = (str(certificate.get('id')),str(certificate.get('sku','')))
             item = str(certificate.get('item'))
             if self.own(certificate.get('source')) and isinstance(value,dict) and value == {'item':item,'id':key[0],'sku':key[1],'member':True} and self.quoted(certificate.get('quote'),certificate.get('source')):
-                self.membership[item,key] = (self.listing_stamp(key), True)
+                self.membership[item,key] = (self.membership_stamp(key), True)
 
     def intent(self, quote, source='query'):
         return self.own(source) and self.quoted(quote,source)
@@ -487,6 +505,14 @@ class TransactionWorkflow:
         row = self.listings.get(tuple(key),{})
         return encoded({name:row.get(name) for name in ('attributes','title','price','stock','currency','seller','opened')})
 
+    def membership_stamp(self, key):
+        record=self.listings.get(tuple(key),{})
+        return encoded({'identity':tuple(key),'title':record.get('title'),'attributes':record.get('attributes')})
+
+    def membership_current(self, item, key):
+        answer=self.membership.get((str(item),tuple(key)))
+        return answer is not None and answer[0] in {self.membership_stamp(key),self.listing_stamp(key)} and answer[1] is True
+
     def line_scope(self, lines, physical=False):
         totals = {}
         for row in lines:
@@ -604,7 +630,7 @@ class TransactionWorkflow:
             answers.append(self.expression(expression,key))
         if membership and not self.goals['items'][item].get('generic'):
             confirmation = self.membership.get((item,tuple(key)))
-            answers.append(confirmation[1] if confirmation and confirmation[0] == self.listing_stamp(key) else None)
+            answers.append(confirmation[1] if confirmation and confirmation[0] in {self.membership_stamp(key),self.listing_stamp(key)} else None)
         return False if False in answers else None if None in answers else True
 
     def money_unit(self, lines):
@@ -786,7 +812,7 @@ class TransactionWorkflow:
         if self.goals.get('requires_cart'):steps += 1+count+len(self.actual_cart or [])
         if self.goals.get('requires_quote'):steps += 1
         messages = sum(row['effect']=='message' for row in remaining)
-        membership=sum(not record.get('generic') and (not self.listings or any(row.get('opened') and self.membership.get((str(item),key))!=(self.listing_stamp(key),True) for key,row in self.listings.items())) for item,record in self.goals['items'].items())
+        membership=sum(not record.get('generic') and (not self.listings or any(row.get('opened') and not self.membership_current(item,key) for key,row in self.listings.items())) for item,record in self.goals['items'].items())
         messages+=membership;steps+=membership
         return {'steps':steps,'messages':messages}
 
@@ -835,7 +861,11 @@ class TransactionWorkflow:
         question=action.get('question',{});kind=question.get('kind');lines=action.get('lines',[])
         fixed=next((duty.get('fixed_text') for duty in self.goals.get('duties',[]) if duty['id']==question.get('duty') and duty.get('fixed_text') is not None),None)
         if fixed is not None:return fixed
-        if kind=='approval':
+        if kind in {'approval','membership_approval'}:
+            if kind=='membership_approval':
+                key=question.get('key');item=str(question.get('item'))
+                if not isinstance(key,list) or len(key)!=2 or tuple(key) not in self.listings or item not in self.goals['items'] or len(lines)!=1 or (str(lines[0].get('id')),str(lines[0].get('sku','')))!=tuple(key) or str(lines[0].get('item'))!=item or lines[0].get('quantity')!=self.goals['items'][item]['quantity']:
+                    raise ContractError('combined membership and approval need the same exact item/SKU/quantity')
             parts=[]
             for line in lines:
                 key=(line['id'],line.get('sku',''));row=self.listings.get(key,{})
@@ -846,14 +876,25 @@ class TransactionWorkflow:
                 fields.update(criterion['field'] for criterion in self.goals.get('objective',{}).get('criteria',[]))
                 qualifiers={}
                 for field in sorted(fields):
+                    if field.startswith('@'):continue
                     value,unit=self.field(key,field)
                     if value is not None:qualifiers[field]={'value':value,'unit':unit} if unit else value
                 title=str(row.get('title',line['id']))
-                if compact:title=title[:24]
+                if compact:title=title[:18]
                 identity=line['id']+('/'+line.get('sku','') if line.get('sku') else '')
-                detail=(' '+encoded(qualifiers)) if qualifiers else ''
-                parts.append(('%s x %s%s (%s, item %s)' if not compact else '%sx %s%s [%s;item %s]')%(line['quantity'],title,detail,identity,line['item']))
-            return ('Buy ' if compact else 'May I buy ')+', '.join(parts)+' for '+str(self.payable(lines))+' '+self.money_unit(lines)+'?'
+                detail=(' '+(', '.join(str(field)+' '+str(value) for field,value in qualifiers.items()) if compact else encoded(qualifiers))) if qualifiers else ''
+                if compact:
+                    spec=self.tools[interface['tool']].get('parameters',{})
+                    for part in interface.get('slots',{}).get('message',[]):spec=spec.get('properties',{}).get(part,{})
+                    if spec.get('maxLength',1000000)<80:
+                        title=title[:12];detail=(' '+' '.join(str(value) for value in dict.fromkeys(str(v) for v in qualifiers.values()))) if qualifiers else ''
+                parts.append(('%s x %s%s (%s, item %s)' if not compact else '%sx %s%s [%s]')%((line['quantity'],title,detail,identity,line['item']) if not compact else (line['quantity'],title,detail,identity)))
+            buy=('Buy ' if compact else 'May I buy ')+', '.join(parts)+' for '+str(self.payable(lines))+' '+self.money_unit(lines)+'?'
+            if kind=='membership_approval':
+                item=str(question['item']);key=tuple(question['key']);title=self.listings[key].get('title',key[0])
+                if compact:return 'Is '+', '.join(parts)+' your '+self.goals['items'][item]['kind']+'; buy for '+str(self.payable(lines))+' '+self.money_unit(lines)+'?'
+                return ('Does '+title+' ('+key[0]+') meet your requested '+self.goals['items'][item]['kind']+', and '+buy[0].lower()+buy[1:])
+            return buy
         if kind=='membership_batch':
             keys=question.get('keys');item=str(question.get('item'))
             if item not in self.goals['items'] or not isinstance(keys,list) or not 1<=len(keys)<=4 or any(not isinstance(key,list) or len(key)!=2 or tuple(key) not in self.listings for key in keys):raise ContractError('batch membership needs exact observed candidates')
@@ -870,7 +911,8 @@ class TransactionWorkflow:
         if kind=='condition_withdrawal':
             source=str(question.get('source'));record=self.documents.get(source,{});pending=self.pending.get(source)
             if not pending or not pending.get('material') or not self.own(source) or not isinstance(record.get('value'),str):raise ContractError('condition withdrawal needs one exact pending shopper source')
-            return 'Do you withdraw the additional condition from reply '+source+': '+record['value']+'? Yes withdraws only it; all established requirements stay.'
+            content='; '.join(pending.get('clauses',[])) or record['value']
+            return 'Do you withdraw this unresolved condition: '+content+'? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.'
         if kind=='revision':
             changes=question.get('changes')
             if not isinstance(changes,list) or len(changes)!=1:raise ContractError('revision confirmation needs one explicit target')
@@ -896,11 +938,30 @@ class TransactionWorkflow:
         if duty['effect']!=expected:raise ContractError('actual action does not perform this duty effect')
         if duty.get('tool') is not None and (duty['tool']!=action['tool'] or duty.get('args',{})!=action['args']):raise ContractError('actual duty tool/arguments differ from binding')
         if duty.get('tool') is None and not duty.get('approval') and duty.get('fixed_text') is None:raise ContractError('ordinary message duty requires exact binding or mandated wording')
-        if duty.get('approval') and action.get('question',{}).get('kind')!='approval':raise ContractError('property or generic acknowledgment is not purchase approval')
+        if duty.get('approval') and action.get('question',{}).get('kind') not in {'approval','membership_approval'}:raise ContractError('property or generic acknowledgment is not purchase approval')
         phase=duty.get('phase','initial');lines=action.get('lines',[]) or self.actual_cart or []
         if phase!='initial' and (not lines or self.feasible(lines,require_cart=phase in {'cart','quote','approval'}) is not True):raise ContractError('duty phase needs actual current selected/cart evidence')
         if phase in {'quote','approval'} and self.payable(lines) is None:raise ContractError('duty requires current payable evidence')
         return duty
+
+    def combine_membership_consent(self, action):
+        """Merge only one exact selected identity with a currently legal duty."""
+        question=action['question'];item=str(question.get('item'))
+        keys=question.get('keys') if question.get('kind')=='membership_batch' else [question.get('key')]
+        if len(self.goals['items'])!=1 or not keys or item not in self.goals['items']:return
+        key=keys[0]
+        if not isinstance(key,list) or len(key)!=2 or tuple(key) not in self.listings:return
+        lines=[{'id':key[0],'sku':key[1],'quantity':self.goals['items'][item]['quantity'],'item':item}]
+        preview=copy.deepcopy(self);preview.membership[item,tuple(key)]=(preview.membership_stamp(tuple(key)),True)
+        if preview.feasible(lines,require_cart=self.goals.get('requires_cart',False)) is not True:return
+        for duty in self.goals.get('duties',[]):
+            if not duty.get('approval') or duty['id'] in self.duties_done or duty.get('fixed_text') is not None or duty.get('tool') is not None:continue
+            if any(dependency not in self.duties_done for dependency in duty.get('depends_on',[])):continue
+            if duty.get('phase','initial') in {'cart','quote','approval'} and (self.actual_cart is None or self.cart_stale or self.line_scope(lines,True)!=self.line_scope(self.actual_cart,True)):continue
+            if duty.get('phase') in {'quote','approval'} and self.payable(lines) is None:continue
+            action['question']={'kind':'membership_approval','duty':duty['id'],'item':item,'key':key}
+            action['lines']=lines
+            return
 
     def safety(self, action):
         if not isinstance(action,dict):raise ContractError('next must be an action object')
@@ -911,6 +972,8 @@ class TransactionWorkflow:
             raise ContractError('actual arguments violate the supplied schema')
         interface = self.interface(name,args)
         effect = interface['effect']
+        if effect=='ask' and action.get('question',{}).get('kind') in {'membership','membership_batch'}:
+            self.combine_membership_consent(action)
         if self.accepted_order and effect in {'purchase','decline','cart_insert','cart_remove'}:
             raise ContractError('an accepted order cannot be repeated')
         if self.unknown_order and (effect in {'purchase','decline'} or effect=='ask' and action.get('question',{}).get('kind') in {'approval','membership_approval'}):
@@ -922,7 +985,7 @@ class TransactionWorkflow:
                 if action.get('question',{}).get('kind')=='revision':
                     compact=rendered.replace('Yes changes it; no keeps it.','Yes changes; no keeps.')
                     self.assign(args,interface.get('slots',{}).get('message'),compact)
-                elif action.get('question',{}).get('kind')=='approval':
+                elif action.get('question',{}).get('kind') in {'approval','membership_approval'}:
                     self.assign(args,interface.get('slots',{}).get('message'),self.scoped_message(action,interface,compact=True))
                 if not accepts(args,self.tools[name].get('parameters',{})):raise ContractError('scoped exact message exceeds the actual schema')
         if not accepts(args,self.tools[name].get('parameters',{})):raise ContractError('actual arguments violate the supplied schema')
@@ -947,10 +1010,14 @@ class TransactionWorkflow:
             if action.get('optional') and (self.limit-self.step <= self.reserve()['steps'] or self.goals.get('questions_limit') is not None and self.goals['questions_limit']-self.questions <= self.reserve()['messages']):
                 raise ContractError('optional question consumes finish/process reserve')
             question = action.get('question',{})
-            if question.get('kind') in {'approval','duty'}:
+            if question.get('kind') in {'approval','membership_approval','duty'}:
                 lines = action.get('lines',[])
-                if question.get('kind') == 'approval' and (not lines or self.feasible(lines,require_cart=self.goals.get('requires_cart',False)) is not True):
-                    raise ContractError('approval requires a verified exact feasible proposal')
+                if question.get('kind') in {'approval','membership_approval'}:
+                    preview=copy.deepcopy(self)
+                    if question.get('kind')=='membership_approval':
+                        for line in lines:preview.membership[str(line['item']),(line['id'],line.get('sku',''))]=(preview.membership_stamp((line['id'],line.get('sku',''))),True)
+                    if not lines or preview.feasible(lines,require_cart=self.goals.get('requires_cart',False)) is not True:raise ContractError('approval requires a verified exact feasible proposal')
+                    if self.basket_stamp(lines) in self.refused_baskets:raise ContractError('this exact unchanged proposal was rejected')
                 for duty in self.goals.get('duties',[]):
                     if duty['id'] == question.get('duty') and duty.get('fixed_text') is not None and locate(args,interface.get('slots',{}).get('message')) != duty['fixed_text']:
                         raise ContractError('required fixed wording changed')
@@ -969,6 +1036,7 @@ class TransactionWorkflow:
                     raise ContractError('implicit single-unit insertion cannot accumulate')
         if effect == 'purchase':
             lines = self.action_lines(action,interface)
+            if not self.payable_bounds(lines):raise ContractError('exact payable violates a retained strict or conditional money bound')
             if self.pending or not lines or self.feasible(lines,require_cart=self.goals.get('requires_cart',False)) is not True or self.optimal(lines) is not True:
                 raise ContractError('purchase proof is incomplete or infeasible')
             for duty in self.goals.get('duties',[]):
@@ -1009,10 +1077,14 @@ class TransactionWorkflow:
         if not confirmed and re.search(r"\b(?:unless|if|maybe|perhaps|as long as|so long as|provided(?: that)?|on condition that|only when|only after|subject to)\b",scope,re.I):
             raise ContractError('negated or conditional revision stays pending')
         seen = set()
+        covered = []
         for change in update.get('changes',[]):
             target,operation,value = change.get('target'),change.get('op','replace'),change.get('value')
             if target in seen:raise ContractError('duplicate revision target')
             seen.add(target)
+            previous = proposed.get('tests',{}).get(target[5:]) if isinstance(target,str) and target.startswith('test:') else None
+            if not confirmed:self.check_source_operation(scope, target, operation, value, previous)
+            covered.append({'target':target,'op':operation,'value':copy.deepcopy(value),'previous':copy.deepcopy(previous),'quote':quoted})
             if target == 'budget' and operation == 'replace':
                 if decimal_value(value) is None or decimal_value(value)<0 or not confirmed and (str(value) not in quoted or proposed.get('currency','') not in quoted or not re.search(r'\b(?:budget|spend|pay|afford|limit)\b',quoted,re.I)):
                     raise ContractError('budget replacement lacks literal unit/intent')
@@ -1025,7 +1097,7 @@ class TransactionWorkflow:
             elif isinstance(target,str) and target.startswith('test:'):
                 identifier=target.split(':',1)[1];old=proposed.get('tests',{}).get(identifier)
                 if operation == 'add' and old is None and isinstance(value,dict):
-                    negative=re.search(r"\b(?:not|no|without|don't want|do not want)\s+(?:a |the )?"+re.escape(str(value.get('value')))+r'\b',scope,re.I)
+                    negative=self.negative_literal(scope, value.get('value'))
                     if negative and value.get('op','eq')=='eq':raise ContractError('positive condition contradicts a negative source span')
                     if value.get('op')=='ne' and not negative:raise ContractError('negative condition lacks matching source polarity')
                     if value.get('hard',True) and re.search(r'\b(?:prefer|ideally|if possible)\b',scope,re.I):raise ContractError('soft or conditional text does not create a hard rule')
@@ -1077,13 +1149,137 @@ class TransactionWorkflow:
         self.duties_done={key:stamp for key,stamp in self.duties_done.items() if not next((row.get('repeat',True) for row in self.goals.get('duties',[]) if row['id']==key),True)}
         self.statement_ids.add(identity)
         for target in seen:self.target_floors[target]=self.documents[source]['step']
-        remainder=text.replace(quoted,'',1).strip(' \t\n.,;:!?') if text.count(quoted)==1 else text
-        if not confirmed and remainder:
-            self.pending[source]={'kind':'unrepresented_statement','material':True,'value':copy.deepcopy(self.documents[source]['value']),'reason':'A scoped transaction does not resolve every remaining shopper clause.'}
-        else:self.pending.pop(source,None)
+        self.source_decisions.setdefault(source, []).extend(covered)
+        if not getattr(self,'_installing_batch',False):self.reconcile_sources()
         if confirmed and confirmed.get('source'):
             original=str(confirmed['source']);pending=self.pending.get(original)
             if not pending or not pending.get('material'):self.pending.pop(original,None)
+
+    @staticmethod
+    def negative_literal(text, value):
+        if not isinstance(value,(str,int,float)) or isinstance(value,bool):return False
+        v = re.escape(str(value))
+        return bool(re.search(r"\b(?:not|no|without|avoid|exclude|don't want|do not want|rather than|instead of|anything but|everything but|over|forget|never mind)\s+(?:a |the )?"+v+r'\b',text,re.I) or re.search(r'\b'+v+r"\s+(?:is out|is unwanted|is not wanted)\b|\b"+v+r"\s*\?\s*(?:no|nah|nope)\b",text,re.I))
+
+    def check_source_operation(self, text, target, operation, value, previous=None):
+        """The actual source must support this operation on this target."""
+        if previous and operation in {'withdraw','strength'} and not any(re.search(r'(?<!\w)'+re.escape(str(part))+r'(?!\w)',text,re.I) for part in (previous.get('field'),previous.get('value')) if isinstance(part,(str,int,float))):
+            raise ContractError('operation does not identify this target condition')
+        negated_action = re.search(r"\b(?:don't|do not|never)\s+(?:(?:ever|please)\s+)?(?:drop|remove|withdraw|relax|make|treat|raise|increase|change|switch|set|replace)\b",text,re.I)
+        if operation in {'withdraw','strength','replace'} and negated_action:
+            raise ContractError('actual shopper negates the proposed operation')
+        if operation=='strength' and previous:
+            if value is False and re.search(r'\bnot optional\b|\bnever\b[^.!?;]*\boptional\b',text,re.I):raise ContractError('actual shopper retains the hard condition')
+            if value is True and re.search(r'\bnot (?:required|necessary|mandatory)\b',text,re.I):raise ContractError('actual shopper negates hard strength')
+        if target=='budget' and operation=='replace' and re.search(r"\b(?:can't|cannot|can not|unable to)\s+(?:spend|pay|afford)\s+"+re.escape(str(value))+r'\b',text,re.I):
+            raise ContractError('negated spending is not an inclusive budget increase')
+        decision = value if operation=='add' and isinstance(value,dict) else {'value':value,'op':(previous or {}).get('op','eq')}
+        if operation in {'add','replace'} and decision.get('op','eq') in {'eq','contains','one_of'}:
+            values = decision.get('value') if decision.get('op')=='one_of' else [decision.get('value')]
+            if any(self.negative_literal(text,v) for v in values if isinstance(values,list)):
+                raise ContractError('actual shopper rejects the proposed positive value')
+
+    def reconcile_sources(self):
+        """Commit-aware document accounting, performed after the complete batch."""
+        scaffolding = set("i me my it its is be a an the to of for that this do does have has must need want require required please thanks thank you only also prefer ideally would like d should in with at now actually can spend pay afford make budget keep still within current no other requirements preference not without don t".split())
+        for source, document in self.documents.items():
+            if source=='query' or not self.own(source) or document.get('step',0)<=0 or source in self.resolved_sources:continue
+            value=document.get('value')
+            while isinstance(value,dict) and len(value)==1 and next(iter(value)) in {'answer','reply','response','text','message','content','value'}:value=next(iter(value.values()))
+            if isinstance(value,dict):
+                pieces=[]
+                for key,child in value.items():
+                    if key=='event' and self.covered_event(source,child):continue
+                    pieces.append(child if key in {'statement','text','reply','message','content','condition'} and isinstance(child,str) else encoded({key:child}))
+                value='. '.join(pieces)
+            if not isinstance(value,str):
+                if self.source_decisions.get(source):self.pending.pop(source,None)
+                continue
+            if document.get('confirmation') or sentence_vote(value) is not None or neutral_approval_attempt(value):
+                self.pending.pop(source,None);continue
+            unaccounted=[]
+            clauses=re.split(r'[.!?;](?!\d)|\s+\b(?:and|but|as long as|so long as|provided(?: that)?|only if|on condition that)\b\s+|,\s*(?=not\b)',value,flags=re.I)
+            records=[{**test,'_id':identifier} for identifier,test in self.goals.get('tests',{}).items()]
+            for decision in self.source_decisions.get(source,[]):
+                if decision['op']=='add' and isinstance(decision['value'],dict):records.append({**decision['value'],'_id':decision['target'][5:]})
+                elif decision.get('previous'):records.append({**decision['previous'],'value':decision['previous'].get('value'),'_operation':decision['op']})
+            for fragment in clauses:
+                fragment=fragment.strip(' ,:');low=fragment.lower().replace('’',"'")
+                if not fragment or sentence_vote(fragment) is not None or re.fullmatch(r"(?:please|thanks|thank you|no preference(?: on that)?|i have no (?:other |additional )?requirements|no other requirements|that's exactly what i need)",low):continue
+                if self.goals.get('budget') is not None and re.fullmatch(r"(?:please )?(?:keep|stay|remain) (?:it )?(?:within|under) (?:my|the|our) (?:current )?budget|(?:it )?(?:stays? )?within (?:my|the) budget",low):continue
+                if re.fullmatch(r"(?:if |only if )?(?:it(?:'s| is) )?(?:still )?in stock",low):continue
+                words=set(re.findall(r'[a-z0-9]+',low));accounted=False
+                question=document.get('action',{}).get('question',{})
+                for test in records:
+                    item=str(test.get('item'))
+                    selected={str(line['item']) for line in document.get('action',{}).get('lines',[])}
+                    if question.get('kind')=='property' and item!=str(question.get('item')):continue
+                    if question.get('kind')=='property' and test.get('field')!=question.get('field') and not set(re.findall(r'[a-z0-9]+',str(test.get('field','')).lower())) & words and test.get('_operation') not in {'withdraw','strength'} and not (test.get('source')==source and test.get('hard',True) is False and re.search(r'\b(?:prefer|ideally)\b',fragment,re.I)):
+                        continue
+                    if question.get('kind')!='property' and (selected and item not in selected or len(selected or self.goals['items'])>1 and not re.search(r'\bitem\s+'+re.escape(item)+r'\b',fragment,re.I)):
+                        continue
+                    if test.get('hard',True) is not True and not re.search(r'\b(?:prefer|ideally)\b',fragment,re.I):continue
+                    tree=self.goals.get('logic',{}).get(item);identifier=test.get('_id')
+                    if tree and identifier in self.atoms(tree) and not self.required_positive(tree,identifier):
+                        continue
+                    if any(identifier in tier['conditions'] for fallback in self.goals.get('fallbacks',[]) for tier in fallback['tiers']):
+                        continue
+                    alternatives=test.get('value') if test.get('op')=='one_of' else [test.get('value')]
+                    # Presence in an allowed set does not establish a scalar duty.
+                    if test.get('op')=='one_of' and len(alternatives)!=1:continue
+                    for expected in alternatives if isinstance(alternatives,list) else []:
+                        anchor=set(re.findall(r'[a-z0-9]+',str(expected).lower()))
+                        if not anchor or not anchor<=words:continue
+                        if self.negative_literal(fragment,expected)!=(test.get('op') in {'ne','not_contains'}):continue
+                        allowed=scaffolding|anchor|{'item'}|set(re.findall(r'[a-z0-9]+',item))|set(re.findall(r'[a-z0-9]+',str(test.get('field','')).lower()))|set(re.findall(r'[a-z0-9]+',str(test.get('unit','')).lower()))
+                        if test.get('_operation') in {'withdraw','strength'}:allowed|={'drop','remove','withdraw','condition','requirement','optional','hard','soft','make','treat','as'}
+                        if words<=allowed:accounted=True;break
+                    if accounted:break
+                budget=self.goals.get('budget');currency=self.goals.get('currency','')
+                if not accounted and budget is not None and currency and str(budget) in fragment and currency.lower() in low and re.search(r'\b(?:budget|spend|pay|afford|limit)\b',low):
+                    extra={'raise','increase','limit'} if any(row['target']=='budget' for row in self.source_decisions.get(source,[])) else set()
+                    accounted=words <= scaffolding|set(re.findall(r'[a-z0-9]+',str(budget)+' '+currency.lower()))|extra and not re.search(r"\b(?:not|never|unless|if|can't|cannot)\b",low)
+                money=re.fullmatch(r"(?:if |only if )?(?:it(?:'s| is) |the total is |it stays )?(under|below|less than|at most|no more than)\s+(\d+(?:\.\d+)?)\s*"+re.escape(currency),low,re.I) if currency else None
+                if money:
+                    self.source_limits[source,fragment]={'amount':money[2],'currency':currency,'exclusive':money[1] in {'under','below','less than'}};accounted=True
+                if not accounted:unaccounted.append(fragment)
+            if unaccounted:self.pending[source]={'kind':'unrepresented_statement','material':True,'value':value,'clauses':unaccounted,'reason':'Substantive shopper clauses need a represented decision or exact clarification.'}
+            else:self.pending.pop(source,None)
+
+    def required_positive(self, node, identifier):
+        operator,body=next(iter(node.items()))
+        if operator=='atom':return str(body)==identifier
+        if operator=='all':return any(self.required_positive(child,identifier) for child in body)
+        if operator=='any':return all(self.required_positive(child,identifier) for child in body)
+        return False
+
+    def covered_event(self, source, event):
+        if not isinstance(event,dict) or set(event)!={'id','updates'} or not isinstance(event['updates'],list):return False
+        for entry in event['updates']:
+            if not isinstance(entry,dict) or entry.get('kind')!='rule' or not any(row['target']==entry.get('field') and row['op']==entry.get('action') and row['value']==entry.get('value') for row in self.source_decisions.get(source,[])):return False
+        return bool(event['updates'])
+
+    def complete_negative_answer_rules(self):
+        """Preserve literal exclusions on a freshly asked, observed property."""
+        for source, record in list(self.documents.items()):
+            question=record.get('action',{}).get('question',{})
+            if not self.own(source) or question.get('kind')!='property':continue
+            item=str(question.get('item'));field=question.get('field');text=record.get('value')
+            if not isinstance(text,str) or item not in self.goals['items']:continue
+            values={str(row['attributes'][field]) for row in self.listings.values() if row.get('opened') and field in row['attributes'] and isinstance(row['attributes'][field],(str,int,float))}
+            for value in values:
+                phrase=next((part.strip(' ,:') for part in re.split(r'[.!?;](?!\d)|,\s*',text) if self.negative_literal(part,value)),None)
+                identifier='source-exclusion:'+source+':'+str(field)+':'+value
+                if phrase and identifier not in self.goals.get('tests',{}):
+                    self.reduce({'source':source,'quote':phrase,'changes':[{'target':'test:'+identifier,'op':'add','value':{'item':item,'field':field,'op':'ne','value':value,'hard':True,'quote':phrase}}]})
+
+    def payable_bounds(self, lines):
+        amount=self.payable(lines);currency=self.money_unit(lines)
+        rules=list(self.source_limits.values());budget=self.goals.get('budget');unit=self.goals.get('currency','')
+        source=self.goals.get('budget_source','query');record=self.documents.get(source,{}).get('value','')
+        if budget is not None and unit and isinstance(record,str) and re.search(r'(?<!not )(?<!or )\b(?:under|below|less than)\s+'+re.escape(str(budget))+r'\s+'+re.escape(unit)+r'\b',record,re.I):
+            rules.append({'amount':budget,'currency':unit,'exclusive':True})
+        return all(amount is not None and currency==rule['currency'] and (decimal_value(amount)<decimal_value(rule['amount']) if rule['exclusive'] else decimal_value(amount)<=decimal_value(rule['amount'])) for rule in rules)
 
     def disposition(self, record):
         source=str(record.get('source'));pending=self.pending.get(source);target=record.get('target');quote=record.get('quote')
@@ -1097,6 +1293,7 @@ class TransactionWorkflow:
             if not old or not re.fullmatch(r'\s*(?:please )?(?:keep|retain) '+re.escape(str(old['value']))+r'[.!]?\s*',text,re.I):raise ContractError('condition no-change target is not explicit')
         else:raise ContractError('unsupported no-change target')
         self.pending.pop(source,None)
+        self.resolved_sources.add(source)
 
     def bounded_decline(self):
         record=self.goals.get('bounded_search')
@@ -1234,22 +1431,28 @@ class TransactionWorkflow:
                 old=self.goals.get('budget') if target=='budget' else self.goals['tests'][target[5:]].get('value')
                 if re.fullmatch(r"\s*(?:no[, .]+)?(?:don't|do not) change (?:it|that)|\s*(?:no[, .]+)?keep (?:it (?:at|as) )?"+re.escape(str(old))+r'\s*[.!]?\s*',data,re.I):answer=False
                 elif re.fullmatch(r'\s*(?:yes|yep)[,! .]+'+re.escape(str(new))+r'\s*[.!]?\s*',data,re.I):answer=True
-            if question.get('kind')=='approval' and answer is True:
+            if question.get('kind') in {'approval','membership_approval'} and answer is True:
                 stamp=self.basket_stamp(lines)
                 for pending_source,pending in list(self.pending.items()):
                     if pending.get('kind')=='approval' and not pending.get('material') and pending.get('stamp')==stamp:self.pending.pop(pending_source,None)
                 self.approved={'stamp':self.basket_stamp(lines),'step':self.step}
                 if question.get('duty'):self.duties_done[question['duty']]=self.revision
+                if question.get('kind')=='membership_approval':
+                    key=tuple(question['key']);self.membership[str(question['item']),key]=(self.membership_stamp(key),True)
+            elif question.get('kind') in {'approval','membership_approval'} and answer is False:
+                self.refused_baskets.add(self.basket_stamp(lines));self.approved=None
             elif question.get('kind')=='membership_batch' and answer is True:
                 item=str(question['item'])
-                for key in question['keys']:self.membership[item,tuple(key)]=(self.listing_stamp(tuple(key)),True)
+                for key in question['keys']:self.membership[item,tuple(key)]=(self.membership_stamp(tuple(key)),True)
             elif question.get('kind')=='membership' and answer is not None:
                 key=tuple(question.get('key',[]));item=str(question.get('item'))
-                if len(key)==2:self.membership[item,key]=(self.listing_stamp(key),answer)
+                if len(key)==2:self.membership[item,key]=(self.membership_stamp(key),answer)
             elif question.get('kind')=='duty' and answer is True and question.get('duty'):
                 self.duties_done[question['duty']]=self.revision
             if question.get('kind')=='condition_withdrawal' and answer is True:
                 self.pending.pop(str(question['source']),None)
+                self.resolved_sources.add(str(question['source']))
+            if question.get('kind')=='condition_withdrawal':self.resolved_sources.add(source)
             if question.get('kind')=='revision' and answer is True:
                 confirmation={'changes':copy.deepcopy(question['changes']),'source':question.get('source'),'message':locate(action['args'],interface.get('slots',{}).get('message'))}
                 self.documents[source]['confirmation']=confirmation
@@ -1257,7 +1460,7 @@ class TransactionWorkflow:
                 self.reduce({'source':source,'quote':quote,'changes':question['changes']})
             elif question.get('kind')=='revision' and answer is False and question.get('source'):
                 self.pending.pop(question['source'],None)
-            if answer is None and question.get('kind') in {'approval','revision'}:
+            if answer is None and question.get('kind') in {'approval','membership_approval','revision'}:
                 self.pending[source]={'kind':question.get('kind'),'value':copy.deepcopy(data),'question':question,'stamp':self.basket_stamp(lines) if lines else None,'material':not neutral_approval_attempt(data)}
             if isinstance(data,str) and not (question.get('kind')=='revision' and answer is not None) and re.search(r'\b(?:budget|instead|change|drop|withdraw|no longer|only spend)\b',data,re.I):
                 self.pending[source]={'kind':'possible_revision','value':data}
@@ -1303,7 +1506,7 @@ class TransactionWorkflow:
         for key,row in self.listings.items():
             if not row.get('opened'):continue
             profile[key[0]]={'label':self.profile_labels.get(key[0],{}).get('label','unknown'),'fields':sorted(row['attributes']),'source':row['source']}
-        return {'request':self.query,'tools':list(self.tools.values()),'goals':self.goals,'sources':self.documents,'listings':[{**row,'id':key[0],'sku':key[1]} for key,row in self.listings.items()],'actual_cart':self.actual_cart,'pending':self.pending,'profile':profile,'current_approval':self.approved,'steps_left':self.limit-self.step,'questions_used':self.questions,'reserve':self.reserve() if self.goals else None,'order_effect':'accepted' if self.accepted_order else 'unknown' if self.unknown_order else 'none','diagnostics':self.diagnostics[-6:]}
+        return {'request':self.query,'tools':list(self.tools.values()),'goals':self.goals,'sources':self.documents,'listings':[{**row,'id':key[0],'sku':key[1]} for key,row in self.listings.items()],'actual_cart':self.actual_cart,'pending':self.pending,'money_bounds':[{'source':key[0],'clause':key[1],**value} for key,value in self.source_limits.items()],'profile':profile,'current_approval':self.approved,'steps_left':self.limit-self.step,'questions_used':self.questions,'reserve':self.reserve() if self.goals else None,'order_effect':'accepted' if self.accepted_order else 'unknown' if self.unknown_order else 'none','diagnostics':self.diagnostics[-6:]}
 
 
 def run_episode(problem_data, family=BUILD_FAMILY, *, telemetry=None):

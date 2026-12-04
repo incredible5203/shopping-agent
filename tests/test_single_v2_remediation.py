@@ -214,7 +214,7 @@ def test_hidden_need_beyond_two_decoy_fields_can_use_remaining_question(agent, m
     rows[1]["attributes"].update(ports=4, wifi_standard=6)
     world = World(products=rows, constraints=[])
     world.query = "Buy one widget within 100 credits. Use at most three questions."
-    world.shopper = lambda message: "I require wifi_standard 6." if "wifi_standard" in message else "No preference."
+    world.shopper = lambda message: "I require wifi_standard 6." if "wifi standard" in message else "No preference."
     class Proxy(TraceProxy):
         def output(self, payload):
             value = super().output(payload)

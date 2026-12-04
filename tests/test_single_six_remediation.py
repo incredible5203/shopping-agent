@@ -364,7 +364,7 @@ def test_observed_question_priority_is_stable_and_uses_actual_hints(candidate, m
         row["attributes"] = dict(reversed(list(fields.items()))) if reverse else fields
     world = World(products=rows, approval=True, optimize=True)
     world.query += " Ask about wireless requirements."
-    world.shopper = lambda message: "I require Wi-Fi 6." if "observed property wifi_standard" in message else "No preference." if "observed property" in message else "Yes."
+    world.shopper = lambda message: "I require Wi-Fi 6." if "observed property wifi standard" in message else "No preference." if "observed property" in message else "Yes."
     class Proxy(TraceProxy):
         def output(self, payload):
             value = super().output(payload)
@@ -384,7 +384,8 @@ def test_observed_question_priority_is_stable_and_uses_actual_hints(candidate, m
     run(candidate, monkeypatch, world, mutate, Proxy)
     assert chosen(world)["id"] == "b"
     first = next(a for a in world.calls if a["name"] == "AskShopper")
-    assert "wifi_standard" in first["args"]["message"]
+    assert "wifi standard" in first["args"]["message"]
+    assert "wifi_standard" not in first["args"]["message"]
 
 
 def test_literal_numeric_one_unit_order_is_reachable(candidate, monkeypatch):

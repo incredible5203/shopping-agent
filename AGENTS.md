@@ -143,7 +143,7 @@ Git paths and an original-manifest witness. The builder verifies these before
 any output changes; replacing expected snapshot hashes cannot bless edits.
 Never rebuild or alter the snapshot or frozen mixed_adaptive.v1. The repaired
 active mixed source is `implementations/mixed_adaptive/agent.py`, identified as
-`mixed_adaptive.orchestrator.v4`. It retains its own broad orchestration design;
+`mixed_adaptive.orchestrator.v5`. It retains its own broad orchestration design;
 do not copy substantial specialist engines or prompts into it. Legacy
 common modules `profile_support.py`, `strategy_engine.py`, `clarification.py`,
 `decision_support.py` and `mining_runtime.py` remain regression inputs for the
@@ -152,8 +152,8 @@ in `notes/strategy-families-ko.md`; current changes and limits are recorded in
 `notes/independent-family-remediation.md`, superseded for the current repairs
 by `notes/round4-remediation.md`. Current outputs are experimental development candidates
 derived from the unchanged frozen v1 files, not automatically promoted bases.
-`agent.py` is the earlier regression baseline, not the current submission file.
-Its fixed domain routes must not enter the new candidates.
+The repository-root `agent.py` is the earlier regression baseline, not a current
+submission file. Its fixed domain routes must not enter the new candidates.
 
 Never install a fixed lookup mapping product kinds to properties, units,
 questions or answers. Infer provisional labels from observed products and
@@ -244,7 +244,36 @@ The subsequent independent assessment is recorded in
 historical bytes; do not rewrite them when repairing the current candidates.
 The six-candidate repair and validation record belongs in
 `notes/six-candidate-remediation.md`, with new family records and validation
-evidence under `notes/six-candidate-remediation/`. Primary revisions are v4;
-independent alternate revisions are v2. Current filenames remain `agent.py` and
-`agent_v1.py` in each family. Preserve their independent algorithms and all
+evidence under `notes/six-candidate-remediation/`. That repair used primary
+revisions v4 and independent alternate revisions v2. Current filenames remain
+`agent.py` and `agent_v1.py` in each family. Preserve their independent algorithms and all
 frozen baseline/control identities; approved inference policy remains unchanged.
+
+
+## Second six-candidate repair
+
+The second review and settled decisions are historical records in
+`notes/wesley-six-candidate-r2-assessment.md`. The implementation and validation
+record for the authorized follow-up is `notes/six-candidate-r2-remediation.md`,
+with family records and new evidence in `notes/six-candidate-r2-remediation/`.
+Prepared feedback explaining rejected or qualified Wesley proposals belongs in
+`notes/wesley-six-candidate-r2-feedback.md`; do not rewrite his original reviews.
+
+Current primary source revisions are v5 and independent alternate revisions v3.
+Keep all six requested filenames, original frozen base identities and separate
+algorithms. Interpret shopper clauses in their actual source/question scope;
+neutral wording and represented requirements must not create spurious conditions,
+and real unrepresented conditions must survive every authoritative shopper
+channel. Restatement credit must match the actual question/item scope and the
+eligibility formula; a leaf under NOT or an optional OR/item is not a mandatory
+positive requirement merely because it appears in a flat table. A currently
+proven condition remains a dependency, and generic later approval does not
+withdraw it. Comparison measurements and current payable
+quotes have different scope; never infer a price lock from retaining a cache.
+
+Save every new validation report under the current repair's evidence directory.
+Preserve all earlier assessment, probe and validation bytes, including raw stdout
+formatting. Only justified current behavioral fixtures may change; document the
+contractual reason and retain their prior Git witnesses. Approved model roles,
+non-thinking inference, the two-dispatch Sonnet cap, fixed-pin behavior and
+unknown-billing suppression remain unchanged.
