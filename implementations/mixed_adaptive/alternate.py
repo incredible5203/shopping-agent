@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.transaction_workflow.v3'
+IMPLEMENTATION_ID = 'mixed_adaptive.transaction_workflow.v4'
 
 import copy
 import itertools
@@ -206,7 +206,7 @@ def neutral_approval_attempt(value):
     return isinstance(value,str) and bool(re.fullmatch(r"\s*(?:i(?: am|'m) (?:uncertain|unsure)|i (?:do not|don't) know|not sure|uncertain|unsure|maybe|perhaps)[.!]?\s*",value,re.I))
 
 
-INSTRUCTIONS += "\nRepresent every substantive shopper clause on every authoritative channel, including property replies and nested statements; a whole quote attached to one value does not account for unrelated content. Commit all valid clause updates together, keep harmless politeness separate, and never withdraw a represented requirement merely to clear a diagnostic. money_bounds retains source-backed payable restrictions across later offers. Prefer a scoped detail/revision question for unresolved meaning; an ordinary purchase Yes cannot erase an independent condition. A membership_approval question may combine one exact item's membership with the same exact purchase only if actual duty phase, cart evidence, dependencies and prescribed wording allow it. Never change identity/SKU/quantity between its two propositions. Optional null envelopes mean no updates, not permission to omit an actual new requirement; null semantic goal records need bounded typed repair."
+INSTRUCTIONS += "\nAn opened @title with op contains permits only literal whole-token title evidence, never product-kind or parent-property inference. Use soft title token preferences separately from hard product membership.\nUse responses:[{source,call:{tool,args},proposition:EXACT_COPY_OF_SOURCE_response_proposition,pieces:[{range:[start,end],text,type:yes|no|context|optional|pending|answer|change}]}] in this existing interpreter call. Copy the actual runtime response_proposition and delivered call; interpret every source clause with exact nonoverlapping character ranges. yes/no is unconditional agreement/refusal to that exact offered proposition, never a request to change facts. Preserve independent conditions as committed updates or pending, and keep property no-preference separate from required membership/approval. Provenance alone does not validate meaning. Do not manufacture a proposition or clear an extra condition with a context label.\nRepresent every substantive shopper clause on every authoritative channel, including property replies and nested statements; a whole quote attached to one value does not account for unrelated content. Commit all valid clause updates together, keep harmless politeness separate, and never withdraw a represented requirement merely to clear a diagnostic. money_bounds retains source-backed payable restrictions across later offers. Prefer a scoped detail/revision question for unresolved meaning; an ordinary purchase Yes cannot erase an independent condition. A membership_approval question may combine one exact item's membership with the same exact purchase only if actual duty phase, cart evidence, dependencies and prescribed wording allow it. Never change identity/SKU/quantity between its two propositions. Optional null envelopes mean no updates, not permission to omit an actual new requirement; null semantic goal records need bounded typed repair."
 
 
 def scoped_number(value, unit='', number_format=None):
@@ -276,6 +276,8 @@ class TransactionWorkflow:
         self.resolved_sources = set()
         self.source_limits = {}
         self.refused_baskets = set()
+        self.response_commitments = {}
+        self.response_reasks = set()
         if policy.get('opening') is not None:self.documents['opening']={'role':'store','value':copy.deepcopy(policy['opening']),'step':0}
 
 
@@ -300,13 +302,14 @@ class TransactionWorkflow:
         staged._install(proposal)
         staged.complete_negative_answer_rules()
         staged._installing_batch = False
+        staged.commit_responses(proposal.get('responses', []))
         staged.reconcile_sources()
         self.__dict__.update(staged.__dict__)
 
     def protocol_shape(self, proposal):
         if not isinstance(proposal,dict):raise ContractError('proposal must be an object')
         if not bounded_tree(proposal):raise ContractError('proposal structural bound exceeded')
-        for name in ('interfaces','updates','profile','members','dispositions'):
+        for name in ('interfaces','updates','profile','members','dispositions','responses'):
             if name in proposal and (not isinstance(proposal[name],list) or any(not isinstance(row,dict) for row in proposal[name])):raise ContractError(name+' must contain objects')
         if 'goals' in proposal:
             g=proposal['goals']
@@ -595,6 +598,9 @@ class TransactionWorkflow:
             expected_unit = record.get('unit','')
         if record['field'] == '@stock' and type(value) is int and type(expected) is bool:
             value = value >= self.goals['items'][str(record['item'])]['quantity']
+        if record['field']=='@title' and record.get('op')=='contains':
+            if not isinstance(value,str) or not isinstance(expected,str) or not expected.strip():return None
+            return bool(re.search(r'(?<!\w)'+re.escape(' '.join(expected.casefold().split()))+r'(?!\w)',' '.join(value.casefold().split())))
         return self.relation(value,expected,record.get('op','eq'),unit,expected_unit)
 
     def expression(self, tree, key):
@@ -1197,14 +1203,17 @@ class TransactionWorkflow:
                 continue
             if document.get('confirmation') or sentence_vote(value) is not None or neutral_approval_attempt(value):
                 self.pending.pop(source,None);continue
+            if source in self.response_commitments or self.response_outline(source,value) is not None:
+                self.pending.pop(source,None);continue
             unaccounted=[]
-            clauses=re.split(r'[.!?;](?!\d)|\s+\b(?:and|but|as long as|so long as|provided(?: that)?|only if|on condition that)\b\s+|,\s*(?=not\b)',value,flags=re.I)
+            clauses=re.split(r'[.!?;](?!\d)|\s+\b(?:and|but|as long as|so long as|provided(?: that)?|only if|on condition that)\b\s+|,\s*(?=(?:not\b|(?:I|we|it|this|that)\b))',value,flags=re.I)
             records=[{**test,'_id':identifier} for identifier,test in self.goals.get('tests',{}).items()]
             for decision in self.source_decisions.get(source,[]):
                 if decision['op']=='add' and isinstance(decision['value'],dict):records.append({**decision['value'],'_id':decision['target'][5:]})
                 elif decision.get('previous'):records.append({**decision['previous'],'value':decision['previous'].get('value'),'_operation':decision['op']})
             for fragment in clauses:
                 fragment=fragment.strip(' ,:');low=fragment.lower().replace('’',"'")
+                if self.property_indifference(source,fragment):continue
                 if not fragment or sentence_vote(fragment) is not None or re.fullmatch(r"(?:please|thanks|thank you|no preference(?: on that)?|i have no (?:other |additional )?requirements|no other requirements|that's exactly what i need)",low):continue
                 if self.goals.get('budget') is not None and re.fullmatch(r"(?:please )?(?:keep|stay|remain) (?:it )?(?:within|under) (?:my|the|our) (?:current )?budget|(?:it )?(?:stays? )?within (?:my|the) budget",low):continue
                 if re.fullmatch(r"(?:if |only if )?(?:it(?:'s| is) )?(?:still )?in stock",low):continue
@@ -1245,6 +1254,134 @@ class TransactionWorkflow:
                 if not accounted:unaccounted.append(fragment)
             if unaccounted:self.pending[source]={'kind':'unrepresented_statement','material':True,'value':value,'clauses':unaccounted,'reason':'Substantive shopper clauses need a represented decision or exact clarification.'}
             else:self.pending.pop(source,None)
+
+    def property_indifference(self, source, sentence):
+        question=self.documents.get(source,{}).get('action',{}).get('question',{})
+        if question.get('kind')!='property':return False
+        words=sentence.casefold().strip(' ,.!;').replace('’',"'")
+        if words in {'no preference','i have no preference','no preference on that'}:return True
+        noun=re.fullmatch(r'any (.*?) (?:is|would be) fine',words)
+        return bool(noun and set(noun[1].split()) and set(noun[1].split())<=set(str(question.get('field','')).casefold().split()))
+
+    def response_outline(self, source, text):
+        """Reduce a scoped conversational reply into a transaction proposition."""
+        document=self.documents.get(source,{})
+        action=document.get('action',{});question=action.get('question',{})
+        if question.get('kind') not in {'approval','membership_approval','membership','membership_batch'}:return None
+        if not isinstance(text,str):return None
+        if question.get('kind') in {'membership','membership_batch'}:return sentence_vote(text)
+        results=[]
+        for clause in re.split(r'[.!?;](?!\d)|[—–]|,\s*(?=I\b)',text):
+            clause=' '.join(clause.lower().replace('’',"'").strip(' ,:').split())
+            if not clause:continue
+            plain=sentence_vote(clause)
+            if plain is not None:results.append(plain);continue
+            if re.search(r'\b(?:must|required|require|needs?|should|assuming|ensure|make sure|unless|provided|deliver\w*|arriv\w*|ship\w*|wrap\w*|engrav\w*|receipt|warranty|returned|seller)\b',clause):return None
+            monetary=re.fullmatch(r'(?:yes|yep|okay|fine)[, ]+(\d+(?:\.\d+)?)\s+(.+?)\s+is fine',clause)
+            if monetary:
+                lines=action.get('lines',[]);total=self.payable(lines) if lines else None
+                if total is None or monetary[2].casefold()!=self.money_unit(lines).casefold() or decimal_value(monetary[1])!=total:return None
+                results.append(True);continue
+            # Context is grammatical background, never an arbitrary neutral tag.
+            if re.fullmatch(r'(?:thanks|thank you)(?: for (?:asking|checking|your help|your patience))?',clause):continue
+            if re.fullmatch(r'i trust (?:you|your (?:choice|pick|judgement|judgment))',clause):continue
+            if re.fullmatch(r"(?:it's|it is|this is) a (?:[a-z]+ )?(?:gift|present) for (?:our|my) [a-z]+",clause):continue
+            if re.fullmatch(r"i(?: have|'ve) been (?:searching|looking|waiting) for (?:one(?: of (?:these|those))?|this|that|it)(?: for (?:ages|a long time|\d+ (?:days|weeks|months|years)))?",clause):continue
+            if re.fullmatch(r'(?:hmm[, ]+)?no[, ]+(?:thank you|thanks)(?:[, ]+sorry)?',clause) or re.fullmatch(r"i(?: would|'d) (?:rather not|prefer to pass on (?:this|that) item)(?:[, ]+sorry)?",clause):results.append(False);continue
+            words=re.sub(r'[,!]+',' ',clause).split()
+            if words and words[0] in {'yes','yep','yeah','sure','okay','ok','alright','perfect','fine','great','excellent','wonderful'}:
+                words=words[1:]
+                if words[:1]==['thing']:words=words[1:]
+            if words[:1] in (['please'],['kindly']):words=words[1:]
+            predicate=' '.join(words)
+            permitted=re.fullmatch(r'go (?:ahead|for it)|(?:buy|purchase|order|approve) (?:it|that(?: one)?|this(?: exact)?(?: purchase| order| one)?|the (?:purchase|order))|proceed(?: with (?:it|this(?: exact)? purchase|the (?:purchase|order)))?|(?:that|this) works(?: for me)?|i (?:approve|authorize) (?:this|the)(?: exact)? (?:purchase|order)',predicate)
+            if not permitted:return None
+            results.append(True)
+        return results[0] if results and all(value==results[0] for value in results) else None
+
+    def response_meaning(self, source, entry, text, claim):
+        document=self.documents.get(source,{})
+        offered=document.get('response_proposition')
+        if not offered or entry.get('proposition')!=offered:return None
+        if offered.get('question',{}).get('kind') in {'membership','membership_batch'}:
+            answer=sentence_vote(text)
+            return answer if answer is claim else None
+        answers=[]
+        for phrase in re.split(r'[.!?;](?!\d)|[—–]|,\s*(?=I\b)',text):
+            phrase=' '.join(phrase.casefold().replace('’',"'").strip(' ,:').split())
+            if not phrase:continue
+            # Retain legacy discourse compatibility without using its sentence
+            # grammar as the completeness rule for a new typed speech act.
+            compatible=self.response_outline(source,phrase)
+            if compatible is not None:answers.append(compatible);continue
+            if re.fullmatch(r'(?:thanks|thank you)(?: for (?:asking|checking|your help|your patience))?|i trust (?:you|your (?:choice|pick|judgement|judgment))',phrase):continue
+            if re.fullmatch(r"(?:it's|it is|this is) a (?:[a-z]+ )?(?:gift|present) for (?:our|my) [a-z]+|i(?: have|'ve) been (?:searching|looking|waiting) for (?:one(?: of (?:these|those))?|this|that|it)(?: for (?:ages|a long time|\d+ (?:days|weeks|months|years)))?",phrase):continue
+            if re.search(r"\b(?:if|unless|but|provided|except|assuming|conditional|contingen\w*|subject|pending|depend\w*|constraint|restriction|qualif\w*|needs?|must|required|require|should|ensure|make|only|after|before|until|keep|change|instead|without|arriv\w*|deliver\w*|ship\w*|wrap\w*|engrav\w*|receipt|warranty|return\w*|seller|preference)\b|[,;:]|\b(?:and|because|although|while|with)\b",phrase):return None
+            if re.search(r'\d',phrase):return None
+            tokens=set(re.findall(r"[a-z]+(?:'[a-z]+)?",phrase))
+            transaction=bool(tokens & {'this','that','it','selection','selected','proposed','proposal','purchase','order','transaction'})
+            act=bool(tokens & {'consent','assent','approve','approval','authorization','authorize','permit','permission','accept','agree','endorse','endorsement','blessing','proceed','refuse','reject','decline','veto','disapprove'})
+            refused=bool(tokens & {'no','not','never','cannot',"can't","don't",'refuse','reject','decline','veto','disapprove','unwilling','denied','deny','withheld','withdrawn','rescinded','disallowed','absent','lack','lacks','refused','rejected','declined'})
+            if not transaction or not act or refused==claim:return None
+            attributes=set()
+            for listing in self.listings.values():
+                if not listing.get('opened'):continue
+                for field,value in listing.get('attributes',{}).items():
+                    attributes.update(re.findall(r'[a-z0-9]+',str(field).casefold()))
+                    if isinstance(value,(str,int,float)):attributes.update(re.findall(r'[a-z0-9]+',str(value).casefold()))
+            attributes-={'this','that','it','selection','selected','proposed','proposal','purchase','order','transaction'}
+            if tokens & attributes:return None
+            answers.append(claim)
+        return claim if answers and all(answer==claim for answer in answers) else None
+
+    def commit_responses(self, entries):
+        if not isinstance(entries,list):raise ContractError('responses must contain typed records')
+        for entry in entries:
+            source=str(entry.get('source',''));document=self.documents.get(source,{})
+            action=document.get('action',{});text=document.get('value')
+            if source=='query' or not self.own(source) or not isinstance(text,str) or entry.get('call')!={'tool':action.get('tool'),'args':action.get('args')}:continue
+            pieces=entry.get('pieces');covered=[];claims=[];valid=isinstance(pieces,list) and bool(pieces)
+            for piece in pieces if isinstance(pieces,list) else []:
+                if not isinstance(piece,dict):valid=False;break
+                interval=piece.get('range');kind=piece.get('type')
+                if not isinstance(interval,list) or len(interval)!=2 or any(type(n) is not int for n in interval) or not 0<=interval[0]<interval[1]<=len(text) or text[interval[0]:interval[1]]!=piece.get('text'):
+                    valid=False;break
+                if any(max(interval[0],a)<min(interval[1],b) for a,b in covered):valid=False;break
+                covered.append(tuple(interval))
+                if kind in {'yes','no'}:claims.append(kind=='yes')
+                elif kind not in {'context','optional','pending','answer','change'}:valid=False;break
+            if not valid or any(ch.isalnum() and not any(a<=i<b for a,b in covered) for i,ch in enumerate(text)):continue
+            actual=self.response_meaning(source,entry,text,claims[0]) if claims and len(set(claims))==1 else None
+            if actual is None or not claims or any(claim!=actual for claim in claims):continue
+            self.response_commitments[source]={'vote':actual,'call':copy.deepcopy(entry['call'])}
+            question=action.get('question',{});lines=action.get('lines',[])
+            if question.get('kind') in {'approval','membership_approval'}:
+                stamp=self.basket_stamp(lines)
+                if document.get('proposition_stamp')!=stamp:continue
+                if actual:
+                    self.approved={'stamp':stamp,'step':document['step']}
+                    if question.get('duty'):self.duties_done[question['duty']]=self.revision
+                else:self.refused_baskets.add(stamp);self.approved=None
+            if question.get('kind') in {'membership','membership_approval'}:
+                key=tuple(question.get('key',[]));item=str(question.get('item'))
+                if len(key)==2 and document.get('membership_stamp')==self.membership_stamp(key):self.membership[item,key]=(self.membership_stamp(key),actual)
+
+    def response_recovery(self, proposed):
+        if self.approved is not None:return proposed
+        for source,document in reversed(list(self.documents.items())):
+            action=document.get('action',{});question=action.get('question',{})
+            if question.get('kind') not in {'approval','membership_approval'} or source in self.response_commitments:continue
+            text=document.get('value')
+            if not isinstance(text,str) or sentence_vote(text) is not None:continue
+            vote=self.response_outline(source,text)
+            if vote is None and not re.fullmatch(r'\s*no preference[.! ]*',text,re.I):continue
+            lines=action.get('lines',[]);stamp=self.basket_stamp(lines)
+            if stamp!=document.get('proposition_stamp'):continue
+            if vote is False:self.refused_baskets.add(stamp);return proposed
+            if stamp in self.response_reasks:return proposed
+            self.response_reasks.add(stamp)
+            return copy.deepcopy(action)
+        return proposed
 
     def required_positive(self, node, identifier):
         operator,body=next(iter(node.items()))
@@ -1356,6 +1493,14 @@ class TransactionWorkflow:
         source='s'+str(self.step);effect=interface['effect'];read=interface.get('read',{})
         role='shopper' if effect=='ask' else 'store'
         self.documents[source]={'role':role,'value':copy.deepcopy(data),'step':self.step,'action':copy.deepcopy(action),'effect':effect}
+        if effect=='ask':
+            if action.get('lines'):self.documents[source]['proposition_stamp']=self.basket_stamp(action['lines'])
+            key=action.get('question',{}).get('key')
+            if isinstance(key,list) and len(key)==2 and tuple(key) in self.listings:self.documents[source]['membership_stamp']=self.membership_stamp(tuple(key))
+            question=action.get('question',{})
+            if question.get('kind') in {'approval','membership_approval','membership','membership_batch'}:
+                lines=action.get('lines',[])
+                self.documents[source]['response_proposition']={'call':{'tool':action['tool'],'args':copy.deepcopy(action['args'])},'question':copy.deepcopy(question),'lines':copy.deepcopy(lines),'payable':{'amount':str(self.payable(lines)),'unit':self.money_unit(lines)} if lines and self.payable(lines) is not None else None,'revision':self.revision,'stamp':self.documents[source].get('proposition_stamp'),'membership_stamp':self.documents[source].get('membership_stamp')}
         if effect=='ask':self.questions+=1
         old_facts=encoded([(key,self.listing_stamp(key)) for key in sorted(self.listings)])
         if effect in {'discover','inspect','offer'}:
@@ -1394,7 +1539,14 @@ class TransactionWorkflow:
                 total=locate(data,scope.get('total'));more=locate(data,scope.get('has_more'))
                 guaranteed=quote and quote in description and bool(re.search(r'\b(?:all products|all items|entire catalog|complete catalog)\b',quote,re.I))
                 item=str(interface.get('item','*'))
-                self.inventory[item]={'ids':sorted(observed),'complete':bool(guaranteed and type(total) is int and len(observed)==total and more is False),'revision':self.revision,'unfiltered':not any(value for value in action['args'].values())}
+                unfiltered=not any(value for value in action['args'].values())
+                response_complete=False
+                if isinstance(data,dict) and data.get('complete') is True and unfiltered and isinstance(rows,list):
+                    identifiers=[locate(row,read.get('id')) if isinstance(row,dict) else None for row in rows]
+                    size=data.get('total');returned=data.get('returned')
+                    response_complete=type(size) is int and size>=0 and type(returned) is int and returned==size==len(identifiers) and all(value is not None for value in identifiers) and len({str(value) for value in identifiers})==size and set(map(str,identifiers))==observed
+                    response_complete=response_complete and not any(data.get(path) for path in ('has_more','next_page','next_cursor','next_token','continuation_token'))
+                self.inventory[item]={'ids':sorted(observed),'complete':bool(response_complete or guaranteed and type(total) is int and len(observed)==total and more is False),'revision':self.revision,'unfiltered':unfiltered}
         if effect=='cart_insert' and self.implied_one(interface):
             lines=self.action_lines(action,interface)
             for line in lines:
@@ -1548,7 +1700,7 @@ def run_episode(problem_data, family=BUILD_FAMILY, *, telemetry=None):
                 if isinstance(error,dict) and error.get('status')==401:return history
                 proposal=models.receive(model,body,definite_rejection=bool(error and isinstance(error,dict) and error.get('status') in {400,401,403,404,429}))
                 workflow.install(proposal)
-                action=proposal.get('next')
+                action=workflow.response_recovery(proposal.get('next'))
                 interface=workflow.safety(action)
                 break
             except (ContractError,ValueError,TypeError,KeyError,IndexError,AttributeError,ArithmeticError,RecursionError,OSError) as exc:

@@ -19,7 +19,7 @@ import time
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = 'multi_optimizer'
-IMPLEMENTATION_ID = 'multi_optimizer.basket_frontier.v3'
+IMPLEMENTATION_ID = 'multi_optimizer.basket_frontier.v4'
 MISSING = object()
 
 
@@ -85,16 +85,21 @@ def affirmative_literal(statement,fragment,wanted):
     occurrence=re.compile(r'(?<!\w)'+re.escape(str(wanted))+r'(?!\w)',re.I)
     mentions=[piece for piece in re.findall(r'[^.!?;,\n]+[.!?;,\n]*',statement) if occurrence.search(piece)]
     for piece in mentions:
-        piece=re.sub(r'^\s*(?:actually\s+)?no(?:\s*[-:.]\s*|\s+(?=(?:it|I|we|the)\b))','',piece,flags=re.I)
-        excluded=re.search(r"\b(?:no|not|never|unless|if|perhaps|maybe|cannot|can.t|don.t|doesn.t|isn.t|wasn.t)\b",piece,re.I)
+        piece=re.sub(r'^\s*(?:(?:actually|hmm)\s+)?(?:no|not that one)(?:\s*[-:.,]\s*|\s+(?=(?:it|I|we|the)\b))','',piece,flags=re.I)
+        prefix=piece[:occurrence.search(piece).start()]
+        excluded=re.search(r'\b(?:unless|if|perhaps|maybe)\b',piece,re.I) or re.search(r"\b(?:no|not|without|never)\s+(?:(?:be|a|an|any)\s+)?$",prefix,re.I) or re.search(r"\b(?:don.t|do not|never|cannot|can.t)\s+(?:want|need|require|use|set|add|choose|change)\b",prefix,re.I)
         if excluded or '?' in piece:return False
     return bool(mentions)
 
 
 def money_operator(statement,amount,currency):
     signs=set()
-    for row in re.finditer(r'\b(less than|under|below|up to|no more than|at most|within)\s+([0-9]+(?:\.[0-9]+)?)\s+'+re.escape(currency)+r'(?!\w)',statement or '',re.I):
+    term=r'([0-9]+(?:\.[0-9]+)?)\s+'+re.escape(currency)+r'(?!\w)'
+    for row in re.finditer(r'\b(at or (?:below|under)|less than|under|below|up to|no more than|at most|within)\s+'+term,statement or '',re.I):
+        if re.search(r"\b(?:not|never|don.t|do not)\s*$",(statement or '')[:row.start()],re.I):raise ValueError('a denied upper bound cannot become a budget')
         if dec(row[2])==dec(amount):signs.add(row[1].casefold() in ('under','below','less than'))
+    for row in re.finditer(r'\b'+term+r'\s+or\s+(?:less|under|below)\b',statement or '',re.I):
+        if dec(row[1])==dec(amount):signs.add(False)
     if len(signs)>1:raise ValueError('inconsistent initial budget operator')
     return next(iter(signs)) if signs else None
 
@@ -131,21 +136,89 @@ def unresolved_condition(statement,budget):
     return body
 
 
-def explained_vote(response,vote,observed,wanted,op,source_quote):
+def explanation_fragment(response,vote,observed,wanted,op,source_quote,question=''):
     statement=scalar_reply(response)
     if statement is None or source_quote!=statement or type(vote) is not bool or observed is MISSING or observed is None:return None
-    phrase=words(statement)
+    fragment=re.split(r'[!?;\n]|\.(?=\s|$)|\b(?:also|and|but)\b',statement,maxsplit=1,flags=re.I)[0].strip(' ,')
+    phrase=words(fragment)
     phrase=re.sub(r"\bisn['’]t\b",'is not',phrase)
     start=re.match(r'(yes|no)\b',phrase)
     if not start or (start[1]=='yes')!=vote:return None
-    if re.fullmatch(r'(?:yes|no),?\s+it\s+(?:is|is not)[.! ]*',phrase):return vote if ('is not' in phrase)==(not vote) else None
-    if words(str(observed)) not in phrase:return None
-    if '?' in phrase or re.search(r'\b(?:but|however|unless|if|except|violat\w*|i said|i meant|not what|maybe|perhaps|cannot tell|doesn.t satisfy)\b',phrase):return None
-    assertion=re.search(re.escape(words(str(observed)))+r'\s+(?:is|equals|means)\s+(not\s+)?'+re.escape(words(str(wanted)))+r'(?:\b|$)',phrase)
+    if re.fullmatch(r'(?:yes|no),?\s+it\s+(?:is|is not)[.! ]*',phrase):return fragment if ('is not' in phrase)==(not vote) else None
+    if '?' in statement[:len(fragment)+1] or re.search(r'\b(?:however|unless|if|except|violat\w*|i said|i meant|not what|maybe|perhaps|cannot tell|doesn.t satisfy|must|need|require|should|unacceptable|acceptable|want|avoid|deliver\w*|arriv\w*)\b',phrase):return None
+    triple=re.fullmatch(r'(?:yes|no),?\s+(.+?)\s+(?:is|equals|means)\s+(.+)',phrase)
+    if triple is None:return None
+    name,claim=triple.groups();label=words(str(observed))
+    if re.search(r'[,—–]|\b(?:wrap|ship|send|buy|order|ensure|go ahead|make sure)\b',claim):return None
+    # The pending question supplies exactly one observed-value referent. Word
+    # truncation is unavailable for opaque codes, units and component assertions.
+    phrase_parts=str(observed).split()
+    noun=bool(isinstance(observed,str) and len(phrase_parts)==2 and re.fullmatch('[A-Z][a-z]+',phrase_parts[0]) and re.fullmatch('[a-z]+',phrase_parts[1]) and name==phrase_parts[0].casefold() and label in words(question) and len(re.findall(r'(?<!\w)'+re.escape(name)+r'(?!\w)',question,re.I))==1)
+    if name!=label and not noun:return None
+    assertion=re.fullmatch(r'(not\s+)?(?:an?\s+|the\s+)?'+re.escape(words(str(wanted))),claim)
     if assertion and op in ('eq','ne'):
         if (bool(assertion[1])==(op=='ne'))!=vote:return None
-    elif re.search(r'\b(?:not|never|isn.t|doesn.t|no longer)\b',phrase[start.end():]):return None
-    return vote
+    elif re.search(r'\b(?:not|never|isn.t|doesn.t|no longer)\b',claim) or op=='ne' and not vote:return None
+    return fragment
+
+
+def explained_vote(response,vote,observed,wanted,op,source_quote,question=''):
+    return vote if explanation_fragment(response,vote,observed,wanted,op,source_quote,question) is not None else None
+
+
+def response_attitude(part):
+    """An event about the speaker's stance toward the selected proposal only."""
+    phrase=words(part.replace('’',"'")).strip(' .,;!')
+    if re.search(r'\d|\?|\b(?:if|unless|no|not|only|need\w*|require\w*|must|should|want|prefer|insist|demand|with|without|in|by|before|after|from|under|over|arriv\w*|deliver\w*|ship\w*|wrapp?\w*|receipt|warranty|return\w*|unacceptable)\b',phrase):return False
+    subject=re.fullmatch(r'(this|that|it) ([a-z]+(?: [a-z]+ly)?) me(?: ([a-z]+ly))?',phrase)
+    grant=re.fullmatch(r'you have my ([a-z]+) to ([a-z]+) (?:this|that) (?:one|selection|order)',phrase)
+    return subject is not None or grant is not None
+
+
+def conversational(part,phase,total=None,currency=''):
+    """Classify non-material speech acts in the current question transaction."""
+    phrase=words(part.replace('’',"'")).strip(' .!;:-—–')
+    phrase=re.sub(r"\b(that|it)'s\b",r'\1 is',phrase)
+    phrase=re.sub(r'\bi have to say\b','',phrase).strip()
+    phrase=re.sub(r'\bif (?:that helps|you please|that is okay with you)\b','',phrase)
+    if phase in ('approval','combined') and re.fullmatch(r'(?:what is (?:the )?total price|which (?:one|[a-z]+) is (?:that|it))\?',phrase):return True
+    if '?' in phrase or re.search(r'\b(?:must|should|needs? to|require\w*|if|unless|assuming|provided|as long as|make sure|only when|receipt|warranty|deliver\w*|arriv\w*|ships?|returned|unacceptable|avoid|exclude|gift wrap)\b',phrase):return False
+    bits=[s.strip() for s in re.split('[,—–]',phrase) if s.strip()]
+    if len(bits)>1:return all(conversational(bit,phase,total,currency) for bit in bits)
+    lead=re.match(r'^(yes|yeah|yep|yup|okay|ok|alright|certainly|absolutely|sure(?: thing)?|perfect|great|fine|oh|hmm)\b\s*',phrase)
+    if lead:phrase=phrase[lead.end():].strip()
+    if not phrase:return True
+    if phase=='information' and phrase=='that answers my question':return True
+    if phrase=='that is exactly what i need':return phase in ('approval','combined')
+    if phase in ('consent_scope','execution_scope','revision','response_scope') and re.fullmatch(r'(?:that|it) (?:was|is) (?:just|only) (?:a )?reminder',phrase):return True
+    if re.fullmatch(r'(?:thanks|thank you|sorry|please|no(?: thanks)?|of course|not that one|not a problem|i(?: would|\'d)? rather not)',phrase):return True
+    if phase is not None:
+        if re.fullmatch(r'(?:please )?(?:go ahead|go for it|proceed(?: with (?:the )?purchase)?|(?:buy|order|purchase) (?:it|this|that|them|the order|this order))',phrase):return True
+        if re.fullmatch(r'(?:i )?(?:approve|authorize|confirm) (?:the|this|that) (?:order|purchase|selection)',phrase):return True
+    if re.fullmatch(r'(?:it|that|this) (?:works(?: for me)?|is the one|is fine(?: with me)?|looks (?:great|good))',phrase):return True
+    if re.fullmatch(r'(?:i )?trust your (?:choice|pick|judg(?:e)?ment)|thanks?(?: you)? for [a-z ]+',phrase):return True
+    if re.fullmatch(r"it is (?:a )?(?:[a-z]+ )*(?:gift|present) for my [a-z ]+|i(?: have|'ve) been looking for (?:one|something)(?: of these)?(?: for [a-z ]+)?",phrase):return True
+    matched=re.fullmatch(r'([0-9]+(?:\.[0-9]+)?) '+re.escape(words(currency))+r' is fine',phrase) if currency else None
+    return bool(matched and total is not None and dec(matched[1])==total)
+
+
+def instruction_shape(part,coordinates,labels=()):
+    """Validate the minimal surface of already committed coordinates only."""
+    residue=re.sub(r'^\s*hmm\s*,\s*','',part.replace('’',"'"),flags=re.I)
+    residue=re.sub(r"\b(it|that|there)'s\b",r'\1 is',residue,flags=re.I)
+    residue=re.sub(r"\bdoesn't\b",'does not',residue,flags=re.I)
+    found=False
+    for coordinate in sorted(set(str(c) for c in coordinates if c not in (None,'')),key=len,reverse=True):
+        residue,count=re.subn(r'(?<!\w)'+re.escape(coordinate)+r'(?!\w)',' COORD ',residue,flags=re.I);found|=count>0
+    if not found:return False
+    for label in labels:
+        if label:residue=re.sub(r'(?<!\w)'+re.escape(str(label).replace('_',' '))+r'(?!\w)',' SUBJECT ',residue,flags=re.I)
+    residue=re.sub(r'^\s*(?:(?:hmm|actually)\s+)?(?:no|not that one)\s*[,—–:-]\s*','',residue,flags=re.I)
+    residue=re.sub(r'\bI have to say\b|\bnot a problem\b','',residue,flags=re.I)
+    # These are grammatical arguments/operators around a witnessed coordinate,
+    # not a permitted vocabulary for arbitrary unrepresented shopper clauses.
+    residue=re.sub(r"\b(?:i|we|my|our|your|it|its|this|that|one|SUBJECT|yes|no|sure|okay|ok|oh|please|thanks|thank you|actually|exactly|really|still|only|though|instead|a|an|the|new|is|are|be|has|have|do|does|to|must|should|need|needs|want|wants|require|requires|required|would like|as long as|provided|assuming|make sure|unless|if|for|in|of|not|without|different from|rather than|from|at least|at most|no less than|no more than|less than|more than|up to|under|below|within|and|but|also|remains|stays|keep|prefer|optional|essential|drop|withdraw|remove|anymore|no longer|matter|change|replace|set|make|buy|order|budget|total|price|now|made|cost|costs|requirement|requirements|say|buying|soft|hard|nonessential|alternative)\b",' ',residue,flags=re.I)
+    return re.sub(r'COORD|[\s,.;!:\-—–]+','',residue)==''
 
 
 def argument_ok(value,rule,root=None,depth=0):
@@ -282,6 +355,7 @@ REPLY += """ For an explanatory factual answer include the entire reply as quote
 
 
 REPLY += ''' Include clauses:[{quote,kind:neutral|answer|represented|unresolved,targets:[]}] for minimal source propositions. Separate restatements from new requirements and preserve every extra conjunct, including requirements disclosed during a property answer. The ledger validates each represented span against committed rules; a whole reply quote does not account for an unrelated tail.'''
+REPLY += ''' A decision about the proposed selection can add response_to:{question:verbatim current question,subject:selection,items:[current item keys],act:accept|reject} to that minimal clause. This is an event scoped to the pending question, not a blanket neutral label. Keep personal reaction separate from an assertion about a material property or an imperative. New delivery, price, exclusion or procedure content requires its own live instruction even beside valid acceptance. Resolve a shortened name only inside its current whole-value comparison; do not extend it to components, another product or later revisions.'''
 
 
 class FrontierLedger:
@@ -290,6 +364,9 @@ class FrontierLedger:
         self.request=request;self.tools={x['function']['name']:deepcopy(x['function']) for x in interfaces};self.plan=deepcopy(compiled)
         self.items={};self.rules={};self.actions=[];self.duties={};self.epoch=0;self.offers={};self.journal={};self.members={};self.labels={};self.answers={};self.derived={};self.stock_readings={};self.scopes={};self.quotes={};self.cart=None;self.cart_dirty=False;self.consent=None;self.done={};self.pending=[];self.events=0;self.read_failures=set();self.profile_version=0;self.revision=0
         self.instruction_coverage={}
+        self.exhausted_quotes={}
+        self.failed_measurements={}
+        self.declined_selections=set()
         self._validate()
         self.bindings={};self.conversions={}
 
@@ -312,8 +389,8 @@ class FrontierLedger:
         self.budget=deepcopy(c.get('budget'));self.objective=deepcopy(c.get('objective') or {'mode':'none','scope':'item','criteria':[]});self.seller=deepcopy(c.get('same_seller'));self.question_limit=deepcopy(c.get('question_limit'));self.voucher=deepcopy(c.get('voucher'))
         if self.budget and (dec(self.budget.get('value')) is None or not self.budget.get('unit') or not in_source(self.budget.get('quote'),self.request)):raise ValueError('budget needs its actual unit and quote')
         if self.budget:
-            operator=money_operator(self.budget['quote'],self.budget['value'],self.budget['unit'])
-            if operator is None:operator=money_operator(self.request,self.budget['value'],self.budget['unit'])
+            operator=money_operator(self.request,self.budget['value'],self.budget['unit'])
+            if operator is None:operator=money_operator(self.budget['quote'],self.budget['value'],self.budget['unit'])
             if operator is not None:self.budget['strict']=operator
         if self.objective.get('mode') not in ('none','lexicographic','pareto','frontier') or self.objective.get('scope') not in ('item','basket'):raise ValueError('unknown optimization contract')
         if self.objective['mode']!='none' and (not in_source(self.objective.get('quote'),self.request) or not self.objective.get('criteria')):raise ValueError('optimization is not sourced')
@@ -564,6 +641,14 @@ class FrontierLedger:
                         if prior['valid'] and self.valid({'tool':follow['tool'],'args':follow['args']}) and not any(a['tool']==follow['tool'] and stable(a.get('args',{}))==stable(follow['args']) for a in self.actions):self.actions.append(follow)
                 prior['next']=stable(next_cursor) if next_cursor is not MISSING else None
             prior['complete']=prior['valid'] and more is False and len(prior['seen'])==total;prior['item']=str(action.get('item','*'));prior['epoch']=self.epoch;self.scopes[chain]=prior
+        if action['role']=='search' and isinstance(observation,dict) and observation.get('complete') is True:
+            item=str(action.get('item','*'));request=self.items.get(item,{});arguments=action.get('args',{})
+            queries=[value for name,value in arguments.items() if re.fullmatch('query|keyword|search',str(name),re.I)]
+            rows=path_read(observation,mapping.get('rows',[]),[])
+            counts=type(observation.get('total')) is int and type(observation.get('returned')) is int and isinstance(rows,list) and observation['total']==observation['returned']==len(rows)==len(seen)==len(set(seen))
+            closed=observation.get('has_more',False) is False and not any(observation.get(name) for name in ('next','next_cursor','truncated'))
+            kind_only=len(queries)==1 and words(queries[0])==words(request.get('kind','')) and not request.get('qualifiers') and all(re.fullmatch('query|keyword|search|k|limit|page_size',str(name),re.I) for name in arguments)
+            if counts and closed and kind_only:self.scopes['response:'+stable((action['tool'],arguments))]={'complete':True,'epoch':self.epoch,'item':item,'seen':set(seen),'response_source':source}
         if action.get('cart'):
             spec=action['cart'];cart_rows=path_read(observation,spec.get('rows'));physical={}
             if isinstance(cart_rows,list):
@@ -764,6 +849,7 @@ class FrontierLedger:
         sustained=bool(name and re.fullmatch(r'(?:Final\s+)?Quotes?\s+remain\s+valid\s+through\s+'+re.escape(name)+deadline_note,last_sentence,re.I))
         restrictions=re.search(r'\b(?:invalid\w*|void\w*|revok\w*|expir\w*|unless|except|provided|only while|no longer valid|valid only|only valid)\b',description,re.I)
         self.measured_payables[signature]={**deepcopy(self.quotes[signature]),'repeatable':until is not None and sustained and not restrictions,'interface_quote':spec.get('description_quote'),'cart_at_measurement':deepcopy(self.cart),'revision':self.revision}
+        if until is not None and until<=step:self.exhausted_quotes[signature]=self.revision
 
     def relation(self,row,selected):
         left=row['left'];right=row.get('right');ref=row.get('reference')
@@ -890,9 +976,9 @@ class FrontierLedger:
         if self.pending:return {'state':'unknown','lines':[],'reason':'unresolved shopper update','pending':[]}
         domains={}
         for item in self.items:
-            options=[{'item':item,'id':key[0],'sku':key[1],'quantity':self.items[item]['quantity']} for key in self.offers if self.unary(item,key)[0]!=-1]
+            options=[{'item':item,'id':key[0],'sku':key[1],'quantity':self.items[item]['quantity']} for key,offer in self.offers.items() if not offer['parent'] and self.unary(item,key)[0]!=-1]
             domains[item]=([None] if item in self.optional else [])+sorted(options,key=lambda l:(self.offers[(l['id'],l['sku'])]['price'] is None,self.offers[(l['id'],l['sku'])]['price'] or Decimal(0),l['id'],l['sku']))
-        order=sorted(domains,key=lambda item:(len(domains[item]),item));queue=[];serial=0;heappush(queue,(0,Decimal(0),serial,0,[]));ready=[];unknown=[];visited=0;incumbent=None
+        order=sorted(domains,key=lambda item:(len(domains[item]),item));queue=[];serial=0;heappush(queue,(0,Decimal(0),serial,0,[]));ready=[];unknown=[];declined=[];visited=0;incumbent=None
         criteria=self.objective.get('criteria',[])
         bounded=self.objective['mode']=='lexicographic' and len(criteria)==1 and criteria[0].get('field') in ('@price','@payable_total') and criteria[0].get('direction','min')=='min' and not self.fallback and not self.voucher and not self.plan.get('requires_quote') and not any(a['role']=='quote' or a.get('payable') for a in self.actions) and not any(r.get('hard',True) is False for r in self.rules.values()) and all(domains[item] and all(line is not None and self.offers[(line['id'],line['sku'])]['price'] is not None for line in domains[item]) for item in order)
         while queue and visited<limit:
@@ -904,6 +990,9 @@ class FrontierLedger:
             if depth==len(order):
                 result,_=self.basket(lines,step)
                 if result==1:
+                    if self.signature(lines) in self.declined_selections:
+                        declined.append(lines)
+                        continue
                     ready.append(lines)
                     if self.objective['mode']=='none' and not self.fallback and not any(r.get('hard',True) is False and not r.get('retired') for r in self.rules.values()):return {'state':'ready','lines':lines,'pending':[],'reason':'verified feasible basket','visited':visited}
                     if incumbent is None or self.compare(lines,incumbent,step)==-1:incumbent=lines
@@ -914,9 +1003,9 @@ class FrontierLedger:
                 uncertainty=sum(self.unary(str(line['item']),(line['id'],line['sku']))[0]==0 for line in expanded) if self.objective['mode']=='none' else 0
                 heappush(queue,(uncertainty,bound if bound is not None else Decimal(0),serial,depth+1,expanded))
         if queue:return {'state':'unknown','lines':ready[0] if ready else [],'pending':unknown,'reason':'frontier proof work bound','visited':visited}
-        if not ready:return {'state':'infeasible' if (all(self.complete(item) for item in self.items) or self.bounded_stop()) and not unknown else 'unknown','lines':[],'pending':unknown,'reason':'no verified basket','visited':visited}
+        if not ready:return {'state':'infeasible' if (all(self.complete(item) for item in self.items) or self.bounded_stop()) and not unknown and not declined else 'unknown','lines':[],'pending':unknown,'reason':'verified proposals lack shopper consent' if declined else 'no verified basket','visited':visited}
         if self.fallback:
-            ranked=[(lines,self.fallback_rank(lines)) for lines in ready]
+            ranked=[(lines,self.fallback_rank(lines)) for lines in ready+declined]
             def dominates(a,b):return set(a)==set(b) and all(a[x] is not None and b[x] is not None and a[x]<=b[x] for x in a) and any(a[x]<b[x] for x in a)
             frontier=[pair for pair in ranked if not any(dominates(other[1],pair[1]) for other in ranked)]
             priorities={stable(pair[1]) for pair in frontier}
@@ -927,12 +1016,16 @@ class FrontierLedger:
                 for lines in unknown:
                     other=self.fallback_rank(lines)
                     if set(other)!=set(ranks) or any(other.get(x) is None or other[x]<ranks[x] for x in ranks):return {'state':'unknown','lines':frontier[0][0],'pending':unknown,'reason':'possible higher preference tier'}
-            ready=[pair[0] for pair in frontier]
+            ready=[pair[0] for pair in frontier if pair[0] not in declined]
+            if not ready:return {'state':'unknown','lines':[],'pending':unknown,'reason':'preferred verified proposals lack shopper consent'}
         selected=ready[0]
         if self.objective['mode']!='none':
             for lines in ready[1:]:
                 if self.compare(lines,selected,step)==-1:selected=lines
             if not all(self.complete(item) for item in self.items):return {'state':'unknown','lines':selected,'pending':unknown,'reason':'global inventory scope is incomplete'}
+            if self.objective['mode']=='pareto':
+                proved=[choice for choice in ready if self.vector(choice,step) is not None and not any(rival!=choice and self.dominance_possible(rival,choice,step) for rival in ready+unknown+declined)]
+                if proved:selected=selected if selected in proved else proved[0]
             vector=self.vector(selected,step)
             def competitive(lines):
                 if self.objective['mode']=='pareto':return lines!=selected and self.dominance_possible(lines,selected,step)
@@ -940,7 +1033,7 @@ class FrontierLedger:
                 if vector is None or other is None or len(vector)!=len(other) or any(a[1]!=b[1] for a,b in zip(vector,other)):return True
                 relation=self.compare(lines,selected,step)
                 return relation==-1 or relation is None and self.objective['mode']!='pareto'
-            if vector is None or any(competitive(lines) for lines in ready+unknown):return {'state':'unknown','lines':selected,'pending':unknown,'reason':'potentially competitive unknown basket'}
+            if vector is None or any(competitive(lines) for lines in ready+unknown+declined):return {'state':'unknown','lines':selected,'pending':unknown,'reason':'potentially competitive unknown basket'}
             if self.objective['mode']=='frontier':return {'state':'unknown','lines':selected,'pending':unknown,'reason':'full frontier output contract is absent'}
         else:
             def preference(lines):return sum(self.predicate(name,self.offers[(line['id'],line.get('sku',''))],True)==1 for line in lines for name,r in self.rules.items() if str(r['item'])==str(line['item']) and r.get('hard',True) is False and not r.get('retired'))
@@ -980,19 +1073,42 @@ class FrontierLedger:
         report=records.setdefault(source,{'witnesses':[]})
         former={p.get('detail'):p for p in self.pending if p.get('instruction_residue') and p.get('source')==source}
         self.pending=[p for p in self.pending if not (p.get('instruction_residue') and p.get('source')==source)]
-        syntax=set('oh yes no okay ok sure certainly absolutely please thanks thank you i we it its is are be been was were that this the a an only still of course really exactly what my our your need needs want would like new as long so if unless provided on condition when assuming just make sure should must has have to got required require remains stays in at not than less more up under below within most keep cost costs price total now budget for requested do does made which what who where when why how answer answers question go ahead buy order fine any preference no on matter say looks look great good plenty proceed with purchase instead actually change replace remove withdraw drop anymore essential optional prefer requirement reminder additional already was just same'.split())
-        def words_in(x):return set(re.findall(r'\w+',re.sub(r"n['’]t\b",' not',re.sub(r"\b(it|that|there)'s\b",r'\1 is',str(x).replace('_',' '),flags=re.I)).casefold()))
-        if report.get('confirmed'):syntax.update(('maybe','perhaps'))
         def witnessed(part):
             withdrawn=report.get('withdrawn_detail')
             if withdrawn and in_source(withdrawn,part) and re.search(r'\b(?:withdraw|drop|remove)\b',part,re.I) and not re.search(r"\b(?:do not|don.t|never|unless|if|maybe)\b",part,re.I):return True
             if plain_boolean(part) is not None:return True
-            if entry.get('question_kind') in ('meaning','relation','membership') and re.fullmatch(r"I (?:am not sure(?: what you mean)?|do not know|don't know|am unsure)",part,re.I):return True
-            plain=re.sub(r"\b(it|that|there)'s\b",r'\1 is',part,flags=re.I)
-            if not words_in(plain)-syntax:return True
+            phase=entry.get('question_kind')
+            if report.get('confirmed'):part=re.sub(r'\b(?:perhaps|maybe)\b','',part,flags=re.I).strip()
+            if phase in ('meaning','relation','membership') and re.fullmatch(r"I (?:am not sure(?: what you mean)?|do not know|don't know|am unsure)",part,re.I):return True
+            if conversational(part,phase,entry.get('payable'),entry.get('unit','')):return True
+            if part in report.get('attitudes_confirmed',[]):return True
+            if phase=='approval' and response_attitude(part):
+                for disposition in dispositions or []:
+                    reference=disposition.get('response_to',{}) if isinstance(disposition,dict) else {}
+                    if disposition.get('quote','').strip(' .!;,')==part.strip(' .!;,') and reference.get('question')==entry.get('question') and reference.get('subject')=='selection' and reference.get('items')==entry.get('items') and reference.get('act')==('accept' if entry.get('vote') is True else 'reject' if entry.get('vote') is False else None):return True
             for neutral in report.get('no_preference',[]):
-                if self.reply_scope_matches(source,neutral['item'],part) and re.search(r'\bno\s+preference\b',part,re.I) and not words_in(plain)-(syntax|words_in(neutral['field'])):return True
-            if self.budget and re.fullmatch(r"(?:do not|don't|never)\s+(?:lower|change|replace)\s+(?:my|the)?\s*budget\s+to\s+[0-9]+(?:\.[0-9]+)?(?:\s+"+re.escape(self.budget['unit'])+r")?",part,re.I):return True
+                if self.reply_scope_matches(source,neutral['item'],part) and re.fullmatch(r"(?:I have |there is )?no preference(?: (?:on|for|about) (?:the )?"+re.escape(neutral['field'].replace('_',' '))+r")?",part,re.I):return True
+                if self.reply_scope_matches(source,neutral['item'],part):
+                    tail=re.sub(r'^no preference(?: on that)?\s*,?\s*','',part,flags=re.I)
+                    if tail!=part:
+                        if not tail:return True
+                        part=tail
+            if any(part.strip(' ,.!;')==fact.get('quote','').strip(' ,.!;') for fact in report.get('facts',[])):return True
+            plain=re.sub(r"\bit's\b",'it is',part,flags=re.I)
+            conditional=re.search(r'\b(?:as long as|provided(?: that)?|only if|if|on condition that|only when)\s+(.+)',plain,re.I)
+            body=conditional[1] if conditional else part
+            if re.fullmatch(r'(?:yes[ ,]*)?(?:it|they|the items?|the order)\s+(?:is|are|must be|stays?|remains?)\s+(?:still\s+)?(?:available|in stock)(?:,? of course)?',body,re.I):return True
+            if self.budget:
+                unit=self.budget['unit']
+                price=re.search(r'\b(at or (?:below|under)|under|below|less than|within|at most|up to|no more than)\s+([0-9]+(?:\.[0-9]+)?)\s+'+re.escape(unit)+r'(?!\w)',part,re.I)
+                if price and instruction_shape(part,[price[2],unit],('total','budget','price')):
+                    maximum=dec(price[2]);strict=money_operator(part,maximum,unit) is True;old=dec(self.budget['value'])
+                    if maximum<old or maximum==old and strict and not self.budget.get('strict'):
+                        self.budget={**self.budget,'value':str(maximum),'strict':strict,'source':source,'quote':price[0]};self.epoch+=1;self.consent=None
+                        self.done={k:v for k,v in self.done.items() if not self.duties[k].get('repeat_on_change',True)}
+                    return True
+                if re.fullmatch(r"(?:do not|don't|never)\s+(?:lower|change|replace)\s+(?:my|the)?\s*budget\s+to\s+[0-9]+(?:\.[0-9]+)?(?:\s+"+re.escape(unit)+r")?",part,re.I):return True
+            coordinates=[];labels=[]
             for update in report.get('changes',[]):
                 target=update.get('target','')
                 if target.startswith('predicate:') and update.get('operation') in ('add','replace'):
@@ -1000,45 +1116,31 @@ class FrontierLedger:
                     if name not in self.rules or self.entailed_rule(name) is not True or not self.reply_scope_matches(source,self.rules[name]['item'],part):continue
                     rule=self.rules[name];literal=str(rule.get('value',''))
                     if rule['op'] in ('eq','ne') and type(rule.get('value')) is not bool:
-                        excluded=bool(re.search(r'\b(?:not|without|different from)\s+(?:be\s+)?'+re.escape(literal)+r'(?!\w)',part,re.I))
+                        excluded=bool(re.search(r'\b(?:not|no|without|different from)\s+(?:be\s+)?'+re.escape(literal)+r'(?!\w)',part,re.I))
                         if excluded!=(rule['op']=='ne'):continue
-                known=syntax|words_in(update.get('field',''))|words_in(update.get('new'))|words_in(update.get('unit',''))|set(update.get('terms',[]))
-                old=update.get('old')
-                if update.get('operation') in ('withdraw','set-strength') or old is not None and re.search(r'\b(?:not|instead of|rather than|from)\s+'+re.escape(str(old))+r'(?!\w)',part,re.I):known|=words_in(old)
-                if not words_in(plain)-known:return True
-            for fact in report.get('facts',[]):
-                known=syntax|words_in(fact['actual'])|words_in(fact.get('expected'))
-                if str(fact['actual']).casefold() in part.casefold() and not words_in(plain)-known and not re.search(r'\b(?:required|must|need|should|assuming|make sure|deliver\w*|arriv\w*)\b',part,re.I):return True
-            conditional=re.search(r'\b(?:as long as|provided(?: that)?|only if|if|on condition that|only when)\s+(.+)',plain,re.I)
-            body=conditional[1] if conditional else plain
-            if re.fullmatch(r'(?:yes[ ,]*)?(?:it|they|the items?|the order)\s+(?:is|are|must be|stays?|remains?)\s+(?:still\s+)?(?:available|in stock)(?:,? of course)?',body,re.I):return True
-            if self.budget:
-                unit=self.budget['unit']
-                price=re.search(r'\b(under|below|less than|within|at most|up to|no more than)\s+([0-9]+(?:\.[0-9]+)?)\s+'+re.escape(unit)+r'(?!\w)',part,re.I)
-                if price and not words_in(part[:price.start()]+part[price.end():])-syntax:
-                    maximum=dec(price[2]);strict=price[1].casefold() in ('under','below','less than');old=dec(self.budget['value'])
-                    if maximum<old or maximum==old and strict and not self.budget.get('strict'):
-                        self.budget={**self.budget,'value':str(maximum),'strict':strict,'source':source,'quote':price[0]};self.epoch+=1;self.consent=None
-                        self.done={k:v for k,v in self.done.items() if not self.duties[k].get('repeat_on_change',True)}
-                    return True
-            for rule in self.rules.values():
+                coordinates.extend(update.get(name) for name in ('new','unit'))
+                if not target.startswith('predicate:'):coordinates.extend(update.get('terms',[]))
+                if update.get('old') is not None and re.search(r'\b(?:from|rather than|instead of)\s+'+re.escape(str(update['old']))+r'(?!\w)',part,re.I):coordinates.append(update['old'])
+                if update.get('operation') in ('withdraw','set-strength'):coordinates.extend([update.get('old'),update.get('field')])
+                labels.append(update.get('field',''))
+            for name,rule in self.rules.items():
                 if rule.get('retired') or rule.get('hard',True) is False:continue
-                forced=self.entailed_rule(rule['key'])
+                forced=self.entailed_rule(name)
                 if forced is None or not self.reply_scope_matches(source,rule['item'],part):continue
-                value=rule.get('value');phrase=str(value) if type(value) is not bool else rule['field'].replace('_',' ')
-                matched=re.search(r'(?<!\w)'+re.escape(phrase)+r'(?!\w)',part,re.I)
+                literal=str(rule.get('value')) if type(rule.get('value')) is not bool else rule['field'].replace('_',' ')
+                form=re.escape(literal).replace(r'\ ',r'[ _-]+') if type(rule.get('value')) is bool else re.escape(literal)
+                matched=re.search(r'(?<!\w)'+form+r'(?!\w)',part,re.I)
                 if not matched:continue
+                if type(rule.get('value')) is bool:literal=matched[0]
                 op=rule['op'] if forced else {'eq':'ne','ne':'eq','lt':'ge','le':'gt','gt':'le','ge':'lt'}.get(rule['op'],'unknown')
-                excluded=bool(re.search(r'\b(?:not|without|different from)\s+(?:be\s+)?'+re.escape(phrase)+r'(?!\w)',part,re.I))
+                excluded=bool(re.search(r'\b(?:not|no|without|different from)\s+(?:be\s+)?'+re.escape(literal)+r'(?!\w)',part,re.I))
                 if op in ('eq','ne') and excluded!=(op=='ne'):continue
-                vocabulary=syntax|words_in(phrase)|words_in(rule['field'])
                 if op in ('lt','le','gt','ge'):
-                    forms={'ge':r'at least|no less than','gt':r'more than|greater than|above|over','le':r'at most|up to|no more than','lt':r'below|under|less than'}
-                    bound=re.search(r'\b(?:'+forms[op]+r')\s+'+re.escape(phrase)+r'(?!\w)',part,re.I)
-                    if not bound:continue
-                    vocabulary|=words_in(bound[0])|words_in(rule.get('unit',''))
-                if not words_in(part)-vocabulary:return True
-            return any(re.search(r'(?<!\w)'+re.escape(it['kind'])+r'(?!\w)',part,re.I) and not words_in(part)-(syntax|words_in(it['kind'])) for it in self.items.values())
+                    shape={'ge':r'at least|no less than','gt':r'more than|greater than|above|over','le':r'at most|up to|no more than','lt':r'below|under|less than'}[op]
+                    if not re.search(r'\b(?:'+shape+r')\s+'+re.escape(literal)+r'(?!\w)',part,re.I):continue
+                coordinates.extend([literal,rule.get('unit')]);labels.extend([rule['field'],self.items[str(rule['item'])]['kind']])
+            if coordinates and instruction_shape(part,coordinates,labels):return True
+            return any(instruction_shape(part,[it['kind']]) for it in self.items.values())
         # Every minimal source component needs its own live witness. Neither a
         # broad quote on one rule nor a model's empty conditions covers a tail.
         for sentence in re.finditer(r'[^.!?;\n]+[.!?;]*',statement):
@@ -1051,7 +1153,7 @@ class FrontierLedger:
                     if not any(w['span']==span for w in report['witnesses']):report['witnesses'].append({'span':span,'quote':part,'validated_claims':len(claims)})
                 else:
                     tail=re.search(r'\b(?:as long as|provided(?: that)?|only if|if|on condition that|only when)\s+(.+)',part,re.I);detail=tail[1].strip(' .!;,') if tail else part
-                    self.pending.append({'target':'unrepresented shopper clause','detail':detail,'clause':part,'quote':statement,'source':source,'detail_only':True,'instruction_residue':True,'task_pace':bool(re.fullmatch(r'(?:please\s+)?be\s+(?:quick|brief|concise)',part,re.I)),'attempted':former.get(detail,{}).get('attempted',False)})
+                    self.pending.append({'target':'unrepresented shopper clause','detail':detail,'clause':part,'quote':statement,'source':source,'detail_only':True,'instruction_residue':True,'response_scope':entry.get('question_kind')=='approval' and response_attitude(part),'task_pace':bool(re.fullmatch(r'(?:please\s+)?be\s+(?:quick|brief|concise)',part,re.I)),'attempted':former.get(detail,{}).get('attempted',False)})
                     self.consent=None
         return any(p.get('source')==source and p.get('instruction_residue') for p in self.pending)
 
@@ -1132,6 +1234,17 @@ class FrontierLedger:
                     elif isinstance(value,dict) and self.valid(value.get('action')) and value.get('kind') in ('message','approval','read') and not value.get('depends_on') and value.get('when')!='before_search' and (not value.get('exact_text') or in_source(value['exact_text'],text)):self.duties[name]={**deepcopy(value),'key':name,'quote':quote}
                     else:raise ValueError('procedure revision unresolved')
                 else:raise ValueError('unsupported scoped revision')
+            # A negative in the actual instruction is a separate rule, even
+            # when a positive coordinate was just committed in this event.
+            for change in changes:
+                updated=self.rules.get(str(change.get('target','')).partition(':')[2])
+                if not updated or updated['op']!='eq' or change.get('op',change.get('action')) not in ('add','replace'):continue
+                observed={str(o['fields'][updated['field']]) for o in self.offers.values() if o['ready'] and updated['field'] in o['fields'] and isinstance(o['fields'][updated['field']],str)}
+                for excluded in observed-{str(updated['value'])}:
+                    phrase=re.search(r'\b(?:without|no|not)\s+'+re.escape(excluded)+r'(?!\w)',text,re.I)
+                    if phrase is None or re.search(r'\b(?:unless|if|perhaps|maybe)\b',text,re.I):continue
+                    key='contrast:'+hashlib.sha256(stable((source,updated['field'],excluded)).encode()).hexdigest()[:16]
+                    self.rules[key]={'key':key,'item':updated['item'],'field':updated['field'],'op':'ne','value':excluded,'unit':updated.get('unit',''),'hard':True,'quote':phrase[0],'source':source}
             if not hasattr(self,'instruction_coverage'):self.instruction_coverage={}
             proof=self.instruction_coverage.setdefault(source,{'witnesses':[]})
             for change in changes:
@@ -1167,6 +1280,7 @@ class BasketFrontierAgent:
         self.view=problem['environment']['policy_view'];self.binding=deepcopy(problem['environment']['binding']);self.request=str(self.view['query']);self.tools=self.view['tools'];self.maximum=int(self.view.get('max_steps',0));self.step=0;self.finished=False;self.messages=0;self.inferences=0;self.policy=InferenceModelPolicy();self.proxy=ProxyClient(timeout=45,max_retries=1);self.end=time.monotonic()+270;self.state=None;self.history=[];self.telemetry=telemetry;self.searches=set();self.checked={};self.questions=set();self.extractions=set();self.rejections=set();self.refinements=0;self.preference_fields={};self.last_effect='unknown';self.reconfirm=set();self.delivered=set();self.search_epoch=None;self.cart_plan=None;self.duty_failures={}
 
     def emit(self,event,**values):
+        if event in ('blocked','episode') and getattr(self,'route_stop',None):values['reason']=str(values.get('reason','stopped'))+'; '+self.route_stop
         row={'event':event,'family':BUILD_FAMILY,'implementation':IMPLEMENTATION_ID,**values}
         if self.telemetry is not None:self.telemetry.append(row)
         else:print(json.dumps({'oro_telemetry':row},default=str),file=sys.stderr)
@@ -1179,6 +1293,7 @@ class BasketFrontierAgent:
         messages=[{'role':'system','content':prompt},{'role':'user','content':stable(data)}]
         last='no compatible model'
         if not models and self.policy.pin==self.policy.SPECIALIST and self.policy.specialized>=2:
+            self.route_stop='explicit_sonnet_pin_attempt_cap'
             last='two permitted Sonnet attempts are exhausted for the explicit pin'
             self.emit('inference_route_unavailable',purpose=purpose,reason_code='explicit_sonnet_pin_attempt_cap')
         for model in models[:2]:
@@ -1226,6 +1341,17 @@ class BasketFrontierAgent:
             accepted=body;break
         if accepted is None:raise ValueError('delivery unknown; alternative dispatch forbidden')
         self.step+=1;self.finished=accepted['finished'];self.messages+=effect=='message';spec={**deepcopy(action),**concrete};seen=self.state.ingest(spec,accepted['observation'],self.step)
+        intended=action.get('_lines')
+        measuring_current=action.get('role')=='cart_view' and intended and not self.state.cart_dirty and self.state.cart==self.state.physical(intended)
+        if action.get('payable') and intended and (action.get('role')=='quote' or measuring_current):
+            fingerprint=self.state.signature(action['_lines']);version=(fingerprint,self.state.revision)
+            quote=self.state.quotes.get(fingerprint)
+            if quote and quote['source']==str(self.step):self.state.failed_measurements.pop(version,None)
+            else:
+                self.state.failed_measurements[version]=self.state.failed_measurements.get(version,0)+1
+                if self.state.failed_measurements[version]>=2:
+                    self.state.exhausted_quotes[fingerprint]=self.state.revision
+                    self.emit('cost_comparison_unresolved',reason='the unchanged selection returned two unusable payable observations')
         self.history.append({'role':'assistant','content':'','tool_call':{'id':f'frontier-{self.step}','type':'function','function':{'name':concrete['tool'],'arguments':stable(concrete['args'])}},'environment_result':accepted})
         contract=action.get('result_contract',{});refusal=path_read(accepted['observation'],contract.get('refusal_path'));error=accepted['observation'].get('error') if isinstance(accepted['observation'],dict) else None
         rejected=refusal is not MISSING and refusal not in (None,False,'',[]) or error is not None and accepted['observation'].get('recoverable') is True
@@ -1301,6 +1427,8 @@ class BasketFrontierAgent:
             if covered(response):response=path_read(response,declaration['path'],response)
         source=str(self.step);literal=plain_boolean(response);parsed=None
         self.state.journal[source]['question_kind']=kind
+        self.state.journal[source]['question']=text
+        if lines:self.state.journal[source]['payable'],self.state.journal[source]['unit']=self.state.price(lines,self.step)
         self.state.journal[source]['items']=[str(item)] if item is not None else sorted({str(line['item']) for line in lines}) if lines else None
         if literal is None or kind in ('approval','preference'):
             parsed=self.interpret_reply(response,kind,text,source)
@@ -1309,6 +1437,7 @@ class BasketFrontierAgent:
             model_answer={'yes':True,'no':False,'unknown':None}.get(proposition.get('answer'))
             answer=model_answer if literal is None or literal is model_answer else None
         actual=scalar_reply(response)
+        self.state.journal[source]['vote']=answer
         if isinstance(response,dict) and len(response)!=1:answer=None;self.state.pending.append({'target':'compound reply','quote':stable(response),'attempted':True})
         if self.state.epoch!=before:answer=None
         if kind=='consent_scope':
@@ -1337,6 +1466,10 @@ class BasketFrontierAgent:
         if kind=='execution_scope' and revision is not None and revision.get('task_pace'):
             answer=literal is True or bool(actual and proposition.get('quote')==actual and proposition.get('answer')=='yes' and re.search(r'\b(?:just|only)\s+(?:a\s+)?reminder\b|\bno (?:new|additional) (?:requirement|condition)\b',actual,re.I))
             if answer:self.state.pending=[row for row in self.state.pending if row is not revision];self.reopen_consent()
+        if kind=='response_scope' and revision is not None and revision.get('response_scope') and literal is True:
+            origin=revision['source'];self.state.instruction_coverage.setdefault(origin,{'witnesses':[]}).setdefault('attitudes_confirmed',[]).append(revision['clause'])
+            self.state.pending=[row for row in self.state.pending if row is not revision]
+            self.state.retain_instruction(origin);self.reopen_consent();answer=True
         if kind=='need_detail' and revision is not None:
             answer=None
             detail=revision.get('detail',revision.get('quote'))
@@ -1355,7 +1488,7 @@ class BasketFrontierAgent:
                 offer=self.state.offers[key];rule=self.state.rules[predicate];expected=rule.get('value')
                 if rule.get('reference'):
                     ref=rule['reference'];other=self.state.offers.get((str(ref['id']),str(ref.get('sku',''))));expected=self.state.value(other,ref['field'])[0] if other and other['ready'] else MISSING
-                answer=explained_vote(response,{'yes':True,'no':False}.get(proposition.get('answer')),self.state.value(offer,rule['field'])[0],expected,rule['op'],proposition.get('quote'))
+                answer=explained_vote(response,{'yes':True,'no':False}.get(proposition.get('answer')),self.state.value(offer,rule['field'])[0],expected,rule['op'],proposition.get('quote'),text)
             if answer is not None:
                 if predicate:
                     offer=self.state.offers[key];rule=self.state.rules[predicate]
@@ -1364,7 +1497,7 @@ class BasketFrontierAgent:
                         if not other or not other['ready'] or self.state.value(other,ref['field'])[0] is MISSING:answer=None
                     if answer is not None:
                         if not hasattr(self.state,'instruction_coverage'):self.state.instruction_coverage={}
-                        self.state.instruction_coverage.setdefault(source,{'witnesses':[]}).setdefault('facts',[]).append({'actual':self.state.value(offer,rule['field'])[0],'expected':rule.get('value')})
+                        self.state.instruction_coverage.setdefault(source,{'witnesses':[]}).setdefault('facts',[]).append({'actual':self.state.value(offer,rule['field'])[0],'expected':rule.get('value'),'quote':actual if literal is not None else explanation_fragment(response,answer,self.state.value(offer,rule['field'])[0],expected,rule['op'],proposition.get('quote'),text)})
                         self.state.answers[(str(rule['item']),key,offer['stamp'],predicate,self.state.epoch)]=1 if answer else -1
                 elif relation:
                     selected={str(line['item']):self.state.offers[(line['id'],line.get('sku',''))] for line in lines};a=selected[str(relation['left']['item'])];right=relation.get('right');ref=relation.get('reference');b=selected.get(str(right['item'])) if right else self.state.offers.get((str(ref['id']),str(ref.get('sku',''))))
@@ -1393,6 +1526,9 @@ class BasketFrontierAgent:
                         if carried:
                             if dec(budget['value'])==dec(num) and op.casefold() in ('under','below','less than'):budget['strict']=True
                         elif amount>dec(num) or amount==dec(num) and op.casefold() in ('under','below','less than'):self.state.pending.append({'target':'unmet consent condition','quote':actual,'attempted':True})
+            if answer is False and self.state.epoch==before and not self.state.pending:
+                self.state.declined_selections.add(self.state.signature(lines))
+                return {'answer':False,'parsed':parsed,'response':response,'source':source,'changed':False,'refused':True}
             if answer is True and self.state.epoch==before and not self.state.pending:
                 self.state.consent=self.state.signature(lines)
                 if duty:self.state.done[duty]=self.state.consent
@@ -1427,7 +1563,7 @@ class BasketFrontierAgent:
             text=duty.get('exact_text') or ('May I add this exact selection to the cart: ' if self.phase(duty)=='before_cart' else 'May I buy ')+self.describe(lines)+'?'
             result=self.ask(text,'approval',lines,duty=name)
             if self.phase(duty)=='before_cart':self.state.consent=None
-            return bool(result and (result['answer'] is True or result['changed'] or any(not row.get('attempted') for row in self.state.pending)))
+            return bool(result and (result['answer'] is True or result['changed'] or result.get('refused') or any(not row.get('attempted') for row in self.state.pending)))
         concrete=deepcopy(duty['action'])
         if self.state.effect(concrete)=='message':
             action=next((a for a in self.state.actions if a['role']=='message' and a['tool']==concrete['tool']),None)
@@ -1513,6 +1649,9 @@ class BasketFrontierAgent:
             for key,offer in candidates:
                 if not offer['ready'] and not offer['parent'] and key not in self.state.read_failures and self.state.unary(item,key)[0]!=-1 and self.read(key,item):return True
         for lines in decision.get('pending',[]) or ([decision['lines']] if decision.get('lines') else []):
+            if self.state.exhausted_quotes.get(self.state.signature(lines))==self.state.revision:
+                self.emit('cost_comparison_unresolved',reason='this basket already returned a quote expiring before its next possible action')
+                continue
             measured=getattr(self.state,'measured_payables',{}).get(self.state.signature(lines))
             if measured and not measured['repeatable'] and self.state.signature(lines) not in self.state.quotes:
                 self.emit('cost_comparison_unresolved',reason='the interface does not guarantee historical totals across cart changes')
@@ -1528,6 +1667,7 @@ class BasketFrontierAgent:
                 for name in reasons:
                     if name not in self.state.rules:continue
                     rule=self.state.rules[name];actual,unit=self.state.value(offer,rule['field']);expected=rule.get('value')
+                    if self.state.epoch and actual is not MISSING and self.describe_offer(key):return True
                     if rule.get('reference'):
                         ref=rule['reference'];other=self.state.offers.get((str(ref['id']),str(ref.get('sku',''))));expected=self.state.value(other,ref['field'])[0] if other and other['ready'] else MISSING
                     if actual is MISSING:
@@ -1604,6 +1744,8 @@ class BasketFrontierAgent:
                 detail_only=proposal.get('detail_only') or not all(row.get('op',row.get('action','replace'))=='withdraw' or row.get('new_value',row.get('proposed')) is not None for row in rows)
                 if detail_only:
                     proposal['detail_only']=True
+                    if proposal.get('response_scope'):
+                        if self.ask('Does '+stable(proposal['clause'])+' give only your decision about my exact selection, without adding a requirement? This is not permission to place an order.','response_scope',revision=proposal):continue
                     if proposal.get('task_pace'):
                         if self.ask('Does '+stable(proposal['detail'])+' concern only my execution of this task, with no product or delivery requirement? This does not authorize an order.','execution_scope',revision=proposal):continue
                     prompt='I still cannot establish '+str(proposal.get('target','your requirement'))+' from '+stable(proposal.get('detail',proposal.get('quote','')))+'. State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.'

@@ -1,7 +1,7 @@
 """Private ORO submission. Runtime-derived evidence; no archived agent imports."""
 from __future__ import annotations
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v5'
+IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v6'
 import json
 import math
 import re
@@ -81,6 +81,48 @@ def _shopper_text(value, *, typed=False):
 def _statement_parts(text):
     """Keep every substantive sentence, including clauses without cue words."""
     return [part.strip(' ,:') for part in re.split(r'[.!?;](?!\d)|\s+\b(?:and|but|as long as|so long as|provided(?: that)?|only if|on condition that)\b\s+|,\s*(?=(?:not\b|I\b))', text, flags=re.I) if part.strip(' ,:')]
+
+
+def _reply_segments(text):
+    """Discourse boundaries preserve source offsets and opaque hyphens/numbers."""
+    start = 0
+    for boundary in re.finditer(r'[.!?;](?!\d)|[—–]|,\s*(?=I\b)', text):
+        if text[start:boundary.start()].strip():
+            yield start, boundary.start(), text[start:boundary.start()].strip()
+        start = boundary.end()
+    if text[start:].strip():
+        yield start, len(text), text[start:].strip()
+
+
+def _reply_frame(text):
+    """A small speech-act grammar, never evidence for a product condition."""
+    value = ' '.join(text.casefold().replace('’', "'").split()).strip(' ,.!;:')
+    literal = _reply_polarity(value)
+    if literal is not None:
+        return 'yes' if literal else 'no'
+    # Unknown directives and factual predicates are not neutral merely because
+    # an interpreter labels the entire quote as polite approval.
+    if re.search(r"\b(?:must|needs?|requires?|required|should|assuming|ensure|make sure|provided|unless|except|only if|arriv\w*|deliver\w*|ship\w*|wrapp?\w*|engrav\w*|receipt|warranty|returned|seller)\b", value):
+        return None
+    command = r'(?:go (?:ahead|for it)|(?:buy|purchase|order|approve) (?:it|that(?: one)?|this(?: exact)?(?: purchase| order| one)?|the (?:purchase|order))|proceed(?: with (?:it|this(?: exact)? purchase|the (?:purchase|order)))?)'
+    assent = r'(?:yes|yeah|yep|sure(?: thing)?|okay|ok|alright|perfect|fine|great|excellent|wonderful)'
+    if re.fullmatch(r'(?:(?:'+assent+r')[, ]+)?(?:please |kindly )?'+command, value) or re.fullmatch(r'i (?:approve|authorize) (?:this|the)(?: exact)? (?:purchase|order)', value):
+        return 'yes'
+    if re.fullmatch(assent+r'[, ]+(?:that|this) works(?: for me)?', value):
+        return 'yes'
+    if re.fullmatch(r'(?:hmm[, ]+)?no[, ]+(?:thanks|thank you)(?:[, ]+sorry)?', value) or re.fullmatch(r"i(?:'d| would) (?:rather not|prefer to pass on (?:that|this) item)(?:[, ]+sorry)?", value):
+        return 'no'
+    if re.fullmatch(r'(?:thanks|thank you)(?: for (?:checking|asking|your (?:help|patience)))?', value):
+        return 'context'
+    if re.fullmatch(r'i trust (?:you|your (?:pick|choice|judgment|judgement))', value):
+        return 'context'
+    if re.fullmatch(r"i(?:'ve| have) been (?:looking|searching|waiting) for (?:one(?: of (?:these|those))?|it|this|that)(?: for (?:a long time|ages|\d+ (?:days|weeks|months|years)))?", value):
+        return 'context'
+    if re.fullmatch(r"(?:it(?:'s| is)|this is) a (?:\w+ )?(?:present|gift) for (?:my|our) [a-z]+", value):
+        return 'context'
+    if re.fullmatch(r'(?:yes|yep|okay|fine)[, ]+\d+(?:\.\d+)? .+ is fine', value):
+        return 'money'
+    return None
 
 
 def _stock_fact(value):
@@ -672,7 +714,7 @@ class Constraint:
     hard: bool = True
 
     def __post_init__(self) -> None:
-        if self.op not in {'eq', 'ne', 'lt', 'le', 'gt', 'ge', 'one_of'}:
+        if self.op not in {'eq', 'ne', 'lt', 'le', 'gt', 'ge', 'one_of'} and not (self.op=='contains' and self.field=='@title'):
             raise ValueError('unsupported constraint operator')
         if not isinstance(self.field, str) or not self.field.strip() or (not isinstance(self.item, (str, int))) or isinstance(self.item, bool) or (not str(self.item)):
             raise ValueError('a constraint requires an observed field binding and item scope')
@@ -954,6 +996,9 @@ class StrategyEngine:
     def _compare(self, actual: Any, expected: Any, op: str, actual_unit: str='', expected_unit: str='') -> bool | None:
         if actual is _ABSENT or expected is _ABSENT or actual is None or expected is None or isinstance(actual, (dict, list, tuple, set, frozenset)):
             return None
+        if op == 'contains':
+            if not isinstance(actual,str) or not isinstance(expected,str) or not expected.strip():return None
+            return bool(re.search(r'(?<!\w)'+re.escape(_label(expected))+r'(?!\w)',_label(actual)))
         if op == 'one_of':
             results = [self._compare(actual, value, 'eq', actual_unit, expected_unit) for value in expected]
             return True if True in results else None if None in results else False
@@ -1756,10 +1801,25 @@ class DecisionEvidence:
         # A page-size limit is compatible with a guaranteed complete catalogue;
         # BM25/top-k results without this guarantee never become exhaustive.
         guaranteed = re.search(r'\b(?:enumerat\w*|return\w*|list\w*|search\w*)\b.{0,100}\b(?:all products|all items|all listings|entire catalog(?:ue)?|complete catalog(?:ue)?)\b', description, re.I)
-        if not guaranteed:
-            return
         role = state.role(name, args)
         data = _decode(source.get('value'))
+        # An actual discovery response may explicitly declare this unfiltered
+        # result complete even when the interface normally returns top-k hits.
+        # A product-level flag, count alone, duplicate/missing ID or continuation
+        # cannot establish inventory scope.
+        rows=_path(data,role.get('rows_path',['results'])) if isinstance(data,dict) else None
+        fixed={key:value for key,value in args.items() if _key(key) not in _PAGING_KEYS}
+        if isinstance(data,dict) and data.get('complete') is True and not any(fixed.values()):
+            ids=[_first(row,_ID_KEYS-{'sku'}) if isinstance(row,dict) else None for row in rows] if isinstance(rows,list) else []
+            count=data.get('total');returned=data.get('returned')
+            valid=type(count) is int and count>=0 and type(returned) is int and returned==count==len(ids) and all(identifier is not None for identifier in ids) and len({str(identifier) for identifier in ids})==count
+            valid=valid and not any(value for key,value in args.items() if _key(key) in _PAGING_KEYS-{'limit','page size'})
+            valid=valid and set(map(str,ids))==set(view.products) and not any(data.get(key) for key in ('has_more','next_page','next_cursor','next_token','continuation_token'))
+            if valid:
+                identity=_stable(('response-scope',name,args,str(role.get('item','*'))))
+                self.interface_scopes[identity]={'ids':set(map(str,ids)),'sources':{str(source_id)},'total':count,'broken':False,'complete':True,'item':str(role.get('item','*')),'unfiltered':True}
+        if not guaranteed:
+            return
         total, terminal = _search_metadata(data, len(view.products))
         if not isinstance(data, dict) or total is None:
             return
@@ -2108,7 +2168,7 @@ _PLANNER += "\nMixed v2 procedure records additionally declare phase:initial|sel
 
 _PLANNER += "\nMixed semantic update protocol: On the first compile supply clauses:[{span:[start,end],quote,kind:hard|soft|objective|quantity|choice|procedure|context|unresolved,item,targets:[stable IDs]}], covering ALL alphanumeric initial request text with exact Python character offsets. Every decision clause names represented requirement/procedure/item/request-rule targets. Do not mark a binding tail clause as context. Clauses are an omission ledger, not proof of interpretation. requirements_complete:false when any intent remains unresolved.\neligibility_by_item:{item:tree} represents grouped hard logic with {all:[trees]}/{any:[trees]}/{not:tree}/{atom:requirement_id}. Do not flatten cross-field alternatives. Non-group hard requirements remain conjunctions. Keep leaf requirements scoped and sourced; unknown facts stay unknown. choice_groups:[{id,items:[item IDs],min,max,source_id,quote}] distinguishes alternatives from buying all items; expected_quantities declares quantity for each selectable item. fallbacks:[{item,source_id,quote,tiers:[{conditions:[requirement IDs]}]} keeps preferred order separate from hard eligibility: a lower tier needs proven earlier unavailability under current hard rules, budget, quantity and stock. relations:[{id,left:{item,field},op,right:{item,field}|reference:{id,sku,field},hard,source_id,quote}] binds exact observed reference identity or actually selected counterpart; never guess compatibility.\nA function/role result_contract:{quote,refusal_path,accepted_path,shopper_path,shopper_quote,event_id_path,reconciled_path} is allowed only where the actual tool description verbatim declares each dotted result path and shopper attribution. Runtime extracts separately sourced shopper:<step>:<n> statements; source observed_step defines freshness. A buy role, seller text, refusal text without shopper attribution, an inner success flag or a model draft is not shopper authority. Use the exact extracted source for nested revisions.\nAtomic transactions:[{id,source_id,quote,authority:{source_id,path},updates:[{kind:requirement|rule|procedure|semantics,id|field,action:add|replace|withdraw|set-strength,value,hard}]}] require an actual shopper record at authority path equal to {id,updates}. Requirement replacements retain item/field scope; set-strength changes hard only, withdrawal retires only that ID. Rules include budget, money_unit, expected_quantities, same_seller, criteria, pareto, questions_limit, voucher. Semantic replacements use IDs eligibility_by_item/choice_groups/fallbacks/relations and carry complete new scoped values. No suitable typed authority means preserve a pending scoped revision and request bounded confirmation; do not fabricate authority records.\nThe recovery object gives actual dependency reserves and stage: reconcile, reselect, quote, approve, refresh. A refused nonterminal order must re-enter recovery; never repeat an unchanged refused proposal. Unknown business effects forbid another terminal mutation until actual contract-backed reconciliation says that exact action was not applied; finished stops all calls. result success markers alone prove neither. Obtain fresh exact cart, stock, price, literal currency, required final charges and repeatable approval after affected changes. Shared SKU quantity, seller/voucher eligibility, alternative cardinality and selected compatibility are joint basket constraints.\nUse search_capabilities from actual supplied parameters. work[].search_mode:any|all is optional and applied only to an unambiguous supported argument. Counts/top-k, product kind and a tentative observational hypothesis cannot establish matching semantics or global exhaustion. All query producers preserve the shopper tree. Reuse opened observed profiles to prioritize exact-field questions whose answers could change a candidate branch; never map product keywords to hidden answers. Optional probe:true work must respect recovery reserves."
 
-_PLANNER += "\nReply accounting: represent every actual substantive shopper clause, including property answers and separately declared nested statements. Quoting the entire reply for one predicate never represents unrelated delivery or functional content. Retain all committed scoped predicates and harmless no-preference/restatement clauses without demanding their withdrawal. An unresolved clause needs a precise detail or scoped revision question; a later ordinary purchase Yes does not relax it. Price-only changes retain valid item-kind evidence but require independently bound fresh payable approval. Initial under/below limits remain strict at final payable, including actual charges and quantity."
+_PLANNER += "\nUse field @title only for the actual opened listing title. Its contains predicate performs a literal whole-token text check; it proves no product-kind or parent attribute ontology and cannot replace membership. A soft model-token preference may use that observed title without inventing property inheritance.\nReply interpretations reuse this existing planning call: reply_interpretations:[{source_id,action:{tool,args},proposition:EXACT_COPY_OF_SOURCE_reply_scope,parts:[{span:[start,end],quote,kind:accept|reject|neutral|no_preference|condition|answer|revision}]}]. Cover every actual character-bearing clause without overlaps, cite the delivered source/action and copy its runtime-authored reply_scope exactly. Classify the speech act of the actual reply, not the desired next action. Accept/reject means unconditional assent/refusal to that exact proposition; independent conditions and revisions remain separate represented decisions or pending. A context tag or complete quote cannot certify meaning. Optional no-preference applies only to its asked property; it never completes mandatory membership/purchase consent. Do not invent reply_scope or collapse a compound condition into an approval.\nReply accounting: represent every actual substantive shopper clause, including property answers and separately declared nested statements. Quoting the entire reply for one predicate never represents unrelated delivery or functional content. Retain all committed scoped predicates and harmless no-preference/restatement clauses without demanding their withdrawal. An unresolved clause needs a precise detail or scoped revision question; a later ordinary purchase Yes does not relax it. Price-only changes retain valid item-kind evidence but require independently bound fresh payable approval. Initial under/below limits remain strict at final payable, including actual charges and quantity."
 
 def _path(value: Any, parts: Any) -> Any:
     if parts is None:
@@ -2301,6 +2361,9 @@ class LivePlan:
         self.pending_reply_conditions, self.reply_condition_questions = {}, {}
         self.reply_resolutions, self.reply_budget_bounds = set(), {}
         self.reply_revision_dispositions = {}
+        self.reply_interpretations = {}
+        self.reply_neutral_sources = {}
+        self.reply_retry_contexts = set()
         self.failed_actions = {}
         self.business_failures = []
         self.last_stock_change = {}
@@ -2868,6 +2931,173 @@ class LivePlan:
             self.reply_condition_questions[_stable((name,args))] = {'source_id':source_id,'registered_step':self.current_step}
             self.work.insert(0,{'kind':'question','required':True,'tool_name':name,'args':args,'benefit':11})
 
+    def reply_proposition(self, source_id):
+        source = self.sources.get(str(source_id), {})
+        signature = _stable((source.get('tool'), source.get('args')))
+        evidence = self.decision_evidence().question_actions.get(signature)
+        procedure = next((identifier for identifier, attempt in self.procedure_attempts.items() if attempt == str(source_id)), None)
+        lines = list(self.procedure_attempt_lines.get(procedure, []))
+        if evidence and evidence.get('kind') == 'membership_approval':
+            procedure, lines = evidence['procedure_id'], list(evidence['lines'])
+        return signature, evidence, procedure, lines
+
+    def delivered_reply_scope(self, source_id):
+        """Author the proposition from delivered runtime state, never model text."""
+        source=self.sources.get(str(source_id),{})
+        signature,evidence,procedure,lines=self.reply_proposition(source_id)
+        if not procedure and not evidence:return None
+        payable=self.decision_evidence().payable(self,lines) if lines else None
+        return {'question':{'tool':source.get('tool'),'args':deepcopy(source.get('args'))},
+            'kind':evidence.get('kind') if evidence else 'approval', 'procedure':procedure,
+            'lines':[{'id':line.identifier,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+            'payable':{'amount':str(payable.amount),'unit':payable.unit} if payable is not None else None,
+            'revision':self.engine.requirement_revision,
+            'binding':_stable((evidence,self.procedure_attempt_snapshots.get(procedure)))}
+
+    def semantic_permission(self, source_id, record, text, claimed):
+        scope=self.sources.get(source_id,{}).get('reply_scope')
+        if not scope or record.get('proposition')!=scope:return None
+        if scope.get('kind')=='membership':
+            actual=_reply_polarity(text)
+            return actual if actual is claimed else None
+        # Complete typed ownership and the exact delivered proposition are
+        # necessary, but a semantic label alone never clears material text.
+        votes=[]
+        for _,_,clause in _reply_segments(text):
+            legacy=_reply_frame(clause)
+            if legacy=='money':
+                outline=self.permission_outline(source_id,clause)
+                if outline is None:return None
+                votes.append(outline);continue
+            if legacy=='context':continue
+            if legacy in {'yes','no'}:votes.append(legacy=='yes');continue
+            low=' '.join(clause.casefold().replace('’',"'").strip(' ,:').split())
+            if re.search(r"\b(?:if|unless|but|except|provided|assuming|conditional|contingen\w*|subject|pending|depend\w*|constraint|restriction|qualif\w*|only|after|before|until|needs?|must|requires?|required|should|ensure|make|keep|change|instead|without|arriv\w*|deliver\w*|ship\w*|wrapp?\w*|engrav\w*|receipt|warranty|return\w*|seller|preference)\b",low):return None
+            if re.search(r'[,;:]|\b(?:and|because|although|while|with)\b',low):return None
+            if any(ch.isdigit() for ch in low):return None
+            # The interpreter supplies the speech act. These are polarity and
+            # referent checks, not a closed list of permitted sentence frames.
+            referent=re.search(r'\b(?:this|that|it|selected|proposed|purchase|order|transaction|proposal|selection)\b',low)
+            speech=re.search(r'\b(?:consent|assent|approval|approve|authorize|authorization|permission|permit|accept|agree|endorse|endorsement|blessing|proceed|veto|decline|reject|refuse|disapprove)\b',low)
+            if not referent or not speech:return None
+            negative=bool(re.search(r"\b(?:no|not|never|cannot|can t|don t|refuse|refused|reject|rejected|decline|declined|veto|disapprove|denied|deny|withheld|withdrawn|rescinded|disallowed|absent|lack|lacks|unwilling)\b|n't\b",low))
+            if negative==claimed:return None
+            # Observed property words cannot be hidden inside a consent label.
+            material=set()
+            for product in self.profile.opened:
+                for field,value in product.attributes.items():
+                    material.update(_words(field))
+                    if isinstance(value,(str,int,float)):material.update(_words(value))
+            safe=set('this that it selected proposed purchase order transaction proposal selection'.split())
+            if (set(_words(low)) & material)-safe:return None
+            votes.append(claimed)
+        return claimed if votes and all(vote==claimed for vote in votes) else None
+
+    def permission_outline(self, source_id, text):
+        """Check discourse ownership and exact monetary qualifiers, not a label."""
+        signature, evidence, procedure, lines = self.reply_proposition(source_id)
+        if not procedure and not evidence:
+            return None
+        if evidence and evidence.get('kind')=='membership':return _reply_polarity(text)
+        votes = []
+        for _, _, clause in _reply_segments(text):
+            frame = _reply_frame(clause)
+            if frame == 'money':
+                payable = self.decision_evidence().payable(self, lines) if lines else None
+                match = re.fullmatch(r'\s*(?:yes|yep|okay|fine)[, ]+(\d+(?:\.\d+)?)\s+(.+?)\s+is fine[.! ]*', clause, re.I)
+                parsed = parse_amount(match[1], payable.unit) if match and payable is not None else None
+                if not match or payable is None or _label(match[2]) != _label(payable.unit) or parsed is None or parsed.amount != payable.amount:
+                    return None
+                frame = 'yes'
+            if frame not in {'yes', 'no', 'context'}:
+                return None
+            if frame != 'context':
+                votes.append(frame == 'yes')
+        return votes[0] if votes and len(set(votes)) == 1 else None
+
+    def optional_answer(self, source_id, text):
+        source = self.sources.get(str(source_id), {})
+        question = self.clarifications.questions.get(self.question_actions.get(_stable((source.get('tool'), source.get('args')))))
+        if question is None:
+            return False
+        first = next(iter(_statement_parts(text)), '').casefold().rstrip('.! ')
+        any_value = re.fullmatch(r'any (.+?) (?:is|would be) fine', first)
+        if any_value:
+            words = set(_words(any_value[1]))
+            return bool(words and words <= set(_words(question.field)))
+        return bool(re.fullmatch(r'(?:i have )?no preference(?: (?:on|for) (?:that|this|'+re.escape(question.field)+r'))?', first, re.I))
+
+    def compile_reply_interpretations(self, patch):
+        """Reuse the planner call; semantic claims cannot manufacture authority."""
+        records = patch.get('reply_interpretations', [])
+        if not isinstance(records, list):
+            self.advisory_diagnostics.append('reply_interpretations needs a typed repair')
+            return
+        for record in records:
+            if not isinstance(record, dict):continue
+            source_id = str(record.get('source_id', ''))
+            source = self.sources.get(source_id, {})
+            text = _shopper_text(source.get('value'))
+            actual = {'tool':source.get('tool'), 'args':source.get('args')}
+            if source_id == 'query' or source.get('role') != 'shopper' or not isinstance(text, str) or record.get('action') != actual:
+                continue
+            parts = record.get('parts')
+            if not isinstance(parts, list) or not parts:continue
+            intervals, valid, vote_claims = [], True, []
+            for part in parts:
+                if not isinstance(part, dict):valid=False;break
+                span=part.get('span');quote=part.get('quote');kind=part.get('kind')
+                if not isinstance(span,list) or len(span)!=2 or any(type(n) is not int for n in span) or not 0<=span[0]<span[1]<=len(text) or text[span[0]:span[1]]!=quote:
+                    valid=False;break
+                if any(max(span[0],a)<min(span[1],b) for a,b in intervals):valid=False;break
+                intervals.append(tuple(span))
+                if kind in {'accept','reject'}:vote_claims.append(kind=='accept')
+                elif kind not in {'neutral','no_preference','condition','answer','revision'}:valid=False;break
+            if not valid or any(ch.isalnum() and not any(a<=i<b for a,b in intervals) for i,ch in enumerate(text)):
+                continue
+            outline = self.semantic_permission(source_id,record,text,vote_claims[0]) if vote_claims and len(set(vote_claims))==1 else None
+            if not vote_claims or len(set(vote_claims))!=1 or outline is None or outline!=vote_claims[0]:
+                continue
+            signature, evidence, procedure, lines = self.reply_proposition(source_id)
+            self.reply_interpretations[source_id]={'vote':outline,'text':text,'signature':signature}
+            if evidence and evidence.get('kind') in {'membership','membership_approval'} and evidence['snapshot']==self.decision_evidence().membership_snapshot(self,evidence['key'],evidence['item']):
+                self.decision_evidence().confirmations[*evidence['key'],evidence['item']]={'snapshot':evidence['snapshot'],'member':outline,'source_id':source_id}
+            if procedure and lines:
+                snapshot=self.procedure_attempt_snapshots.get(procedure)
+                if outline is False:self.approval_refusals[procedure]=snapshot
+                elif source_id.isdigit() and int(source_id)>self.approval_floor and snapshot==self.cart_fingerprint(lines) and not self.cart_dirty:
+                    self.engine.complete_procedure(procedure,success=True,evidence=_stable(('interpreted',source_id,signature)))
+                    self.approval_snapshots[procedure]=snapshot;self.approval_lines[procedure]=lines
+
+    def plain_reply_recovery(self):
+        """One exact-proposition re-ask for a benign unclassified response."""
+        for source_id, source in list(self.sources.items()):
+            if source_id in self.reply_interpretations or source.get('role')!='shopper':continue
+            text=_shopper_text(source.get('value'))
+            if not isinstance(text,str) or _reply_polarity(text) is not None:continue
+            signature,evidence,procedure,lines=self.reply_proposition(source_id)
+            if not procedure or procedure in self.engine.completed or not lines:continue
+            vote=self.permission_outline(source_id,text)
+            if vote is None and not re.fullmatch(r'\s*no preference[.! ]*',text,re.I):continue
+            if vote is False:
+                self.approval_refusals[procedure]=self.procedure_attempt_snapshots.get(procedure);continue
+            context=_stable((procedure,self.cart_fingerprint(lines)))
+            if context in self.reply_retry_contexts:continue
+            self.reply_retry_contexts.add(context)
+            original=source.get('args',{})
+            function=self.tools.get(source.get('tool'),{}).get('function',{})
+            paths=[key for key,shape in function.get('parameters',{}).get('properties',{}).items() if shape.get('type')=='string' and isinstance(original.get(key),str)]
+            if len(paths)!=1:continue
+            args=deepcopy(original);args[paths[0]]='Please confirm: '+args[paths[0]]
+            if _schema_errors(args,function.get('parameters',{})):args=deepcopy(original)
+            current=_stable((source.get('tool'),args))
+            if evidence:
+                if current==signature:continue
+                self.decision_evidence().question_actions[current]={**evidence,'step':self.current_step}
+            self.procedure_actions[procedure]=(current,self.current_step)
+            self.procedure_proposals[procedure]=lines
+            self.work.insert(0,{'kind':'question','required':True,'tool_name':source['tool'],'args':args,'benefit':12})
+
     def account_shopper_statements(self):
         """Reconcile actual source content with committed decisions, never quotes alone."""
         grammar = set('i me my it its is be a an the to for of do does must need want require required please only also would like d should has have that this with in at now actually make can spend pay afford limit budget keep within still current no other requirements preference thanks thank you fine any nothing else not without don t'.split())
@@ -2878,16 +3108,24 @@ class LivePlan:
             if text is None:
                 continue
             signature = _stable((source.get('tool'), source.get('args')))
-            if signature in self.reply_condition_questions or source.get('bound_revision_vote') is not None:
+            if source.get('bound_revision_span'):
+                start,end=source['bound_revision_span']
+                text=text[:start]+' '*(end-start)+text[end:]
+            elif signature in self.reply_condition_questions or source.get('bound_revision_vote') is not None:
                 self.pending_reply_conditions.pop(source_id, None)
 
                 continue
             if _reply_polarity(text) is not None or _neutral_approval_attempt(text):
                 self.pending_reply_conditions.pop(source_id, None)
                 continue
+            if source_id in self.reply_interpretations or self.reply_neutral_sources.get(source_id)==text or self.permission_outline(source_id,text) is not None:
+                self.reply_neutral_sources[source_id]=text
+                self.pending_reply_conditions.pop(source_id,None)
+                continue
             pending = []
             for clause in _statement_parts(text):
                 low = clause.casefold().replace('’', "'")
+                if self.optional_answer(source_id,clause):continue
                 if _reply_polarity(clause) is not None or re.fullmatch(r"(?:please|thanks|thank you|no preference(?: on that)?|i have no (?:other |additional )?requirements|no other requirements|that's exactly what i need)", low):
                     continue
                 if re.fullmatch(r'(?:please )?(?:change|apply) the specified (?:conditions|transaction)', low) and any(record.get('source_id') == source_id for record in self.runtime_authorities.values()):
@@ -3043,9 +3281,16 @@ class LivePlan:
         new_value = question['value'] if kind == 'rule' else question['value'].get('value')
         old_value = before if kind == 'rule' else self.requirements.get(target,{}).get('value')
         old_unit = str(self.protected_rules.get('money_unit','')) if kind == 'rule' and target == 'budget' else str(self.requirements.get(target,{}).get('unit',''))
-        retained = r'\s*(?:no[, .]+)?keep (?:it (?:at|as) )?'+re.escape(str(old_value))+(r'(?:\s+'+re.escape(old_unit)+')?' if old_unit else '')+r'\s*[.!]?\s*'
+        retained = r'\s*(?:no(?:pe)?[, .]+)?keep (?:it (?:at|as) )?'+re.escape(str(old_value))+(r'(?:\s+'+re.escape(old_unit)+')?' if old_unit else '')+r'\s*[.!]?\s*'
         if answer is None and isinstance(reply,str) and re.fullmatch(retained,reply,re.I):
             answer = False
+        if answer is None and isinstance(reply,str):
+            first=next(iter(_statement_parts(reply)), '')
+            if first and re.fullmatch(retained,first,re.I):
+                answer=False
+                start=reply.find(first)
+                if len(first.strip())!=len(reply.strip(' .!')):
+                    self.sources[str(source_id)]['bound_revision_span']=[start,start+len(first)]
         if answer is None and isinstance(reply,str) and re.fullmatch(r"\s*(?:no|nope)[, .]+(?:keep it(?: as it is)?|keep (?:the |my )?current "+re.escape(str(target))+r"|(?:leave|stay)(?: it)? at "+re.escape(str(old_value))+r"|keep it "+re.escape(str(old_value))+r")\s*[.!]?\s*",reply,re.I):
             answer = False
         if answer is None and isinstance(reply,str) and re.fullmatch(r'\s*(?:yes|yep)[,! .]+'+re.escape(str(new_value))+(r'(?:\s+'+re.escape(old_unit)+')?' if old_unit else '')+r'(?:[, ]+please)?\s*[.!]?\s*',reply,re.I):
@@ -3917,6 +4162,7 @@ class LivePlan:
                     self.value_resolutions[key] = decision
         self.refresh_requirement_state()
         self.decision_evidence().compile(self, patch, step)
+        self.compile_reply_interpretations(patch)
         for label in patch.get('labels', []):
             product = self.profile.products.get(str(label.get('id')))
             fields = label.get('evidence_fields', [])
@@ -4008,6 +4254,7 @@ class LivePlan:
         self.route_acquisition()
         self.revision_recovery()
         self.account_shopper_statements()
+        self.plain_reply_recovery()
         self.condition_recovery()
         self.schedule_observed_question()
         for reconciliation in patch.get('effect_reconciliations', []):
@@ -4326,7 +4573,8 @@ class LivePlan:
                 kwargs['units'] = units
             fresh_full = not product.stale and self.full_steps.get(product.identifier, -1) >= self.event_floor
             base_attributes = {name: value for name, value in product.attributes.items() if fresh_full and self.full_steps.get(product.identifier, -1) >= self.fact_floor(product.identifier, '', name)}
-            self.engine.upsert_candidate(product.identifier, base_attributes, replace=fresh_full and len(base_attributes) == len(product.attributes), **kwargs)
+            if fresh_full and product.title:base_attributes['@title']=product.title
+            self.engine.upsert_candidate(product.identifier, base_attributes, replace=fresh_full and all(name in base_attributes for name in product.attributes), **kwargs)
             variants = self.plan.get('variant_bindings')
             seen_skus = set()
             array_step = -1
@@ -4519,6 +4767,8 @@ class LivePlan:
             self.read_repetitions.clear()
         if kind == 'message':
             self.observe_revision_answer(str(step), name, args, observation)
+            scope=self.delivered_reply_scope(str(step))
+            if scope is not None:self.sources[str(step)]['reply_scope']=scope
             if identifier and _reply_polarity(observation) is False:
                 self.approval_refusals[str(identifier)] = self.procedure_attempt_snapshots.get(str(identifier))
         else:

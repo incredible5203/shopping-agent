@@ -1,8 +1,8 @@
 # Single precision: independent verification state machine
 
-Current source identity: **`single_precision.verification_fsm.v5`**. The latest changes and checks are
-recorded in [the single remediation record](../../notes/six-candidate-r2-remediation/single.md)
-and [the six-candidate delivery record](../../notes/six-candidate-r2-remediation.md).
+Current source identity: **`single_precision.verification_fsm.v6`**. The latest changes and checks are
+recorded in [the single remediation record](../../notes/six-candidate-r3-remediation/single.md)
+and [the six-candidate delivery record](../../notes/six-candidate-r3-remediation.md).
 The checkpoint descriptions and test totals below document earlier revisions;
 they do not supersede that current record.
 

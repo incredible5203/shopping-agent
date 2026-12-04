@@ -143,7 +143,7 @@ Git paths and an original-manifest witness. The builder verifies these before
 any output changes; replacing expected snapshot hashes cannot bless edits.
 Never rebuild or alter the snapshot or frozen mixed_adaptive.v1. The repaired
 active mixed source is `implementations/mixed_adaptive/agent.py`, identified as
-`mixed_adaptive.orchestrator.v5`. It retains its own broad orchestration design;
+`mixed_adaptive.orchestrator.v6`. It retains its own broad orchestration design;
 do not copy substantial specialist engines or prompts into it. Legacy
 common modules `profile_support.py`, `strategy_engine.py`, `clarification.py`,
 `decision_support.py` and `mining_runtime.py` remain regression inputs for the
@@ -259,7 +259,7 @@ with family records and new evidence in `notes/six-candidate-r2-remediation/`.
 Prepared feedback explaining rejected or qualified Wesley proposals belongs in
 `notes/wesley-six-candidate-r2-feedback.md`; do not rewrite his original reviews.
 
-Current primary source revisions are v5 and independent alternate revisions v3.
+That repair used primary source revisions v5 and independent alternate revisions v3.
 Keep all six requested filenames, original frozen base identities and separate
 algorithms. Interpret shopper clauses in their actual source/question scope;
 neutral wording and represented requirements must not create spurious conditions,
@@ -284,3 +284,36 @@ The shared primary loader must honor that mode rather than silently reading a
 previous generated artifact. After committed-input builds, run the entire suite
 with `ORO_PARITY_ARTIFACTS=1`. Keep failed intermediate build inventories and
 reports separately; the final complete rebuilt-artifact run is authoritative.
+
+## Third six-candidate repair
+
+The settled scope is in `notes/wesley-six-candidate-r3-assessment.md`, refined by
+`notes/wesley-six-candidate-r3-reply-assessment.md`. Record implementation and
+new validation in `notes/six-candidate-r3-remediation.md` and its evidence
+directory. Current primaries are v6 and independent alternatives v4; retain the
+six requested filenames and each separate algorithm.
+
+Resolve the complete source monetary operator, not a strict substring of an
+inclusive expression. Account for question-bound responses, actual committed
+changes, factual explanations and independent conditions separately. An aligned
+span proves provenance, not its semantic label. An empty or dishonest model
+label and later generic assent cannot erase an independent condition. A short
+fact referent must be unambiguous in the actual question and retain polarity;
+it must not create a product ontology or permanent alias registry. Bind consent
+to the actual proposal, payable, unit, quantity and phase, preserving optional
+no-preference separately from mandatory permission.
+
+Keep definite no-order recovery distinct from effect-unknown errors. Bound
+unusable-quote acquisition per basket; retained measurements do not create a
+current quote or price lock. Evaluate justified frontier alternatives without
+relaxing possible-dominator, unknown-unit, stock, approval or finishing gates.
+
+Test the full public TF6 request at its recorded 459-PHP boundary for all six
+candidates, preserving ordered fallback and stockout recovery. Document any new
+synthetic catalog as such rather than calling it the historical trajectory.
+Keep fixture identities and scripted product facts outside miner sources.
+Published review probes are development evidence. Do not inspect a future
+reviewer-held-out corpus until all repaired source bytes are frozen. Preserve
+every old review, note, probe, saved output, frozen base and control; new repair
+records supplement that history. Source-focused gates must precede committed
+builds, and a new whole generated-artifact suite must substantiate delivery.
