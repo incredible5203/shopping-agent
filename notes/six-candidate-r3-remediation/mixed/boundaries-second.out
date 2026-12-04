@@ -1,0 +1,20 @@
+FF............................                                           [100%]
+=================================== FAILURES ===================================
+_ test_x0_revision_retains_exact_old_budget_and_keeps_a_separate_condition[Nope, keep it at 100.-True] _
+tests/test_mixed_r3_remediation.py:287: in test_x0_revision_retains_exact_old_budget_and_keeps_a_separate_condition
+    assert bool(world.bought)==completed, (world.calls,json.loads(next(row['messages'][-1]['content'] for row in reversed(world.requests) if not row.get('tools'))).get('unresolved'))
+E   AssertionError: ([{'name': 'FindItems', 'args': {'query': ''}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args'... for 30 credits?'}}, ...], {'requirements': {}, 'request_rules': {}, 'store_changes': {}, 'reply_conditions': {}, ...})
+E   assert False == True
+E    +  where False = bool([])
+E    +    where [] = <test_mixed_r3_remediation.test_x0_revision_retains_exact_old_budget_and_keeps_a_separate_condition.<locals>.World object at 0x724dbeefe840>.bought
+_ test_x0_revision_retains_exact_old_budget_and_keeps_a_separate_condition[Nope, keep it at 100 credits.-True] _
+tests/test_mixed_r3_remediation.py:287: in test_x0_revision_retains_exact_old_budget_and_keeps_a_separate_condition
+    assert bool(world.bought)==completed, (world.calls,json.loads(next(row['messages'][-1]['content'] for row in reversed(world.requests) if not row.get('tools'))).get('unresolved'))
+E   AssertionError: ([{'name': 'FindItems', 'args': {'query': ''}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args'... for 30 credits?'}}, ...], {'requirements': {}, 'request_rules': {}, 'store_changes': {}, 'reply_conditions': {}, ...})
+E   assert False == True
+E    +  where False = bool([])
+E    +    where [] = <test_mixed_r3_remediation.test_x0_revision_retains_exact_old_budget_and_keeps_a_separate_condition.<locals>.World object at 0x724dbee92b40>.bought
+=========================== short test summary info ============================
+FAILED tests/test_mixed_r3_remediation.py::test_x0_revision_retains_exact_old_budget_and_keeps_a_separate_condition[Nope, keep it at 100.-True]
+FAILED tests/test_mixed_r3_remediation.py::test_x0_revision_retains_exact_old_budget_and_keeps_a_separate_condition[Nope, keep it at 100 credits.-True]
+2 failed, 28 passed, 124 deselected in 4.50s

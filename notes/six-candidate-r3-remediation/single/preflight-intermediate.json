@@ -1,0 +1,72 @@
+{
+  "agent.py": {
+    "sha256": "c698d3f66415d195ae880acbe5ea1527d9ba7c18b2a61eb047bdd1071cdd404a",
+    "bytes": 254357,
+    "preflight": {
+      "bytes": 254357,
+      "sha256": "c698d3f66415d195ae880acbe5ea1527d9ba7c18b2a61eb047bdd1071cdd404a",
+      "safety_limit_bytes": 900000,
+      "headroom_bytes": 645643,
+      "utf8": true,
+      "syntax": true,
+      "single_entry_point": true,
+      "local_static_checks": true,
+      "server_acceptance_guaranteed": false
+    },
+    "model": {
+      "provider": "openrouter",
+      "roles": {
+        "LIGHT": "anthropic/claude-haiku-5.5",
+        "SPECIALIST": "anthropic/claude-sonnet-5",
+        "FALLBACK": "openai/gpt-6-luna"
+      },
+      "reasoning_controls": {
+        "anthropic/claude-haiku-5.5": {
+          "enabled": false
+        },
+        "anthropic/claude-sonnet-5": {
+          "enabled": false
+        },
+        "openai/gpt-6-luna": {
+          "effort": "none"
+        }
+      },
+      "model_override": "approved_roles_only"
+    }
+  },
+  "alternate.py": {
+    "sha256": "7d38d78d3d0aae7297435d2d7e2a05df32f0bc602b71804ae79b31297fdbade3",
+    "bytes": 175286,
+    "preflight": {
+      "bytes": 175286,
+      "sha256": "7d38d78d3d0aae7297435d2d7e2a05df32f0bc602b71804ae79b31297fdbade3",
+      "safety_limit_bytes": 900000,
+      "headroom_bytes": 724714,
+      "utf8": true,
+      "syntax": true,
+      "single_entry_point": true,
+      "local_static_checks": true,
+      "server_acceptance_guaranteed": false
+    },
+    "model": {
+      "provider": "openrouter",
+      "roles": {
+        "LIGHT": "anthropic/claude-haiku-5.5",
+        "SPECIALIST": "anthropic/claude-sonnet-5",
+        "FALLBACK": "openai/gpt-6-luna"
+      },
+      "reasoning_controls": {
+        "anthropic/claude-haiku-5.5": {
+          "enabled": false
+        },
+        "anthropic/claude-sonnet-5": {
+          "enabled": false
+        },
+        "openai/gpt-6-luna": {
+          "effort": "none"
+        }
+      },
+      "model_override": "approved_roles_only"
+    }
+  }
+}

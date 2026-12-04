@@ -1,0 +1,76 @@
+...............FF.FF.FF.FF.FF.FF                                         [100%]
+=================================== FAILURES ===================================
+_ test_full_recorded_request_with_exact_boundary_and_ordered_recovery[normal-agent.py-multi_optimizer] _
+tests/test_r3_recorded_tf6.py:32: in test_full_recorded_request_with_exact_boundary_and_ordered_recovery
+    adapter = importlib.import_module(TEST_MODULES[family]).run_recorded_tf6
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'test_multi_r3_remediation' has no attribute 'run_recorded_tf6'
+_ test_full_recorded_request_with_exact_boundary_and_ordered_recovery[normal-agent.py-mixed_adaptive] _
+tests/test_r3_recorded_tf6.py:32: in test_full_recorded_request_with_exact_boundary_and_ordered_recovery
+    adapter = importlib.import_module(TEST_MODULES[family]).run_recorded_tf6
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'test_mixed_r3_remediation' has no attribute 'run_recorded_tf6'
+_ test_full_recorded_request_with_exact_boundary_and_ordered_recovery[normal-alternate.py-multi_optimizer] _
+tests/test_r3_recorded_tf6.py:32: in test_full_recorded_request_with_exact_boundary_and_ordered_recovery
+    adapter = importlib.import_module(TEST_MODULES[family]).run_recorded_tf6
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'test_multi_r3_remediation' has no attribute 'run_recorded_tf6'
+_ test_full_recorded_request_with_exact_boundary_and_ordered_recovery[normal-alternate.py-mixed_adaptive] _
+tests/test_r3_recorded_tf6.py:32: in test_full_recorded_request_with_exact_boundary_and_ordered_recovery
+    adapter = importlib.import_module(TEST_MODULES[family]).run_recorded_tf6
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'test_mixed_r3_remediation' has no attribute 'run_recorded_tf6'
+_ test_full_recorded_request_with_exact_boundary_and_ordered_recovery[stockout-agent.py-multi_optimizer] _
+tests/test_r3_recorded_tf6.py:32: in test_full_recorded_request_with_exact_boundary_and_ordered_recovery
+    adapter = importlib.import_module(TEST_MODULES[family]).run_recorded_tf6
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'test_multi_r3_remediation' has no attribute 'run_recorded_tf6'
+_ test_full_recorded_request_with_exact_boundary_and_ordered_recovery[stockout-agent.py-mixed_adaptive] _
+tests/test_r3_recorded_tf6.py:32: in test_full_recorded_request_with_exact_boundary_and_ordered_recovery
+    adapter = importlib.import_module(TEST_MODULES[family]).run_recorded_tf6
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'test_mixed_r3_remediation' has no attribute 'run_recorded_tf6'
+_ test_full_recorded_request_with_exact_boundary_and_ordered_recovery[stockout-alternate.py-multi_optimizer] _
+tests/test_r3_recorded_tf6.py:32: in test_full_recorded_request_with_exact_boundary_and_ordered_recovery
+    adapter = importlib.import_module(TEST_MODULES[family]).run_recorded_tf6
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'test_multi_r3_remediation' has no attribute 'run_recorded_tf6'
+_ test_full_recorded_request_with_exact_boundary_and_ordered_recovery[stockout-alternate.py-mixed_adaptive] _
+tests/test_r3_recorded_tf6.py:32: in test_full_recorded_request_with_exact_boundary_and_ordered_recovery
+    adapter = importlib.import_module(TEST_MODULES[family]).run_recorded_tf6
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'test_mixed_r3_remediation' has no attribute 'run_recorded_tf6'
+_ test_full_recorded_request_with_exact_boundary_and_ordered_recovery[different_model-agent.py-multi_optimizer] _
+tests/test_r3_recorded_tf6.py:32: in test_full_recorded_request_with_exact_boundary_and_ordered_recovery
+    adapter = importlib.import_module(TEST_MODULES[family]).run_recorded_tf6
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'test_multi_r3_remediation' has no attribute 'run_recorded_tf6'
+_ test_full_recorded_request_with_exact_boundary_and_ordered_recovery[different_model-agent.py-mixed_adaptive] _
+tests/test_r3_recorded_tf6.py:32: in test_full_recorded_request_with_exact_boundary_and_ordered_recovery
+    adapter = importlib.import_module(TEST_MODULES[family]).run_recorded_tf6
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'test_mixed_r3_remediation' has no attribute 'run_recorded_tf6'
+_ test_full_recorded_request_with_exact_boundary_and_ordered_recovery[different_model-alternate.py-multi_optimizer] _
+tests/test_r3_recorded_tf6.py:32: in test_full_recorded_request_with_exact_boundary_and_ordered_recovery
+    adapter = importlib.import_module(TEST_MODULES[family]).run_recorded_tf6
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'test_multi_r3_remediation' has no attribute 'run_recorded_tf6'
+_ test_full_recorded_request_with_exact_boundary_and_ordered_recovery[different_model-alternate.py-mixed_adaptive] _
+tests/test_r3_recorded_tf6.py:32: in test_full_recorded_request_with_exact_boundary_and_ordered_recovery
+    adapter = importlib.import_module(TEST_MODULES[family]).run_recorded_tf6
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'test_mixed_r3_remediation' has no attribute 'run_recorded_tf6'
+=========================== short test summary info ============================
+FAILED tests/test_r3_recorded_tf6.py::test_full_recorded_request_with_exact_boundary_and_ordered_recovery[normal-agent.py-multi_optimizer]
+FAILED tests/test_r3_recorded_tf6.py::test_full_recorded_request_with_exact_boundary_and_ordered_recovery[normal-agent.py-mixed_adaptive]
+FAILED tests/test_r3_recorded_tf6.py::test_full_recorded_request_with_exact_boundary_and_ordered_recovery[normal-alternate.py-multi_optimizer]
+FAILED tests/test_r3_recorded_tf6.py::test_full_recorded_request_with_exact_boundary_and_ordered_recovery[normal-alternate.py-mixed_adaptive]
+FAILED tests/test_r3_recorded_tf6.py::test_full_recorded_request_with_exact_boundary_and_ordered_recovery[stockout-agent.py-multi_optimizer]
+FAILED tests/test_r3_recorded_tf6.py::test_full_recorded_request_with_exact_boundary_and_ordered_recovery[stockout-agent.py-mixed_adaptive]
+FAILED tests/test_r3_recorded_tf6.py::test_full_recorded_request_with_exact_boundary_and_ordered_recovery[stockout-alternate.py-multi_optimizer]
+FAILED tests/test_r3_recorded_tf6.py::test_full_recorded_request_with_exact_boundary_and_ordered_recovery[stockout-alternate.py-mixed_adaptive]
+FAILED tests/test_r3_recorded_tf6.py::test_full_recorded_request_with_exact_boundary_and_ordered_recovery[different_model-agent.py-multi_optimizer]
+FAILED tests/test_r3_recorded_tf6.py::test_full_recorded_request_with_exact_boundary_and_ordered_recovery[different_model-agent.py-mixed_adaptive]
+FAILED tests/test_r3_recorded_tf6.py::test_full_recorded_request_with_exact_boundary_and_ordered_recovery[different_model-alternate.py-multi_optimizer]
+FAILED tests/test_r3_recorded_tf6.py::test_full_recorded_request_with_exact_boundary_and_ordered_recovery[different_model-alternate.py-mixed_adaptive]
+12 failed, 20 passed, 342 deselected in 2.88s

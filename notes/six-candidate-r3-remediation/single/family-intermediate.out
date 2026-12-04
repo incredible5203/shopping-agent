@@ -1,0 +1,30 @@
+........................................................................ [  7%]
+........................................................................ [ 14%]
+........................................................................ [ 21%]
+.............F....F..................................................... [ 28%]
+........................................................................ [ 35%]
+........................................................................ [ 42%]
+........................................................................ [ 49%]
+........................................................................ [ 56%]
+........................................................................ [ 63%]
+........................................................................ [ 71%]
+........................................................................ [ 78%]
+........................................................................ [ 85%]
+........................................................................ [ 92%]
+........................................................................ [ 99%]
+......                                                                   [100%]
+=================================== FAILURES ===================================
+_ test_natural_approval_consumes_one_exact_consent[primary-Yes, go ahead and place it.] _
+tests/test_single_r2_remediation.py:16: in test_natural_approval_consumes_one_exact_consent
+    assert chosen(world)["id"] == "a"
+           ^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+_ test_natural_approval_consumes_one_exact_consent[alternate-Yes, go ahead and place it.] _
+tests/test_single_r2_remediation.py:16: in test_natural_approval_consumes_one_exact_consent
+    assert chosen(world)["id"] == "a"
+           ^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+=========================== short test summary info ============================
+FAILED tests/test_single_r2_remediation.py::test_natural_approval_consumes_one_exact_consent[primary-Yes, go ahead and place it.]
+FAILED tests/test_single_r2_remediation.py::test_natural_approval_consumes_one_exact_consent[alternate-Yes, go ahead and place it.]
+2 failed, 1012 passed, 317 deselected in 61.87s (0:01:01)

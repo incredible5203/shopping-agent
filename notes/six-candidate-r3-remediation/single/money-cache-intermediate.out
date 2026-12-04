@@ -1,0 +1,18 @@
+........................................................................ [ 46%]
+........................................................................ [ 92%]
+.........F.F                                                             [100%]
+=================================== FAILURES ===================================
+_ test_meaning_witness_reuse_preserves_fresh_reads_and_new_raw_context[primary-True] _
+tests/test_single_r3_remediation.py:83: in test_meaning_witness_reuse_preserves_fresh_reads_and_new_raw_context
+    assert any(e.get('event')=='semantic_reused' or e.get('kind')=='semantic_reused' for e in events) is (not change_raw)
+E   assert True is not True
+E    +  where True = any(<generator object test_meaning_witness_reuse_preserves_fresh_reads_and_new_raw_context.<locals>.<genexpr> at 0x7fd7e6e73100>)
+_ test_meaning_witness_reuse_preserves_fresh_reads_and_new_raw_context[alternate-True] _
+tests/test_single_r3_remediation.py:83: in test_meaning_witness_reuse_preserves_fresh_reads_and_new_raw_context
+    assert any(e.get('event')=='semantic_reused' or e.get('kind')=='semantic_reused' for e in events) is (not change_raw)
+E   assert True is not True
+E    +  where True = any(<generator object test_meaning_witness_reuse_preserves_fresh_reads_and_new_raw_context.<locals>.<genexpr> at 0x7fd7e80fa9b0>)
+=========================== short test summary info ============================
+FAILED tests/test_single_r3_remediation.py::test_meaning_witness_reuse_preserves_fresh_reads_and_new_raw_context[primary-True]
+FAILED tests/test_single_r3_remediation.py::test_meaning_witness_reuse_preserves_fresh_reads_and_new_raw_context[alternate-True]
+2 failed, 154 passed, 168 deselected in 8.84s

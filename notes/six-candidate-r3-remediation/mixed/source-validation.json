@@ -1,0 +1,83 @@
+{
+  "sources": [
+    {
+      "path": "implementations/mixed_adaptive/agent.py",
+      "preflight": {
+        "bytes": 420825,
+        "sha256": "170dc4a55bab29683538a08abc0fdf24aa4c209c0076e959289cdceb3823376b",
+        "safety_limit_bytes": 900000,
+        "headroom_bytes": 479175,
+        "utf8": true,
+        "syntax": true,
+        "single_entry_point": true,
+        "local_static_checks": true,
+        "server_acceptance_guaranteed": false
+      },
+      "models": {
+        "provider": "openrouter",
+        "roles": {
+          "LIGHT": "anthropic/claude-haiku-5.5",
+          "SPECIALIST": "anthropic/claude-sonnet-5",
+          "FALLBACK": "openai/gpt-6-luna"
+        },
+        "reasoning_controls": {
+          "anthropic/claude-haiku-5.5": {
+            "enabled": false
+          },
+          "anthropic/claude-sonnet-5": {
+            "enabled": false
+          },
+          "openai/gpt-6-luna": {
+            "effort": "none"
+          }
+        },
+        "model_override": "approved_roles_only"
+      },
+      "model_policy_ast_unchanged": true,
+      "comparison_commit": "d017022438be9dd40bcf8b6ae7ce965fa1774b50"
+    },
+    {
+      "path": "implementations/mixed_adaptive/alternate.py",
+      "preflight": {
+        "bytes": 140179,
+        "sha256": "ef8634108f95a9d77d5d1a526b47b759545a06d817ebf7061275ba122b2bbcde",
+        "safety_limit_bytes": 900000,
+        "headroom_bytes": 759821,
+        "utf8": true,
+        "syntax": true,
+        "single_entry_point": true,
+        "local_static_checks": true,
+        "server_acceptance_guaranteed": false
+      },
+      "models": {
+        "provider": "openrouter",
+        "roles": {
+          "LIGHT": "anthropic/claude-haiku-5.5",
+          "SPECIALIST": "anthropic/claude-sonnet-5",
+          "FALLBACK": "openai/gpt-6-luna"
+        },
+        "reasoning_controls": {
+          "anthropic/claude-haiku-5.5": {
+            "enabled": false
+          },
+          "anthropic/claude-sonnet-5": {
+            "enabled": false
+          },
+          "openai/gpt-6-luna": {
+            "effort": "none"
+          }
+        },
+        "model_override": "approved_roles_only"
+      },
+      "model_policy_ast_unchanged": true,
+      "comparison_commit": "d017022438be9dd40bcf8b6ae7ce965fa1774b50"
+    }
+  ],
+  "new_test": {
+    "path": "tests/test_mixed_r3_remediation.py",
+    "bytes": 26101,
+    "sha256": "10d38a12242f8cac580415a37a19156419c0dbadbe59e1605766595202ba6c54"
+  },
+  "generated_artifacts_checked": false,
+  "source_only": true
+}

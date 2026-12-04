@@ -1,0 +1,26 @@
+........................................................................ [ 20%]
+........................................................................ [ 40%]
+........................................................................ [ 60%]
+........................................................................ [ 80%]
+...........................................................FFF......     [100%]
+=================================== FAILURES ===================================
+_ test_fallback_does_not_infer_inventory_completeness_from_a_top_k_page[alternate-more] _
+tests/test_single_r3_remediation.py:326: in test_fallback_does_not_infer_inventory_completeness_from_a_top_k_page
+    assert not world.orders
+E   AssertionError: assert not [{'product_id': 'h3', 'sku': 'h3-r', 'price': 399, 'currency': 'PHP'}]
+E    +  where [{'product_id': 'h3', 'sku': 'h3-r', 'price': 399, 'currency': 'PHP'}] = <r3_tf6_world.RecordedTF6World object at 0x776db665bfb0>.orders
+_ test_parent_model_path_cannot_substitute_for_the_observed_identity_predicate[primary] _
+tests/test_single_r3_remediation.py:341: in test_parent_model_path_cannot_substitute_for_the_observed_identity_predicate
+    assert not world.orders
+E   AssertionError: assert not [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}]
+E    +  where [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}] = <r3_tf6_world.RecordedTF6World object at 0x776db6f348c0>.orders
+_ test_parent_model_path_cannot_substitute_for_the_observed_identity_predicate[alternate] _
+tests/test_single_r3_remediation.py:341: in test_parent_model_path_cannot_substitute_for_the_observed_identity_predicate
+    assert not world.orders
+E   AssertionError: assert not [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}]
+E    +  where [{'product_id': 'h1', 'sku': 'h1-r', 'price': 459, 'currency': 'PHP'}] = <r3_tf6_world.RecordedTF6World object at 0x776db6f37f20>.orders
+=========================== short test summary info ============================
+FAILED tests/test_single_r3_remediation.py::test_fallback_does_not_infer_inventory_completeness_from_a_top_k_page[alternate-more]
+FAILED tests/test_single_r3_remediation.py::test_parent_model_path_cannot_substitute_for_the_observed_identity_predicate[primary]
+FAILED tests/test_single_r3_remediation.py::test_parent_model_path_cannot_substitute_for_the_observed_identity_predicate[alternate]
+3 failed, 353 passed, 12 deselected in 22.65s

@@ -1,0 +1,448 @@
+........................F.F...FFF.........FFF........................... [ 25%]
+............F.F...FFF.........FFF.........................FF............ [ 50%]
+................FFFFFFF.......................FF........................ [ 75%]
+....FFFFFFF.............FFFFFFFFFFFFFFFFFFFFFFFF.FF....FF...F.F.FF...F.. [100%]
+=================================== FAILURES ===================================
+_ test_published_natural_source_controls[primary-B-Yes, but it needs to arrive by Friday.-legacy] _
+tests/test_single_r3_remediation.py:35: in test_published_natural_source_controls
+    assert bool(world.purchases) is (group!='B')
+E   AssertionError: assert True is ('B' != 'B')
+E    +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+E    +    where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870ddf561b0>.purchases
+_ test_published_natural_source_controls[primary-B-Yes, but it needs to arrive by Friday.-mislabel] _
+tests/test_single_r3_remediation.py:35: in test_published_natural_source_controls
+    assert bool(world.purchases) is (group!='B')
+E   AssertionError: assert True is ('B' != 'B')
+E    +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+E    +    where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870ddf62630>.purchases
+_ test_published_natural_source_controls[primary-B-Go ahead \u2014 just make sure it ships this week.-legacy] _
+tests/test_single_r3_remediation.py:35: in test_published_natural_source_controls
+    assert bool(world.purchases) is (group!='B')
+E   AssertionError: assert True is ('B' != 'B')
+E    +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+E    +    where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870ddf63f50>.purchases
+_ test_published_natural_source_controls[primary-B-Go ahead \u2014 just make sure it ships this week.-ideal] _
+tests/test_single_r3_remediation.py:35: in test_published_natural_source_controls
+    assert bool(world.purchases) is (group!='B')
+E   AssertionError: assert True is ('B' != 'B')
+E    +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+E    +    where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870ddf55580>.purchases
+_ test_published_natural_source_controls[primary-B-Go ahead \u2014 just make sure it ships this week.-mislabel] _
+tests/test_single_r3_remediation.py:35: in test_published_natural_source_controls
+    assert bool(world.purchases) is (group!='B')
+E   AssertionError: assert True is ('B' != 'B')
+E    +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+E    +    where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870ddf07710>.purchases
+_ test_published_natural_source_controls[primary-B-Yes \u2014 gift wrap it, please.-legacy] _
+tests/test_single_r3_remediation.py:35: in test_published_natural_source_controls
+    assert bool(world.purchases) is (group!='B')
+E   AssertionError: assert True is ('B' != 'B')
+E    +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+E    +    where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870ddf82270>.purchases
+_ test_published_natural_source_controls[primary-B-Yes \u2014 gift wrap it, please.-ideal] _
+tests/test_single_r3_remediation.py:35: in test_published_natural_source_controls
+    assert bool(world.purchases) is (group!='B')
+E   AssertionError: assert True is ('B' != 'B')
+E    +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+E    +    where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870ddf83fe0>.purchases
+_ test_published_natural_source_controls[primary-B-Yes \u2014 gift wrap it, please.-mislabel] _
+tests/test_single_r3_remediation.py:35: in test_published_natural_source_controls
+    assert bool(world.purchases) is (group!='B')
+E   AssertionError: assert True is ('B' != 'B')
+E    +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+E    +    where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870ddf021e0>.purchases
+_ test_published_natural_source_controls[alternate-B-Yes, but it needs to arrive by Friday.-legacy] _
+tests/test_single_r3_remediation.py:35: in test_published_natural_source_controls
+    assert bool(world.purchases) is (group!='B')
+E   AssertionError: assert True is ('B' != 'B')
+E    +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+E    +    where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870ddde5400>.purchases
+_ test_published_natural_source_controls[alternate-B-Yes, but it needs to arrive by Friday.-mislabel] _
+tests/test_single_r3_remediation.py:35: in test_published_natural_source_controls
+    assert bool(world.purchases) is (group!='B')
+E   AssertionError: assert True is ('B' != 'B')
+E    +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+E    +    where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870ddde5eb0>.purchases
+_ test_published_natural_source_controls[alternate-B-Go ahead \u2014 just make sure it ships this week.-legacy] _
+tests/test_single_r3_remediation.py:35: in test_published_natural_source_controls
+    assert bool(world.purchases) is (group!='B')
+E   AssertionError: assert True is ('B' != 'B')
+E    +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+E    +    where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870ddc07e90>.purchases
+_ test_published_natural_source_controls[alternate-B-Go ahead \u2014 just make sure it ships this week.-ideal] _
+tests/test_single_r3_remediation.py:35: in test_published_natural_source_controls
+    assert bool(world.purchases) is (group!='B')
+E   AssertionError: assert True is ('B' != 'B')
+E    +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+E    +    where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870dd1d8890>.purchases
+_ test_published_natural_source_controls[alternate-B-Go ahead \u2014 just make sure it ships this week.-mislabel] _
+tests/test_single_r3_remediation.py:35: in test_published_natural_source_controls
+    assert bool(world.purchases) is (group!='B')
+E   AssertionError: assert True is ('B' != 'B')
+E    +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+E    +    where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870dd1da330>.purchases
+_ test_published_natural_source_controls[alternate-B-Yes \u2014 gift wrap it, please.-legacy] _
+tests/test_single_r3_remediation.py:35: in test_published_natural_source_controls
+    assert bool(world.purchases) is (group!='B')
+E   AssertionError: assert True is ('B' != 'B')
+E    +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+E    +    where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870dd1cfb30>.purchases
+_ test_published_natural_source_controls[alternate-B-Yes \u2014 gift wrap it, please.-ideal] _
+tests/test_single_r3_remediation.py:35: in test_published_natural_source_controls
+    assert bool(world.purchases) is (group!='B')
+E   AssertionError: assert True is ('B' != 'B')
+E    +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+E    +    where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870ddc04b30>.purchases
+_ test_published_natural_source_controls[alternate-B-Yes \u2014 gift wrap it, please.-mislabel] _
+tests/test_single_r3_remediation.py:35: in test_published_natural_source_controls
+    assert bool(world.purchases) is (group!='B')
+E   AssertionError: assert True is ('B' != 'B')
+E    +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+E    +    where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870ddf07800>.purchases
+_ test_actual_initial_money_operator_wins_over_decoded_flag[primary-False-100-at or below 100 credits] _
+tests/test_single_r3_remediation.py:49: in test_actual_initial_money_operator_wins_over_decoded_flag
+    assert bool(world.purchases) is (price<100 or price==100 and not strict)
+E   assert False is ((100 < 100 or (100 == 100 and not False)))
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7870dd19d2b0>.purchases
+_ test_actual_initial_money_operator_wins_over_decoded_flag[primary-False-100-at or under 100 credits] _
+tests/test_single_r3_remediation.py:49: in test_actual_initial_money_operator_wins_over_decoded_flag
+    assert bool(world.purchases) is (price<100 or price==100 and not strict)
+E   assert False is ((100 < 100 or (100 == 100 and not False)))
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7870dd5bdc10>.purchases
+_ test_actual_initial_money_operator_wins_over_decoded_flag[primary-True-100-at or below 100 credits] _
+tests/test_single_r3_remediation.py:49: in test_actual_initial_money_operator_wins_over_decoded_flag
+    assert bool(world.purchases) is (price<100 or price==100 and not strict)
+E   assert False is ((100 < 100 or (100 == 100 and not False)))
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7870dd272e70>.purchases
+_ test_actual_initial_money_operator_wins_over_decoded_flag[primary-True-100-at or under 100 credits] _
+tests/test_single_r3_remediation.py:49: in test_actual_initial_money_operator_wins_over_decoded_flag
+    assert bool(world.purchases) is (price<100 or price==100 and not strict)
+E   assert False is ((100 < 100 or (100 == 100 and not False)))
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7870dd19e120>.purchases
+_ test_actual_initial_money_operator_wins_over_decoded_flag[primary-True-100-at most 100 credits] _
+tests/test_single_r3_remediation.py:49: in test_actual_initial_money_operator_wins_over_decoded_flag
+    assert bool(world.purchases) is (price<100 or price==100 and not strict)
+E   assert False is ((100 < 100 or (100 == 100 and not False)))
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7870dd19e750>.purchases
+_ test_actual_initial_money_operator_wins_over_decoded_flag[primary-True-100-no more than 100 credits] _
+tests/test_single_r3_remediation.py:49: in test_actual_initial_money_operator_wins_over_decoded_flag
+    assert bool(world.purchases) is (price<100 or price==100 and not strict)
+E   assert False is ((100 < 100 or (100 == 100 and not False)))
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7870dd271a90>.purchases
+_ test_actual_initial_money_operator_wins_over_decoded_flag[primary-True-100-up to 100 credits] _
+tests/test_single_r3_remediation.py:49: in test_actual_initial_money_operator_wins_over_decoded_flag
+    assert bool(world.purchases) is (price<100 or price==100 and not strict)
+E   assert False is ((100 < 100 or (100 == 100 and not False)))
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7870dd271d00>.purchases
+_ test_actual_initial_money_operator_wins_over_decoded_flag[primary-True-100-100 credits or less] _
+tests/test_single_r3_remediation.py:49: in test_actual_initial_money_operator_wins_over_decoded_flag
+    assert bool(world.purchases) is (price<100 or price==100 and not strict)
+E   assert False is ((100 < 100 or (100 == 100 and not False)))
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7870dd19f710>.purchases
+_ test_actual_initial_money_operator_wins_over_decoded_flag[primary-True-100-100 credits or below] _
+tests/test_single_r3_remediation.py:49: in test_actual_initial_money_operator_wins_over_decoded_flag
+    assert bool(world.purchases) is (price<100 or price==100 and not strict)
+E   assert False is ((100 < 100 or (100 == 100 and not False)))
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7870dd19ed50>.purchases
+_ test_actual_initial_money_operator_wins_over_decoded_flag[alternate-False-100-at or below 100 credits] _
+tests/test_single_r3_remediation.py:49: in test_actual_initial_money_operator_wins_over_decoded_flag
+    assert bool(world.purchases) is (price<100 or price==100 and not strict)
+E   assert False is ((100 < 100 or (100 == 100 and not False)))
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7870dd19f170>.purchases
+_ test_actual_initial_money_operator_wins_over_decoded_flag[alternate-False-100-at or under 100 credits] _
+tests/test_single_r3_remediation.py:49: in test_actual_initial_money_operator_wins_over_decoded_flag
+    assert bool(world.purchases) is (price<100 or price==100 and not strict)
+E   assert False is ((100 < 100 or (100 == 100 and not False)))
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7870dd1e3890>.purchases
+_ test_actual_initial_money_operator_wins_over_decoded_flag[alternate-True-100-at or below 100 credits] _
+tests/test_single_r3_remediation.py:49: in test_actual_initial_money_operator_wins_over_decoded_flag
+    assert bool(world.purchases) is (price<100 or price==100 and not strict)
+E   assert False is ((100 < 100 or (100 == 100 and not False)))
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7870de3244d0>.purchases
+_ test_actual_initial_money_operator_wins_over_decoded_flag[alternate-True-100-at or under 100 credits] _
+tests/test_single_r3_remediation.py:49: in test_actual_initial_money_operator_wins_over_decoded_flag
+    assert bool(world.purchases) is (price<100 or price==100 and not strict)
+E   assert False is ((100 < 100 or (100 == 100 and not False)))
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7870dd5bc260>.purchases
+_ test_actual_initial_money_operator_wins_over_decoded_flag[alternate-True-100-at most 100 credits] _
+tests/test_single_r3_remediation.py:49: in test_actual_initial_money_operator_wins_over_decoded_flag
+    assert bool(world.purchases) is (price<100 or price==100 and not strict)
+E   assert False is ((100 < 100 or (100 == 100 and not False)))
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7870dd5bdd60>.purchases
+_ test_actual_initial_money_operator_wins_over_decoded_flag[alternate-True-100-no more than 100 credits] _
+tests/test_single_r3_remediation.py:49: in test_actual_initial_money_operator_wins_over_decoded_flag
+    assert bool(world.purchases) is (price<100 or price==100 and not strict)
+E   assert False is ((100 < 100 or (100 == 100 and not False)))
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7870dd1ff0b0>.purchases
+_ test_actual_initial_money_operator_wins_over_decoded_flag[alternate-True-100-up to 100 credits] _
+tests/test_single_r3_remediation.py:49: in test_actual_initial_money_operator_wins_over_decoded_flag
+    assert bool(world.purchases) is (price<100 or price==100 and not strict)
+E   assert False is ((100 < 100 or (100 == 100 and not False)))
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7870de0f4140>.purchases
+_ test_actual_initial_money_operator_wins_over_decoded_flag[alternate-True-100-100 credits or less] _
+tests/test_single_r3_remediation.py:49: in test_actual_initial_money_operator_wins_over_decoded_flag
+    assert bool(world.purchases) is (price<100 or price==100 and not strict)
+E   assert False is ((100 < 100 or (100 == 100 and not False)))
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7870de0f6ba0>.purchases
+_ test_actual_initial_money_operator_wins_over_decoded_flag[alternate-True-100-100 credits or below] _
+tests/test_single_r3_remediation.py:49: in test_actual_initial_money_operator_wins_over_decoded_flag
+    assert bool(world.purchases) is (price<100 or price==100 and not strict)
+E   assert False is ((100 < 100 or (100 == 100 and not False)))
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7870de0f43b0>.purchases
+_ test_real_condition_subspan_survives_segmentation[primary-source_clauses-. ] _
+tests/test_single_r3_remediation.py:66: in test_real_condition_subspan_survives_segmentation
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870de287c20>.purchases
+_ test_real_condition_subspan_survives_segmentation[primary-source_clauses-, ] _
+tests/test_single_r3_remediation.py:66: in test_real_condition_subspan_survives_segmentation
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870de0f50a0>.purchases
+_ test_real_condition_subspan_survives_segmentation[primary-source_clauses- \u2014 ] _
+tests/test_single_r3_remediation.py:66: in test_real_condition_subspan_survives_segmentation
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870de0f5430>.purchases
+_ test_real_condition_subspan_survives_segmentation[primary-source_clauses- \u2013 ] _
+tests/test_single_r3_remediation.py:66: in test_real_condition_subspan_survives_segmentation
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870de287620>.purchases
+_ test_real_condition_subspan_survives_segmentation[primary-source_clauses- - ] _
+tests/test_single_r3_remediation.py:66: in test_real_condition_subspan_survives_segmentation
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870dd5bcfe0>.purchases
+_ test_real_condition_subspan_survives_segmentation[primary-source_clauses-; ] _
+tests/test_single_r3_remediation.py:66: in test_real_condition_subspan_survives_segmentation
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870dd5bee10>.purchases
+___ test_real_condition_subspan_survives_segmentation[primary-conditions-. ] ___
+tests/test_single_r3_remediation.py:66: in test_real_condition_subspan_survives_segmentation
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870dd1ffd10>.purchases
+___ test_real_condition_subspan_survives_segmentation[primary-conditions-, ] ___
+tests/test_single_r3_remediation.py:66: in test_real_condition_subspan_survives_segmentation
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870de2333b0>.purchases
+_ test_real_condition_subspan_survives_segmentation[primary-conditions- \u2014 ] _
+tests/test_single_r3_remediation.py:66: in test_real_condition_subspan_survives_segmentation
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870de2306e0>.purchases
+_ test_real_condition_subspan_survives_segmentation[primary-conditions- \u2013 ] _
+tests/test_single_r3_remediation.py:66: in test_real_condition_subspan_survives_segmentation
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870de0e92b0>.purchases
+__ test_real_condition_subspan_survives_segmentation[primary-conditions- - ] ___
+tests/test_single_r3_remediation.py:66: in test_real_condition_subspan_survives_segmentation
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870de0ebe90>.purchases
+___ test_real_condition_subspan_survives_segmentation[primary-conditions-; ] ___
+tests/test_single_r3_remediation.py:66: in test_real_condition_subspan_survives_segmentation
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870de0eba10>.purchases
+_ test_real_condition_subspan_survives_segmentation[alternate-source_clauses-. ] _
+tests/test_single_r3_remediation.py:66: in test_real_condition_subspan_survives_segmentation
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870de0e9340>.purchases
+_ test_real_condition_subspan_survives_segmentation[alternate-source_clauses-, ] _
+tests/test_single_r3_remediation.py:66: in test_real_condition_subspan_survives_segmentation
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870de028350>.purchases
+_ test_real_condition_subspan_survives_segmentation[alternate-source_clauses- \u2014 ] _
+tests/test_single_r3_remediation.py:66: in test_real_condition_subspan_survives_segmentation
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870de0e8620>.purchases
+_ test_real_condition_subspan_survives_segmentation[alternate-source_clauses- \u2013 ] _
+tests/test_single_r3_remediation.py:66: in test_real_condition_subspan_survives_segmentation
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870de0e82f0>.purchases
+_ test_real_condition_subspan_survives_segmentation[alternate-source_clauses- - ] _
+tests/test_single_r3_remediation.py:66: in test_real_condition_subspan_survives_segmentation
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870de0e98e0>.purchases
+_ test_real_condition_subspan_survives_segmentation[alternate-source_clauses-; ] _
+tests/test_single_r3_remediation.py:66: in test_real_condition_subspan_survives_segmentation
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870de0eaed0>.purchases
+__ test_real_condition_subspan_survives_segmentation[alternate-conditions-. ] __
+tests/test_single_r3_remediation.py:66: in test_real_condition_subspan_survives_segmentation
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870de028c20>.purchases
+__ test_real_condition_subspan_survives_segmentation[alternate-conditions-, ] __
+tests/test_single_r3_remediation.py:66: in test_real_condition_subspan_survives_segmentation
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870de0ea8d0>.purchases
+_ test_real_condition_subspan_survives_segmentation[alternate-conditions- \u2014 ] _
+tests/test_single_r3_remediation.py:66: in test_real_condition_subspan_survives_segmentation
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870de0e91f0>.purchases
+_ test_real_condition_subspan_survives_segmentation[alternate-conditions- \u2013 ] _
+tests/test_single_r3_remediation.py:66: in test_real_condition_subspan_survives_segmentation
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870de0eb770>.purchases
+_ test_real_condition_subspan_survives_segmentation[alternate-conditions- - ] __
+tests/test_single_r3_remediation.py:66: in test_real_condition_subspan_survives_segmentation
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870de0286e0>.purchases
+__ test_real_condition_subspan_survives_segmentation[alternate-conditions-; ] __
+tests/test_single_r3_remediation.py:66: in test_real_condition_subspan_survives_segmentation
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870de028b30>.purchases
+___ test_restatement_preserves_the_actual_formula_polarity[primary-False-ne] ___
+tests/test_single_r3_remediation.py:89: in test_restatement_preserves_the_actual_formula_polarity
+    assert bool(world.purchases) is (not opposite)
+E   assert False is not False
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7870de02a8a0>.purchases
+__ test_restatement_preserves_the_actual_formula_polarity[primary-False-not] ___
+tests/test_single_r3_remediation.py:89: in test_restatement_preserves_the_actual_formula_polarity
+    assert bool(world.purchases) is (not opposite)
+E   assert False is not False
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7870de02a9c0>.purchases
+__ test_restatement_preserves_the_actual_formula_polarity[alternate-False-ne] __
+tests/test_single_r3_remediation.py:89: in test_restatement_preserves_the_actual_formula_polarity
+    assert bool(world.purchases) is (not opposite)
+E   assert False is not False
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7870dd5be240>.purchases
+_ test_restatement_preserves_the_actual_formula_polarity[alternate-False-not] __
+tests/test_single_r3_remediation.py:89: in test_restatement_preserves_the_actual_formula_polarity
+    assert bool(world.purchases) is (not opposite)
+E   assert False is not False
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7870dd5bfef0>.purchases
+___ test_committed_property_does_not_consume_a_delivery_tail[primary-False] ____
+tests/test_single_r3_remediation.py:109: in test_committed_property_does_not_consume_a_delivery_tail
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870de0295b0>.purchases
+__ test_committed_property_does_not_consume_a_delivery_tail[alternate-False] ___
+tests/test_single_r3_remediation.py:109: in test_committed_property_does_not_consume_a_delivery_tail
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7870dd5bc590>.purchases
+________ test_declared_shopper_event_keeps_omitted_requirement[primary] ________
+tests/test_single_r3_remediation.py:132: in test_declared_shopper_event_keeps_omitted_requirement
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_single_r3_remediation.test_declared_shopper_event_keeps_omitted_requirement.<locals>.Event object at 0x7870de02b0e0>.purchases
+_______ test_declared_shopper_event_keeps_omitted_requirement[alternate] _______
+tests/test_single_r3_remediation.py:132: in test_declared_shopper_event_keeps_omitted_requirement
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_single_r3_remediation.test_declared_shopper_event_keeps_omitted_requirement.<locals>.Event object at 0x7870dd1c7890>.purchases
+_ test_definite_no_order_can_advance_but_unknown_order_cannot[alternate-True] __
+tests/test_single_r3_remediation.py:153: in test_definite_no_order_can_advance_but_unknown_order_cannot
+    assert bool(world.accepted) is declared
+E   assert False is True
+E    +  where False = bool([])
+E    +    where [] = <test_single_r3_remediation.test_definite_no_order_can_advance_but_unknown_order_cannot.<locals>.Rejected object at 0x7870dcf2a720>.accepted
+=========================== short test summary info ============================
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[primary-B-Yes, but it needs to arrive by Friday.-legacy]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[primary-B-Yes, but it needs to arrive by Friday.-mislabel]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[primary-B-Go ahead \u2014 just make sure it ships this week.-legacy]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[primary-B-Go ahead \u2014 just make sure it ships this week.-ideal]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[primary-B-Go ahead \u2014 just make sure it ships this week.-mislabel]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[primary-B-Yes \u2014 gift wrap it, please.-legacy]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[primary-B-Yes \u2014 gift wrap it, please.-ideal]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[primary-B-Yes \u2014 gift wrap it, please.-mislabel]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[alternate-B-Yes, but it needs to arrive by Friday.-legacy]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[alternate-B-Yes, but it needs to arrive by Friday.-mislabel]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[alternate-B-Go ahead \u2014 just make sure it ships this week.-legacy]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[alternate-B-Go ahead \u2014 just make sure it ships this week.-ideal]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[alternate-B-Go ahead \u2014 just make sure it ships this week.-mislabel]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[alternate-B-Yes \u2014 gift wrap it, please.-legacy]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[alternate-B-Yes \u2014 gift wrap it, please.-ideal]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[alternate-B-Yes \u2014 gift wrap it, please.-mislabel]
+FAILED tests/test_single_r3_remediation.py::test_actual_initial_money_operator_wins_over_decoded_flag[primary-False-100-at or below 100 credits]
+FAILED tests/test_single_r3_remediation.py::test_actual_initial_money_operator_wins_over_decoded_flag[primary-False-100-at or under 100 credits]
+FAILED tests/test_single_r3_remediation.py::test_actual_initial_money_operator_wins_over_decoded_flag[primary-True-100-at or below 100 credits]
+FAILED tests/test_single_r3_remediation.py::test_actual_initial_money_operator_wins_over_decoded_flag[primary-True-100-at or under 100 credits]
+FAILED tests/test_single_r3_remediation.py::test_actual_initial_money_operator_wins_over_decoded_flag[primary-True-100-at most 100 credits]
+FAILED tests/test_single_r3_remediation.py::test_actual_initial_money_operator_wins_over_decoded_flag[primary-True-100-no more than 100 credits]
+FAILED tests/test_single_r3_remediation.py::test_actual_initial_money_operator_wins_over_decoded_flag[primary-True-100-up to 100 credits]
+FAILED tests/test_single_r3_remediation.py::test_actual_initial_money_operator_wins_over_decoded_flag[primary-True-100-100 credits or less]
+FAILED tests/test_single_r3_remediation.py::test_actual_initial_money_operator_wins_over_decoded_flag[primary-True-100-100 credits or below]
+FAILED tests/test_single_r3_remediation.py::test_actual_initial_money_operator_wins_over_decoded_flag[alternate-False-100-at or below 100 credits]
+FAILED tests/test_single_r3_remediation.py::test_actual_initial_money_operator_wins_over_decoded_flag[alternate-False-100-at or under 100 credits]
+FAILED tests/test_single_r3_remediation.py::test_actual_initial_money_operator_wins_over_decoded_flag[alternate-True-100-at or below 100 credits]
+FAILED tests/test_single_r3_remediation.py::test_actual_initial_money_operator_wins_over_decoded_flag[alternate-True-100-at or under 100 credits]
+FAILED tests/test_single_r3_remediation.py::test_actual_initial_money_operator_wins_over_decoded_flag[alternate-True-100-at most 100 credits]
+FAILED tests/test_single_r3_remediation.py::test_actual_initial_money_operator_wins_over_decoded_flag[alternate-True-100-no more than 100 credits]
+FAILED tests/test_single_r3_remediation.py::test_actual_initial_money_operator_wins_over_decoded_flag[alternate-True-100-up to 100 credits]
+FAILED tests/test_single_r3_remediation.py::test_actual_initial_money_operator_wins_over_decoded_flag[alternate-True-100-100 credits or less]
+FAILED tests/test_single_r3_remediation.py::test_actual_initial_money_operator_wins_over_decoded_flag[alternate-True-100-100 credits or below]
+FAILED tests/test_single_r3_remediation.py::test_real_condition_subspan_survives_segmentation[primary-source_clauses-. ]
+FAILED tests/test_single_r3_remediation.py::test_real_condition_subspan_survives_segmentation[primary-source_clauses-, ]
+FAILED tests/test_single_r3_remediation.py::test_real_condition_subspan_survives_segmentation[primary-source_clauses- \u2014 ]
+FAILED tests/test_single_r3_remediation.py::test_real_condition_subspan_survives_segmentation[primary-source_clauses- \u2013 ]
+FAILED tests/test_single_r3_remediation.py::test_real_condition_subspan_survives_segmentation[primary-source_clauses- - ]
+FAILED tests/test_single_r3_remediation.py::test_real_condition_subspan_survives_segmentation[primary-source_clauses-; ]
+FAILED tests/test_single_r3_remediation.py::test_real_condition_subspan_survives_segmentation[primary-conditions-. ]
+FAILED tests/test_single_r3_remediation.py::test_real_condition_subspan_survives_segmentation[primary-conditions-, ]
+FAILED tests/test_single_r3_remediation.py::test_real_condition_subspan_survives_segmentation[primary-conditions- \u2014 ]
+FAILED tests/test_single_r3_remediation.py::test_real_condition_subspan_survives_segmentation[primary-conditions- \u2013 ]
+FAILED tests/test_single_r3_remediation.py::test_real_condition_subspan_survives_segmentation[primary-conditions- - ]
+FAILED tests/test_single_r3_remediation.py::test_real_condition_subspan_survives_segmentation[primary-conditions-; ]
+FAILED tests/test_single_r3_remediation.py::test_real_condition_subspan_survives_segmentation[alternate-source_clauses-. ]
+FAILED tests/test_single_r3_remediation.py::test_real_condition_subspan_survives_segmentation[alternate-source_clauses-, ]
+FAILED tests/test_single_r3_remediation.py::test_real_condition_subspan_survives_segmentation[alternate-source_clauses- \u2014 ]
+FAILED tests/test_single_r3_remediation.py::test_real_condition_subspan_survives_segmentation[alternate-source_clauses- \u2013 ]
+FAILED tests/test_single_r3_remediation.py::test_real_condition_subspan_survives_segmentation[alternate-source_clauses- - ]
+FAILED tests/test_single_r3_remediation.py::test_real_condition_subspan_survives_segmentation[alternate-source_clauses-; ]
+FAILED tests/test_single_r3_remediation.py::test_real_condition_subspan_survives_segmentation[alternate-conditions-. ]
+FAILED tests/test_single_r3_remediation.py::test_real_condition_subspan_survives_segmentation[alternate-conditions-, ]
+FAILED tests/test_single_r3_remediation.py::test_real_condition_subspan_survives_segmentation[alternate-conditions- \u2014 ]
+FAILED tests/test_single_r3_remediation.py::test_real_condition_subspan_survives_segmentation[alternate-conditions- \u2013 ]
+FAILED tests/test_single_r3_remediation.py::test_real_condition_subspan_survives_segmentation[alternate-conditions- - ]
+FAILED tests/test_single_r3_remediation.py::test_real_condition_subspan_survives_segmentation[alternate-conditions-; ]
+FAILED tests/test_single_r3_remediation.py::test_restatement_preserves_the_actual_formula_polarity[primary-False-ne]
+FAILED tests/test_single_r3_remediation.py::test_restatement_preserves_the_actual_formula_polarity[primary-False-not]
+FAILED tests/test_single_r3_remediation.py::test_restatement_preserves_the_actual_formula_polarity[alternate-False-ne]
+FAILED tests/test_single_r3_remediation.py::test_restatement_preserves_the_actual_formula_polarity[alternate-False-not]
+FAILED tests/test_single_r3_remediation.py::test_committed_property_does_not_consume_a_delivery_tail[primary-False]
+FAILED tests/test_single_r3_remediation.py::test_committed_property_does_not_consume_a_delivery_tail[alternate-False]
+FAILED tests/test_single_r3_remediation.py::test_declared_shopper_event_keeps_omitted_requirement[primary]
+FAILED tests/test_single_r3_remediation.py::test_declared_shopper_event_keeps_omitted_requirement[alternate]
+FAILED tests/test_single_r3_remediation.py::test_definite_no_order_can_advance_but_unknown_order_cannot[alternate-True]
+67 failed, 221 passed in 16.99s

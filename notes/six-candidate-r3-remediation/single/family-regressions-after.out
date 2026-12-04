@@ -1,0 +1,10 @@
+....F......................                                              [100%]
+=================================== FAILURES ===================================
+_____ test_hidden_need_beyond_two_decoy_fields_can_use_remaining_question ______
+tests/test_single_v2_remediation.py:228: in test_hidden_need_beyond_two_decoy_fields_can_use_remaining_question
+    assert world.purchases[0]["lines"][0]["id"] == "b"
+           ^^^^^^^^^^^^^^^^^^
+E   IndexError: list index out of range
+=========================== short test summary info ============================
+FAILED tests/test_single_v2_remediation.py::test_hidden_need_beyond_two_decoy_fields_can_use_remaining_question
+1 failed, 26 passed, 992 deselected in 2.23s

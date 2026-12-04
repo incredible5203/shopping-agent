@@ -1,0 +1,2795 @@
+{
+  "valid": true,
+  "verified_at_utc": "2026-12-04T15:42:13.065963+00:00",
+  "scope": "Offline file/hash consistency, AST preflight, exact source rebuild, research record counts and provenance. No archived agent or submission was imported/executed; no network, paid inference, practice evaluation or submission occurred. This is not a benchmark or server-acceptance guarantee.",
+  "stats": {
+    "prepared_families": 3,
+    "designated_development_baselines": 3,
+    "artifact_bytes": 924234,
+    "strict_artifact_limit_bytes": 900000,
+    "original_archive_versions": 181,
+    "raw_leader_versions": 277,
+    "raw_leader_statuses": {
+      "original_archive": 122,
+      "unavailable": 3,
+      "downloaded": 152
+    },
+    "verified_raw_leader_sources": 274,
+    "additional_source_analyses": 152,
+    "distinct_baseline_sources": 5,
+    "snapshot_races": 232,
+    "race_taxonomy_coverage": {
+      "mixed_capability_roster": 165,
+      "cancelled": 5,
+      "composed_capabilities_attribute_count_unknown": 20,
+      "unknown_attribute_priority": 42
+    },
+    "public_qualifying_requests": 30,
+    "public_visible_attribute_counts": {
+      "single": 23,
+      "multi": 7
+    },
+    "public_prepared_strategy_counts": {
+      "multi_optimizer": 11,
+      "single_precision": 11,
+      "mixed_adaptive": 8
+    }
+  },
+  "input_sha256": {
+    "clarification.py": "2a21601e6627ca729292002d432efc432374f5c646f7b8f4fafd168e7116d7f3",
+    "decision_support.py": "364c627bb2bec5125f8647bb575b894d6d107ebd4453249a81d9c89f5da9bbf8",
+    "implementations/mixed_adaptive/agent.py": "170dc4a55bab29683538a08abc0fdf24aa4c209c0076e959289cdceb3823376b",
+    "implementations/multi_optimizer/agent.py": "4399cbb8638b1b288f232c893ca70da6dc0f38b354dd70f02afc083fc456d3bc",
+    "implementations/single_precision/agent.py": "4a2ac368be02db77f414ea1821c5f9679256a115da82465b429bad38f58caeab",
+    "miners/01_single_precision/registry.json": "4b063b3181eca88fb972760b89695977bb8917d5589a2b7befbf855186ec51d1",
+    "miners/02_multi_optimizer/registry.json": "54ff8f4681a74284ff109326db966383f3c3661344ace67bc7c5b81f06778292",
+    "miners/03_mixed_adaptive/registry.json": "920000709e492f770da3a56796eed9d2bc78cbd85c84c209cd37aa43082664c9",
+    "miners/baselines.json": "c1390e1c8ad466f930e172bd0edf90c9519eca937e14fe2371e63098b67b24cf",
+    "miners/refactor-control.json": "b7fa485d87971972904317fd5395b4c679652dcd72ff02ce5429249640b007bf",
+    "miners/registry.json": "94e3469f0011c9f65c9e9a995af4835c18fd784547a39a6bb0d24cd08200af3e",
+    "mining_runtime.py": "022bb17b893cc9a4d0cf8a3c60a2736cbb37903868a5b1d114f1f6abfb1e2c3b",
+    "prepare_miners.py": "93eba53ed93499be9b689328850601e75ee05ef3ff96a649000024dfa6058377",
+    "profile_support.py": "869f02c874a3eff962f575670c706bbfe56fa248277749dbb27089388903027b",
+    "strategy_engine.py": "39054b260a2096d25eb257830391452fce9f00bdd830e02d657ebdcec2496361",
+    "verify_strategy_delivery.py": "b71db0566580862afb2e8435b086bbc0558e901b6173b583cc4564cf422f9d40",
+    "winners/manifest.json": "3481db0ff16d5656a397b06d45562cbbd6bae362aba85bfac29850c4c9b8ac8b",
+    "winners/research/child-hidden-needs.json": "d2b6634ba30df462e9ad4ef9f416da80aeae4ded010963b960b51346b919876d",
+    "winners/research/public-request-taxonomy.json": "6bd0f68745880e3fd8bbe737dd71e7b35b7543cb214a90467fbb77553a12be12",
+    "winners/research/raw-leader-review-summary.json": "e9b328443ff591936313040ffb5b17d891426b1079b7e57915debf56dcd12120",
+    "winners/research/raw-leader-source-manifest.json": "55f4d5c8583d7f13854c9d3de75d5e00e364eaad59ad87ce04b1b0e2b674e1d7",
+    "winners/research/raw-leaders/069e0ebd-1e1a-74df-8000-1cc840084e30/analysis.json": "85431320e66c95117ba8d8b0a9ed019022ec9474664034421011d44cb39b0925",
+    "winners/research/raw-leaders/069e114b-427c-751c-8000-bc30764c64f0/analysis.json": "b2a4b6c191b8bb844405f1f6c14ad83a6eee334852945808932802c33ec1ac5d",
+    "winners/research/raw-leaders/069e30a6-136f-7a50-8000-46ae72a269fc/analysis.json": "8dd495cb49e9286ef28b2ba184d99ccb0260bbd2c895e1341ebcf1c0b832213e",
+    "winners/research/raw-leaders/069eb1be-ea8d-7975-8000-c23cc3587be9/analysis.json": "a9d306cd6e15416301bd5e5532196d4fffd013cc0cc94d3e705686ce2266978e",
+    "winners/research/raw-leaders/069ebb08-6e80-74e6-8000-66ae49e46754/analysis.json": "109438ad10a8f3ce19cce6f4ff699e123411e3aa6c096f408bf7256fe37d4c57",
+    "winners/research/raw-leaders/069ef365-94c4-72b0-8000-61b2ab7876bc/analysis.json": "4bb9cea4363ca228469ec003e00be881436f337932b4881685831a31e21d1e76",
+    "winners/research/raw-leaders/069f5e18-bcf4-78b8-8000-0dc4b491a3cf/analysis.json": "498e85befd105e930db438c93f9ac40e9bc3509a6f4b77c84816c8deba065f0a",
+    "winners/research/raw-leaders/069fb8b2-7cfd-7dd5-8000-1d62722c4550/analysis.json": "0818052c0314479cd929404ad1661e2d932669fcbfc8d3403790444bf06c0d08",
+    "winners/research/raw-leaders/069fc193-ca00-75ed-8000-4c124548f26a/analysis.json": "80333e9d9fcad6fffaa91f28c5145d6f9b83fd5e5d4b20d717376eef291187d1",
+    "winners/research/raw-leaders/069fc5ee-0738-7d50-8000-d620ec6c56ad/analysis.json": "a2f8f9374eff8650baddb02c6c671f32f31f66565ad3177995469150d7d03d53",
+    "winners/research/raw-leaders/06a02a00-fee7-7e47-8000-629ee757a0db/analysis.json": "fbbfd19c80dc4f4026aa1f7fe906e1977bf50db26d0e0c0e1bd44ac4c6b85816",
+    "winners/research/raw-leaders/06a048b3-65f9-79e7-8000-f65108d91690/analysis.json": "da20c5d47daa5ed8152c3352268d5f6bbaffcca9527978fb506eb8fbcdbc42e8",
+    "winners/research/raw-leaders/06a04ffb-cc98-7f17-8000-fffec20e7150/analysis.json": "d38cc4c09bd447cf4c0fece7cb4c80de135c444b3055120973fc95cc4663c74f",
+    "winners/research/raw-leaders/06a082d3-c4c2-7743-8000-a8400d919ac1/analysis.json": "120f82e8829c6bec7fe435641578f9e0c3e414fe7e5d1fcc1d655913dfe147ee",
+    "winners/research/raw-leaders/06a0b3e4-f172-735e-8000-b0469300ae7c/analysis.json": "4e7077befd9e2e4ff38926a24bb29d4ccc71a1a510f1a2ea7ab9728b21e09ae8",
+    "winners/research/raw-leaders/06a0c856-159c-71e3-8000-7c91b789a1f6/analysis.json": "f893f336304851c6caf49f3adb690fe17b7d2beb736e35c080bda1c191d2911c",
+    "winners/research/raw-leaders/06a0fcc2-53de-7e25-8000-91192bcc8938/analysis.json": "a87d7aee5441a862cf52d26e8a1186a95068af09a58bac37db6b08b80b331683",
+    "winners/research/raw-leaders/06a0ff2e-d936-7402-8000-14a0abee0937/analysis.json": "b4e0e13f6bda3d21061f5d94f696b2b74b8a27573af0ff6138f24959e0271ee7",
+    "winners/research/raw-leaders/06a0ff68-10f6-7631-8000-a67f7901d3fb/analysis.json": "596474d6ed6a997cbdd519ecb6d35c8bf10ea2ef729d959ae0c0a462ad6a30dd",
+    "winners/research/raw-leaders/06a1174a-7018-7487-8000-4735b9aef874/analysis.json": "b8c9cfe94da47e05983acc3d75ab260f4fdc5cdeea603b04cf3ea0a4c667710a",
+    "winners/research/raw-leaders/06a11bc9-27e8-7ee6-8000-f8208f5b139d/analysis.json": "440223212dc22eae022a80e67db4785953b4a38c93efea0585a309a465c18c64",
+    "winners/research/raw-leaders/06a126a9-c99d-725a-8000-cc04809f6198/analysis.json": "669f14f6d4774bc6230d876cecf275eb19af6bd39f2aa8e57a02fd6ec6dbe007",
+    "winners/research/raw-leaders/06a15259-8816-7e59-8000-f274f3b98857/analysis.json": "25876cf3c7f9b5937c8b829585c2a9fb1daf52bcd88aa127418a98f6873b9f6f",
+    "winners/research/raw-leaders/06a15ce1-b8c6-7acb-8000-b77dc1e11bd1/analysis.json": "ef03f5dccebefe6828843ce3094c40be83be8e8f12387b82d450352971b9a93f",
+    "winners/research/raw-leaders/06a1682b-6e3a-7890-8000-1eb02106d5d0/analysis.json": "7f5e75c4b099755726608179b0278a1877d5521dcafa82b64c391cf51dbae01c",
+    "winners/research/raw-leaders/06a16d22-c535-713b-8000-28843a8cb8ed/analysis.json": "a4eca25055d97d7a19866cc2d854578bfad64b1f9838ddd15792a9dc535be8c3",
+    "winners/research/raw-leaders/06a18c98-bf7e-733e-8000-43289017f482/analysis.json": "3f15462d462bd7db06a254ae1708c4a47f76f7fb4fc20370f7c3a47028e03646",
+    "winners/research/raw-leaders/06a1d983-5f2a-701c-8000-6c2e63a069d0/analysis.json": "7765377e64244d47e82ab5e5f2b92ecbfb175fa88adb1dd9ca5e0fe57430caf2",
+    "winners/research/raw-leaders/06a226d8-8942-78a8-8000-27471948df57/analysis.json": "86ae419abf56a314c2c7038daa0ecc166b373adf88d6ffd7724e0e3d1670ab83",
+    "winners/research/raw-leaders/06a22c6f-f127-7122-8000-eac9e7c61bff/analysis.json": "70a01c4e2e2872a20b75ff5d16346c4046b276a346c44c0fb995c7ed1fc0bfb5",
+    "winners/research/raw-leaders/06a22d4a-04c1-7dff-8000-6e1b045227aa/analysis.json": "89c4191055519dac5158913313447b8677463ddbb2efa4fcbdf1dafe34ff7181",
+    "winners/research/raw-leaders/06a2345a-521e-7da4-8000-d81ea02cdeb8/analysis.json": "2ba7622dcf29b3ed0a81b0629f8cabbeaffb5c4f024c0e64a9a703de80d6a2b7",
+    "winners/research/raw-leaders/06a37e54-47ca-78fa-8000-001a2c853334/analysis.json": "19fce6810d53a8689c51904c58fac0b8f145f929dee7efaed14ce2bc2da2e4a9",
+    "winners/research/raw-leaders/06a37f61-87ce-75ad-8000-4b017eb869fb/analysis.json": "01e772d60f53b46c8789c3db63b29aae07507eda553e2e7f03354ee7e3b764eb",
+    "winners/research/raw-leaders/06a3e028-e3d9-7791-8000-c638a88dd49b/analysis.json": "ee4325fbf9ead59123ef2645b127db91de680bfff501ac8c25378cf0b270669a",
+    "winners/research/raw-leaders/06a43f51-359e-72df-8000-6d549aeec470/analysis.json": "931501d0708e91e6cd27b4f8fe03a9683a8a4970de16a86d4423e41768e878f6",
+    "winners/research/raw-leaders/06a474eb-d546-7e8f-8000-1f4e743b75ae/analysis.json": "d985187431eed98d16f44d4bcd8981eba8fc61b6add33077d0802a60048771f6",
+    "winners/research/raw-leaders/06a47a79-c60e-7d8f-8000-24b6cd9f9099/analysis.json": "1503ba326b450bc196ef39f05e38e5e6782f88955a44f97570397098a5894fb5",
+    "winners/research/raw-leaders/06a48b90-9c7b-7e90-8000-34d16ae86b58/analysis.json": "5522bf01463a39a02dd35bff74a4b9357bdff186a3639632acf0d6469bc415a6",
+    "winners/research/raw-leaders/06a4e5f8-d136-7102-8000-203d6667a846/analysis.json": "39b0248bdfca7f6b1eee0b82b44defa203b274420ad5cff8ceadd9a6fc7bc17a",
+    "winners/research/raw-leaders/06a4e77d-ec35-7127-8000-fd603203ebe2/analysis.json": "2e25343f00fe9f9b074102200e725cd59f636d180092094a7917a86296197fb7",
+    "winners/research/raw-leaders/06a5a4fb-0da6-7d3a-8000-f78a5033d612/analysis.json": "b78bcb0af80fb49350aef041234beb234e3c48af08d44e83934b028036590187",
+    "winners/research/raw-leaders/06a5b727-fd98-7435-8000-26b458a8640d/analysis.json": "89cfefd5d597ce23e617ff66fbc460de24a95f0f12ffea3c329bdebd093340f2",
+    "winners/research/raw-leaders/06a5b9e4-ddc4-723e-8000-727b6a82c7eb/analysis.json": "ff004f4d430f3898821d6bf8116d6752a665afe6aabebda301caac69ff281611",
+    "winners/research/raw-leaders/06a5d7a3-cc2e-7448-8000-bb9f2477d538/analysis.json": "7d7e921fe4ce76d3aa30e9e339825cb4a5c06db62729e80a0f9b49c5375b36f5",
+    "winners/research/raw-leaders/06a5f2db-619a-7402-8000-b439cd17fbb5/analysis.json": "59db8e3ce690edef7425afbec574b9fdbf7962eb357ca4cf692bc7fef1ba7b31",
+    "winners/research/raw-leaders/06a5fb8d-9357-73b9-8000-a75407b227e5/analysis.json": "06b40f06b0e6e3890716d78f21ae4a1a84054b3366ef368fda9e6e06aacf4a6e",
+    "winners/research/raw-leaders/06a62423-a8b3-7e53-8000-9c8fc1aee1c4/analysis.json": "b1e391fd5aba6aca7bfb73d7cfe65b2650a8c5a5b93983787dae7cda68ad7305",
+    "winners/research/raw-leaders/06a625f1-6afc-73e6-8000-402d9859dd3f/analysis.json": "fb22de5b38abbfda0ef9ec0c2a30bc34cacf2efb6e8cc1ca528f8087f0ef065b",
+    "winners/research/raw-leaders/06a643b7-67ed-7730-8000-9b008dca5a84/analysis.json": "5928bb5f2d612916a27db5676938847b92f2f81a3fdf41bbd325b64f1d98e57f",
+    "winners/research/raw-leaders/06a64987-79a1-7ae7-8000-318b6cae9f37/analysis.json": "4d46103118d73bc84446b1b718a2035bdc455dc09b550e18871cf3b6926f52a0",
+    "winners/research/raw-leaders/06a64ea3-fab2-7ea2-8000-be9cc04444e1/analysis.json": "0f33dca0d976a11d91395e3b7321af6c8acdb79666c030508b5fd29534d6b0cd",
+    "winners/research/raw-leaders/06a68755-b485-7c14-8000-81859d9372ca/analysis.json": "5a975a8f68f41111e2834b5868640992b69356029db0984a04935d481b87c357",
+    "winners/research/raw-leaders/06a68c79-37e1-74e9-8000-c933e1ca1453/analysis.json": "e99485a41920e9e177b84d2f56e06aab4ef6384475f9e2bc61401c9420dce5cc",
+    "winners/research/raw-leaders/06a69f92-6b01-7464-8000-3d2846205306/analysis.json": "d5f80e8e1d39d2ccba25c1efa062caef3f312cf848f2a817b947745bf4a06e04",
+    "winners/research/raw-leaders/06a6e1c9-2b06-7e1c-8000-0f15c8af088e/analysis.json": "70c06b1af8df0d93762b4b69e7aa768d5740e3afc3c82e507f184bce50adcaaa",
+    "winners/research/raw-leaders/06a6fc51-08b8-78c4-8000-ad2b44510d35/analysis.json": "74c25ce1223a3e8f53b87a1bbc0913fa7494d9c9a18694026044fff42c7d4ce5",
+    "winners/research/raw-leaders/06a7180d-2e7b-7ecb-8000-063b0b3b4af8/analysis.json": "6ca61d5eca54feb6e4f70cb40ff2d34f58ee599acdcf4392fda985469a4e645d",
+    "winners/research/raw-leaders/06a7203d-0158-79d7-8000-601dd5879ab4/analysis.json": "4fb692094235ae4bd1dd9c741503f296a76a30e28aa68df83eee1b2c3c6f03fa",
+    "winners/research/raw-leaders/06a757ef-3050-7816-8000-a7976bf03a41/analysis.json": "1017e16d4864a82be264a78351940dd2cc4bc539c167b5ee3aff0d9ba51df2d6",
+    "winners/research/raw-leaders/06a784ee-820f-71f8-8000-54bb5dbdb53d/analysis.json": "799a409e866afa91a8d218f60c3f7de69ac157d7bf15c5d414a84f19991be0c9",
+    "winners/research/raw-leaders/06a78cda-0604-7c59-8000-8688e3ff497e/analysis.json": "3edec899e39b5bf8b186337d15c6427dd5ad73190a2c940de4f51b11c8e94d16",
+    "winners/research/raw-leaders/06a7adb8-9d2a-7c7d-8000-02a25efd9a81/analysis.json": "d1cacd6cdd08db6e726c2e53489238f0fabbe2066dc3aa5d5de6607ca9ae35ea",
+    "winners/research/raw-leaders/06a7c239-656d-77e0-8000-ff4400096fba/analysis.json": "8c64d2689d7b0ecc34705fc59a5466a115385e891970f907829dfa6d6f2135ea",
+    "winners/research/raw-leaders/06a7d7e9-4fbc-7ef3-8000-5ed809a15c86/analysis.json": "2fcf625183d4a4c19388129c12fce2293d8b951198d350829a65e18110efd666",
+    "winners/research/raw-leaders/06a7d8d8-7a61-7bc6-8000-89a31a74e55b/analysis.json": "35a2e5b938c4d128c6d0dbdc0cde2a242d0d17164b2027af259632a894a303c0",
+    "winners/research/raw-leaders/06a7e121-803e-76ec-8000-9a7f7898b016/analysis.json": "af9f0af04468cd1dd6171385f859c0935f2388262b8c94a19933c77bf5530f4b",
+    "winners/research/raw-leaders/06a7e133-aa4c-76d3-8000-f11bb88b60f0/analysis.json": "3a02984a413af2dab95eee67c20c72051edf666719a64da3970a4441563b85ab",
+    "winners/research/raw-leaders/06a8080e-b9e2-7526-8000-476d6402a591/analysis.json": "083dae207b794f50354cd000ae9492e0d0bfb7f2f387eecde1507b38722656f0",
+    "winners/research/raw-leaders/06a82c00-1e5b-7ca1-8000-e884678c42a9/analysis.json": "d481ceac42ebb05ad54b648e8dc3a4dcc1e2726535c44ae55c86aaad42cff060",
+    "winners/research/raw-leaders/06a83520-45ba-74c1-8000-7b303ac9b42b/analysis.json": "6c0fbf1606b1beddee95810afbe6e439408e2d7d9898e57ade1e71f53bb7aa85",
+    "winners/research/raw-leaders/06a83830-9bfd-739a-8000-0c4f89bc8ed4/analysis.json": "2d62b408568c94e6f4a18bd8b12719403376628761e4c0ba97459152407937fa",
+    "winners/research/raw-leaders/06a85f9b-c5d0-74ce-8000-71b5b84d82d0/analysis.json": "b34e8d71b282dabfdc518e6f227ac169ef1e841ba3533eddb437cb565deb15ed",
+    "winners/research/raw-leaders/06a86d36-75e2-7115-8000-22d52792b0ec/analysis.json": "c898af65a3193e1cc696ea5f6000654d727c8883fadd78965063efb77d47188e",
+    "winners/research/raw-leaders/06a888a6-22d0-7aa7-8000-d84fa15f9607/analysis.json": "44d80861fdda6b39e63ae14e30faa5e5f2608f23ed3a32d17c9e81ea8c87b274",
+    "winners/research/raw-leaders/06a8933e-d5a4-7c4f-8000-ad37cad7f410/analysis.json": "af9791fc6b1d2bcfdf77d11ec6b92d20efb251eb9f6ecba550d80fbb3e15038b",
+    "winners/research/raw-leaders/06a896ec-104e-78c4-8000-21790154245f/analysis.json": "dc9ebbcd141a0b758f9370fed34841b353b0e7d79e97769ba9439ad551d41acc",
+    "winners/research/raw-leaders/06a89a18-1b97-7978-8000-e04fe3d8c420/analysis.json": "728a23771c310c58bf3bb88ca7d02d46326f5ffc573afdd5aca122cbe8331358",
+    "winners/research/raw-leaders/06a89c1a-dcfe-7a80-8000-32d0c5e1492e/analysis.json": "79ee9fbe32456aa754c9273df234fd376544447a2469405c7279426670454dea",
+    "winners/research/raw-leaders/06a8a6ec-e196-7bee-8000-508b5b96ba4a/analysis.json": "f6052a98649fccbe43c48e3daf89f5a2080685bd0ad50e6d4ed59a0514b88cf4",
+    "winners/research/raw-leaders/06a8aa19-beaa-74e9-8000-dd3123501aa3/analysis.json": "e6cd2acb9691a8519608f2e8e5fb39745215ae486e2bf682f1281ec4fedfc345",
+    "winners/research/raw-leaders/06a8c3a1-0e67-7f44-8000-0bec99bc6c80/analysis.json": "0c9f42f33b763d2821194ded003159ff6fc405a171efaf3634f1b10b496930fb",
+    "winners/research/raw-leaders/06a8dc74-426d-7a0f-8000-3ec649aefe26/analysis.json": "362a5b179d1ae09980139b5ace066074b565afa60785f0c7c932caac164cd139",
+    "winners/research/raw-leaders/06a8ec57-9782-747b-8000-b9d1ef0f2a80/analysis.json": "454364a0c73fbd4be87954ff490bfd0140cd478dc507a3e368dd84555fa86753",
+    "winners/research/raw-leaders/06a9082a-5ac3-7873-8000-84d9a132fa62/analysis.json": "268012a2f6610a4c05877cac6d87c2d1c5b69f38fcae6b23c51be7f6d4105609",
+    "winners/research/raw-leaders/06a92e51-52a8-75c9-8000-7ce14d278110/analysis.json": "b6e230aeb3c4b54071e89ac880bca90ab326d9a3144d334157f45b90a4058bbe",
+    "winners/research/raw-leaders/06a943a3-7920-7626-8000-2419896cea75/analysis.json": "f0e18a71c421bec6674bf6bbd669c1387ab29aa9a7f18b9a8204c8b824858470",
+    "winners/research/raw-leaders/06a9637c-6c81-702f-8000-69cf179d3baf/analysis.json": "0784b735e4e2fb3f1448430f267d8c916d8d1d55d0dcd42e7bdc3ca2b381919d",
+    "winners/research/raw-leaders/06a96fd6-ac10-7e6e-8000-0e355d472a49/analysis.json": "20013f66604e9cba8352bae9b93df7f2fa02d279d0a0bd1bff92f896e4ce2f2b",
+    "winners/research/raw-leaders/06a9a77c-cef4-7f1a-8000-e7a6e28bb0d4/analysis.json": "82e04cd71a2d43c516eada1f5b30c2965691bc12a1fdfc79352468a02421cf89",
+    "winners/research/raw-leaders/06a9d8e3-4245-7467-8000-8ef13b9b3d2f/analysis.json": "7705a65725db8c8446fb244f2d4280c170caa1d8aaa8f16c5ae8c6c1e057155c",
+    "winners/research/raw-leaders/06a9ee3a-cf6c-7879-8000-69736e1467e7/analysis.json": "1736a58aec99c1cdc365e747dff23cc84cd8caa83872fcda1c9ddd0c8e1737c7",
+    "winners/research/raw-leaders/06a9ef8c-cb40-7e89-8000-7cc3e2a3b979/analysis.json": "c94ec3ac42cf67461bb65bfe147dd8b2dbd1d7bd34894204bfcc80981df68bd2",
+    "winners/research/raw-leaders/06a9f907-eeb5-7e41-8000-7e6fba58430d/analysis.json": "67636c515226a52ed07db0a878ef0752eb13f0160365d3b895169c9af1d4c596",
+    "winners/research/raw-leaders/06aa0e1c-a83b-754d-8000-f8a5523b5e00/analysis.json": "9c94852b8ab3a9730622f3bd24a3e3546612cd1d7535a03649b9703786adb935",
+    "winners/research/raw-leaders/06aac237-ef91-7efb-8000-ab29549ab77f/analysis.json": "d7c339b57b6647e45436d699f88575596d3406adb4ef8562b44e44523c8cdde1",
+    "winners/research/raw-leaders/06aaebeb-e9f8-7cc2-8000-ae1a31740d1a/analysis.json": "f628ec93ab1979764373c5bbdbd69daebb3eeed2c549260f084b4adc526717bc",
+    "winners/research/raw-leaders/06ab00f4-ae6a-7bb3-8000-fcdc0a0a0bee/analysis.json": "bd9007f3cd985bf5a2c85c5397313e718ba47222f7d7a0de292e45fc6cccec6d",
+    "winners/research/raw-leaders/06ab0bbe-e575-7a0f-8000-84e9ab26273f/analysis.json": "9d07754d182e7fd3e42604dabad8b69560f2442372266313817e636d664cdddb",
+    "winners/research/raw-leaders/06ab3aab-75ff-7bec-8000-b6a7803c860f/analysis.json": "1541f516d2b979cbbceb65c50ef536eb8e0056df0d25c82ef5fda540b07d971a",
+    "winners/research/raw-leaders/06ab5430-0750-75de-8000-ebbccdef52c2/analysis.json": "52e013ed6774d6bcbd041a46178604db48f4ca2e0cd2959aabc0358ce47d6d46",
+    "winners/research/raw-leaders/06abab19-7758-708d-8000-494a2e3f1ad2/analysis.json": "cde303c6078afeb5e6f7be4ece4813fb8b8514e4019445622812204d22d8043e",
+    "winners/research/raw-leaders/06abbfce-f96b-7718-8000-efbdc272dc32/analysis.json": "4fbd68e457baa67c4b25e70d75e6acc4236cd5ce7dddb4aea6345ea67da0846b",
+    "winners/research/raw-leaders/06abd4ae-ccb0-7c12-8000-e2827802cc51/analysis.json": "8d7852260afb246885c2fad7c589a75b327bb215115f85a02df42d870974d17c",
+    "winners/research/raw-leaders/06ac231f-aad4-759e-8000-9c40e9c12874/analysis.json": "4011e36662663789522cebe7f2bf8c7be9460b38e8884dfc858458713de6769f",
+    "winners/research/raw-leaders/06ac3b9b-8352-7d8c-8000-b2b5672c67e4/analysis.json": "4e6cff57d71f76ae0f85ccf2ef5e63b636840e76c367f10941594940da9dd3dc",
+    "winners/research/raw-leaders/06ac684b-6762-7979-8000-03cb5c31d9d2/analysis.json": "97694e546e4eeec396c747aaf74745bf8badc51262cfe3335783cd7464e34133",
+    "winners/research/raw-leaders/06ac6938-b332-7b2f-8000-154711f8018f/analysis.json": "ea5c377a3c693cc25b0a74ea5449103f4cbf0ef236f13186eb8a260ea7d3a84a",
+    "winners/research/raw-leaders/06aca80e-f711-7a94-8000-35f1d3ab035e/analysis.json": "531880c0c361efcba30b3812ae827b3ada21da57eb8ddc0575017a3da4effeb0",
+    "winners/research/raw-leaders/06acbd8a-8b46-7252-8000-5a647823b004/analysis.json": "dba6b8d20f2ae947815235c773d9cb80a9820014a43d76df61ae6678aafbea78",
+    "winners/research/raw-leaders/06acd1f5-d6fc-71f4-8000-65a61ca52034/analysis.json": "d99b39c49c818637a52798ee93a16694f86964cee7d7b78f29c446cce3a59a59",
+    "winners/research/raw-leaders/06acfbe4-0675-7ed3-8000-8041a0ee2e0b/analysis.json": "3e114c98aa0e7c0aa24ccd108b548f7c6f4343581b9d72df34123ad2e33c92bf",
+    "winners/research/raw-leaders/06ad1127-7195-71b7-8000-835c551d0282/analysis.json": "3eca41fb060978300ac51f1517a0ee87468465ab5d04a9a8f1e6a073e2f7ac7d",
+    "winners/research/raw-leaders/06ad3b9c-b73e-771a-8000-68cf7f814fba/analysis.json": "1945629ffcb773b675a506fcb0ec56e3d265fcec66bfe6a1f7a5b15dfa3e41e4",
+    "winners/research/raw-leaders/06ad65a9-c635-737a-8000-816eb4d27e9b/analysis.json": "2094e617ca04c78a6c1d08897fbba10581daa5a5c34ca7ac3c90b1ed8033e881",
+    "winners/research/raw-leaders/06ad65e2-9cd3-74bf-8000-48119890cc69/analysis.json": "2cedc0bba19abc73b1e1ede87a4b709fbb0672f8bb45dba2f5b9c9190e0404f5",
+    "winners/research/raw-leaders/06ad8e67-24eb-7886-8000-0566ab2dea56/analysis.json": "69baf46105353c989ef0dd1b12bb3a397743c4b593c80cfdd2da26c54d948c54",
+    "winners/research/raw-leaders/06ada570-ceba-733a-8000-913d7b31db8e/analysis.json": "62aef9f551fa41c122a718d6191239863788fc9f1a5e469cf3e89b401b71a005",
+    "winners/research/raw-leaders/06adb60e-c845-77e5-8000-2c1d5390a8e8/analysis.json": "8537a9bb564d0a1660784aed1acd2c2ea1c5c24acfbb7e0d3ebd07393128e9c0",
+    "winners/research/raw-leaders/06adc9ac-6769-7656-8000-e2c576a28fb5/analysis.json": "b3d8167bfa864b234fe9ab74a2f511bc31cdb9c8ae95cfe5e9076be5fd396b82",
+    "winners/research/raw-leaders/06ade4a9-d0f1-7038-8000-90106df2a416/analysis.json": "66ad2a9854df56dcff43b8f6fcd9b9045a24b1b4034b57f72398c012b5c7b717",
+    "winners/research/raw-leaders/06adf529-2c2b-7da5-8000-2c998b125270/analysis.json": "26f36322cf0e562c687f86d715ecc9c98f3fa5c73cb17c19de7ece934c0dcb8e",
+    "winners/research/raw-leaders/06ae0e63-281a-76e7-8000-b1247db90cdb/analysis.json": "80b6494f7e6b3e393092a158bb41740c262c6cc4c32602b09e003da3e9f498b4",
+    "winners/research/raw-leaders/06ae37a7-1174-73c2-8000-185aad85d9f6/analysis.json": "779e9850b5381eb5a114a83040f64119c6ce5e24f61e9007055edc4cb00b6a53",
+    "winners/research/raw-leaders/06ae4e4e-d41e-7a69-8000-2bbdee363d81/analysis.json": "98467b53c63fd910c6a4e076042a77722153b370071de9bb75ba2a221b1cfb6d",
+    "winners/research/raw-leaders/06ae61d8-c026-7cc1-8000-caf9f71b8459/analysis.json": "456a71b6e192f773a17e81c59c363d89eb7fd05f770c160fe53fe3fc55b07a4d",
+    "winners/research/raw-leaders/06ae76fd-9f77-7c57-8000-e1a43c9e5c1f/analysis.json": "0dea4a79af07f4afa8f3a2556c9575e50206f8c4d9c1a127d9b887d09baf1bae",
+    "winners/research/raw-leaders/06ae7701-ad63-778e-8000-caca855d1f75/analysis.json": "9a513fea18a6608c70933bd7431d5a05f355bd34b031cb81c119c3293043eab3",
+    "winners/research/raw-leaders/06ae8ad7-6bc7-74ec-8000-111c92beb13f/analysis.json": "02f5270638580897bb3c5503831705a48fe9327d51c8b09c0cc98e8fca337d15",
+    "winners/research/raw-leaders/06ae8b85-fa05-7749-8000-df05b7932623/analysis.json": "14f38ee2e62441909f19093da91152cc06a1113ece04d1f22138a5d0873e491e",
+    "winners/research/raw-leaders/06ae8bc6-0d30-79f8-8000-247eb2ae4848/analysis.json": "1a2db516b6425948c094304167aa347d5b0906f08003a17891f37a1b96d6dc91",
+    "winners/research/raw-leaders/06aeb79b-8c70-7823-8000-74ea0f703d72/analysis.json": "11b997682a9961ca74c059a91d18c3bfd5b82f68fc57bf8ef29c326a1f5bc4b0",
+    "winners/research/raw-leaders/06af046a-6299-723a-8000-9aba8e8ea995/analysis.json": "eb74168aa2222d36e327ab42acc83fc50caf355b2178d97cc4bcf0958244fbec",
+    "winners/research/raw-leaders/06af0b2a-a8c5-796c-8000-26222a9ba040/analysis.json": "9a3f7220c2be06caff2b8948ab968fc2040d135fa81a144f2dd1d6669f61f47b",
+    "winners/research/raw-leaders/06af18f9-f11d-7eaa-8000-9c247c900eea/analysis.json": "63efc41377c1e0b5b0089dd2aca02be495f242909b343e9303e860b4734bb7d3",
+    "winners/research/raw-leaders/06af2c6c-81bc-7bab-8000-8a91f5954856/analysis.json": "c162e955f393fe18a29745b04dc2a84ea7f243b5c1c8adf891ecddca786c78d0",
+    "winners/research/raw-leaders/06af49a5-acd5-702e-8000-41bbbaeb9e4a/analysis.json": "d19784add4ebf8e87172c21010a3940d55ce81647877d68d8c1232f0040a5cd2",
+    "winners/research/raw-leaders/06af5b16-ec22-77a1-8000-971fbc6a5944/analysis.json": "954dec00ded469f621af5d9998c92d80556519ef75b7d0c39a47190acef40b66",
+    "winners/research/raw-leaders/06af6034-e54c-7bce-8000-3d5bb4a3a778/analysis.json": "60e92c3b089da4bdb7c78d4c748c8c5c55d7a927e6d16ed60081fa6b70cbb162",
+    "winners/research/raw-leaders/06af75a4-bcc1-7def-8000-895adfeef506/analysis.json": "5cc0daa0662ce13b894ac44225cc5012c8332475067a749ee8041ab7af56861d",
+    "winners/research/raw-leaders/06af8972-9252-78a4-8000-d83f32340373/analysis.json": "34a72b4aaf70b57e05c91b5ceea06fc6fbe10290533d2e0b0067023b7b1998d7",
+    "winners/research/raw-leaders/06af8a1e-a02d-79ea-8000-3514be00d3c5/analysis.json": "fb667bba32ab576deca8b2dcbb74b7f40a709776c2b901cea968b7be1feff660",
+    "winners/research/raw-leaders/06afc9e4-88bc-75e4-8000-4092fb08e82d/analysis.json": "1fd9a1776d27b6d53221cfedc8201efb844f95aa00d1fe183462caf0bf1b8407",
+    "winners/research/raw-leaders/06afddc3-8252-78c0-8000-3c0b830c4625/analysis.json": "929ebace59d4c57b4043f66c65d1737f80f8e7ec4e6b8cf03ef9f7abc5b587e5",
+    "winners/research/raw-leaders/06aff2ee-7280-7a6c-8000-e8d91381ed7d/analysis.json": "ba592124a844417d5162f3a5da2b0c90e6edf7102c5fefaec3fb3978f5f82cac",
+    "winners/research/raw-leaders/06b008a7-3cb1-7404-8000-12ad2b50789a/analysis.json": "b7138d3fe0709d1e725bc8ed19335a13fa2f12e3e29fd29c6055998ac68d3e69",
+    "winners/research/raw-leaders/06b01d84-eb24-7370-8000-a5e70bd76438/analysis.json": "9da57f098e7e17d1c2e512e0c6f8babbdc6e77a9f7236e9827f23514500656c3",
+    "winners/research/raw-leaders/06b031e1-302d-7282-8000-1d4e6aac589f/analysis.json": "c5cf0054bf0f574bef8cb67bcf836873ba5a493d668c9382b890287a7d003dab",
+    "winners/research/raw-leaders/06b04862-d027-72e3-8000-e940138627b3/analysis.json": "621120f06de1a27a969bf0271452db3bf68d414aec640a862be15e2f70047e61",
+    "winners/research/raw-leaders/06b0720a-285b-7064-8000-38beaec95a54/analysis.json": "c0b28a44038160f2253da686fe08d722f81348d08d1e8d8b0f37da0df58e25b7",
+    "winners/research/raw-leaders/06b08753-4cbd-714b-8000-d0c515628ac4/analysis.json": "b252d9ecf64c8f30e2ca2a206cc59d80224fdebfb1d68edf737a1d8a88136806",
+    "winners/research/raw-leaders/06b09cc3-a033-70aa-8000-d57213684441/analysis.json": "092116bca4195ff7bc6fd0493190311b7335b34b9435f5ddbcf9119ba7de6687",
+    "winners/research/strategy-taxonomy.json": "4939a4e29406a558113a9f7b0e096b501396c9dbaf882d7858ed15248d233f70"
+  },
+  "artifacts": [
+    {
+      "family": "mixed_adaptive",
+      "path": "miners/03_mixed_adaptive/agent.py",
+      "bytes": 420825,
+      "sha256": "170dc4a55bab29683538a08abc0fdf24aa4c209c0076e959289cdceb3823376b",
+      "safety_limit_bytes": 900000,
+      "headroom_bytes": 479175,
+      "utf8": true,
+      "syntax": true,
+      "single_entry_point": true,
+      "local_static_checks": true,
+      "server_acceptance_guaranteed": false,
+      "role": "development_candidate",
+      "implementation": {
+        "id": "mixed_adaptive.orchestrator.v6",
+        "kind": "orchestration",
+        "sources": [
+          {
+            "path": "implementations/mixed_adaptive/agent.py",
+            "bytes": 420825,
+            "sha256": "170dc4a55bab29683538a08abc0fdf24aa4c209c0076e959289cdceb3823376b"
+          }
+        ],
+        "preserved_control": {
+          "manifest": "miners/refactor-control.json",
+          "implementation_id": "mixed_adaptive.preserved_round3",
+          "source_commit": "9fff25e0219c7db1ff44e797fbb75566fc32046c"
+        }
+      },
+      "structure": {
+        "normalized_ast_sha256": "8354fb7a7e75d79456332e0e71f1ce0e5e3875433814c86a4c20d94acc846279",
+        "classes": [
+          "Assessment",
+          "CandidateState",
+          "CartLine",
+          "CatalogVisibility",
+          "ClarificationLedger",
+          "ClarificationQuestion",
+          "Constraint",
+          "CostEvidence",
+          "Criterion",
+          "Decision",
+          "DecisionEvidence",
+          "InferenceModelPolicy",
+          "LivePlan",
+          "Measure",
+          "ObjectiveEvidence",
+          "PlanValidationError",
+          "PolicyConfig",
+          "Procedure",
+          "Product",
+          "Ranking",
+          "SearchObservation",
+          "StoreProfile",
+          "StrategyEngine",
+          "ToolCatalog",
+          "VoucherRule"
+        ],
+        "functions": [
+          "_attributes",
+          "_conditional_statement",
+          "_decimal",
+          "_decode",
+          "_domain",
+          "_first",
+          "_json_equal",
+          "_key",
+          "_label",
+          "_neutral_approval_attempt",
+          "_path",
+          "_products",
+          "_reply_frame",
+          "_reply_polarity",
+          "_reply_segments",
+          "_reply_value",
+          "_schema_errors",
+          "_search_metadata",
+          "_shopper_text",
+          "_stable",
+          "_statement_parts",
+          "_stock_fact",
+          "_words",
+          "agent_main",
+          "evidence_path",
+          "measure",
+          "parse_amount",
+          "run_episode"
+        ],
+        "server_integrity_acceptance_guaranteed": false
+      },
+      "development_baseline_id": "mixed_adaptive.v1",
+      "baseline_versions": [
+        "06b105ae-7172-74b7-8000-55560959112a",
+        "06b09b00-4a6a-7ea4-8000-24cdb7213321"
+      ]
+    },
+    {
+      "family": "multi_optimizer",
+      "path": "miners/02_multi_optimizer/agent.py",
+      "bytes": 247945,
+      "sha256": "4399cbb8638b1b288f232c893ca70da6dc0f38b354dd70f02afc083fc456d3bc",
+      "safety_limit_bytes": 900000,
+      "headroom_bytes": 652055,
+      "utf8": true,
+      "syntax": true,
+      "single_entry_point": true,
+      "local_static_checks": true,
+      "server_acceptance_guaranteed": false,
+      "role": "development_candidate",
+      "implementation": {
+        "id": "multi_optimizer.constraint_table.v6",
+        "kind": "independent",
+        "sources": [
+          {
+            "path": "implementations/multi_optimizer/agent.py",
+            "bytes": 247945,
+            "sha256": "4399cbb8638b1b288f232c893ca70da6dc0f38b354dd70f02afc083fc456d3bc"
+          }
+        ]
+      },
+      "structure": {
+        "normalized_ast_sha256": "d898f0832a5847f13999aaa37863b95f11df2a752a9d6e5fd62883c539fa9118",
+        "classes": [
+          "CandidateTable",
+          "InferenceModelPolicy",
+          "Offer",
+          "OptimizerEpisode"
+        ],
+        "functions": [
+          "agent_main",
+          "at",
+          "bound_strictness",
+          "canonical",
+          "conditional_tail",
+          "discourse_only",
+          "explicit_detail_withdrawal",
+          "fact_reply",
+          "fact_span",
+          "interpretation_valid",
+          "local_stance",
+          "new_predicate_asserted",
+          "normalized",
+          "number",
+          "positive_revision_asserted",
+          "put",
+          "quoted",
+          "reply_text",
+          "represented_clause",
+          "revision_asserted",
+          "run_episode",
+          "schema_valid",
+          "selection_dependent",
+          "separator_only",
+          "voucher_terms_valid"
+        ],
+        "server_integrity_acceptance_guaranteed": false
+      },
+      "development_baseline_id": "multi_optimizer.v1",
+      "baseline_versions": [
+        "06abd4ae-ccb0-7c12-8000-e2827802cc51",
+        "06ab8109-0710-7746-8000-ecd14be745d1"
+      ]
+    },
+    {
+      "family": "single_precision",
+      "path": "miners/01_single_precision/agent.py",
+      "bytes": 255464,
+      "sha256": "4a2ac368be02db77f414ea1821c5f9679256a115da82465b429bad38f58caeab",
+      "safety_limit_bytes": 900000,
+      "headroom_bytes": 644536,
+      "utf8": true,
+      "syntax": true,
+      "single_entry_point": true,
+      "local_static_checks": true,
+      "server_acceptance_guaranteed": false,
+      "role": "development_candidate",
+      "implementation": {
+        "id": "single_precision.verification_fsm.v6",
+        "kind": "independent",
+        "sources": [
+          {
+            "path": "implementations/single_precision/agent.py",
+            "bytes": 255464,
+            "sha256": "4a2ac368be02db77f414ea1821c5f9679256a115da82465b429bad38f58caeab"
+          }
+        ]
+      },
+      "structure": {
+        "normalized_ast_sha256": "e0324909d8c15bc24eb24bd85f5eaf612ccdc80b6e185ebf2877cb20e97cff30",
+        "classes": [
+          "InferenceModelPolicy",
+          "Listing",
+          "VerificationFSM"
+        ],
+        "functions": [
+          "agent_main",
+          "at",
+          "decoded",
+          "encoded",
+          "exact_scope",
+          "fingerprint",
+          "measure",
+          "number",
+          "put",
+          "run_episode",
+          "valid"
+        ],
+        "server_integrity_acceptance_guaranteed": false
+      },
+      "development_baseline_id": "single_precision.v1",
+      "baseline_versions": [
+        "06ab8109-0710-7746-8000-ecd14be745d1",
+        "06aa2d6f-df02-7958-8000-680be7bc9809"
+      ]
+    }
+  ],
+  "preserved_refactor_control": {
+    "family": "mixed_adaptive",
+    "implementation_id": "mixed_adaptive.preserved_round3",
+    "source_commit": "9fff25e0219c7db1ff44e797fbb75566fc32046c",
+    "schema_version": 2,
+    "purpose": "Immutable original mixed refactor control. Active mixed repairs use a separate source/identity; frozen mixed_adaptive.v1 is unchanged. Original relative README links describe the original Git paths.",
+    "snapshot_root": "miners/03_mixed_adaptive/controls/preserved_round3",
+    "files": [
+      {
+        "path": "miners/03_mixed_adaptive/controls/preserved_round3/agent.py",
+        "original_path": "miners/03_mixed_adaptive/agent.py",
+        "bytes": 272012,
+        "sha256": "71e26ed46429e72c15c760314adb71fcd1c7466208fa5a94daa3edc67abd4394"
+      },
+      {
+        "path": "miners/03_mixed_adaptive/controls/preserved_round3/registry.json",
+        "original_path": "miners/03_mixed_adaptive/registry.json",
+        "bytes": 4069,
+        "sha256": "0c4088b9d71a47d728813747370b5cc3252f09a7db797aa549ec9a93d1afb7eb"
+      },
+      {
+        "path": "miners/03_mixed_adaptive/controls/preserved_round3/README.md",
+        "original_path": "miners/03_mixed_adaptive/README.md",
+        "bytes": 3437,
+        "sha256": "0528f61a8169dac63116bc967680b375ed935f7ddd3ddb4e727bb76952a55cba"
+      }
+    ],
+    "previous_manifest": {
+      "path": "miners/03_mixed_adaptive/controls/preserved_round3/refactor-control.v1.json",
+      "original_path": "miners/refactor-control.json",
+      "source_commit": "60b35981f0b3049f011e4b0813ee98cdddb94650",
+      "bytes": 893,
+      "sha256": "2e43456bfa783e28d3952700d455f83e51d2dfb84927d07e9d63464164be442f"
+    }
+  },
+  "baseline_sources": [
+    {
+      "agent_version_id": "06aa2d6f-df02-7958-8000-680be7bc9809",
+      "path": "winners/agents/06aa2d6f-df02-7958-8000-680be7bc9809/agent.py",
+      "sha256": "1b80ab250173aa41d34b2500ddd4c5ca2177494404eedb9b08ce807b5a7d7ce7",
+      "bytes": 82152,
+      "line_count": 1719
+    },
+    {
+      "agent_version_id": "06ab8109-0710-7746-8000-ecd14be745d1",
+      "path": "winners/agents/06ab8109-0710-7746-8000-ecd14be745d1/agent.py",
+      "sha256": "652da085b9bb94eb1d8c875412ca59b9b208c07e44db3d93f598c61952b2a985",
+      "bytes": 161542,
+      "line_count": 2228
+    },
+    {
+      "agent_version_id": "06abd4ae-ccb0-7c12-8000-e2827802cc51",
+      "path": "winners/research/raw-leaders/06abd4ae-ccb0-7c12-8000-e2827802cc51/agent.py",
+      "sha256": "0b6acea9898912da9d7a3b71123085ea799dde789c10e779a7bc3dce0fec68ca",
+      "bytes": 96903,
+      "line_count": 1631
+    },
+    {
+      "agent_version_id": "06b09b00-4a6a-7ea4-8000-24cdb7213321",
+      "path": "winners/agents/06b09b00-4a6a-7ea4-8000-24cdb7213321/agent.py",
+      "sha256": "e4bb720f55c10c164c911ca8100e69f5e409c9e22b4e863c5cb3be9993137994",
+      "bytes": 621844,
+      "line_count": 10583
+    },
+    {
+      "agent_version_id": "06b105ae-7172-74b7-8000-55560959112a",
+      "path": "winners/agents/06b105ae-7172-74b7-8000-55560959112a/agent.py",
+      "sha256": "83e6908e9bf4b25032b8486d5f79ea58e90014dbf43e6f256b3a6c76d3319a30",
+      "bytes": 809366,
+      "line_count": 13390
+    }
+  ],
+  "development_baselines": [
+    {
+      "family": "mixed_adaptive",
+      "baseline_id": "mixed_adaptive.v1",
+      "artifact": "miners/03_mixed_adaptive/baselines/v1/agent.py",
+      "sha256": "2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73",
+      "bytes": 92882,
+      "original_artifact": "miners/03_mixed_adaptive/agent.py",
+      "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1",
+      "verified_source": {
+        "path": "miners/03_mixed_adaptive/baselines/v1/agent.py",
+        "sha256": "2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73",
+        "bytes": 92882,
+        "line_count": 1482
+      },
+      "matches_selected_commit": true
+    },
+    {
+      "family": "multi_optimizer",
+      "baseline_id": "multi_optimizer.v1",
+      "artifact": "miners/02_multi_optimizer/baselines/v1/agent.py",
+      "sha256": "346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9",
+      "bytes": 92883,
+      "original_artifact": "miners/02_multi_optimizer/agent.py",
+      "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1",
+      "verified_source": {
+        "path": "miners/02_multi_optimizer/baselines/v1/agent.py",
+        "sha256": "346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9",
+        "bytes": 92883,
+        "line_count": 1482
+      },
+      "matches_selected_commit": true
+    },
+    {
+      "family": "single_precision",
+      "baseline_id": "single_precision.v1",
+      "artifact": "miners/01_single_precision/baselines/v1/agent.py",
+      "sha256": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a",
+      "bytes": 92884,
+      "original_artifact": "miners/01_single_precision/agent.py",
+      "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1",
+      "verified_source": {
+        "path": "miners/01_single_precision/baselines/v1/agent.py",
+        "sha256": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a",
+        "bytes": 92884,
+        "line_count": 1482
+      },
+      "matches_selected_commit": true
+    }
+  ],
+  "feature_sources": [
+    {
+      "version": "06b04862-d027-72e3-8000-e940138627b3",
+      "name": "child",
+      "path": "winners/research/raw-leaders/06b04862-d027-72e3-8000-e940138627b3/agent.py",
+      "sha256": "b4261eed9381afbdbf7db3f58e88300ebbea701e5bd0e53c9dd1e670c1d5e74c",
+      "review": "winners/notes/child-hidden-needs-ko.md",
+      "adoption": "Independent observed-field question ledger, one-property questions and item fairness. No learned winner coefficients or claim of established hidden-needs superiority."
+    }
+  ],
+  "child_review": {
+    "public_files_verified": 187,
+    "episodes": 180,
+    "verdicts": {
+      "failed": 154,
+      "passed": 26
+    },
+    "failure_categories": {
+      "request_not_met": 66,
+      "process_requirement_missed": 67,
+      "did_not_finish": 16,
+      "not_the_best_option": 5
+    },
+    "conditional_detection_rate": null
+  },
+  "raw_leader_sources": [
+    {
+      "agent_version_id": "069de7e9-5022-7c49-8000-01324237f12d",
+      "status": "original_archive",
+      "path": "winners/agents/069de7e9-5022-7c49-8000-01324237f12d/agent.py",
+      "sha256": "45f91bf6755ac28116756756869396e7ca222d44e4c8f98be9462cbc1558c768",
+      "bytes": 39502,
+      "line_count": 998
+    },
+    {
+      "agent_version_id": "069de80c-b656-7fad-8000-6a4972751f6b",
+      "status": "original_archive",
+      "path": "winners/agents/069de80c-b656-7fad-8000-6a4972751f6b/agent.py",
+      "sha256": "233400cf2d7af42fab36cad453eb0d326d42636f7b4f2d7a0e4df6c283f79496",
+      "bytes": 50717,
+      "line_count": 1191
+    },
+    {
+      "agent_version_id": "069e0ebd-1e1a-74df-8000-1cc840084e30",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/069e0ebd-1e1a-74df-8000-1cc840084e30/agent.py",
+      "sha256": "e81a53ceed411566071c152209c3b06a9905c0e0175f2575ddf02a7824692908",
+      "bytes": 86511,
+      "line_count": 2093
+    },
+    {
+      "agent_version_id": "069e114b-427c-751c-8000-bc30764c64f0",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/069e114b-427c-751c-8000-bc30764c64f0/agent.py",
+      "sha256": "3dd033b85c19b506e9668f6cb0a223c12926d409a3f0b329bbebaadd3b4c55dd",
+      "bytes": 62562,
+      "line_count": 1366
+    },
+    {
+      "agent_version_id": "069e1ea9-b0ec-7bc6-8000-42793d655466",
+      "status": "original_archive",
+      "path": "winners/agents/069e1ea9-b0ec-7bc6-8000-42793d655466/agent.py",
+      "sha256": "c931b9a4f61caf4f03982ebf3f45f93c4c112201fe7ff0185b63f44619e7c261",
+      "bytes": 79485,
+      "line_count": 1795
+    },
+    {
+      "agent_version_id": "069e236d-47a1-720c-8000-f5b7e4a604f2",
+      "status": "original_archive",
+      "path": "winners/agents/069e236d-47a1-720c-8000-f5b7e4a604f2/agent.py",
+      "sha256": "edf4e12912e842863fac2c01ffbb6ec7c5b41b585c191110a833d54d6bb520bd",
+      "bytes": 66455,
+      "line_count": 1778
+    },
+    {
+      "agent_version_id": "069e2502-bf40-7dca-8000-6c5dc699e8cb",
+      "status": "original_archive",
+      "path": "winners/agents/069e2502-bf40-7dca-8000-6c5dc699e8cb/agent.py",
+      "sha256": "2318cab6ee41d516951e59b6fd99eebc05f14d87389dca066227275ffbb64b05",
+      "bytes": 110539,
+      "line_count": 2618
+    },
+    {
+      "agent_version_id": "069e30a6-136f-7a50-8000-46ae72a269fc",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/069e30a6-136f-7a50-8000-46ae72a269fc/agent.py",
+      "sha256": "cfc631795213b37b26df13f23a3c76516461c2c50fe4adf22eb17c49218ed6d9",
+      "bytes": 114818,
+      "line_count": 2701
+    },
+    {
+      "agent_version_id": "069e485f-f8fe-769c-8000-945c4e8ba887",
+      "status": "original_archive",
+      "path": "winners/agents/069e485f-f8fe-769c-8000-945c4e8ba887/agent.py",
+      "sha256": "1cdabf472341812abff9b8a46d86bfb451a4568e9194de580a96451ba00e01da",
+      "bytes": 111819,
+      "line_count": 2507
+    },
+    {
+      "agent_version_id": "069e5ce0-cd20-7c5f-8000-e66d5ce95547",
+      "status": "original_archive",
+      "path": "winners/agents/069e5ce0-cd20-7c5f-8000-e66d5ce95547/agent.py",
+      "sha256": "5f7fbd23b523067ea7504bc13ebc7400c43a7823ae970a12e4719d65509e89a0",
+      "bytes": 109360,
+      "line_count": 2692
+    },
+    {
+      "agent_version_id": "069e6519-bc0f-70e2-8000-1f164f5c1954",
+      "status": "original_archive",
+      "path": "winners/agents/069e6519-bc0f-70e2-8000-1f164f5c1954/agent.py",
+      "sha256": "c667fc3ba8089bdd2d54177a1a3645ea51237dad7362e88327d7f69b207e102d",
+      "bytes": 131154,
+      "line_count": 3197
+    },
+    {
+      "agent_version_id": "069e7aee-8dde-7cf5-8000-5dc93b83e579",
+      "status": "original_archive",
+      "path": "winners/agents/069e7aee-8dde-7cf5-8000-5dc93b83e579/agent.py",
+      "sha256": "e409dfc3cd1f89d78b4d919ca88c7aa2bf9239516e63dde2a033c1a60fa4eed2",
+      "bytes": 139541,
+      "line_count": 3156
+    },
+    {
+      "agent_version_id": "069ea676-5c3d-7b8a-8000-73054feb4ba6",
+      "status": "original_archive",
+      "path": "winners/agents/069ea676-5c3d-7b8a-8000-73054feb4ba6/agent.py",
+      "sha256": "fcd45ae554d3a89a1aad73d3a994e4d1f916df0320b40123d4ff84590b956fdc",
+      "bytes": 132607,
+      "line_count": 3594
+    },
+    {
+      "agent_version_id": "069eb1be-ea8d-7975-8000-c23cc3587be9",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/069eb1be-ea8d-7975-8000-c23cc3587be9/agent.py",
+      "sha256": "a1e8e1da1cf3cad057844db4f053df37515621f6536a55e796beb369c75dba25",
+      "bytes": 133467,
+      "line_count": 3618
+    },
+    {
+      "agent_version_id": "069eba98-cacb-7936-8000-481b5437b2b8",
+      "status": "original_archive",
+      "path": "winners/agents/069eba98-cacb-7936-8000-481b5437b2b8/agent.py",
+      "sha256": "b09fcd6269212fe92a64f3b85def2c4a182d45fab18ec93dff1ccb6ced7f2730",
+      "bytes": 409558,
+      "line_count": 9822
+    },
+    {
+      "agent_version_id": "069ebb08-6e80-74e6-8000-66ae49e46754",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/069ebb08-6e80-74e6-8000-66ae49e46754/agent.py",
+      "sha256": "c3d688d7ba30d10f6c07d95971f707ec0fda80949f184a0c6ad256ad784c22d0",
+      "bytes": 139376,
+      "line_count": 3473
+    },
+    {
+      "agent_version_id": "069eec7a-3471-727a-8000-e2df7af040f2",
+      "status": "original_archive",
+      "path": "winners/agents/069eec7a-3471-727a-8000-e2df7af040f2/agent.py",
+      "sha256": "5a2911d874b9344d842de6eeeb18848f64091ea4d61b7e58eaf4dcf218816ebc",
+      "bytes": 150569,
+      "line_count": 3465
+    },
+    {
+      "agent_version_id": "069ef365-94c4-72b0-8000-61b2ab7876bc",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/069ef365-94c4-72b0-8000-61b2ab7876bc/agent.py",
+      "sha256": "69fb79c538afd05a2d3ced87069cc52c36fa3dabe915a4225a0ed6ceda28f269",
+      "bytes": 182581,
+      "line_count": 4254
+    },
+    {
+      "agent_version_id": "069ef7ea-8c4c-7d85-8000-bd13e7f1be85",
+      "status": "original_archive",
+      "path": "winners/agents/069ef7ea-8c4c-7d85-8000-bd13e7f1be85/agent.py",
+      "sha256": "7200d90576fe0408ec4da54222cf61eebe89896a5f059b90d143e2fec548e639",
+      "bytes": 103520,
+      "line_count": 2506
+    },
+    {
+      "agent_version_id": "069efaca-d26f-7c79-8000-778c99602009",
+      "status": "original_archive",
+      "path": "winners/agents/069efaca-d26f-7c79-8000-778c99602009/agent.py",
+      "sha256": "8a28227564027ef6088a91ad2ae9b9d6a6693a7ca5152914f3b35bdf3f9f49a6",
+      "bytes": 129585,
+      "line_count": 3154
+    },
+    {
+      "agent_version_id": "069f4d11-0b9a-713d-8000-67ce909aff15",
+      "status": "original_archive",
+      "path": "winners/agents/069f4d11-0b9a-713d-8000-67ce909aff15/agent.py",
+      "sha256": "f351078d97620f42d78e156c9737cdfb71469cf10de0f2716d58f3bc46a7b297",
+      "bytes": 130192,
+      "line_count": 3088
+    },
+    {
+      "agent_version_id": "069f5e18-bcf4-78b8-8000-0dc4b491a3cf",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/069f5e18-bcf4-78b8-8000-0dc4b491a3cf/agent.py",
+      "sha256": "47fd5fc2edcc775036a6db638e6e2f4d101a90b9a71076a8066a47b837fd79e9",
+      "bytes": 156752,
+      "line_count": 4214
+    },
+    {
+      "agent_version_id": "069f6cd5-a613-77b0-8000-d0e91b386e76",
+      "status": "original_archive",
+      "path": "winners/agents/069f6cd5-a613-77b0-8000-d0e91b386e76/agent.py",
+      "sha256": "4ccce83fb9fb84427d1011588188c0048320258c03a5c7b985cf05df95958840",
+      "bytes": 181100,
+      "line_count": 4315
+    },
+    {
+      "agent_version_id": "069f8439-b719-7781-8000-997bd663cef9",
+      "status": "original_archive",
+      "path": "winners/agents/069f8439-b719-7781-8000-997bd663cef9/agent.py",
+      "sha256": "ca5723b56d734cca122cb3c13815f05edcc5f24bf8d7b5555de2ba30d7b116de",
+      "bytes": 152551,
+      "line_count": 2531
+    },
+    {
+      "agent_version_id": "069f9a58-8fd6-77d0-8000-081919bf0464",
+      "status": "original_archive",
+      "path": "winners/agents/069f9a58-8fd6-77d0-8000-081919bf0464/agent.py",
+      "sha256": "45e4b688d1801bfea34577ab24697a2863f72e60439eaa589cf41740a90b2201",
+      "bytes": 173894,
+      "line_count": 4044
+    },
+    {
+      "agent_version_id": "069fa2f7-2573-7863-8000-39da5eb5731f",
+      "status": "original_archive",
+      "path": "winners/agents/069fa2f7-2573-7863-8000-39da5eb5731f/agent.py",
+      "sha256": "e803bc5f2a841d9e13de196828eafb8a2fbadba297298fb19afac939a088699f",
+      "bytes": 151428,
+      "line_count": 2300
+    },
+    {
+      "agent_version_id": "069faf1a-fe22-7f9c-8000-9499da048d42",
+      "status": "original_archive",
+      "path": "winners/agents/069faf1a-fe22-7f9c-8000-9499da048d42/agent.py",
+      "sha256": "1899c0c887133e89818fbb072c713dd62de9a2fb08b6d17e9589ae0343d2530c",
+      "bytes": 159279,
+      "line_count": 2480
+    },
+    {
+      "agent_version_id": "069fb86e-cbcb-79bc-8000-432707c1bfdb",
+      "status": "original_archive",
+      "path": "winners/agents/069fb86e-cbcb-79bc-8000-432707c1bfdb/agent.py",
+      "sha256": "e4fde60e5a8ec668ae1f0b66cff2b005244d7d96a31a246135fe6d2c93e7f1a3",
+      "bytes": 126791,
+      "line_count": 1850
+    },
+    {
+      "agent_version_id": "069fb8b2-7cfd-7dd5-8000-1d62722c4550",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/069fb8b2-7cfd-7dd5-8000-1d62722c4550/agent.py",
+      "sha256": "29c53b71f826c4cc3e550b36e4ef063dad58d487e9beca1e2e7b8a94d90328e7",
+      "bytes": 357732,
+      "line_count": 9018
+    },
+    {
+      "agent_version_id": "069fc193-ca00-75ed-8000-4c124548f26a",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/069fc193-ca00-75ed-8000-4c124548f26a/agent.py",
+      "sha256": "14e6c21f76bb184a8518462412a845c9a09ffb39acbcc05fb21e082ee887bb87",
+      "bytes": 164990,
+      "line_count": 4085
+    },
+    {
+      "agent_version_id": "069fc5ee-0738-7d50-8000-d620ec6c56ad",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/069fc5ee-0738-7d50-8000-d620ec6c56ad/agent.py",
+      "sha256": "6f623e0283da1165bcf072176d85b123f973bbff4f95ac0e78b61e5aed3a6f24",
+      "bytes": 222569,
+      "line_count": 3853
+    },
+    {
+      "agent_version_id": "069ff634-0daf-7b15-8000-3aa6174af635",
+      "status": "original_archive",
+      "path": "winners/agents/069ff634-0daf-7b15-8000-3aa6174af635/agent.py",
+      "sha256": "090938ebb594e6e84b3f564273d9f4eb8ae81f410680b2b50635fe003b0b4e0d",
+      "bytes": 188369,
+      "line_count": 2566
+    },
+    {
+      "agent_version_id": "06a0057e-13a3-77bf-8000-82fa383d6162",
+      "status": "original_archive",
+      "path": "winners/agents/06a0057e-13a3-77bf-8000-82fa383d6162/agent.py",
+      "sha256": "1932a9339f47d1b20170eddb4d909aee01eba3c6a76105eb634f50e051d40181",
+      "bytes": 188776,
+      "line_count": 4884
+    },
+    {
+      "agent_version_id": "06a02a00-fee7-7e47-8000-629ee757a0db",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a02a00-fee7-7e47-8000-629ee757a0db/agent.py",
+      "sha256": "b48e6fa39ec3dc82c74ef36125193585e2a9d500362096ac62af344b1c6e0185",
+      "bytes": 163893,
+      "line_count": 2851
+    },
+    {
+      "agent_version_id": "06a048b3-65f9-79e7-8000-f65108d91690",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a048b3-65f9-79e7-8000-f65108d91690/agent.py",
+      "sha256": "c77be7de1226886e4302ef49498050dfb4457fc0658517833da9164875fee0d1",
+      "bytes": 315784,
+      "line_count": 6618
+    },
+    {
+      "agent_version_id": "06a04ffb-cc98-7f17-8000-fffec20e7150",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a04ffb-cc98-7f17-8000-fffec20e7150/agent.py",
+      "sha256": "84f0429bb95b754170a689d176bc49730cf148cf88ac2542c499a10a6c4921f2",
+      "bytes": 188390,
+      "line_count": 2641
+    },
+    {
+      "agent_version_id": "06a0747c-a978-72bf-8000-883713771006",
+      "status": "original_archive",
+      "path": "winners/agents/06a0747c-a978-72bf-8000-883713771006/agent.py",
+      "sha256": "179d93f30da30ead4d4c0494d2b20b8c103ec7170b6a3c64f2e0ac0c3ac7d471",
+      "bytes": 287219,
+      "line_count": 6965
+    },
+    {
+      "agent_version_id": "06a07aab-e3cd-73e8-8000-390b8dffbdf5",
+      "status": "original_archive",
+      "path": "winners/agents/06a07aab-e3cd-73e8-8000-390b8dffbdf5/agent.py",
+      "sha256": "6231a61e708c0e5085c32addb2ef53f8879457c2e4f1fbf8fc20322756e5ee08",
+      "bytes": 271249,
+      "line_count": 6724
+    },
+    {
+      "agent_version_id": "06a082d3-c4c2-7743-8000-a8400d919ac1",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a082d3-c4c2-7743-8000-a8400d919ac1/agent.py",
+      "sha256": "07aed9a10d06294d98c18ab617fce5632f271c2fd9fc0420b1b48431f5191db3",
+      "bytes": 291948,
+      "line_count": 7080
+    },
+    {
+      "agent_version_id": "06a0916d-891c-75f8-8000-c607ddb01d23",
+      "status": "original_archive",
+      "path": "winners/agents/06a0916d-891c-75f8-8000-c607ddb01d23/agent.py",
+      "sha256": "dc7b9558656fd855be8010ed887f110c33cbab0f59db3ddea49c8c7e925ea885",
+      "bytes": 273900,
+      "line_count": 6699
+    },
+    {
+      "agent_version_id": "06a09c21-ae0f-797d-8000-5665c918dacc",
+      "status": "original_archive",
+      "path": "winners/agents/06a09c21-ae0f-797d-8000-5665c918dacc/agent.py",
+      "sha256": "c3f8b4358dfe2bf32ea76479991967b3f1f190c6485f24db457f7dbdf6a7e0eb",
+      "bytes": 310055,
+      "line_count": 7241
+    },
+    {
+      "agent_version_id": "06a0b3e4-f172-735e-8000-b0469300ae7c",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a0b3e4-f172-735e-8000-b0469300ae7c/agent.py",
+      "sha256": "fb996a00ae082c1c5ad0ba37ffbbf8e1da4fd4994506e6bde526302b95adb58f",
+      "bytes": 286755,
+      "line_count": 7036
+    },
+    {
+      "agent_version_id": "06a0b3f5-1436-7c10-8000-20533b0a0c9a",
+      "status": "original_archive",
+      "path": "winners/agents/06a0b3f5-1436-7c10-8000-20533b0a0c9a/agent.py",
+      "sha256": "f23d9f6336a8f585b287bf0ce843a6d1bde3c11b59b074eacc88bd034dd88409",
+      "bytes": 209244,
+      "line_count": 5301
+    },
+    {
+      "agent_version_id": "06a0c37a-852d-7004-8000-2326c34e6213",
+      "status": "original_archive",
+      "path": "winners/agents/06a0c37a-852d-7004-8000-2326c34e6213/agent.py",
+      "sha256": "61c01b23c2a2a97c3550502ef9a7f1fbbe3025f3f0402d94b5aaf5300be60577",
+      "bytes": 204482,
+      "line_count": 5027
+    },
+    {
+      "agent_version_id": "06a0c768-cfb2-738e-8000-634d94211491",
+      "status": "original_archive",
+      "path": "winners/agents/06a0c768-cfb2-738e-8000-634d94211491/agent.py",
+      "sha256": "29e0b38f00dd39875b3030884bfc49c589fea9f2d08a621338540336c6663e98",
+      "bytes": 278435,
+      "line_count": 6524
+    },
+    {
+      "agent_version_id": "06a0c856-159c-71e3-8000-7c91b789a1f6",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a0c856-159c-71e3-8000-7c91b789a1f6/agent.py",
+      "sha256": "7967a475af59225e7036173941a6708cdb5f07af4dddfc403498c9f212ba3ed0",
+      "bytes": 371002,
+      "line_count": 6403
+    },
+    {
+      "agent_version_id": "06a0effc-483f-7200-8000-e8e4ca2ec1b9",
+      "status": "original_archive",
+      "path": "winners/agents/06a0effc-483f-7200-8000-e8e4ca2ec1b9/agent.py",
+      "sha256": "49de301dd0e6df30fd4f5ba6fcf64fa92885d04290994d2afbab8ec7f747db76",
+      "bytes": 300967,
+      "line_count": 7448
+    },
+    {
+      "agent_version_id": "06a0fc87-0dbf-7a0a-8000-03623590051d",
+      "status": "original_archive",
+      "path": "winners/agents/06a0fc87-0dbf-7a0a-8000-03623590051d/agent.py",
+      "sha256": "e455a22353a4cd7c71d6316ae6f54bc52da9714bbaef4324763a93ab4c25983d",
+      "bytes": 241979,
+      "line_count": 3611
+    },
+    {
+      "agent_version_id": "06a0fcc2-53de-7e25-8000-91192bcc8938",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a0fcc2-53de-7e25-8000-91192bcc8938/agent.py",
+      "sha256": "c547545e3c1181f7cb6d689b8298698c1c9701338305edc9ff05d9a06d7b624c",
+      "bytes": 318035,
+      "line_count": 7984
+    },
+    {
+      "agent_version_id": "06a0ff2e-d936-7402-8000-14a0abee0937",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a0ff2e-d936-7402-8000-14a0abee0937/agent.py",
+      "sha256": "bb9c9a8683bf816202b4063fbe0f7e0dc8ee75035c443982b4a06b4523fc4eb6",
+      "bytes": 317579,
+      "line_count": 7739
+    },
+    {
+      "agent_version_id": "06a0ff68-10f6-7631-8000-a67f7901d3fb",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a0ff68-10f6-7631-8000-a67f7901d3fb/agent.py",
+      "sha256": "a2ad8093eeb477b801a7841319543dd16a3f858dff9709aca32bc4198e4b9b33",
+      "bytes": 365244,
+      "line_count": 7306
+    },
+    {
+      "agent_version_id": "06a1174a-7018-7487-8000-4735b9aef874",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a1174a-7018-7487-8000-4735b9aef874/agent.py",
+      "sha256": "5b949a277232a1304242cb534c032fe7db81ba123b427fc9f70b5fd0a77df058",
+      "bytes": 281639,
+      "line_count": 6812
+    },
+    {
+      "agent_version_id": "06a11bc9-27e8-7ee6-8000-f8208f5b139d",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a11bc9-27e8-7ee6-8000-f8208f5b139d/agent.py",
+      "sha256": "ab2a67f5271efff350bd54616bafda65bb0579b81569ecd449459757c059f273",
+      "bytes": 193489,
+      "line_count": 4640
+    },
+    {
+      "agent_version_id": "06a11df8-f9a5-75ee-8000-fa3271e7bb16",
+      "status": "original_archive",
+      "path": "winners/agents/06a11df8-f9a5-75ee-8000-fa3271e7bb16/agent.py",
+      "sha256": "e17e477d6af0b35c9e438ee4545f87079af90c97b274cc84839cbc91712b7588",
+      "bytes": 277488,
+      "line_count": 6942
+    },
+    {
+      "agent_version_id": "06a126a9-c99d-725a-8000-cc04809f6198",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a126a9-c99d-725a-8000-cc04809f6198/agent.py",
+      "sha256": "3b65f6b53fee957000ef0236fd2b1c902cde5a470930d7176e8d7f7eb8d61ebc",
+      "bytes": 333645,
+      "line_count": 7304
+    },
+    {
+      "agent_version_id": "06a151f0-8dc2-7928-8000-a29b76881f3a",
+      "status": "original_archive",
+      "path": "winners/agents/06a151f0-8dc2-7928-8000-a29b76881f3a/agent.py",
+      "sha256": "92dff437ebcf1eed19ed6c139bee9880ce87e06981b3087d8c3a0f2e4087380f",
+      "bytes": 206416,
+      "line_count": 4761
+    },
+    {
+      "agent_version_id": "06a15259-8816-7e59-8000-f274f3b98857",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a15259-8816-7e59-8000-f274f3b98857/agent.py",
+      "sha256": "bb8490b9e78370bd0c501b73f78174e9facc7843da8123beb088ca378ecfba99",
+      "bytes": 324778,
+      "line_count": 7812
+    },
+    {
+      "agent_version_id": "06a15ce1-b8c6-7acb-8000-b77dc1e11bd1",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a15ce1-b8c6-7acb-8000-b77dc1e11bd1/agent.py",
+      "sha256": "c8fcbd4491db73be6a446b94bd67fbedd35f9ebb64cb3e30c18a45a361c79960",
+      "bytes": 278143,
+      "line_count": 6639
+    },
+    {
+      "agent_version_id": "06a15d71-3373-713e-8000-882acdab2b70",
+      "status": "original_archive",
+      "path": "winners/agents/06a15d71-3373-713e-8000-882acdab2b70/agent.py",
+      "sha256": "c9de88db65411c066614348aec2c3740097d9bd4fb7791b7b815f70df942cb6d",
+      "bytes": 211405,
+      "line_count": 5511
+    },
+    {
+      "agent_version_id": "06a1682b-6e3a-7890-8000-1eb02106d5d0",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a1682b-6e3a-7890-8000-1eb02106d5d0/agent.py",
+      "sha256": "9c1e3d982efa2b825a51ee23b5dfa5d3d4110961ed9327c86dbb90d020c4b3d3",
+      "bytes": 306924,
+      "line_count": 7600
+    },
+    {
+      "agent_version_id": "06a16d22-c535-713b-8000-28843a8cb8ed",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a16d22-c535-713b-8000-28843a8cb8ed/agent.py",
+      "sha256": "74408efba3078d5643b58b9067adbb3afd5bc621488ca05a48adb7ad54fa0da6",
+      "bytes": 323006,
+      "line_count": 8197
+    },
+    {
+      "agent_version_id": "06a18c98-bf7e-733e-8000-43289017f482",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a18c98-bf7e-733e-8000-43289017f482/agent.py",
+      "sha256": "5705f3b55b829aad012b248c22e825fbaa12c840e9d3d1d5495a53f737f4b9ef",
+      "bytes": 223123,
+      "line_count": 3394
+    },
+    {
+      "agent_version_id": "06a1c33a-18a8-748e-8000-f2cc51456165",
+      "status": "original_archive",
+      "path": "winners/agents/06a1c33a-18a8-748e-8000-f2cc51456165/agent.py",
+      "sha256": "562a5d7babdd9e953fb38caa8f2d82f7a65d77434a49f593e0306ad7d6e02c08",
+      "bytes": 448825,
+      "line_count": 11225
+    },
+    {
+      "agent_version_id": "06a1c567-3d91-764f-8000-08ed6d9ca176",
+      "status": "original_archive",
+      "path": "winners/agents/06a1c567-3d91-764f-8000-08ed6d9ca176/agent.py",
+      "sha256": "9f5d0cada03c3aa65a6869c8a17f099eb1814b75fa85f1b02903f51ee91edb9e",
+      "bytes": 307701,
+      "line_count": 7024
+    },
+    {
+      "agent_version_id": "06a1c647-f458-7b32-8000-2cb9791f18c1",
+      "status": "original_archive",
+      "path": "winners/agents/06a1c647-f458-7b32-8000-2cb9791f18c1/agent.py",
+      "sha256": "dc3edcdef5392e342d3c70579d7af3dcd802566101545f555c9e9449786f89f5",
+      "bytes": 238652,
+      "line_count": 4011
+    },
+    {
+      "agent_version_id": "06a1d609-62ac-7093-8000-f6ee1f487cdb",
+      "status": "original_archive",
+      "path": "winners/agents/06a1d609-62ac-7093-8000-f6ee1f487cdb/agent.py",
+      "sha256": "bf396747d5e7cfe1d42df39fee1578806a7d52b47f627df26a0042091b10b96d",
+      "bytes": 335653,
+      "line_count": 5306
+    },
+    {
+      "agent_version_id": "06a1d983-5f2a-701c-8000-6c2e63a069d0",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a1d983-5f2a-701c-8000-6c2e63a069d0/agent.py",
+      "sha256": "de477e94d8122542df02b7a7f7133d41ff57091826e2f4ec7726fc04b6d87a8d",
+      "bytes": 319283,
+      "line_count": 7683
+    },
+    {
+      "agent_version_id": "06a1f1bb-c928-7845-8000-cb2253d1e5f1",
+      "status": "original_archive",
+      "path": "winners/agents/06a1f1bb-c928-7845-8000-cb2253d1e5f1/agent.py",
+      "sha256": "4cd99f67c4325f4eead87e30aec35d2cb6b7e9edbd18558c8c8f22ab6ec44429",
+      "bytes": 350573,
+      "line_count": 6455
+    },
+    {
+      "agent_version_id": "06a20b5b-79c5-76c6-8000-4f0bdfed2172",
+      "status": "original_archive",
+      "path": "winners/agents/06a20b5b-79c5-76c6-8000-4f0bdfed2172/agent.py",
+      "sha256": "c8fcbd4491db73be6a446b94bd67fbedd35f9ebb64cb3e30c18a45a361c79960",
+      "bytes": 278143,
+      "line_count": 6639
+    },
+    {
+      "agent_version_id": "06a225a6-65df-75b0-8000-46be30bf3b6c",
+      "status": "original_archive",
+      "path": "winners/agents/06a225a6-65df-75b0-8000-46be30bf3b6c/agent.py",
+      "sha256": "fe628edc186eeb0c25ebd43f34fd4d0296c810b855c9ddbe02bc911168338e61",
+      "bytes": 349729,
+      "line_count": 5732
+    },
+    {
+      "agent_version_id": "06a226d8-8942-78a8-8000-27471948df57",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a226d8-8942-78a8-8000-27471948df57/agent.py",
+      "sha256": "92791abff72ecf950a11bbb5ab95d0153d024e3b9b6ec02b40be29d78f72dc29",
+      "bytes": 346694,
+      "line_count": 5523
+    },
+    {
+      "agent_version_id": "06a22c6f-f127-7122-8000-eac9e7c61bff",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a22c6f-f127-7122-8000-eac9e7c61bff/agent.py",
+      "sha256": "8272c2d569ff5e172731358b46e0ba39c5a96d2bc3af741e7b3820de732426a0",
+      "bytes": 298023,
+      "line_count": 7078
+    },
+    {
+      "agent_version_id": "06a22d4a-04c1-7dff-8000-6e1b045227aa",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a22d4a-04c1-7dff-8000-6e1b045227aa/agent.py",
+      "sha256": "3b4dd4284086b297c013cdd0715e0eb7a37d983c708d484ce866daff0fc6d542",
+      "bytes": 378798,
+      "line_count": 6072
+    },
+    {
+      "agent_version_id": "06a2345a-521e-7da4-8000-d81ea02cdeb8",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a2345a-521e-7da4-8000-d81ea02cdeb8/agent.py",
+      "sha256": "b5d7144a176e90329e3757806432dd4d824b70c2be7b2020cacf2c3cc12b3fd1",
+      "bytes": 439968,
+      "line_count": 6891
+    },
+    {
+      "agent_version_id": "06a25246-7450-7672-8000-610d4d52c6f7",
+      "status": "original_archive",
+      "path": "winners/agents/06a25246-7450-7672-8000-610d4d52c6f7/agent.py",
+      "sha256": "95f4d6e68b2a218f52fae4e6717d954b535351f2f31f6414b9c1740c6509e441",
+      "bytes": 328407,
+      "line_count": 4892
+    },
+    {
+      "agent_version_id": "06a26598-609c-72db-8000-27c2a1fa01a4",
+      "status": "original_archive",
+      "path": "winners/agents/06a26598-609c-72db-8000-27c2a1fa01a4/agent.py",
+      "sha256": "552ce5de3652d93370e2c4a7ae954c8c737a5fdf3d6580a2368d635b246df4b6",
+      "bytes": 923952,
+      "line_count": 14984
+    },
+    {
+      "agent_version_id": "06a269ce-983b-7cb9-8000-bb33d91c567c",
+      "status": "original_archive",
+      "path": "winners/agents/06a269ce-983b-7cb9-8000-bb33d91c567c/agent.py",
+      "sha256": "7089c0af6672a2d2fa9617e880ba9c6478913c12a3c372f73457605f3fdd1315",
+      "bytes": 567132,
+      "line_count": 11929
+    },
+    {
+      "agent_version_id": "06a27fdc-7ec1-78bd-8000-750e05d065a9",
+      "status": "original_archive",
+      "path": "winners/agents/06a27fdc-7ec1-78bd-8000-750e05d065a9/agent.py",
+      "sha256": "602850cc8f2ef724f475321373728b4759be4cb97bd669c5a294c2119bda9aa7",
+      "bytes": 846939,
+      "line_count": 11953
+    },
+    {
+      "agent_version_id": "06a29092-cca1-7151-8000-1bcfa2bbc760",
+      "status": "original_archive",
+      "path": "winners/agents/06a29092-cca1-7151-8000-1bcfa2bbc760/agent.py",
+      "sha256": "1b22fbc4cd342fbdcb83b822393ab41b917bdd1abceeeea10e3b53b4f6003333",
+      "bytes": 791537,
+      "line_count": 11555
+    },
+    {
+      "agent_version_id": "06a2af8f-d9aa-7536-8000-b8038599083d",
+      "status": "original_archive",
+      "path": "winners/agents/06a2af8f-d9aa-7536-8000-b8038599083d/agent.py",
+      "sha256": "6187ca419e983238ddb0111352b51e0e1879fa3f08285b65281cf53c304a7b52",
+      "bytes": 582946,
+      "line_count": 10003
+    },
+    {
+      "agent_version_id": "06a2d78a-5060-7b6f-8000-4428cc044853",
+      "status": "original_archive",
+      "path": "winners/agents/06a2d78a-5060-7b6f-8000-4428cc044853/agent.py",
+      "sha256": "54b281da40bb07c95b0b71fba0841f199b14ab8b010787c42da04d6637eea3d4",
+      "bytes": 342909,
+      "line_count": 5157
+    },
+    {
+      "agent_version_id": "06a2d8fb-04a5-7a7e-8000-e760b16aa6b5",
+      "status": "original_archive",
+      "path": "winners/agents/06a2d8fb-04a5-7a7e-8000-e760b16aa6b5/agent.py",
+      "sha256": "d10e1df297648cf8ff6ba3a789b9c640cfc1f2fe7c012b7e0226c1978ed51303",
+      "bytes": 571029,
+      "line_count": 8864
+    },
+    {
+      "agent_version_id": "06a30448-95a3-7e3b-8000-dcde6508d5db",
+      "status": "original_archive",
+      "path": "winners/agents/06a30448-95a3-7e3b-8000-dcde6508d5db/agent.py",
+      "sha256": "709c6dc25106ed68fdba44ad0e0c7f9bc85206e1cdbc32e07777ec31338f841f",
+      "bytes": 605071,
+      "line_count": 10295
+    },
+    {
+      "agent_version_id": "06a3191e-16dc-72f4-8000-edd29bcc0347",
+      "status": "original_archive",
+      "path": "winners/agents/06a3191e-16dc-72f4-8000-edd29bcc0347/agent.py",
+      "sha256": "0e150b969bef8ddbce48c9bbc22fac991d3662f6f768f67ed45bee9c88b0efd6",
+      "bytes": 637080,
+      "line_count": 11908
+    },
+    {
+      "agent_version_id": "06a32a3b-32d8-7aa7-8000-0126ace3bfb7",
+      "status": "original_archive",
+      "path": "winners/agents/06a32a3b-32d8-7aa7-8000-0126ace3bfb7/agent.py",
+      "sha256": "9421640c4ceff2e5cb060f5a4f4264bc51229f0cebb4de85fdec6d60d85c011d",
+      "bytes": 696862,
+      "line_count": 9982
+    },
+    {
+      "agent_version_id": "06a335c3-c412-72c8-8000-7c0570f08c1f",
+      "status": "original_archive",
+      "path": "winners/agents/06a335c3-c412-72c8-8000-7c0570f08c1f/agent.py",
+      "sha256": "195853d68715fcf18a2e047b40f840d2d6563e7406ec619ca514740d89629768",
+      "bytes": 554362,
+      "line_count": 7967
+    },
+    {
+      "agent_version_id": "06a33c7d-634f-7b9d-8000-9ab24e9f3f35",
+      "status": "original_archive",
+      "path": "winners/agents/06a33c7d-634f-7b9d-8000-9ab24e9f3f35/agent.py",
+      "sha256": "66ec766a89fff35004a9c6f9aabbcfb791c466f3d7282f17b3947cddd673f3d9",
+      "bytes": 372881,
+      "line_count": 6405
+    },
+    {
+      "agent_version_id": "06a36db4-ffc6-7f74-8000-1ed1815f20ae",
+      "status": "original_archive",
+      "path": "winners/agents/06a36db4-ffc6-7f74-8000-1ed1815f20ae/agent.py",
+      "sha256": "d5a04cc90a6421f587bd23e106d5a98373e56b69b385d6c0633e048047163b12",
+      "bytes": 538570,
+      "line_count": 8871
+    },
+    {
+      "agent_version_id": "06a36dcb-5a44-7e3e-8000-1f9837991b17",
+      "status": "original_archive",
+      "path": "winners/agents/06a36dcb-5a44-7e3e-8000-1f9837991b17/agent.py",
+      "sha256": "3e2945eacb0f31f20340f3e995d49db278ab7abb754dd7825f66c8d41d274b0c",
+      "bytes": 907010,
+      "line_count": 15195
+    },
+    {
+      "agent_version_id": "06a37e0f-b64f-7503-8000-9297e9b6221d",
+      "status": "original_archive",
+      "path": "winners/agents/06a37e0f-b64f-7503-8000-9297e9b6221d/agent.py",
+      "sha256": "fdeaf2cf049f741fa820213349715e9f024579d855a3aac9727e96f3f259a4c8",
+      "bytes": 1031976,
+      "line_count": 15946
+    },
+    {
+      "agent_version_id": "06a37e54-47ca-78fa-8000-001a2c853334",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a37e54-47ca-78fa-8000-001a2c853334/agent.py",
+      "sha256": "afd929cccb7d37dbc876138f2194b2885f448dba4c309667fac9cb3929a980f7",
+      "bytes": 896352,
+      "line_count": 18991
+    },
+    {
+      "agent_version_id": "06a37f61-87ce-75ad-8000-4b017eb869fb",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a37f61-87ce-75ad-8000-4b017eb869fb/agent.py",
+      "sha256": "802e6aac58b57e089527b5a3c885a69c8ae3bc63b06ba3f9b7090a57446b4783",
+      "bytes": 740478,
+      "line_count": 11074
+    },
+    {
+      "agent_version_id": "06a39724-b1c3-74b6-8000-5537191736ab",
+      "status": "original_archive",
+      "path": "winners/agents/06a39724-b1c3-74b6-8000-5537191736ab/agent.py",
+      "sha256": "c3b7dec73bb47cadb88fa23cdee66ef60229c9ab1af71ac5558da40e2ca462eb",
+      "bytes": 576327,
+      "line_count": 12281
+    },
+    {
+      "agent_version_id": "06a3973d-57d7-7889-8000-46c49b292553",
+      "status": "original_archive",
+      "path": "winners/agents/06a3973d-57d7-7889-8000-46c49b292553/agent.py",
+      "sha256": "802e6aac58b57e089527b5a3c885a69c8ae3bc63b06ba3f9b7090a57446b4783",
+      "bytes": 740478,
+      "line_count": 11074
+    },
+    {
+      "agent_version_id": "06a3c0f0-9aa7-7c7e-8000-fed7486fdc79",
+      "status": "original_archive",
+      "path": "winners/agents/06a3c0f0-9aa7-7c7e-8000-fed7486fdc79/agent.py",
+      "sha256": "e8c94f059c7187bcb29a587f7a898fc54941ccdf2dbd55cd9374e1966d9a3fe3",
+      "bytes": 499212,
+      "line_count": 11838
+    },
+    {
+      "agent_version_id": "06a3d38f-6e69-7173-8000-07dddeeb0a9b",
+      "status": "original_archive",
+      "path": "winners/agents/06a3d38f-6e69-7173-8000-07dddeeb0a9b/agent.py",
+      "sha256": "545bfcae4de5abf1263ce144a4f3588e79f651cf355edcec95e0c421073a1c4e",
+      "bytes": 766706,
+      "line_count": 12447
+    },
+    {
+      "agent_version_id": "06a3e028-e3d9-7791-8000-c638a88dd49b",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a3e028-e3d9-7791-8000-c638a88dd49b/agent.py",
+      "sha256": "e7d411592a75b6a3d8307a20bdd28f208138aee13e28d0da7ff76f363c7ecd44",
+      "bytes": 162810,
+      "line_count": 3939
+    },
+    {
+      "agent_version_id": "06a3e333-7040-78b5-8000-638a8c49401a",
+      "status": "original_archive",
+      "path": "winners/agents/06a3e333-7040-78b5-8000-638a8c49401a/agent.py",
+      "sha256": "08adb63ac869c14dbc0cc1d41293154c50cdd52034af307ca56cf05a185a1396",
+      "bytes": 514141,
+      "line_count": 12853
+    },
+    {
+      "agent_version_id": "06a4019c-b7bc-7cbd-8000-518e55e122c6",
+      "status": "original_archive",
+      "path": "winners/agents/06a4019c-b7bc-7cbd-8000-518e55e122c6/agent.py",
+      "sha256": "12baf3e313033d31bb8333c59b5208fa5384b06643cb04b6605985c91ebe702e",
+      "bytes": 1032362,
+      "line_count": 15957
+    },
+    {
+      "agent_version_id": "06a420e8-9ddf-7e1f-8000-8d912a57e194",
+      "status": "original_archive",
+      "path": "winners/agents/06a420e8-9ddf-7e1f-8000-8d912a57e194/agent.py",
+      "sha256": "64804c4c44ea88a982d2681fcca32f30b1cbf60d6d92aa5e415d86d4a9f5e16f",
+      "bytes": 595649,
+      "line_count": 9561
+    },
+    {
+      "agent_version_id": "06a43f51-359e-72df-8000-6d549aeec470",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a43f51-359e-72df-8000-6d549aeec470/agent.py",
+      "sha256": "9a30f312e4e4125e73131d51c991ea0017632310bcf981b3a1b2d7d63d2c337b",
+      "bytes": 155544,
+      "line_count": 2369
+    },
+    {
+      "agent_version_id": "06a45460-d404-7e65-8000-11c3b53c623d",
+      "status": "original_archive",
+      "path": "winners/agents/06a45460-d404-7e65-8000-11c3b53c623d/agent.py",
+      "sha256": "ba18fa454dc3bc7e0b709175c6c66f58248074bd2682b073ea7ca28a038013b7",
+      "bytes": 858608,
+      "line_count": 17702
+    },
+    {
+      "agent_version_id": "06a473b2-f4cb-770b-8000-bca4989d6915",
+      "status": "original_archive",
+      "path": "winners/agents/06a473b2-f4cb-770b-8000-bca4989d6915/agent.py",
+      "sha256": "23dab0b8f9cb91d696f88f7305bec6bbe3f5ff930be5ad8cbf3d442ea3889b2e",
+      "bytes": 404807,
+      "line_count": 7456
+    },
+    {
+      "agent_version_id": "06a474eb-d546-7e8f-8000-1f4e743b75ae",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a474eb-d546-7e8f-8000-1f4e743b75ae/agent.py",
+      "sha256": "0913aea3dfaedbadae50d71293e3791b1d862f0ebcf3ebd382ad06ad35f72d6b",
+      "bytes": 470696,
+      "line_count": 9644
+    },
+    {
+      "agent_version_id": "06a47a79-c60e-7d8f-8000-24b6cd9f9099",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a47a79-c60e-7d8f-8000-24b6cd9f9099/agent.py",
+      "sha256": "d1afa7545ce4a3d67f7957ce7648af0e2e314bd66681a7d4dab5c735c2debefc",
+      "bytes": 178286,
+      "line_count": 3995
+    },
+    {
+      "agent_version_id": "06a48b90-9c7b-7e90-8000-34d16ae86b58",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a48b90-9c7b-7e90-8000-34d16ae86b58/agent.py",
+      "sha256": "31b7db5c5e41b7f44f6913104ea03b3be5ebad011dbc7d562ea5a706aaa2af9a",
+      "bytes": 322379,
+      "line_count": 5563
+    },
+    {
+      "agent_version_id": "06a49d49-12bf-7f86-8000-377bdceb86c5",
+      "status": "original_archive",
+      "path": "winners/agents/06a49d49-12bf-7f86-8000-377bdceb86c5/agent.py",
+      "sha256": "4011d839603484aa010c81a2d594effc0ce5fda809754d306fa85eb272a10d4d",
+      "bytes": 301101,
+      "line_count": 6954
+    },
+    {
+      "agent_version_id": "06a4a818-fc43-7680-8000-ca4e21a3f444",
+      "status": "original_archive",
+      "path": "winners/agents/06a4a818-fc43-7680-8000-ca4e21a3f444/agent.py",
+      "sha256": "5d58be6b8dabe7c5c9a6dc567e0dc40c1975d07e7d3ee6765a4e119e97b1651c",
+      "bytes": 713047,
+      "line_count": 11440
+    },
+    {
+      "agent_version_id": "06a4b3b7-65ad-737c-8000-1e4d267b4ef9",
+      "status": "original_archive",
+      "path": "winners/agents/06a4b3b7-65ad-737c-8000-1e4d267b4ef9/agent.py",
+      "sha256": "3acc561f2c69607ff84ff4048260bd0b8d320b25f270b2e5464c81b6c0a76700",
+      "bytes": 759645,
+      "line_count": 13997
+    },
+    {
+      "agent_version_id": "06a4c98d-d730-7fd7-8000-95be47becfd0",
+      "status": "original_archive",
+      "path": "winners/agents/06a4c98d-d730-7fd7-8000-95be47becfd0/agent.py",
+      "sha256": "4c594314eee7042f24012d5534f1e5d81bf12ee489700677abc6302d716640bf",
+      "bytes": 371029,
+      "line_count": 7505
+    },
+    {
+      "agent_version_id": "06a4e5f8-d136-7102-8000-203d6667a846",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a4e5f8-d136-7102-8000-203d6667a846/agent.py",
+      "sha256": "cfe14312d6958bd24f264f7ba3f7155d67454cc9906af332c54175e001185ba3",
+      "bytes": 635721,
+      "line_count": 10871
+    },
+    {
+      "agent_version_id": "06a4e77d-ec35-7127-8000-fd603203ebe2",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a4e77d-ec35-7127-8000-fd603203ebe2/agent.py",
+      "sha256": "f66c9e4745eb6b9ea837963d2102eceecc1ea019fae06bdec60e677d44d52a11",
+      "bytes": 292677,
+      "line_count": 4910
+    },
+    {
+      "agent_version_id": "06a50db5-ab1c-7ee5-8000-7e818765d5ef",
+      "status": "original_archive",
+      "path": "winners/agents/06a50db5-ab1c-7ee5-8000-7e818765d5ef/agent.py",
+      "sha256": "9cb4c446b37cf00bdaedb608200809e685cd4c9d166a308312206be6e9b7bee3",
+      "bytes": 491049,
+      "line_count": 8276
+    },
+    {
+      "agent_version_id": "06a52853-5c49-7ef7-8000-03cc534c4a0b",
+      "status": "original_archive",
+      "path": "winners/agents/06a52853-5c49-7ef7-8000-03cc534c4a0b/agent.py",
+      "sha256": "aa3b98ac308603650bf1f2c22b8d24dbbfd01bd4b9e19bf8d64cc734ea288add",
+      "bytes": 890022,
+      "line_count": 23154
+    },
+    {
+      "agent_version_id": "06a52901-0bb5-7d9b-8000-0508eb60e88b",
+      "status": "original_archive",
+      "path": "winners/agents/06a52901-0bb5-7d9b-8000-0508eb60e88b/agent.py",
+      "sha256": "728b5a770ee8037a9d98c893ecff1b074760b558eb7006121dd77ec52b88ebe2",
+      "bytes": 539115,
+      "line_count": 8920
+    },
+    {
+      "agent_version_id": "06a552d7-3920-79f0-8000-60f3c46758e7",
+      "status": "original_archive",
+      "path": "winners/agents/06a552d7-3920-79f0-8000-60f3c46758e7/agent.py",
+      "sha256": "6a12403f24977bbecb27633d956b47845391e2154d8a21c76a181da6d88e7d68",
+      "bytes": 241879,
+      "line_count": 5522
+    },
+    {
+      "agent_version_id": "06a567bf-52a0-7953-8000-dbfce2608624",
+      "status": "original_archive",
+      "path": "winners/agents/06a567bf-52a0-7953-8000-dbfce2608624/agent.py",
+      "sha256": "cebd51d0a1d6228b5d9f37f0ec6f75a3b1a2f517d49c02ee78e652a60891becb",
+      "bytes": 206809,
+      "line_count": 4710
+    },
+    {
+      "agent_version_id": "06a5753f-79ae-710c-8000-8e5ab995eaf1",
+      "status": "original_archive",
+      "path": "winners/agents/06a5753f-79ae-710c-8000-8e5ab995eaf1/agent.py",
+      "sha256": "1b83ec857f18c00bdb9adbc3282f6bee7123017f26e5bd35e322cf64802e908b",
+      "bytes": 262442,
+      "line_count": 6022
+    },
+    {
+      "agent_version_id": "06a57542-10eb-7430-8000-24a4bd006a1e",
+      "status": "original_archive",
+      "path": "winners/agents/06a57542-10eb-7430-8000-24a4bd006a1e/agent.py",
+      "sha256": "155f81d0d7bee6f07fc68feb1e134c6b7355c013ab20ebf29ec2af3dc1c257f0",
+      "bytes": 233586,
+      "line_count": 4189
+    },
+    {
+      "agent_version_id": "06a57937-c974-7333-8000-00ad801c2b82",
+      "status": "original_archive",
+      "path": "winners/agents/06a57937-c974-7333-8000-00ad801c2b82/agent.py",
+      "sha256": "52ad4d3ef9adf52b61982999b7abf9c20e1cf17b2dd860924a2d2619b58ff57b",
+      "bytes": 268360,
+      "line_count": 6112
+    },
+    {
+      "agent_version_id": "06a58718-69cd-78d3-8000-e9a54bbc1721",
+      "status": "original_archive",
+      "path": "winners/agents/06a58718-69cd-78d3-8000-e9a54bbc1721/agent.py",
+      "sha256": "a5320d08ef6b8b56338d8e3d7328515000e3095230a588afe25f58eeebe477e1",
+      "bytes": 394830,
+      "line_count": 9293
+    },
+    {
+      "agent_version_id": "06a5a4fb-0da6-7d3a-8000-f78a5033d612",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a5a4fb-0da6-7d3a-8000-f78a5033d612/agent.py",
+      "sha256": "7d33a5749a879b05347a231b0b701d878d8228b5fa82890a288e214cd2e16ef0",
+      "bytes": 267672,
+      "line_count": 5808
+    },
+    {
+      "agent_version_id": "06a5b0f2-b93a-7e15-8000-d50b3232beee",
+      "status": "original_archive",
+      "path": "winners/agents/06a5b0f2-b93a-7e15-8000-d50b3232beee/agent.py",
+      "sha256": "04c1d6a5798a831885411406f9576f56bb71a279fccdcd0460925cbf44f1d367",
+      "bytes": 399124,
+      "line_count": 7788
+    },
+    {
+      "agent_version_id": "06a5b727-fd98-7435-8000-26b458a8640d",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a5b727-fd98-7435-8000-26b458a8640d/agent.py",
+      "sha256": "f0f19cd6699af5fb95755e81b2f152550b93d0cc59395706a7111c02729611e0",
+      "bytes": 417237,
+      "line_count": 7739
+    },
+    {
+      "agent_version_id": "06a5b9e4-ddc4-723e-8000-727b6a82c7eb",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a5b9e4-ddc4-723e-8000-727b6a82c7eb/agent.py",
+      "sha256": "51528f30b4d5a0e97134ed6ea7e5c4bc7531c141bf4fccbfa403986fb8d046ac",
+      "bytes": 260737,
+      "line_count": 4845
+    },
+    {
+      "agent_version_id": "06a5cf52-9c98-7773-8000-27e8a6e48850",
+      "status": "original_archive",
+      "path": "winners/agents/06a5cf52-9c98-7773-8000-27e8a6e48850/agent.py",
+      "sha256": "53988822ddcb4ca02d761c70c822a5ff52b18a9fbd8781a2cf71bfea38285dee",
+      "bytes": 406671,
+      "line_count": 8009
+    },
+    {
+      "agent_version_id": "06a5d7a3-cc2e-7448-8000-bb9f2477d538",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a5d7a3-cc2e-7448-8000-bb9f2477d538/agent.py",
+      "sha256": "331e01348d659e3b6deb676892341d54769a2dd6682444388c27ae155f039572",
+      "bytes": 395911,
+      "line_count": 8033
+    },
+    {
+      "agent_version_id": "06a5e428-3010-7637-8000-07c880d88fcb",
+      "status": "original_archive",
+      "path": "winners/agents/06a5e428-3010-7637-8000-07c880d88fcb/agent.py",
+      "sha256": "add197a4fcf932d9a17ee96173b38bf393c5120fe4c9f4e7a84d5e1703d28d64",
+      "bytes": 240121,
+      "line_count": 4266
+    },
+    {
+      "agent_version_id": "06a5f2db-619a-7402-8000-b439cd17fbb5",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a5f2db-619a-7402-8000-b439cd17fbb5/agent.py",
+      "sha256": "1e2ffdc1ad3bcc4c2afd9939dbc6749d04ec1fede0b71fecbdfdfd6acb9a0e38",
+      "bytes": 289208,
+      "line_count": 6729
+    },
+    {
+      "agent_version_id": "06a5fb8d-9357-73b9-8000-a75407b227e5",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a5fb8d-9357-73b9-8000-a75407b227e5/agent.py",
+      "sha256": "f872968d55acafd8f93f2dbbed3a43ccccca7e1ff8754a9677ffff8eac4f4e8c",
+      "bytes": 738792,
+      "line_count": 11425
+    },
+    {
+      "agent_version_id": "06a60af0-e598-754a-8000-f58efc9e6766",
+      "status": "original_archive",
+      "path": "winners/agents/06a60af0-e598-754a-8000-f58efc9e6766/agent.py",
+      "sha256": "c2804c723daf119b27c9b5955933e79a7977444f80f59f566f97854665dbaded",
+      "bytes": 842436,
+      "line_count": 12096
+    },
+    {
+      "agent_version_id": "06a62423-a8b3-7e53-8000-9c8fc1aee1c4",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a62423-a8b3-7e53-8000-9c8fc1aee1c4/agent.py",
+      "sha256": "773cbf9f11ca6789e25b5879a3756a5739fa1ba48c337899156088a645ca124d",
+      "bytes": 175999,
+      "line_count": 3722
+    },
+    {
+      "agent_version_id": "06a625f1-6afc-73e6-8000-402d9859dd3f",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a625f1-6afc-73e6-8000-402d9859dd3f/agent.py",
+      "sha256": "2f182afc72d847541066155aa9c70123076c513ef00ee30c1a024c98f071d052",
+      "bytes": 196530,
+      "line_count": 4614
+    },
+    {
+      "agent_version_id": "06a63b16-bf9e-7f05-8000-e4e57df14e4c",
+      "status": "original_archive",
+      "path": "winners/agents/06a63b16-bf9e-7f05-8000-e4e57df14e4c/agent.py",
+      "sha256": "5b4faf5fbf75d00d2b8c39382d06449aaf44812bd1380d004e78f13e08fb68aa",
+      "bytes": 1011329,
+      "line_count": 20699
+    },
+    {
+      "agent_version_id": "06a643b7-67ed-7730-8000-9b008dca5a84",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a643b7-67ed-7730-8000-9b008dca5a84/agent.py",
+      "sha256": "e0bc67353d4f25933cbb0ad8a596ada3935c647ff7a42a2108e1edd8c5c8e9fa",
+      "bytes": 602552,
+      "line_count": 11164
+    },
+    {
+      "agent_version_id": "06a64987-79a1-7ae7-8000-318b6cae9f37",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a64987-79a1-7ae7-8000-318b6cae9f37/agent.py",
+      "sha256": "93995ff8b5e4012ca193afe922f87d5f5bf7acf8e1a88035375c18ec30fb7d7f",
+      "bytes": 916158,
+      "line_count": 15500
+    },
+    {
+      "agent_version_id": "06a64ea3-fab2-7ea2-8000-be9cc04444e1",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a64ea3-fab2-7ea2-8000-be9cc04444e1/agent.py",
+      "sha256": "798cf3017f1ab592acd7b880353489565dc8ee0f64c16c5da3bc4bf447192e2d",
+      "bytes": 443401,
+      "line_count": 8445
+    },
+    {
+      "agent_version_id": "06a68755-b485-7c14-8000-81859d9372ca",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a68755-b485-7c14-8000-81859d9372ca/agent.py",
+      "sha256": "c5b8070c3823a2c7bfc8b980067a010bcbc613f7b953d70932efba22f7c3278b",
+      "bytes": 663252,
+      "line_count": 10013
+    },
+    {
+      "agent_version_id": "06a68c79-37e1-74e9-8000-c933e1ca1453",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a68c79-37e1-74e9-8000-c933e1ca1453/agent.py",
+      "sha256": "493af652cd0f09f3e2a3f683629612797456a1b4749cc77683538a55ea83050f",
+      "bytes": 660436,
+      "line_count": 9559
+    },
+    {
+      "agent_version_id": "06a69f92-6b01-7464-8000-3d2846205306",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a69f92-6b01-7464-8000-3d2846205306/agent.py",
+      "sha256": "adb3c57b23fabc6c6da4ad8b75c9d7f17a78b2be39e8e18fd149f8f4b4ca8587",
+      "bytes": 395277,
+      "line_count": 6949
+    },
+    {
+      "agent_version_id": "06a6c28a-f814-77b6-8000-06431b25e9e7",
+      "status": "original_archive",
+      "path": "winners/agents/06a6c28a-f814-77b6-8000-06431b25e9e7/agent.py",
+      "sha256": "30ef543f8930c7b304f9d217871c7f5b5cfad0c55125ff7ba8e16b88a26a5b4e",
+      "bytes": 680659,
+      "line_count": 12495
+    },
+    {
+      "agent_version_id": "06a6df7d-9f03-76d7-8000-517eb55eaf6c",
+      "status": "original_archive",
+      "path": "winners/agents/06a6df7d-9f03-76d7-8000-517eb55eaf6c/agent.py",
+      "sha256": "b1379d225d483dd08650d10110ee2a681a35a26ef2b3ea840e38ff7cf2d612a5",
+      "bytes": 536350,
+      "line_count": 8038
+    },
+    {
+      "agent_version_id": "06a6e1c9-2b06-7e1c-8000-0f15c8af088e",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a6e1c9-2b06-7e1c-8000-0f15c8af088e/agent.py",
+      "sha256": "facb6a71327136134bbaa279e3d484dc2dd9a0c72463c4bc6753457f9d3e0b35",
+      "bytes": 703729,
+      "line_count": 13467
+    },
+    {
+      "agent_version_id": "06a6fc51-08b8-78c4-8000-ad2b44510d35",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a6fc51-08b8-78c4-8000-ad2b44510d35/agent.py",
+      "sha256": "2f40b879cbff8526c545aa606952f981e717720d523f55f24f483803c40247ae",
+      "bytes": 524338,
+      "line_count": 10599
+    },
+    {
+      "agent_version_id": "06a70820-fcd6-7e61-8000-8d4fe11e6e3a",
+      "status": "original_archive",
+      "path": "winners/agents/06a70820-fcd6-7e61-8000-8d4fe11e6e3a/agent.py",
+      "sha256": "47d4fc117e38a944623354e72ec4866dbf7f898cb3a014f76c655d2295b6b5d7",
+      "bytes": 581935,
+      "line_count": 9274
+    },
+    {
+      "agent_version_id": "06a7180d-2e7b-7ecb-8000-063b0b3b4af8",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a7180d-2e7b-7ecb-8000-063b0b3b4af8/agent.py",
+      "sha256": "d540b6abd303b5419712a1305e5311e59ca80620f43bc644126c34b599ddd894",
+      "bytes": 419704,
+      "line_count": 5839
+    },
+    {
+      "agent_version_id": "06a7203d-0158-79d7-8000-601dd5879ab4",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a7203d-0158-79d7-8000-601dd5879ab4/agent.py",
+      "sha256": "4a6e2aad8902ece71d87e573e5fbd70cd8312aef82c70e5691f3ede417414e02",
+      "bytes": 181205,
+      "line_count": 1522
+    },
+    {
+      "agent_version_id": "06a736bb-f9e7-77ce-8000-ed265f1b2dd6",
+      "status": "original_archive",
+      "path": "winners/agents/06a736bb-f9e7-77ce-8000-ed265f1b2dd6/agent.py",
+      "sha256": "41f76a85953e84e070e2e52ec436d2eb26571dc447077e5da0e209aad79080cf",
+      "bytes": 281464,
+      "line_count": 4639
+    },
+    {
+      "agent_version_id": "06a757ef-3050-7816-8000-a7976bf03a41",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a757ef-3050-7816-8000-a7976bf03a41/agent.py",
+      "sha256": "33e76f709499e049ed3a5d81b4db249ab64073aad1eecfe5eadb46d7db87af64",
+      "bytes": 501906,
+      "line_count": 6269
+    },
+    {
+      "agent_version_id": "06a76dac-74eb-74d6-8000-c871e4c55d49",
+      "status": "original_archive",
+      "path": "winners/agents/06a76dac-74eb-74d6-8000-c871e4c55d49/agent.py",
+      "sha256": "47d4fc117e38a944623354e72ec4866dbf7f898cb3a014f76c655d2295b6b5d7",
+      "bytes": 581935,
+      "line_count": 9274
+    },
+    {
+      "agent_version_id": "06a784ee-820f-71f8-8000-54bb5dbdb53d",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a784ee-820f-71f8-8000-54bb5dbdb53d/agent.py",
+      "sha256": "49d035c40ff2401e738610964fa0726579992062580871b395a346154cf7601d",
+      "bytes": 653518,
+      "line_count": 11606
+    },
+    {
+      "agent_version_id": "06a78cda-0604-7c59-8000-8688e3ff497e",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a78cda-0604-7c59-8000-8688e3ff497e/agent.py",
+      "sha256": "1472deb162a06470a89be989ce69cbc7d93a096ac38bf52fa46adfc1ba145d81",
+      "bytes": 307061,
+      "line_count": 5559
+    },
+    {
+      "agent_version_id": "06a79f1b-04d0-74f8-8000-17d5d957b8f0",
+      "status": "original_archive",
+      "path": "winners/agents/06a79f1b-04d0-74f8-8000-17d5d957b8f0/agent.py",
+      "sha256": "11c87cb3b660de285664ccf51d27e2c15ec8c93e02aa639eb346019eb5f050be",
+      "bytes": 721229,
+      "line_count": 12127
+    },
+    {
+      "agent_version_id": "06a7adb8-9d2a-7c7d-8000-02a25efd9a81",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a7adb8-9d2a-7c7d-8000-02a25efd9a81/agent.py",
+      "sha256": "320d797bd43b791cb2743402023f6a2b2531cfe3ae7c6ee96bc178a4152bfc00",
+      "bytes": 900898,
+      "line_count": 14145
+    },
+    {
+      "agent_version_id": "06a7c239-656d-77e0-8000-ff4400096fba",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a7c239-656d-77e0-8000-ff4400096fba/agent.py",
+      "sha256": "c77d2353a3652f3669e4313e883f6eef08d6275a087afa9731ac9ad6a748558d",
+      "bytes": 674950,
+      "line_count": 13073
+    },
+    {
+      "agent_version_id": "06a7d7e9-4fbc-7ef3-8000-5ed809a15c86",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a7d7e9-4fbc-7ef3-8000-5ed809a15c86/agent.py",
+      "sha256": "8eb357f3eb6141bb405262158c93ae293150af057cdb549213c8bb86eca7c4b7",
+      "bytes": 876330,
+      "line_count": 12563
+    },
+    {
+      "agent_version_id": "06a7d8d8-7a61-7bc6-8000-89a31a74e55b",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a7d8d8-7a61-7bc6-8000-89a31a74e55b/agent.py",
+      "sha256": "567281a494622c094694abf9585610ba30440c5b6855aa5a15dbbad3382b9677",
+      "bytes": 764420,
+      "line_count": 11760
+    },
+    {
+      "agent_version_id": "06a7db6f-d535-7545-8000-e915540dc080",
+      "status": "original_archive",
+      "path": "winners/agents/06a7db6f-d535-7545-8000-e915540dc080/agent.py",
+      "sha256": "827b09aea57b263208e820799233efc7ea3f5775613f65d675aedacf14cf6031",
+      "bytes": 882721,
+      "line_count": 15519
+    },
+    {
+      "agent_version_id": "06a7e121-803e-76ec-8000-9a7f7898b016",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a7e121-803e-76ec-8000-9a7f7898b016/agent.py",
+      "sha256": "fc9873b5cf180f97827147f0fbdab341b1036eb7743dad838c3f76cf425bd75c",
+      "bytes": 198632,
+      "line_count": 1777
+    },
+    {
+      "agent_version_id": "06a7e133-aa4c-76d3-8000-f11bb88b60f0",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a7e133-aa4c-76d3-8000-f11bb88b60f0/agent.py",
+      "sha256": "3f0602c8a96abad504a21695238c8a6dd4cffd38979ce123533c9d202f22ec54",
+      "bytes": 1005800,
+      "line_count": 16976
+    },
+    {
+      "agent_version_id": "06a8080e-b9e2-7526-8000-476d6402a591",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a8080e-b9e2-7526-8000-476d6402a591/agent.py",
+      "sha256": "6d32aa12c8e2c7a3ee59c1a1f7b3e8ae0283f29b3f6f357983e5e3a4999bba4d",
+      "bytes": 886231,
+      "line_count": 13778
+    },
+    {
+      "agent_version_id": "06a82c00-1e5b-7ca1-8000-e884678c42a9",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a82c00-1e5b-7ca1-8000-e884678c42a9/agent.py",
+      "sha256": "3d80365d61d59b98f361ed9a0a3a4285cd228ac9b2965d9f2b11114236b8e312",
+      "bytes": 865009,
+      "line_count": 11835
+    },
+    {
+      "agent_version_id": "06a83520-45ba-74c1-8000-7b303ac9b42b",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a83520-45ba-74c1-8000-7b303ac9b42b/agent.py",
+      "sha256": "faf006cf80c6be6dc7d3182eaba0e5a6c47ec4eaa898c354a85e2365cee3cab2",
+      "bytes": 884363,
+      "line_count": 21176
+    },
+    {
+      "agent_version_id": "06a83830-9bfd-739a-8000-0c4f89bc8ed4",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a83830-9bfd-739a-8000-0c4f89bc8ed4/agent.py",
+      "sha256": "afefbbe785f8c40253f97c8a44c942d8634b61d5ce86c8f23c6e7f3561c270e4",
+      "bytes": 617099,
+      "line_count": 8104
+    },
+    {
+      "agent_version_id": "06a85f9b-c5d0-74ce-8000-71b5b84d82d0",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a85f9b-c5d0-74ce-8000-71b5b84d82d0/agent.py",
+      "sha256": "9ba80a0ef70c683d3a9be2ebf14c976aad51b8c13bf83d95d6046b09226cfadd",
+      "bytes": 200365,
+      "line_count": 1810
+    },
+    {
+      "agent_version_id": "06a86d36-75e2-7115-8000-22d52792b0ec",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a86d36-75e2-7115-8000-22d52792b0ec/agent.py",
+      "sha256": "cb7fa2b76decfe079c1828b3d95f4585b9343ad33323235bc45d64159efc2ced",
+      "bytes": 691825,
+      "line_count": 12836
+    },
+    {
+      "agent_version_id": "06a87402-c5cc-7141-8000-9bb8c1d64cef",
+      "status": "original_archive",
+      "path": "winners/agents/06a87402-c5cc-7141-8000-9bb8c1d64cef/agent.py",
+      "sha256": "9d9f151f20f39093b5171e92b9b656a414f9991ccac9e39686bcfec81b04abcc",
+      "bytes": 359014,
+      "line_count": 7474
+    },
+    {
+      "agent_version_id": "06a888a6-22d0-7aa7-8000-d84fa15f9607",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a888a6-22d0-7aa7-8000-d84fa15f9607/agent.py",
+      "sha256": "04eb4ec33b4fb4bd2738b887a04ca378bc41049b2ca5993ae28f5158cb1d92f2",
+      "bytes": 970132,
+      "line_count": 17640
+    },
+    {
+      "agent_version_id": "06a8933e-d5a4-7c4f-8000-ad37cad7f410",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a8933e-d5a4-7c4f-8000-ad37cad7f410/agent.py",
+      "sha256": "6e83f4e5a78d2c587f7e3527ef898c57ff0e1844357f002a4cef2890a31c64b5",
+      "bytes": 215777,
+      "line_count": 3873
+    },
+    {
+      "agent_version_id": "06a896ec-104e-78c4-8000-21790154245f",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a896ec-104e-78c4-8000-21790154245f/agent.py",
+      "sha256": "86cf5ab909bb2b4f107a2595887647bfa4dae0c863a57ea831a8ffb10fdf9bd5",
+      "bytes": 466974,
+      "line_count": 6491
+    },
+    {
+      "agent_version_id": "06a89a18-1b97-7978-8000-e04fe3d8c420",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a89a18-1b97-7978-8000-e04fe3d8c420/agent.py",
+      "sha256": "1f5598f2e5112d892be175b892c798b8e9d66910d98a15f5919815b0e72ad584",
+      "bytes": 743967,
+      "line_count": 11261
+    },
+    {
+      "agent_version_id": "06a89c1a-dcfe-7a80-8000-32d0c5e1492e",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a89c1a-dcfe-7a80-8000-32d0c5e1492e/agent.py",
+      "sha256": "1d7820a5b75e3edbf74ff020c10cc6e877ef5089edb0d6f1024aec560afcaa84",
+      "bytes": 931529,
+      "line_count": 14016
+    },
+    {
+      "agent_version_id": "06a89d0f-7dc6-7296-8000-a70fb965a858",
+      "status": "original_archive",
+      "path": "winners/agents/06a89d0f-7dc6-7296-8000-a70fb965a858/agent.py",
+      "sha256": "43807905b2339d15c73590078cf116c51838857828c457fea7551dad98e163d2",
+      "bytes": 952502,
+      "line_count": 17178
+    },
+    {
+      "agent_version_id": "06a8a6ec-e196-7bee-8000-508b5b96ba4a",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a8a6ec-e196-7bee-8000-508b5b96ba4a/agent.py",
+      "sha256": "57641a06c7af81d3b6586653afb9f3af923c6fbf2b506a9fc0253c79ddd41954",
+      "bytes": 741455,
+      "line_count": 11267
+    },
+    {
+      "agent_version_id": "06a8aa19-beaa-74e9-8000-dd3123501aa3",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a8aa19-beaa-74e9-8000-dd3123501aa3/agent.py",
+      "sha256": "5803eb7b11fa2acca23593f4a63e8030e9803ccb9cc9fbd257d002bebcfcdcba",
+      "bytes": 902719,
+      "line_count": 15648
+    },
+    {
+      "agent_version_id": "06a8c3a1-0e67-7f44-8000-0bec99bc6c80",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a8c3a1-0e67-7f44-8000-0bec99bc6c80/agent.py",
+      "sha256": "2fdbb18e5e74afbf0d7b3162326510e84614777a8aaeeae22faccb3633430922",
+      "bytes": 1008974,
+      "line_count": 17781
+    },
+    {
+      "agent_version_id": "06a8dc74-426d-7a0f-8000-3ec649aefe26",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a8dc74-426d-7a0f-8000-3ec649aefe26/agent.py",
+      "sha256": "cb5bb8bdb0253d898a27cbf7be6a7627715a7ba6ed6a4892df2c243684ea7f2f",
+      "bytes": 482818,
+      "line_count": 9232
+    },
+    {
+      "agent_version_id": "06a8ec57-9782-747b-8000-b9d1ef0f2a80",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a8ec57-9782-747b-8000-b9d1ef0f2a80/agent.py",
+      "sha256": "c7e561a70e8b979f4e0c59325ee5a35d9412939adc2c120e808e32cd08a36732",
+      "bytes": 640741,
+      "line_count": 9066
+    },
+    {
+      "agent_version_id": "06a9082a-5ac3-7873-8000-84d9a132fa62",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a9082a-5ac3-7873-8000-84d9a132fa62/agent.py",
+      "sha256": "943878878fdb815f002d3eb02cf75061e1b34f8ca2d83b6e19f03a398c077eee",
+      "bytes": 409285,
+      "line_count": 8802
+    },
+    {
+      "agent_version_id": "06a92e51-52a8-75c9-8000-7ce14d278110",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a92e51-52a8-75c9-8000-7ce14d278110/agent.py",
+      "sha256": "76f98f1e2a95f846fc0191d1a3630d0e4e4b0c68f3754712ce6d871d0f387ac9",
+      "bytes": 616537,
+      "line_count": 12074
+    },
+    {
+      "agent_version_id": "06a9428a-b1d0-7bd0-8000-694db27d6432",
+      "status": "original_archive",
+      "path": "winners/agents/06a9428a-b1d0-7bd0-8000-694db27d6432/agent.py",
+      "sha256": "0a1374460c44384331da96c382c75389a29222a872bac4ebc18f7654e40dab9a",
+      "bytes": 243422,
+      "line_count": 5087
+    },
+    {
+      "agent_version_id": "06a943a3-7920-7626-8000-2419896cea75",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a943a3-7920-7626-8000-2419896cea75/agent.py",
+      "sha256": "557b4da24629b8bd0f88a5f6176d4a14bcdcfdb3733bf0383f807105093090cf",
+      "bytes": 783664,
+      "line_count": 11571
+    },
+    {
+      "agent_version_id": "06a9637c-6c81-702f-8000-69cf179d3baf",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a9637c-6c81-702f-8000-69cf179d3baf/agent.py",
+      "sha256": "58c7d001f54834bdaa437831fd3e209ae5387aa9b9a653dd1b360c9c9d2c6381",
+      "bytes": 765511,
+      "line_count": 11923
+    },
+    {
+      "agent_version_id": "06a96fd6-ac10-7e6e-8000-0e355d472a49",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a96fd6-ac10-7e6e-8000-0e355d472a49/agent.py",
+      "sha256": "ec00beaf6aa0dff018754fc5c6fc69328d407a71289332e68f214635e68bce5a",
+      "bytes": 761078,
+      "line_count": 12314
+    },
+    {
+      "agent_version_id": "06a99c24-0a16-7081-8000-b5c193904b0f",
+      "status": "original_archive",
+      "path": "winners/agents/06a99c24-0a16-7081-8000-b5c193904b0f/agent.py",
+      "sha256": "0fd66d07cb8b68f7573457ca05e007a8e41469834c9b703d82a22622b6f5f9ae",
+      "bytes": 986530,
+      "line_count": 14460
+    },
+    {
+      "agent_version_id": "06a9a77c-cef4-7f1a-8000-e7a6e28bb0d4",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a9a77c-cef4-7f1a-8000-e7a6e28bb0d4/agent.py",
+      "sha256": "0bcb61ae7bd4e74279cd70a81a19b0e0a582cd16534362b1c1eabd9b9490f63b",
+      "bytes": 890195,
+      "line_count": 12940
+    },
+    {
+      "agent_version_id": "06a9b0a9-3b07-7f8c-8000-a76e9af99510",
+      "status": "original_archive",
+      "path": "winners/agents/06a9b0a9-3b07-7f8c-8000-a76e9af99510/agent.py",
+      "sha256": "4c83b4a8c0bb7fb0ee52bcaa6a4dc5b61cd291cca2193d489419a6165a291c49",
+      "bytes": 245518,
+      "line_count": 2299
+    },
+    {
+      "agent_version_id": "06a9d8e3-4245-7467-8000-8ef13b9b3d2f",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a9d8e3-4245-7467-8000-8ef13b9b3d2f/agent.py",
+      "sha256": "605f033a74a6ac39fe41c4456ba144815d6bb8dc2912a6df2b48b39edf2cf442",
+      "bytes": 685129,
+      "line_count": 9226
+    },
+    {
+      "agent_version_id": "06a9ee3a-cf6c-7879-8000-69736e1467e7",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a9ee3a-cf6c-7879-8000-69736e1467e7/agent.py",
+      "sha256": "8ab2b8f798a160da36a963023f4be23c1957c7b43c3aa368dd667db61d705614",
+      "bytes": 648903,
+      "line_count": 11597
+    },
+    {
+      "agent_version_id": "06a9ef8c-cb40-7e89-8000-7cc3e2a3b979",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a9ef8c-cb40-7e89-8000-7cc3e2a3b979/agent.py",
+      "sha256": "434fc078133a15ea118250adbdd5658ecf6a89f7b4b2ffccfe6ef52546518274",
+      "bytes": 643964,
+      "line_count": 8404
+    },
+    {
+      "agent_version_id": "06a9f907-eeb5-7e41-8000-7e6fba58430d",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06a9f907-eeb5-7e41-8000-7e6fba58430d/agent.py",
+      "sha256": "46a9a20ff6a0880595cc05343b77b00552076627430790dfe162b9305622071a",
+      "bytes": 917433,
+      "line_count": 17085
+    },
+    {
+      "agent_version_id": "06aa0e1c-a83b-754d-8000-f8a5523b5e00",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06aa0e1c-a83b-754d-8000-f8a5523b5e00/agent.py",
+      "sha256": "8b0704c03108b9cab576d671ad35e194727f5f984fbe6d4003f75e53f93e4259",
+      "bytes": 749180,
+      "line_count": 14379
+    },
+    {
+      "agent_version_id": "06aa2d6f-df02-7958-8000-680be7bc9809",
+      "status": "original_archive",
+      "path": "winners/agents/06aa2d6f-df02-7958-8000-680be7bc9809/agent.py",
+      "sha256": "1b80ab250173aa41d34b2500ddd4c5ca2177494404eedb9b08ce807b5a7d7ce7",
+      "bytes": 82152,
+      "line_count": 1719
+    },
+    {
+      "agent_version_id": "06aaad47-43f6-7bc0-8000-f1d3c5659719",
+      "status": "original_archive",
+      "path": "winners/agents/06aaad47-43f6-7bc0-8000-f1d3c5659719/agent.py",
+      "sha256": "25466f68fae780134df06327f0dd697964e36ad2bcb5519f1e2ebc746fe6920b",
+      "bytes": 38273,
+      "line_count": 751
+    },
+    {
+      "agent_version_id": "06aac237-ef91-7efb-8000-ab29549ab77f",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06aac237-ef91-7efb-8000-ab29549ab77f/agent.py",
+      "sha256": "1b94b87a451a6d8c6f3d68ad67008acfbb1e3063725a8b8e4171f9002ea0c0c9",
+      "bytes": 39830,
+      "line_count": 862
+    },
+    {
+      "agent_version_id": "06aad8a2-d1d5-7f28-8000-d529289db216",
+      "status": "original_archive",
+      "path": "winners/agents/06aad8a2-d1d5-7f28-8000-d529289db216/agent.py",
+      "sha256": "d7a92a184febd234c1eee1e95fc14f483edc4201ce53ce0bc654bb6d8e4ab17a",
+      "bytes": 48925,
+      "line_count": 869
+    },
+    {
+      "agent_version_id": "06aaebeb-e9f8-7cc2-8000-ae1a31740d1a",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06aaebeb-e9f8-7cc2-8000-ae1a31740d1a/agent.py",
+      "sha256": "85f584b7f96cb033dd50891a18f64ca950444681c9b796471f14c6a31ec9fa62",
+      "bytes": 56116,
+      "line_count": 987
+    },
+    {
+      "agent_version_id": "06ab00f4-ae6a-7bb3-8000-fcdc0a0a0bee",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06ab00f4-ae6a-7bb3-8000-fcdc0a0a0bee/agent.py",
+      "sha256": "54cf2d3e796e486dff9b9a49ab3851a4e03cdaf4b08ce37c2941414b78a081cd",
+      "bytes": 73693,
+      "line_count": 1526
+    },
+    {
+      "agent_version_id": "06ab0bbe-e575-7a0f-8000-84e9ab26273f",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06ab0bbe-e575-7a0f-8000-84e9ab26273f/agent.py",
+      "sha256": "12521b8fbc2da62b4c26004dc07d89c50b5863c3c5c5ed2b77590c2481076f21",
+      "bytes": 89876,
+      "line_count": 1385
+    },
+    {
+      "agent_version_id": "06ab2ca4-c826-79e7-8000-c398dacfdac8",
+      "status": "original_archive",
+      "path": "winners/agents/06ab2ca4-c826-79e7-8000-c398dacfdac8/agent.py",
+      "sha256": "c34b1ca1ffe22373ce2e31acc29de426b1237a64b0238eba5f7ff5ebce0ee708",
+      "bytes": 92994,
+      "line_count": 1478
+    },
+    {
+      "agent_version_id": "06ab3aab-75ff-7bec-8000-b6a7803c860f",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06ab3aab-75ff-7bec-8000-b6a7803c860f/agent.py",
+      "sha256": "b7cd4ce3c8e00275a93599e05794910b3f59a5f3051daff1bf3759d6eb8f6f77",
+      "bytes": 95491,
+      "line_count": 1497
+    },
+    {
+      "agent_version_id": "06ab5430-0750-75de-8000-ebbccdef52c2",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06ab5430-0750-75de-8000-ebbccdef52c2/agent.py",
+      "sha256": "eaf34924ffdfd174f16eb355fadbbb03bd8df76e119bdd5ef0bda7538aefa0fb",
+      "bytes": 116174,
+      "line_count": 1856
+    },
+    {
+      "agent_version_id": "06ab56e2-d4ed-76bf-8000-c91db979eff2",
+      "status": "original_archive",
+      "path": "winners/agents/06ab56e2-d4ed-76bf-8000-c91db979eff2/agent.py",
+      "sha256": "d489c84618b6637c0525772b19ac9e7071420ccb60b37a943f57925315938ba3",
+      "bytes": 113197,
+      "line_count": 1595
+    },
+    {
+      "agent_version_id": "06ab8109-0710-7746-8000-ecd14be745d1",
+      "status": "original_archive",
+      "path": "winners/agents/06ab8109-0710-7746-8000-ecd14be745d1/agent.py",
+      "sha256": "652da085b9bb94eb1d8c875412ca59b9b208c07e44db3d93f598c61952b2a985",
+      "bytes": 161542,
+      "line_count": 2228
+    },
+    {
+      "agent_version_id": "06ab94ef-18e8-73ed-8000-c5c3f08c714d",
+      "status": "original_archive",
+      "path": "winners/agents/06ab94ef-18e8-73ed-8000-c5c3f08c714d/agent.py",
+      "sha256": "28ae8a200418ea2c92ca2e25a4b2e4e7697116432396fce8e7b696e0c1d7de06",
+      "bytes": 184230,
+      "line_count": 2467
+    },
+    {
+      "agent_version_id": "06abab19-7758-708d-8000-494a2e3f1ad2",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06abab19-7758-708d-8000-494a2e3f1ad2/agent.py",
+      "sha256": "3a35d69fec1022852f4ebc7487540a3d7bf7b22757ab3d17bca2cc2b61e602b5",
+      "bytes": 199934,
+      "line_count": 3113
+    },
+    {
+      "agent_version_id": "06abbfce-f96b-7718-8000-efbdc272dc32",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06abbfce-f96b-7718-8000-efbdc272dc32/agent.py",
+      "sha256": "f038fd8ef78512c76c73af97cac910299c716c5c9a415374eadf8fcda4eee255",
+      "bytes": 184358,
+      "line_count": 2528
+    },
+    {
+      "agent_version_id": "06abd4ae-ccb0-7c12-8000-e2827802cc51",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06abd4ae-ccb0-7c12-8000-e2827802cc51/agent.py",
+      "sha256": "0b6acea9898912da9d7a3b71123085ea799dde789c10e779a7bc3dce0fec68ca",
+      "bytes": 96903,
+      "line_count": 1631
+    },
+    {
+      "agent_version_id": "06abf83a-e4b3-76e0-8000-cd9c842d9dbf",
+      "status": "original_archive",
+      "path": "winners/agents/06abf83a-e4b3-76e0-8000-cd9c842d9dbf/agent.py",
+      "sha256": "bd6430ff63d28e49e2829534068604144f1419549ede33ee58f5e38dae0e9029",
+      "bytes": 126844,
+      "line_count": 1958
+    },
+    {
+      "agent_version_id": "06ac13bc-6364-780b-8000-fe7ee5eb2330",
+      "status": "original_archive",
+      "path": "winners/agents/06ac13bc-6364-780b-8000-fe7ee5eb2330/agent.py",
+      "sha256": "19e212063ee383ad4b159acec304634d8f05f52359f74bd4b670363ae7950496",
+      "bytes": 86931,
+      "line_count": 1455
+    },
+    {
+      "agent_version_id": "06ac231f-aad4-759e-8000-9c40e9c12874",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06ac231f-aad4-759e-8000-9c40e9c12874/agent.py",
+      "sha256": "3121a80e0147da4fa67f57f79b429d44360e36630e15c416c0dce2213df5755e",
+      "bytes": 138929,
+      "line_count": 2061
+    },
+    {
+      "agent_version_id": "06ac3b9b-8352-7d8c-8000-b2b5672c67e4",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06ac3b9b-8352-7d8c-8000-b2b5672c67e4/agent.py",
+      "sha256": "b0c95bb763eb9202c3656bcbee29b64b83b8ea77b950362fd6ab607032192338",
+      "bytes": 332688,
+      "line_count": 4649
+    },
+    {
+      "agent_version_id": "06ac5353-2c04-711e-8000-ea520df4eed9",
+      "status": "original_archive",
+      "path": "winners/agents/06ac5353-2c04-711e-8000-ea520df4eed9/agent.py",
+      "sha256": "b3aa327336acce4a9fcaaabdcf9b4e7880e267bfb0af36ec7b1ef8bf1fcb28c8",
+      "bytes": 236736,
+      "line_count": 3388
+    },
+    {
+      "agent_version_id": "06ac684b-6762-7979-8000-03cb5c31d9d2",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06ac684b-6762-7979-8000-03cb5c31d9d2/agent.py",
+      "sha256": "0cd4cf22c937d3cb52ea0adf2ae8ec82320fa22021d86623c5fe6a6e91281cea",
+      "bytes": 199135,
+      "line_count": 4051
+    },
+    {
+      "agent_version_id": "06ac6938-b332-7b2f-8000-154711f8018f",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06ac6938-b332-7b2f-8000-154711f8018f/agent.py",
+      "sha256": "1cd6e0c9a6377bbdf7ce23ec7a5bb6cf8c1fe7f599fa2f69760ce7eedfd58e82",
+      "bytes": 301290,
+      "line_count": 4239
+    },
+    {
+      "agent_version_id": "06ac932c-d695-7314-8000-a09572a12d9f",
+      "status": "original_archive",
+      "path": "winners/agents/06ac932c-d695-7314-8000-a09572a12d9f/agent.py",
+      "sha256": "6f20b10d1f2d4d4606df1da3d222cad2315ac2f3c174fde54b1b5f24cca722d8",
+      "bytes": 275046,
+      "line_count": 3934
+    },
+    {
+      "agent_version_id": "06aca80e-f711-7a94-8000-35f1d3ab035e",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06aca80e-f711-7a94-8000-35f1d3ab035e/agent.py",
+      "sha256": "f863341c5ff3360fb8d5ceac4829518d61d5378370e919e612bae2edb860ff10",
+      "bytes": 210614,
+      "line_count": 3565
+    },
+    {
+      "agent_version_id": "06acbd8a-8b46-7252-8000-5a647823b004",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06acbd8a-8b46-7252-8000-5a647823b004/agent.py",
+      "sha256": "97b574466722120740a258ab2374607fd3664f5ce73f394d6e67baaca78f0d74",
+      "bytes": 120701,
+      "line_count": 2099
+    },
+    {
+      "agent_version_id": "06acd1f5-d6fc-71f4-8000-65a61ca52034",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06acd1f5-d6fc-71f4-8000-65a61ca52034/agent.py",
+      "sha256": "867c96098734df8e52064bd99a23c0de4460c568ede306052cd010b6ce5be5a1",
+      "bytes": 309051,
+      "line_count": 4599
+    },
+    {
+      "agent_version_id": "06ace5cf-2d44-78f5-8000-c7881c3aa14f",
+      "status": "original_archive",
+      "path": "winners/agents/06ace5cf-2d44-78f5-8000-c7881c3aa14f/agent.py",
+      "sha256": "bf55868901828c54894343f255336fe0257af16796e4b79e7b2b3d6c76690487",
+      "bytes": 377374,
+      "line_count": 5451
+    },
+    {
+      "agent_version_id": "06acfbe4-0675-7ed3-8000-8041a0ee2e0b",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06acfbe4-0675-7ed3-8000-8041a0ee2e0b/agent.py",
+      "sha256": "b99e81da51ab6b6bd0df7427db8ddf7edc53b80049c90c892c188d85c02edb88",
+      "bytes": 275518,
+      "line_count": 6489
+    },
+    {
+      "agent_version_id": "06ad1127-7195-71b7-8000-835c551d0282",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06ad1127-7195-71b7-8000-835c551d0282/agent.py",
+      "sha256": "38fc63f459e3ce8a6a770e6b778fcc576e6e12fc6a5ecbec1627bce60b36c2b4",
+      "bytes": 409526,
+      "line_count": 5948
+    },
+    {
+      "agent_version_id": "06ad251c-f91b-7b25-8000-0b225108ddc7",
+      "status": "original_archive",
+      "path": "winners/agents/06ad251c-f91b-7b25-8000-0b225108ddc7/agent.py",
+      "sha256": "fde25bf5ced7677ae27352ddabb2babd22ccbafbc9173948db55ba0fe5b573ad",
+      "bytes": 366263,
+      "line_count": 5451
+    },
+    {
+      "agent_version_id": "06ad37d9-0fdd-7cc1-8000-d76ef41bce29",
+      "status": "original_archive",
+      "path": "winners/agents/06ad37d9-0fdd-7cc1-8000-d76ef41bce29/agent.py",
+      "sha256": "dff498829a6f159c8d90189b5782724cc0a25655d206ee14b711efbc7991a984",
+      "bytes": 485280,
+      "line_count": 6596
+    },
+    {
+      "agent_version_id": "06ad3b9c-b73e-771a-8000-68cf7f814fba",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06ad3b9c-b73e-771a-8000-68cf7f814fba/agent.py",
+      "sha256": "5836db3e23109c06b75788080c261673b89bef0fbad511a07375cab219b223a7",
+      "bytes": 397567,
+      "line_count": 7241
+    },
+    {
+      "agent_version_id": "06ad65a9-c635-737a-8000-816eb4d27e9b",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06ad65a9-c635-737a-8000-816eb4d27e9b/agent.py",
+      "sha256": "4e5ca58b5b0c050146c451828c28d418a4e44bf1862a29df6f9fedc9aaa244b0",
+      "bytes": 487452,
+      "line_count": 7960
+    },
+    {
+      "agent_version_id": "06ad65e2-9cd3-74bf-8000-48119890cc69",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06ad65e2-9cd3-74bf-8000-48119890cc69/agent.py",
+      "sha256": "52562771289cc6ba75c937e2e43f198d0404f6b4873789d70659c25558b8a758",
+      "bytes": 489741,
+      "line_count": 7924
+    },
+    {
+      "agent_version_id": "06ad8e67-24eb-7886-8000-0566ab2dea56",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06ad8e67-24eb-7886-8000-0566ab2dea56/agent.py",
+      "sha256": "497eeee903f4bca50ca60d3f253ff35e57942d81a412a9fd124d017834a7f11c",
+      "bytes": 471202,
+      "line_count": 7073
+    },
+    {
+      "agent_version_id": "06ada570-ceba-733a-8000-913d7b31db8e",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06ada570-ceba-733a-8000-913d7b31db8e/agent.py",
+      "sha256": "be9f17362aa51d03b95524282d1d01b89bbaca6d2f87345a0ec981e363353e5e",
+      "bytes": 125053,
+      "line_count": 2089
+    },
+    {
+      "agent_version_id": "06adb60e-c845-77e5-8000-2c1d5390a8e8",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06adb60e-c845-77e5-8000-2c1d5390a8e8/agent.py",
+      "sha256": "653d47f1abb4570dc14d26ac76e694d16c70c866df0de0af5a829a883c941adf",
+      "bytes": 112676,
+      "line_count": 2009
+    },
+    {
+      "agent_version_id": "06adc9ac-6769-7656-8000-e2c576a28fb5",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06adc9ac-6769-7656-8000-e2c576a28fb5/agent.py",
+      "sha256": "edfaf519a745b0a6709a55916d3d6c648343ddd91b0b00a8ab369d57d375c898",
+      "bytes": 100953,
+      "line_count": 1861
+    },
+    {
+      "agent_version_id": "06ade4a9-d0f1-7038-8000-90106df2a416",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06ade4a9-d0f1-7038-8000-90106df2a416/agent.py",
+      "sha256": "99ff26b0eee2e63e333ea2633c9cb29e0b1078138dab040d431c060b3a88e81d",
+      "bytes": 404516,
+      "line_count": 6377
+    },
+    {
+      "agent_version_id": "06adf529-2c2b-7da5-8000-2c998b125270",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06adf529-2c2b-7da5-8000-2c998b125270/agent.py",
+      "sha256": "ab91fbeb7e6c0a7069cad54a6be7dee68fe683e2a661c3acdad36654d042663c",
+      "bytes": 194388,
+      "line_count": 3081
+    },
+    {
+      "agent_version_id": "06ae0e63-281a-76e7-8000-b1247db90cdb",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06ae0e63-281a-76e7-8000-b1247db90cdb/agent.py",
+      "sha256": "28b95f54f828348e415c0fe5e1177461395c195c129ae96dc8ae5dad1c538c52",
+      "bytes": 101812,
+      "line_count": 1944
+    },
+    {
+      "agent_version_id": "06ae23f7-e893-766a-8000-3496b385170c",
+      "status": "original_archive",
+      "path": "winners/agents/06ae23f7-e893-766a-8000-3496b385170c/agent.py",
+      "sha256": "0188a414f4f1726c6e9a2d500790e96b03cf4b4206a4df1ef7581ad9fbaabd45",
+      "bytes": 826338,
+      "line_count": 12322
+    },
+    {
+      "agent_version_id": "06ae37a7-1174-73c2-8000-185aad85d9f6",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06ae37a7-1174-73c2-8000-185aad85d9f6/agent.py",
+      "sha256": "c41c695f6a2d3b8df04c9ab8d38da76757b9fe1d89ebc6c066d04c774179c421",
+      "bytes": 491438,
+      "line_count": 7926
+    },
+    {
+      "agent_version_id": "06ae3865-3cdc-7ce7-8000-220bd4158d7c",
+      "status": "original_archive",
+      "path": "winners/agents/06ae3865-3cdc-7ce7-8000-220bd4158d7c/agent.py",
+      "sha256": "e5964499683e5e65afac8c215245cbcd9de7e979bd2c3b6ffaa14b897311b1c4",
+      "bytes": 170269,
+      "line_count": 2647
+    },
+    {
+      "agent_version_id": "06ae4e4e-d41e-7a69-8000-2bbdee363d81",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06ae4e4e-d41e-7a69-8000-2bbdee363d81/agent.py",
+      "sha256": "ad5558fe6b142ba29ee4c8a4d9da52caa6edb9d23414aa932f994d76c8c9105e",
+      "bytes": 691019,
+      "line_count": 15793
+    },
+    {
+      "agent_version_id": "06ae61d8-c026-7cc1-8000-caf9f71b8459",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06ae61d8-c026-7cc1-8000-caf9f71b8459/agent.py",
+      "sha256": "2fc83e47e6db74e74ebe109eeaef2b705b9afbb4564c5e659c276ca2d706be00",
+      "bytes": 771810,
+      "line_count": 15237
+    },
+    {
+      "agent_version_id": "06ae7239-14de-74d9-8000-263e78622c43",
+      "status": "original_archive",
+      "path": "winners/agents/06ae7239-14de-74d9-8000-263e78622c43/agent.py",
+      "sha256": "6a4f17a791625c63375650b080eb3ae2dcf8d12aa1bff047b8a4372925324180",
+      "bytes": 197107,
+      "line_count": 3016
+    },
+    {
+      "agent_version_id": "06ae76fd-9f77-7c57-8000-e1a43c9e5c1f",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06ae76fd-9f77-7c57-8000-e1a43c9e5c1f/agent.py",
+      "sha256": "97a2d3e72cdc82c4ed90ab347f46025925fdbe1622a3dda7a98a2a3f42513b24",
+      "bytes": 204947,
+      "line_count": 3243
+    },
+    {
+      "agent_version_id": "06ae7701-ad63-778e-8000-caca855d1f75",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06ae7701-ad63-778e-8000-caca855d1f75/agent.py",
+      "sha256": "7096e1814bff978bd6d6572fc0b1c697b0974a818c422b0938f469dc285cff9c",
+      "bytes": 908699,
+      "line_count": 13682
+    },
+    {
+      "agent_version_id": "06ae8ad7-6bc7-74ec-8000-111c92beb13f",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06ae8ad7-6bc7-74ec-8000-111c92beb13f/agent.py",
+      "sha256": "dc08d902d1ac2194c6ec4a24f26d99cf0c0d0ba8f646234a554cabcbb5cd332f",
+      "bytes": 252402,
+      "line_count": 3973
+    },
+    {
+      "agent_version_id": "06ae8b85-fa05-7749-8000-df05b7932623",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06ae8b85-fa05-7749-8000-df05b7932623/agent.py",
+      "sha256": "1ddd69ac2849f06f878f3036ebb85aae987de9ef43c7cc2ce73b32d62fa2b549",
+      "bytes": 176667,
+      "line_count": 2787
+    },
+    {
+      "agent_version_id": "06ae8bc6-0d30-79f8-8000-247eb2ae4848",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06ae8bc6-0d30-79f8-8000-247eb2ae4848/agent.py",
+      "sha256": "c614e187f3ddf49795bc94968c9ce22788ee4ae3195cf419ea7584fa1ba1736b",
+      "bytes": 195797,
+      "line_count": 3066
+    },
+    {
+      "agent_version_id": "06aeb79b-8c70-7823-8000-74ea0f703d72",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06aeb79b-8c70-7823-8000-74ea0f703d72/agent.py",
+      "sha256": "5d4eca56fadfcd2618831fe7d521fadafac17e93fa9b69d3763dac8de6ea1f75",
+      "bytes": 257049,
+      "line_count": 4042
+    },
+    {
+      "agent_version_id": "06aeca7f-6345-71ed-8000-108dfc636797",
+      "status": "original_archive",
+      "path": "winners/agents/06aeca7f-6345-71ed-8000-108dfc636797/agent.py",
+      "sha256": "4db80d709a5ad0d4aaa48e626451c635e41f4a9c6880542ff059f233e167b16f",
+      "bytes": 228724,
+      "line_count": 3524
+    },
+    {
+      "agent_version_id": "06aef3d7-bf0f-779c-8000-ee9b2a46ce76",
+      "status": "original_archive",
+      "path": "winners/agents/06aef3d7-bf0f-779c-8000-ee9b2a46ce76/agent.py",
+      "sha256": "2344dcf9218708f75d4ff0dac8f37ea30c3d191a3df71daf1174c08b215ba500",
+      "bytes": 325744,
+      "line_count": 5181
+    },
+    {
+      "agent_version_id": "06af046a-6299-723a-8000-9aba8e8ea995",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06af046a-6299-723a-8000-9aba8e8ea995/agent.py",
+      "sha256": "09e234a3ff7b48ae9dd05316f98b4411177e8d82aac017450c52286dd7449915",
+      "bytes": 343483,
+      "line_count": 5444
+    },
+    {
+      "agent_version_id": "06af0b2a-a8c5-796c-8000-26222a9ba040",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06af0b2a-a8c5-796c-8000-26222a9ba040/agent.py",
+      "sha256": "423eda8bebfef02bc3c8a08aa121826be0c4b504ca1faab0223a7c5a5a9a9f64",
+      "bytes": 334695,
+      "line_count": 5341
+    },
+    {
+      "agent_version_id": "06af18f9-f11d-7eaa-8000-9c247c900eea",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06af18f9-f11d-7eaa-8000-9c247c900eea/agent.py",
+      "sha256": "224d4283f25e46dda8fde07342321b1c9f2e0ee4947b2a1afb28045872497348",
+      "bytes": 251976,
+      "line_count": 3950
+    },
+    {
+      "agent_version_id": "06af2c6c-81bc-7bab-8000-8a91f5954856",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06af2c6c-81bc-7bab-8000-8a91f5954856/agent.py",
+      "sha256": "a5869980b96f83d06687a72e10e532a0c55dc0f34631a3ca6d097eeef17d40de",
+      "bytes": 386246,
+      "line_count": 6162
+    },
+    {
+      "agent_version_id": "06af49a5-acd5-702e-8000-41bbbaeb9e4a",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06af49a5-acd5-702e-8000-41bbbaeb9e4a/agent.py",
+      "sha256": "6f8d30e944bdec995b1d85b2d6dc59a89c2c3535361fe7dad2247170dfd9acd9",
+      "bytes": 872135,
+      "line_count": 13467
+    },
+    {
+      "agent_version_id": "06af5b16-ec22-77a1-8000-971fbc6a5944",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06af5b16-ec22-77a1-8000-971fbc6a5944/agent.py",
+      "sha256": "f8713f6863e60af26c186af444a3dece9a655f1055158beca7f22dee8948cf07",
+      "bytes": 445342,
+      "line_count": 9465
+    },
+    {
+      "agent_version_id": "06af6030-67a0-754e-8000-beacfd741adb",
+      "status": "original_archive",
+      "path": "winners/agents/06af6030-67a0-754e-8000-beacfd741adb/agent.py",
+      "sha256": "ea169847a7c61efc9957d1190e8751e134b6c7bbfb30089284facb979cc22e27",
+      "bytes": 415484,
+      "line_count": 6553
+    },
+    {
+      "agent_version_id": "06af6034-e54c-7bce-8000-3d5bb4a3a778",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06af6034-e54c-7bce-8000-3d5bb4a3a778/agent.py",
+      "sha256": "2c845b4b434383fde5fff58d8d2eeb3579a2c73369250a5dce30d8e95c5950da",
+      "bytes": 400222,
+      "line_count": 6133
+    },
+    {
+      "agent_version_id": "06af7499-f202-7cf9-8000-3c856a5cf41f",
+      "status": "original_archive",
+      "path": "winners/agents/06af7499-f202-7cf9-8000-3c856a5cf41f/agent.py",
+      "sha256": "69cbf616848f99b0d6dda0e57c44af39b7f4a11e7a347a825cd5b4da69a59b70",
+      "bytes": 359054,
+      "line_count": 5954
+    },
+    {
+      "agent_version_id": "06af75a4-bcc1-7def-8000-895adfeef506",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06af75a4-bcc1-7def-8000-895adfeef506/agent.py",
+      "sha256": "816d2ecb85db8661a85d400729a2499a9bc229f00ec891f417c3b84f41615c36",
+      "bytes": 410735,
+      "line_count": 6513
+    },
+    {
+      "agent_version_id": "06af8972-9252-78a4-8000-d83f32340373",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06af8972-9252-78a4-8000-d83f32340373/agent.py",
+      "sha256": "e0fea8a64d93d7e222e88db2975f17240090e5b37228970ede9831b98f70f290",
+      "bytes": 938451,
+      "line_count": 16262
+    },
+    {
+      "agent_version_id": "06af8a1e-a02d-79ea-8000-3514be00d3c5",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06af8a1e-a02d-79ea-8000-3514be00d3c5/agent.py",
+      "sha256": "81b4b418d5d3b28cdbf89f8c7705c977562053e71b3c82ff070810391b075429",
+      "bytes": 412487,
+      "line_count": 6312
+    },
+    {
+      "agent_version_id": "06afc9e4-88bc-75e4-8000-4092fb08e82d",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06afc9e4-88bc-75e4-8000-4092fb08e82d/agent.py",
+      "sha256": "5bfecaa676447f500cf3fcea3b3fb2039e1f282a8c2b574965fd823f04a8b13e",
+      "bytes": 488676,
+      "line_count": 9176
+    },
+    {
+      "agent_version_id": "06afddc3-8252-78c0-8000-3c0b830c4625",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06afddc3-8252-78c0-8000-3c0b830c4625/agent.py",
+      "sha256": "38a594385c27a6b5a2d617616de6676bee0ef1f901c7c3904469f165d01af010",
+      "bytes": 664214,
+      "line_count": 11395
+    },
+    {
+      "agent_version_id": "06aff2ee-7280-7a6c-8000-e8d91381ed7d",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06aff2ee-7280-7a6c-8000-e8d91381ed7d/agent.py",
+      "sha256": "12deb84680e099224357292698a53244c0cb06ea0c5529097255c6c217a39431",
+      "bytes": 469691,
+      "line_count": 7456
+    },
+    {
+      "agent_version_id": "06aff44a-3b27-704d-8000-faf667b35775",
+      "status": "original_archive",
+      "path": "winners/agents/06aff44a-3b27-704d-8000-faf667b35775/agent.py",
+      "sha256": "8b9a3846e43251997ab05f63e644516eafbaca8175156ddaa0a071121995265e",
+      "bytes": 360681,
+      "line_count": 5446
+    },
+    {
+      "agent_version_id": "06b008a7-3cb1-7404-8000-12ad2b50789a",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06b008a7-3cb1-7404-8000-12ad2b50789a/agent.py",
+      "sha256": "7a70eb7c1f586e1d749d80de4f8ea9f45e9e4b4e702a3118ba23c7cd65b29f13",
+      "bytes": 703174,
+      "line_count": 11340
+    },
+    {
+      "agent_version_id": "06b01d84-eb24-7370-8000-a5e70bd76438",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06b01d84-eb24-7370-8000-a5e70bd76438/agent.py",
+      "sha256": "21cfca75e6259ab3333bf41840c84008bff8f2985129c1c4b8c455cb1de0f8e1",
+      "bytes": 694802,
+      "line_count": 10979
+    },
+    {
+      "agent_version_id": "06b01de0-23cf-7a79-8000-6d6e432ae174",
+      "status": "original_archive",
+      "path": "winners/agents/06b01de0-23cf-7a79-8000-6d6e432ae174/agent.py",
+      "sha256": "60d29d2784c4403ef5a024f6b284e41da1a1395994b2cbe19b58884021b8df25",
+      "bytes": 506629,
+      "line_count": 8348
+    },
+    {
+      "agent_version_id": "06b031e1-302d-7282-8000-1d4e6aac589f",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06b031e1-302d-7282-8000-1d4e6aac589f/agent.py",
+      "sha256": "7aaeb0254809bdd45b3af5522ab1b7af809926969f110d4baa6c31bb01995bac",
+      "bytes": 781959,
+      "line_count": 13517
+    },
+    {
+      "agent_version_id": "06b04862-d027-72e3-8000-e940138627b3",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06b04862-d027-72e3-8000-e940138627b3/agent.py",
+      "sha256": "b4261eed9381afbdbf7db3f58e88300ebbea701e5bd0e53c9dd1e670c1d5e74c",
+      "bytes": 325342,
+      "line_count": 5364
+    },
+    {
+      "agent_version_id": "06b048c5-a05b-7694-8000-d7696e869b7a",
+      "status": "original_archive",
+      "path": "winners/agents/06b048c5-a05b-7694-8000-d7696e869b7a/agent.py",
+      "sha256": "72fb71e1444c08acef9a29554cb508a61f1fab46355b26c3a2627c4a7f0757b0",
+      "bytes": 922554,
+      "line_count": 16412
+    },
+    {
+      "agent_version_id": "06b0720a-285b-7064-8000-38beaec95a54",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06b0720a-285b-7064-8000-38beaec95a54/agent.py",
+      "sha256": "f622859b9d27df2e562e501fb09c2af358e6404ff20dc96083a7b19234cef8c5",
+      "bytes": 602380,
+      "line_count": 10125
+    },
+    {
+      "agent_version_id": "06b08753-4cbd-714b-8000-d0c515628ac4",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06b08753-4cbd-714b-8000-d0c515628ac4/agent.py",
+      "sha256": "8cf9c46d426f32fdfea1d1badbb61000a042da16765a5c38aa344d33f3b42caf",
+      "bytes": 1007397,
+      "line_count": 17900
+    },
+    {
+      "agent_version_id": "06b09cc3-a033-70aa-8000-d57213684441",
+      "status": "downloaded",
+      "path": "winners/research/raw-leaders/06b09cc3-a033-70aa-8000-d57213684441/agent.py",
+      "sha256": "30b1167ba6833a3222a3553deffb3a09706ad8baaa23529570cd2ed23ec33ed4",
+      "bytes": 699269,
+      "line_count": 12252
+    },
+    {
+      "agent_version_id": "06b105ae-7172-74b7-8000-55560959112a",
+      "status": "original_archive",
+      "path": "winners/agents/06b105ae-7172-74b7-8000-55560959112a/agent.py",
+      "sha256": "83e6908e9bf4b25032b8486d5f79ea58e90014dbf43e6f256b3a6c76d3319a30",
+      "bytes": 809366,
+      "line_count": 13390
+    }
+  ],
+  "unavailable_sources": [
+    {
+      "agent_version_id": "06b0c609-8968-721a-8000-3abf4f3496ce",
+      "recorded_error": {
+        "http_status": 404,
+        "body": "{\"detail\":\"Agent code not yet released\",\"error_code\":\"ARTIFACT_NOT_RELEASED\"}"
+      }
+    },
+    {
+      "agent_version_id": "06b0db2f-9b63-76bf-8000-eebc51ae5f2f",
+      "recorded_error": {
+        "http_status": 404,
+        "body": "{\"detail\":\"Agent code not yet released\",\"error_code\":\"ARTIFACT_NOT_RELEASED\"}"
+      }
+    },
+    {
+      "agent_version_id": "06b0f147-443a-7901-8000-5de524ca88dc",
+      "recorded_error": {
+        "http_status": 404,
+        "body": "{\"detail\":\"Agent code not yet released\",\"error_code\":\"ARTIFACT_NOT_RELEASED\"}"
+      }
+    }
+  ]
+}

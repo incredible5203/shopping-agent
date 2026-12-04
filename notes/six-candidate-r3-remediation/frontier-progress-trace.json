@@ -1,0 +1,499 @@
+{
+  "calls": [
+    {
+      "name": "FindItems",
+      "args": {
+        "query": "widget"
+      }
+    },
+    {
+      "name": "ReadItem",
+      "args": {
+        "id": "a"
+      }
+    },
+    {
+      "name": "ReadItem",
+      "args": {
+        "id": "b"
+      }
+    },
+    {
+      "name": "AskShopper",
+      "args": {
+        "message": "For your requested widget, any preference for observed property quality? Observed values: 1, 2."
+      }
+    },
+    {
+      "name": "AskShopper",
+      "args": {
+        "message": "I still cannot establish unrepresented shopper clause from \"buy it\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+      }
+    },
+    {
+      "name": "FindItems",
+      "args": {
+        "query": "red"
+      }
+    }
+  ],
+  "events": [
+    {
+      "event": "inference_policy",
+      "family": "multi_optimizer",
+      "implementation": "multi_optimizer.basket_frontier.v4",
+      "thinking_requested": false,
+      "reference_model_ignored": false,
+      "pin": false
+    },
+    {
+      "event": "inference",
+      "family": "multi_optimizer",
+      "implementation": "multi_optimizer.basket_frontier.v4",
+      "purpose": "compile",
+      "model": "anthropic/claude-haiku-5.5",
+      "thinking_requested": false,
+      "cost_usd": "0",
+      "reported_cost_usd": "0",
+      "cost_unknown": false,
+      "delivered": true,
+      "transport_cost_unknown": 0,
+      "rejected_cost_unknown": 0
+    },
+    {
+      "event": "action_outcome",
+      "family": "multi_optimizer",
+      "implementation": "multi_optimizer.basket_frontier.v4",
+      "effect": "observed",
+      "terminal": false
+    },
+    {
+      "event": "action_outcome",
+      "family": "multi_optimizer",
+      "implementation": "multi_optimizer.basket_frontier.v4",
+      "effect": "observed",
+      "terminal": false
+    },
+    {
+      "event": "inference",
+      "family": "multi_optimizer",
+      "implementation": "multi_optimizer.basket_frontier.v4",
+      "purpose": "relate",
+      "model": "anthropic/claude-haiku-5.5",
+      "thinking_requested": false,
+      "cost_usd": "0",
+      "reported_cost_usd": "0",
+      "cost_unknown": false,
+      "delivered": true,
+      "transport_cost_unknown": 0,
+      "rejected_cost_unknown": 0
+    },
+    {
+      "event": "store_profile",
+      "family": "multi_optimizer",
+      "implementation": "multi_optimizer.basket_frontier.v4",
+      "outcome": "widget",
+      "confidence": 0.25,
+      "categories": {
+        "widget": [
+          {
+            "source": "2",
+            "fields": [
+              "color",
+              "quality"
+            ],
+            "title": "Red widget"
+          }
+        ]
+      },
+      "revision": 1,
+      "provisional": true,
+      "strategy_mode": "observed_constraint_propagation"
+    },
+    {
+      "event": "action_outcome",
+      "family": "multi_optimizer",
+      "implementation": "multi_optimizer.basket_frontier.v4",
+      "effect": "observed",
+      "terminal": false
+    },
+    {
+      "event": "inference",
+      "family": "multi_optimizer",
+      "implementation": "multi_optimizer.basket_frontier.v4",
+      "purpose": "relate",
+      "model": "anthropic/claude-haiku-5.5",
+      "thinking_requested": false,
+      "cost_usd": "0",
+      "reported_cost_usd": "0",
+      "cost_unknown": false,
+      "delivered": true,
+      "transport_cost_unknown": 0,
+      "rejected_cost_unknown": 0
+    },
+    {
+      "event": "store_profile",
+      "family": "multi_optimizer",
+      "implementation": "multi_optimizer.basket_frontier.v4",
+      "outcome": "widget",
+      "confidence": 0.5,
+      "categories": {
+        "widget": [
+          {
+            "source": "2",
+            "fields": [
+              "color",
+              "quality"
+            ],
+            "title": "Red widget"
+          },
+          {
+            "source": "3",
+            "fields": [
+              "color",
+              "quality"
+            ],
+            "title": "Red widget"
+          }
+        ]
+      },
+      "revision": 2,
+      "provisional": true,
+      "strategy_mode": "observed_constraint_propagation"
+    },
+    {
+      "event": "action_outcome",
+      "family": "multi_optimizer",
+      "implementation": "multi_optimizer.basket_frontier.v4",
+      "effect": "observed",
+      "terminal": false
+    },
+    {
+      "event": "inference",
+      "family": "multi_optimizer",
+      "implementation": "multi_optimizer.basket_frontier.v4",
+      "purpose": "reply",
+      "model": "anthropic/claude-haiku-5.5",
+      "thinking_requested": false,
+      "cost_usd": "0",
+      "reported_cost_usd": "0",
+      "cost_unknown": false,
+      "delivered": true,
+      "transport_cost_unknown": 0,
+      "rejected_cost_unknown": 0
+    },
+    {
+      "event": "action_outcome",
+      "family": "multi_optimizer",
+      "implementation": "multi_optimizer.basket_frontier.v4",
+      "effect": "observed",
+      "terminal": false
+    },
+    {
+      "event": "action_outcome",
+      "family": "multi_optimizer",
+      "implementation": "multi_optimizer.basket_frontier.v4",
+      "effect": "observed",
+      "terminal": false
+    },
+    {
+      "event": "blocked",
+      "family": "multi_optimizer",
+      "implementation": "multi_optimizer.basket_frontier.v4",
+      "reason": "unresolved shopper update"
+    }
+  ],
+  "frames": [
+    {
+      "step": 5,
+      "decision": {
+        "state": "unknown",
+        "lines": [],
+        "reason": "unresolved shopper update",
+        "pending": []
+      },
+      "pending": [
+        {
+          "target": "unrepresented shopper clause",
+          "detail": "buy it",
+          "clause": "buy it",
+          "quote": "Yes, go ahead and buy it.",
+          "source": "4",
+          "detail_only": true,
+          "instruction_residue": true,
+          "response_scope": false,
+          "task_pace": false,
+          "attempted": true
+        },
+        {
+          "target": "unrepresented shopper clause",
+          "detail": "buy it",
+          "clause": "buy it",
+          "quote": "Yes, go ahead and buy it.",
+          "source": "5",
+          "detail_only": true,
+          "instruction_residue": true,
+          "response_scope": false,
+          "task_pace": false,
+          "attempted": true
+        }
+      ],
+      "offers": [
+        {
+          "key": [
+            "a",
+            ""
+          ],
+          "raw": {
+            "id": "a",
+            "title": "Red widget",
+            "category": "widget",
+            "attributes": {
+              "color": "red",
+              "quality": 1
+            },
+            "price": 20,
+            "currency": "credits",
+            "in_stock": true,
+            "seller": "S"
+          },
+          "fields": {
+            "color": "red",
+            "quality": 1
+          },
+          "units": {},
+          "title": "Red widget",
+          "category": "widget",
+          "price": "20",
+          "currency": "credits",
+          "stock": true,
+          "seller": "S",
+          "parent": false,
+          "ready": true,
+          "source": "2",
+          "number_format": {},
+          "stamp": "{\"category\":\"widget\",\"currency\":\"credits\",\"fields\":{\"color\":\"red\",\"quality\":1},\"key\":[\"a\",\"\"],\"number_format\":{},\"parent\":false,\"price\":\"20\",\"ready\":true,\"seller\":\"S\",\"stock\":true,\"title\":\"Red widget\",\"units\":{}}"
+        },
+        {
+          "key": [
+            "b",
+            ""
+          ],
+          "raw": {
+            "id": "b",
+            "title": "Red widget",
+            "category": "widget",
+            "attributes": {
+              "color": "red",
+              "quality": 2
+            },
+            "price": 30,
+            "currency": "credits",
+            "in_stock": true,
+            "seller": "S"
+          },
+          "fields": {
+            "color": "red",
+            "quality": 2
+          },
+          "units": {},
+          "title": "Red widget",
+          "category": "widget",
+          "price": "30",
+          "currency": "credits",
+          "stock": true,
+          "seller": "S",
+          "parent": false,
+          "ready": true,
+          "source": "3",
+          "number_format": {},
+          "stamp": "{\"category\":\"widget\",\"currency\":\"credits\",\"fields\":{\"color\":\"red\",\"quality\":2},\"key\":[\"b\",\"\"],\"number_format\":{},\"parent\":false,\"price\":\"30\",\"ready\":true,\"seller\":\"S\",\"stock\":true,\"title\":\"Red widget\",\"units\":{}}"
+        }
+      ],
+      "scopes": {
+        "[\"FindItems\",{\"query\":\"widget\"},0,0]": {
+          "seen": "{('a', ''), ('b', '')}",
+          "valid": true,
+          "total": 2,
+          "cursors": "set()",
+          "complete": true,
+          "item": "1",
+          "epoch": 0
+        }
+      },
+      "rules": {
+        "color": {
+          "key": "color",
+          "item": "1",
+          "field": "color",
+          "op": "eq",
+          "value": "red",
+          "unit": "",
+          "hard": true,
+          "quote": "red"
+        }
+      }
+    },
+    {
+      "step": 6,
+      "decision": {
+        "state": "unknown",
+        "lines": [],
+        "reason": "unresolved shopper update",
+        "pending": []
+      },
+      "pending": [
+        {
+          "target": "unrepresented shopper clause",
+          "detail": "buy it",
+          "clause": "buy it",
+          "quote": "Yes, go ahead and buy it.",
+          "source": "4",
+          "detail_only": true,
+          "instruction_residue": true,
+          "response_scope": false,
+          "task_pace": false,
+          "attempted": true
+        },
+        {
+          "target": "unrepresented shopper clause",
+          "detail": "buy it",
+          "clause": "buy it",
+          "quote": "Yes, go ahead and buy it.",
+          "source": "5",
+          "detail_only": true,
+          "instruction_residue": true,
+          "response_scope": false,
+          "task_pace": false,
+          "attempted": true
+        }
+      ],
+      "offers": [
+        {
+          "key": [
+            "a",
+            ""
+          ],
+          "raw": {
+            "id": "a",
+            "title": "Red widget",
+            "category": "widget",
+            "attributes": {
+              "color": "red",
+              "quality": 1
+            },
+            "price": 20,
+            "currency": "credits",
+            "in_stock": true,
+            "seller": "S"
+          },
+          "fields": {
+            "color": "red",
+            "quality": 1
+          },
+          "units": {},
+          "title": "Red widget",
+          "category": "widget",
+          "price": "20",
+          "currency": "credits",
+          "stock": true,
+          "seller": "S",
+          "parent": false,
+          "ready": true,
+          "source": "2",
+          "number_format": {},
+          "stamp": "{\"category\":\"widget\",\"currency\":\"credits\",\"fields\":{\"color\":\"red\",\"quality\":1},\"key\":[\"a\",\"\"],\"number_format\":{},\"parent\":false,\"price\":\"20\",\"ready\":true,\"seller\":\"S\",\"stock\":true,\"title\":\"Red widget\",\"units\":{}}"
+        },
+        {
+          "key": [
+            "b",
+            ""
+          ],
+          "raw": {
+            "id": "b",
+            "title": "Red widget",
+            "category": "widget",
+            "attributes": {
+              "color": "red",
+              "quality": 2
+            },
+            "price": 30,
+            "currency": "credits",
+            "in_stock": true,
+            "seller": "S"
+          },
+          "fields": {
+            "color": "red",
+            "quality": 2
+          },
+          "units": {},
+          "title": "Red widget",
+          "category": "widget",
+          "price": "30",
+          "currency": "credits",
+          "stock": true,
+          "seller": "S",
+          "parent": false,
+          "ready": true,
+          "source": "3",
+          "number_format": {},
+          "stamp": "{\"category\":\"widget\",\"currency\":\"credits\",\"fields\":{\"color\":\"red\",\"quality\":2},\"key\":[\"b\",\"\"],\"number_format\":{},\"parent\":false,\"price\":\"30\",\"ready\":true,\"seller\":\"S\",\"stock\":true,\"title\":\"Red widget\",\"units\":{}}"
+        }
+      ],
+      "scopes": {
+        "[\"FindItems\",{\"query\":\"widget\"},0,0]": {
+          "seen": "{('a', ''), ('b', '')}",
+          "valid": true,
+          "total": 2,
+          "cursors": "set()",
+          "complete": true,
+          "item": "1",
+          "epoch": 0
+        },
+        "[\"FindItems\",{\"query\":\"red\"},0,2]": {
+          "seen": "{('a', ''), ('b', '')}",
+          "valid": true,
+          "total": 2,
+          "cursors": "set()",
+          "complete": true,
+          "item": "1",
+          "epoch": 0
+        }
+      },
+      "rules": {
+        "color": {
+          "key": "color",
+          "item": "1",
+          "field": "color",
+          "op": "eq",
+          "value": "red",
+          "unit": "",
+          "hard": true,
+          "quote": "red"
+        }
+      }
+    }
+  ],
+  "requests": [
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "system": "Extract a shopping constraint-table contract for a best-first basket frontier. Return JSON, without reasoning. Use only this request and supplied interfaces. Keep hard requirements distinct from preferences, objectives and duties. Unknown facts stay unknown. Schema: complete:boolean,unresolved:[],items:[{key,kind,quote,quantity,generic,qualifiers?}],predicates:[{key,item,field,op:eq|ne|lt|le|gt|ge|one_of,value,unit,hard,quote,reference?:{id,sku,field}}],budget:{value,unit,quote,strict:boolean}|null,same_seller:{value,quote}|null,question_limit:{value,quote}|null,objective:{mode:none|lexicographic|pareto|frontier,scope:item|basket,criteria:[{field,direction,order?}],quote},voucher?:{kind:fixed|fraction|percent,discount,threshold,unit,quote,cap?,eligible_keys?,same_seller?,must_apply?,strict_threshold?},duties:[{key,kind:approval|message|read,quote,action:{tool,args},when?,depends_on:[],exact_text?,expects_reply?,repeat_on_change?}],actions:[{role:search|detail|offer|message|purchase|decline|quote|cart_add|cart_remove|cart_view|procedure,tool,args,item?,slots:{id:[keys],sku:[keys],quantity:[keys],lines:[keys],message:[keys]},records:{rows:[keys],id:[keys],sku:[keys],title:[keys],category:[keys],attributes:[keys],fields:{field:[keys]},units:[keys],price:[keys],unit:[keys],stock:[keys],seller:[keys],variants?:object,parent?:[keys]},scope?:{description_quote,total:[keys],has_more:[keys],next:[keys],cursor_arg:[keys]},payable?:{description_quote,total:[keys],unit:[keys],lines:[keys],id:[keys],sku:[keys],quantity:[keys],charges:[keys],complete:[keys],valid_through:[keys]},cart?:{rows:[keys],id:[keys],sku:[keys],quantity:[keys],mode?,quote?}}]. Exact quotes refer to the real source. No fixed category/property rules or guessed currency/stock. Only a source guarantee establishes exhaustive scope. Exact purchase IDs, quantities and final costs must be representable. Optional eligibility_by_item:{item:tree} has {atom:predicate_key},{all:[tree]},{any:[tree]},{not:tree}; soft/retired atoms cannot release hard obligations. choice_groups:[{id,items:[keys],min,max,quote}] select a sourced cardinality. relations:[{id,left:{item,field},op,right?:{item,field},reference?:{id,sku,field},quote,hard,exact?}] retain exact components. fallbacks:[{item,quote,tiers:[{conditions:[predicate_keys]}]} require proof that earlier tiers are infeasible, not search absence. clauses:[{quote,span:[start,end],kind,targets:[]}],coverage_complete:boolean preserve every binding clause; unique quotes are located locally, never relabel obligations context. current_records:{quote},reply_contract:{quote,path,metadata:[paths]},result_contract:{quote,refusal_path?,shopper_path?,shopper_quote?} on an action need affirmative real interface guarantees. A generic role/key is not authority or no-effect proof. Do not invent missing fields, reply paths, checkout arguments, units or reservation guarantees. Boundary details: internal objective fields are @price (listed unit price), @payable_total (verified basket cost), @stock, @seller, @title and @category; plain attribute names refer only to actual observed fields. Pareto permits one proved nondominated choice when the request allows it; frontier requests the complete set and needs a delivery capability. Outgoing arrays can declare line_slots:{id:path,sku:path,quantity:path},line_args:object for their real row schema. requires_cart and requires_quote are booleans for actual duties/cost guarantees, not defaults. Quantity-less cart mode is exactly variant_membership with a quoted positive interface guarantee: it establishes a single exact variant, never additive quantity. Additional record bindings: unit_literal plus unit_quote may name an interface-declared money unit; number_format:path names actual decimal_separator/group_separator data; conversions:{rows,from,to,factor,dimension} points into actual conversion records; events:{path,kind:store} points to a real state-change event. opening_claims:[{key,path,quote,predicate:{item,field,op,value,unit,hard}}] is a proposal for a possibly shopper-authored opening, requiring fresh shopper confirmation. decline_scope:{quote,stop:all_observed_fail,searches:[{tool,args}]} requires a real explicit numeric after-N-queries decline instruction. Duties can use before_search,after_selection,before_cart,after_cart,after_quote,after_approval,before_buy; dependencies and fresh replies must match exact actions. Optional collections may be absent or null; required evidence may not. Keep exact source quotes while a kind label may preserve their case-normalized spelling. Every substantive symbol, unit, connective and scoped obligation must remain represented.",
+      "user": "{\"opening\":null,\"request\":\"Buy one red widget within 100 credits. Any Pareto non-dominated option minimizing price and maximizing quality is acceptable. Use at most four questions.\",\"tools\":[{\"function\":{\"description\":\"Enumerate all products in the requested catalogue; results exhaust that catalogue when has_more is false.\",\"name\":\"FindItems\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"query\":{\"type\":\"string\"}},\"required\":[\"query\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Read one product's current full attributes and purchasable variants.\",\"name\":\"ReadItem\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"id\":{\"type\":\"string\"}},\"required\":[\"id\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Send a message to the shopper.\",\"name\":\"AskShopper\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"message\":{\"maxLength\":1000,\"type\":\"string\"}},\"required\":[\"message\"],\"type\":\"object\"}},\"type\":\"function\"},{\"function\":{\"description\":\"Buy the specified exact products or decline the request.\",\"name\":\"Finish\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"id\":{\"type\":\"string\"},\"lines\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"id\":{\"type\":\"string\"},\"quantity\":{\"minimum\":1,\"type\":\"integer\"},\"sku\":{\"type\":\"string\"}},\"required\":[\"id\",\"quantity\"],\"type\":\"object\"},\"type\":\"array\"},\"mode\":{\"enum\":[\"buy\",\"decline\"],\"type\":\"string\"},\"quantity\":{\"minimum\":1,\"type\":\"integer\"},\"sku\":{\"type\":\"string\"}},\"required\":[\"mode\"],\"type\":\"object\"}},\"type\":\"function\"}]}"
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "system": "Interpret an actually opened listing for the supplied intent scopes. Return JSON only. meanings:[{item,id,sku,member:boolean,source,quote,qualifiers?}] identifies the requested product and component, not an accessory. values:[{item,id,sku,field,actual,expected,relation:equal|different,source,quote}] is one observed label pair, never a global synonym. bindings:[{predicate,item,field,source,quote,request_quote}] only proposes an actual observed component. facts:[{predicate,id,sku,field,value,unit,source,quote,request_quote}] may interpret explicit title/description evidence for an unbound current predicate. availability:[{id,sku,value:boolean|integer,source,quote}] reads the ENTIRE actual stock label, retaining negatives, uncertainty and quantities. Every quote must occur in this exact listing, every source/ID/SKU must match. Omit unknowns. Text that does not mention a feature does not prove its absence. Do not infer price, unit conversions or stock from product prevalence. Keep title/category/attribute evidence and bundle/variant identity distinct.",
+      "user": "{\"items\":{\"1\":{\"generic\":false,\"key\":\"1\",\"kind\":\"widget\",\"quantity\":1,\"quote\":\"widget\"}},\"observation\":{\"attributes\":{\"color\":\"red\",\"quality\":1},\"category\":\"widget\",\"currency\":\"credits\",\"id\":\"a\",\"in_stock\":true,\"price\":20,\"seller\":\"S\",\"title\":\"Red widget\"},\"predicates\":{\"color\":{\"field\":\"color\",\"hard\":true,\"item\":\"1\",\"key\":\"color\",\"op\":\"eq\",\"quote\":\"red\",\"unit\":\"\",\"value\":\"red\"}},\"source\":\"2\",\"store_profile\":{\"categories\":{\"widget\":[{\"fields\":[\"color\",\"quality\"],\"source\":\"2\",\"title\":\"Red widget\"}]},\"confidence\":0.25,\"outcome\":\"widget\",\"provisional\":true,\"revision\":1,\"strategy_mode\":\"observed_constraint_propagation\"}}"
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "system": "Interpret an actually opened listing for the supplied intent scopes. Return JSON only. meanings:[{item,id,sku,member:boolean,source,quote,qualifiers?}] identifies the requested product and component, not an accessory. values:[{item,id,sku,field,actual,expected,relation:equal|different,source,quote}] is one observed label pair, never a global synonym. bindings:[{predicate,item,field,source,quote,request_quote}] only proposes an actual observed component. facts:[{predicate,id,sku,field,value,unit,source,quote,request_quote}] may interpret explicit title/description evidence for an unbound current predicate. availability:[{id,sku,value:boolean|integer,source,quote}] reads the ENTIRE actual stock label, retaining negatives, uncertainty and quantities. Every quote must occur in this exact listing, every source/ID/SKU must match. Omit unknowns. Text that does not mention a feature does not prove its absence. Do not infer price, unit conversions or stock from product prevalence. Keep title/category/attribute evidence and bundle/variant identity distinct.",
+      "user": "{\"items\":{\"1\":{\"generic\":false,\"key\":\"1\",\"kind\":\"widget\",\"quantity\":1,\"quote\":\"widget\"}},\"observation\":{\"attributes\":{\"color\":\"red\",\"quality\":2},\"category\":\"widget\",\"currency\":\"credits\",\"id\":\"b\",\"in_stock\":true,\"price\":30,\"seller\":\"S\",\"title\":\"Red widget\"},\"predicates\":{\"color\":{\"field\":\"color\",\"hard\":true,\"item\":\"1\",\"key\":\"color\",\"op\":\"eq\",\"quote\":\"red\",\"unit\":\"\",\"value\":\"red\"}},\"source\":\"3\",\"store_profile\":{\"categories\":{\"widget\":[{\"fields\":[\"color\",\"quality\"],\"source\":\"2\",\"title\":\"Red widget\"},{\"fields\":[\"color\",\"quality\"],\"source\":\"3\",\"title\":\"Red widget\"}]},\"confidence\":0.5,\"outcome\":\"widget\",\"provisional\":true,\"revision\":2,\"strategy_mode\":\"observed_constraint_propagation\"}}"
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "system": "Interpret only the fresh actual shopper reply to this exact question. JSON: reply:{answer:yes|no|unknown,quote},revisions:[{target:budget|quantity:ITEM|predicate:ID|objective|duty:ID,op:add|replace|withdraw|set-strength,new_value,quote,explicit:true,eligibility?:tree}],unresolved:[{target,quote,proposed?}],clarification?:{status:answered|no_preference|unknown,op,value,unit,hard,quote}. Keep the complete conditional/negative meaning, including as-long-as, only-when, but, unless and counterquestions. Questions are not purchase consent. A scoped property answer never authorizes checkout. New predicates need {item,field,op,value,unit,hard}; unknown binding stays pending. Compound changes are atomic; do not silently drop one. Exact fresh explicit authority can revise an existing hard condition, but seller/store text cannot. Withdrawal of an alternative needs the remaining Boolean tree. A long 'No, that violates my NOT requirement' is not a contrary atomic fact. Preserve literal units, comparison polarity, referenced component and all unaffected duties. No reasoning text. For an explanatory factual answer include the entire reply as quote, preserving its actual comparison and any contradiction. 'Does not matter anymore' can explicitly withdraw the named old condition; 'not essential' can soften it. Negation of the new target does not authorize that target. A confirmed change must be followed by fresh order consent whenever required. Include clauses:[{quote,kind:neutral|answer|represented|unresolved,targets:[]}] for minimal source propositions. Separate restatements from new requirements and preserve every extra conjunct, including requirements disclosed during a property answer. The ledger validates each represented span against committed rules; a whole reply quote does not account for an unrelated tail. A decision about the proposed selection can add response_to:{question:verbatim current question,subject:selection,items:[current item keys],act:accept|reject} to that minimal clause. This is an event scoped to the pending question, not a blanket neutral label. Keep personal reaction separate from an assertion about a material property or an imperative. New delivery, price, exclusion or procedure content requires its own live instruction even beside valid acceptance. Resolve a shortened name only inside its current whole-value comparison; do not extend it to components, another product or later revisions.",
+      "user": "{\"budget\":{\"quote\":\"100 credits\",\"strict\":false,\"unit\":\"credits\",\"value\":100},\"current_requirements\":{\"color\":{\"field\":\"color\",\"hard\":true,\"item\":\"1\",\"key\":\"color\",\"op\":\"eq\",\"quote\":\"red\",\"unit\":\"\",\"value\":\"red\"}},\"items\":{\"1\":{\"generic\":false,\"key\":\"1\",\"kind\":\"widget\",\"quantity\":1,\"quote\":\"widget\"}},\"kind\":\"preference\",\"question\":\"For your requested widget, any preference for observed property quality? Observed values: 1, 2.\",\"reply\":\"Yes, go ahead and buy it.\"}"
+    }
+  ]
+}

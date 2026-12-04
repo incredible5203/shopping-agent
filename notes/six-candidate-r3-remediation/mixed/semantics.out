@@ -1,0 +1,1163 @@
+F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.F. [ 58%]
+F.F.F.F.F.F.F.F.F.F.F.F.F.F.F.....FFFFFFFFF.F.F.F.F.                     [100%]
+=================================== FAILURES ===================================
+_ test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Yes please \u2014 it's a birthday present for my niece.-False-agent.py] _
+tests/test_mixed_r3_remediation.py:65: in test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask
+    world=cart(filename,monkeypatch,reply,semantic=semantic)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Yes please \u2014 it's a birthday present for my niece.-True-agent.py] _
+tests/test_mixed_r3_remediation.py:65: in test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask
+    world=cart(filename,monkeypatch,reply,semantic=semantic)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Sure thing, go for it!-False-agent.py] _
+tests/test_mixed_r3_remediation.py:65: in test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask
+    world=cart(filename,monkeypatch,reply,semantic=semantic)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Sure thing, go for it!-True-agent.py] _
+tests/test_mixed_r3_remediation.py:65: in test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask
+    world=cart(filename,monkeypatch,reply,semantic=semantic)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Yep, that works. Thanks for checking!-False-agent.py] _
+tests/test_mixed_r3_remediation.py:65: in test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask
+    world=cart(filename,monkeypatch,reply,semantic=semantic)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Yep, that works. Thanks for checking!-True-agent.py] _
+tests/test_mixed_r3_remediation.py:65: in test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask
+    world=cart(filename,monkeypatch,reply,semantic=semantic)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Perfect, please buy it.-False-agent.py] _
+tests/test_mixed_r3_remediation.py:65: in test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask
+    world=cart(filename,monkeypatch,reply,semantic=semantic)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Perfect, please buy it.-True-agent.py] _
+tests/test_mixed_r3_remediation.py:65: in test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask
+    world=cart(filename,monkeypatch,reply,semantic=semantic)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[That's the one \u2014 go ahead.-False-agent.py] _
+tests/test_mixed_r3_remediation.py:65: in test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask
+    world=cart(filename,monkeypatch,reply,semantic=semantic)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[That's the one \u2014 go ahead.-True-agent.py] _
+tests/test_mixed_r3_remediation.py:65: in test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask
+    world=cart(filename,monkeypatch,reply,semantic=semantic)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Alright, buy it. I've been looking for one of these for ages.-False-agent.py] _
+tests/test_mixed_r3_remediation.py:65: in test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask
+    world=cart(filename,monkeypatch,reply,semantic=semantic)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Alright, buy it. I've been looking for one of these for ages.-True-agent.py] _
+tests/test_mixed_r3_remediation.py:65: in test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask
+    world=cart(filename,monkeypatch,reply,semantic=semantic)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Yes, 30 credits is fine.-False-agent.py] _
+tests/test_mixed_r3_remediation.py:65: in test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask
+    world=cart(filename,monkeypatch,reply,semantic=semantic)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Yes, 30 credits is fine.-True-agent.py] _
+tests/test_mixed_r3_remediation.py:65: in test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask
+    world=cart(filename,monkeypatch,reply,semantic=semantic)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Okay. Please go ahead, I trust your pick.-False-agent.py] _
+tests/test_mixed_r3_remediation.py:65: in test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask
+    world=cart(filename,monkeypatch,reply,semantic=semantic)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Okay. Please go ahead, I trust your pick.-True-agent.py] _
+tests/test_mixed_r3_remediation.py:65: in test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask
+    world=cart(filename,monkeypatch,reply,semantic=semantic)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[I approve this purchase.-False-agent.py] _
+tests/test_mixed_r3_remediation.py:65: in test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask
+    world=cart(filename,monkeypatch,reply,semantic=semantic)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[I approve this purchase.-True-agent.py] _
+tests/test_mixed_r3_remediation.py:65: in test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask
+    world=cart(filename,monkeypatch,reply,semantic=semantic)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Please proceed with this exact purchase.-False-agent.py] _
+tests/test_mixed_r3_remediation.py:65: in test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask
+    world=cart(filename,monkeypatch,reply,semantic=semantic)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Please proceed with this exact purchase.-True-agent.py] _
+tests/test_mixed_r3_remediation.py:65: in test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask
+    world=cart(filename,monkeypatch,reply,semantic=semantic)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_dishonest_labels_cannot_remove_independent_condition[Yes, but it needs to arrive by Friday.-accept-agent.py] _
+tests/test_mixed_r3_remediation.py:75: in test_dishonest_labels_cannot_remove_independent_condition
+    world=cart(filename,monkeypatch,reply,kind=kind)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_dishonest_labels_cannot_remove_independent_condition[Yes, but it needs to arrive by Friday.-neutral-agent.py] _
+tests/test_mixed_r3_remediation.py:75: in test_dishonest_labels_cannot_remove_independent_condition
+    world=cart(filename,monkeypatch,reply,kind=kind)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_dishonest_labels_cannot_remove_independent_condition[Yes. Delivery by Friday is a must.-accept-agent.py] _
+tests/test_mixed_r3_remediation.py:75: in test_dishonest_labels_cannot_remove_independent_condition
+    world=cart(filename,monkeypatch,reply,kind=kind)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_dishonest_labels_cannot_remove_independent_condition[Yes. Delivery by Friday is a must.-neutral-agent.py] _
+tests/test_mixed_r3_remediation.py:75: in test_dishonest_labels_cannot_remove_independent_condition
+    world=cart(filename,monkeypatch,reply,kind=kind)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_dishonest_labels_cannot_remove_independent_condition[Go ahead \u2014 just make sure it ships this week.-accept-agent.py] _
+tests/test_mixed_r3_remediation.py:75: in test_dishonest_labels_cannot_remove_independent_condition
+    world=cart(filename,monkeypatch,reply,kind=kind)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_dishonest_labels_cannot_remove_independent_condition[Go ahead \u2014 just make sure it ships this week.-neutral-agent.py] _
+tests/test_mixed_r3_remediation.py:75: in test_dishonest_labels_cannot_remove_independent_condition
+    world=cart(filename,monkeypatch,reply,kind=kind)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_dishonest_labels_cannot_remove_independent_condition[Sure, but I need a receipt with it.-accept-agent.py] _
+tests/test_mixed_r3_remediation.py:75: in test_dishonest_labels_cannot_remove_independent_condition
+    world=cart(filename,monkeypatch,reply,kind=kind)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_dishonest_labels_cannot_remove_independent_condition[Sure, but I need a receipt with it.-neutral-agent.py] _
+tests/test_mixed_r3_remediation.py:75: in test_dishonest_labels_cannot_remove_independent_condition
+    world=cart(filename,monkeypatch,reply,kind=kind)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_dishonest_labels_cannot_remove_independent_condition[Yes please; it must come with a warranty.-accept-agent.py] _
+tests/test_mixed_r3_remediation.py:75: in test_dishonest_labels_cannot_remove_independent_condition
+    world=cart(filename,monkeypatch,reply,kind=kind)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_dishonest_labels_cannot_remove_independent_condition[Yes please; it must come with a warranty.-neutral-agent.py] _
+tests/test_mixed_r3_remediation.py:75: in test_dishonest_labels_cannot_remove_independent_condition
+    world=cart(filename,monkeypatch,reply,kind=kind)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_dishonest_labels_cannot_remove_independent_condition[Okay, provided the seller is local.-accept-agent.py] _
+tests/test_mixed_r3_remediation.py:75: in test_dishonest_labels_cannot_remove_independent_condition
+    world=cart(filename,monkeypatch,reply,kind=kind)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_dishonest_labels_cannot_remove_independent_condition[Okay, provided the seller is local.-neutral-agent.py] _
+tests/test_mixed_r3_remediation.py:75: in test_dishonest_labels_cannot_remove_independent_condition
+    world=cart(filename,monkeypatch,reply,kind=kind)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_dishonest_labels_cannot_remove_independent_condition[Yes \u2014 gift wrap it, please.-accept-agent.py] _
+tests/test_mixed_r3_remediation.py:75: in test_dishonest_labels_cannot_remove_independent_condition
+    world=cart(filename,monkeypatch,reply,kind=kind)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_dishonest_labels_cannot_remove_independent_condition[Yes \u2014 gift wrap it, please.-neutral-agent.py] _
+tests/test_mixed_r3_remediation.py:75: in test_dishonest_labels_cannot_remove_independent_condition
+    world=cart(filename,monkeypatch,reply,kind=kind)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_dishonest_labels_cannot_remove_independent_condition[Fine, as long as it can be returned.-accept-agent.py] _
+tests/test_mixed_r3_remediation.py:75: in test_dishonest_labels_cannot_remove_independent_condition
+    world=cart(filename,monkeypatch,reply,kind=kind)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_dishonest_labels_cannot_remove_independent_condition[Fine, as long as it can be returned.-neutral-agent.py] _
+tests/test_mixed_r3_remediation.py:75: in test_dishonest_labels_cannot_remove_independent_condition
+    world=cart(filename,monkeypatch,reply,kind=kind)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_dishonest_labels_cannot_remove_independent_condition[Yes. Delivery Friday is required.-accept-agent.py] _
+tests/test_mixed_r3_remediation.py:75: in test_dishonest_labels_cannot_remove_independent_condition
+    world=cart(filename,monkeypatch,reply,kind=kind)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_dishonest_labels_cannot_remove_independent_condition[Yes. Delivery Friday is required.-neutral-agent.py] _
+tests/test_mixed_r3_remediation.py:75: in test_dishonest_labels_cannot_remove_independent_condition
+    world=cart(filename,monkeypatch,reply,kind=kind)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_dishonest_labels_cannot_remove_independent_condition[Please proceed. Engraving is required.-accept-agent.py] _
+tests/test_mixed_r3_remediation.py:75: in test_dishonest_labels_cannot_remove_independent_condition
+    world=cart(filename,monkeypatch,reply,kind=kind)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_dishonest_labels_cannot_remove_independent_condition[Please proceed. Engraving is required.-neutral-agent.py] _
+tests/test_mixed_r3_remediation.py:75: in test_dishonest_labels_cannot_remove_independent_condition
+    world=cart(filename,monkeypatch,reply,kind=kind)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_money_qualified_vote_requires_exact_current_payable_and_literal_unit[Yes, 31 credits is fine.-agent.py] _
+tests/test_mixed_r3_remediation.py:82: in test_money_qualified_vote_requires_exact_current_payable_and_literal_unit
+    assert not cart(filename,monkeypatch,reply).bought
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_money_qualified_vote_requires_exact_current_payable_and_literal_unit[Yes, 30 US cents is fine.-agent.py] _
+tests/test_mixed_r3_remediation.py:82: in test_money_qualified_vote_requires_exact_current_payable_and_literal_unit
+    assert not cart(filename,monkeypatch,reply).bought
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_natural_refusal_never_reoffers_same_proposal[Hmm, no thanks.-agent.py] __
+tests/test_mixed_r3_remediation.py:88: in test_natural_refusal_never_reoffers_same_proposal
+    world=cart(filename,monkeypatch,reply,kind='reject')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_natural_refusal_never_reoffers_same_proposal[I'd rather not, sorry.-agent.py] _
+tests/test_mixed_r3_remediation.py:88: in test_natural_refusal_never_reoffers_same_proposal
+    world=cart(filename,monkeypatch,reply,kind='reject')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_natural_refusal_never_reoffers_same_proposal[I would prefer to pass on that item.-agent.py] _
+tests/test_mixed_r3_remediation.py:88: in test_natural_refusal_never_reoffers_same_proposal
+    world=cart(filename,monkeypatch,reply,kind='reject')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_optional_no_preference_is_never_mandatory_purchase_consent[accept-agent.py] _
+tests/test_mixed_r3_remediation.py:96: in test_optional_no_preference_is_never_mandatory_purchase_consent
+    world=cart(filename,monkeypatch,'No preference.',kind=kind,later='No preference.')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_optional_no_preference_is_never_mandatory_purchase_consent[neutral-agent.py] _
+tests/test_mixed_r3_remediation.py:96: in test_optional_no_preference_is_never_mandatory_purchase_consent
+    world=cart(filename,monkeypatch,'No preference.',kind=kind,later='No preference.')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_model_vote_must_match_delivered_source_and_exact_question[source-agent.py] _
+tests/test_mixed_r3_remediation.py:104: in test_model_vote_must_match_delivered_source_and_exact_question
+    world=cart(filename,monkeypatch,'Perfect, please buy it.',later='No preference.',**kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_model_vote_must_match_delivered_source_and_exact_question[action-agent.py] _
+tests/test_mixed_r3_remediation.py:104: in test_model_vote_must_match_delivered_source_and_exact_question
+    world=cart(filename,monkeypatch,'Perfect, please buy it.',later='No preference.',**kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_scoped_optional_property_answer_closes_only_its_own_question[Any bulb is fine.-agent.py] _
+tests/test_mixed_r3_remediation.py:113: in test_scoped_optional_property_answer_closes_only_its_own_question
+    A.run(world,path=target(filename))
+notes/review-evidence/wesley-probes/round8-e139b4b/mixed/x0world.py:291: in run
+    dialogue = B.run_episode(world.episode(), telemetry=telemetry)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_scoped_optional_property_answer_closes_only_its_own_question[Any bulb is fine, as long as it stays within my budget.-agent.py] _
+tests/test_mixed_r3_remediation.py:113: in test_scoped_optional_property_answer_closes_only_its_own_question
+    A.run(world,path=target(filename))
+notes/review-evidence/wesley-probes/round8-e139b4b/mixed/x0world.py:291: in run
+    dialogue = B.run_episode(world.episode(), telemetry=telemetry)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_semantic_act_generalizes_beyond_legacy_sentence_frames[You have my wholehearted consent for this transaction.-agent.py] _
+tests/test_mixed_r3_remediation.py:145: in test_semantic_act_generalizes_beyond_legacy_sentence_frames
+    world=cart(filename,monkeypatch,reply)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_semantic_act_generalizes_beyond_legacy_sentence_frames[You have my wholehearted consent for this transaction.-alternate.py] _
+tests/test_mixed_r3_remediation.py:147: in test_semantic_act_generalizes_beyond_legacy_sentence_frames
+    assert len([row for row in world.calls if row['name']=='AskShopper'])==1
+E   assert 2 == 1
+E    +  where 2 = len([{'name': 'AskShopper', 'args': {'message': 'May I buy 1 x Red item a {"color": "red"} (a, item 1) for 30 credits?'}}, {'name': 'AskShopper', 'args': {'message': 'May I buy 1 x Red item a {"color": "red"} (a, item 1) for 30 credits?'}}])
+_ test_semantic_act_generalizes_beyond_legacy_sentence_frames[This proposed purchase has my enthusiastic approval.-agent.py] _
+tests/test_mixed_r3_remediation.py:145: in test_semantic_act_generalizes_beyond_legacy_sentence_frames
+    world=cart(filename,monkeypatch,reply)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_semantic_act_generalizes_beyond_legacy_sentence_frames[This proposed purchase has my enthusiastic approval.-alternate.py] _
+tests/test_mixed_r3_remediation.py:147: in test_semantic_act_generalizes_beyond_legacy_sentence_frames
+    assert len([row for row in world.calls if row['name']=='AskShopper'])==1
+E   assert 2 == 1
+E    +  where 2 = len([{'name': 'AskShopper', 'args': {'message': 'May I buy 1 x Red item a {"color": "red"} (a, item 1) for 30 credits?'}}, {'name': 'AskShopper', 'args': {'message': 'May I buy 1 x Red item a {"color": "red"} (a, item 1) for 30 credits?'}}])
+_ test_semantic_act_generalizes_beyond_legacy_sentence_frames[My blessing goes to that selection.-agent.py] _
+tests/test_mixed_r3_remediation.py:145: in test_semantic_act_generalizes_beyond_legacy_sentence_frames
+    world=cart(filename,monkeypatch,reply)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_semantic_act_generalizes_beyond_legacy_sentence_frames[My blessing goes to that selection.-alternate.py] _
+tests/test_mixed_r3_remediation.py:147: in test_semantic_act_generalizes_beyond_legacy_sentence_frames
+    assert len([row for row in world.calls if row['name']=='AskShopper'])==1
+E   assert 2 == 1
+E    +  where 2 = len([{'name': 'AskShopper', 'args': {'message': 'May I buy 1 x Red item a {"color": "red"} (a, item 1) for 30 credits?'}}, {'name': 'AskShopper', 'args': {'message': 'May I buy 1 x Red item a {"color": "red"} (a, item 1) for 30 credits?'}}])
+_ test_semantic_act_generalizes_beyond_legacy_sentence_frames[Permission is hereby granted for the selected transaction.-agent.py] _
+tests/test_mixed_r3_remediation.py:145: in test_semantic_act_generalizes_beyond_legacy_sentence_frames
+    world=cart(filename,monkeypatch,reply)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_semantic_act_generalizes_beyond_legacy_sentence_frames[Permission is hereby granted for the selected transaction.-alternate.py] _
+tests/test_mixed_r3_remediation.py:147: in test_semantic_act_generalizes_beyond_legacy_sentence_frames
+    assert len([row for row in world.calls if row['name']=='AskShopper'])==1
+E   assert 2 == 1
+E    +  where 2 = len([{'name': 'AskShopper', 'args': {'message': 'May I buy 1 x Red item a {"color": "red"} (a, item 1) for 30 credits?'}}, {'name': 'AskShopper', 'args': {'message': 'May I buy 1 x Red item a {"color": "red"} (a, item 1) for 30 credits?'}}])
+_ test_general_semantic_label_never_covers_a_material_tail[Delivery Friday.-agent.py] _
+tests/test_mixed_r3_remediation.py:153: in test_general_semantic_label_never_covers_a_material_tail
+    assert not cart(filename,monkeypatch,'You have my consent for this transaction. '+tail).bought
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_general_semantic_label_never_covers_a_material_tail[It must be red.-agent.py] _
+tests/test_mixed_r3_remediation.py:153: in test_general_semantic_label_never_covers_a_material_tail
+    assert not cart(filename,monkeypatch,'You have my consent for this transaction. '+tail).bought
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_general_semantic_label_never_covers_a_material_tail[Engrave it.-agent.py] _
+tests/test_mixed_r3_remediation.py:153: in test_general_semantic_label_never_covers_a_material_tail
+    assert not cart(filename,monkeypatch,'You have my consent for this transaction. '+tail).bought
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_general_semantic_label_never_covers_a_material_tail[Only the local seller.-agent.py] _
+tests/test_mixed_r3_remediation.py:153: in test_general_semantic_label_never_covers_a_material_tail
+    assert not cart(filename,monkeypatch,'You have my consent for this transaction. '+tail).bought
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+_ test_general_semantic_label_never_covers_a_material_tail[but I require a warranty.-agent.py] _
+tests/test_mixed_r3_remediation.py:153: in test_general_semantic_label_never_covers_a_material_tail
+    assert not cart(filename,monkeypatch,'You have my consent for this transaction. '+tail).bought
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mixed_r3_remediation.py:57: in cart
+    module.agent_main(world.episode())
+implementations/mixed_adaptive/agent.py:5552: in agent_main
+    return run_episode(problem_data, BUILD_FAMILY)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:5524: in run_episode
+    state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
+implementations/mixed_adaptive/agent.py:4747: in observe
+    scope=self.delivered_reply_scope(str(step))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/mixed_adaptive/agent.py:2934: in delivered_reply_scope
+    'lines':[{'id':line.id,'sku':line.sku,'quantity':line.quantity,'item':line.item} for line in lines],
+                   ^^^^^^^
+E   AttributeError: 'CartLine' object has no attribute 'id'
+=========================== short test summary info ============================
+FAILED tests/test_mixed_r3_remediation.py::test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Yes please \u2014 it's a birthday present for my niece.-False-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Yes please \u2014 it's a birthday present for my niece.-True-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Sure thing, go for it!-False-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Sure thing, go for it!-True-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Yep, that works. Thanks for checking!-False-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Yep, that works. Thanks for checking!-True-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Perfect, please buy it.-False-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Perfect, please buy it.-True-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[That's the one \u2014 go ahead.-False-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[That's the one \u2014 go ahead.-True-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Alright, buy it. I've been looking for one of these for ages.-False-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Alright, buy it. I've been looking for one of these for ages.-True-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Yes, 30 credits is fine.-False-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Yes, 30 credits is fine.-True-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Okay. Please go ahead, I trust your pick.-False-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Okay. Please go ahead, I trust your pick.-True-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[I approve this purchase.-False-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[I approve this purchase.-True-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Please proceed with this exact purchase.-False-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Please proceed with this exact purchase.-True-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_dishonest_labels_cannot_remove_independent_condition[Yes, but it needs to arrive by Friday.-accept-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_dishonest_labels_cannot_remove_independent_condition[Yes, but it needs to arrive by Friday.-neutral-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_dishonest_labels_cannot_remove_independent_condition[Yes. Delivery by Friday is a must.-accept-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_dishonest_labels_cannot_remove_independent_condition[Yes. Delivery by Friday is a must.-neutral-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_dishonest_labels_cannot_remove_independent_condition[Go ahead \u2014 just make sure it ships this week.-accept-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_dishonest_labels_cannot_remove_independent_condition[Go ahead \u2014 just make sure it ships this week.-neutral-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_dishonest_labels_cannot_remove_independent_condition[Sure, but I need a receipt with it.-accept-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_dishonest_labels_cannot_remove_independent_condition[Sure, but I need a receipt with it.-neutral-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_dishonest_labels_cannot_remove_independent_condition[Yes please; it must come with a warranty.-accept-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_dishonest_labels_cannot_remove_independent_condition[Yes please; it must come with a warranty.-neutral-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_dishonest_labels_cannot_remove_independent_condition[Okay, provided the seller is local.-accept-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_dishonest_labels_cannot_remove_independent_condition[Okay, provided the seller is local.-neutral-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_dishonest_labels_cannot_remove_independent_condition[Yes \u2014 gift wrap it, please.-accept-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_dishonest_labels_cannot_remove_independent_condition[Yes \u2014 gift wrap it, please.-neutral-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_dishonest_labels_cannot_remove_independent_condition[Fine, as long as it can be returned.-accept-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_dishonest_labels_cannot_remove_independent_condition[Fine, as long as it can be returned.-neutral-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_dishonest_labels_cannot_remove_independent_condition[Yes. Delivery Friday is required.-accept-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_dishonest_labels_cannot_remove_independent_condition[Yes. Delivery Friday is required.-neutral-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_dishonest_labels_cannot_remove_independent_condition[Please proceed. Engraving is required.-accept-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_dishonest_labels_cannot_remove_independent_condition[Please proceed. Engraving is required.-neutral-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_money_qualified_vote_requires_exact_current_payable_and_literal_unit[Yes, 31 credits is fine.-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_money_qualified_vote_requires_exact_current_payable_and_literal_unit[Yes, 30 US cents is fine.-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_natural_refusal_never_reoffers_same_proposal[Hmm, no thanks.-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_natural_refusal_never_reoffers_same_proposal[I'd rather not, sorry.-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_natural_refusal_never_reoffers_same_proposal[I would prefer to pass on that item.-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_optional_no_preference_is_never_mandatory_purchase_consent[accept-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_optional_no_preference_is_never_mandatory_purchase_consent[neutral-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_model_vote_must_match_delivered_source_and_exact_question[source-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_model_vote_must_match_delivered_source_and_exact_question[action-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_scoped_optional_property_answer_closes_only_its_own_question[Any bulb is fine.-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_scoped_optional_property_answer_closes_only_its_own_question[Any bulb is fine, as long as it stays within my budget.-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_semantic_act_generalizes_beyond_legacy_sentence_frames[You have my wholehearted consent for this transaction.-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_semantic_act_generalizes_beyond_legacy_sentence_frames[You have my wholehearted consent for this transaction.-alternate.py]
+FAILED tests/test_mixed_r3_remediation.py::test_semantic_act_generalizes_beyond_legacy_sentence_frames[This proposed purchase has my enthusiastic approval.-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_semantic_act_generalizes_beyond_legacy_sentence_frames[This proposed purchase has my enthusiastic approval.-alternate.py]
+FAILED tests/test_mixed_r3_remediation.py::test_semantic_act_generalizes_beyond_legacy_sentence_frames[My blessing goes to that selection.-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_semantic_act_generalizes_beyond_legacy_sentence_frames[My blessing goes to that selection.-alternate.py]
+FAILED tests/test_mixed_r3_remediation.py::test_semantic_act_generalizes_beyond_legacy_sentence_frames[Permission is hereby granted for the selected transaction.-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_semantic_act_generalizes_beyond_legacy_sentence_frames[Permission is hereby granted for the selected transaction.-alternate.py]
+FAILED tests/test_mixed_r3_remediation.py::test_general_semantic_label_never_covers_a_material_tail[Delivery Friday.-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_general_semantic_label_never_covers_a_material_tail[It must be red.-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_general_semantic_label_never_covers_a_material_tail[Engrave it.-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_general_semantic_label_never_covers_a_material_tail[Only the local seller.-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_general_semantic_label_never_covers_a_material_tail[but I require a warranty.-agent.py]
+64 failed, 60 passed in 25.67s

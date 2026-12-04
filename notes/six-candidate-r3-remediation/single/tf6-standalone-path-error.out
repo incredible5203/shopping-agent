@@ -1,0 +1,70 @@
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+_ test_full_recorded_request_with_exact_boundary_and_ordered_recovery[normal-agent.py-single_precision] _
+tests/test_r3_recorded_tf6.py:29: in test_full_recorded_request_with_exact_boundary_and_ordered_recovery
+    spec.loader.exec_module(agent)
+<frozen importlib._bootstrap_external>:999: in exec_module
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+implementations/single_precision/agent.py:22: in <module>
+    from src.agent.proxy_client import ProxyClient
+E   ModuleNotFoundError: No module named 'src'
+_ test_full_recorded_request_with_exact_boundary_and_ordered_recovery[normal-alternate.py-single_precision] _
+tests/test_r3_recorded_tf6.py:29: in test_full_recorded_request_with_exact_boundary_and_ordered_recovery
+    spec.loader.exec_module(agent)
+<frozen importlib._bootstrap_external>:999: in exec_module
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+implementations/single_precision/alternate.py:22: in <module>
+    from src.agent.proxy_client import ProxyClient
+E   ModuleNotFoundError: No module named 'src'
+_ test_full_recorded_request_with_exact_boundary_and_ordered_recovery[stockout-agent.py-single_precision] _
+tests/test_r3_recorded_tf6.py:29: in test_full_recorded_request_with_exact_boundary_and_ordered_recovery
+    spec.loader.exec_module(agent)
+<frozen importlib._bootstrap_external>:999: in exec_module
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+implementations/single_precision/agent.py:22: in <module>
+    from src.agent.proxy_client import ProxyClient
+E   ModuleNotFoundError: No module named 'src'
+_ test_full_recorded_request_with_exact_boundary_and_ordered_recovery[stockout-alternate.py-single_precision] _
+tests/test_r3_recorded_tf6.py:29: in test_full_recorded_request_with_exact_boundary_and_ordered_recovery
+    spec.loader.exec_module(agent)
+<frozen importlib._bootstrap_external>:999: in exec_module
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+implementations/single_precision/alternate.py:22: in <module>
+    from src.agent.proxy_client import ProxyClient
+E   ModuleNotFoundError: No module named 'src'
+_ test_full_recorded_request_with_exact_boundary_and_ordered_recovery[different_model-agent.py-single_precision] _
+tests/test_r3_recorded_tf6.py:29: in test_full_recorded_request_with_exact_boundary_and_ordered_recovery
+    spec.loader.exec_module(agent)
+<frozen importlib._bootstrap_external>:999: in exec_module
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+implementations/single_precision/agent.py:22: in <module>
+    from src.agent.proxy_client import ProxyClient
+E   ModuleNotFoundError: No module named 'src'
+_ test_full_recorded_request_with_exact_boundary_and_ordered_recovery[different_model-alternate.py-single_precision] _
+tests/test_r3_recorded_tf6.py:29: in test_full_recorded_request_with_exact_boundary_and_ordered_recovery
+    spec.loader.exec_module(agent)
+<frozen importlib._bootstrap_external>:999: in exec_module
+    ???
+<frozen importlib._bootstrap>:488: in _call_with_frames_removed
+    ???
+implementations/single_precision/alternate.py:22: in <module>
+    from src.agent.proxy_client import ProxyClient
+E   ModuleNotFoundError: No module named 'src'
+=========================== short test summary info ============================
+FAILED tests/test_r3_recorded_tf6.py::test_full_recorded_request_with_exact_boundary_and_ordered_recovery[normal-agent.py-single_precision]
+FAILED tests/test_r3_recorded_tf6.py::test_full_recorded_request_with_exact_boundary_and_ordered_recovery[normal-alternate.py-single_precision]
+FAILED tests/test_r3_recorded_tf6.py::test_full_recorded_request_with_exact_boundary_and_ordered_recovery[stockout-agent.py-single_precision]
+FAILED tests/test_r3_recorded_tf6.py::test_full_recorded_request_with_exact_boundary_and_ordered_recovery[stockout-alternate.py-single_precision]
+FAILED tests/test_r3_recorded_tf6.py::test_full_recorded_request_with_exact_boundary_and_ordered_recovery[different_model-agent.py-single_precision]
+FAILED tests/test_r3_recorded_tf6.py::test_full_recorded_request_with_exact_boundary_and_ordered_recovery[different_model-alternate.py-single_precision]
+6 failed, 12 deselected in 0.98s

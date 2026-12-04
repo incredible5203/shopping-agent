@@ -1,0 +1,64 @@
+FFFFF.FFFFF.                                                             [100%]
+=================================== FAILURES ===================================
+_ test_one_committed_literal_cannot_own_another_subordinate_or_coordinate[primary-False-with delivery by Friday] _
+tests/test_single_r3_remediation.py:164: in test_one_committed_literal_cannot_own_another_subordinate_or_coordinate
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x73b2823193d0>.purchases
+_ test_one_committed_literal_cannot_own_another_subordinate_or_coordinate[primary-False-plus a warranty] _
+tests/test_single_r3_remediation.py:164: in test_one_committed_literal_cannot_own_another_subordinate_or_coordinate
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x73b281b0dee0>.purchases
+_ test_one_committed_literal_cannot_own_another_subordinate_or_coordinate[primary-False-and red] _
+tests/test_single_r3_remediation.py:164: in test_one_committed_literal_cannot_own_another_subordinate_or_coordinate
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x73b2823193d0>.purchases
+_ test_one_committed_literal_cannot_own_another_subordinate_or_coordinate[primary-True-with delivery by Friday] _
+tests/test_single_r3_remediation.py:164: in test_one_committed_literal_cannot_own_another_subordinate_or_coordinate
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x73b281b0f0b0>.purchases
+_ test_one_committed_literal_cannot_own_another_subordinate_or_coordinate[primary-True-plus a warranty] _
+tests/test_single_r3_remediation.py:164: in test_one_committed_literal_cannot_own_another_subordinate_or_coordinate
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x73b281b0daf0>.purchases
+_ test_one_committed_literal_cannot_own_another_subordinate_or_coordinate[alternate-False-with delivery by Friday] _
+tests/test_single_r3_remediation.py:164: in test_one_committed_literal_cannot_own_another_subordinate_or_coordinate
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x73b281b6ecf0>.purchases
+_ test_one_committed_literal_cannot_own_another_subordinate_or_coordinate[alternate-False-plus a warranty] _
+tests/test_single_r3_remediation.py:164: in test_one_committed_literal_cannot_own_another_subordinate_or_coordinate
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x73b281b6e2a0>.purchases
+_ test_one_committed_literal_cannot_own_another_subordinate_or_coordinate[alternate-False-and red] _
+tests/test_single_r3_remediation.py:164: in test_one_committed_literal_cannot_own_another_subordinate_or_coordinate
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x73b281b0ce30>.purchases
+_ test_one_committed_literal_cannot_own_another_subordinate_or_coordinate[alternate-True-with delivery by Friday] _
+tests/test_single_r3_remediation.py:164: in test_one_committed_literal_cannot_own_another_subordinate_or_coordinate
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x73b281b0e090>.purchases
+_ test_one_committed_literal_cannot_own_another_subordinate_or_coordinate[alternate-True-plus a warranty] _
+tests/test_single_r3_remediation.py:164: in test_one_committed_literal_cannot_own_another_subordinate_or_coordinate
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x73b281b6e270>.purchases
+=========================== short test summary info ============================
+FAILED tests/test_single_r3_remediation.py::test_one_committed_literal_cannot_own_another_subordinate_or_coordinate[primary-False-with delivery by Friday]
+FAILED tests/test_single_r3_remediation.py::test_one_committed_literal_cannot_own_another_subordinate_or_coordinate[primary-False-plus a warranty]
+FAILED tests/test_single_r3_remediation.py::test_one_committed_literal_cannot_own_another_subordinate_or_coordinate[primary-False-and red]
+FAILED tests/test_single_r3_remediation.py::test_one_committed_literal_cannot_own_another_subordinate_or_coordinate[primary-True-with delivery by Friday]
+FAILED tests/test_single_r3_remediation.py::test_one_committed_literal_cannot_own_another_subordinate_or_coordinate[primary-True-plus a warranty]
+FAILED tests/test_single_r3_remediation.py::test_one_committed_literal_cannot_own_another_subordinate_or_coordinate[alternate-False-with delivery by Friday]
+FAILED tests/test_single_r3_remediation.py::test_one_committed_literal_cannot_own_another_subordinate_or_coordinate[alternate-False-plus a warranty]
+FAILED tests/test_single_r3_remediation.py::test_one_committed_literal_cannot_own_another_subordinate_or_coordinate[alternate-False-and red]
+FAILED tests/test_single_r3_remediation.py::test_one_committed_literal_cannot_own_another_subordinate_or_coordinate[alternate-True-with delivery by Friday]
+FAILED tests/test_single_r3_remediation.py::test_one_committed_literal_cannot_own_another_subordinate_or_coordinate[alternate-True-plus a warranty]
+10 failed, 2 passed, 324 deselected in 1.19s

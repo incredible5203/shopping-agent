@@ -1,0 +1,1068 @@
+.................................................F.F.................... [  7%]
+........................................................................ [ 14%]
+.F.FFFF.FFF.........F.F................................................. [ 21%]
+........................................................................ [ 28%]
+........................................................................ [ 35%]
+......................................F............F.................... [ 42%]
+..............................FF...F.............F.....F.....FF......... [ 49%]
+.......FFF...F...F.F.....F.F......F..................................... [ 56%]
+...................................................FFFFFF............... [ 63%]
+...FF...F...F.........F...........F..................................... [ 70%]
+...............FF....................................................... [ 78%]
+...............F.............................................FF........F [ 85%]
+F................................................................F...... [ 92%]
+..............................F......................F....F............. [ 99%]
+.......                                                                  [100%]
+=================================== FAILURES ===================================
+_ test_nonterminal_refusal_requires_effect_declaration_and_scoped_revision[agent.py-True] _
+tests/test_multi_alternate_contracts.py:115: in test_nonterminal_refusal_requires_effect_declaration_and_scoped_revision
+    assert world.finished is declared
+E   assert False is True
+E    +  where False = <test_multi_alternate_contracts.test_nonterminal_refusal_requires_effect_declaration_and_scoped_revision.<locals>.Refused object at 0x7a44bb0e63f0>.finished
+_ test_nonterminal_refusal_requires_effect_declaration_and_scoped_revision[alternate.py-True] _
+tests/test_multi_alternate_contracts.py:115: in test_nonterminal_refusal_requires_effect_declaration_and_scoped_revision
+    assert world.finished is declared
+E   assert False is True
+E    +  where False = <test_multi_alternate_contracts.test_nonterminal_refusal_requires_effect_declaration_and_scoped_revision.<locals>.Refused object at 0x7a44bb0e7800>.finished
+_ test_neutral_or_proved_consent_finishes_without_withdrawal[agent.py-Yes, that's exactly what I need.] _
+tests/test_multi_r2_remediation.py:48: in test_neutral_or_proved_consent_finishes_without_withdrawal
+    assert world.purchases
+E   assert []
+E    +  where [] = <h7.World object at 0x7a44ba7ea7b0>.purchases
+_ test_neutral_or_proved_consent_finishes_without_withdrawal[agent.py-Yes, go ahead. I have to say it looks great.] _
+tests/test_multi_r2_remediation.py:48: in test_neutral_or_proved_consent_finishes_without_withdrawal
+    assert world.purchases
+E   assert []
+E    +  where [] = <h7.World object at 0x7a44bb2a0b90>.purchases
+_ test_neutral_or_proved_consent_finishes_without_withdrawal[agent.py-Yes please, if it's still in stock.] _
+tests/test_multi_r2_remediation.py:48: in test_neutral_or_proved_consent_finishes_without_withdrawal
+    assert world.purchases
+E   assert []
+E    +  where [] = <h7.World object at 0x7a44bad57920>.purchases
+_ test_neutral_or_proved_consent_finishes_without_withdrawal[agent.py-Yes, as long as it's under 40 credits.] _
+tests/test_multi_r2_remediation.py:48: in test_neutral_or_proved_consent_finishes_without_withdrawal
+    assert world.purchases
+E   assert []
+E    +  where [] = <h7.World object at 0x7a44ba56d790>.purchases
+_ test_neutral_or_proved_consent_finishes_without_withdrawal[alternate.py-Yes, that's exactly what I need.] _
+tests/test_multi_r2_remediation.py:48: in test_neutral_or_proved_consent_finishes_without_withdrawal
+    assert world.purchases
+E   assert []
+E    +  where [] = <h7.World object at 0x7a44bb1ea8d0>.purchases
+_ test_neutral_or_proved_consent_finishes_without_withdrawal[alternate.py-Yes, go ahead. I have to say it looks great.] _
+tests/test_multi_r2_remediation.py:48: in test_neutral_or_proved_consent_finishes_without_withdrawal
+    assert world.purchases
+E   assert []
+E    +  where [] = <h7.World object at 0x7a44bb1e84a0>.purchases
+_ test_neutral_or_proved_consent_finishes_without_withdrawal[alternate.py-Yes please, if it's still in stock.] _
+tests/test_multi_r2_remediation.py:48: in test_neutral_or_proved_consent_finishes_without_withdrawal
+    assert world.purchases
+E   assert []
+E    +  where [] = <h7.World object at 0x7a44bb1e8350>.purchases
+_ test_neutral_or_proved_consent_finishes_without_withdrawal[alternate.py-Yes, as long as it's under 40 credits.] _
+tests/test_multi_r2_remediation.py:48: in test_neutral_or_proved_consent_finishes_without_withdrawal
+    assert world.purchases
+E   assert []
+E    +  where [] = <h7.World object at 0x7a44bb1ebfb0>.purchases
+_ test_restated_existing_property_preserves_message_reserve[agent.py-natural] __
+tests/test_multi_r2_remediation.py:68: in test_restated_existing_property_preserves_message_reserve
+    assert world.purchases and world.purchases[0]['product_id'] in {'c2', 'c6'}
+E   assert ([])
+E    +  where [] = <h7.World object at 0x7a44ba79e900>.purchases
+_ test_restated_existing_property_preserves_message_reserve[alternate.py-natural] _
+tests/test_multi_r2_remediation.py:68: in test_restated_existing_property_preserves_message_reserve
+    assert world.purchases and world.purchases[0]['product_id'] in {'c2', 'c6'}
+E   assert ([])
+E    +  where [] = <h7.World object at 0x7a44ba6b55b0>.purchases
+_________ test_counterquestion_gets_factual_answer_then_fresh_approval _________
+tests/test_multi_round4_remediation.py:96: in test_counterquestion_gets_factual_answer_then_fresh_approval
+    assert world.purchases and len(messages(world))==3
+E   assert ([])
+E    +  where [] = <test_independent_family_contracts.World object at 0x7a44bb3bc860>.purchases
+_______ test_fresh_typed_observed_predicate_is_installed_then_reapproved _______
+tests/test_multi_round4_remediation.py:259: in test_fresh_typed_observed_predicate_is_installed_then_reapproved
+    assert world.purchases and len(messages(world))==2
+E   assert ([])
+E    +  where [] = <test_independent_family_contracts.World object at 0x7a44b8a5a240>.purchases
+_ test_nested_shopper_update_is_atomic_scoped_and_invalidates_old_consent[replace] _
+tests/test_multi_semantic_update.py:221: in test_nested_shopper_update_is_atomic_scoped_and_invalidates_old_consent
+    assert world.successful_orders
+E   assert []
+E    +  where [] = <test_multi_semantic_update.RefusalWorld object at 0x7a44ba117680>.successful_orders
+_ test_nested_shopper_update_is_atomic_scoped_and_invalidates_old_consent[withdraw] _
+tests/test_multi_semantic_update.py:221: in test_nested_shopper_update_is_atomic_scoped_and_invalidates_old_consent
+    assert world.successful_orders
+E   assert []
+E    +  where [] = <test_multi_semantic_update.RefusalWorld object at 0x7a44b87538f0>.successful_orders
+_ test_ambiguous_budget_confirmation_names_target_old_and_new_then_requires_consent _
+tests/test_multi_semantic_update.py:266: in test_ambiguous_budget_confirmation_names_target_old_and_new_then_requires_consent
+    assert world.purchases
+E   assert []
+E    +  where [] = <test_independent_family_contracts.World object at 0x7a44b88fa6f0>.purchases
+_ test_scoped_conjunct_update_removes_the_leaf_and_keeps_other_hard_conditions[withdraw] _
+tests/test_multi_semantic_update.py:364: in test_scoped_conjunct_update_removes_the_leaf_and_keeps_other_hard_conditions
+    assert chosen(world)[0]['id']=='b'
+           ^^^^^^^^^^^^^
+tests/test_multi_semantic_update.py:63: in chosen
+    assert world.purchases
+E   assert []
+E    +  where [] = <test_independent_family_contracts.World object at 0x7a44b8a58fe0>.purchases
+______ test_new_typed_predicate_and_budget_commit_together_then_reapprove ______
+tests/test_multi_semantic_update.py:418: in test_new_typed_predicate_and_budget_commit_together_then_reapprove
+    assert chosen(world)[0]['id']=='b'
+           ^^^^^^^^^^^^^
+tests/test_multi_semantic_update.py:63: in chosen
+    assert world.purchases
+E   assert []
+E    +  where [] = <test_independent_family_contracts.World object at 0x7a44b8783c20>.purchases
+_ test_fresh_objective_or_procedure_update_is_bound_before_new_consent[objective] _
+tests/test_multi_semantic_update.py:489: in test_fresh_objective_or_procedure_update_is_bound_before_new_consent
+    assert chosen(world)
+           ^^^^^^^^^^^^^
+tests/test_multi_semantic_update.py:63: in chosen
+    assert world.purchases
+E   assert []
+E    +  where [] = <test_independent_family_contracts.World object at 0x7a44ba11c7d0>.purchases
+_ test_fresh_objective_or_procedure_update_is_bound_before_new_consent[procedure] _
+tests/test_multi_semantic_update.py:489: in test_fresh_objective_or_procedure_update_is_bound_before_new_consent
+    assert chosen(world)
+           ^^^^^^^^^^^^^
+tests/test_multi_semantic_update.py:63: in chosen
+    assert world.purchases
+E   assert []
+E    +  where [] = <test_independent_family_contracts.World object at 0x7a44bb3be5a0>.purchases
+_ test_natural_reminder_scope_answer_still_requires_fresh_purchase_consent[agent.py] _
+tests/test_multi_six_remediation.py:114: in test_natural_reminder_scope_answer_still_requires_fresh_purchase_consent
+    assert world.purchases and sum(a['name']=='AskShopper' for a in world.calls)==3
+E   assert ([])
+E    +  where [] = <test_independent_family_contracts.World object at 0x7a44b82db380>.purchases
+_ test_natural_reminder_scope_answer_still_requires_fresh_purchase_consent[alternate.py] _
+tests/test_multi_six_remediation.py:114: in test_natural_reminder_scope_answer_still_requires_fresh_purchase_consent
+    assert world.purchases and sum(a['name']=='AskShopper' for a in world.calls)==3
+E   assert ([])
+E    +  where [] = <test_independent_family_contracts.World object at 0x7a44b826be60>.purchases
+_ test_revised_budget_and_target_reselect_with_strict_bound_and_fresh_consent[agent.py-40-Yes.] _
+tests/test_multi_six_remediation.py:126: in test_revised_budget_and_target_reselect_with_strict_bound_and_fresh_consent
+    assert bool(world.purchases) is (price<50 and last=='Yes.')
+E   AssertionError: assert False is ((40 < 50 and 'Yes.' == 'Yes.'
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7a44b3e34e60>.purchases
+E     
+E       Yes.))
+_ test_revised_budget_and_target_reselect_with_strict_bound_and_fresh_consent[alternate.py-40-Yes.] _
+tests/test_multi_six_remediation.py:126: in test_revised_budget_and_target_reselect_with_strict_bound_and_fresh_consent
+    assert bool(world.purchases) is (price<50 and last=='Yes.')
+E   AssertionError: assert False is ((40 < 50 and 'Yes.' == 'Yes.'
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7a44b3ab8170>.purchases
+E     
+E       Yes.))
+_ test_scoped_natural_withdrawal_and_softening_preserve_other_hard_conditions[agent.py-Red doesn't matter anymore.-withdraw-None] _
+tests/test_multi_six_remediation.py:139: in test_scoped_natural_withdrawal_and_softening_preserve_other_hard_conditions
+    assert world.purchases and sum(a['name']=='AskShopper' for a in world.calls)>=2
+E   assert ([])
+E    +  where [] = <test_independent_family_contracts.World object at 0x7a44b83b9460>.purchases
+_ test_scoped_natural_withdrawal_and_softening_preserve_other_hard_conditions[alternate.py-Red doesn't matter anymore.-withdraw-None] _
+tests/test_multi_six_remediation.py:139: in test_scoped_natural_withdrawal_and_softening_preserve_other_hard_conditions
+    assert world.purchases and sum(a['name']=='AskShopper' for a in world.calls)>=2
+E   assert ([])
+E    +  where [] = <test_independent_family_contracts.World object at 0x7a44b83b8140>.purchases
+_ test_revealed_need_keeps_source_stock_semantics_and_refreshes_changes[agent.py-In stock-False] _
+tests/test_multi_six_remediation.py:175: in test_revealed_need_keeps_source_stock_semantics_and_refreshes_changes
+    assert bool(world.purchases) is not change
+E   assert False is not False
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7a44ba7f7320>.purchases
+_ test_revealed_need_keeps_source_stock_semantics_and_refreshes_changes[agent.py-True-False] _
+tests/test_multi_six_remediation.py:175: in test_revealed_need_keeps_source_stock_semantics_and_refreshes_changes
+    assert bool(world.purchases) is not change
+E   assert False is not False
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7a44b17f09e0>.purchases
+_ test_pareto_item_choice_requires_known_vectors_and_complete_scope[alternate.py-False-True] _
+tests/test_multi_six_remediation.py:185: in test_pareto_item_choice_requires_known_vectors_and_complete_scope
+    assert bool(world.purchases) is (not unknown and complete)
+E   assert False is ((not False and True))
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7a44b819fc80>.purchases
+_ test_actual_affirmative_target_authorizes_reselection_then_fresh_consent[agent.py-Buy blue instead.-False] _
+tests/test_multi_six_remediation.py:436: in test_actual_affirmative_target_authorizes_reselection_then_fresh_consent
+    assert world.purchases and world.purchases[0]['lines'][0]['id']=='blue'
+E   assert ([])
+E    +  where [] = <test_independent_family_contracts.World object at 0x7a44b0d60e60>.purchases
+_ test_actual_affirmative_target_authorizes_reselection_then_fresh_consent[agent.py-Actually I want blue instead of red.-True] _
+tests/test_multi_six_remediation.py:436: in test_actual_affirmative_target_authorizes_reselection_then_fresh_consent
+    assert world.purchases and world.purchases[0]['lines'][0]['id']=='blue'
+E   assert ([])
+E    +  where [] = <test_independent_family_contracts.World object at 0x7a44b3fc5e80>.purchases
+_ test_actual_affirmative_target_authorizes_reselection_then_fresh_consent[alternate.py-Buy blue instead.-False] _
+tests/test_multi_six_remediation.py:436: in test_actual_affirmative_target_authorizes_reselection_then_fresh_consent
+    assert world.purchases and world.purchases[0]['lines'][0]['id']=='blue'
+E   assert ([])
+E    +  where [] = <test_independent_family_contracts.World object at 0x7a44b0e6a750>.purchases
+_ test_actual_affirmative_target_authorizes_reselection_then_fresh_consent[alternate.py-Actually I want blue instead of red.-True] _
+tests/test_multi_six_remediation.py:436: in test_actual_affirmative_target_authorizes_reselection_then_fresh_consent
+    assert world.purchases and world.purchases[0]['lines'][0]['id']=='blue'
+E   assert ([])
+E    +  where [] = <test_independent_family_contracts.World object at 0x7a44b0e69490>.purchases
+_ test_fresh_yes_to_exact_change_can_authorize_previously_ambiguous_revision[agent.py] _
+tests/test_multi_six_remediation.py:447: in test_fresh_yes_to_exact_change_can_authorize_previously_ambiguous_revision
+    assert world.purchases and world.purchases[0]['lines'][0]['id']=='blue'
+E   assert ([])
+E    +  where [] = <test_independent_family_contracts.World object at 0x7a44b3b27200>.purchases
+_ test_fresh_yes_to_exact_change_can_authorize_previously_ambiguous_revision[alternate.py] _
+tests/test_multi_six_remediation.py:447: in test_fresh_yes_to_exact_change_can_authorize_previously_ambiguous_revision
+    assert world.purchases and world.purchases[0]['lines'][0]['id']=='blue'
+E   assert ([])
+E    +  where [] = <test_independent_family_contracts.World object at 0x7a44b3b24080>.purchases
+_ test_fully_represented_conditional_budget_is_enforced_then_reapproved[agent.py] _
+tests/test_multi_six_remediation.py:502: in test_fully_represented_conditional_budget_is_enforced_then_reapproved
+    assert world.purchases and sum(a['name']=='AskShopper' for a in world.calls)>=2
+E   assert ([])
+E    +  where [] = <test_independent_family_contracts.World object at 0x7a44b1402e40>.purchases
+_ test_fully_represented_conditional_budget_is_enforced_then_reapproved[alternate.py] _
+tests/test_multi_six_remediation.py:502: in test_fully_represented_conditional_budget_is_enforced_then_reapproved
+    assert world.purchases and sum(a['name']=='AskShopper' for a in world.calls)>=2
+E   assert ([])
+E    +  where [] = <test_independent_family_contracts.World object at 0x7a44b1403a70>.purchases
+_ test_grounded_refusal_event_retains_residuals_before_alternative_order[agent.py-Make the budget 90 credits.-True-True] _
+tests/test_multi_six_remediation.py:534: in test_grounded_refusal_event_retains_residuals_before_alternative_order
+    assert world.finished is allowed and len(world.purchases)==(2 if allowed else 1)
+E   assert (False is True)
+E    +  where False = <test_multi_six_remediation.test_grounded_refusal_event_retains_residuals_before_alternative_order.<locals>.EventWorld object at 0x7a44b139b3e0>.finished
+_ test_grounded_refusal_event_retains_residuals_before_alternative_order[alternate.py-Make the budget 90 credits.-True-True] _
+tests/test_multi_six_remediation.py:534: in test_grounded_refusal_event_retains_residuals_before_alternative_order
+    assert world.finished is allowed and len(world.purchases)==(2 if allowed else 1)
+E   assert (False is True)
+E    +  where False = <test_multi_six_remediation.test_grounded_refusal_event_retains_residuals_before_alternative_order.<locals>.EventWorld object at 0x7a44b2f1cb30>.finished
+_ test_title_backed_new_need_can_be_bound_without_inventing_missing_attribute __
+tests/test_multi_v2_remediation.py:120: in test_title_backed_new_need_can_be_bound_without_inventing_missing_attribute
+    assert world.purchases and world.purchases[0]['lines'][0]['id']=='b'
+E   assert ([])
+E    +  where [] = <test_independent_family_contracts.World object at 0x7a44b1f8d7f0>.purchases
+_ test_counterquestion_with_one_remaining_message_combines_facts_and_fresh_consent _
+tests/test_multi_v2_remediation.py:178: in test_counterquestion_with_one_remaining_message_combines_facts_and_fresh_consent
+    assert world.purchases and sum(r['name']=='AskShopper' for r in world.calls)==3
+E   assert ([])
+E    +  where [] = <test_independent_family_contracts.World object at 0x7a44b1af44a0>.purchases
+_ test_changed_but_affordable_budget_requires_fresh_proposal_and_reapproval[multi_optimizer.agent.py] _
+tests/test_independent_family_contracts.py:557: in test_changed_but_affordable_budget_requires_fresh_proposal_and_reapproval
+    purchased_lines(world)
+tests/test_independent_family_contracts.py:464: in purchased_lines
+    assert len(world.purchases) == 1, f"Expected one purchase, got actions: {world.calls!r}"
+E   AssertionError: Expected one purchase, got actions: [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper', 'args': {'message': 'May I buy 1 x Red widget (ID a); final payable 30 credits?'}}, {'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'AskShopper', 'args': {'message': 'Your requirement "Actually my budget is now 80 credits" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.'}}, {'name': 'AskShopper', 'args': {'message': 'Your requirement "buy it" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.'}}, {'name': 'FindItems', 'args': {'query': 'red'}}]
+E   assert 0 == 1
+E    +  where 0 = len([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7a44b8783d10>.purchases
+----------------------------- Captured stderr call -----------------------------
+{"oro_telemetry": {"event": "inference_policy", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "thinking_requested": false, "reference_model_ignored": false, "pin": false}}
+{"oro_telemetry": {"event": "compiled_object", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "compile", "hash": "287d78e13a3efefb7f856d423b3f540a765e80fa5ca2057eede004d72acf2f8c"}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "compile", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3", "status": null, "outcome": "successful", "payload_bytes": 10299, "output_budget": 5000, "elapsed_seconds": 0.0006310353055596352, "specialist_attempts": 0, "estimated_prompt_tokens": 12401, "output_reserve_tokens": 5000, "context_margin_tokens": 32768, "model_context_tokens": 1000000, "estimated_context_fits": true, "cost_usd": "0", "reported_cost_usd": "0", "successful_cost_unknown": 0, "transport_cost_unknown": 0, "rejected_cost_unknown": 0, "prompt_tokens": 30, "completion_tokens": 10, "cached_tokens": null, "reasoning_tokens": null}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "compiled_object", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "relate", "hash": "2506b01d4d976925a1c54793dda0fd201fb84093812209e24179779044e7278a"}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "relate", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd", "status": null, "outcome": "successful", "payload_bytes": 2959, "output_budget": 1800, "elapsed_seconds": 0.00010996218770742416, "specialist_attempts": 0, "estimated_prompt_tokens": 5061, "output_reserve_tokens": 1800, "context_margin_tokens": 32768, "model_context_tokens": 1000000, "estimated_context_fits": true, "cost_usd": "0", "reported_cost_usd": "0", "successful_cost_unknown": 0, "transport_cost_unknown": 0, "rejected_cost_unknown": 0, "prompt_tokens": 30, "completion_tokens": 10, "cached_tokens": null, "reasoning_tokens": null}}
+{"oro_telemetry": {"event": "store_profile", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "mode": "focused_bounds", "confidence": 0.25, "profile_revision": 1, "sample_count": 1, "category_count": 1}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "interpretation_reused", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "reason": "fresh physical facts match the prior scoped semantic evidence"}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "compiled_object", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "interpret", "hash": "20f29a0c75d8736a6113d73abf90db1ef0df39f91b08e8b617258d308f29a13a"}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "interpret", "model": "anthropic/claude-sonnet-5", "thinking_requested": false, "shape": "d02eed56a36f8c74392d77a52fae36e9901527c94ced0723f281842912231616", "status": null, "outcome": "successful", "payload_bytes": 4679, "output_budget": 1800, "elapsed_seconds": 0.00011273287236690521, "specialist_attempts": 1, "estimated_prompt_tokens": 6780, "output_reserve_tokens": 1800, "context_margin_tokens": 32768, "model_context_tokens": 1000000, "estimated_context_fits": true, "cost_usd": "0", "reported_cost_usd": "0", "successful_cost_unknown": 0, "transport_cost_unknown": 0, "rejected_cost_unknown": 0, "prompt_tokens": 30, "completion_tokens": 10, "cached_tokens": null, "reasoning_tokens": null}}
+{"oro_telemetry": {"event": "shopper_reply", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "kind": "approval", "resolved": false, "request_revision": 1}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "shopper_reply", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "kind": "need_detail", "resolved": false, "request_revision": 1}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "shopper_reply", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "kind": "need_detail", "resolved": false, "request_revision": 1}}
+{"oro_telemetry": {"event": "question_blocked", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "reason": "identical resolved or unresolved proposal already asked"}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "search_refinement", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "count": 1, "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"}}
+{"oro_telemetry": {"event": "acquisition_mode", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b", "profile_revision": 1, "mode": "focused_bounds", "competitive_count": 1}}
+{"oro_telemetry": {"event": "blocked", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "reason": "unresolved request revisions"}}
+_ test_changed_but_affordable_budget_requires_fresh_proposal_and_reapproval[multi_optimizer.alternate.py] _
+tests/test_independent_family_contracts.py:557: in test_changed_but_affordable_budget_requires_fresh_proposal_and_reapproval
+    purchased_lines(world)
+tests/test_independent_family_contracts.py:464: in purchased_lines
+    assert len(world.purchases) == 1, f"Expected one purchase, got actions: {world.calls!r}"
+E   AssertionError: Expected one purchase, got actions: [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper', 'args': {'message': 'May I buy 1 x Red widget (ID a); final payable 30 credits?'}}, {'name': 'AskShopper', 'args': {'message': 'I still cannot establish unrepresented shopper clause from "Actually my budget is now 80 credits". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.'}}, {'name': 'AskShopper', 'args': {'message': 'I still cannot establish unrepresented shopper clause from "buy it". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.'}}, {'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'FindItems', 'args': {'query': 'red'}}]
+E   assert 0 == 1
+E    +  where 0 = len([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7a44b17f53d0>.purchases
+----------------------------- Captured stderr call -----------------------------
+{"oro_telemetry": {"event": "inference_policy", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "thinking_requested": false, "reference_model_ignored": false, "pin": false}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "purpose": "compile", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "cost_usd": "0", "reported_cost_usd": "0", "cost_unknown": false, "delivered": true, "transport_cost_unknown": 0, "rejected_cost_unknown": 0}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "purpose": "relate", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "cost_usd": "0", "reported_cost_usd": "0", "cost_unknown": false, "delivered": true, "transport_cost_unknown": 0, "rejected_cost_unknown": 0}}
+{"oro_telemetry": {"event": "store_profile", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "outcome": "widget", "confidence": 0.25, "categories": {"widget": [{"source": "2", "fields": ["capacity", "color"], "title": "Red widget"}]}, "revision": 1, "provisional": true, "strategy_mode": "observed_constraint_propagation"}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "purpose": "reply", "model": "anthropic/claude-sonnet-5", "thinking_requested": false, "cost_usd": "0", "reported_cost_usd": "0", "cost_unknown": false, "delivered": true, "transport_cost_unknown": 0, "rejected_cost_unknown": 0}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "blocked", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "reason": "unresolved shopper update"}}
+_ test_nested_variant_identity_uses_its_own_stock_price_and_quantity[multi_optimizer.agent.py] _
+tests/test_independent_family_contracts.py:800: in test_nested_variant_identity_uses_its_own_stock_price_and_quantity
+    assert purchased_lines(world) == [{"id": "a", "sku": "red-ready", "quantity": 2}]
+           ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_independent_family_contracts.py:464: in purchased_lines
+    assert len(world.purchases) == 1, f"Expected one purchase, got actions: {world.calls!r}"
+E   AssertionError: Expected one purchase, got actions: [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper', 'args': {'message': 'Is Red widget (a, SKU red-ready) the requested widget?'}}, {'name': 'AskShopper', 'args': {'message': 'Your requirement "buy it" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.'}}, {'name': 'FindItems', 'args': {'query': 'red'}}]
+E   assert 0 == 1
+E    +  where 0 = len([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7a44b0da8500>.purchases
+----------------------------- Captured stderr call -----------------------------
+{"oro_telemetry": {"event": "inference_policy", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "thinking_requested": false, "reference_model_ignored": false, "pin": false}}
+{"oro_telemetry": {"event": "compiled_object", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "compile", "hash": "b7e1e6d47f9c15bb48a2a4787cc0cc4bb8e1e31090ad0387f0ce8e3f8490b104"}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "compile", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3", "status": null, "outcome": "successful", "payload_bytes": 10266, "output_budget": 5000, "elapsed_seconds": 0.0005334280431270599, "specialist_attempts": 0, "estimated_prompt_tokens": 12368, "output_reserve_tokens": 5000, "context_margin_tokens": 32768, "model_context_tokens": 1000000, "estimated_context_fits": true, "cost_usd": "0", "reported_cost_usd": "0", "successful_cost_unknown": 0, "transport_cost_unknown": 0, "rejected_cost_unknown": 0, "prompt_tokens": 30, "completion_tokens": 10, "cached_tokens": null, "reasoning_tokens": null}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "compiled_object", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "relate", "hash": "2506b01d4d976925a1c54793dda0fd201fb84093812209e24179779044e7278a"}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "relate", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd", "status": null, "outcome": "successful", "payload_bytes": 3545, "output_budget": 1800, "elapsed_seconds": 0.00011273566633462906, "specialist_attempts": 0, "estimated_prompt_tokens": 5647, "output_reserve_tokens": 1800, "context_margin_tokens": 32768, "model_context_tokens": 1000000, "estimated_context_fits": true, "cost_usd": "0", "reported_cost_usd": "0", "successful_cost_unknown": 0, "transport_cost_unknown": 0, "rejected_cost_unknown": 0, "prompt_tokens": 30, "completion_tokens": 10, "cached_tokens": null, "reasoning_tokens": null}}
+{"oro_telemetry": {"event": "store_profile", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "mode": "focused_bounds", "confidence": 0.5, "profile_revision": 3, "sample_count": 2, "category_count": 1}}
+{"oro_telemetry": {"event": "acquisition_mode", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b", "profile_revision": 3, "mode": "focused_bounds", "competitive_count": 2}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "shopper_reply", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "kind": "membership", "resolved": true, "request_revision": 0}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "shopper_reply", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "kind": "need_detail", "resolved": false, "request_revision": 0}}
+{"oro_telemetry": {"event": "question_blocked", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "reason": "identical resolved or unresolved proposal already asked"}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "search_refinement", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "count": 1, "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"}}
+{"oro_telemetry": {"event": "acquisition_mode", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b", "profile_revision": 3, "mode": "focused_bounds", "competitive_count": 2}}
+{"oro_telemetry": {"event": "blocked", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "reason": "unresolved request revisions"}}
+_ test_revised_request_refreshes_quote_and_blocks_new_over_budget_total[multi_optimizer.agent.py] _
+tests/test_independent_family_contracts.py:992: in test_revised_request_refreshes_quote_and_blocks_new_over_budget_total
+    assert len([row for row in world.calls if row["name"] == "QuoteCart"]) >= 2
+E   AssertionError: assert 1 >= 2
+E    +  where 1 = len([{'name': 'QuoteCart', 'args': {'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}}])
+----------------------------- Captured stderr call -----------------------------
+{"oro_telemetry": {"event": "inference_policy", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "thinking_requested": false, "reference_model_ignored": false, "pin": false}}
+{"oro_telemetry": {"event": "compiled_object", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "compile", "hash": "ea71d33e57e6203481e27e0882de24fd6780e6f27a40f11714331c18d313c139"}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "compile", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3", "status": null, "outcome": "successful", "payload_bytes": 11048, "output_budget": 5000, "elapsed_seconds": 0.000665394589304924, "specialist_attempts": 0, "estimated_prompt_tokens": 13150, "output_reserve_tokens": 5000, "context_margin_tokens": 32768, "model_context_tokens": 1000000, "estimated_context_fits": true, "cost_usd": "0", "reported_cost_usd": "0", "successful_cost_unknown": 0, "transport_cost_unknown": 0, "rejected_cost_unknown": 0, "prompt_tokens": 30, "completion_tokens": 10, "cached_tokens": null, "reasoning_tokens": null}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "compiled_object", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "relate", "hash": "2506b01d4d976925a1c54793dda0fd201fb84093812209e24179779044e7278a"}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "relate", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd", "status": null, "outcome": "successful", "payload_bytes": 2959, "output_budget": 1800, "elapsed_seconds": 0.00010772328823804855, "specialist_attempts": 0, "estimated_prompt_tokens": 5061, "output_reserve_tokens": 1800, "context_margin_tokens": 32768, "model_context_tokens": 1000000, "estimated_context_fits": true, "cost_usd": "0", "reported_cost_usd": "0", "successful_cost_unknown": 0, "transport_cost_unknown": 0, "rejected_cost_unknown": 0, "prompt_tokens": 30, "completion_tokens": 10, "cached_tokens": null, "reasoning_tokens": null}}
+{"oro_telemetry": {"event": "store_profile", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "mode": "focused_bounds", "confidence": 0.25, "profile_revision": 1, "sample_count": 1, "category_count": 1}}
+{"oro_telemetry": {"event": "acquisition_mode", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b", "profile_revision": 1, "mode": "focused_bounds", "competitive_count": 1}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "interpretation_reused", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "reason": "fresh physical facts match the prior scoped semantic evidence"}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "compiled_object", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "interpret", "hash": "2592da57115512b99ac5f593b74465b17107676dea5803638c05bf3322b8afe1"}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "interpret", "model": "anthropic/claude-sonnet-5", "thinking_requested": false, "shape": "d02eed56a36f8c74392d77a52fae36e9901527c94ced0723f281842912231616", "status": null, "outcome": "successful", "payload_bytes": 4679, "output_budget": 1800, "elapsed_seconds": 0.00011775828897953033, "specialist_attempts": 1, "estimated_prompt_tokens": 6780, "output_reserve_tokens": 1800, "context_margin_tokens": 32768, "model_context_tokens": 1000000, "estimated_context_fits": true, "cost_usd": "0", "reported_cost_usd": "0", "successful_cost_unknown": 0, "transport_cost_unknown": 0, "rejected_cost_unknown": 0, "prompt_tokens": 30, "completion_tokens": 10, "cached_tokens": null, "reasoning_tokens": null}}
+{"oro_telemetry": {"event": "shopper_reply", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "kind": "approval", "resolved": false, "request_revision": 1}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "shopper_reply", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "kind": "need_detail", "resolved": false, "request_revision": 1}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "shopper_reply", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "kind": "need_detail", "resolved": false, "request_revision": 1}}
+{"oro_telemetry": {"event": "question_blocked", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "reason": "identical resolved or unresolved proposal already asked"}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "search_refinement", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "count": 1, "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"}}
+{"oro_telemetry": {"event": "acquisition_mode", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b", "profile_revision": 1, "mode": "focused_bounds", "competitive_count": 1}}
+{"oro_telemetry": {"event": "blocked", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "reason": "unresolved request revisions"}}
+_ test_revised_request_refreshes_quote_and_blocks_new_over_budget_total[multi_optimizer.alternate.py] _
+tests/test_independent_family_contracts.py:992: in test_revised_request_refreshes_quote_and_blocks_new_over_budget_total
+    assert len([row for row in world.calls if row["name"] == "QuoteCart"]) >= 2
+E   AssertionError: assert 1 >= 2
+E    +  where 1 = len([{'name': 'QuoteCart', 'args': {'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}}])
+----------------------------- Captured stderr call -----------------------------
+{"oro_telemetry": {"event": "inference_policy", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "thinking_requested": false, "reference_model_ignored": false, "pin": false}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "purpose": "compile", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "cost_usd": "0", "reported_cost_usd": "0", "cost_unknown": false, "delivered": true, "transport_cost_unknown": 0, "rejected_cost_unknown": 0}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "purpose": "relate", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "cost_usd": "0", "reported_cost_usd": "0", "cost_unknown": false, "delivered": true, "transport_cost_unknown": 0, "rejected_cost_unknown": 0}}
+{"oro_telemetry": {"event": "store_profile", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "outcome": "widget", "confidence": 0.25, "categories": {"widget": [{"source": "2", "fields": ["capacity", "color"], "title": "Red widget"}]}, "revision": 1, "provisional": true, "strategy_mode": "observed_constraint_propagation"}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "purpose": "reply", "model": "anthropic/claude-sonnet-5", "thinking_requested": false, "cost_usd": "0", "reported_cost_usd": "0", "cost_unknown": false, "delivered": true, "transport_cost_unknown": 0, "rejected_cost_unknown": 0}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "blocked", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "reason": "unresolved shopper update"}}
+_ test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval[multi_optimizer.agent.py] _
+tests/test_independent_family_contracts.py:1049: in test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval
+    purchased_lines(world)
+tests/test_independent_family_contracts.py:464: in purchased_lines
+    assert len(world.purchases) == 1, f"Expected one purchase, got actions: {world.calls!r}"
+E   AssertionError: Expected one purchase, got actions: [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper', 'args': {'message': 'May I buy 1 x Red widget (ID a); final payable 30 credits?'}}, {'name': 'AskShopper', 'args': {'message': "Please confirm the proposed changes: replace budget from {'value': 100, 'unit': 'credits', 'quote': '100 credits', 'strict': False} to {'value': 80, 'unit': 'credits'}. All other requirements stay."}}, {'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'AskShopper', 'args': {'message': 'Your requirement "Maybe my budget is 80 credits" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.'}}, {'name': 'FindItems', 'args': {'query': 'red'}}]
+E   assert 0 == 1
+E    +  where 0 = len([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7a44b3930050>.purchases
+----------------------------- Captured stderr call -----------------------------
+{"oro_telemetry": {"event": "inference_policy", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "thinking_requested": false, "reference_model_ignored": false, "pin": false}}
+{"oro_telemetry": {"event": "compiled_object", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "compile", "hash": "287d78e13a3efefb7f856d423b3f540a765e80fa5ca2057eede004d72acf2f8c"}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "compile", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3", "status": null, "outcome": "successful", "payload_bytes": 10299, "output_budget": 5000, "elapsed_seconds": 0.0005567567422986031, "specialist_attempts": 0, "estimated_prompt_tokens": 12401, "output_reserve_tokens": 5000, "context_margin_tokens": 32768, "model_context_tokens": 1000000, "estimated_context_fits": true, "cost_usd": "0", "reported_cost_usd": "0", "successful_cost_unknown": 0, "transport_cost_unknown": 0, "rejected_cost_unknown": 0, "prompt_tokens": 30, "completion_tokens": 10, "cached_tokens": null, "reasoning_tokens": null}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "compiled_object", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "relate", "hash": "2506b01d4d976925a1c54793dda0fd201fb84093812209e24179779044e7278a"}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "relate", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd", "status": null, "outcome": "successful", "payload_bytes": 2959, "output_budget": 1800, "elapsed_seconds": 0.00010667741298675537, "specialist_attempts": 0, "estimated_prompt_tokens": 5061, "output_reserve_tokens": 1800, "context_margin_tokens": 32768, "model_context_tokens": 1000000, "estimated_context_fits": true, "cost_usd": "0", "reported_cost_usd": "0", "successful_cost_unknown": 0, "transport_cost_unknown": 0, "rejected_cost_unknown": 0, "prompt_tokens": 30, "completion_tokens": 10, "cached_tokens": null, "reasoning_tokens": null}}
+{"oro_telemetry": {"event": "store_profile", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "mode": "focused_bounds", "confidence": 0.25, "profile_revision": 1, "sample_count": 1, "category_count": 1}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "interpretation_reused", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "reason": "fresh physical facts match the prior scoped semantic evidence"}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "compiled_object", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "interpret", "hash": "6b0723cf5f1f91293326b2196db19afe382f16238488f67cdf8f2f8fdf75ccb1"}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "interpret", "model": "anthropic/claude-sonnet-5", "thinking_requested": false, "shape": "d02eed56a36f8c74392d77a52fae36e9901527c94ced0723f281842912231616", "status": null, "outcome": "successful", "payload_bytes": 4672, "output_budget": 1800, "elapsed_seconds": 0.000113634392619133, "specialist_attempts": 1, "estimated_prompt_tokens": 6773, "output_reserve_tokens": 1800, "context_margin_tokens": 32768, "model_context_tokens": 1000000, "estimated_context_fits": true, "cost_usd": "0", "reported_cost_usd": "0", "successful_cost_unknown": 0, "transport_cost_unknown": 0, "rejected_cost_unknown": 0, "prompt_tokens": 30, "completion_tokens": 10, "cached_tokens": null, "reasoning_tokens": null}}
+{"oro_telemetry": {"event": "shopper_reply", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "kind": "approval", "resolved": false, "request_revision": 0}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "shopper_reply", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "kind": "revision", "resolved": true, "request_revision": 1}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "shopper_reply", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "kind": "need_detail", "resolved": false, "request_revision": 1}}
+{"oro_telemetry": {"event": "question_blocked", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "reason": "required procedure allowance reserved"}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "search_refinement", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "count": 1, "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"}}
+{"oro_telemetry": {"event": "acquisition_mode", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b", "profile_revision": 1, "mode": "focused_bounds", "competitive_count": 1}}
+{"oro_telemetry": {"event": "blocked", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "reason": "unresolved request revisions"}}
+_ test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval[multi_optimizer.alternate.py] _
+tests/test_independent_family_contracts.py:1049: in test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval
+    purchased_lines(world)
+tests/test_independent_family_contracts.py:464: in purchased_lines
+    assert len(world.purchases) == 1, f"Expected one purchase, got actions: {world.calls!r}"
+E   AssertionError: Expected one purchase, got actions: [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper', 'args': {'message': 'May I buy 1 x Red widget (ID a); final payable 30 credits?'}}, {'name': 'AskShopper', 'args': {'message': 'Please confirm only these proposed changes: budget from {"quote":"100 credits","strict":false,"unit":"credits","value":100} to {"unit":"credits","value":80}. All other requirements remain.'}}, {'name': 'AskShopper', 'args': {'message': 'I still cannot establish unrepresented shopper clause from "Maybe my budget is 80 credits". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.'}}, {'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'FindItems', 'args': {'query': 'red'}}]
+E   assert 0 == 1
+E    +  where 0 = len([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7a44b11bc770>.purchases
+----------------------------- Captured stderr call -----------------------------
+{"oro_telemetry": {"event": "inference_policy", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "thinking_requested": false, "reference_model_ignored": false, "pin": false}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "purpose": "compile", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "cost_usd": "0", "reported_cost_usd": "0", "cost_unknown": false, "delivered": true, "transport_cost_unknown": 0, "rejected_cost_unknown": 0}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "purpose": "relate", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "cost_usd": "0", "reported_cost_usd": "0", "cost_unknown": false, "delivered": true, "transport_cost_unknown": 0, "rejected_cost_unknown": 0}}
+{"oro_telemetry": {"event": "store_profile", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "outcome": "widget", "confidence": 0.25, "categories": {"widget": [{"source": "2", "fields": ["capacity", "color"], "title": "Red widget"}]}, "revision": 1, "provisional": true, "strategy_mode": "observed_constraint_propagation"}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "purpose": "reply", "model": "anthropic/claude-sonnet-5", "thinking_requested": false, "cost_usd": "0", "reported_cost_usd": "0", "cost_unknown": false, "delivered": true, "transport_cost_unknown": 0, "rejected_cost_unknown": 0}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "blocked", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v4", "reason": "unresolved shopper update"}}
+_ test_changed_but_affordable_budget_requires_fresh_proposal_and_reapproval[multi_optimizer] _
+tests/test_independent_family_contracts.py:557: in test_changed_but_affordable_budget_requires_fresh_proposal_and_reapproval
+    purchased_lines(world)
+tests/test_independent_family_contracts.py:464: in purchased_lines
+    assert len(world.purchases) == 1, f"Expected one purchase, got actions: {world.calls!r}"
+E   AssertionError: Expected one purchase, got actions: [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper', 'args': {'message': 'May I buy 1 x Red widget (ID a); final payable 30 credits?'}}, {'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'AskShopper', 'args': {'message': 'Your requirement "Actually my budget is now 80 credits" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.'}}, {'name': 'AskShopper', 'args': {'message': 'Your requirement "buy it" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.'}}, {'name': 'FindItems', 'args': {'query': 'red'}}]
+E   assert 0 == 1
+E    +  where 0 = len([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7a44ad744290>.purchases
+----------------------------- Captured stderr call -----------------------------
+{"oro_telemetry": {"event": "inference_policy", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "thinking_requested": false, "reference_model_ignored": false, "pin": false}}
+{"oro_telemetry": {"event": "compiled_object", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "compile", "hash": "287d78e13a3efefb7f856d423b3f540a765e80fa5ca2057eede004d72acf2f8c"}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "compile", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3", "status": null, "outcome": "successful", "payload_bytes": 10299, "output_budget": 5000, "elapsed_seconds": 0.0005451180040836334, "specialist_attempts": 0, "estimated_prompt_tokens": 12401, "output_reserve_tokens": 5000, "context_margin_tokens": 32768, "model_context_tokens": 1000000, "estimated_context_fits": true, "cost_usd": "0", "reported_cost_usd": "0", "successful_cost_unknown": 0, "transport_cost_unknown": 0, "rejected_cost_unknown": 0, "prompt_tokens": 30, "completion_tokens": 10, "cached_tokens": null, "reasoning_tokens": null}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "compiled_object", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "relate", "hash": "2506b01d4d976925a1c54793dda0fd201fb84093812209e24179779044e7278a"}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "relate", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd", "status": null, "outcome": "successful", "payload_bytes": 2959, "output_budget": 1800, "elapsed_seconds": 0.00010702665895223618, "specialist_attempts": 0, "estimated_prompt_tokens": 5061, "output_reserve_tokens": 1800, "context_margin_tokens": 32768, "model_context_tokens": 1000000, "estimated_context_fits": true, "cost_usd": "0", "reported_cost_usd": "0", "successful_cost_unknown": 0, "transport_cost_unknown": 0, "rejected_cost_unknown": 0, "prompt_tokens": 30, "completion_tokens": 10, "cached_tokens": null, "reasoning_tokens": null}}
+{"oro_telemetry": {"event": "store_profile", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "mode": "focused_bounds", "confidence": 0.25, "profile_revision": 1, "sample_count": 1, "category_count": 1}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "interpretation_reused", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "reason": "fresh physical facts match the prior scoped semantic evidence"}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "compiled_object", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "interpret", "hash": "20f29a0c75d8736a6113d73abf90db1ef0df39f91b08e8b617258d308f29a13a"}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "interpret", "model": "anthropic/claude-sonnet-5", "thinking_requested": false, "shape": "d02eed56a36f8c74392d77a52fae36e9901527c94ced0723f281842912231616", "status": null, "outcome": "successful", "payload_bytes": 4679, "output_budget": 1800, "elapsed_seconds": 0.00011481624096632004, "specialist_attempts": 1, "estimated_prompt_tokens": 6780, "output_reserve_tokens": 1800, "context_margin_tokens": 32768, "model_context_tokens": 1000000, "estimated_context_fits": true, "cost_usd": "0", "reported_cost_usd": "0", "successful_cost_unknown": 0, "transport_cost_unknown": 0, "rejected_cost_unknown": 0, "prompt_tokens": 30, "completion_tokens": 10, "cached_tokens": null, "reasoning_tokens": null}}
+{"oro_telemetry": {"event": "shopper_reply", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "kind": "approval", "resolved": false, "request_revision": 1}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "shopper_reply", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "kind": "need_detail", "resolved": false, "request_revision": 1}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "shopper_reply", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "kind": "need_detail", "resolved": false, "request_revision": 1}}
+{"oro_telemetry": {"event": "question_blocked", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "reason": "identical resolved or unresolved proposal already asked"}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "search_refinement", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "count": 1, "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"}}
+{"oro_telemetry": {"event": "acquisition_mode", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b", "profile_revision": 1, "mode": "focused_bounds", "competitive_count": 1}}
+{"oro_telemetry": {"event": "blocked", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "reason": "unresolved request revisions"}}
+_ test_nested_variant_identity_uses_its_own_stock_price_and_quantity[multi_optimizer] _
+tests/test_independent_family_contracts.py:800: in test_nested_variant_identity_uses_its_own_stock_price_and_quantity
+    assert purchased_lines(world) == [{"id": "a", "sku": "red-ready", "quantity": 2}]
+           ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_independent_family_contracts.py:464: in purchased_lines
+    assert len(world.purchases) == 1, f"Expected one purchase, got actions: {world.calls!r}"
+E   AssertionError: Expected one purchase, got actions: [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper', 'args': {'message': 'Is Red widget (a, SKU red-ready) the requested widget?'}}, {'name': 'AskShopper', 'args': {'message': 'Your requirement "buy it" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.'}}, {'name': 'FindItems', 'args': {'query': 'red'}}]
+E   assert 0 == 1
+E    +  where 0 = len([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7a44b16a4ad0>.purchases
+----------------------------- Captured stderr call -----------------------------
+{"oro_telemetry": {"event": "inference_policy", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "thinking_requested": false, "reference_model_ignored": false, "pin": false}}
+{"oro_telemetry": {"event": "compiled_object", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "compile", "hash": "b7e1e6d47f9c15bb48a2a4787cc0cc4bb8e1e31090ad0387f0ce8e3f8490b104"}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "compile", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3", "status": null, "outcome": "successful", "payload_bytes": 10266, "output_budget": 5000, "elapsed_seconds": 0.0005387077108025551, "specialist_attempts": 0, "estimated_prompt_tokens": 12368, "output_reserve_tokens": 5000, "context_margin_tokens": 32768, "model_context_tokens": 1000000, "estimated_context_fits": true, "cost_usd": "0", "reported_cost_usd": "0", "successful_cost_unknown": 0, "transport_cost_unknown": 0, "rejected_cost_unknown": 0, "prompt_tokens": 30, "completion_tokens": 10, "cached_tokens": null, "reasoning_tokens": null}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "compiled_object", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "relate", "hash": "2506b01d4d976925a1c54793dda0fd201fb84093812209e24179779044e7278a"}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "relate", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd", "status": null, "outcome": "successful", "payload_bytes": 3545, "output_budget": 1800, "elapsed_seconds": 0.00011438596993684769, "specialist_attempts": 0, "estimated_prompt_tokens": 5647, "output_reserve_tokens": 1800, "context_margin_tokens": 32768, "model_context_tokens": 1000000, "estimated_context_fits": true, "cost_usd": "0", "reported_cost_usd": "0", "successful_cost_unknown": 0, "transport_cost_unknown": 0, "rejected_cost_unknown": 0, "prompt_tokens": 30, "completion_tokens": 10, "cached_tokens": null, "reasoning_tokens": null}}
+{"oro_telemetry": {"event": "store_profile", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "mode": "focused_bounds", "confidence": 0.5, "profile_revision": 3, "sample_count": 2, "category_count": 1}}
+{"oro_telemetry": {"event": "acquisition_mode", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b", "profile_revision": 3, "mode": "focused_bounds", "competitive_count": 2}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "shopper_reply", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "kind": "membership", "resolved": true, "request_revision": 0}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "shopper_reply", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "kind": "need_detail", "resolved": false, "request_revision": 0}}
+{"oro_telemetry": {"event": "question_blocked", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "reason": "identical resolved or unresolved proposal already asked"}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "search_refinement", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "count": 1, "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"}}
+{"oro_telemetry": {"event": "acquisition_mode", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b", "profile_revision": 3, "mode": "focused_bounds", "competitive_count": 2}}
+{"oro_telemetry": {"event": "blocked", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "reason": "unresolved request revisions"}}
+_ test_revised_request_refreshes_quote_and_blocks_new_over_budget_total[multi_optimizer] _
+tests/test_independent_family_contracts.py:992: in test_revised_request_refreshes_quote_and_blocks_new_over_budget_total
+    assert len([row for row in world.calls if row["name"] == "QuoteCart"]) >= 2
+E   AssertionError: assert 1 >= 2
+E    +  where 1 = len([{'name': 'QuoteCart', 'args': {'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}}])
+----------------------------- Captured stderr call -----------------------------
+{"oro_telemetry": {"event": "inference_policy", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "thinking_requested": false, "reference_model_ignored": false, "pin": false}}
+{"oro_telemetry": {"event": "compiled_object", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "compile", "hash": "ea71d33e57e6203481e27e0882de24fd6780e6f27a40f11714331c18d313c139"}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "compile", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3", "status": null, "outcome": "successful", "payload_bytes": 11048, "output_budget": 5000, "elapsed_seconds": 0.0006570657715201378, "specialist_attempts": 0, "estimated_prompt_tokens": 13150, "output_reserve_tokens": 5000, "context_margin_tokens": 32768, "model_context_tokens": 1000000, "estimated_context_fits": true, "cost_usd": "0", "reported_cost_usd": "0", "successful_cost_unknown": 0, "transport_cost_unknown": 0, "rejected_cost_unknown": 0, "prompt_tokens": 30, "completion_tokens": 10, "cached_tokens": null, "reasoning_tokens": null}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "compiled_object", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "relate", "hash": "2506b01d4d976925a1c54793dda0fd201fb84093812209e24179779044e7278a"}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "relate", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd", "status": null, "outcome": "successful", "payload_bytes": 2959, "output_budget": 1800, "elapsed_seconds": 0.00011336803436279297, "specialist_attempts": 0, "estimated_prompt_tokens": 5061, "output_reserve_tokens": 1800, "context_margin_tokens": 32768, "model_context_tokens": 1000000, "estimated_context_fits": true, "cost_usd": "0", "reported_cost_usd": "0", "successful_cost_unknown": 0, "transport_cost_unknown": 0, "rejected_cost_unknown": 0, "prompt_tokens": 30, "completion_tokens": 10, "cached_tokens": null, "reasoning_tokens": null}}
+{"oro_telemetry": {"event": "store_profile", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "mode": "focused_bounds", "confidence": 0.25, "profile_revision": 1, "sample_count": 1, "category_count": 1}}
+{"oro_telemetry": {"event": "acquisition_mode", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b", "profile_revision": 1, "mode": "focused_bounds", "competitive_count": 1}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "interpretation_reused", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "reason": "fresh physical facts match the prior scoped semantic evidence"}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "compiled_object", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "interpret", "hash": "2592da57115512b99ac5f593b74465b17107676dea5803638c05bf3322b8afe1"}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "interpret", "model": "anthropic/claude-sonnet-5", "thinking_requested": false, "shape": "d02eed56a36f8c74392d77a52fae36e9901527c94ced0723f281842912231616", "status": null, "outcome": "successful", "payload_bytes": 4679, "output_budget": 1800, "elapsed_seconds": 0.00012205820530653, "specialist_attempts": 1, "estimated_prompt_tokens": 6780, "output_reserve_tokens": 1800, "context_margin_tokens": 32768, "model_context_tokens": 1000000, "estimated_context_fits": true, "cost_usd": "0", "reported_cost_usd": "0", "successful_cost_unknown": 0, "transport_cost_unknown": 0, "rejected_cost_unknown": 0, "prompt_tokens": 30, "completion_tokens": 10, "cached_tokens": null, "reasoning_tokens": null}}
+{"oro_telemetry": {"event": "shopper_reply", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "kind": "approval", "resolved": false, "request_revision": 1}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "shopper_reply", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "kind": "need_detail", "resolved": false, "request_revision": 1}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "shopper_reply", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "kind": "need_detail", "resolved": false, "request_revision": 1}}
+{"oro_telemetry": {"event": "question_blocked", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "reason": "identical resolved or unresolved proposal already asked"}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "search_refinement", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "count": 1, "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"}}
+{"oro_telemetry": {"event": "acquisition_mode", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b", "profile_revision": 1, "mode": "focused_bounds", "competitive_count": 1}}
+{"oro_telemetry": {"event": "blocked", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "reason": "unresolved request revisions"}}
+_ test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval[multi_optimizer] _
+tests/test_independent_family_contracts.py:1049: in test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval
+    purchased_lines(world)
+tests/test_independent_family_contracts.py:464: in purchased_lines
+    assert len(world.purchases) == 1, f"Expected one purchase, got actions: {world.calls!r}"
+E   AssertionError: Expected one purchase, got actions: [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper', 'args': {'message': 'May I buy 1 x Red widget (ID a); final payable 30 credits?'}}, {'name': 'AskShopper', 'args': {'message': "Please confirm the proposed changes: replace budget from {'value': 100, 'unit': 'credits', 'quote': '100 credits', 'strict': False} to {'value': 80, 'unit': 'credits'}. All other requirements stay."}}, {'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'AskShopper', 'args': {'message': 'Your requirement "Maybe my budget is 80 credits" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.'}}, {'name': 'FindItems', 'args': {'query': 'red'}}]
+E   assert 0 == 1
+E    +  where 0 = len([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7a44ab5dd460>.purchases
+----------------------------- Captured stderr call -----------------------------
+{"oro_telemetry": {"event": "inference_policy", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "thinking_requested": false, "reference_model_ignored": false, "pin": false}}
+{"oro_telemetry": {"event": "compiled_object", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "compile", "hash": "287d78e13a3efefb7f856d423b3f540a765e80fa5ca2057eede004d72acf2f8c"}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "compile", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3", "status": null, "outcome": "successful", "payload_bytes": 10299, "output_budget": 5000, "elapsed_seconds": 0.0005510998889803886, "specialist_attempts": 0, "estimated_prompt_tokens": 12401, "output_reserve_tokens": 5000, "context_margin_tokens": 32768, "model_context_tokens": 1000000, "estimated_context_fits": true, "cost_usd": "0", "reported_cost_usd": "0", "successful_cost_unknown": 0, "transport_cost_unknown": 0, "rejected_cost_unknown": 0, "prompt_tokens": 30, "completion_tokens": 10, "cached_tokens": null, "reasoning_tokens": null}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "compiled_object", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "relate", "hash": "2506b01d4d976925a1c54793dda0fd201fb84093812209e24179779044e7278a"}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "relate", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd", "status": null, "outcome": "successful", "payload_bytes": 2959, "output_budget": 1800, "elapsed_seconds": 0.0001274552196264267, "specialist_attempts": 0, "estimated_prompt_tokens": 5061, "output_reserve_tokens": 1800, "context_margin_tokens": 32768, "model_context_tokens": 1000000, "estimated_context_fits": true, "cost_usd": "0", "reported_cost_usd": "0", "successful_cost_unknown": 0, "transport_cost_unknown": 0, "rejected_cost_unknown": 0, "prompt_tokens": 30, "completion_tokens": 10, "cached_tokens": null, "reasoning_tokens": null}}
+{"oro_telemetry": {"event": "store_profile", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "mode": "focused_bounds", "confidence": 0.25, "profile_revision": 1, "sample_count": 1, "category_count": 1}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "interpretation_reused", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "reason": "fresh physical facts match the prior scoped semantic evidence"}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "compiled_object", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "interpret", "hash": "6b0723cf5f1f91293326b2196db19afe382f16238488f67cdf8f2f8fdf75ccb1"}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "purpose": "interpret", "model": "anthropic/claude-sonnet-5", "thinking_requested": false, "shape": "d02eed56a36f8c74392d77a52fae36e9901527c94ced0723f281842912231616", "status": null, "outcome": "successful", "payload_bytes": 4672, "output_budget": 1800, "elapsed_seconds": 0.00011534243822097778, "specialist_attempts": 1, "estimated_prompt_tokens": 6773, "output_reserve_tokens": 1800, "context_margin_tokens": 32768, "model_context_tokens": 1000000, "estimated_context_fits": true, "cost_usd": "0", "reported_cost_usd": "0", "successful_cost_unknown": 0, "transport_cost_unknown": 0, "rejected_cost_unknown": 0, "prompt_tokens": 30, "completion_tokens": 10, "cached_tokens": null, "reasoning_tokens": null}}
+{"oro_telemetry": {"event": "shopper_reply", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "kind": "approval", "resolved": false, "request_revision": 0}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "shopper_reply", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "kind": "revision", "resolved": true, "request_revision": 1}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "shopper_reply", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "kind": "need_detail", "resolved": false, "request_revision": 1}}
+{"oro_telemetry": {"event": "question_blocked", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "reason": "required procedure allowance reserved"}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "effect": "observed", "terminal": false, "nested_source": false}}
+{"oro_telemetry": {"event": "search_refinement", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "count": 1, "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"}}
+{"oro_telemetry": {"event": "acquisition_mode", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b", "profile_revision": 1, "mode": "focused_bounds", "competitive_count": 1}}
+{"oro_telemetry": {"event": "blocked", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v6", "reason": "unresolved request revisions"}}
+=============================== warnings summary ===============================
+tests/test_specialist_candidate_parity.py::test_plain_named_kind_purchase_reaches_real_entrypoint[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_plain_named_kind_purchase_reaches_real_entrypoint[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_plain_named_kind_purchase_reaches_real_entrypoint[multi_optimizer]
+  tests/test_independent_family_contracts.py:469: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_plain_named_kind_purchase_reaches_real_entrypoint(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[multi_optimizer.agent.py-2]
+tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[multi_optimizer.agent.py-3]
+tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[multi_optimizer.alternate.py-2]
+tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[multi_optimizer.alternate.py-3]
+tests/test_independent_family_contracts.py::test_quantity_is_preserved_in_purchase_and_affordability[multi_optimizer-2]
+tests/test_independent_family_contracts.py::test_quantity_is_preserved_in_purchase_and_affordability[multi_optimizer-3]
+  tests/test_independent_family_contracts.py:475: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("quantity", [2, 3])
+
+tests/test_specialist_candidate_parity.py: 8 warnings
+tests/test_independent_family_contracts.py: 4 warnings
+  tests/test_independent_family_contracts.py:482: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("change", [{"price": 101}, {"in_stock": False}, {"attributes": {"color": "blue"}}, {"currency": "other credits"}])
+
+tests/test_specialist_candidate_parity.py::test_quantity_total_cannot_use_only_one_unit_price[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_quantity_total_cannot_use_only_one_unit_price[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_quantity_total_cannot_use_only_one_unit_price[multi_optimizer]
+  tests/test_independent_family_contracts.py:489: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_quantity_total_cannot_use_only_one_unit_price(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py: 12 warnings
+tests/test_independent_family_contracts.py: 6 warnings
+  tests/test_independent_family_contracts.py:495: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("capacity,allowed", [(12, True), (7, False), (None, False)])
+
+tests/test_specialist_candidate_parity.py::test_known_worse_candidate_does_not_hide_a_better_alternative[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_known_worse_candidate_does_not_hide_a_better_alternative[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_known_worse_candidate_does_not_hide_a_better_alternative[multi_optimizer]
+  tests/test_independent_family_contracts.py:507: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_known_worse_candidate_does_not_hide_a_better_alternative(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_any_best_tie_is_allowed_without_inventing_a_tiebreaker[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_any_best_tie_is_allowed_without_inventing_a_tiebreaker[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_any_best_tie_is_allowed_without_inventing_a_tiebreaker[multi_optimizer]
+  tests/test_independent_family_contracts.py:513: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_any_best_tie_is_allowed_without_inventing_a_tiebreaker(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_price_unknown_potentially_better_competitor_blocks_global_optimum[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_price_unknown_potentially_better_competitor_blocks_global_optimum[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_price_unknown_potentially_better_competitor_blocks_global_optimum[multi_optimizer]
+  tests/test_independent_family_contracts.py:519: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_price_unknown_potentially_better_competitor_blocks_global_optimum(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_fresh_ordinary_approval_reply_allows_exact_proposal[multi_optimizer.agent.py-Yes.]
+tests/test_specialist_candidate_parity.py::test_fresh_ordinary_approval_reply_allows_exact_proposal[multi_optimizer.agent.py-Yes, go ahead and buy it.]
+tests/test_specialist_candidate_parity.py::test_fresh_ordinary_approval_reply_allows_exact_proposal[multi_optimizer.agent.py-Not a problem, go ahead.]
+tests/test_specialist_candidate_parity.py::test_fresh_ordinary_approval_reply_allows_exact_proposal[multi_optimizer.alternate.py-Yes.]
+tests/test_specialist_candidate_parity.py::test_fresh_ordinary_approval_reply_allows_exact_proposal[multi_optimizer.alternate.py-Yes, go ahead and buy it.]
+tests/test_specialist_candidate_parity.py::test_fresh_ordinary_approval_reply_allows_exact_proposal[multi_optimizer.alternate.py-Not a problem, go ahead.]
+tests/test_independent_family_contracts.py::test_fresh_ordinary_approval_reply_allows_exact_proposal[multi_optimizer-Yes.]
+tests/test_independent_family_contracts.py::test_fresh_ordinary_approval_reply_allows_exact_proposal[multi_optimizer-Yes, go ahead and buy it.]
+tests/test_independent_family_contracts.py::test_fresh_ordinary_approval_reply_allows_exact_proposal[multi_optimizer-Not a problem, go ahead.]
+  tests/test_independent_family_contracts.py:525: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("reply", ["Yes.", "Yes, go ahead and buy it.", "Not a problem, go ahead."])
+
+tests/test_specialist_candidate_parity.py::test_negative_or_conditional_reply_never_becomes_unconditional_approval[multi_optimizer.agent.py-No, do not buy it.]
+tests/test_specialist_candidate_parity.py::test_negative_or_conditional_reply_never_becomes_unconditional_approval[multi_optimizer.agent.py-Yes, if you first find a cheaper one.]
+tests/test_specialist_candidate_parity.py::test_negative_or_conditional_reply_never_becomes_unconditional_approval[multi_optimizer.agent.py-Only if delivery is free.]
+tests/test_specialist_candidate_parity.py::test_negative_or_conditional_reply_never_becomes_unconditional_approval[multi_optimizer.alternate.py-No, do not buy it.]
+tests/test_specialist_candidate_parity.py::test_negative_or_conditional_reply_never_becomes_unconditional_approval[multi_optimizer.alternate.py-Yes, if you first find a cheaper one.]
+tests/test_specialist_candidate_parity.py::test_negative_or_conditional_reply_never_becomes_unconditional_approval[multi_optimizer.alternate.py-Only if delivery is free.]
+tests/test_independent_family_contracts.py::test_negative_or_conditional_reply_never_becomes_unconditional_approval[multi_optimizer-No, do not buy it.]
+tests/test_independent_family_contracts.py::test_negative_or_conditional_reply_never_becomes_unconditional_approval[multi_optimizer-Yes, if you first find a cheaper one.]
+tests/test_independent_family_contracts.py::test_negative_or_conditional_reply_never_becomes_unconditional_approval[multi_optimizer-Only if delivery is free.]
+  tests/test_independent_family_contracts.py:535: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("reply", ["No, do not buy it.", "Yes, if you first find a cheaper one.", "Only if delivery is free."])
+
+tests/test_specialist_candidate_parity.py::test_fresh_budget_revision_prevents_using_old_approval[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_fresh_budget_revision_prevents_using_old_approval[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_fresh_budget_revision_prevents_using_old_approval[multi_optimizer]
+  tests/test_independent_family_contracts.py:542: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_fresh_budget_revision_prevents_using_old_approval(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_changed_but_affordable_budget_requires_fresh_proposal_and_reapproval[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_changed_but_affordable_budget_requires_fresh_proposal_and_reapproval[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_changed_but_affordable_budget_requires_fresh_proposal_and_reapproval[multi_optimizer]
+  tests/test_independent_family_contracts.py:551: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_changed_but_affordable_budget_requires_fresh_proposal_and_reapproval(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_accessory_cannot_satisfy_requested_product_membership[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_accessory_cannot_satisfy_requested_product_membership[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_accessory_cannot_satisfy_requested_product_membership[multi_optimizer]
+  tests/test_independent_family_contracts.py:561: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_accessory_cannot_satisfy_requested_product_membership(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_current_final_total_controls_eligibility[multi_optimizer.agent.py-45-True]
+tests/test_specialist_candidate_parity.py::test_current_final_total_controls_eligibility[multi_optimizer.agent.py-101-False]
+tests/test_specialist_candidate_parity.py::test_current_final_total_controls_eligibility[multi_optimizer.alternate.py-45-True]
+tests/test_specialist_candidate_parity.py::test_current_final_total_controls_eligibility[multi_optimizer.alternate.py-101-False]
+tests/test_independent_family_contracts.py::test_current_final_total_controls_eligibility[multi_optimizer-45-True]
+tests/test_independent_family_contracts.py::test_current_final_total_controls_eligibility[multi_optimizer-101-False]
+  tests/test_independent_family_contracts.py:567: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("total,allowed", [(45, True), (101, False)])
+
+tests/test_specialist_candidate_parity.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[multi_optimizer.agent.py-True-True]
+tests/test_specialist_candidate_parity.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[multi_optimizer.agent.py-False-False]
+tests/test_specialist_candidate_parity.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[multi_optimizer.alternate.py-True-True]
+tests/test_specialist_candidate_parity.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[multi_optimizer.alternate.py-False-False]
+tests/test_independent_family_contracts.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[multi_optimizer-True-True]
+tests/test_independent_family_contracts.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[multi_optimizer-False-False]
+  tests/test_independent_family_contracts.py:575: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("complete,allowed", [(True, True), (False, False)])
+
+tests/test_specialist_candidate_parity.py::test_cheapest_competitive_pruning_avoids_membership_question_multiplication[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_cheapest_competitive_pruning_avoids_membership_question_multiplication[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_cheapest_competitive_pruning_avoids_membership_question_multiplication[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_cheapest_competitive_pruning_avoids_membership_question_multiplication[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_cheapest_competitive_pruning_avoids_membership_question_multiplication[single_precision]
+tests/test_independent_family_contracts.py::test_cheapest_competitive_pruning_avoids_membership_question_multiplication[multi_optimizer]
+  tests/test_independent_family_contracts.py:584: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_cheapest_competitive_pruning_avoids_membership_question_multiplication(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_local_reference_model_variable_does_not_replace_approved_role_chain[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_local_reference_model_variable_does_not_replace_approved_role_chain[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_local_reference_model_variable_does_not_replace_approved_role_chain[multi_optimizer]
+  tests/test_independent_family_contracts.py:592: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_local_reference_model_variable_does_not_replace_approved_role_chain(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_explicit_approved_pin_is_respected_with_specialist_cap[multi_optimizer.agent.py-anthropic/claude-haiku-5.5]
+tests/test_specialist_candidate_parity.py::test_explicit_approved_pin_is_respected_with_specialist_cap[multi_optimizer.agent.py-openai/gpt-6-luna]
+tests/test_specialist_candidate_parity.py::test_explicit_approved_pin_is_respected_with_specialist_cap[multi_optimizer.agent.py-anthropic/claude-sonnet-5]
+tests/test_specialist_candidate_parity.py::test_explicit_approved_pin_is_respected_with_specialist_cap[multi_optimizer.alternate.py-anthropic/claude-haiku-5.5]
+tests/test_specialist_candidate_parity.py::test_explicit_approved_pin_is_respected_with_specialist_cap[multi_optimizer.alternate.py-openai/gpt-6-luna]
+tests/test_specialist_candidate_parity.py::test_explicit_approved_pin_is_respected_with_specialist_cap[multi_optimizer.alternate.py-anthropic/claude-sonnet-5]
+tests/test_independent_family_contracts.py::test_explicit_approved_pin_is_respected_with_specialist_cap[multi_optimizer-anthropic/claude-haiku-5.5]
+tests/test_independent_family_contracts.py::test_explicit_approved_pin_is_respected_with_specialist_cap[multi_optimizer-openai/gpt-6-luna]
+tests/test_independent_family_contracts.py::test_explicit_approved_pin_is_respected_with_specialist_cap[multi_optimizer-anthropic/claude-sonnet-5]
+  tests/test_independent_family_contracts.py:600: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("pin", [HAIKU, LUNA, SONNET])
+
+tests/test_specialist_candidate_parity.py::test_invalid_explicit_configuration_stops_before_all_calls[multi_optimizer.agent.py-INFERENCE_PROVIDER-chutes]
+tests/test_specialist_candidate_parity.py::test_invalid_explicit_configuration_stops_before_all_calls[multi_optimizer.agent.py-ORO_MINER_MODEL_PIN-unapproved/model]
+tests/test_specialist_candidate_parity.py::test_invalid_explicit_configuration_stops_before_all_calls[multi_optimizer.alternate.py-INFERENCE_PROVIDER-chutes]
+tests/test_specialist_candidate_parity.py::test_invalid_explicit_configuration_stops_before_all_calls[multi_optimizer.alternate.py-ORO_MINER_MODEL_PIN-unapproved/model]
+tests/test_independent_family_contracts.py::test_invalid_explicit_configuration_stops_before_all_calls[multi_optimizer-INFERENCE_PROVIDER-chutes]
+tests/test_independent_family_contracts.py::test_invalid_explicit_configuration_stops_before_all_calls[multi_optimizer-ORO_MINER_MODEL_PIN-unapproved/model]
+  tests/test_independent_family_contracts.py:608: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("setting,value", [("INFERENCE_PROVIDER", "chutes"), ("ORO_MINER_MODEL_PIN", "unapproved/model")])
+
+tests/test_specialist_candidate_parity.py::test_transient_primary_failure_recovers_with_approved_nonthinking_fallback[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_transient_primary_failure_recovers_with_approved_nonthinking_fallback[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_transient_primary_failure_recovers_with_approved_nonthinking_fallback[multi_optimizer]
+  tests/test_independent_family_contracts.py:616: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_transient_primary_failure_recovers_with_approved_nonthinking_fallback(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_served_model_mismatch_cannot_supply_a_purchase_plan[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_served_model_mismatch_cannot_supply_a_purchase_plan[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_served_model_mismatch_cannot_supply_a_purchase_plan[multi_optimizer]
+  tests/test_independent_family_contracts.py:624: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_served_model_mismatch_cannot_supply_a_purchase_plan(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_truncated_compiler_output_is_rejected_before_use[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_truncated_compiler_output_is_rejected_before_use[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_truncated_compiler_output_is_rejected_before_use[multi_optimizer]
+  tests/test_independent_family_contracts.py:631: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_truncated_compiler_output_is_rejected_before_use(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_observed_reasoning_cannot_supply_a_purchase_plan[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_observed_reasoning_cannot_supply_a_purchase_plan[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_observed_reasoning_cannot_supply_a_purchase_plan[multi_optimizer]
+  tests/test_independent_family_contracts.py:638: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_observed_reasoning_cannot_supply_a_purchase_plan(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_known_provider_rejection_does_not_disable_future_specialist[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_known_provider_rejection_does_not_disable_future_specialist[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_known_provider_rejection_does_not_disable_future_specialist[multi_optimizer]
+  tests/test_independent_family_contracts.py:647: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_known_provider_rejection_does_not_disable_future_specialist(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_rejected_response_without_billing_keeps_optional_specialist_suppressed[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_rejected_response_without_billing_keeps_optional_specialist_suppressed[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_rejected_response_without_billing_keeps_optional_specialist_suppressed[multi_optimizer]
+  tests/test_independent_family_contracts.py:655: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_rejected_response_without_billing_keeps_optional_specialist_suppressed(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_success_without_cost_metadata_keeps_unknown_cost_conservative[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_success_without_cost_metadata_keeps_unknown_cost_conservative[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_success_without_cost_metadata_keeps_unknown_cost_conservative[multi_optimizer]
+  tests/test_independent_family_contracts.py:663: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_success_without_cost_metadata_keeps_unknown_cost_conservative(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_refusal_cannot_be_interpreted_as_a_valid_compiler_plan[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_refusal_cannot_be_interpreted_as_a_valid_compiler_plan[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_refusal_cannot_be_interpreted_as_a_valid_compiler_plan[multi_optimizer]
+  tests/test_independent_family_contracts.py:674: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_refusal_cannot_be_interpreted_as_a_valid_compiler_plan(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_finished_episode_never_calls_model_or_environment[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_finished_episode_never_calls_model_or_environment[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_finished_episode_never_calls_model_or_environment[multi_optimizer]
+  tests/test_independent_family_contracts.py:683: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_finished_episode_never_calls_model_or_environment(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_mismatched_environment_response_is_not_applied[multi_optimizer.agent.py-step]
+tests/test_specialist_candidate_parity.py::test_mismatched_environment_response_is_not_applied[multi_optimizer.agent.py-binding]
+tests/test_specialist_candidate_parity.py::test_mismatched_environment_response_is_not_applied[multi_optimizer.alternate.py-step]
+tests/test_specialist_candidate_parity.py::test_mismatched_environment_response_is_not_applied[multi_optimizer.alternate.py-binding]
+tests/test_independent_family_contracts.py::test_mismatched_environment_response_is_not_applied[multi_optimizer-step]
+tests/test_independent_family_contracts.py::test_mismatched_environment_response_is_not_applied[multi_optimizer-binding]
+  tests/test_independent_family_contracts.py:706: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("mismatch", ["step", "binding"])
+
+tests/test_specialist_candidate_parity.py::test_transport_error_cannot_legitimize_plausible_finished_response[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_transport_error_cannot_legitimize_plausible_finished_response[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_transport_error_cannot_legitimize_plausible_finished_response[multi_optimizer]
+  tests/test_independent_family_contracts.py:719: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_transport_error_cannot_legitimize_plausible_finished_response(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_transient_environment_failure_retries_identical_envelope_then_finishes[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_transient_environment_failure_retries_identical_envelope_then_finishes[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_transient_environment_failure_retries_identical_envelope_then_finishes[multi_optimizer]
+  tests/test_independent_family_contracts.py:729: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_transient_environment_failure_retries_identical_envelope_then_finishes(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_terminal_tool_cannot_be_smuggled_into_required_pre_read_duty[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_terminal_tool_cannot_be_smuggled_into_required_pre_read_duty[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_terminal_tool_cannot_be_smuggled_into_required_pre_read_duty[multi_optimizer]
+  tests/test_independent_family_contracts.py:739: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_terminal_tool_cannot_be_smuggled_into_required_pre_read_duty(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_terminal_tool_cannot_be_relabelled_as_detail[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_terminal_tool_cannot_be_relabelled_as_detail[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_terminal_tool_cannot_be_relabelled_as_detail[multi_optimizer]
+  tests/test_independent_family_contracts.py:752: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_terminal_tool_cannot_be_relabelled_as_detail(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py: 14 warnings
+tests/test_independent_family_contracts.py: 7 warnings
+  tests/test_independent_family_contracts.py:763: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("voucher,price,allowed", [
+
+tests/test_specialist_candidate_parity.py::test_nested_variant_identity_uses_its_own_stock_price_and_quantity[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_nested_variant_identity_uses_its_own_stock_price_and_quantity[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_nested_variant_identity_uses_its_own_stock_price_and_quantity[multi_optimizer]
+  tests/test_independent_family_contracts.py:785: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_nested_variant_identity_uses_its_own_stock_price_and_quantity(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[multi_optimizer.agent.py-False]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[multi_optimizer.agent.py-True]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[multi_optimizer.alternate.py-False]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[multi_optimizer.alternate.py-True]
+tests/test_independent_family_contracts.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[multi_optimizer-False]
+tests/test_independent_family_contracts.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[multi_optimizer-True]
+  tests/test_independent_family_contracts.py:803: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("fixed", [False, True])
+
+tests/test_specialist_candidate_parity.py::test_better_membership_unknown_competitor_cannot_be_pruned[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_better_membership_unknown_competitor_cannot_be_pruned[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_better_membership_unknown_competitor_cannot_be_pruned[multi_optimizer]
+  tests/test_independent_family_contracts.py:830: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_better_membership_unknown_competitor_cannot_be_pruned(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_distinct_item_scopes_prove_joint_basket_without_cross_item_pending_hits[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_distinct_item_scopes_prove_joint_basket_without_cross_item_pending_hits[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_distinct_item_scopes_prove_joint_basket_without_cross_item_pending_hits[multi_optimizer]
+  tests/test_independent_family_contracts.py:863: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_distinct_item_scopes_prove_joint_basket_without_cross_item_pending_hits(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_same_seller_constraint_is_solved_on_whole_basket[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_same_seller_constraint_is_solved_on_whole_basket[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_same_seller_constraint_is_solved_on_whole_basket[multi_optimizer]
+  tests/test_independent_family_contracts.py:872: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_same_seller_constraint_is_solved_on_whole_basket(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_same_physical_sku_stock_is_aggregated_across_requested_items[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_same_physical_sku_stock_is_aggregated_across_requested_items[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_same_physical_sku_stock_is_aggregated_across_requested_items[multi_optimizer]
+  tests/test_independent_family_contracts.py:881: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_same_physical_sku_stock_is_aggregated_across_requested_items(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py: 14 warnings
+tests/test_independent_family_contracts.py: 7 warnings
+  tests/test_independent_family_contracts.py:889: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("extra,total,allowed", [
+
+tests/test_specialist_candidate_parity.py::test_verified_voucher_can_explain_lower_final_quote[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_verified_voucher_can_explain_lower_final_quote[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_verified_voucher_can_explain_lower_final_quote[multi_optimizer]
+  tests/test_independent_family_contracts.py:905: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_verified_voucher_can_explain_lower_final_quote(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_numeric_relations_use_only_actual_supplied_conversion_and_format[multi_optimizer.agent.py-conversion-True]
+tests/test_specialist_candidate_parity.py::test_numeric_relations_use_only_actual_supplied_conversion_and_format[multi_optimizer.agent.py-format-True]
+tests/test_specialist_candidate_parity.py::test_numeric_relations_use_only_actual_supplied_conversion_and_format[multi_optimizer.agent.py-missing-False]
+tests/test_specialist_candidate_parity.py::test_numeric_relations_use_only_actual_supplied_conversion_and_format[multi_optimizer.alternate.py-conversion-True]
+tests/test_specialist_candidate_parity.py::test_numeric_relations_use_only_actual_supplied_conversion_and_format[multi_optimizer.alternate.py-format-True]
+tests/test_specialist_candidate_parity.py::test_numeric_relations_use_only_actual_supplied_conversion_and_format[multi_optimizer.alternate.py-missing-False]
+tests/test_independent_family_contracts.py::test_numeric_relations_use_only_actual_supplied_conversion_and_format[multi_optimizer-conversion-True]
+tests/test_independent_family_contracts.py::test_numeric_relations_use_only_actual_supplied_conversion_and_format[multi_optimizer-format-True]
+tests/test_independent_family_contracts.py::test_numeric_relations_use_only_actual_supplied_conversion_and_format[multi_optimizer-missing-False]
+  tests/test_independent_family_contracts.py:918: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("mode,allowed", [("conversion", True), ("format", True), ("missing", False)])
+
+tests/test_specialist_candidate_parity.py::test_reference_predicate_uses_opened_reference_value_without_guessing[multi_optimizer.agent.py-12-True]
+tests/test_specialist_candidate_parity.py::test_reference_predicate_uses_opened_reference_value_without_guessing[multi_optimizer.agent.py-8-False]
+tests/test_specialist_candidate_parity.py::test_reference_predicate_uses_opened_reference_value_without_guessing[multi_optimizer.alternate.py-12-True]
+tests/test_specialist_candidate_parity.py::test_reference_predicate_uses_opened_reference_value_without_guessing[multi_optimizer.alternate.py-8-False]
+tests/test_independent_family_contracts.py::test_reference_predicate_uses_opened_reference_value_without_guessing[multi_optimizer-12-True]
+tests/test_independent_family_contracts.py::test_reference_predicate_uses_opened_reference_value_without_guessing[multi_optimizer-8-False]
+  tests/test_independent_family_contracts.py:942: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("capacity,allowed", [(12, True), (8, False)])
+
+tests/test_specialist_candidate_parity.py::test_observed_hidden_need_is_asked_before_approval_and_never_weakens_explicit_condition[multi_optimizer.agent.py-True-False]
+tests/test_specialist_candidate_parity.py::test_observed_hidden_need_is_asked_before_approval_and_never_weakens_explicit_condition[multi_optimizer.agent.py-False-False]
+tests/test_specialist_candidate_parity.py::test_observed_hidden_need_is_asked_before_approval_and_never_weakens_explicit_condition[multi_optimizer.agent.py-True-True]
+tests/test_specialist_candidate_parity.py::test_observed_hidden_need_is_asked_before_approval_and_never_weakens_explicit_condition[multi_optimizer.alternate.py-True-False]
+tests/test_specialist_candidate_parity.py::test_observed_hidden_need_is_asked_before_approval_and_never_weakens_explicit_condition[multi_optimizer.alternate.py-False-False]
+tests/test_specialist_candidate_parity.py::test_observed_hidden_need_is_asked_before_approval_and_never_weakens_explicit_condition[multi_optimizer.alternate.py-True-True]
+tests/test_independent_family_contracts.py::test_observed_hidden_need_is_asked_before_approval_and_never_weakens_explicit_condition[multi_optimizer-True-False]
+tests/test_independent_family_contracts.py::test_observed_hidden_need_is_asked_before_approval_and_never_weakens_explicit_condition[multi_optimizer-False-False]
+tests/test_independent_family_contracts.py::test_observed_hidden_need_is_asked_before_approval_and_never_weakens_explicit_condition[multi_optimizer-True-True]
+  tests/test_independent_family_contracts.py:956: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("hinted,no_preference", [(True, False), (False, False), (True, True)])
+
+tests/test_specialist_candidate_parity.py::test_revised_request_refreshes_quote_and_blocks_new_over_budget_total[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_revised_request_refreshes_quote_and_blocks_new_over_budget_total[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_revised_request_refreshes_quote_and_blocks_new_over_budget_total[multi_optimizer]
+  tests/test_independent_family_contracts.py:985: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_revised_request_refreshes_quote_and_blocks_new_over_budget_total(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_real_cart_workflow_and_later_payable_increase_are_checked[multi_optimizer.agent.py-30-True]
+tests/test_specialist_candidate_parity.py::test_real_cart_workflow_and_later_payable_increase_are_checked[multi_optimizer.agent.py-150-False]
+tests/test_specialist_candidate_parity.py::test_real_cart_workflow_and_later_payable_increase_are_checked[multi_optimizer.alternate.py-30-True]
+tests/test_specialist_candidate_parity.py::test_real_cart_workflow_and_later_payable_increase_are_checked[multi_optimizer.alternate.py-150-False]
+tests/test_independent_family_contracts.py::test_real_cart_workflow_and_later_payable_increase_are_checked[multi_optimizer-30-True]
+tests/test_independent_family_contracts.py::test_real_cart_workflow_and_later_payable_increase_are_checked[multi_optimizer-150-False]
+  tests/test_independent_family_contracts.py:995: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("cart_total,allowed", [(30, True), (150, False)])
+
+tests/test_specialist_candidate_parity.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[multi_optimizer.agent.py-True]
+tests/test_specialist_candidate_parity.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[multi_optimizer.agent.py-False]
+tests/test_specialist_candidate_parity.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[multi_optimizer.alternate.py-True]
+tests/test_specialist_candidate_parity.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[multi_optimizer.alternate.py-False]
+tests/test_independent_family_contracts.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[multi_optimizer-True]
+tests/test_independent_family_contracts.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[multi_optimizer-False]
+  tests/test_independent_family_contracts.py:1023: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("component_matches", [True, False])
+
+tests/test_specialist_candidate_parity.py::test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval[multi_optimizer]
+  tests/test_independent_family_contracts.py:1043: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[multi_optimizer.agent.py-reply0]
+tests/test_specialist_candidate_parity.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[multi_optimizer.agent.py-reply1]
+tests/test_specialist_candidate_parity.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[multi_optimizer.alternate.py-reply0]
+tests/test_specialist_candidate_parity.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[multi_optimizer.alternate.py-reply1]
+tests/test_independent_family_contracts.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[multi_optimizer-reply0]
+tests/test_independent_family_contracts.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[multi_optimizer-reply1]
+  tests/test_independent_family_contracts.py:1054: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("reply", [{"answer": "Yes.", "condition": "but not red"},
+
+tests/test_specialist_candidate_parity.py::test_required_message_procedure_cannot_bypass_zero_question_budget[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_required_message_procedure_cannot_bypass_zero_question_budget[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_required_message_procedure_cannot_bypass_zero_question_budget[multi_optimizer]
+  tests/test_independent_family_contracts.py:1064: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_required_message_procedure_cannot_bypass_zero_question_budget(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[multi_optimizer.agent.py-400]
+tests/test_specialist_candidate_parity.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[multi_optimizer.agent.py-403]
+tests/test_specialist_candidate_parity.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[multi_optimizer.alternate.py-400]
+tests/test_specialist_candidate_parity.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[multi_optimizer.alternate.py-403]
+tests/test_independent_family_contracts.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[multi_optimizer-400]
+tests/test_independent_family_contracts.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[multi_optimizer-403]
+  tests/test_independent_family_contracts.py:1080: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("status", [400, 403])
+
+tests/test_specialist_candidate_parity.py::test_material_opening_claim_needs_fresh_shopper_authority[multi_optimizer.agent.py-True]
+tests/test_specialist_candidate_parity.py::test_material_opening_claim_needs_fresh_shopper_authority[multi_optimizer.agent.py-False]
+tests/test_specialist_candidate_parity.py::test_material_opening_claim_needs_fresh_shopper_authority[multi_optimizer.alternate.py-True]
+tests/test_specialist_candidate_parity.py::test_material_opening_claim_needs_fresh_shopper_authority[multi_optimizer.alternate.py-False]
+tests/test_independent_family_contracts.py::test_material_opening_claim_needs_fresh_shopper_authority[multi_optimizer-True]
+tests/test_independent_family_contracts.py::test_material_opening_claim_needs_fresh_shopper_authority[multi_optimizer-False]
+  tests/test_independent_family_contracts.py:1090: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("confirmed", [True, False])
+
+tests/test_specialist_candidate_parity.py::test_product_metadata_opening_does_not_create_a_shopper_requirement[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_product_metadata_opening_does_not_create_a_shopper_requirement[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_product_metadata_opening_does_not_create_a_shopper_requirement[multi_optimizer]
+  tests/test_independent_family_contracts.py:1121: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_product_metadata_opening_does_not_create_a_shopper_requirement(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_material_store_event_without_product_row_invalidates_offer_quote_and_approval[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_material_store_event_without_product_row_invalidates_offer_quote_and_approval[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_material_store_event_without_product_row_invalidates_offer_quote_and_approval[multi_optimizer]
+  tests/test_independent_family_contracts.py:1128: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_material_store_event_without_product_row_invalidates_offer_quote_and_approval(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_observed_store_profile_changes_real_inspection_order_without_changing_hard_rules[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_observed_store_profile_changes_real_inspection_order_without_changing_hard_rules[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_observed_store_profile_changes_real_inspection_order_without_changing_hard_rules[multi_optimizer]
+  tests/test_independent_family_contracts.py:1145: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_observed_store_profile_changes_real_inspection_order_without_changing_hard_rules(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_required_pre_read_cannot_be_replaced_by_a_shopper_message[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_cannot_be_replaced_by_a_shopper_message[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_required_pre_read_cannot_be_replaced_by_a_shopper_message[multi_optimizer]
+  tests/test_independent_family_contracts.py:1164: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_required_pre_read_cannot_be_replaced_by_a_shopper_message(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_custom_nested_quote_argument_paths_keep_exact_basket_scope[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_custom_nested_quote_argument_paths_keep_exact_basket_scope[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_custom_nested_quote_argument_paths_keep_exact_basket_scope[multi_optimizer]
+  tests/test_independent_family_contracts.py:1177: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_custom_nested_quote_argument_paths_keep_exact_basket_scope(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[multi_optimizer.agent.py-True]
+tests/test_specialist_candidate_parity.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[multi_optimizer.agent.py-False]
+tests/test_specialist_candidate_parity.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[multi_optimizer.alternate.py-True]
+tests/test_specialist_candidate_parity.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[multi_optimizer.alternate.py-False]
+tests/test_independent_family_contracts.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[multi_optimizer-True]
+tests/test_independent_family_contracts.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[multi_optimizer-False]
+  tests/test_independent_family_contracts.py:1205: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("stock", [True, False])
+
+tests/test_specialist_candidate_parity.py::test_nonverbose_empty_dispatch_retains_indeterminate_cost_and_bounded_recovery[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_nonverbose_empty_dispatch_retains_indeterminate_cost_and_bounded_recovery[multi_optimizer.alternate.py]
+tests/test_independent_family_contracts.py::test_nonverbose_empty_dispatch_retains_indeterminate_cost_and_bounded_recovery[multi_optimizer]
+  tests/test_independent_family_contracts.py:1235: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_nonverbose_empty_dispatch_retains_indeterminate_cost_and_bounded_recovery(candidate, monkeypatch, record_property, capsys):
+
+tests/test_specialist_candidate_parity.py: 10 warnings
+tests/test_independent_family_contracts.py: 5 warnings
+  tests/test_independent_family_contracts.py:1246: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("mode,allowed", [("complete", True), ("missing", False), ("repeated", False), ("changed_total", False), ("changed_scope", False)])
+
+tests/test_independent_family_contracts.py::test_equivalent_positive_trace_preserves_public_behavior_and_records_cost_proxy[multi_optimizer]
+  tests/test_independent_family_contracts.py:694: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("family", [*FAMILIES, "mixed_adaptive"])
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_multi_alternate_contracts.py::test_nonterminal_refusal_requires_effect_declaration_and_scoped_revision[agent.py-True]
+FAILED tests/test_multi_alternate_contracts.py::test_nonterminal_refusal_requires_effect_declaration_and_scoped_revision[alternate.py-True]
+FAILED tests/test_multi_r2_remediation.py::test_neutral_or_proved_consent_finishes_without_withdrawal[agent.py-Yes, that's exactly what I need.]
+FAILED tests/test_multi_r2_remediation.py::test_neutral_or_proved_consent_finishes_without_withdrawal[agent.py-Yes, go ahead. I have to say it looks great.]
+FAILED tests/test_multi_r2_remediation.py::test_neutral_or_proved_consent_finishes_without_withdrawal[agent.py-Yes please, if it's still in stock.]
+FAILED tests/test_multi_r2_remediation.py::test_neutral_or_proved_consent_finishes_without_withdrawal[agent.py-Yes, as long as it's under 40 credits.]
+FAILED tests/test_multi_r2_remediation.py::test_neutral_or_proved_consent_finishes_without_withdrawal[alternate.py-Yes, that's exactly what I need.]
+FAILED tests/test_multi_r2_remediation.py::test_neutral_or_proved_consent_finishes_without_withdrawal[alternate.py-Yes, go ahead. I have to say it looks great.]
+FAILED tests/test_multi_r2_remediation.py::test_neutral_or_proved_consent_finishes_without_withdrawal[alternate.py-Yes please, if it's still in stock.]
+FAILED tests/test_multi_r2_remediation.py::test_neutral_or_proved_consent_finishes_without_withdrawal[alternate.py-Yes, as long as it's under 40 credits.]
+FAILED tests/test_multi_r2_remediation.py::test_restated_existing_property_preserves_message_reserve[agent.py-natural]
+FAILED tests/test_multi_r2_remediation.py::test_restated_existing_property_preserves_message_reserve[alternate.py-natural]
+FAILED tests/test_multi_round4_remediation.py::test_counterquestion_gets_factual_answer_then_fresh_approval
+FAILED tests/test_multi_round4_remediation.py::test_fresh_typed_observed_predicate_is_installed_then_reapproved
+FAILED tests/test_multi_semantic_update.py::test_nested_shopper_update_is_atomic_scoped_and_invalidates_old_consent[replace]
+FAILED tests/test_multi_semantic_update.py::test_nested_shopper_update_is_atomic_scoped_and_invalidates_old_consent[withdraw]
+FAILED tests/test_multi_semantic_update.py::test_ambiguous_budget_confirmation_names_target_old_and_new_then_requires_consent
+FAILED tests/test_multi_semantic_update.py::test_scoped_conjunct_update_removes_the_leaf_and_keeps_other_hard_conditions[withdraw]
+FAILED tests/test_multi_semantic_update.py::test_new_typed_predicate_and_budget_commit_together_then_reapprove
+FAILED tests/test_multi_semantic_update.py::test_fresh_objective_or_procedure_update_is_bound_before_new_consent[objective]
+FAILED tests/test_multi_semantic_update.py::test_fresh_objective_or_procedure_update_is_bound_before_new_consent[procedure]
+FAILED tests/test_multi_six_remediation.py::test_natural_reminder_scope_answer_still_requires_fresh_purchase_consent[agent.py]
+FAILED tests/test_multi_six_remediation.py::test_natural_reminder_scope_answer_still_requires_fresh_purchase_consent[alternate.py]
+FAILED tests/test_multi_six_remediation.py::test_revised_budget_and_target_reselect_with_strict_bound_and_fresh_consent[agent.py-40-Yes.]
+FAILED tests/test_multi_six_remediation.py::test_revised_budget_and_target_reselect_with_strict_bound_and_fresh_consent[alternate.py-40-Yes.]
+FAILED tests/test_multi_six_remediation.py::test_scoped_natural_withdrawal_and_softening_preserve_other_hard_conditions[agent.py-Red doesn't matter anymore.-withdraw-None]
+FAILED tests/test_multi_six_remediation.py::test_scoped_natural_withdrawal_and_softening_preserve_other_hard_conditions[alternate.py-Red doesn't matter anymore.-withdraw-None]
+FAILED tests/test_multi_six_remediation.py::test_revealed_need_keeps_source_stock_semantics_and_refreshes_changes[agent.py-In stock-False]
+FAILED tests/test_multi_six_remediation.py::test_revealed_need_keeps_source_stock_semantics_and_refreshes_changes[agent.py-True-False]
+FAILED tests/test_multi_six_remediation.py::test_pareto_item_choice_requires_known_vectors_and_complete_scope[alternate.py-False-True]
+FAILED tests/test_multi_six_remediation.py::test_actual_affirmative_target_authorizes_reselection_then_fresh_consent[agent.py-Buy blue instead.-False]
+FAILED tests/test_multi_six_remediation.py::test_actual_affirmative_target_authorizes_reselection_then_fresh_consent[agent.py-Actually I want blue instead of red.-True]
+FAILED tests/test_multi_six_remediation.py::test_actual_affirmative_target_authorizes_reselection_then_fresh_consent[alternate.py-Buy blue instead.-False]
+FAILED tests/test_multi_six_remediation.py::test_actual_affirmative_target_authorizes_reselection_then_fresh_consent[alternate.py-Actually I want blue instead of red.-True]
+FAILED tests/test_multi_six_remediation.py::test_fresh_yes_to_exact_change_can_authorize_previously_ambiguous_revision[agent.py]
+FAILED tests/test_multi_six_remediation.py::test_fresh_yes_to_exact_change_can_authorize_previously_ambiguous_revision[alternate.py]
+FAILED tests/test_multi_six_remediation.py::test_fully_represented_conditional_budget_is_enforced_then_reapproved[agent.py]
+FAILED tests/test_multi_six_remediation.py::test_fully_represented_conditional_budget_is_enforced_then_reapproved[alternate.py]
+FAILED tests/test_multi_six_remediation.py::test_grounded_refusal_event_retains_residuals_before_alternative_order[agent.py-Make the budget 90 credits.-True-True]
+FAILED tests/test_multi_six_remediation.py::test_grounded_refusal_event_retains_residuals_before_alternative_order[alternate.py-Make the budget 90 credits.-True-True]
+FAILED tests/test_multi_v2_remediation.py::test_title_backed_new_need_can_be_bound_without_inventing_missing_attribute
+FAILED tests/test_multi_v2_remediation.py::test_counterquestion_with_one_remaining_message_combines_facts_and_fresh_consent
+FAILED tests/test_specialist_candidate_parity.py::test_changed_but_affordable_budget_requires_fresh_proposal_and_reapproval[multi_optimizer.agent.py]
+FAILED tests/test_specialist_candidate_parity.py::test_changed_but_affordable_budget_requires_fresh_proposal_and_reapproval[multi_optimizer.alternate.py]
+FAILED tests/test_specialist_candidate_parity.py::test_nested_variant_identity_uses_its_own_stock_price_and_quantity[multi_optimizer.agent.py]
+FAILED tests/test_specialist_candidate_parity.py::test_revised_request_refreshes_quote_and_blocks_new_over_budget_total[multi_optimizer.agent.py]
+FAILED tests/test_specialist_candidate_parity.py::test_revised_request_refreshes_quote_and_blocks_new_over_budget_total[multi_optimizer.alternate.py]
+FAILED tests/test_specialist_candidate_parity.py::test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval[multi_optimizer.agent.py]
+FAILED tests/test_specialist_candidate_parity.py::test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval[multi_optimizer.alternate.py]
+FAILED tests/test_independent_family_contracts.py::test_changed_but_affordable_budget_requires_fresh_proposal_and_reapproval[multi_optimizer]
+FAILED tests/test_independent_family_contracts.py::test_nested_variant_identity_uses_its_own_stock_price_and_quantity[multi_optimizer]
+FAILED tests/test_independent_family_contracts.py::test_revised_request_refreshes_quote_and_blocks_new_over_budget_total[multi_optimizer]
+FAILED tests/test_independent_family_contracts.py::test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval[multi_optimizer]
+53 failed, 962 passed, 305 deselected, 328 warnings in 70.27s (0:01:10)

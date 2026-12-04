@@ -1,0 +1,214 @@
+{
+  "source_frozen": {
+    "agent.py": {
+      "sha256": "4a2ac368be02db77f414ea1821c5f9679256a115da82465b429bad38f58caeab",
+      "bytes": 255464,
+      "preflight": {
+        "bytes": 255464,
+        "sha256": "4a2ac368be02db77f414ea1821c5f9679256a115da82465b429bad38f58caeab",
+        "safety_limit_bytes": 900000,
+        "headroom_bytes": 644536,
+        "utf8": true,
+        "syntax": true,
+        "single_entry_point": true,
+        "local_static_checks": true,
+        "server_acceptance_guaranteed": false
+      },
+      "model": {
+        "provider": "openrouter",
+        "roles": {
+          "LIGHT": "anthropic/claude-haiku-5.5",
+          "SPECIALIST": "anthropic/claude-sonnet-5",
+          "FALLBACK": "openai/gpt-6-luna"
+        },
+        "reasoning_controls": {
+          "anthropic/claude-haiku-5.5": {
+            "enabled": false
+          },
+          "anthropic/claude-sonnet-5": {
+            "enabled": false
+          },
+          "openai/gpt-6-luna": {
+            "effort": "none"
+          }
+        },
+        "model_override": "approved_roles_only"
+      }
+    },
+    "alternate.py": {
+      "sha256": "ff804f77ae8ec8817cada4fd42e27fc19afe387477e75dc01d8225432f0c3e03",
+      "bytes": 176396,
+      "preflight": {
+        "bytes": 176396,
+        "sha256": "ff804f77ae8ec8817cada4fd42e27fc19afe387477e75dc01d8225432f0c3e03",
+        "safety_limit_bytes": 900000,
+        "headroom_bytes": 723604,
+        "utf8": true,
+        "syntax": true,
+        "single_entry_point": true,
+        "local_static_checks": true,
+        "server_acceptance_guaranteed": false
+      },
+      "model": {
+        "provider": "openrouter",
+        "roles": {
+          "LIGHT": "anthropic/claude-haiku-5.5",
+          "SPECIALIST": "anthropic/claude-sonnet-5",
+          "FALLBACK": "openai/gpt-6-luna"
+        },
+        "reasoning_controls": {
+          "anthropic/claude-haiku-5.5": {
+            "enabled": false
+          },
+          "anthropic/claude-sonnet-5": {
+            "enabled": false
+          },
+          "openai/gpt-6-luna": {
+            "effort": "none"
+          }
+        },
+        "model_override": "approved_roles_only"
+      }
+    }
+  },
+  "final_source_gate": {
+    "tests": 1315,
+    "failures": 0,
+    "errors": 0,
+    "new_single": 360,
+    "recorded_tf6": 6,
+    "artifact_mode": "0"
+  },
+  "files": [
+    {
+      "path": "clock.out",
+      "bytes": 1210,
+      "sha256": "a54c4c4ccc2851d93cefe0420b6396f1f663ae27dbf7215e70ba14a215622f74"
+    },
+    {
+      "path": "clock.xml",
+      "bytes": 3470,
+      "sha256": "29316dc3cfc4a322ec2796052b520e4550f386c28d9162e9c0d19b0e1291f65d"
+    },
+    {
+      "path": "commands.md",
+      "bytes": 5866,
+      "sha256": "04d3b5fe2d8222551d44c2136f7799d3942ee1bf3efe0b17ccf37c53b8e667c1"
+    },
+    {
+      "path": "family-final.out",
+      "bytes": 1568,
+      "sha256": "1248d7565677af3692b53b56c7753e0ff40195cc7e8cfdcbae400293bea3a535"
+    },
+    {
+      "path": "family-final.xml",
+      "bytes": 414609,
+      "sha256": "0ab4ad41e58c58f5662fb8d006e2e44007bfdf2d9b6e17e265a604fe40ef3bbe"
+    },
+    {
+      "path": "family-first-complete.out",
+      "bytes": 142663,
+      "sha256": "b88944809f2c97acd68a9121158f3eb0c41b35efb6d6f56338de917e48a0225f"
+    },
+    {
+      "path": "family-first-complete.xml",
+      "bytes": 429722,
+      "sha256": "94500acfb71f2a9beb13816d788eccd54c2c5914c3ae2c89240b55efe0766ca8"
+    },
+    {
+      "path": "family-first-failure.out",
+      "bytes": 1151,
+      "sha256": "752ec703f98f354428b33c973c305b3b854cf50117be4908ee26f9ffe9db8cac"
+    },
+    {
+      "path": "family-intermediate.out",
+      "bytes": 2294,
+      "sha256": "46bc64a5df2bc088164db3cab60c271458854cf7c792197078a670a9f5c6ed5b"
+    },
+    {
+      "path": "family-regressions-after.out",
+      "bytes": 717,
+      "sha256": "59abe3215a4b3bc2034fbfe7a882956a15f6a1faedc58a748611ef9a83fbc439"
+    },
+    {
+      "path": "family-regressions-second.out",
+      "bytes": 278,
+      "sha256": "7a9ca0003ff221a0f533a78da7c9faa46a8fd72e6d6707a11caf05b605e20b2f"
+    },
+    {
+      "path": "focused-final.out",
+      "bytes": 516,
+      "sha256": "b9fb7828f4b891ddb78047efb3d0db2456714676c1801a0db4c066719e0a64ab"
+    },
+    {
+      "path": "focused-final.xml",
+      "bytes": 83053,
+      "sha256": "b2b4d934c44f1e3f166d4c0e64f9545dd8b0893de705e3bcf46a0ddec0c2d87b"
+    },
+    {
+      "path": "focused-pre-final.out",
+      "bytes": 2471,
+      "sha256": "b3b99ff5fdf6918069c83801d30e6545e6847c179136cdaca986971ccf6da5e6"
+    },
+    {
+      "path": "money-cache-intermediate.out",
+      "bytes": 1706,
+      "sha256": "c7aaea53bcc478c61f713122fc93ec693e7ae667005b0d424c5eef5c916486f9"
+    },
+    {
+      "path": "new-controls-after-first-edit.out",
+      "bytes": 11480,
+      "sha256": "c6c43d2ded1743c9573ea30bf0a8cfece885682a3cd55e90e1b375c813c48b5c"
+    },
+    {
+      "path": "new-controls-before.out",
+      "bytes": 41775,
+      "sha256": "87505b054698ba5b0c71c0c6b9d80d822d9f2d636f06ff160227bbb460373eff"
+    },
+    {
+      "path": "new-controls-first-288-pass.out",
+      "bytes": 341,
+      "sha256": "5cd13caa197bfa2a712340f6b437bf0d4df3e82a824f5a387e6649e1568d1152"
+    },
+    {
+      "path": "ownership-before.out",
+      "bytes": 6941,
+      "sha256": "87b8e80a679fe1aee7fec617005fd51ca5785294855fe8578c66d5fcbda4ec4c"
+    },
+    {
+      "path": "preflight-final.json",
+      "bytes": 2017,
+      "sha256": "2e75ee363ca0f53b8a5ffdf8ad26041386f728c0ec15e013db009e46030e7c3a"
+    },
+    {
+      "path": "preflight-intermediate.json",
+      "bytes": 2017,
+      "sha256": "b35971c3a477b602bc33b7cd326a6947d966374d71a755bb9b22a62e8add51c5"
+    },
+    {
+      "path": "set-ownership.out",
+      "bytes": 114,
+      "sha256": "8047ef9437700ef36b6a2a92b6aefb424239f45450b7e6069c07034a4122943a"
+    },
+    {
+      "path": "tf6-first-pass.out",
+      "bytes": 113,
+      "sha256": "45e4b97467c3e040a229e545b4890fe2ebd9352fdde744d8586e62ef34f0094e"
+    },
+    {
+      "path": "tf6-intermediate.out",
+      "bytes": 7761,
+      "sha256": "d18fdf2fcadb9b3ac849efbd71e39be88b5da9d484eabbf36a1f7fe1b047acf1"
+    },
+    {
+      "path": "tf6-provenance-after.out",
+      "bytes": 7540,
+      "sha256": "28d3fc8393d9e23b27f79515ec671124d445887826c24f0f8945484442b4665d"
+    },
+    {
+      "path": "tf6-standalone-path-error.out",
+      "bytes": 4441,
+      "sha256": "6e858fd1842c7ad82ce56b47326954f11764ae6ab574514c649a8b9f8379035e"
+    }
+  ]
+}

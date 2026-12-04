@@ -22,7 +22,7 @@ from decimal import Decimal, InvalidOperation
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = "single_precision"
-IMPLEMENTATION_ID = "single_precision.obligation_graph.v3"
+IMPLEMENTATION_ID = "single_precision.obligation_graph.v4"
 ABSENT = object()
 
 
@@ -266,7 +266,7 @@ class Demand:
     proved: bool = False
 
 BOUNDARY["single.reply"] += " Presentation-only changes may attach value_evidence:{kind:presentation,quote:exact_value_phrase,value:observed_literal} with the exact field. Number-word evidence must preserve the complete value and match a live observation; it cannot assert a synonym, unit conversion or different version."
-BOUNDARY["single.reply"] += " Return source_clauses:[{quote,kind:answer|neutral|condition|change|no_preference,targets:[ids]}] for minimal clauses of the whole actual reply. Ground every disposition to the exact source. A quoted whole answer does not prove unrelated duties represented by one committed value. Politeness and past explanations are neutral, but new required clauses remain conditions in any reply channel. For atomic_equality questions interpret whether actual counts as expected, without applying NOT/exclusions; a leading conversational no cannot overrule an opposite explicit explanation."
+BOUNDARY["single.reply"] += " Return source_clauses:[{quote,kind:answer|neutral|condition|change|no_preference,targets:[ids]}] for minimal clauses of the whole actual reply. Ground every disposition to the exact source, optionally span:[start,end] for its occurrence. Partition source meaning into answer/action, neutral context, actual update and unresolved duty nodes; consume condition subspans even across a local token boundary. Wrapping or another new requested action is not consent to an order. For presentation spelling include value_evidence:{kind:presentation,quote,value} on a change only when the quoted actual reply and an observed exact field jointly witness it; never create a general alias. A quoted whole answer does not prove unrelated duties represented by one committed value. Politeness and past explanations are neutral, but new required clauses remain conditions in any reply channel. For atomic_equality questions interpret whether actual counts as expected, without applying NOT/exclusions; a leading conversational no cannot overrule an opposite explicit explanation."
 
 
 class DemandGraph:
@@ -315,6 +315,7 @@ class PrecisionProofs:
         self.completed_queries = set()
         self.events, self.read_errors, self.pending = set(), set(), {}
         self.answers, self.duties, self.refusals = {}, {}, set()
+        self.refused_baskets = set()
         self.quotes, self.references, self.retired = {}, Counter(), {}
         self.cart, self.cart_known, self.cart_dirty = (), False, False
         self.unit_insertions = set()
@@ -328,6 +329,7 @@ class PrecisionProofs:
         self.last_selection = None
         self.search_repairs = 0
         self.semantic_jobs = set()
+        self.meaning_memo = set()
         self.read_attempts = Counter()
         self.followups = Counter()
         self.failed_queries = Counter()
@@ -492,9 +494,9 @@ class PrecisionProofs:
                 raise ValueError("uncovered_request")
         self.contract, self.items, self.roles = copy.deepcopy(raw), selected, roles
         ceiling, currency = decimal(rules.get("budget")), str(rules.get("money_unit", ""))
-        initial_bounds = re.finditer(r"\b(?:under|below|less than)\s+(\d+(?:\.\d+)?)\s+"+re.escape(currency)+r"(?!\w)", self.query, re.I) if currency else []
-        if ceiling is not None and any(decimal(m.group(1)) == ceiling for m in initial_bounds):
-            self.contract["rules"]["budget_strict"] = True
+        operators = [row[1] for row in self.monetary_comparisons(self.query) if row[0] == ceiling]
+        if operators:
+            self.contract["rules"]["budget_strict"] = any(operators)
         self.opening_claims = {str(c["id"]): copy.deepcopy(c) for c in raw.get("opening_claims", []) if isinstance(c, dict) and c.get("id") and str(c.get("item")) in selected and isinstance(c.get("condition"), dict) and c.get("quote") and c["quote"] in str(lookup(self.opening, c.get("path"), ""))}
         self.numeric_evidence(self.opening, raw)
         self.emit("compiled_request", items=len(selected), conditions=len(known), content_hash=digest(raw))
@@ -753,6 +755,11 @@ class PrecisionProofs:
                 self.invalidate({str(event["id"])} if event.get("id") else None)
                 self.coverage.clear()
                 self.pages.clear()
+                # The event invalidated the inventory proof. Permit its
+                # original schema-valid enumeration to be obtained again;
+                # an old completed-query marker is not a fresh frontier.
+                self.queries.clear()
+                self.completed_queries.clear()
         self.catalog_proof(descriptor, observation, extracted.get("coverage"))
         self.payable_proof(descriptor, observation, extracted.get("cost"))
         if descriptor["role"] in {"cart_view", "cart_add", "cart_remove"}:
@@ -766,6 +773,10 @@ class PrecisionProofs:
         self.describe_profile()
 
     def interpret(self, offer):
+        context = digest((offer["facts"], offer["raw"], self.request_stamp(), repr((self.conversions, self.formats))))
+        if context in self.meaning_memo:
+            self.emit("semantic_reused", source=self.step, item=offer["id"], sku=offer["sku"])
+            return
         result = self.extract("single.relation", {"listing": {"id": offer["id"], "sku": offer["sku"], "raw": offer["raw"], "attributes": offer["fields"]}, "items": list(self.items.values()), "source": offer["source"]})
         if not isinstance(result, dict) or not isinstance(result.get("relations", []), list):
             return
@@ -791,6 +802,15 @@ class PrecisionProofs:
                 evidence = binding.get("evidence", []) if isinstance(binding, dict) else []
                 if predicate and field in offer["fields"] and field != predicate["field"] and evidence and all(e.get("quote") and str(e["quote"]) in str(lookup(offer["raw"], e.get("path"), "")) for e in evidence):
                     self.bindings[(item, predicate["id"])] = {"field": field, "source": offer["source"], "facts": offer["facts"]}
+        complete = True
+        for requested in self.items.values():
+            complete &= self.membership(requested, offer) is not None
+            for predicate in requested.get("constraints", []):
+                complete &= not predicate.get("reference") and self.predicate(requested, predicate, offer) is not None
+        if complete:
+            if len(self.meaning_memo) >= 256:
+                self.meaning_memo.clear()
+            self.meaning_memo.add(context)
 
     def describe_profile(self):
         current = [r for r in self.offers.values() if r["live"]]
@@ -805,10 +825,25 @@ class PrecisionProofs:
             return
         quote = proof.get("guarantee_quote", "")
         description = self.schemas[descriptor["name"]].get("description", "")
-        if not quote or quote not in description or not re.search(r"(?:enumerat\w*|list\w*|return\w*)\s+(?:all|every)\s+(?:(?:matching|requested|relevant)\s+)?(?:products?|items?|entries)|complete\s+catalog", quote, re.I) or re.search(r"\b(?:top.k|BM25|not exhaustive|not complete|only|truncat)\b", quote, re.I):
-            return
+        declared = bool(quote and quote in description and re.search(r"(?:enumerat\w*|list\w*|return\w*)\s+(?:all|every)\s+(?:(?:matching|requested|relevant)\s+)?(?:products?|items?|entries)|complete\s+catalog", quote, re.I) and not re.search(r"\b(?:top.k|BM25|not exhaustive|not complete|only|truncat)\b", quote, re.I))
         item = str(proof.get("item", ""))
-        total, more, rows = lookup(observation, proof.get("total_path")), lookup(observation, proof.get("has_more_path")), lookup(observation, proof.get("ids_path"))
+        total, more, rows = lookup(observation, proof.get("total_path")), lookup(observation, proof.get("has_more_path", ["has_more"])), lookup(observation, proof.get("ids_path"))
+        statement = lookup(observation, proof.get("complete_path")) if isinstance(proof.get("complete_path"), list) else ABSENT
+        returned = lookup(observation, proof.get("returned_path")) if isinstance(proof.get("returned_path"), list) else ABSENT
+        if statement is False:
+            return
+        if statement is True and isinstance(rows, list):
+            unique = set()
+            valid = type(total) is int and type(returned) is int and returned == total == len(rows) and more is not True
+            for record in rows:
+                identity = lookup(record, proof.get("id_path", ["id"]))
+                if type(identity) not in (int, str) or str(identity) in unique:
+                    valid = False
+                unique.add(str(identity))
+            if valid and not re.search(r"\bnot\s+(?:exhaustive|complete)\b", description, re.I):
+                declared, more = True, False
+        if not declared:
+            return
         if item not in self.items or type(total) is not int or total < 0 or type(more) is not bool or not isinstance(rows, list):
             return
         ids = {str(lookup(row, proof.get("id_path", ["id"]))) for row in rows if lookup(row, proof.get("id_path", ["id"])) is not ABSENT}
@@ -913,7 +948,7 @@ class PrecisionProofs:
             self.cart_seen_step = self.step
 
     def field(self, row, name):
-        technical = {"@id": row["id"], "@sku": row["sku"], "@price": row["price"], "@stock": row["stock"], "@seller": row["seller"]}
+        technical = {"@id": row["id"], "@sku": row["sku"], "@title": row["title"], "@price": row["price"], "@stock": row["stock"], "@seller": row["seller"]}
         if name not in technical and name in row["fields"] and name in row["property_record"] and wire(row["fields"][name]) != wire(row["property_record"][name]):
             return ABSENT, ""
         value = technical.get(name, row["fields"].get(name, row["property_record"].get(name, ABSENT)))
@@ -1122,8 +1157,11 @@ class PrecisionProofs:
             return 0
         predicates = {p["id"]: p for p in item.get("constraints", [])}
         for index, group in enumerate(rule["tiers"]):
-            if all(self.predicate(item, predicates[p], row) is True for p in group["conditions"] if p in predicates):
+            states = [self.predicate(item, predicates[p], row) for p in group["conditions"] if p in predicates]
+            if all(state is True for state in states):
                 return index
+            if not any(state is False for state in states):
+                return None
         return None
 
     def covered(self, item):
@@ -1201,7 +1239,8 @@ class PrecisionProofs:
                 continue
             for rows in itertools.product(*pools):
                 lines = [(self.items[i], row) for i, row in zip(active, rows)]
-                if self.joint(lines) is not True or self.payable_context(self.selected_scope(lines)) in self.payable_rejections:
+                context = self.payable_context(self.selected_scope(lines))
+                if self.joint(lines) is not True or context in self.payable_rejections or context in self.refused_baskets:
                     continue
                 amount = self.cost(lines, quote_required)
                 budget = decimal(self.contract.get("rules", {}).get("budget"))
@@ -1350,6 +1389,10 @@ class PrecisionProofs:
                     unit = change.get("unit", self.contract.get("rules", {}).get("money_unit", ""))
                     if value is None or value < 0 or str(unit).lower() != self.contract.get("rules", {}).get("money_unit", "").lower():
                         raise ValueError("budget_change")
+                    previous = decimal(self.contract["rules"].get("budget"))
+                    source_operators = [strict for amount,strict,_ in self.monetary_comparisons(quote) if amount == value]
+                    if source_operators and (previous != value or any(source_operators)):
+                        self.contract["rules"]["budget_strict"] = any(source_operators)
                     self.contract["rules"]["budget"] = change["value"]
                     continue
                 if isinstance(target, str) and target.startswith("quantity:") and action == "replace":
@@ -1383,7 +1426,7 @@ class PrecisionProofs:
                     item.setdefault("constraints", []).append({"id": "answer:"+identifier+":"+field, "item": identifier, "field": field, "op": change.get("op", "eq"), "value": copy.deepcopy(change["value"]), "unit": change.get("unit", ""), "hard": change.get("hard", True), "exact": change.get("exact", False), "quote": quote, **({"reference": copy.deepcopy(change["reference"])} if change.get("reference") else {})})
                     continue
                 matches = [(i, p) for i in self.items.values() for p in i.get("constraints", []) if p["id"] == target]
-                if not matches and target in self.retired and action == "replace" and (confirmed or re.search(r"\b(?:restore|again|reinstate|require)\b", quote, re.I)):
+                if not matches and target in self.retired and action == "replace" and (confirmed or re.search(r"\b(?:restore|again|reinstate|require|need|after all)\b", quote, re.I) and not re.search(r"\b(?:not|never|don't|do not|unless|if|maybe)\b", quote, re.I)):
                     retired = copy.deepcopy(self.retired[target])
                     self.items[retired["item"]].setdefault("constraints", []).append(retired)
                     matches = [(self.items[retired["item"]], retired)]
@@ -1440,8 +1483,114 @@ class PrecisionProofs:
     def text_identity(self, value):
         return re.sub(r"\s+|(?<=[a-z])[-_](?=[a-z])", "", str(value).casefold())
 
+    def monetary_comparisons(self, statement):
+        currency = str(self.contract.get("rules", {}).get("money_unit", ""))
+        if not currency:
+            return []
+        output = []
+        for operand in re.finditer(r"(?<![\w.+-])([0-9]+(?:\.[0-9]+)?)\s+"+re.escape(currency)+r"(?![\w])", statement, re.I):
+            before = re.split(r"[;!?\n]|\.(?!\d)", statement[:operand.start()])[-1]
+            words = re.findall(r"[a-z]+", before.casefold())[-6:]
+            after = re.findall(r"[a-z]+", statement[operand.end():].casefold())[:2]
+            inclusive = (words[-3:] in [["at","or","below"],["at","or","under"],["no","more","than"]] or words[-2:] in [["at","most"],["up","to"]] or words[-1:] == ["within"] or after in [["or","less"],["or","under"],["or","below"]])
+            strict = words[-1:] in [["under"],["below"]] or words[-2:] == ["less","than"]
+            if not (inclusive or strict):
+                continue
+            if any(w in {"not","never","don't"} for w in words[-4:]):
+                continue
+            prefix_tokens = list(re.finditer(r"[a-z]+", statement[:operand.start()], re.I))
+            width = 3 if words[-3:] in [["at","or","below"],["at","or","under"],["no","more","than"]] else 2 if words[-2:] in [["at","most"],["up","to"],["less","than"]] else 1
+            beginning = prefix_tokens[-width].start() if prefix_tokens else operand.start()
+            ending = operand.end()
+            if after in [["or","less"],["or","under"],["or","below"]]:
+                following = list(re.finditer(r"[a-z]+", statement[ending:], re.I))
+                ending += following[1].end()
+                if not (inclusive and words[-1:] in [["within"],["under"],["below"]] or words[-2:] in [["at","most"],["up","to"],["less","than"]] or words[-3:] in [["at","or","below"],["at","or","under"],["no","more","than"]]):
+                    beginning = operand.start()
+            output.append((decimal(operand.group(1)), bool(strict and not inclusive), (beginning,ending)))
+        return output
+
+    def source_ranges(self, text):
+        # Source positions survive tokenization. A discourse dash is delimited
+        # by whitespace; ID separators, signed operands and ranges stay literal.
+        cuts = []
+        for i, character in enumerate(text):
+            decimal_point = character == "." and i+1 < len(text) and text[i+1].isdigit()
+            digit_comma = character == "," and i and i+1 < len(text) and text[i-1].isdigit() and text[i+1].isdigit()
+            discourse = character in "-–—+" and i and i+1 < len(text) and text[i-1].isspace() and text[i+1].isspace()
+            if character in "!?;" or character == "." and not decimal_point or character == "," and not digit_comma or discourse:
+                cuts.append((i, i+1))
+        for join in re.finditer(r"\b(?:however|and|but)\b", text, re.I):
+            cuts.append(join.span())
+        for introducer in ["as long as", "on condition that", "only when", "provided", "unless", "only if", "if"]:
+            for marker in re.finditer(r"(?<!\w)"+re.escape(introducer)+r"(?!\w)", text, re.I):
+                if not any(a <= marker.start() < b for a,b in cuts):
+                    cuts.append((marker.start(), marker.start()))
+        ranges, start = [], 0
+        for a,b in sorted(cuts)+[(len(text),len(text))]:
+            if a < start:
+                continue
+            left, right = start, a
+            while left < right and (text[left].isspace() or text[left] in ",:;.!?"): left += 1
+            while right > left and (text[right-1].isspace() or text[right-1] in ",:;.!?"): right -= 1
+            if right > left:
+                ranges.append((left,right,text[left:right]))
+            start = b
+        return ranges
+
     def source_parts(self, text):
-        return [p.strip(" ,:;.!? ") for p in re.split(r"[!?;]|\.(?!\d)|,(?!\d)|\b(?:however|but|and)\b|(?=\b(?:as long as|on condition that|only when|provided(?: that)?|unless|(?:only )?if)\b)", text, flags=re.I) if p.strip(" ,:;.!? ")]
+        return [content for begin,end,content in self.source_ranges(text)]
+
+    def concern_ranges(self, text, concerns):
+        ranges, malformed = [], False
+        for concern in concerns:
+            quote = concern.get("quote") if isinstance(concern, dict) else None
+            if not isinstance(quote, str) or not quote or quote not in text:
+                malformed = True
+                continue
+            span = concern.get("span")
+            if span is not None:
+                valid = isinstance(span, list) and len(span) == 2 and all(type(n) is int for n in span)
+                valid = valid and 0 <= span[0] < span[1] <= len(text) and text[span[0]:span[1]] == quote
+                if valid: ranges.append(tuple(span))
+                else: malformed = True
+            else:
+                position = text.find(quote)
+                while position >= 0:
+                    ranges.append((position,position+len(quote)))
+                    position = text.find(quote,position+1)
+        return ranges, malformed
+
+    def directive_form(self, content):
+        tokens = re.findall(r"[a-z]+", content.lower())
+        duties = {"must","shall","should","required","requires","necessary","essential","mandatory","unless","provided","except","without","nothing","instead","assuming"}
+        if duties.intersection(tokens):
+            return True
+        if re.search(r"\b(?:needs?|ought|has|have)\s+to\b|\b(?:make\s+sure|ensure)\b|\bprefer(?:s|red)?\b", content, re.I):
+            return True
+        start = tokens[:]
+        while start and start[0] in {"please","just"}: start.pop(0)
+        if start and start[0] in {"have","make","keep","choose","ensure","get"}:
+            return True
+        if start and any(t in {"it","them"} for t in start[1:3]) and start[0] not in {"is","it's","that","this"}:
+            return True
+        return bool(re.search(r"\b(?:I|we|recipient)\s+(?:(?:still|do)\s+)?(?:need|want)\s+(?!(?:that|this|it)\b)|\b(?:delivery|arrival|recipient)\b.{0,50}\b(?:need|before|by|confirm)\b|\b(?:only if|as long as|on condition that|only when)\b|^\s*(?:do not|don't)\b", content, re.I))
+
+    def proposed_action_owner(self, content, question):
+        if not question or self.action("buy") is None:
+            return False
+        tokens = re.findall(r"[a-z]+", content.lower())
+        edges = {"please", "just", "perfect", "alright", "sure", "thing"}
+        start = 0
+        while start < len(tokens) and tokens[start] in edges:
+            start += 1
+        action = tokens[start:]
+        if len(action) == 2 and action[0] in {"buy", "purchase", "order", "place"} and action[1] == "it":
+            return True
+        if action[:1] == ["go"]:
+            tail = action[1:]
+            return tail == ["for", "it"] or tail == ["ahead"] or tail == ["ahead", "buy", "it"]
+        return False
 
     def guaranteed_predicates(self, item):
         references = set()
@@ -1449,7 +1598,7 @@ class PrecisionProofs:
             operator, child = next(iter(node.items()))
             if operator == "atom":
                 references.add(child)
-                return set() if negated else {child}
+                return {(child, not negated)}
             if operator == "not":
                 return prove(child, not negated)
             branches = [prove(part, negated) for part in child]
@@ -1462,7 +1611,57 @@ class PrecisionProofs:
                 return result
             return set().union(*branches)
         verified = prove(item["requirement"], False) if item.get("requirement") else set()
-        return [p for p in item.get("constraints", []) if p.get("hard", True) and (p["id"] not in references or p["id"] in verified)]
+        entailed = []
+        for predicate in item.get("constraints", []):
+            if predicate.get("hard", True) is False:
+                continue
+            polarities = [True] if predicate["id"] not in references else [positive for key,positive in verified if key == predicate["id"]]
+            for positive in polarities:
+                operator = predicate.get("op", "eq")
+                if not positive:
+                    operator = {"eq":"ne", "ne":"eq"}.get(operator)
+                if operator in {"eq","ne"}:
+                    entailed.append({**predicate,"op":operator})
+        return entailed
+
+    def scalar_proposition(self, phrase, proposal, locations):
+        literals = proposal.get("value")
+        literals = literals if isinstance(literals, list) else [literals]
+        current = phrase
+        owned = 0
+        every_value = True
+        for value in literals:
+            if value is None:
+                continue
+            source_value = self.presentation_quote(proposal,value) or str(value)
+            prior = next((p for i in self.items.values() for p in i.get("constraints", []) if p["id"] == proposal.get("target")), {})
+            exact = proposal.get("exact",prior.get("exact",False)) is True or proposal.get("field",prior.get("field")) in {"@id","@sku"}
+            literal_pattern = re.escape(source_value) if exact else r"[\s_-]*".join(re.escape(part) for part in re.split(r"\s+|(?<=[A-Za-z])[-_](?=[A-Za-z])",source_value))
+            chunks = re.split(r"(?<!\w)"+literal_pattern+r"(?!\w)",current,flags=re.I)
+            owned += len(chunks)-1
+            every_value &= len(chunks)>1
+            current = " ".join(chunks)
+        if not owned:
+            return False
+        if proposal.get("op") == "one_of" and len(literals)>1 and not every_value:
+            return False
+        names = {str(f).replace("_"," ") for _,f in locations if f}
+        names.update(str(f) for _,f in locations if f)
+        names.add(str(proposal.get("unit", "")))
+        for name in names-{''}:
+            current = re.sub(r"(?<!\w)"+re.escape(name)+r"(?!\w)"," ",current,flags=re.I)
+        subject = {"i","we","my","our","it","they","this","that","the","a","an"}
+        predicate = {"is","are","be","to","has","have","must","should","do","need","needs","want","require","prefer","make","sure","keep","in","would"}
+        modifiers = {"not","only","if","as","long","still","please","actually","wait","now","again","after","all","instead","at","least","most","more","less","than","greater","fewer","no","or"}
+        current = re.sub(r"\b(I|we)'d\b",r"\1 would",current,flags=re.I)
+        tokens = re.findall(r"[a-z]+|\d+|[^\w\s,:]",current.lower())
+        unmapped = [token for token in tokens if token not in subject|predicate|modifiers]
+        if not unmapped:
+            return True
+        if len(unmapped) != 1:
+            return False
+        words_before = re.split(literal_pattern,phrase,maxsplit=1,flags=re.I)[0]
+        return bool(re.search(r"\b(?:it|they)\s+"+re.escape(unmapped[0])+r"\s*$",words_before,re.I))
 
     def omitted_conditions(self, text, changes, consent=False, reading=None, question=None):
         """Graph source obligations are discharged by retained predicates only.
@@ -1498,13 +1697,21 @@ class PrecisionProofs:
                     if target.startswith("new:") and len(target.split(":", 2)) == 3:
                         locations.append(tuple(target.split(":", 2)[1:]))
                     local = owner is None or any(i == owner and (not property_name or f == property_name) for i, f in locations)
-                    supported = local and any(v is not None and (self.text_identity(v) in self.text_identity(phrase) or bool(self.presentation_quote(entry, v) and self.presentation_quote(entry, v) in phrase)) for v in values)
+                    supported = local and self.scalar_proposition(phrase, entry, locations)
                 if supported:
                     witnesses.append(phrase)
-        unresolved = [text] if any(not isinstance(c.get("quote"), str) or not c["quote"] or c["quote"] not in text for c in semantic if c.get("kind") == "condition") else []
+        condition_ranges, invalid_range = self.concern_ranges(text, [c for c in semantic if c.get("kind") == "condition"])
+        unresolved = [text] if invalid_range else []
         rules = self.contract.get("rules", {})
-        for phrase in self.source_parts(text):
+        preceding = None
+        for start, finish, phrase in self.source_ranges(text):
+            coordinate = False
+            if preceding:
+                previous_finish, previous_directive = preceding
+                join = text[previous_finish:start]
+                coordinate = previous_directive and 'and' in re.findall(r"[a-z]+",join.lower()) and not any(mark in join for mark in '.!?;')
             core = re.sub(r"^(?:yes|no|sure|absolutely|okay|ok|certainly)[ ,:]*", "", phrase, flags=re.I).strip()
+            preceding = (finish,self.directive_form(core) or coordinate)
             owned_core = re.sub(r"^(?:as long as|on condition that|only when|provided(?: that)?|only if|if)\s+", "", core, flags=re.I)
             budget_reminder = re.fullmatch(r"keep it at (\d+(?:\.\d+)?)", core, re.I)
             if budget_reminder and decimal(budget_reminder.group(1)) == decimal(rules.get("budget")):
@@ -1526,15 +1733,22 @@ class PrecisionProofs:
                 value = predicate.get("value")
                 if property_name and predicate.get("field") != property_name:
                     continue
-                if predicate.get("hard", True) and predicate.get("op", "eq") == "eq" and isinstance(value, str):
-                    if core.casefold() == str(predicate.get("quote", "")).casefold() or re.fullmatch(r"(?:it (?:must|has to) be |(?:as long as|only if|if) (?:it is|it's) )?"+re.escape(value), core, re.I):
-                        same = True
+                denied = bool(re.search(r"\b(?:not|without|except|anything but)\b", core, re.I))
+                if denied != (predicate.get("op") == "ne"):
+                    continue
+                comparable = re.sub(r"\bnot\s+", "", core, flags=re.I) if denied else core
+                if isinstance(value, str) and (core.casefold() == str(predicate.get("quote", "")).casefold() or re.fullmatch(r"(?:it (?:must|has to) be |(?:as long as|only if|if) (?:it is|it's) )?"+re.escape(value), comparable, re.I)):
+                    same = True
             if same:
                 continue
-            money = re.fullmatch(r"(?:(?:only if|if|as long as|provided(?: that)?|only when)\s+)?(?:(?:it|the (?:price|total|cost))\s+(?:costs|is|stays)\s+)?(under|below|less than|at most|no more than|within)\s+(\d+(?:\.\d+)?)\s+(.+)", core, re.I)
-            if money and money.group(3).strip().casefold() == str(rules.get("money_unit", "")).casefold():
-                amount, old = decimal(money.group(2)), decimal(rules.get("budget"))
-                strict = money.group(1).lower() in {"under", "below", "less than"}
+            numeric_nodes = self.monetary_comparisons(core)
+            money = numeric_nodes[0] if len(numeric_nodes) == 1 else None
+            context_tokens = re.findall(r"[a-z]+",core[:money[2][0]].lower()) if money else []
+            # Only a complete budget assertion owns this obligation. Extra
+            # material after its number/unit remains a separate unknown duty.
+            if money and money[2][1] == len(core) and all(t in {"only","if","as","long","provided","that","when","it","the","price","total","cost","costs","is","stays"} for t in context_tokens):
+                amount, old = money[0], decimal(rules.get("budget"))
+                strict = money[1]
                 if amount is not None:
                     if old is None or amount < old or amount == old and strict and not rules.get("budget_strict"):
                         rules["budget"] = amount if old is None else min(old, amount)
@@ -1552,8 +1766,9 @@ class PrecisionProofs:
                     rules["budget_strict"] = True
                     self.revision += 1
                 continue
-            material = bool(re.search(r"\b(?:must|has to|have to|required|require[sd]?|unless|as long as|on condition that|only when|provided(?: that)?|except|(?:only )?if|nothing|without|prefer(?:s|red)?|instead)\b|\b(?:delivery|arrival|recipient)\b.{0,50}\b(?:need|before|by|confirm)\b|^\s*(?:have|make|keep|choose|ensure|get|do not|don't)\b|\b(?:I|we|recipient)\s+(?:still\s+)?(?:need|want)\s+(?!(?:that|this|it)\b)", core, re.I))
-            condition_disposition = any(isinstance(c, dict) and c.get("kind") == "condition" and c.get("quote") in {phrase, core} for c in semantic)
+            separate_statement = re.match(r"(?:I|we|it is|it's|that is|that's|thanks|thank you)\b",core,re.I)
+            material = (self.directive_form(core) or coordinate and not separate_statement) and not self.proposed_action_owner(core, question)
+            condition_disposition = any(a < finish and b > start for a,b in condition_ranges)
             if re.fullmatch(r"let me know if anything comes up", core, re.I) or core.casefold() == "if anything comes up" and re.search(r"let me know\s+if anything comes up", text, re.I):
                 continue
             if core.casefold() == "if possible" and any(c.get("hard") is False for c in changes):
@@ -2044,7 +2259,14 @@ class PrecisionProofs:
             args = self.arguments(descriptor, **values)
         except ValueError:
             return False
-        return self.call(descriptor, args, terminal_proof=self.selection_stamp(lines)) is not None
+        rejection_context = self.payable_context(scope)
+        known_refusals = len(self.refusals)
+        result = self.call(descriptor, args, terminal_proof=self.selection_stamp(lines))
+        # Only a declared no-order result creates an exploration exclusion.
+        # Unknown effects keep the separate uncertain-purchase stop in force.
+        if len(self.refusals) > known_refusals:
+            self.refused_baskets.add(rejection_context)
+        return result is not None
 
     def prove_no_fit(self):
         if self.pending or self.opening_claims or self.uncertain_purchase:

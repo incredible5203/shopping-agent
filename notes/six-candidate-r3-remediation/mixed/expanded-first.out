@@ -1,0 +1,24 @@
+........................................................................ [ 40%]
+........................................................................ [ 80%]
+........................FF........                                       [100%]
+=================================== FAILURES ===================================
+_ test_matched_suite_money_and_incompatible_unit_control[Yes, 2400 US cents is fine.-agent.py] _
+tests/test_mixed_r3_remediation.py:397: in test_matched_suite_money_and_incompatible_unit_control
+    assert bool(world.bought)==(reply=='Yes, 2400 US cents is fine.')
+E   AssertionError: assert False == ('Yes, 2400 US cents is fine.' == 'Yes, 2400 US cents is fine.'
+E    +  where False = bool([])
+E    +    where [] = <x0world.SuiteWorld object at 0x77e4cd74d7c0>.bought
+E     
+E       Yes, 2400 US cents is fine.)
+_ test_matched_suite_money_and_incompatible_unit_control[Yes, 2400 US cents is fine.-alternate.py] _
+tests/test_mixed_r3_remediation.py:397: in test_matched_suite_money_and_incompatible_unit_control
+    assert bool(world.bought)==(reply=='Yes, 2400 US cents is fine.')
+E   AssertionError: assert False == ('Yes, 2400 US cents is fine.' == 'Yes, 2400 US cents is fine.'
+E    +  where False = bool([])
+E    +    where [] = <x1world.SuiteWorld object at 0x77e4cd3980b0>.bought
+E     
+E       Yes, 2400 US cents is fine.)
+=========================== short test summary info ============================
+FAILED tests/test_mixed_r3_remediation.py::test_matched_suite_money_and_incompatible_unit_control[Yes, 2400 US cents is fine.-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_matched_suite_money_and_incompatible_unit_control[Yes, 2400 US cents is fine.-alternate.py]
+2 failed, 176 passed, 12 deselected in 20.74s

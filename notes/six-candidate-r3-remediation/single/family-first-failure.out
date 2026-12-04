@@ -1,0 +1,13 @@
+........................................................................ [ 31%]
+........................................................................ [ 63%]
+..................................F
+=================================== FAILURES ===================================
+_ test_a_condition_installed_as_an_actual_predicate_is_rechecked_before_fresh_approval[primary-this week] _
+tests/test_single_six_remediation.py:562: in test_a_condition_installed_as_an_actual_predicate_is_rechecked_before_fresh_approval
+    assert not any("withdraw" in str(a["args"]).lower() for a in world.calls if a["name"] == "AskShopper")
+E   assert not True
+E    +  where True = any(<generator object test_a_condition_installed_as_an_actual_predicate_is_rechecked_before_fresh_approval.<locals>.<genexpr> at 0x72e5e5fa7a00>)
+=========================== short test summary info ============================
+FAILED tests/test_single_six_remediation.py::test_a_condition_installed_as_an_actual_predicate_is_rechecked_before_fresh_approval[primary-this week]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 178 passed in 11.13s

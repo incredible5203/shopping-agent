@@ -1,0 +1,23 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ test_pareto_item_choice_requires_known_vectors_and_complete_scope[alternate.py-False-True] _
+
+engine = <module 'multi_six_alternate_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x716d020fb920>
+unknown = False, complete = True
+
+    @pytest.mark.parametrize('unknown,complete',[(False,True),(True,True),(False,False)])
+    def test_pareto_item_choice_requires_known_vectors_and_complete_scope(engine,monkeypatch,unknown,complete):
+        world=f.World(products=[f.product('a',price=20,attributes={'color':'red','quality':1}),f.product('b',price=10 if unknown else 30,attributes={'color':'red','quality':None if unknown else 2})],complete=complete)
+        world.query='Buy one red widget within 100 credits. Any Pareto non-dominated option minimizing price and maximizing quality is acceptable. Use at most four questions.'
+        def compile(c):c['objective']={'mode':'pareto','scope':'item','criteria':[{'field':'@price','direction':'min'},{'field':'quality','direction':'max'}],'quote':'Pareto non-dominated option minimizing price and maximizing quality'}
+        run(monkeypatch,engine,world,compile)
+>       assert bool(world.purchases) is (not unknown and complete)
+E       assert False is ((not False and True))
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x716d0206a960>.purchases
+
+tests/test_multi_six_remediation.py:185: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_six_remediation.py::test_pareto_item_choice_requires_known_vectors_and_complete_scope[alternate.py-False-True]
+1 failed in 0.36s
