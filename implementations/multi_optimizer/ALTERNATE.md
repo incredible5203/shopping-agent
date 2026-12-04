@@ -1,5 +1,11 @@
 # Multi optimizer: basket frontier alternative
 
+Current source identity: **`multi_optimizer.basket_frontier.v2`**. The latest changes and checks are
+recorded in [the multi remediation record](../../notes/six-candidate-remediation/multi.md)
+and [the six-candidate delivery record](../../notes/six-candidate-remediation.md).
+The checkpoint descriptions and test totals below document earlier revisions;
+they do not supersede that current record.
+
 `alternate.py` is the standalone source for
 `multi_optimizer.basket_frontier.v1`. The six-candidate builder publishes it as
 the family's `agent_v1.py`; the repaired constraint-table implementation remains

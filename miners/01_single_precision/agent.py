@@ -22,7 +22,7 @@ from typing import Any
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = "single_precision"
-IMPLEMENTATION_ID = "single_precision.verification_fsm.v3"
+IMPLEMENTATION_ID = "single_precision.verification_fsm.v4"
 MISSING = object()
 
 
@@ -181,6 +181,7 @@ class InferenceModelPolicy:
         self.specialist_attempts = 0
         self.success_without_cost = 0
         self.indeterminate_dispatches = 0
+        self.rejected_missing_cost = 0
         self.reported_cost = Decimal(0)
         self.calls = 0
         self.quarantined = set()
@@ -189,11 +190,11 @@ class InferenceModelPolicy:
     def chain(self, purpose, finishing=False):
         if self.pin:
             choices = [self.pin]
-        elif purpose in {"reply", "repair"} and not finishing and self.specialist_attempts < 2 and not self.success_without_cost and not self.indeterminate_dispatches:
+        elif purpose in {"reply", "repair"} and not finishing and self.specialist_attempts < 2 and not self.success_without_cost and not self.indeterminate_dispatches and not self.rejected_missing_cost:
             choices = [self.SPECIALIST, self.LIGHT, self.FALLBACK]
         else:
             choices = [self.LIGHT, self.FALLBACK]
-        return [model for model in choices if model not in self.quarantined and (model != self.SPECIALIST or not finishing and self.specialist_attempts < 2 and not self.success_without_cost and not self.indeterminate_dispatches)]
+        return [model for model in choices if model not in self.quarantined and (model != self.SPECIALIST or not finishing and self.specialist_attempts < 2 and not self.success_without_cost and not self.indeterminate_dispatches and not self.rejected_missing_cost)]
 
     def request(self, model, payload):
         if model not in self.OPENROUTER_CONTROLS:
@@ -232,7 +233,7 @@ class InferenceModelPolicy:
             emit("context_budget", model=model, estimated_input_token_upper_bound=estimated_tokens, requested_output_token_reserve=output_reserve, margin_tokens=64000, model_context_tokens=self.MODEL_CONTEXT[model], allowed=context_fits)
             if not context_fits:
                 continue
-            if model == self.SPECIALIST and self.specialist_attempts >= 2:
+            if model == self.SPECIALIST and (self.specialist_attempts >= 2 or self.success_without_cost or self.indeterminate_dispatches or self.rejected_missing_cost or deadline-time.monotonic() <= 60):
                 break
             self.calls += 1
             self.specialist_attempts += int(model == self.SPECIALIST)
@@ -272,6 +273,8 @@ class InferenceModelPolicy:
                     self.reported_cost += cost
                 failed = error is not None or envelope_error is not None or status is not None and status >= 400
                 if failed:
+                    if cost is None or cost < 0:
+                        self.rejected_missing_cost += 1
                     outcome = "explicit_rejection" if status is not None and 400 <= status < 500 else "dispatch_uncertain"
                     if outcome == "dispatch_uncertain":
                         self.indeterminate_dispatches += 1
@@ -319,7 +322,7 @@ class InferenceModelPolicy:
                 cached = actual_tokens("cached_tokens", usage.get("prompt_tokens_details", {}))
                 reasoning_counts = [actual_tokens("reasoning_tokens"), actual_tokens("reasoning_tokens", usage.get("completion_tokens_details", {})), actual_tokens("reasoning_tokens", usage.get("output_tokens_details", {}))]
                 observed_reasoning = [value for value in reasoning_counts if value is not None]
-                emit("inference", task=task, purpose=purpose, model=model, shape=shape, attempt=attempt+1, status=status, outcome=outcome, thinking_requested=False, bytes=payload_size, requested_output_tokens=request.get("max_tokens"), timeout=proxy.timeout, elapsed_seconds=max(0, time.monotonic()-started), prompt_tokens=prompt if prompt is not None else actual_tokens("input_tokens"), completion_tokens=completion if completion is not None else actual_tokens("output_tokens"), cached_tokens=cached if cached is not None else actual_tokens("cache_read_input_tokens"), reasoning_tokens=max(observed_reasoning) if observed_reasoning else None, cost_usd=str(cost) if cost is not None and cost >= 0 else None, specialist_attempts=self.specialist_attempts, reported_cost=str(self.reported_cost), successful_missing_cost=self.success_without_cost, indeterminate_dispatches=self.indeterminate_dispatches)
+                emit("inference", task=task, purpose=purpose, model=model, shape=shape, attempt=attempt+1, status=status, outcome=outcome, thinking_requested=False, bytes=payload_size, requested_output_tokens=request.get("max_tokens"), timeout=proxy.timeout, elapsed_seconds=max(0, time.monotonic()-started), prompt_tokens=prompt if prompt is not None else actual_tokens("input_tokens"), completion_tokens=completion if completion is not None else actual_tokens("output_tokens"), cached_tokens=cached if cached is not None else actual_tokens("cache_read_input_tokens"), reasoning_tokens=max(observed_reasoning) if observed_reasoning else None, cost_usd=str(cost) if cost is not None and cost >= 0 else None, specialist_attempts=self.specialist_attempts, reported_cost=str(self.reported_cost), successful_missing_cost=self.success_without_cost, rejected_missing_cost=self.rejected_missing_cost, indeterminate_dispatches=self.indeterminate_dispatches)
         return None
 
 
@@ -366,6 +369,7 @@ class Listing:
     charges: Any = field(default_factory=list)
     opened: bool = True
     metadata_fields: set = field(default_factory=set)
+    property_record: dict = field(default_factory=dict)
 
     @property
     def key(self):
@@ -444,6 +448,9 @@ class VerificationFSM:
         self.search_capabilities = {}
         self.active_scope = None
         self.active_items = None
+        self.cart_view_attempts = Counter()
+        self.quote_attempts = Counter()
+        self.search_read_retries = Counter()
 
     def emit(self, event, **values):
         if self.events >= 512:
@@ -461,14 +468,31 @@ class VerificationFSM:
         self.latencies.append(max(0.0, time.monotonic()-started))
         # Null is not evidence that a source-bearing obligation was absent.
         # Ask for typed repair instead of silently turning it into an empty set.
-        fields = {"single.request": ("items", "tools", "procedures", "opening_claims", "searches", "conversions", "number_formats", "objective", "choice_groups", "fallbacks", "relations"), "single.observe": ("records", "events", "conversions", "number_formats"), "single.relation": ("relations",), "single.reply": ("answers", "changes", "conditions", "transactions")}.get(task, ())
-        invalid = [key for key in fields if isinstance(value, dict) and key in value and value[key] is None]
-        for collection, nested in (("items", ("constraints",)), ("relations", ("values", "bindings"))):
-            for index, row in enumerate(value.get(collection, []) if isinstance(value, dict) and isinstance(value.get(collection), list) else []):
-                invalid += [collection+"["+str(index)+"]."+key for key in nested if isinstance(row, dict) and key in row and row[key] is None]
+        def invalid_fields(candidate):
+            if not isinstance(candidate, dict):
+                return ["root"]
+            fields = {"single.request": ("items", "tools", "procedures", "opening_claims", "searches", "conversions", "number_formats", "objective", "choice_groups", "fallbacks", "relations", "clarifications"), "single.observe": ("records", "events", "conversions", "number_formats"), "single.relation": ("relations",), "single.reply": ("answers", "changes", "conditions", "transactions")}.get(task, ())
+            invalid = [key for key in fields if key in candidate and (not isinstance(candidate[key], dict) if key == "objective" else not isinstance(candidate[key], list))]
+            for collection, nested in (("items", ("constraints",)), ("relations", ("values", "bindings"))):
+                for index, row in enumerate(candidate.get(collection, []) if isinstance(candidate.get(collection), list) else []):
+                    if not isinstance(row, dict):
+                        invalid.append(collection+"["+str(index)+"]")
+                    else:
+                        invalid += [collection+"["+str(index)+"]."+key for key in nested if key in row and not isinstance(row[key], list)]
+            rules = candidate.get("rules", {})
+            if task == "single.request" and isinstance(rules, dict) and "money_unit" in rules and not isinstance(rules["money_unit"], str):
+                invalid.append("rules.money_unit")
+            return invalid
+        invalid = invalid_fields(value)
+        if invalid and not repair:
+            correction = {**copy.deepcopy(data), "previous_output": value, "validation_error": {"fields": invalid, "reason": "Return correctly typed facts from the complete actual source. Null does not mean absent obligations, changes, events, or prices."}}
+            value = self.model.extract(self.proxy, task, correction, self.deadline, self.emit, purpose="repair", output_tokens=5000 if task == "single.request" else 2000)
+            invalid = invalid_fields(value)
         if invalid:
-            correction = {**copy.deepcopy(data), "previous_output": value, "validation_error": {"fields": invalid, "reason": "Null is not a typed container. Re-extract these fields from the actual source, retaining all obligations; do not assume empty constraints/objectives/changes."}}
-            return self.model.extract(self.proxy, task, correction, self.deadline, self.emit, purpose="repair", output_tokens=5000 if task == "single.request" else 2000) if not repair else None
+            self.emit("blocked", reason="typed_extraction_unresolved", task=task, fields=invalid)
+            if task != "single.request":
+                self.pending["evidence:"+task+":"+str(self.step)] = {"source": self.step, "reason": "typed source interpretation unresolved"}
+            return None
         return value
 
     def compile(self, *, candidate=None):
@@ -960,7 +984,10 @@ class VerificationFSM:
         if transactions:
             changes = [change for transaction in transactions if isinstance(transaction, dict) for change in transaction.get("changes", [])]
         authority = {"source": claim["source"], "path": claim["path"], "contract_quote": claim["contract_quote"], "confirmation_source": claim.get("confirmation_source")}
-        if not changes or not self.apply_transaction(changes, claim["text"], source_evidence=authority):
+        accepted = bool(changes) and self.apply_transaction(changes, claim["text"], source_evidence=authority)
+        if isinstance(interpreted, dict) and (interpreted.get("conditions") or self.residual_conditions(claim["text"], changes if accepted else [])):
+            self.pending["condition:nested:"+str(claim["source"])] = {"source": claim["source"], "quote": claim["text"], "reason": "unrepresented actual shopper condition"}
+        if not accepted:
             key = "revision:nested:"+str(claim["source"])
             self.pending[key] = {"source": claim["source"], "quote": claim["text"], "reason": "contract-backed shopper update unresolved", "retried": True}
             tool = self.tool("message")
@@ -1095,7 +1122,7 @@ class VerificationFSM:
                 description = str(self.schemas.get(self.sources.get(self.step, {}).get("tool"), {}).get("description", ""))
                 for name, declaration in bindings.get("shared_attributes", {}).items():
                     quote = declaration.get("quote", "") if isinstance(declaration, dict) else ""
-                    if name not in merged and quote and quote in description and re.search(r"\b(?:shared|invariant|same for all)\b", quote, re.I) and name in quote:
+                    if name not in merged and name not in variant and quote and quote in description and re.search(r"\b(?:shared|invariant|same for all)\b", quote, re.I) and not re.search(r"\b(?:not|never|except|unless)\b", quote, re.I) and name in quote:
                         observed = at(raw, declaration.get("path"), MISSING)
                         if observed is not MISSING:
                             merged[name] = copy.deepcopy(observed)
@@ -1115,6 +1142,7 @@ class VerificationFSM:
                     if stock is True and number(count) is not None and number(count) >= 0:
                         stock = count
             listing = Listing(identifier, sku, str(at(raw, bindings.get("title_path", ["title"]), "")), str(at(raw, bindings.get("category_path", ["category"]), "")), merged, price, currency if isinstance(currency, str) else "", stock, at(variant, bindings.get("seller_path", ["seller"]), at(raw, bindings.get("seller_path", ["seller"]))), copy.deepcopy(raw), self.step, charges=variant.get("mandatory_charges", raw.get("mandatory_charges", [])))
+            listing.property_record = copy.deepcopy(variant)
             if bindings.get("attributes_path") == []:
                 listing.metadata_fields = {path[0] for key, path in bindings.items() if key.endswith("_path") and key != "attributes_path" and isinstance(path, list) and len(path) == 1}
                 listing.attributes = {key: value for key, value in merged.items() if key not in listing.metadata_fields}
@@ -1253,6 +1281,8 @@ class VerificationFSM:
                     if self.reacquisitions < 2:
                         self.searched.clear()
                         self.reacquisitions += 1
+        if role == "cart_view" and extracted and not extracted.get("cost") and isinstance(observation, dict) and observation.get("complete") is True and isinstance(observation.get("lines"), list):
+            self.observe_cost(observation, {"lines_path": ["lines"]})
         self.profile_store()
 
     def adopt_numeric_evidence(self, source_value, conversions, formats, *, source):
@@ -1412,17 +1442,28 @@ class VerificationFSM:
             if identifier is None or type(quantity) is not int or quantity <= 0:
                 return
             lines.append((str(identifier), str(sku or ""), quantity))
+        if self.sources.get(self.step, {}).get("role") == "cart_view" and not (isinstance(observation, dict) and observation.get("complete") is False):
+            self.cart, self.cart_known, self.cart_dirty = exact_scope(lines), True, False
+        scope = exact_scope(lines)
+        reported_charges = at(observation, proof.get("charges_path"), [])
         total = measure(at(observation, proof.get("total_path")), at(observation, proof.get("unit_path"), ""))
+        if self.sources.get(self.step, {}).get("role") == "cart_view" and (not isinstance(reported_charges, list) or not total and reported_charges):
+            self.cost_pending.add(scope)
+            self.quotes.pop(scope, None)
+            return
         expiry = at(observation, proof.get("valid_through_path"))
         if not total or total[0] < 0 or type(expiry) is int and expiry < self.step:
             return
         charges = at(observation, proof.get("charges_path"), [])
         if not isinstance(charges, list):
+            self.cost_pending.add(scope)
             return
         charge_total = Decimal(0)
         for charge in charges:
             parsed = self.measured(charge, total[1])
             if not parsed or parsed[0] < 0 or self.convert(parsed[0], parsed[1], total[1]) is None:
+                self.cost_pending.add(scope)
+                self.quotes.pop(scope, None)
                 return
             charge_total += self.convert(parsed[0], parsed[1], total[1])
         scope = exact_scope(lines)
@@ -1465,8 +1506,10 @@ class VerificationFSM:
             return listing.seller, ""
         if name in listing.attributes:
             value = listing.attributes[name]
-        elif name in listing.raw:
-            value = listing.raw[name]
+            if name in listing.property_record and encoded(value) != encoded(listing.property_record[name]):
+                return MISSING, ""
+        elif name in listing.property_record:
+            value = listing.property_record[name]
         else:
             return MISSING, ""
         unit = value.get("unit", "") if isinstance(value, dict) else ""
@@ -1511,8 +1554,9 @@ class VerificationFSM:
                 elif actual.strip().casefold() == value.strip().casefold():
                     same = True
                 else:
-                    left_words, right_words = set(actual.casefold().split()), set(value.casefold().split())
-                    same = resolution if resolution is not None else None if left_words < right_words or right_words < left_words else False
+                    # Natural-language inequality needs a meaning witness too;
+                    # different spellings can denote a shade, alias or subtype.
+                    same = resolution
                 result = None if same is None else not same if op == "ne" else same
             results.append(result)
         result = True if op == "one_of" and True in results else None if op == "one_of" and None in results else False if op == "one_of" else results[0]
@@ -1701,7 +1745,7 @@ class VerificationFSM:
                     # Preserve literal dimensions in comparison; no conversion table.
                     expected = criterion.get("unit")
                     if criterion.get("field") == "@price":
-                        expected = self.rules.get("money_unit", "").strip().casefold()
+                        expected = self.rules.get("money_unit", "").strip().casefold() or None
                     if expected is None:
                         for observed_listing in self.listings.values():
                             observed_value, observed_unit = self.field(observed_listing, criterion.get("field"))
@@ -1752,7 +1796,7 @@ class VerificationFSM:
                 if total is None:
                     continue
                 budget = number(self.rules.get("budget"))
-                if budget is not None and total[0] > budget:
+                if self.budget_exceeded(total[0]):
                     continue
                 rank = self.objective_key(lines)
                 if rank is not None:
@@ -1869,7 +1913,7 @@ class VerificationFSM:
                 if self.rules.get("same_seller") and all(p.seller is not None for p in combination) and len({encoded(p.seller) for p in combination}) > 1:
                     continue
                 cost = self.total(rival)
-                if cost and number(self.rules.get("budget")) is not None and cost[0] > number(self.rules["budget"]):
+                if cost and self.budget_exceeded(cost[0]):
                     continue
                 key = self.objective_key(rival)
                 if self.fallbacks and key is not None:
@@ -1926,7 +1970,7 @@ class VerificationFSM:
                             identity = listing.identifier+("/"+listing.sku if listing.sku else "")
                             descriptions.append((f"{quantity} {listing.title} ({identity})", f"{quantity} ({identity})"))
                         lead = "Does this satisfy your request for "+lines[0][0]["quote"]+", and may I buy " if joint and len(lines) == 1 else "May I buy "
-                        variants = [lead+", ".join(row[index] for row in descriptions)+f" for {total[0]} {self.rules.get('money_unit', total[1])}?" for index in (0, 1)]
+                        variants = [lead+", ".join(row[index] for row in descriptions)+f" for {total[0]} {(self.rules.get('money_unit') or total[1])}?" for index in (0, 1)]
                         try:
                             args = self.fit_message(tool, variants)
                         except ValueError:
@@ -1993,6 +2037,102 @@ class VerificationFSM:
                     return nested
         return None
 
+    def budget_exceeded(self, amount):
+        bound = number(self.rules.get("budget"))
+        return bound is not None and (amount > bound or self.rules.get("budget_strict") is True and amount == bound)
+
+    def residual_conditions(self, text, applied_changes, *, approval=False):
+        """Visible source clauses need actual retained obligations, not a flag."""
+        cue = r"\b(?:as long as|on condition that|only when|provided(?: that)?|unless|(?:only )?if|but(?=\s+(?:must|need|require))|except)\b"
+        matches = list(re.finditer(cue, text, re.I))
+        missing, witnessed = [], []
+        reminders = list(re.finditer(r"\b(?:keep it|stay|remain)\s+(under|within)\s+(?:the\s+)?budget\b", text, re.I)) if number(self.rules.get("budget")) is not None else []
+        for reminder in reminders:
+            witnessed.append(reminder.group())
+            if reminder.group(1).casefold() == "under" and not self.rules.get("budget_strict"):
+                self.rules["budget_strict"] = True
+                self.rules["budget_condition_source"] = {"source": self.step, "quote": reminder.group()}
+                self.request_revision += 1
+                self.finish_stamp = None
+                self.procedure_done = {key: value for key, value in self.procedure_done.items() if not any(d["id"] == key and (d.get("approval") or d.get("repeat_on_change")) for d in self.contract.get("procedures", []))}
+        for index, match in enumerate(matches):
+            end = matches[index+1].start() if index+1 < len(matches) else len(text)
+            body = re.split(r"[!?;]|\.(?!\d)", text[match.end():end], 1)[0].strip(" ,:")
+            if not body:
+                missing.append(text[match.start():end])
+                continue
+            represented = False
+            # This exact generic notification asks for no product condition;
+            # the reply still passes the independent whole-reply recheck.
+            if body.casefold() == "anything comes up" and re.search(r"\blet me know\s*$", text[:match.start()], re.I):
+                represented = True
+            for change in applied_changes:
+                target = str(change.get("target", ""))
+                quote = change.get("quote", "")
+                if target not in {"budget", "objective"} and not target.startswith(("quantity:", "procedure:")) and body in quote and change.get("action") in {"add", "replace"} and change.get("hard", True) is True and not re.search(r"\b(?:and|or|but)\b", body, re.I):
+                    value = change.get("value")
+                    represented = isinstance(value, (str, int, float)) and not isinstance(value, bool) and str(value).casefold() in body.casefold()
+            # A source-literal money bound is represented only by a matching
+            # retained budget; strict equality needs its own persistent gate.
+            price = re.fullmatch(r"(?:it (?:is|costs)|(?:the )?(?:price|total|cost) (?:is|stays)|keep it)?\s*(under|below|less than|at most|no more than|within)\s+(\d+(?:\.\d+)?)\s+(.+)", body, re.I)
+            bound = number(self.rules.get("budget"))
+            if price and bound is not None and price.group(3).strip().casefold() == str(self.rules.get("money_unit", "")).casefold() and bound <= number(price.group(2)):
+                represented = True
+                if bound == number(price.group(2)) and price.group(1).casefold() in {"under", "below", "less than"} and not self.rules.get("budget_strict"):
+                    self.rules["budget_strict"] = True
+                    self.rules["budget_condition_source"] = {"source": self.step, "quote": text[match.start():end]}
+                    self.request_revision += 1
+                    self.finish_stamp = None
+                    self.procedure_done = {key: value for key, value in self.procedure_done.items() if not any(d["id"] == key and (d.get("approval") or d.get("repeat_on_change")) for d in self.contract.get("procedures", []))}
+            if body.casefold() == "possible" and any(change.get("hard") is False and text[match.start():end].strip().rstrip(".") in str(change.get("quote", "")) for change in applied_changes):
+                represented = True
+            if not represented:
+                missing.append(text[match.start():end].strip())
+            else:
+                witnessed.append(text[match.start():end])
+        if applied_changes:
+            # Account for the rest of the actual utterance as source spans.
+            # Committing one quoted budget/value does not consume another
+            # sentence, an unknown directive or an omitted delivery condition.
+            remainder = text
+            fragments = r"[!?;]|\.(?!\d)|\b(?:but|however|and|unless|if|as long as|on condition that|only when|provided(?: that)?)\b"
+            for change in applied_changes:
+                target = str(change.get("target", ""))
+                values = change.get("value") if isinstance(change.get("value"), list) else [change.get("value")]
+                for fragment in re.split(fragments, str(change.get("quote", "")), flags=re.I):
+                    fragment = fragment.strip(" ,:")
+                    if not fragment:
+                        continue
+                    if target == "budget":
+                        source_bound = str(change.get("value", ""))
+                        money = str(change.get("unit", self.rules.get("money_unit", "")))
+                        owned = source_bound in fragment and bool(money) and (money.casefold() in fragment.casefold() or bool(re.search(r"\b(?:budget|price|cost|limit)\b", fragment, re.I)))
+                    elif target.startswith(("quantity:", "procedure:")) or target == "objective":
+                        owned = fragment == str(change.get("quote", "")).strip(" ,:.!?;")
+                    elif change.get("action") in {"withdraw", "set_strength"}:
+                        owned = fragment == str(change.get("quote", "")).strip(" ,:.!?;")
+                    else:
+                        owned = any(isinstance(v, (str, int, float)) and not isinstance(v, bool) and str(v).casefold() in fragment.casefold() for v in values)
+                    if owned:
+                        remainder = remainder.replace(fragment, " "*len(fragment))
+            for fragment in witnessed:
+                remainder = remainder.replace(fragment, " "*len(fragment))
+            remainder = re.sub(cue, " ", remainder, flags=re.I)
+            remainder = re.sub(r"\b(?:yes|no|okay|ok|please|thanks|thank you|certainly|and|but)\b", " ", remainder, flags=re.I)
+            if any(character.isalnum() or character in "<>=&|+-" for character in remainder):
+                missing.append(remainder.strip(" ,:;.!? "))
+        if approval and not applied_changes:
+            affirmative = re.match(r"^\s*(?:yes|certainly|okay|ok|no)\b[\s,.!;:-]*(.*)$", text, re.I | re.S)
+            if affirmative:
+                tail = affirmative.group(1).strip(" .!;")
+                tail = re.sub(r"\blet me know if anything comes up[.!]*", "", tail, flags=re.I).strip(" .!;")
+                neutral = not tail or re.fullmatch(r"(?:please )?(?:go ahead(?: and (?:buy it|proceed))?|proceed(?: with (?:the )?(?:purchase|order))?|buy it)|(?:not a problem[, ]*)?(?:please )?go ahead|that was (?:just|only) a reminder|no (?:new|additional) (?:condition|requirement)", tail, re.I)
+                if re.match(r"^\s*no\b", text, re.I) and re.fullmatch(r"not (?:this|that) one|do not (?:buy it|proceed)", tail, re.I):
+                    neutral = True
+                if tail and not neutral and tail not in missing:
+                    missing.append(tail)
+        return missing
+
     def reply(self, response, question):
         def pend(key, reason, **values):
             self.pending[key] = {"source": self.step, "reason": reason, "question": copy.deepcopy(question), **values}
@@ -2042,8 +2182,9 @@ class VerificationFSM:
         wrapper = decoded(response)
         structured_conditions = isinstance(wrapper, dict) and any(wrapper.get(key) for key in ("condition", "conditions", "change", "changes", "revision", "requirements"))
         suspicion = bool(re.search(r"\b(?:but|unless|provided|except|if)\b", text, re.I))
-        conditional = bool(result.get("conditions")) or structured_conditions
-        if suspicion and not conditional and not changed:
+        residual = self.residual_conditions(text, changes if changed else [], approval="approval" in question.get("propositions", []))
+        conditional = bool(result.get("conditions")) or structured_conditions or bool(residual)
+        if suspicion and not changed:
             checked = self.extract("single.reply", {"question": question, "reply": text, "items": list(self.items.values()), "rules": self.rules, "source": self.step, "verify_conditions": True}, specialist=True)
             accounted = isinstance(checked, dict) and checked.get("conditions_accounted") is True and checked.get("conditions") == [] and checked.get("changes", []) == []
             checked_answers = [row for row in checked.get("answers", []) if isinstance(row, dict) and row.get("id") == question["id"] and type(row.get("answer")) is bool and row.get("quote") == text] if accounted else []
@@ -2051,8 +2192,8 @@ class VerificationFSM:
                 answers = checked_answers
             else:
                 conditional = True
-        if conditional and not changed:
-            pend("condition:"+str(self.step), "additional condition unresolved", quote=text)
+        if conditional:
+            pend("condition:"+str(self.step), "additional condition unresolved", quote="; ".join(residual) if residual else text)
         independent_answer = any(proposition in {"value", "membership", "binding", "opening_authority"} for proposition in question.get("propositions", [])) and "approval" not in question.get("propositions", [])
         if changed and not independent_answer or conditional or not answers or len({row["answer"] for row in answers}) != 1:
             pend(question["id"], "changed or conditional answer")
@@ -2149,23 +2290,59 @@ class VerificationFSM:
     def describe_change(self, change):
         target = change.get("target", "")
         original = next((c for item in self.items.values() for c in item.get("constraints", []) if c["id"] == target), None)
-        name = original.get("quote", original["field"]) if original else "budget" if target == "budget" else "quantity for "+self.items.get(target.split(":", 1)[1], {}).get("quote", "the requested item") if isinstance(target, str) and target.startswith("quantity:") else change.get("field", "the stated procedure" if isinstance(target, str) and target.startswith("procedure:") else "the stated objective")
+        if original is None and isinstance(self.retired.get(target, {}).get("value"), dict) and "field" in self.retired[target]["value"]:
+            original = self.retired[target]["value"]
+        name = (original["field"].replace("_", " ")+" ("+str(original.get("quote", original.get("value", "")))+")") if original else "budget" if target == "budget" else "quantity for "+self.items.get(target.split(":", 1)[1], {}).get("quote", "the requested item") if isinstance(target, str) and target.startswith("quantity:") else change.get("field", "the stated procedure" if isinstance(target, str) and target.startswith("procedure:") else "the stated objective")
         if change.get("action") == "withdraw":
             return "withdraw '"+name+"'"
         if change.get("action") == "set_strength":
             return "make '"+name+"' "+("required" if change.get("hard") else "optional")
-        return "change '"+name+"' to "+str(change.get("value"))+" "+str(change.get("unit", ""))
+        unit = str(change.get("unit", ""))
+        verb = "restore" if target in self.retired else "change"
+        return verb+" '"+name+"' to "+str(change.get("value"))+(" "+unit if unit else "")
+
+    def change_polarity_matches(self, change):
+        """Reject positive assignments to an explicitly rejected source value."""
+        target = str(change.get("target", ""))
+        if target in {"budget", "objective"} or target.startswith(("quantity:", "procedure:")):
+            return True
+        current = next((c for item in self.items.values() for c in item.get("constraints", []) if c["id"] == target), {})
+        operation = change.get("op", current.get("op", "eq"))
+        if current and change.get("replace_tuple") and operation != current.get("op", "eq") and not re.search(r"\b(?:replace|change|switch|instead|no longer|withdraw|drop)\b", str(change.get("quote", "")), re.I):
+            return False
+        if operation not in {"eq", "one_of"}:
+            return True
+        values = change.get("value") if isinstance(change.get("value"), list) else [change.get("value")]
+        text = str(change.get("quote", ""))
+        for value in values:
+            if not isinstance(value, str) or not value.strip():
+                continue
+            matches = list(re.finditer(r"(?<!\w)"+re.escape(value.strip())+r"(?!\w)", text, re.I))
+            if not matches:
+                return False
+            for match in matches:
+                tail = text[match.end():match.end()+64]
+                if re.match(r"\s*\?\s*(?:no|not|never)\b|\s+(?:is|was|would be)\s+not\b|\s+isn't\b", tail, re.I):
+                    return False
+                prefix = text[max(0, match.start()-64):match.start()]
+                # 'not only blue' does not reject blue. Other negated/contrast
+                # spans require an exact scoped confirmation before replacement.
+                if re.search(r"\b(?:not|no|never|without|except|excluding|rather than)\s+(?:(?!only\b)\w+\s+){0,3}$", prefix, re.I):
+                    return False
+        return True
 
     def apply_change(self, change, text, *, confirmed=False):
         if not isinstance(change, dict) or not change.get("quote") or change["quote"] not in text:
             return False
         action, target = change.get("action"), change.get("target")
+        if not confirmed and action in {"add", "replace"} and not self.change_polarity_matches(change):
+            return False
         if action == "replace" and target in self.retired:
             prior = self.retired[target].get("value", {})
             quote = change["quote"]
-            restating = confirmed or re.search(r"\b(?:restore|reinstate|again|resume|require)\b", quote, re.I) and not re.search(r"\b(?:not|never|don't|do not|unless|if)\b", quote, re.I)
+            restating = confirmed or re.search(r"\b(?:restore|reinstate|again|resume|require|need|after all)\b", quote, re.I) and not re.search(r"\b(?:not|never|don't|do not|unless|if)\b", quote, re.I)
             names = [str(prior.get("field", "")), str(prior.get("value", ""))]
-            if not restating or not any(name and name.casefold() in quote.casefold() for name in names) or not prior.get("item") in self.items:
+            if not restating or not confirmed and not any(name and name.casefold() in quote.casefold() for name in names) or not prior.get("item") in self.items:
                 return False
             self.items[prior["item"]].setdefault("constraints", []).append(copy.deepcopy(prior))
             if not self._apply_legacy_change(change, text):
@@ -2448,6 +2625,8 @@ class VerificationFSM:
                     interpreted = self.extract("single.reply", {"question": {"id": key, "propositions": ["observed_property"], "item": item["id"], "field": field_name, "target": "new:"+item["id"]+":"+field_name, "message": message}, "reply": text, "items": list(self.items.values()), "rules": self.rules, "source": self.step}, specialist=True)
                     if interpreted:
                         accepted = self.apply_transaction(interpreted.get("changes", []), text)
+                        if interpreted.get("conditions") or self.residual_conditions(text, interpreted.get("changes", []) if accepted else []):
+                            self.pending["condition:"+str(self.step)] = {"source": self.step, "reason": "additional clarification condition unresolved", "quote": text}
                         if accepted or interpreted.get("no_preference") is True:
                             self.pending.pop(key, None)
                             self.question_history[key] = {"status": "answered" if accepted else "no_preference", "source": self.step}
@@ -2472,14 +2651,12 @@ class VerificationFSM:
                 unit = change.get("unit") or (self.rules.get("money_unit", "") if target == "budget" else old.get("unit", "") if isinstance(old, dict) else "")
                 old_value = old.get("value") if isinstance(old, dict) else old
                 display_target = old.get("field", target) if isinstance(old, dict) else target
-                message = "Should I "+self.describe_change(change)+"? All other requirements stay." if change.get("action") in {"withdraw", "set_strength"} else f"Should I {change.get('action')} {display_target} from {old_value} to {change.get('value')} {unit}? All other requirements stay."
+                message = "Should I "+self.describe_change(change)+"? All other requirements stay."
             else:
                 prior = "; ".join(str(condition.get("quote", condition["field"])) for item in self.items.values() for condition in item.get("constraints", []))
                 message = f"Do you withdraw the additional condition in '{pending.get('quote','')}' and retain the prior requirements: {prior}?"
             try:
                 alternatives = [message]
-                if not change:
-                    alternatives.append("Do you withdraw the additional condition from your last reply and keep every prior requirement? Say yes only to withdraw that condition.")
                 args = self.fit_message(tool, alternatives)
             except ValueError:
                 self.emit("blocked", reason="revision_recovery_does_not_fit_schema")
@@ -2570,9 +2747,11 @@ class VerificationFSM:
             identifier = "clarify:"+item["id"]+":"+field_name
             if not observed or identifier in self.question_history or identifier in self.pending:
                 continue
-            hint_priority = int(bool(hint))
-            branches = len(item.get("formula_atoms", []))
-            proposals.append(((hint_priority, len({encoded(value) for value in observed}), branches), identifier, item, field_name))
+            counts = Counter(encoded(value) for value in observed)
+            split = len(observed)*len(observed)-sum(count*count for count in counts.values())
+            natural_name = re.sub(r"[_-]+", " ", field_name).casefold()
+            request_mention = int(bool(natural_name) and natural_name in re.sub(r"[_-]+", " ", self.query).casefold())
+            proposals.append(((int(bool(hint)), request_mention, split, len(observed)), identifier, item, field_name))
         if not proposals:
             return False
         _, identifier, item, field_name = sorted(proposals, key=lambda row: (tuple(-value for value in row[0]), row[1]))[0]
@@ -2590,7 +2769,10 @@ class VerificationFSM:
             interpreted = self.extract("single.reply", {"question": {"id": identifier, "propositions": ["observed_property"], "item": item["id"], "field": field_name, "target": "new:"+item["id"]+":"+field_name, "message": message}, "reply": text, "items": list(self.items.values()), "rules": self.rules, "source": self.step}, specialist=True)
             if interpreted:
                 changes = interpreted.get("changes", [])
-                if self.apply_transaction(changes, text) and any(change.get("target") == "new:"+item["id"]+":"+field_name for change in changes):
+                accepted = self.apply_transaction(changes, text)
+                if interpreted.get("conditions") or self.residual_conditions(text, changes if accepted else []):
+                    self.pending["condition:"+str(self.step)] = {"source": self.step, "reason": "additional observed-property reply condition unresolved", "quote": text}
+                if accepted and any(change.get("target") == "new:"+item["id"]+":"+field_name for change in changes):
                     status = "answered"
                 if interpreted.get("no_preference") is True:
                     status = "no_preference"
@@ -2631,6 +2813,11 @@ class VerificationFSM:
                 return False
             self.searched.add(signature)
             observation = self.send(tool["name"], discovery["args"], "search")
+            if isinstance(observation, dict) and observation.get("error") is not None:
+                retry_key = fingerprint((tool["name"], discovery["args"], self.request_revision))
+                self.search_read_retries[retry_key] += 1
+                if self.search_read_retries[retry_key] < 2:
+                    self.searched.discard(signature)
             if not self.done:
                 self.observe(observation, tool, "search")
             return True
@@ -2684,10 +2871,15 @@ class VerificationFSM:
         self.inspected.add(identifier)
         return True
 
+    def quote_context(self, lines):
+        scope = exact_scope((listing.identifier, listing.sku, quantity) for _, listing, quantity in lines)
+        existing = self.quotes.get(scope, {})
+        return fingerprint((scope, self.request_revision, [(listing.key, listing.revision) for _, listing, _ in lines], existing.get("step")))
+
     def quote(self, lines):
         tool = self.tool("quote")
         if not tool:
-            return not self.rules.get("requires_quote")
+            return self.total(lines) is not None
         scope = exact_scope((listing.identifier, listing.sku, quantity) for _, listing, quantity in lines)
         existing = self.quotes.get(scope)
         duty_steps = sum(not self.duty_complete(duty, lines) for duty in self.contract.get("procedures", []) if duty["when"] == "before_buy")
@@ -2701,14 +2893,25 @@ class VerificationFSM:
         try:
             if tool.get("paths", {}).get("lines"):
                 args = self.arguments(tool, lines=[{"id": identifier, "sku": sku, "quantity": quantity} for identifier, sku, quantity in scope])
-            elif len(scope) == 1:
+            elif len(scope) == 1 and tool.get("paths", {}).get("id"):
                 _, listing, _ = lines[0]
-                quantity = scope[0][2]
-                args = self.arguments(tool, id=listing.identifier, sku=listing.sku, quantity=quantity)
+                values = {"id": listing.identifier, "sku": listing.sku}
+                if tool.get("paths", {}).get("quantity"):
+                    values["quantity"] = scope[0][2]
+                elif scope[0][2] != 1 and self.cart != scope:
+                    return False
+                args = self.arguments(tool, **values)
+            elif self.cart_known and self.cart == scope:
+                args = self.arguments(tool)
             else:
                 return False
         except ValueError:
             return False
+        context = self.quote_context(lines)
+        if self.quote_attempts[context] >= 2:
+            self.emit("blocked", reason="payable_acquisition_exhausted")
+            return False
+        self.quote_attempts[context] += 1
         self.cost_pending.add(scope)
         response = self.send(tool["name"], args, "quote")
         self.question_history[signature] = {"source": self.step}
@@ -2718,7 +2921,7 @@ class VerificationFSM:
 
     def acquire_missing_quote(self):
         """Choose an evidence acquisition before requiring an eligible final total."""
-        if not self.tool("quote"):
+        if not self.tool("quote") and not (self.rules.get("requires_quote") and self.tool("cart_view")):
             return False
         if self.contract.get("objective", {}).get("mode", "none") == "none" and self.proposals(allow_member_unknown=True):
             return False
@@ -2734,7 +2937,25 @@ class VerificationFSM:
             lines = [(item, listing, item["quantity"]) for item, listing in zip(self.items.values(), combination)]
             if self.total(lines) is not None:
                 continue
+            if self.quote_attempts[self.quote_context(lines)] >= 2:
+                continue
             before = self.step
+            quote_tool = self.tool("quote")
+            if quote_tool is None:
+                if self.pending_blocks(lines) or any(self.membership(item, listing) != "pass" for item, listing, _ in lines):
+                    continue
+                if self.sync_cart(lines) and self.total(lines) is None:
+                    self.recover_cart_view()
+                if self.step != before:
+                    return True
+                continue
+            if not quote_tool.get("paths", {}).get("lines") and not quote_tool.get("paths", {}).get("id") and self.tool("cart_add"):
+                if self.pending_blocks(lines) or any(self.membership(item, listing) != "pass" for item, listing, _ in lines):
+                    continue
+                if not self.sync_cart(lines):
+                    if self.step != before:
+                        return True
+                    continue
             self.quote(lines)
             if self.step != before:
                 return True
@@ -2751,6 +2972,11 @@ class VerificationFSM:
             view = self.tool("cart_view")
             if not view:
                 return False
+            signature = fingerprint((view["name"], self.cart_revision, self.request_revision, self.cart))
+            if self.cart_view_attempts[signature] >= 2:
+                self.emit("blocked", reason="cart_identity_acquisition_exhausted")
+                return False
+            self.cart_view_attempts[signature] += 1
             response = self.send(view["name"], self.arguments(view), "cart_view")
             self.observe(response, view, "cart_view")
             if not self.cart_known:
@@ -2807,6 +3033,11 @@ class VerificationFSM:
         view = self.tool("cart_view")
         if not view or self.remaining() <= self.reserve()[0]:
             return False
+        context = fingerprint((view["name"], "reconcile", self.cart_revision, self.request_revision, [(key, value.revision) for key, value in self.listings.items()]))
+        if self.cart_view_attempts[context] >= 2:
+            self.emit("blocked", reason="cart_reconciliation_exhausted")
+            return False
+        self.cart_view_attempts[context] += 1
         response = self.send(view["name"], self.arguments(view), "cart_view")
         self.observe(response, view, "cart_view")
         if isinstance(response, dict) and response.get("complete") is True and isinstance(response.get("lines"), list):
@@ -2925,7 +3156,7 @@ class VerificationFSM:
         if any(self.check(item, listing)["status"] != "pass" for item, listing, _ in lines):
             return False
         current = self.total(lines)
-        if current is None or number(self.rules.get("budget")) is not None and current[0] > number(self.rules["budget"]) or not self.optimum_ready(lines):
+        if current is None or self.budget_exceeded(current[0]) or not self.optimum_ready(lines):
             return False
         if any(not self.duty_complete(duty, lines) for duty in self.contract.get("procedures", []) if duty["when"] == "before_buy"):
             return False
@@ -2960,7 +3191,7 @@ class VerificationFSM:
         if self.check(item, listing)["status"] == "fail":
             return True
         total, budget = self.total([(item, listing, item["quantity"])]), number(self.rules.get("budget"))
-        return total is not None and budget is not None and total[0] > budget
+        return total is not None and self.budget_exceeded(total[0])
 
     def semantic_infeasible(self):
         examined = 0
@@ -3014,7 +3245,7 @@ class VerificationFSM:
             for listing in listings:
                 status = self.check(item, listing)["status"]
                 total, budget = self.total([(item, listing, item["quantity"])]), number(self.rules.get("budget"))
-                states.append(listing.opened and (status == "fail" or total is not None and budget is not None and total[0] > budget))
+                states.append(listing.opened and (status == "fail" or total is not None and self.budget_exceeded(total[0])))
             impossible = completed and fully_inspected and all(states)
             if impossible:
                 self.emit("scoped_decline", source_hash=fingerprint(scoped["quote"]), queries=len(scoped["queries"]), inspected=len(listings), remaining_steps=self.remaining())
@@ -3042,7 +3273,7 @@ class VerificationFSM:
                     seller_failure = self.rules.get("same_seller") and all(p.seller is not None for _, p, _ in lines) and len({encoded(p.seller) for _, p, _ in lines}) > 1
                     total = self.total(lines)
                     budget = number(self.rules.get("budget"))
-                    budget_failure = total is not None and budget is not None and total[0] > budget
+                    budget_failure = total is not None and self.budget_exceeded(total[0])
                     states.append("fail" if "fail" in checks or stock_failure or seller_failure or budget_failure else "unknown" if "unknown" in checks or total is None else "pass")
                 impossible = bool(states) and all(state == "fail" for state in states)
         if self.choice_groups or self.relations:
@@ -3053,7 +3284,20 @@ class VerificationFSM:
         if not tool:
             return False
         self.stage = "commit_decline"
-        args = self.arguments(tool)
+        values = {}
+        parameters = self.schemas[tool["name"]].get("parameters", {})
+        if "reason" in parameters.get("required", []) and "reason" not in tool.get("args", {}):
+            descriptor = copy.deepcopy(tool)
+            if "reason" not in descriptor.get("paths", {}) and "reason" in parameters.get("properties", {}):
+                descriptor.setdefault("paths", {})["reason"] = ["reason"]
+            values["reason"] = "No verified product satisfies the current request after the required inventory and candidate checks."
+        else:
+            descriptor = tool
+        try:
+            args = self.arguments(descriptor, **values)
+        except ValueError:
+            self.emit("blocked", reason="decline_arguments_unresolved")
+            return False
         self.authorized_action = (self.effect(tool["name"], args), fingerprint((tool["name"], args)))
         self.send(tool["name"], args, "decline")
         return True
@@ -3122,6 +3366,8 @@ class VerificationFSM:
                         continue
                 elif self.finish(lines):
                     break
+            if self.reinterpret:
+                continue
             self.stage = "resolve"
             acquired = False
             for item in self.items.values():

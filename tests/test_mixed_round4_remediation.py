@@ -113,15 +113,20 @@ def test_only_actual_complete_catalogue_contract_proves_scope(mixed, guaranteed)
     assert value.coverage_proven(proof) is guaranteed
 
 
-def test_model_pin_accounting_and_shape_scope(mixed, monkeypatch):
+@pytest.mark.parametrize('rejection_cost', [None, 0])
+def test_model_pin_accounting_and_shape_scope(mixed, monkeypatch, rejection_cost):
     monkeypatch.setenv('SANDBOX_MODEL', 'legacy-unapproved-reference-default')
     policy = mixed.InferenceModelPolicy()
     assert policy.override == ''
-    assert policy.account(policy.LIGHT, {'error': {'code': 429}})['cost_usd'] is None
-    assert policy.cost_unknown_calls == 0
-    assert policy.SPECIALIST in policy.candidates('interpretation', finishing=False)
+    receipt = {'error': {'code': 429}}
+    if rejection_cost is not None:
+        receipt['usage'] = {'cost': rejection_cost}
+    assert policy.account(policy.LIGHT, receipt)['cost_usd'] == rejection_cost
+    assert policy.explicit_rejections == 1 and policy.uncertain_dispatches == 0
+    assert policy.cost_unknown_calls == int(rejection_cost is None)
+    assert (policy.SPECIALIST in policy.candidates('interpretation', finishing=False)) is (rejection_cost is not None)
     policy.account(policy.LIGHT, None)
-    assert policy.uncertain_dispatches == 1 and policy.cost_unknown_calls == 1
+    assert policy.uncertain_dispatches == 1 and policy.cost_unknown_calls == 1 + int(rejection_cost is None)
     assert policy.SPECIALIST not in policy.candidates('interpretation', finishing=False)
     monkeypatch.setenv('ORO_MINER_MODEL_PIN', 'unapproved')
     with pytest.raises(ValueError):

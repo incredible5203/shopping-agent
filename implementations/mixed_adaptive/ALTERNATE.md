@@ -1,5 +1,11 @@
 # Mixed transaction workflow alternative
 
+Current source identity: **`mixed_adaptive.transaction_workflow.v2`**. The latest changes and checks are
+recorded in [the mixed remediation record](../../notes/six-candidate-remediation/mixed.md)
+and [the six-candidate delivery record](../../notes/six-candidate-remediation.md).
+The checkpoint descriptions and test totals below document earlier revisions;
+they do not supersede that current record.
+
 `alternate.py` is `mixed_adaptive.transaction_workflow.v1`. It is independently
 authored around a source-document transaction reducer, a typed interface table
 and one proposed environment effect per model turn. It contains no imported,

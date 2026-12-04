@@ -143,7 +143,7 @@ Git paths and an original-manifest witness. The builder verifies these before
 any output changes; replacing expected snapshot hashes cannot bless edits.
 Never rebuild or alter the snapshot or frozen mixed_adaptive.v1. The repaired
 active mixed source is `implementations/mixed_adaptive/agent.py`, identified as
-`mixed_adaptive.orchestrator.v2`. It retains its own broad orchestration design;
+`mixed_adaptive.orchestrator.v4`. It retains its own broad orchestration design;
 do not copy substantial specialist engines or prompts into it. Legacy
 common modules `profile_support.py`, `strategy_engine.py`, `clarification.py`,
 `decision_support.py` and `mining_runtime.py` remain regression inputs for the
@@ -237,4 +237,14 @@ identifies all six current review targets. Check all 15 candidate pairs with
 `candidate_structure.py`; local metrics are not a server acceptance guarantee.
 Keep the original probe/evidence bytes: their old file targets can be resolved
 from the preservation map or their recorded Git checkpoint. The current decision
-and final coverage belong in `notes/six-agent-delivery.md`.
+and final coverage for the original delivery belong in `notes/six-agent-delivery.md`.
+
+The subsequent independent assessment is recorded in
+`notes/wesley-six-candidate-assessment.md`. Its reviewed targets and evidence are
+historical bytes; do not rewrite them when repairing the current candidates.
+The six-candidate repair and validation record belongs in
+`notes/six-candidate-remediation.md`, with new family records and validation
+evidence under `notes/six-candidate-remediation/`. Primary revisions are v4;
+independent alternate revisions are v2. Current filenames remain `agent.py` and
+`agent_v1.py` in each family. Preserve their independent algorithms and all
+frozen baseline/control identities; approved inference policy remains unchanged.

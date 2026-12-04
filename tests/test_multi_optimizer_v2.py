@@ -251,11 +251,16 @@ def test_profile_steers_work_order_and_revises_when_store_is_mixed():
     assert t.acquisition_priority(('d',''),'1')<t.acquisition_priority(('c',''),'1')
 
 
-def test_failed_response_cost_and_unknown_success_have_distinct_effects(monkeypatch):
+@pytest.mark.parametrize('rejection_cost', [None, 0])
+def test_failed_response_cost_and_unknown_success_have_distinct_effects(monkeypatch, rejection_cost):
     monkeypatch.delenv('INFERENCE_PROVIDER',raising=False);monkeypatch.delenv('ORO_MINER_MODEL_PIN',raising=False)
     p=multi.InferenceModelPolicy()
-    p.account({'error':{'code':429}},'explicit_rejection')
-    assert p.SPECIALIST in p.choices('interpret','shape')
+    receipt = {'error':{'code':429}}
+    if rejection_cost is not None:
+        receipt['usage'] = {'cost':rejection_cost}
+    p.account(receipt,'explicit_rejection')
+    assert (p.SPECIALIST in p.choices('interpret','shape')) is (rejection_cost is not None)
+    assert p.rejected_cost_unknown == int(rejection_cost is None) and p.transport_cost_unknown == 0
     p.account({'choices':[{'message':{'content':'{}'}}]},'successful')
     assert p.SPECIALIST not in p.choices('interpret','shape')
 

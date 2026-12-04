@@ -8,6 +8,7 @@ A success report is written only after every check passes.
 from __future__ import annotations
 
 import ast
+import argparse
 import hashlib
 import json
 import subprocess
@@ -280,17 +281,21 @@ def verify() -> dict[str, Any]:
     }
 
 
-def main() -> int:
+def main(output: Path | None = None) -> int:
     try:
+        destination = (ROOT / output).resolve() if output is not None else REPORT
+        require(destination.is_relative_to(ROOT.resolve()), "report must remain inside private/oro")
         report = verify()
     except (ValidationError, OSError, KeyError, TypeError, ValueError, SyntaxError) as error:
         print(json.dumps({"valid": False, "error": str(error), "success_report_written": False}, ensure_ascii=False))
         return 1
-    REPORT.parent.mkdir(parents=True, exist_ok=True)
-    REPORT.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(json.dumps({"valid": True, "report": str(REPORT.relative_to(ROOT)), "stats": report["stats"]}, ensure_ascii=False))
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(json.dumps({"valid": True, "report": str(destination.relative_to(ROOT)), "stats": report["stats"]}, ensure_ascii=False))
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, help="Save new evidence under private/oro without overwriting an earlier report.")
+    sys.exit(main(parser.parse_args().output))

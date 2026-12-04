@@ -22,7 +22,7 @@ from typing import Any
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = 'multi_optimizer'
-IMPLEMENTATION_ID = 'multi_optimizer.constraint_table.v3'
+IMPLEMENTATION_ID = 'multi_optimizer.constraint_table.v4'
 ABSENT = object()
 
 
@@ -109,6 +109,52 @@ def new_predicate_asserted(text,quote,value):
     return True
 
 
+def positive_revision_asserted(text,quote,value):
+    """A quoted mention is insufficient when its actual clause rejects it."""
+    if not isinstance(text,str) or not quoted(quote,text) or not quoted(str(value),quote):return False
+    pattern=re.compile(r'(?<!\w)'+re.escape(str(value))+r'(?!\w)',re.I)
+    found=False
+    for clause in re.finditer(r'[^.!?;,\n]+[.!?;,\n]*',text):
+        if not pattern.search(clause[0]):continue
+        found=True
+        if '?' in clause[0] or re.search(r"\b(?:not|no|never|unless|maybe|perhaps|if|isn.t|wasn.t|don.t|doesn.t|cannot|can.t)\b",clause[0],re.I):return False
+    return found
+
+
+def conditional_tail(text):
+    cue=re.search(r'\b(?:only if|if|unless|as long as|so long as|on condition(?: that)?|only when|provided(?: that)?)\b',text or '',re.I)
+    return text[cue.end():].strip(' .!;,') if cue else None
+
+
+def explicit_detail_withdrawal(text,detail):
+    return bool(text and detail and quoted(detail,text) and re.search(r'\b(?:withdraw|drop|remove|no longer require)\b',text,re.I) and not re.search(r"\?|\b(?:don.t|do not|never|unless|if|maybe)\b",text,re.I))
+
+
+def fact_reply(value,proposed,actual,expected,operator,quote):
+    """Accept a complete, scoped factual explanation, never a first-token vote."""
+    text=reply_text(value)
+    if not text or quote!=text or proposed is None or actual is ABSENT or actual is None:
+        return None
+    lower=normalized(text)
+    if not re.match(r'^(?:yes|no)\b',lower) or re.search(r"\?|\b(?:if|unless|but|however|except|violat\w*|i said|i meant|doesn.t satisfy|do not satisfy|not what|cannot tell|maybe|perhaps)\b",lower):
+        return None
+    if lower.startswith('yes') is not proposed or normalized(str(actual)) not in lower:
+        return None
+    pair=re.search(re.escape(normalized(str(actual)))+r'\s+(?:is|means|equals)\s+(not\s+)?'+re.escape(normalized(str(expected)))+r'(?:\b|$)',lower)
+    if pair and operator in {'eq','ne'}:
+        verdict=bool(pair.group(1))==(operator=='ne')
+        if verdict is not proposed:return None
+    elif re.search(r'\b(?:not|never|no longer|isn.t|isnt|doesn.t|doesnt)\b',lower[3:]):
+        return None
+    return proposed
+
+
+def separator_only(text,index):
+    ch=text[index]
+    if ch in '.,' and (index>0 and text[index-1].isdigit() or index+1<len(text) and text[index+1].isdigit()):return False
+    return ch in ',.;' and (index==0 or index==len(text)-1 or text[index-1].isspace() or text[index+1].isspace())
+
+
 def interpretation_valid(value):
     if not isinstance(value,dict) or not isinstance(value.get('reply',{}),dict):
         raise ValueError('reply must be a typed proposition')
@@ -184,7 +230,9 @@ def schema_valid(value, schema, _root=None, _depth=0):
     if kind == 'array':
         return isinstance(value, list) and len(value) >= schema.get('minItems', 0) and len(value) <= schema.get('maxItems', 10**9) and all(matches(v, schema.get('items', {})) for v in value)
     if kind == 'string':
-        return isinstance(value, str) and len(value) >= schema.get('minLength', 0) and len(value) <= schema.get('maxLength', 10**9) and ('pattern' not in schema or re.search(schema['pattern'], value) is not None)
+        if not isinstance(value,str) or not schema.get('minLength',0)<=len(value)<=schema.get('maxLength',10**9):return False
+        try:return 'pattern' not in schema or re.search(schema['pattern'],value) is not None
+        except re.error:return False
     if kind in {'number', 'integer'}:
         n = number(value)
         if not isinstance(value, (int, float, Decimal)) or n is None or kind == 'integer' and n != n.to_integral():
@@ -231,12 +279,13 @@ class InferenceModelPolicy:
         self.specialist_attempts = 0
         self.success_cost_unknown = 0
         self.transport_cost_unknown = 0
+        self.rejected_cost_unknown = 0
         self.reported_cost = Decimal(0)
         self.global_disabled = set()
         self.shape_disabled = set()
 
     def choices(self, purpose, shape, finishing=False):
-        specialist = not finishing and not self.success_cost_unknown and not self.transport_cost_unknown and self.specialist_attempts < 2
+        specialist = not finishing and not self.success_cost_unknown and not self.transport_cost_unknown and not self.rejected_cost_unknown and self.specialist_attempts < 2
         options = [self.pin] if self.pin else [self.SPECIALIST, self.LIGHT, self.FALLBACK] if purpose == 'interpret' and specialist else [self.LIGHT, self.FALLBACK]
         return [model for model in options if model not in self.global_disabled and (model, shape) not in self.shape_disabled and (model != self.SPECIALIST or specialist)]
 
@@ -271,6 +320,8 @@ class InferenceModelPolicy:
             self.success_cost_unknown += 1
         elif outcome == 'transport_unknown':
             self.transport_cost_unknown += 1
+        elif outcome == 'explicit_rejection':
+            self.rejected_cost_unknown += 1
         def count(container,key):
             value=container.get(key) if isinstance(container,dict) else None
             return value if type(value) is int and value>=0 else None
@@ -278,6 +329,7 @@ class InferenceModelPolicy:
         return {'cost_usd': str(cost) if cost is not None and cost >= 0 else None,
                 'reported_cost_usd': str(self.reported_cost), 'successful_cost_unknown': self.success_cost_unknown,
                 'transport_cost_unknown': self.transport_cost_unknown,
+                'rejected_cost_unknown': self.rejected_cost_unknown,
                 'prompt_tokens':count(usage,'prompt_tokens') if count(usage,'prompt_tokens') is not None else count(usage,'input_tokens'),
                 'completion_tokens':count(usage,'completion_tokens') if count(usage,'completion_tokens') is not None else count(usage,'output_tokens'),
                 'cached_tokens':count(usage.get('prompt_tokens_details',{}) if isinstance(usage,dict) else {},'cached_tokens'),
@@ -388,13 +440,17 @@ class CandidateTable:
 
     def _validate_contract(self):
         c = self.contract
+        for key in ('choice_groups','relations','fallbacks','clarifications','opening_claims'):
+            if c.get(key,[]) is None:c[key]=[]
+        for key in ('eligibility_by_item','eligibility'):
+            if key in c and c[key] is None:c[key]={}
         if c.get('complete') is not True or c.get('unresolved'):
             raise ValueError('request compilation is incomplete')
         for item in c.get('items', []):
             key = str(item.get('key', ''))
             if not key or key in self.items or not quoted(item.get('quote'), self.query) or type(item.get('quantity')) is not int or item['quantity'] <= 0:
                 raise ValueError('invalid sourced item or quantity')
-            if not isinstance(item.get('kind'), str) or item['kind'] not in item['quote']:
+            if not isinstance(item.get('kind'), str) or normalized(item['kind']) not in normalized(item['quote']):
                 raise ValueError('item kind must come from the request')
             self.items[key] = deepcopy(item)
         if not self.items:
@@ -577,7 +633,7 @@ class CandidateTable:
                 if clause['kind']=='unresolved':
                     raise ValueError('an explicitly unresolved clause blocks completion')
                 covered.update(range(*span))
-            if c.get('coverage_complete') is True and (any(i not in covered for i,ch in enumerate(self.query) if not ch.isspace()) or any(row['kind']=='unresolved' for row in clauses)):
+            if c.get('coverage_complete') is True and (any(i not in covered for i,ch in enumerate(self.query) if not ch.isspace() and not separator_only(self.query,i)) or any(row['kind']=='unresolved' for row in clauses)):
                 missing=''.join(ch for i,ch in enumerate(self.query) if i not in covered)
                 raise ValueError('whole-request coverage has gaps or unresolved clauses; uncovered text: '+missing[:600])
         elif c.get('coverage_complete') is True:
@@ -1141,7 +1197,9 @@ class CandidateTable:
 
     def stock_value(self,offer):
         evidence=self.availability.get(offer.key)
-        if evidence and evidence['revision']==offer.revision and evidence['request_revision']==self.request_revision:
+        # A reading of this exact raw stock label describes the physical offer,
+        # not a shopper preference. Quantity is checked separately on every use.
+        if evidence and evidence['revision']==offer.revision and evidence['quote']==offer.stock:
             return evidence['value']
         return offer.stock
 
@@ -1258,9 +1316,7 @@ class CandidateTable:
         unknown=[]
         if not offer.opened or offer.parent:
             unknown.append('full purchasable SKU')
-        stock=offer.stock
-        reading=self.availability.get(offer.key)
-        if reading and reading['revision']==offer.revision and reading['request_revision']==self.request_revision:stock=reading['value']
+        stock=self.stock_value(offer)
         if stock is False or number(stock) is not None and number(stock)<quantity:
             failed.append('stock')
         elif stock is not True and number(stock) is None:
@@ -1416,7 +1472,7 @@ class CandidateTable:
         elif self.budget:
             if normalized(unit)!=normalized(self.budget['unit']):
                 unknown.append('money unit')
-            elif amount>number(self.budget['value']):
+            elif amount>number(self.budget['value']) or self.budget.get('strict') and amount==number(self.budget['value']):
                 failed.append('budget')
         return {'status':'fail' if failed else 'unknown' if unknown else 'pass','failed':failed,'unknown':unknown,'amount':amount,'unit':unit}
 
@@ -1506,7 +1562,7 @@ class CandidateTable:
     def bounded_baskets(self,domains,limit):
         """Prune proven partial infeasibility before visiting basket leaves."""
         progress={'visited':0,'truncated':False,'pruned':0}
-        price_bound=self.objective.get('mode')=='lexicographic' and len(self.objective.get('criteria',[]))==1 and self.objective['criteria'][0].get('field')=='@price' and self.objective['criteria'][0].get('direction','min')=='min' and not self.fallbacks and not self.voucher and not self.action('quote') and not any(p.get('hard',True) is False for p in self.predicates.values())
+        price_bound=self.objective.get('mode')=='lexicographic' and len(self.objective.get('criteria',[]))==1 and self.objective['criteria'][0].get('field') in {'@price','@payable_total'} and self.objective['criteria'][0].get('direction','min')=='min' and not self.fallbacks and not self.voucher and not self.action('quote') and not self.contract.get('requires_quote') and not any(a.get('payable') for a in self.actions) and not any(p.get('hard',True) is False for p in self.predicates.values())
         if price_bound and all(domain and all(line is not None and self.offers[(line['id'],line.get('sku',''))].price is not None for line in domain) for domain in domains):
             domains=[sorted(domain,key=lambda line:self.offers[(line['id'],line.get('sku',''))].price) for domain in domains]
         else:price_bound=False
@@ -1611,6 +1667,11 @@ class CandidateTable:
         values_known=all(self.objective_values([line]) is not None for line in selected) if self.objective['scope']=='item' else self.objective_values(selected) is not None
         if not values_known:
             return {'status':'unknown','lines':selected,'pending':unresolved,'reason':'selected objective values remain unresolved'}
+        if self.objective['mode']=='pareto':
+            def vector_known(lines):
+                return all(self.objective_values([line]) is not None for line in lines) if self.objective['scope']=='item' else self.objective_values(lines) is not None
+            if any(not vector_known(lines) for lines in ready):
+                return {'status':'unknown','lines':selected,'pending':ready+unresolved,'reason':'a relevant Pareto objective vector remains unknown'}
         if self.objective['mode']=='lexicographic' and any(self.compare(lines,selected) in {None,-1} for lines in ready):
             return {'status':'unknown','lines':selected,'pending':unresolved,'reason':'joint item objectives are incomparable'}
         competitive=[]
@@ -1624,6 +1685,44 @@ class CandidateTable:
             frontier=[lines for lines in ready if not any(self.compare(other,lines)==-1 for other in ready)]
             return {'status':'unknown','lines':selected,'pending':[],'frontier':frontier,'reason':'full frontier delivery needs an explicit supported output contract'}
         return {'status':'ready','lines':selected,'pending':[],'reason':'supported optimum established'}
+
+    def retain_source_conditions(self,source):
+        """Keep every observed authoritative condition even after a partial patch."""
+        if self.source_roles.get(source)!='message':return
+        text=reply_text(self.sources.get(source))
+        if not text:return
+        guard_text=re.sub(r"\bif (?:that helps|you please|that'?s okay with you|that is okay with you)\b",'',text,flags=re.I)
+        def remember(target,detail):
+            if not any(row.get('source')==source and row.get('detail')==detail for row in self.pending):
+                self.pending.append({'target':target,'quote':text,'detail':detail,'source':source,'detail_only':True,'attempted':False})
+            self.approved=None
+        # Strict source-backed price changes carry their literal inequality in
+        # every channel, rather than only when answering a purchase question.
+        for mode,amount,unit in re.findall(r'\b(under|below|less than)\s+(\d+(?:\.\d+)?)\s+([^.!?;,]+)',text,re.I):
+            if self.budget and self.budget.get('source')==source and normalized(unit.strip())==normalized(self.budget['unit']) and number(amount)==number(self.budget['value']):self.budget['strict']=True
+        tail=conditional_tail(guard_text)
+        if tail:
+            # Only already-enforced conditions may be treated as reminders.
+            # A model omitting a delivery/other tail cannot turn it into consent.
+            stock_reminder=bool(re.fullmatch(r'(?:it|they|the items?|the order)\s+(?:is|are|remains?|stays?)\s+(?:still\s+)?(?:in stock|available)',tail,re.I))
+            price=re.fullmatch(r'(?:it costs?|the total is|the price is|keep it)?\s*(under|below|less than|at most|no more than)\s+(\d+(?:\.\d+)?)\s+(.+)',tail,re.I)
+            budget=self.budget
+            represented=bool(price and budget and normalized(price[3])==normalized(budget['unit']) and number(budget['value'])<=number(price[2]) and (price[1].casefold() not in {'under','below','less than'} or number(budget['value'])<number(price[2]) or budget.get('strict')))
+            if not stock_reminder and not represented:
+                remember('unrepresented consent condition',tail)
+        for clause in re.split(r'[.;\n]|,\s*but\s+',text):
+            if not re.search(r'\b(?:must|required|require|needs?|has to|have to)\b',clause,re.I):continue
+            if re.fullmatch(r'\s*(?:yes[ ,]*)?(?:it|they|the items?|the order)\s+must be\s+(?:still\s+)?in stock(?:,? of course)?\s*',clause,re.I):continue
+            represented=False
+            for p in self.predicates.values():
+                if p.get('retired') or p.get('hard',True) is False:continue
+                literal=p.get('value')
+                named=isinstance(literal,(str,int,float)) and type(literal) is not bool and bool(re.search(r'(?<!\w)'+re.escape(str(literal))+r'(?!\w)',clause,re.I))
+                if type(literal) is bool:named=all(re.search(r'(?<!\w)'+re.escape(word)+r'(?!\w)',clause,re.I) for word in re.findall(r'[A-Za-z]+',p['field']))
+                if named and (p.get('source')==source or quoted(p.get('quote'),clause)):
+                    represented=True;break
+            if not represented:
+                remember('unrepresented required clause',clause.strip())
 
     def revise_transaction(self,changes,source,confirmed=False):
         """Commit all authorized changes, or restore every affected table record."""
@@ -1643,10 +1742,23 @@ class CandidateTable:
                 text=reply_text(self.sources[source])
                 if not confirmed:
                     asserted=new_predicate_asserted(text,quote,value) if op=='add' or target.startswith('predicate:') and target.split(':',1)[1] not in self.predicates else revision_asserted(text,quote)
+                    old=self.predicates.get(target.split(':',1)[1]) if target.startswith('predicate:') else None
+                    scoped=bool(old and any(re.search(r'(?<!\w)'+re.escape(str(part))+r'(?!\w)',quote,re.I) for part in (old.get('field'),old.get('value'),old.get('quote')) if part not in (None,'')))
+                    denied=bool(re.search(r"\b(?:do not|don't|never)\s+(?:drop|withdraw|remove|change|set|add|lower|soften)\b|\b(?:unless|maybe|perhaps|if)\b",quote,re.I))
+                    if op=='replace' and old and isinstance(value,(str,int,float,bool)) and not denied:
+                        literal=str(value)
+                        asserted=positive_revision_asserted(text,quote,literal) if old.get('op')=='eq' else quoted(literal,quote) and asserted
                     if op=='withdraw':
-                        asserted=bool(text and re.search(r'\b(?:drop|withdraw|remove|no longer|let go|back burner)\b',quote,re.I)) and not re.search(r"\b(?:do not|don't|never)\s+(?:drop|withdraw|remove)\b",quote,re.I)
+                        asserted=bool(text and re.search(r"\b(?:drop|withdraw|remove|no longer|let go|back burner|doesn.t matter anymore|does not matter anymore|not needed anymore)\b",quote,re.I)) and scoped and not denied
+                    if op in {'set-strength','set_strength'} and scoped and not denied:
+                        asserted=bool(re.search(r'\b(?:prefer|optional|soft|back burner|not essential|not required|nonessential)\b',quote,re.I)) if value is False or isinstance(value,dict) and value.get('hard') is False else asserted
                     if not asserted:
                         raise ValueError('negated, conditional or ambiguous update remains pending')
+                    comparison=value.get('op') if isinstance(value,dict) else (old or {}).get('op')
+                    desired=value.get('value') if isinstance(value,dict) else value
+                    positives=desired if comparison=='one_of' and isinstance(desired,list) else [desired] if comparison=='eq' else []
+                    if op in {'add','replace'} and any(type(v) is not bool and not positive_revision_asserted(text,quote,v) for v in positives):
+                        raise ValueError('positive assignment lacks an affirmative actual source clause')
                 if target.startswith('predicate:') and op in {'withdraw','set-strength','set_strength'}:
                     key=target.split(':',1)[1]; old=self.predicates.get(key)
                     if old is None:
@@ -1668,7 +1780,7 @@ class CandidateTable:
                         hard=value.get('hard') if isinstance(value,dict) else value
                         if type(hard) is not bool:
                             raise ValueError('strength must be an explicit boolean')
-                        if not confirmed and not re.search(r'\b(?:require|must|hard|non-negotiable)\b' if hard else r'\b(?:prefer|optional|soft|back burner)\b',quote,re.I):
+                        if not confirmed and not re.search(r'\b(?:require|must|hard|non-negotiable)\b' if hard else r'\b(?:prefer|optional|soft|back burner|not essential|not required|nonessential)\b',quote,re.I):
                             raise ValueError('strength change needs explicit intent')
                         if hard is old.get('hard',True):
                             continue
@@ -1732,6 +1844,8 @@ class CandidateTable:
             for name,value in saved.items():
                 setattr(self,name,value)
             raise ValueError('atomic shopper update remains unresolved')
+        finally:
+            self.retain_source_conditions(source)
 
     def revise(self,target,value,source,quote):
         return self.revise_transaction([{'target':target,'new_value':value,'quote':quote,'explicit':True}],source)
@@ -1796,6 +1910,7 @@ _RELATE = """Interpret an actually opened listing against the exact current shop
 
 _RELATE += """ Optional availability:[{id,sku,source,quote,value:boolean|integer}] reads the entire exact stock string, preserving negatives, uncertainty and numeric quantity. Optional facts:[{predicate,id,sku,field,value,unit,source,quote,request_quote}] binds an existing unbound shopper predicate to explicit actual title/description text. Quote the full asserted property including negation, preserve the exact requested component, and omit absent/ambiguous evidence. A missing property is not false and a positive substring inside a negative sentence is not evidence."""
 _COMPILE += """ Runtime recovers unique quote spans locally; repeated quotes require a correct span. Reserved clause targets include budget, objective, same_seller, question_limit plus represented item/predicate/duty IDs. Never label binding obligations as context to bypass coverage. Action current_records:{quote} declares full CURRENT record search only when the actual description guarantees it. reply_contract:{quote,path,metadata:[paths]} names the actual shopper reply and explicitly declared transport-only metadata. cart:{rows,id,sku,mode:variant_membership,quote} is a quantity-less exact-variant membership contract only with matching quantity-less add/order interfaces; it never implies add increments. Ordinary quantified carts remain quantified."""
+_INTERPRET += """ For a natural fact answer quote the complete actual reply, not just its yes/no prefix; retain contrary explanations and the exact actual/expected/operator/unit proposition. A clear assertion that a sourced requirement no longer matters may withdraw it; not essential may soften it. Keep the positive target and the scope of any negation separate: 'keep red, not blue' never authorizes blue. A request revision is not approval for the revised order."""
 _INTERPRET += """ Preserve every condition of consent, including 'as long as', 'only when', 'provided', and full negative explanations. A meaning question is an atomic comparison: its enclosing NOT is applied by the table. Do not interpret 'No, that violates my negative requirement' as a contrary atomic fact. Return a precise unresolved proposition rather than guessing missing Boolean scope or missing evidence."""
 
 
@@ -1889,6 +2004,8 @@ class OptimizerEpisode:
                                 self.table.pending.append({**row,'source':nested})
                     except (ValueError,TypeError,KeyError):
                         self.table.pending.append({'target':'transaction','source':nested,'quote':text,'proposed_rows':deepcopy(locals().get('revisions',[]))})
+                    finally:
+                        self.table.retain_source_conditions(nested)
         self.emit('action_outcome',effect=state,terminal=finished,nested_source=bool(self.table.result_sources.get(source+':shopper')))
         return outcome
 
@@ -1954,7 +2071,7 @@ class OptimizerEpisode:
                 if isinstance(status,str) and status.isdigit():
                     status=int(status)
                 if error is not None or body_error is not None or type(status) is int and status>=400:
-                    outcome='explicit_rejection' if type(status) is int and 400<=status<500 else 'transport_unknown'
+                    outcome='explicit_rejection' if type(status) is int and 400<=status<600 else 'transport_unknown'
                     if status in {400,422}:
                         self.model.shape_disabled.add((model,shape))
                     if status in {402,403,404}:
@@ -2177,20 +2294,37 @@ class OptimizerEpisode:
             for mode,value,money in re.findall(r'\b(under|below|less than|at most|no more than)\s+(\d+(?:\.\d+)?)\s+([^.!?;,]+)',actual_text,re.I):
                 if normalized(money.strip())==normalized(unit) and amount is not None:
                     bound=number(value)
+                    carried=self.table.request_revision!=old_revision and self.table.budget and self.table.budget.get('source')==source and normalized(self.table.budget['unit'])==normalized(unit) and number(self.table.budget['value'])<=bound
+                    if carried:
+                        if number(self.table.budget['value'])==bound and mode.casefold() in {'under','below','less than'}:self.table.budget['strict']=True
+                        continue
                     if amount>bound or amount==bound and mode.casefold() in {'under','below','less than'}:
                         answer=None
                         self.table.pending.append({'target':'consent_condition','quote':actual_text,'source':source,'attempted':True,'reason':'the actual payable amount contradicts this explicit approval condition'})
+        self.table.retain_source_conditions(source)
+        if kind=='need_detail' and revision is not None:
+            answer=None
+            if explicit_detail_withdrawal(actual_text,revision.get('detail',revision.get('quote'))):
+                self.table.pending=[row for row in self.table.pending if row is not revision]
+                self.table.request_revision+=1;self.table.approved=None;self.table.quotes.clear()
+                self.table.completed={k:v for k,v in self.table.completed.items() if not self.table.duties[k].get('repeat_on_change',True)}
+                answer=True
         if answer is not None and kind in {'membership','combined'}:
             self.table.confirm_member(item,key,answer,source,canonical(concrete))
         if kind=='consent_scope' and revision is not None:
             answer=literal_answer
+            if answer is None and actual_text and reply.get('quote')==actual_text and reply.get('answer')=='yes' and re.match(r'^\s*yes\b',actual_text,re.I) and re.search(r'\b(?:just|only)\s+(?:a\s+)?reminder\b|\bno (?:new|additional) (?:requirement|condition)\b',actual_text,re.I) and not re.search(r'\b(?:if|unless|but|except|provided)\b|\?',actual_text,re.I):answer=True
             revision['answer']=answer
         if answer is not None and kind=='meaning' and predicate is not None:
             offer=self.table.offers[key]
             # Only an unambiguous answer to the explicitly atomic comparison
             # supplies a verdict. A model's no-only reading of a longer
             # explanation must not invert a nested NOT requirement.
-            answer=literal_answer
+            expected=predicate.get('value')
+            if predicate.get('reference'):
+                reference=predicate['reference'];ref=self.table.offers.get((str(reference['id']),str(reference.get('sku',''))))
+                expected=self.table.value(ref,reference['field'])[0] if ref and ref.opened else ABSENT
+            answer=literal_answer if literal_answer is not None else fact_reply(response,answer,self.table.value(offer,predicate['field'])[0],expected,predicate['op'],reply.get('quote'))
             if predicate.get('reference'):
                 reference=predicate['reference'];ref=self.table.offers.get((str(reference['id']),str(reference.get('sku',''))))
                 if not ref or not ref.opened or self.table.value(ref,reference['field'])[0] is ABSENT:answer=None
@@ -2214,7 +2348,7 @@ class OptimizerEpisode:
                     pass
             elif answer is True and revision.get('proposed') is not None:
                 try:
-                    self.table.revise(revision['target'],revision['proposed'],source,response if isinstance(response,str) else canonical(response))
+                    self.table.revise_transaction([{'target':revision['target'],'new_value':revision['proposed'],'quote':actual_text,'explicit':True}],source,confirmed=True)
                 except (ValueError,KeyError):
                     pass
             elif answer is False:
@@ -2268,14 +2402,14 @@ class OptimizerEpisode:
             if guarded and consent_key not in self.consent_reconfirmations and not self.table.pending:
                 self.consent_reconfirmations.add(consent_key)
                 scoped={}
-                self.ask('You said '+canonical(actual_text)+'. Does that add no new requirement and only refer to the already stated requirements? If it adds a condition, state it. This clarification does not approve a purchase.','consent_scope',lines,revision=scoped)
+                self.ask('You said '+canonical(actual_text)+'. Is that just a reminder of the existing requirements? If you require any additional condition, state it. This answer does not approve a purchase.','consent_scope',lines,revision=scoped)
                 if scoped.get('answer') is True:
                     self.proposal_replies.pop(proposal,None)
                     return self.ask(text,kind,lines,item,key,duty)
-            return False
+            return any(not row.get('attempted') for row in self.table.pending)
         if kind!='preference':
             self.proposal_replies[proposal]='unknown' if answer is None else 'answered'
-        return answer is True or kind not in {'approval','combined'} and answer is not None or self.table.request_revision>old_revision
+        return answer is True or kind not in {'approval','combined'} and answer is not None or self.table.request_revision>old_revision or any(not row.get('attempted') for row in self.table.pending)
 
     def describe(self,lines):
         labels=[]
@@ -2340,6 +2474,11 @@ class OptimizerEpisode:
             if revision.get('attempted'):
                 continue
             revision['attempted']=True
+            rows=revision.get('proposed_rows') or [revision]
+            if revision.get('detail_only') or not all(row.get('op',row.get('action','replace'))=='withdraw' or row.get('new_value',row.get('proposed',row.get('value'))) is not None for row in rows):
+                revision['detail_only']=True
+                text='Your requirement '+canonical(revision.get('detail',revision.get('quote','')))+' is still unresolved. Please state the exact required property and value for '+str(revision.get('target','this item'))+', or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.'
+                return self.ask(text,'need_detail',revision=revision)
             def describe(row):
                 target=str(row.get('target','unresolved requirement'))
                 operation=row.get('op',row.get('action','replace'))
@@ -2419,7 +2558,8 @@ class OptimizerEpisode:
                                 if expected is ABSENT or expected is None:continue
                             actual_unit=self.table.value(offer,predicate['field'])[1]
                             if predicate.get('unit') and normalized(actual_unit)!=normalized(predicate['unit']) and not (isinstance(actual,str) and predicate['unit'] in actual):continue
-                            text=f"Atomic fact only for {offer.title} ({offer.identifier}): is {predicate['field']}={actual} {predicate['op']} {expected} {predicate.get('unit','')}? Answer Yes or No to this comparison alone; any enclosing NOT is applied separately."
+                            operator={'eq':'the same as','ne':'different from','ge':'at least','gt':'greater than','le':'at most','lt':'less than','one_of':'one of'}[predicate['op']]
+                            text=f"For {offer.title} ({offer.identifier}), is its {predicate['field']} value {actual} {operator} {expected} {predicate.get('unit','')}? Please answer about this fact alone, rather than the whole shopping request."
                             resolved=self.ask(text,'meaning',item=item,key=key,predicate=predicate)
                             # Meaning needs a typed pair-specific record; never rewrite hard predicates from a yes.
                             return resolved
@@ -2511,7 +2651,7 @@ class OptimizerEpisode:
         # distinguishing attribute, never from a fixed product/property map.
         if not self.table.clarifications or all(h['status'] in {'answered','no_preference'} or h['attempts']>=2 for h in self.table.clarifications.values()):
             reserved=sum(d['kind']=='approval' and k not in self.table.completed for k,d in self.table.duties.items())
-            allowance=self.table.question_limit['value']-self.table.questions if self.table.question_limit else max(0,3-self.table.questions)
+            allowance=self.table.question_limit['value']-self.table.questions if self.table.question_limit else max(0,self.maximum-self.step-self.reserve(optional_change=True)[0])
             if allowance>reserved and self.maximum-self.step>5+int(bool(self.table.contract.get('requires_cart')))*2:
                 explicit={p['field'] for p in self.table.predicates.values()}|{c['field'] for c in self.table.objective.get('criteria',[])}|{h['field'] for h in self.table.clarifications.values()}
                 for item in self.table.items:

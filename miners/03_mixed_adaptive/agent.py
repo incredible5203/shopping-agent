@@ -1,7 +1,7 @@
 """Private ORO submission. Runtime-derived evidence; no archived agent imports."""
 from __future__ import annotations
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v3'
+IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v4'
 import json
 import math
 import re
@@ -39,15 +39,27 @@ def _reply_polarity(value, *, scope=None):
         return True
     if re.fullmatch(r"(?:no|nope|no thanks|no thank you)(?:[, .]+(?:thanks|thank you|please))*", text):
         return False
-    if scope == 'revision' and re.fullmatch(r"no[, .]+keep (?!.*\b(?:but|if|unless|instead)\b).+", text):
+    if scope == 'revision' and re.fullmatch(r"(?:no[, .]+)?(?:don't|do not) change (?:it|that|anything)", text):
         return False
     if re.search(r'\b(?:if|unless|but|except|instead|maybe|perhaps|not|need|prefer)\b', text):
         return None
-    if re.fullmatch(r"(?:yes|sure|correct|absolutely|go ahead|that's right|okay)(?:[,! .]+(?:please|please proceed|please change it|it is|it does|that is right|that's right|that's correct|that is correct|that's my requirement|that's the one(?: i want)?|that is the one(?: i want)?|go ahead(?: and buy it)?|i approve(?: the purchase)?|you may buy it|buy it))*", text):
+    if re.fullmatch(r"(?:yes|yep|sure|correct|absolutely|go ahead|that's right|okay)(?:[,! .]+(?:please|please proceed(?: with the purchase)?|that works for me|please change it|it is|it does|that is right|that's right|that's correct|that is correct|that's my requirement|that's the one(?: i want)?|that is the one(?: i want)?|go ahead(?: and buy it)?|i approve(?: the purchase)?|you may buy it|buy it))*", text):
         return True
     if re.fullmatch(r"(?:it isn't|it is not)(?:[,.! ]+please)?", text):
         return False
     return None
+
+def _neutral_approval_attempt(value):
+    value = _reply_value(value)
+    return isinstance(value, str) and bool(re.fullmatch(r"\s*(?:i(?: am|'m) (?:uncertain|unsure)|i (?:do not|don't) know|not sure|uncertain|unsure|maybe|perhaps)[.!]?\s*", value, re.I))
+
+
+def _conditional_statement(value):
+    value = _reply_value(value)
+    if isinstance(value,dict):
+        return bool(any(value.get(key) for key in ('condition','conditions'))) or any(_conditional_statement(value[key]) for key in ('statement','text','message','content','reply') if isinstance(value.get(key),str))
+    return isinstance(value, str) and bool(re.search(r"\b(?:if|unless|but|provided(?: that)?|except|as long as|so long as|on condition that|only when|only after|subject to|not|instead|must|need)\b", value, re.I))
+
 
 def _stock_fact(value):
     if isinstance(value, bool) or type(value) is int and value >= 0:
@@ -1600,7 +1612,7 @@ class DecisionEvidence:
                 identity = key[0] + (', SKU ' + key[1] if key[1] else '')
                 text = 'For your requested ' + self.intents[item]['kind'] + ' with qualifiers ' + _stable(self.intents[item].get('qualifiers', {})) + ', does the listing ' + candidate.title + ' (' + identity + ') with observed attributes ' + _stable(facts.attributes) + ' itself satisfy the requested product kind, including the requested component or bundle? Please answer yes or no.'
                 binding = {'kind': kind, 'key': key, 'item': item, 'snapshot': snapshot, 'step': step}
-                concise = 'Is listing ' + identity + ' itself your requested ' + self.intents[item]['kind'] + (' with ' + _stable(self.intents[item]['qualifiers']) if self.intents[item].get('qualifiers') else '') + '? Yes/no.'
+                concise = 'Is ' + candidate.title[:35] + ' (' + identity + ') itself your requested ' + self.intents[item]['kind'] + (' with ' + _stable(self.intents[item]['qualifiers']) if self.intents[item].get('qualifiers') else '') + '? Yes/no.'
                 if kind == 'membership_approval':
                     procedure_id = str(entry.get('procedure_id', ''))
                     procedure = state.engine.procedures.get(procedure_id)
@@ -1617,7 +1629,7 @@ class DecisionEvidence:
                     text = ('Does ' + candidate.title + ' (' + identity + ') itself meet your requested ' + self.intents[item]['kind'] +
                         (' ' + _stable(self.intents[item]['qualifiers']) if self.intents[item].get('qualifiers') else '') +
                         ', and may I buy ' + str(lines[0].quantity) + ' for ' + str(payable.amount) + ' ' + payable.unit + '? Yes/no.')
-                    concise = ('Is ' + identity + ' your ' + self.intents[item]['kind'] + (' ' + _stable(self.intents[item]['qualifiers']) if self.intents[item].get('qualifiers') else '') + '; buy ' + str(lines[0].quantity) + ' for ' + str(payable.amount) + ' ' + payable.unit + '? Yes/no.')
+                    concise = ('Is ' + candidate.title[:25] + ' (' + identity + ') your ' + self.intents[item]['kind'] + (' ' + _stable(self.intents[item]['qualifiers']) if self.intents[item].get('qualifiers') else '') + '; buy ' + str(lines[0].quantity) + ' for ' + str(payable.amount) + ' ' + payable.unit + '? Yes/no.')
                     binding.update(procedure_id=procedure_id, lines=lines, cart_snapshot=state.cart_fingerprint(lines))
             elif kind == 'opening':
                 claim_id = str(entry.get('claim_id', ''))
@@ -2163,7 +2175,7 @@ class InferenceModelPolicy:
             self.explicit_rejections += 1
         elif outcome == 'transport_unknown':
             self.uncertain_dispatches += 1
-        if cost is None and outcome != 'explicit_rejection':
+        if cost is None:
             self.cost_unknown_calls += 1
             if outcome == 'success':
                 self.missing_cost_successes += 1
@@ -2262,6 +2274,7 @@ class LivePlan:
         self.runtime_authorities = {}
         self.revision_questions = {}
         self.confirmed_revisions = []
+        self.pending_reply_conditions, self.reply_condition_questions = {}, {}
         self.failed_actions = {}
         self.business_failures = []
         self.last_stock_change = {}
@@ -2350,6 +2363,8 @@ class LivePlan:
                     self.sources[source_id] = {'role': 'shopper', 'value': deepcopy(value), 'tool': name,
                         'args': deepcopy(args), 'kind': 'nested_shopper', 'observed_step': step,
                         'parent_source': str(step), 'path': contract['shopper_path'], 'event_id': event}
+                    if _conditional_statement(value) and _reply_polarity(value) is None and not _neutral_approval_attempt(value):
+                        self.pending_reply_conditions[source_id] = {'text':_reply_value(value),'source_id':source_id}
                     self.process_dirty = True
         return row
 
@@ -2751,6 +2766,8 @@ class LivePlan:
         if match is None and unit:
             pattern = r'\s*(?:actually[, ]+)?(?:i can |i will |i )?(?:only )?(?:spend|pay|afford)\s+([0-9]+(?:\.[0-9]+)?)\s+' + re.escape(unit) + r'(?:\s+(?:now|maximum|at most))?\s*[.!]?\s*'
             match = re.fullmatch(pattern, text, re.I)
+        if match is None and unit:
+            match = re.fullmatch(r"\s*(?:i (?:can't|cannot) go over|make it)\s+([0-9]+(?:\.[0-9]+)?)\s+" + re.escape(unit) + r'(?:\s+max(?:imum)?)?\s*[.!]?\s*',text,re.I)
         return bool(match and _decimal(match[1]) == _decimal(value))
 
     def prepare_confirmed_revisions(self, patch):
@@ -2810,9 +2827,24 @@ class LivePlan:
                 'before': before, 'stamp': stamp, 'registered_step': self.current_step}
             self.work.insert(0, {'kind': 'question', 'required': True, 'tool_name': name, 'args': args, 'benefit': 10})
 
+    def condition_recovery(self):
+        if self.ambiguous_effects or self.confirmed_terminal_effects:
+            return
+        for source_id, record in self.pending_reply_conditions.items():
+            if any(row['source_id'] == source_id for row in self.reply_condition_questions.values()):
+                continue
+            text = 'Do you withdraw the additional condition from reply '+source_id+': '+str(record['text'])+'? Yes withdraws only it; all established requirements stay.'
+            action = self.message_action(text)
+            if action is None:
+                self.advisory_diagnostics.append('The unresolved condition cannot fit an exact withdrawal question.')
+                continue
+            name,args,_ = action
+            self.reply_condition_questions[_stable((name,args))] = {'source_id':source_id,'registered_step':self.current_step}
+            self.work.insert(0,{'kind':'question','required':True,'tool_name':name,'args':args,'benefit':11})
+
     def schedule_observed_question(self):
         """Use revisable store evidence to choose one useful optional property."""
-        if len(self.profile.opened) < 2 or self.pending_revisions or self.pending_rule_revisions or self.unbound_requirements or self.decision_evidence().opening_claims:
+        if len(self.profile.opened) < 2 or self.pending_reply_conditions or self.pending_revisions or self.pending_rule_revisions or self.unbound_requirements or self.decision_evidence().opening_claims:
             return
         if any(task.get('kind') == 'question' for task in self.work):
             return
@@ -2852,6 +2884,15 @@ class LivePlan:
         if before != question['before']:
             return
         answer = _reply_polarity(observation, scope='revision')
+        reply = _reply_value(observation)
+        new_value = question['value'] if kind == 'rule' else question['value'].get('value')
+        old_value = before if kind == 'rule' else self.requirements.get(target,{}).get('value')
+        old_unit = str(self.protected_rules.get('money_unit','')) if kind == 'rule' and target == 'budget' else str(self.requirements.get(target,{}).get('unit',''))
+        retained = r'\s*(?:no[, .]+)?keep (?:it (?:at|as) )?'+re.escape(str(old_value))+(r'(?:\s+'+re.escape(old_unit)+')?' if old_unit else '')+r'\s*[.!]?\s*'
+        if answer is None and isinstance(reply,str) and re.fullmatch(retained,reply,re.I):
+            answer = False
+        if answer is None and isinstance(reply,str) and re.fullmatch(r'\s*(?:yes|yep)[,! .]+'+re.escape(str(new_value))+r'\s*[.!]?\s*',reply,re.I):
+            answer = True
         if answer is False:
             (self.pending_rule_revisions if kind == 'rule' else self.pending_revisions).pop(target, None)
             if kind == 'rule':
@@ -3315,6 +3356,8 @@ class LivePlan:
         source_id = str(entry.get('source_id', ''))
         source = self.sources.get(source_id, {})
         if self.ordinary_rule(entry, key, value, action):
+            if not _conditional_statement(source.get('value')):
+                self.pending_reply_conditions.pop(source_id,None)
             return True
         record = self.authority_record(entry)
         if entry.get('field') != key or str(entry.get('authority', {}).get('source_id')) != source_id or (not self.grounded(entry, shopper_only=False)) or (not record) or (record.get('field') != key) or (record.get('action') != action) or ('value' not in record):
@@ -3801,6 +3844,7 @@ class LivePlan:
         self.compile_clarifications(patch)
         self.route_acquisition()
         self.revision_recovery()
+        self.condition_recovery()
         self.schedule_observed_question()
         for reconciliation in patch.get('effect_reconciliations', []):
             source = self.sources.get(str(reconciliation.get('source_id')), {})
@@ -4205,6 +4249,15 @@ class LivePlan:
         self.normalize_result(observation, name, args, role, step, finished=finished)
         if kind == 'message':
             self.questions_used += 1
+            signature = _stable((name,args))
+            withdrawal = self.reply_condition_questions.get(signature)
+            polarity = _reply_polarity(observation)
+            if withdrawal and step > withdrawal['registered_step']:
+                if polarity is True:self.pending_reply_conditions.pop(withdrawal['source_id'],None)
+            elif signature not in self.revision_questions:
+                approval_context = bool(role.get('procedure_id')) or any(binding[0] == signature for binding in self.procedure_actions.values())
+                if polarity is None and not _neutral_approval_attempt(observation) and (approval_context or _conditional_statement(observation)):
+                    self.pending_reply_conditions[str(step)] = {'text':_reply_value(observation),'source_id':str(step)}
         if role.get('procedure_id'):
             self.procedure_attempts[str(role['procedure_id'])] = str(step)
             approved_lines = self.cart if self.cart and (not self.cart_dirty) else self.procedure_proposals.get(str(role['procedure_id']), [])
@@ -4317,7 +4370,7 @@ class LivePlan:
         schema = function.get('parameters', {}).get('properties', {})
         if any(_key(field) in {'quantity','count','units','amount'} for field in schema):
             return False
-        return bool(re.search(r'\b(?:add|buy|purchase|order)\s+(?:exactly\s+)?(?:one|a single)\s+(?:item|listing|product|unit|variant)\b|\b(?:place|submit)\s+(?:an? |the )?order\s+for\s+(?:one|a single)\s+(?:item|listing|product|unit|variant)\b|\badd a specific variant to the cart\b|\border (?:the|a) (?:listing|item|product)\s*\(one unit\)', description, re.I))
+        return bool(re.search(r'\b(?:add|buy|purchase|order)\s+(?:exactly\s+)?(?:one|1|a single)\s+(?:item|listing|product|unit|variant)\b|\b(?:place|submit)\s+(?:an? |the )?order\s+for\s+(?:one|1|a single)\s+(?:item|listing|product|unit|variant)\b|\badd a specific variant to the cart\b|\border (?:the|a) (?:listing|item|product)\s*\(one unit\)', description, re.I))
 
     def finish_only_contract(self, name):
         description = str(self.tools.get(name, {}).get('function', {}).get('description', ''))
@@ -4328,6 +4381,12 @@ class LivePlan:
 
     def terminal_lines(self, args: dict[str, Any], role: dict[str, Any]) -> list[CartLine]:
         if role.get('id_path'):
+            function=self.tools.get(role.get('tool'),{}).get('function',{})
+            root_id=role['id_path'][0] if role['id_path'] else None
+            absent=_path(args,role['id_path']) is None and role.get('lines_path') is None
+            description=str(function.get('description',''))
+            if absent and root_id not in function.get('parameters',{}).get('required',[]) and re.search(r'\border for (?:a |the )?(?:variant|item|product) in the cart\b',description,re.I):
+                return self.cart if not self.cart_dirty and not self.process_dirty else []
             rows = _path(args, role.get('lines_path')) if role.get('lines_path') is not None else [args]
             if not isinstance(rows, list):
                 return []
@@ -4386,7 +4445,7 @@ class LivePlan:
         signature = _stable((name, args))
         if kind in {'buy', 'decline', 'cart_add', 'cart_remove'} and self.confirmed_terminal_effects:
             return False, 'a terminal business effect is already accepted; only observations or remaining nonmutating duties may continue until finished'
-        if kind in {'buy', 'decline'} and self.ambiguous_effects:
+        if (kind in {'buy', 'decline'} or kind == 'message' and role.get('procedure_id') and self.engine.procedures.get(str(role.get('procedure_id'))) and self.engine.procedures[str(role.get('procedure_id'))].repeat_on_change) and self.ambiguous_effects:
             return False, 'a delivered terminal action has an unknown business effect; reconcile its actual outcome before another mutation'
         rejected = self.rejected_proposals.get(signature)
         if rejected and rejected['context'] == self.proposal_context(rejected['keys']):
@@ -4425,6 +4484,8 @@ class LivePlan:
             if not permitted:
                 return (False, reason)
             signature = _stable((name, args))
+            if signature in self.reply_condition_questions and any(source.get('role') == 'shopper' and _stable((source.get('tool'),source.get('args'))) == signature for source in self.sources.values()):
+                return False,'this exact condition withdrawal already has a response'
             revision_question = self.revision_questions.get(signature)
             if revision_question and any(source.get('role') == 'shopper' and _stable((source.get('tool'), source.get('args'))) == signature for source in self.sources.values()):
                 return (False, 'this revision confirmation already has a response')
@@ -4472,6 +4533,8 @@ class LivePlan:
                 return (False, 'cart additions need exact item identities and quantities')
         if kind not in {'buy', 'decline'}:
             return (True, 'nonterminal action ready')
+        if self.pending_reply_conditions:
+            return False, 'an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it'
         if self.clause_unresolved:
             return False, 'initial request clause coverage or intent remains unresolved'
         if self.constraint_diagnostics or self.plan.get('requirements_complete') is not True:
@@ -4661,7 +4724,7 @@ def run_episode(problem_data: dict[str, Any], family: str=BUILD_FAMILY, *, telem
         cited_sources(state.procedure_specs, required)
         cited_sources(state.plan, required)
         cited_sources(state.clarifications.summary(), required)
-        unresolved = {'requirements': state.pending_revisions, 'request_rules': state.pending_rule_revisions, 'store_changes': state.pending_change_sources, 'field_bindings': sorted(state.unbound_requirements)}
+        unresolved = {'requirements': state.pending_revisions, 'request_rules': state.pending_rule_revisions, 'store_changes': state.pending_change_sources, 'reply_conditions': state.pending_reply_conditions, 'field_bindings': sorted(state.unbound_requirements)}
         cited_sources(unresolved, required)
         for quote in state.cost_quotes.values():
             evidence = quote.get('evidence')

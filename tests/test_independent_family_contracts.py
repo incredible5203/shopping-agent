@@ -644,9 +644,17 @@ def test_observed_reasoning_cannot_supply_a_purchase_plan(candidate, monkeypatch
 def test_known_provider_rejection_does_not_disable_future_specialist(candidate, monkeypatch, record_property):
     world = World(approval=True, replies=["Certainly, proceed with the purchase."])
     proxy, _ = run_world(candidate, monkeypatch, world, record_property,
+                         reject=lambda count, payload: {"error": {"code": 429, "message": "rate limited"}, "usage": {"cost": 0}} if count == 1 else NotImplemented)
+    purchased_lines(world)
+    assert SONNET in [row["model"] for row in proxy.requests[2:]], "An explicitly zero-billed rejection preserves optional specialist eligibility"
+
+
+def test_rejected_response_without_billing_keeps_optional_specialist_suppressed(candidate, monkeypatch, record_property):
+    world = World(approval=True, replies=["Certainly, proceed with the purchase."])
+    proxy, _ = run_world(candidate, monkeypatch, world, record_property,
                          reject=lambda count, payload: {"error": {"code": 429, "message": "rate limited"}} if count == 1 else NotImplemented)
     purchased_lines(world)
-    assert SONNET in [row["model"] for row in proxy.requests[2:]], "A known rejected request must not be recorded as a successful response with unknown billed cost"
+    assert SONNET not in [row["model"] for row in proxy.requests[1:]], "Rejection status alone does not establish a zero bill"
 
 
 def test_success_without_cost_metadata_keeps_unknown_cost_conservative(candidate, monkeypatch, record_property):

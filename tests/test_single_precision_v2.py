@@ -193,11 +193,19 @@ def extract(agent, policy, proxy, task="single.request", purpose="extract"):
     return policy.extract(proxy, task, {}, agent.time.monotonic()+270, lambda *args, **kwargs: None, purpose=purpose)
 
 
-def test_definite_rejection_does_not_disable_specialist_but_ambiguous_dispatch_does(agent):
+@pytest.mark.parametrize("rejection_cost", [None, 0])
+def test_definite_rejection_separates_dispatch_certainty_from_missing_billing(agent, rejection_cost):
     policy = agent.InferenceModelPolicy()
-    rejected = Replies([SimpleNamespace(data={"error": {"code": 429}}, error=None), completed()])
+    body = {"error": {"code": 429}}
+    if rejection_cost is not None:
+        body["usage"] = {"cost": rejection_cost}
+    rejected = Replies([SimpleNamespace(data=body, error=None), completed()])
     assert extract(agent, policy, rejected) == {}
-    assert policy.chain("reply")[0] == policy.SPECIALIST
+    assert policy.indeterminate_dispatches == 0
+    # A definite rejection does not supply a bill. Only the explicit cost
+    # control keeps the optional specialist eligible after this response.
+    assert (policy.SPECIALIST in policy.chain("reply")) is (rejection_cost is not None)
+    assert policy.rejected_missing_cost == int(rejection_cost is None)
     ambiguous = Replies([SimpleNamespace(data=None, error={"status": 503}), completed()])
     assert extract(agent, policy, ambiguous) == {}
     assert policy.SPECIALIST not in policy.chain("reply")

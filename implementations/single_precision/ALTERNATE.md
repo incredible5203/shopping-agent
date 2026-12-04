@@ -1,5 +1,11 @@
 # Independent precision candidate: obligation graph
 
+Current source identity: **`single_precision.obligation_graph.v2`**. The latest changes and checks are
+recorded in [the single remediation record](../../notes/six-candidate-remediation/single.md)
+and [the six-candidate delivery record](../../notes/six-candidate-remediation.md).
+The checkpoint descriptions and test totals below document earlier revisions;
+they do not supersede that current record.
+
 `alternate.py` is the standalone source for
 `single_precision.obligation_graph.v1`. The repaired primary source is
 `agent.py`, `single_precision.verification_fsm.v3`. Packaging maps these sources

@@ -147,7 +147,7 @@ def test_transaction_real_budget_cut_retires_old_consent(alternate,monkeypatch):
 
 def test_alternate_has_distinct_workflow_identity_and_no_engine_imports(alternate):
     text=(BASE/'implementations/mixed_adaptive/alternate.py').read_text()
-    assert alternate.IMPLEMENTATION_ID=='mixed_adaptive.transaction_workflow.v1'
+    assert alternate.IMPLEMENTATION_ID=='mixed_adaptive.transaction_workflow.v2'
     assert all(name not in text for name in ('class LivePlan','class StrategyEngine','class DecisionEvidence','from strategy_engine','from mining_runtime'))
     assert len(text.encode())<900000
 
@@ -188,7 +188,10 @@ def test_approval_is_rendered_from_verified_proposition(alternate,monkeypatch):
     world=CartWorld();execute(alternate,world,monkeypatch,UnrelatedText)
     assert world.finished and world.bought==['a']
     messages=[row['args']['message'] for row in world.calls if row['name']=='AskShopper']
-    assert messages==['May I buy 1 x a (item 1) for 30 credits?']
+    assert len(messages)==1
+    assert messages[0].startswith(f"May I buy 1 x {world.rows['a']['title']} ")
+    assert '(a, item 1)' in messages[0] and messages[0].endswith(' for 30 credits?')
+    assert 'color' in messages[0] and 'red' in messages[0]
 
 
 @pytest.mark.parametrize('reply',['No, thanks.','Yes if cheap.','No need to buy it.','No worries, but confirm the price?'])
