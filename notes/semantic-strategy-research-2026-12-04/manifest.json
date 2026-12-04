@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "research_date": "2026-12-04",
+  "scope": "Research and implementation plan only. No active miner, frozen baseline, preserved control, original review, archive source or existing test changed.",
+  "private_analyzed_commit": "c1976b5633656cd71ad33a0c8c219cc7edbad5bd",
+  "public_source_commit": "cded183d1f67b74677a2e5600734a5b1064f9e90",
+  "active_artifacts": [
+    {
+      "family": "single_precision",
+      "implementation_id": "single_precision.verification_fsm.v2",
+      "source": {
+        "path": "implementations/single_precision/agent.py",
+        "bytes": 148763,
+        "sha256": "c9578787b42d52694097b9fa3de674d423b978d26420fe689c54e6bb8d599666"
+      },
+      "artifact": {
+        "path": "miners/01_single_precision/agent.py",
+        "bytes": 148763,
+        "sha256": "c9578787b42d52694097b9fa3de674d423b978d26420fe689c54e6bb8d599666"
+      },
+      "source_artifact_equal": true,
+      "equal_analyzed_commit": true
+    },
+    {
+      "family": "multi_optimizer",
+      "implementation_id": "multi_optimizer.constraint_table.v2",
+      "source": {
+        "path": "implementations/multi_optimizer/agent.py",
+        "bytes": 144577,
+        "sha256": "80adeb10f5972d66e19bd73e92b3c7ebd2364d0d5152132a285f6eeb42c100ee"
+      },
+      "artifact": {
+        "path": "miners/02_multi_optimizer/agent.py",
+        "bytes": 144577,
+        "sha256": "80adeb10f5972d66e19bd73e92b3c7ebd2364d0d5152132a285f6eeb42c100ee"
+      },
+      "source_artifact_equal": true,
+      "equal_analyzed_commit": true
+    },
+    {
+      "family": "mixed_adaptive",
+      "implementation_id": "mixed_adaptive.orchestrator.v2",
+      "source": {
+        "path": "implementations/mixed_adaptive/agent.py",
+        "bytes": 322754,
+        "sha256": "2b7ae428f33c4336e57798baeffa952f254e82760b818508fa52f83dc1a0bfee"
+      },
+      "artifact": {
+        "path": "miners/03_mixed_adaptive/agent.py",
+        "bytes": 322754,
+        "sha256": "2b7ae428f33c4336e57798baeffa952f254e82760b818508fa52f83dc1a0bfee"
+      },
+      "source_artifact_equal": true,
+      "equal_analyzed_commit": true
+    }
+  ],
+  "preservation": {
+    "prior_manifest": {
+      "path": "notes/remediation-evidence/round4-2026-12-04/manifest.json",
+      "bytes": 21488,
+      "sha256": "6dd1492aca8fa25c4a5b9086c5ea330def2fde709d8387c38114f80068291f0b"
+    },
+    "prior_file_bindings_verified": 70,
+    "all_prior_bindings_match": true,
+    "tracked_private_files_equal_analyzed_commit": true,
+    "public_working_tree_clean": true,
+    "frozen_baselines_and_original_mixed_control_unchanged": true,
+    "historical_winner_sources_not_executed": true
+  },
+  "local_document_checks": {
+    "markdown_documents": 5,
+    "existing_local_link_targets": 58,
+    "python_scripts_ast_parsed": 5,
+    "json_documents_parsed": 7
+  },
+  "validation_record": "notes/semantic-strategy-research-2026-12-04/validation.json",
+  "files": [
+    {
+      "path": "notes/semantic-routing-and-recovery-plan.md",
+      "bytes": 18801,
+      "sha256": "a228f0d7caa77ca06de247a2f9d52e66a43e091ef5527fdf63779792ed0402b5"
+    },
+    {
+      "path": "notes/semantic-strategy-research-2026-12-04/README.md",
+      "bytes": 3542,
+      "sha256": "068b34edff0999f03442db28001c4eef21b17e6aa9fe653c2ce6565edbcbd1ac"
+    },
+    {
+      "path": "notes/semantic-strategy-research-2026-12-04/analyze_competition_recovery.py",
+      "bytes": 5591,
+      "sha256": "f07d8e3a849b57d40f195add4ae51a96db49f5ddf7a2e878c986298bc23fe759"
+    },
+    {
+      "path": "notes/semantic-strategy-research-2026-12-04/competition-recovery-evidence.json",
+      "bytes": 58116,
+      "sha256": "b8b1f5f4e8cd94b528033392015dd5a2404fe9e944df5382bd9cabfa063c22d0"
+    },
+    {
+      "path": "notes/semantic-strategy-research-2026-12-04/evidence_snapshot.json",
+      "bytes": 24499,
+      "sha256": "ffc752a0edda863dd7c71edc613484aec760b13ab83d8ddcdb2d5035bf4484b2"
+    },
+    {
+      "path": "notes/semantic-strategy-research-2026-12-04/evidence_snapshot.py",
+      "bytes": 5361,
+      "sha256": "9d0309e8863ca7f4bcc935caaaff40692b08034a607a9cd556bbc3c63334cc81"
+    },
+    {
+      "path": "notes/semantic-strategy-research-2026-12-04/logic-and-decoys.md",
+      "bytes": 37236,
+      "sha256": "14cba7f1eec6c04c87c2fb2809eca2621226e7b0a2dd34a8c9e4954a02bf1507"
+    },
+    {
+      "path": "notes/semantic-strategy-research-2026-12-04/nonterminal-refusal-probe.json",
+      "bytes": 23580,
+      "sha256": "81adddb0660de8f88e3790080c28f07e253faaed670902f5095c6245b8cc33da"
+    },
+    {
+      "path": "notes/semantic-strategy-research-2026-12-04/probe_nonterminal_refusal.py",
+      "bytes": 5210,
+      "sha256": "2dfe804f4e401fb44ba7ccb025ba8e191183d46aaccb4a11ada6ed55f2c9e583"
+    },
+    {
+      "path": "notes/semantic-strategy-research-2026-12-04/raw-feedback-timing-scan.json",
+      "bytes": 1191024,
+      "sha256": "6d120e9d7dc03fee2ed5c30918a1be18d7dbdb0b90fa5899e60a0fab6ea18e83"
+    },
+    {
+      "path": "notes/semantic-strategy-research-2026-12-04/recovery-importance.md",
+      "bytes": 10461,
+      "sha256": "4d2d70ec806f106ee0957428c9b92c4b9ebba074ff1762e907c38cb8d0a284f6"
+    },
+    {
+      "path": "notes/semantic-strategy-research-2026-12-04/requirement-timing-evidence.json",
+      "bytes": 39491,
+      "sha256": "1847ed7f697ee4320bda7b8db978a78a7a270bb35afece25dc64ebe68502fe42"
+    },
+    {
+      "path": "notes/semantic-strategy-research-2026-12-04/requirement-timing-evidence.py",
+      "bytes": 6611,
+      "sha256": "953a91dad11e583ea2bf904f3ee952cf4f9efb99e4f398b38561c537bf5ae40a"
+    },
+    {
+      "path": "notes/semantic-strategy-research-2026-12-04/requirement-timing.md",
+      "bytes": 16361,
+      "sha256": "e52458983d89e9d7227865744e9847470013b9e047ae34a2468a73051cfc4962"
+    },
+    {
+      "path": "notes/semantic-strategy-research-2026-12-04/scan_raw_feedback_timing.py",
+      "bytes": 14570,
+      "sha256": "82e1ab5c9c24d7c16473c67309ffec4bd3f2f63de018e00d186573db5993146d"
+    },
+    {
+      "path": "notes/semantic-strategy-research-2026-12-04/validation.json",
+      "bytes": 5459,
+      "sha256": "239580feca803a034ba6b809d9392bbda6b3446268c184869f5d0376e2dd6dea"
+    }
+  ],
+  "limitations": [
+    "All 360 released feedback observations redact the original request.",
+    "Repeated validator observations and selected races do not estimate the current task population.",
+    "Scripted controller probes do not measure live inference or race performance.",
+    "The task generator and task-specific verification programs were not available in the inspected checkout.",
+    "The prior 1,244-test implementation result was not rerun for this research-only change."
+  ]
+}

@@ -1,0 +1,1160 @@
+{
+  "scope": "Scripted current-controller comparison, not live inference or a full reproduction of the real feedback episode.",
+  "actual_shape_source": "winners/agents/06b105ae-7172-74b7-8000-55560959112a/feedback/28149fcc-e67b-427d-8ba2-6786fcf36959.json /interaction/44/calls/0/observation",
+  "shape_note": "Synthetic stock wording replaces the real price/withdrawal prose to isolate action-result handling. finished:false is a declared fixture contract, not reconstructed transport from feedback.",
+  "results": [
+    {
+      "family": "single_precision",
+      "shape": "error_control",
+      "source_sha256": "c9578787b42d52694097b9fa3de674d423b978d26420fe689c54e6bb8d599666",
+      "finished": true,
+      "successful_orders": [
+        [
+          {
+            "id": "b",
+            "sku": "",
+            "quantity": 1
+          }
+        ]
+      ],
+      "failed_order_attempts": [
+        {
+          "step": 10,
+          "ids": [
+            "a"
+          ]
+        }
+      ],
+      "environment_steps": 18,
+      "inference_attempts": 20,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "b",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "sku": "",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red widget (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "b",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a",
+            "sku": ""
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "sku": "",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red widget (b) for 40 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "b",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        }
+      ],
+      "blocked": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 18,
+          "stage": "commit",
+          "outcome": "finished",
+          "calls": 20,
+          "request_revision": 0
+        }
+      ]
+    },
+    {
+      "family": "single_precision",
+      "shape": "nonterminal_refusal",
+      "source_sha256": "c9578787b42d52694097b9fa3de674d423b978d26420fe689c54e6bb8d599666",
+      "finished": false,
+      "successful_orders": [],
+      "failed_order_attempts": [
+        {
+          "step": 10,
+          "ids": [
+            "a"
+          ]
+        },
+        {
+          "step": 13,
+          "ids": [
+            "a"
+          ]
+        },
+        {
+          "step": 14,
+          "ids": [
+            "a"
+          ]
+        },
+        {
+          "step": 17,
+          "ids": [
+            "a"
+          ]
+        },
+        {
+          "step": 18,
+          "ids": [
+            "a"
+          ]
+        },
+        {
+          "step": 21,
+          "ids": [
+            "a"
+          ]
+        },
+        {
+          "step": 22,
+          "ids": [
+            "a"
+          ]
+        },
+        {
+          "step": 25,
+          "ids": [
+            "a"
+          ]
+        },
+        {
+          "step": 26,
+          "ids": [
+            "a"
+          ]
+        }
+      ],
+      "environment_steps": 28,
+      "inference_attempts": 24,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "b",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "sku": "",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red widget (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "b",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "b",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "b",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "b",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a",
+            "sku": ""
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "sku": "",
+            "quantity": 1
+          }
+        }
+      ],
+      "blocked": [
+        {
+          "event": "episode",
+          "family": "single_precision",
+          "step": 28,
+          "stage": "resolve",
+          "outcome": "unresolved",
+          "calls": 24,
+          "request_revision": 0
+        }
+      ]
+    },
+    {
+      "family": "multi_optimizer",
+      "shape": "error_control",
+      "source_sha256": "80adeb10f5972d66e19bd73e92b3c7ebd2364d0d5152132a285f6eeb42c100ee",
+      "finished": true,
+      "successful_orders": [
+        [
+          {
+            "id": "b",
+            "sku": "",
+            "quantity": 1
+          }
+        ]
+      ],
+      "failed_order_attempts": [
+        {
+          "step": 13,
+          "ids": [
+            "a"
+          ]
+        }
+      ],
+      "environment_steps": 27,
+      "inference_attempts": 10,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "sku": "",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red widget (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "b",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a",
+            "sku": ""
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "b",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "sku": "",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "b",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red widget (ID b); final payable 40 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "b",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "b",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        }
+      ],
+      "blocked": []
+    },
+    {
+      "family": "multi_optimizer",
+      "shape": "nonterminal_refusal",
+      "source_sha256": "80adeb10f5972d66e19bd73e92b3c7ebd2364d0d5152132a285f6eeb42c100ee",
+      "finished": false,
+      "successful_orders": [],
+      "failed_order_attempts": [
+        {
+          "step": 13,
+          "ids": [
+            "a"
+          ]
+        }
+      ],
+      "environment_steps": 13,
+      "inference_attempts": 6,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "sku": "",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red widget (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "QuoteCart",
+          "args": {
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        }
+      ],
+      "blocked": [
+        {
+          "event": "blocked",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v2",
+          "reason": "order completion remains uncertain"
+        }
+      ]
+    },
+    {
+      "family": "mixed_adaptive",
+      "shape": "error_control",
+      "source_sha256": "2b7ae428f33c4336e57798baeffa952f254e82760b818508fa52f83dc1a0bfee",
+      "finished": true,
+      "successful_orders": [
+        "b"
+      ],
+      "failed_order_attempts": [
+        "a"
+      ],
+      "environment_steps": 14,
+      "inference_attempts": 16,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item b (b) for 40 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "b",
+            "quantity": 1
+          }
+        }
+      ],
+      "blocked": [
+        {
+          "event": "episode",
+          "family": "mixed_adaptive",
+          "step": 14,
+          "inference_calls": 16,
+          "outcome": "finished",
+          "omitted_telemetry_events": 0
+        }
+      ]
+    },
+    {
+      "family": "mixed_adaptive",
+      "shape": "nonterminal_refusal",
+      "source_sha256": "2b7ae428f33c4336e57798baeffa952f254e82760b818508fa52f83dc1a0bfee",
+      "finished": true,
+      "successful_orders": [
+        "b"
+      ],
+      "failed_order_attempts": [
+        "a",
+        "a"
+      ],
+      "environment_steps": 15,
+      "inference_attempts": 16,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item b (b) for 40 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "b",
+            "quantity": 1
+          }
+        }
+      ],
+      "blocked": [
+        {
+          "event": "episode",
+          "family": "mixed_adaptive",
+          "step": 15,
+          "inference_calls": 16,
+          "outcome": "finished",
+          "omitted_telemetry_events": 0
+        }
+      ]
+    }
+  ]
+}

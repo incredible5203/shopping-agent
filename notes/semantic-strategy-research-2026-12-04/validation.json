@@ -1,0 +1,60 @@
+{
+  "research_date": "2026-12-04",
+  "scope": "Documentation and offline research only. No miner implementation changes, winner execution, paid inference, live/practice scoring, wallet action, submission or remote push.",
+  "replayed_checks": [
+    {
+      "name": "roster_reconstruction",
+      "command": "python3 notes/semantic-strategy-research-2026-12-04/analyze_competition_recovery.py --check",
+      "exit_code": 0,
+      "output": "{\"completed_races\": 227, \"groups\": {\"cancelled\": 5, \"explicit_TF_recovery_family\": 16, \"legacy_roster\": 149, \"opaque_composed\": 20, \"opaque_world\": 42}, \"recovery_slots\": 238, \"TF_task_slots\": 1440}\n"
+    },
+    {
+      "name": "feedback_scan",
+      "command": "python3 notes/semantic-strategy-research-2026-12-04/scan_raw_feedback_timing.py --check",
+      "exit_code": 0,
+      "output": "Verified byte-for-byte equality: private/oro/notes/semantic-strategy-research-2026-12-04/raw-feedback-timing-scan.json\nSHA-256: 6d120e9d7dc03fee2ed5c30918a1be18d7dbdb0b90fa5899e60a0fab6ea18e83\n{\"category_counts_overlap\": true, \"decline_refusal_calls\": 6, \"delivered_shopper_messages\": 1478, \"ending_tool_calls\": 439, \"episodes\": 360, \"episodes_with_purchase_attempt\": 249, \"episodes_with_refusal\": 92, \"explicit_budget_revision_language_calls_and_episodes\": 15, \"explicit_requirement_withdrawal_language_calls_and_episodes\": 10, \"purchase_attempt_calls\": 332, \"purchase_refusal_calls\": 86, \"refusal_calls\": 92, \"textual_price_change_calls_and_episodes\": 63, \"textual_stockout_calls_and_episodes\": 19, \"unique_task_ids\": 180}\n"
+    },
+    {
+      "name": "current_controller_probe",
+      "command": "env PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1 python3 notes/semantic-strategy-research-2026-12-04/probe_nonterminal_refusal.py --check",
+      "exit_code": 0,
+      "output": "[\n  {\n    \"family\": \"single_precision\",\n    \"shape\": \"error_control\",\n    \"finished\": true,\n    \"environment_steps\": 18,\n    \"inference_attempts\": 20,\n    \"successful_orders\": [\n      [\n        {\n          \"id\": \"b\",\n          \"sku\": \"\",\n          \"quantity\": 1\n        }\n      ]\n    ]\n  },\n  {\n    \"family\": \"single_precision\",\n    \"shape\": \"nonterminal_refusal\",\n    \"finished\": false,\n    \"environment_steps\": 28,\n    \"inference_attempts\": 24,\n    \"successful_orders\": []\n  },\n  {\n    \"family\": \"multi_optimizer\",\n    \"shape\": \"error_control\",\n    \"finished\": true,\n    \"environment_steps\": 27,\n    \"inference_attempts\": 10,\n    \"successful_orders\": [\n      [\n        {\n          \"id\": \"b\",\n          \"sku\": \"\",\n          \"quantity\": 1\n        }\n      ]\n    ]\n  },\n  {\n    \"family\": \"multi_optimizer\",\n    \"shape\": \"nonterminal_refusal\",\n    \"finished\": false,\n    \"environment_steps\": 13,\n    \"inference_attempts\": 6,\n    \"successful_orders\": []\n  },\n  {\n    \"family\": \"mixed_adaptive\",\n    \"shape\": \"error_control\",\n    \"finished\": true,\n    \"environment_steps\": 14,\n    \"inference_attempts\": 16,\n    \"successful_orders\": [\n      \"b\"\n    ]\n  },\n  {\n    \"family\": \"mixed_adaptive\",\n    \"shape\": \"nonterminal_refusal\",\n    \"finished\": true,\n    \"environment_steps\": 15,\n    \"inference_attempts\": 16,\n    \"successful_orders\": [\n      \"b\"\n    ]\n  }\n]\n"
+    },
+    {
+      "name": "logic_and_timing_regeneration",
+      "command": "python3 - <<'PY'\nimport os\nfrom pathlib import Path\nimport subprocess\nimport sys\nroot=Path('notes/semantic-strategy-research-2026-12-04')\nsaved=root/'evidence_snapshot.json'\noriginal=saved.read_bytes()\nsubprocess.run([sys.executable,str(root/'evidence_snapshot.py')],check=True,capture_output=True,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'})\nassert saved.read_bytes()==original\nsaved=root/'requirement-timing-evidence.json'\noutput=subprocess.run([sys.executable,str(root/'requirement-timing-evidence.py')],check=True,capture_output=True,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'}).stdout\nassert saved.read_bytes()==output\nprint('Logic and timing evidence regenerate byte-identically.')\nPY",
+      "exit_code": 0,
+      "output": "Logic and timing evidence regenerate byte-identically.\n"
+    }
+  ],
+  "full_suite": {
+    "rerun": false,
+    "prior_result": {
+      "commit": "c1976b5633656cd71ad33a0c8c219cc7edbad5bd",
+      "passed": 1244
+    },
+    "note": "The prior implementation suite result is historical and is not new validation of this documentation change."
+  },
+  "official_sources_checked": [
+    {
+      "url": "https://oroagents.com/docs/oro-bench",
+      "release_context": "Current contract page"
+    },
+    {
+      "url": "https://oroagents.com/docs/miners/scoring",
+      "release_context": "Current scoring page"
+    },
+    {
+      "url": "https://oroagents.com/benchmarks/oro-bench",
+      "release_context": "Historical report: data October 8, 2026; model runs October 13, 2026"
+    },
+    {
+      "url": "https://github.com/ORO-AI/oro",
+      "release_context": "Public upstream README; inspected local source commit is recorded separately"
+    }
+  ],
+  "independent_document_review": {
+    "status": "Completed",
+    "result": "No material overclaim found. Added explicit ordered fallback tiers, reference/component and joint compatibility acceptance cases; clarified retrieval as BM25/ANY-style."
+  }
+}

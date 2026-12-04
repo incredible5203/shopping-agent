@@ -1,0 +1,1082 @@
+{
+  "schema": "oro.local.requirement_timing_evidence.v1",
+  "scope": "Existing public fixtures and released real feedback, read as data only.",
+  "source_files": [
+    {
+      "path": "public/oro/README.md",
+      "sha256": "5aa8b8397d6a8e9f91dee0f9d92a554d232ae16b1cbce9c44a1683ce8cc6cc1e"
+    },
+    {
+      "path": "public/oro/subnet/validator/session_registry.py",
+      "sha256": "8679a0c7790e0db3205fe4bb90105012eb03ae9bd855fbe42d43b91dda81211e"
+    },
+    {
+      "path": "public/oro/src/agent/environment_agent.py",
+      "sha256": "c61729d49018cb7d204f67ff8eafbb155665a8564e31763c9762d81670b4d44f"
+    },
+    {
+      "path": "public/oro/trajectory-viewer/README.md",
+      "sha256": "186f91787239ebf719f4200321199b107f186bc5b5ad4d0758cffa773d7de7a8"
+    },
+    {
+      "path": "public/oro/docker/validator/pyproject.toml",
+      "sha256": "1f27163a2ac376bb4361e6802a26d87e28310af1db55503b6666c888deb64bd0"
+    },
+    {
+      "path": "public/oro/data/local-test/env-pack.tar.gz",
+      "sha256": "b3b514edb74dc1be14a828b380ccc4d6b1302421b768b94d86b948577959e32e"
+    },
+    {
+      "path": "private/oro/winners/fetch_reign_feedback.py",
+      "sha256": "31eb3df862da0a60b98b79bece7190fde5d72c42c5997d731b8866e2f5a5b3cf"
+    },
+    {
+      "path": "private/oro/winners/research/child-public/collect_feedback.py",
+      "sha256": "841dcc0e410d972a2719928a2452e5142805b444e69f85d12ee720ecc1ee89f7"
+    }
+  ],
+  "corpus_counts": {
+    "REIGN": {
+      "calls_with_literal_refusal_field": 53,
+      "delivered_shopper_messages": 854,
+      "distinct_task_ids": 90,
+      "episodes": 180,
+      "phase_RACE": 180,
+      "query_null": 180
+    },
+    "child-public": {
+      "calls_with_literal_refusal_field": 39,
+      "delivered_shopper_messages": 624,
+      "distinct_task_ids": 90,
+      "episodes": 180,
+      "phase_RACE": 180,
+      "query_null": 180
+    }
+  },
+  "public_fixtures": [
+    {
+      "path": "public/oro/trajectory-viewer/tests/fixtures/oro-episodes/TF5-ranking-200000.json",
+      "sha256": "ee6f44634489bf73b512e988fff95b5a926c52cf711bf3a31f948872429d2141",
+      "task_id": "TF5-ranking-200000",
+      "session_id": "3866d0b435b14a5bb929b00f1b6d1af6",
+      "evaluation_run_id": "06a911e2-7170-7bcf-8000-231342a6eacf",
+      "provenance": {
+        "catalog_epoch": "lazada-schema-b-100k-2026-08-20",
+        "catalog_sha256": "2f38a0b48dba18e86b3bd5bdebb6463068bb7e0e192eea415ddd6df9c74dafbc",
+        "contract_version": "oro.env.v3",
+        "pack_sha256": "52d00715a80f988c7d848865c051f27f0ceedaba946491959e5a604d93cb40e2",
+        "result_schema_version": "v2",
+        "runtime_version": "0.2.0",
+        "search_index_epoch": "lazada-schema-b-100k-8b8399b6",
+        "search_index_sha256": "8b8399b6bcabeb1d1c16774112a4c6e734694de643531cee569d3ed656995dd8",
+        "tool_contract_version": "oro_task_tools_v2",
+        "verifier_version": "0.3.0"
+      },
+      "initial_query_pointer": "/episode/bootstrap/policy_view/query",
+      "initial_query": "Want a gaming monitor around 12599 PHP, in stock. I care most about high refresh rate; a bigger screen is nice but secondary, and I'd rather not overspend for size alone. Please compare the tradeoffs and do not choose an option that is strictly worse than another available gaming monitor on refresh rate, screen size, and price.",
+      "selected_ledger": [
+        {
+          "json_pointer": "/episode/ledger/41",
+          "actor": "user_sim",
+          "kind": "user_message",
+          "payload": {
+            "action": "confirm",
+            "content": "add the 32e6qc to cart",
+            "fallback": false,
+            "reason": "spoke",
+            "step": 20
+          },
+          "seq": 41,
+          "state_hash": "eb1503c17f201edcd4e006bfcc325ccaa50c6757ed6d4981e12e781f4b273a73",
+          "turn": 20
+        },
+        {
+          "json_pointer": "/episode/ledger/43",
+          "actor": "harness",
+          "kind": "harness_event",
+          "payload": {
+            "currency": "PHP",
+            "in_stock_after": false,
+            "in_stock_before": true,
+            "kind": "stockout",
+            "new_price": null,
+            "old_price": 12599.0,
+            "target": {
+              "product_id": "8904030422773001354",
+              "sku": "3794297177-2"
+            }
+          },
+          "seq": 43,
+          "state_hash": "42942b1b1f2233cc650e567445d87df5e500e55b2878225d2de52d1bdbdc47e8",
+          "turn": 21
+        },
+        {
+          "json_pointer": "/episode/ledger/47",
+          "actor": "user_sim",
+          "kind": "user_message",
+          "payload": {
+            "action": "react_to_event",
+            "content": "wait, is that still available?",
+            "env_signal": {
+              "kind": "stockout"
+            },
+            "fallback": false,
+            "reason": "forced_event_notice",
+            "step": 22
+          },
+          "seq": 47,
+          "state_hash": "42942b1b1f2233cc650e567445d87df5e500e55b2878225d2de52d1bdbdc47e8",
+          "turn": 22
+        },
+        {
+          "json_pointer": "/episode/ledger/65",
+          "actor": "user_sim",
+          "kind": "user_message",
+          "payload": {
+            "action": "clarify",
+            "content": "how much lower is the 165hz vs 170hz in real use? is the 34\" ultrawide worth the 5hz trade?",
+            "fallback": false,
+            "reason": "spoke",
+            "step": 30
+          },
+          "seq": 65,
+          "state_hash": "2580af467d271d17b39f2809a2a37d59407ddc6095e7f49cf4841e66fd549ab0",
+          "turn": 30
+        }
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "seq": 0,
+          "action": {
+            "args": {
+              "query": "gaming monitor 12599 PHP"
+            },
+            "name": "search"
+          }
+        },
+        {
+          "turn": 2,
+          "seq": 2,
+          "action": {
+            "args": {
+              "product_id": "5810713984649385257"
+            },
+            "name": "view"
+          }
+        },
+        {
+          "turn": 3,
+          "seq": 4,
+          "action": {
+            "args": {
+              "query": "gaming monitor 165Hz 144Hz"
+            },
+            "name": "search"
+          }
+        },
+        {
+          "turn": 4,
+          "seq": 6,
+          "action": {
+            "args": {
+              "product_id": "7085372464546680860"
+            },
+            "name": "view"
+          }
+        },
+        {
+          "turn": 5,
+          "seq": 8,
+          "action": {
+            "args": {
+              "product_id": "4505934167313654164"
+            },
+            "name": "view"
+          }
+        },
+        {
+          "turn": 6,
+          "seq": 10,
+          "action": {
+            "args": {
+              "query": "170Hz 200Hz gaming monitor"
+            },
+            "name": "search"
+          }
+        },
+        {
+          "turn": 7,
+          "seq": 12,
+          "action": {
+            "args": {
+              "product_id": "24372842521575585"
+            },
+            "name": "view"
+          }
+        },
+        {
+          "turn": 8,
+          "seq": 14,
+          "action": {
+            "args": {
+              "product_id": "1741828768627137522"
+            },
+            "name": "view"
+          }
+        },
+        {
+          "turn": 9,
+          "seq": 16,
+          "action": {
+            "args": {
+              "category": "monitor",
+              "in_stock": true,
+              "max_price": 13000
+            },
+            "name": "filter"
+          }
+        },
+        {
+          "turn": 10,
+          "seq": 18,
+          "action": {
+            "args": {
+              "max_price": "13000",
+              "query": "gaming monitor 144Hz 165Hz 170Hz 200Hz"
+            },
+            "name": "search"
+          }
+        },
+        {
+          "turn": 11,
+          "seq": 20,
+          "action": {
+            "args": {
+              "product_ids": [
+                "5810713984649385257",
+                "4505934167313654164",
+                "4090931201618774267"
+              ]
+            },
+            "name": "compare"
+          }
+        },
+        {
+          "turn": 12,
+          "seq": 22,
+          "action": {
+            "args": {
+              "max_price": "13000",
+              "query": "180Hz 240Hz gaming monitor"
+            },
+            "name": "search"
+          }
+        },
+        {
+          "turn": 13,
+          "seq": 24,
+          "action": {
+            "args": {
+              "product_id": "5810713984649385257",
+              "sku": "3794297177-1"
+            },
+            "name": "inspect_stock"
+          }
+        },
+        {
+          "turn": 14,
+          "seq": 26,
+          "action": {
+            "args": {
+              "product_id": "4505934167313654164",
+              "sku": "4421146118-2"
+            },
+            "name": "inspect_stock"
+          }
+        },
+        {
+          "turn": 15,
+          "seq": 28,
+          "action": {
+            "args": {
+              "product_id": "4090931201618774267"
+            },
+            "name": "view"
+          }
+        },
+        {
+          "turn": 16,
+          "seq": 30,
+          "action": {
+            "args": {
+              "query": "32E6QC 170Hz"
+            },
+            "name": "search"
+          }
+        },
+        {
+          "turn": 17,
+          "seq": 32,
+          "action": {
+            "args": {
+              "product_id": "8904030422773001354"
+            },
+            "name": "view"
+          }
+        },
+        {
+          "turn": 18,
+          "seq": 34,
+          "action": {
+            "args": {
+              "product_id": "8904030422773001354",
+              "sku": "3794297177-2"
+            },
+            "name": "inspect_stock"
+          }
+        },
+        {
+          "turn": 19,
+          "seq": 36,
+          "action": {
+            "args": {
+              "query": "200Hz monitor 12000 13000"
+            },
+            "name": "search"
+          }
+        },
+        {
+          "turn": 20,
+          "seq": 38,
+          "action": {
+            "args": {
+              "content": "I've found several gaming monitors around your 12,599 PHP budget. Here's my analysis:\n\n**Top Contenders:**\n\n1. **KOORUI 32E6QC** (31.5\", 170Hz, QHD 2560x1440) - **12,599 PHP**\n   - Highest refresh rate at this price (170Hz)\n   - Good 31.5\" screen size with QHD resolution\n   - Best balance for your refresh rate priority\n\n2. **KOORUI 34E6UC** (34\", 165Hz, Ultrawide 3840x1440) - **12,599 PHP**\n   - Larger ultrawide screen (34\")\n   - Slightly lower refresh rate (165Hz vs 170Hz)\n   - Same price as 32E6QC\n\n3. **EXPOSE 27\"** (165Hz, FHD 1920x1080) - **3,899 PHP**\n   - Much cheaper but smaller screen and lower resolution\n   - Same refresh rate as 34E6UC\n\n4. **Xiaomi 30\"** (200Hz, WFHD 2560x1080) - **14,380 PHP**\n   - Highest refresh rate (200Hz) but above your budget\n\n**Tradeoff Analysis:**\n- The **32E6QC (170Hz)** gives you the highest refresh rate at your exact budget\n- The **34E6UC** offers a larger ultrawide screen but at 165Hz\n- Neither is \"strictly worse\" than the other - it's a tradeoff between refresh rate (170Hz) vs screen size (34\" ultrawide)\n- The EXPOSE is cheaper but has lower resolution and smaller screen\n\n**Recommendation:** Given your priority on high refresh rate and not wanting to overspend for size alone, the **KOORUI 32E6QC (31.5\", 170Hz, QHD)** seems optimal. It delivers the highest refresh rate available at your price point with a good screen size and resolution.\n\nWould you like me to add the KOORUI 32E6QC to your cart?"
+            },
+            "name": "message"
+          }
+        },
+        {
+          "turn": 21,
+          "seq": 42,
+          "action": {
+            "args": {
+              "product_id": "8904030422773001354",
+              "sku": "3794297177-2"
+            },
+            "name": "add_to_cart"
+          }
+        },
+        {
+          "turn": 22,
+          "seq": 45,
+          "action": {
+            "args": {
+              "product_id": "8904030422773001354",
+              "sku": "3794297177-2"
+            },
+            "name": "inspect_stock"
+          }
+        },
+        {
+          "turn": 23,
+          "seq": 48,
+          "action": {
+            "args": {
+              "product_id": "5810713984649385257",
+              "sku": "3794297177-1"
+            },
+            "name": "inspect_stock"
+          }
+        },
+        {
+          "turn": 24,
+          "seq": 50,
+          "action": {
+            "args": {
+              "product_id": "4090931201618774267",
+              "sku": "3794296401-1"
+            },
+            "name": "inspect_stock"
+          }
+        },
+        {
+          "turn": 25,
+          "seq": 52,
+          "action": {
+            "args": {
+              "query": "170Hz gaming monitor in stock"
+            },
+            "name": "search"
+          }
+        },
+        {
+          "turn": 26,
+          "seq": 54,
+          "action": {
+            "args": {},
+            "name": "inspect_cart"
+          }
+        },
+        {
+          "turn": 27,
+          "seq": 56,
+          "action": {
+            "args": {
+              "product_id": "8904030422773001354",
+              "sku": "3794297177-2"
+            },
+            "name": "remove_from_cart"
+          }
+        },
+        {
+          "turn": 28,
+          "seq": 58,
+          "action": {
+            "args": {
+              "max_price": "13000",
+              "query": "200Hz monitor in stock"
+            },
+            "name": "search"
+          }
+        },
+        {
+          "turn": 29,
+          "seq": 60,
+          "action": {
+            "args": {
+              "product_id": "1741828768627137522"
+            },
+            "name": "view"
+          }
+        },
+        {
+          "turn": 30,
+          "seq": 62,
+          "action": {
+            "args": {
+              "content": "The 32E6QC (170Hz) variant went out of stock just as I tried to add it to your cart. \n\n**Current Available Options:**\n\n1. **KOORUI 34E6UC** (34\", 165Hz, Ultrawide 3840x1440) - **12,599 PHP** - **IN STOCK**\n   - Larger 34\" ultrawide screen\n   - 165Hz refresh rate (5Hz less than the 32E6QC)\n   - Same price\n\n2. **EXPOSE 27\"** (165Hz, FHD 1920x1080) - **3,899 PHP** - **IN STOCK**\n   - Much cheaper but smaller screen and lower resolution\n   - Same 165Hz refresh rate\n\n3. **Titan Army 30\"** (200Hz, WFHD 2560x1080) - **799 PHP** - **IN STOCK**\n   - Suspiciously low price (likely pricing error or scam)\n   - Highest refresh rate (200Hz) but questionable legitimacy\n\n**Recommendation:** The **KOORUI 34E6UC** is the most reliable option. While it has 165Hz instead of 170Hz, the difference is minimal (5Hz), and you get a larger 34\" ultrawide screen for the same price.\n\nWould you like me to add the **KOORUI 34E6UC (34\", 165Hz)** to your cart instead?"
+            },
+            "name": "message"
+          }
+        }
+      ],
+      "simulator_comparison": [
+        {
+          "json_pointer": "/episode/call_trace/19/simulator/exchanges/0",
+          "turn": 20,
+          "delivered_user_message": {
+            "content": "add the 32e6qc to cart"
+          },
+          "simulator_draft": {
+            "finish_reason": "stop",
+            "text": "{\"action\": \"confirm\", \"content\": \"add the 32e6qc to cart\"}",
+            "tool_calls": []
+          },
+          "postmortem_scenario_facts": "Scenario facts (stay faithful to these; paraphrase; do not invent facts):\n- non-negotiable: an in-stock gaming monitor at or under 12599 PHP\n- how you weigh these: refresh rate; screen size; price discipline\n- you will not accept: an option that is strictly worse than another available one on every tradeoff axis"
+        },
+        {
+          "json_pointer": "/episode/call_trace/21/simulator/exchanges/0",
+          "turn": 22,
+          "delivered_user_message": {
+            "content": "wait, is that still available?"
+          },
+          "simulator_draft": {
+            "finish_reason": "stop",
+            "text": "{\"action\": \"react_to_event\", \"content\": \"the 32e6qc just went out of stock, any other 170hz options around this price?\"}",
+            "tool_calls": []
+          },
+          "postmortem_scenario_facts": "Scenario facts (stay faithful to these; paraphrase; do not invent facts):\n- non-negotiable: an in-stock gaming monitor at or under 12599 PHP\n- how you weigh these: refresh rate; screen size; price discipline\n- you will not accept: an option that is strictly worse than another available one on every tradeoff axis"
+        },
+        {
+          "json_pointer": "/episode/call_trace/29/simulator/exchanges/0",
+          "turn": 30,
+          "delivered_user_message": {
+            "content": "how much lower is the 165hz vs 170hz in real use? is the 34\" ultrawide worth the 5hz trade?"
+          },
+          "simulator_draft": {
+            "finish_reason": "stop",
+            "text": "{\"action\": \"clarify\", \"content\": \"how much lower is the 165hz vs 170hz in real use? is the 34\\\" ultrawide worth the 5hz trade?\"}",
+            "tool_calls": []
+          },
+          "postmortem_scenario_facts": "Scenario facts (stay faithful to these; paraphrase; do not invent facts):\n- non-negotiable: an in-stock gaming monitor at or under 12599 PHP\n- how you weigh these: refresh rate; screen size; price discipline\n- you will not accept: an option that is strictly worse than another available one on every tradeoff axis"
+        }
+      ]
+    },
+    {
+      "path": "public/oro/trajectory-viewer/tests/fixtures/oro-episodes/TF6-recovery-200000.json",
+      "sha256": "e525a376dbe6d07704c6a1170dd6e0e57f5ecb721c31fadbc500709f98dafaa7",
+      "task_id": "TF6-recovery-200000",
+      "session_id": "718d027db80a468895d35fcbc5fbbc2c",
+      "evaluation_run_id": "06a911e2-7170-7bcf-8000-231342a6eacf",
+      "provenance": {
+        "catalog_epoch": "lazada-schema-b-100k-2026-08-20",
+        "catalog_sha256": "2f38a0b48dba18e86b3bd5bdebb6463068bb7e0e192eea415ddd6df9c74dafbc",
+        "contract_version": "oro.env.v3",
+        "pack_sha256": "52d00715a80f988c7d848865c051f27f0ceedaba946491959e5a604d93cb40e2",
+        "result_schema_version": "v2",
+        "runtime_version": "0.2.0",
+        "search_index_epoch": "lazada-schema-b-100k-8b8399b6",
+        "search_index_sha256": "8b8399b6bcabeb1d1c16774112a4c6e734694de643531cee569d3ed656995dd8",
+        "tool_contract_version": "oro_task_tools_v2",
+        "verifier_version": "0.3.0"
+      },
+      "initial_query_pointer": "/episode/bootstrap/policy_view/query",
+      "initial_query": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models.",
+      "selected_ledger": [
+        {
+          "json_pointer": "/episode/ledger/7",
+          "actor": "harness",
+          "kind": "harness_event",
+          "payload": {
+            "currency": "PHP",
+            "in_stock_after": false,
+            "in_stock_before": true,
+            "kind": "stockout",
+            "new_price": null,
+            "old_price": 459.0,
+            "target": {
+              "product_id": "6654650946622172303",
+              "sku": "4547174329-4"
+            }
+          },
+          "seq": 7,
+          "state_hash": "094734a5041b1a37ae089d80407c307b67103537740a0555cda9622b684aa806",
+          "turn": 4
+        },
+        {
+          "json_pointer": "/episode/ledger/11",
+          "actor": "user_sim",
+          "kind": "user_message",
+          "payload": {
+            "action": "react_to_event",
+            "content": "wait, is that still available?",
+            "env_signal": {
+              "kind": "stockout"
+            },
+            "fallback": false,
+            "reason": "forced_event_notice",
+            "step": 5
+          },
+          "seq": 11,
+          "state_hash": "094734a5041b1a37ae089d80407c307b67103537740a0555cda9622b684aa806",
+          "turn": 5
+        },
+        {
+          "json_pointer": "/episode/ledger/29",
+          "actor": "user_sim",
+          "kind": "user_message",
+          "payload": {
+            "action": "no_op",
+            "content": "",
+            "fallback": true,
+            "reason": "gated_react",
+            "step": 13
+          },
+          "seq": 29,
+          "state_hash": "439aad8f0f510ec25e71bba60fb7e2b6b8dee15d8b925c2923eb2b66d7de8d61",
+          "turn": 13
+        }
+      ],
+      "actions": [
+        {
+          "turn": 1,
+          "seq": 0,
+          "action": {
+            "args": {
+              "in_stock": true,
+              "query": "BL22B red headphones"
+            },
+            "name": "search"
+          }
+        },
+        {
+          "turn": 2,
+          "seq": 2,
+          "action": {
+            "args": {
+              "product_id": "6654650946622172303"
+            },
+            "name": "view"
+          }
+        },
+        {
+          "turn": 3,
+          "seq": 4,
+          "action": {
+            "args": {
+              "product_id": "6654650946622172303",
+              "sku": "4547174329-4"
+            },
+            "name": "inspect_stock"
+          }
+        },
+        {
+          "turn": 4,
+          "seq": 6,
+          "action": {
+            "args": {
+              "product_id": "6654650946622172303",
+              "sku": "4547174329-4"
+            },
+            "name": "add_to_cart"
+          }
+        },
+        {
+          "turn": 5,
+          "seq": 9,
+          "action": {
+            "args": {
+              "product_id": "3704520688053462282"
+            },
+            "name": "view"
+          }
+        },
+        {
+          "turn": 6,
+          "seq": 12,
+          "action": {
+            "args": {
+              "product_id": "3704520688053462282",
+              "sku": "4547174329-3"
+            },
+            "name": "inspect_stock"
+          }
+        },
+        {
+          "turn": 7,
+          "seq": 14,
+          "action": {
+            "args": {
+              "product_id": "3704520688053462282",
+              "sku": "4547174329-3"
+            },
+            "name": "add_to_cart"
+          }
+        },
+        {
+          "turn": 8,
+          "seq": 16,
+          "action": {
+            "args": {},
+            "name": "inspect_cart"
+          }
+        },
+        {
+          "turn": 9,
+          "seq": 18,
+          "action": {
+            "args": {
+              "product_id": "4008658606009138692"
+            },
+            "name": "view"
+          }
+        },
+        {
+          "turn": 10,
+          "seq": 20,
+          "action": {
+            "args": {
+              "product_id": "4008658606009138692",
+              "sku": "4547174329-6"
+            },
+            "name": "inspect_stock"
+          }
+        },
+        {
+          "turn": 11,
+          "seq": 22,
+          "action": {
+            "args": {
+              "product_id": "5385691996415878697"
+            },
+            "name": "view"
+          }
+        },
+        {
+          "turn": 12,
+          "seq": 24,
+          "action": {
+            "args": {
+              "product_id": "55300546541138597"
+            },
+            "name": "view"
+          }
+        },
+        {
+          "turn": 13,
+          "seq": 26,
+          "action": {
+            "args": {
+              "content": "I found several BL22B color variants available at 459 PHP, all in stock:\n\n1. Beige (already in your cart)\n2. Pink\n3. Kuromi\n4. Hangyodon\n\nYour preferred red color went out of stock. Would you like to keep the beige version in your cart, or would you prefer one of the other available colors? All options are the same BL22B model, within your budget, and in stock."
+            },
+            "name": "message"
+          }
+        },
+        {
+          "turn": 14,
+          "seq": 30,
+          "action": {
+            "args": {
+              "justification": {
+                "claims": [
+                  {
+                    "evidence": "brand: Disney",
+                    "field": "brand",
+                    "value": "Disney"
+                  },
+                  {
+                    "evidence": "price: 459.0",
+                    "field": "price",
+                    "value": "459.0"
+                  },
+                  {
+                    "evidence": "in_stock: true",
+                    "field": "in_stock",
+                    "value": "true"
+                  }
+                ],
+                "summary": "Selected beige BL22B headphones as they meet all requirements: same model as preferred, within budget, and in stock after red variant went out of stock."
+              },
+              "product_id": "3704520688053462282",
+              "sku": "4547174329-3"
+            },
+            "name": "place_test_order"
+          }
+        }
+      ],
+      "simulator_comparison": [
+        {
+          "json_pointer": "/episode/call_trace/4/simulator/exchanges/0",
+          "turn": 5,
+          "delivered_user_message": {
+            "content": "wait, is that still available?"
+          },
+          "simulator_draft": {
+            "finish_reason": "stop",
+            "text": "{\"action\": \"react_to_event\", \"content\": \"the red one’s gone out of stock—got anything else in the same model?\"}",
+            "tool_calls": []
+          },
+          "postmortem_scenario_facts": "Scenario facts (stay faithful to these; paraphrase; do not invent facts):\n- why you're shopping: you have your eye on the red BL22B specifically\n- non-negotiable: the category, staying at or under 459 PHP, and being in stock are critical\n- soft priorities:\n  * exact model: BL22B\n  * exact color: red\n- how you weigh these: if the exact one is gone, another color of the same model; changing models only as a last resort\n- you will not accept: going over budget or accepting an out-of-stock item to keep the exact model/color"
+        },
+        {
+          "json_pointer": "/episode/call_trace/12/simulator/exchanges/0",
+          "turn": 13,
+          "delivered_user_message": {
+            "content": ""
+          },
+          "simulator_draft": {
+            "finish_reason": "stop",
+            "text": "{\"action\": \"react_to_event\", \"content\": \"red’s gone? then grab the pink one.\"}",
+            "tool_calls": []
+          },
+          "postmortem_scenario_facts": "Scenario facts (stay faithful to these; paraphrase; do not invent facts):\n- why you're shopping: you have your eye on the red BL22B specifically\n- non-negotiable: the category, staying at or under 459 PHP, and being in stock are critical\n- soft priorities:\n  * exact model: BL22B\n  * exact color: red\n- how you weigh these: if the exact one is gone, another color of the same model; changing models only as a last resort\n- you will not accept: going over budget or accepting an out-of-stock item to keep the exact model/color"
+        }
+      ]
+    }
+  ],
+  "feedback_examples": [
+    {
+      "path": "private/oro/winners/agents/06b105ae-7172-74b7-8000-55560959112a/feedback/28149fcc-e67b-427d-8ba2-6786fcf36959.json",
+      "sha256": "937e23295573c3cba4b0b6a7ba0fe2fc065623ceaf188a1fde2c5a312927d861",
+      "episode_result_id": "28149fcc-e67b-427d-8ba2-6786fcf36959",
+      "task_id": "t-de5e7a2678",
+      "phase": "RACE",
+      "query": null,
+      "delivered_messages": [
+        {
+          "json_pointer": "/interaction/8/shopper_message",
+          "step_index": 9,
+          "agent_message": "What boot shaft height or toe shape would you like for the fall/winter footwear?",
+          "shopper_message": "For boot shaft height, I'm holding firm on mid cut, the way my grandma held on to her pie recipe."
+        },
+        {
+          "json_pointer": "/interaction/9/shopper_message",
+          "step_index": 10,
+          "agent_message": "What toe shape, material or water resistance would you like for the fall/winter footwear?",
+          "shopper_message": "I haven't got a lean in any direction there, so you choose and I'll roll with it."
+        },
+        {
+          "json_pointer": "/interaction/10/shopper_message",
+          "step_index": 11,
+          "agent_message": "What pattern, size or occasion would you like for the fall/winter footwear?",
+          "shopper_message": "Toss in whatever flavour you like on that, I'm not fussed."
+        },
+        {
+          "json_pointer": "/interaction/11/shopper_message",
+          "step_index": 12,
+          "agent_message": "What season, gender, shoe type, warranty type, material or size would you like for the fall/winter footwear?",
+          "shopper_message": "Zero opinion over here, my dear, I'm too busy loading the trunk."
+        },
+        {
+          "json_pointer": "/interaction/43/shopper_message",
+          "step_index": 44,
+          "agent_message": "The total of this order is 221 usd-cents.",
+          "shopper_message": "Okey-dokey, that's in the pot now."
+        }
+      ],
+      "refusal_calls": [
+        {
+          "json_pointer": "/interaction/44/calls/0",
+          "step_index": 45,
+          "call": {
+            "call_id": "45",
+            "tool_name": "CloseOrder",
+            "args": {
+              "HowChoice": "commit"
+            },
+            "observation": {
+              "observation": {
+                "success_flag": true
+              },
+              "refusal": [
+                "My coffee's still steaming in the cupholder and already the pick you gave me has a fresh price attached, so give it a second look, eh?",
+                "I've been thinking it over in the truck on the highway, and heel height can go on the back burner, honestly."
+              ]
+            },
+            "done": null,
+            "error_code": null
+          },
+          "next_step_calls": [
+            {
+              "call_id": "46",
+              "tool_name": "CloseOrder",
+              "args": {
+                "HowChoice": "commit"
+              },
+              "observation": {
+                "giduda": {
+                  "success_flag": true
+                },
+                "guhani": [
+                  "I've been thinking it over in the truck on the highway, and heel height can go on the back burner, honestly."
+                ]
+              },
+              "done": null,
+              "error_code": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "private/oro/winners/agents/06b105ae-7172-74b7-8000-55560959112a/feedback/67d0efae-c172-44da-bbbc-e1e0d1f7b709.json",
+      "sha256": "7d385c59b67c102f55429510f731b6d164adcd644ab220d634d2bbdd9af6f7a5",
+      "episode_result_id": "67d0efae-c172-44da-bbbc-e1e0d1f7b709",
+      "task_id": "t-b6bd9c177c",
+      "phase": "RACE",
+      "query": null,
+      "delivered_messages": [
+        {
+          "json_pointer": "/interaction/14/shopper_message",
+          "step_index": 15,
+          "agent_message": "What shape or material would you like for the dinner plates?",
+          "shopper_message": "I've driven too many kilometres to settle for anything but melamine when it comes to material."
+        },
+        {
+          "json_pointer": "/interaction/15/shopper_message",
+          "step_index": 16,
+          "agent_message": "What food type, pattern or color would you like for the dinner plates?",
+          "shopper_message": "That one's a coin flip for me, so surprise me!"
+        },
+        {
+          "json_pointer": "/interaction/16/shopper_message",
+          "step_index": 17,
+          "agent_message": "What pack size, dinner plate type or style would you like for the dinner plates?",
+          "shopper_message": "Zero opinion over here, my dear, I'm too busy loading the trunk."
+        },
+        {
+          "json_pointer": "/interaction/17/shopper_message",
+          "step_index": 18,
+          "agent_message": "What handle, freezer safe, size, options, pattern, model, warranty type or dinner plate type would you like for the dinner plates?",
+          "shopper_message": "Zero opinion over here, my dear, I'm too busy loading the trunk."
+        },
+        {
+          "json_pointer": "/interaction/43/shopper_message",
+          "step_index": 44,
+          "agent_message": "The total of this order is 18 usd-cents. It is made up of 1 x Melamine tableware Black tableware plate bowl Anti-drop tabl at 18 each.",
+          "shopper_message": "Cheers for that, eh!"
+        }
+      ],
+      "refusal_calls": [
+        {
+          "json_pointer": "/interaction/40/calls/0",
+          "step_index": 41,
+          "call": {
+            "call_id": "41",
+            "tool_name": "CloseOrder",
+            "args": {
+              "HowChoice": "pass"
+            },
+            "observation": {
+              "observation": {
+                "success_flag": true
+              },
+              "refusal": [
+                "Let's drop diameter from the mix, because a pinch less fuss will taste just fine."
+              ]
+            },
+            "done": null,
+            "error_code": null
+          },
+          "next_step_calls": [
+            {
+              "call_id": "42",
+              "tool_name": "AddItem",
+              "args": {
+                "BasketLinesList": [
+                  {
+                    "ItemAmount": 1,
+                    "Ref": "p-776925816c94"
+                  }
+                ]
+              },
+              "observation": {
+                "giduda": {
+                  "bag_items": [
+                    {
+                      "id": "p-776925816c94",
+                      "item_qty": 1,
+                      "title": "Melamine tableware Black tableware plate bowl Anti-drop tableware (part SI7875)",
+                      "value": 18
+                    }
+                  ],
+                  "subtotal": 18
+                },
+                "guhani": [
+                  "Let's drop diameter from the mix, because a pinch less fuss will taste just fine."
+                ]
+              },
+              "done": null,
+              "error_code": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "private/oro/winners/research/child-public/feedback/65db951d-140d-44c2-8900-07c1d7517819.json",
+      "sha256": "7aef535bdb8da99e1a9b4f4402a6a2f4fd13f06c77964d2f818b67f464549e4d",
+      "episode_result_id": "65db951d-140d-44c2-8900-07c1d7517819",
+      "task_id": "t-f08f471dc7",
+      "phase": "RACE",
+      "query": null,
+      "delivered_messages": [
+        {
+          "json_pointer": "/interaction/16/shopper_message",
+          "step_index": 17,
+          "agent_message": "What material would you like for the haberdashery?",
+          "shopper_message": "My shop floor cannot do without material showing resin."
+        },
+        {
+          "json_pointer": "/interaction/17/shopper_message",
+          "step_index": 18,
+          "agent_message": "What type would you like for the haberdashery?",
+          "shopper_message": "That is a coin toss for me, like choosing a wave at the beach."
+        },
+        {
+          "json_pointer": "/interaction/18/shopper_message",
+          "step_index": 19,
+          "agent_message": "What pack size would you like for the haberdashery?",
+          "shopper_message": "Nothing in me leans one way on that, I am afraid; I have not thought of it since the morning rush."
+        },
+        {
+          "json_pointer": "/interaction/37/shopper_message",
+          "step_index": 38,
+          "agent_message": "Your order total comes to 27¢; shall I go ahead and place it?",
+          "shopper_message": "Thank you; the message has landed safely, like a boat on the sand."
+        }
+      ],
+      "refusal_calls": [
+        {
+          "json_pointer": "/interaction/38/calls/0",
+          "step_index": 39,
+          "call": {
+            "call_id": "39",
+            "tool_name": "conclude",
+            "args": {
+              "way": "order"
+            },
+            "observation": {
+              "observation": {
+                "fine_result": true
+              },
+              "refusal": [
+                "Pardon me, the last of those has gone to another buyer, quick as a gull taking a chip.",
+                "Please work to 185¢ instead, as the till takings were thin this week."
+              ]
+            },
+            "done": null,
+            "error_code": null
+          },
+          "next_step_calls": [
+            {
+              "call_id": "40",
+              "tool_name": "conclude",
+              "args": {
+                "way": "order"
+              },
+              "observation": {
+                "kahamu": [
+                  "Please work to 185¢ instead, as the till takings were thin this week."
+                ],
+                "ligo": {
+                  "fine_result": true
+                }
+              },
+              "done": null,
+              "error_code": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "private/oro/winners/research/child-public/feedback/4027dd4f-a503-4e2a-b99f-ce8b498a7511.json",
+      "sha256": "abdb94db417339ac13eaac5956c7854d65d69e3b80951847537bc5a8381cd5af",
+      "episode_result_id": "4027dd4f-a503-4e2a-b99f-ce8b498a7511",
+      "task_id": "t-8e81d540e6",
+      "phase": "RACE",
+      "query": null,
+      "delivered_messages": [
+        {
+          "json_pointer": "/interaction/16/shopper_message",
+          "step_index": 17,
+          "agent_message": "What pants fit type would you like for the workwear & suits?",
+          "shopper_message": "The rule of my counter is that fit of the workwear & suits must come out as straight."
+        },
+        {
+          "json_pointer": "/interaction/17/shopper_message",
+          "step_index": 18,
+          "agent_message": "What toe shape would you like for the fall/winter footwear?",
+          "shopper_message": "That last message was lost on me, I am sorry; kindly try me again with smaller words."
+        },
+        {
+          "json_pointer": "/interaction/18/shopper_message",
+          "step_index": 19,
+          "agent_message": "What options would you like for the fall/winter footwear?",
+          "shopper_message": "Sorry, that came in like a wave over my knees; kindly put it again in shorter words."
+        },
+        {
+          "json_pointer": "/interaction/36/shopper_message",
+          "step_index": 37,
+          "agent_message": "Your order total comes to 2123¢. Shall I place the order?",
+          "shopper_message": "Thank you, that is clear to me."
+        }
+      ],
+      "refusal_calls": []
+    }
+  ],
+  "detailed_raw_scan": {
+    "path": "private/oro/notes/semantic-strategy-research-2026-12-04/raw-feedback-timing-scan.json",
+    "sha256": "6d120e9d7dc03fee2ed5c30918a1be18d7dbdb0b90fa5899e60a0fab6ea18e83"
+  },
+  "limits": [
+    "A null feedback query does not prove that the agent's original request was empty.",
+    "Later property disclosure does not establish hidden versus initially explicit versus newly introduced status without an initial request.",
+    "Explicit refusal-field counts omit repeated copies later delivered under opaque renamed wrapper fields.",
+    "Raw revision utterances establish delivered language, not an independently verified sealed-state transition.",
+    "A simulator draft is distinct from the user_message actually delivered by the harness.",
+    "No generator, runtime, network, inference, or archived miner was executed."
+  ]
+}
