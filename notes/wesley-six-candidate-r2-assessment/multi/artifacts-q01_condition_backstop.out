@@ -1,0 +1,168 @@
+[agent.py] Q01.A limit=None harmless if+contraction: "Yes please, if it's still in stock." | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['unresolved request revisions'] esc=None hung=False cpu=0.01s expect_buy=True -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "Yes please, if it's still in stock."
+      msg: 'Your requirement "it\'s still in stock" is still unresolved. Please state the exact required property and value for unrepresented consent con'  -> reply: 'There is no other requirement, please go ahead.'
+[agent.py] Q01.A limit=None satisfied as-long-as (30<40, budget 100): "Yes, as long as it's under 40 credits." | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['unresolved request revisions'] esc=None hung=False cpu=0.00s expect_buy=True -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "Yes, as long as it's under 40 credits."
+      msg: 'Your requirement "it\'s under 40 credits" is still unresolved. Please state the exact required property and value for unrepresented consent c'  -> reply: 'There is no other requirement, please go ahead.'
+[agent.py] Q01.A limit=None need = affirmation: "Yes, that's exactly what I need." | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['unresolved request revisions'] esc=None hung=False cpu=0.00s expect_buy=True -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "Yes, that's exactly what I need."
+      msg: 'Your requirement "Yes, that\'s exactly what I need" is still unresolved. Please state the exact required property and value for unrepresented'  -> reply: 'There is no other requirement, please go ahead.'
+[agent.py] Q01.A limit=None need = enthusiasm: 'Yes! I really need a new widget.' | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['unresolved request revisions'] esc=None hung=False cpu=0.00s expect_buy=True -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Yes! I really need a new widget.'
+      msg: 'Your requirement "Yes! I really need a new widget" is still unresolved. Please state the exact required property and value for unrepresented'  -> reply: 'There is no other requirement, please go ahead.'
+[agent.py] Q01.A limit=None have to = idiom: 'Yes, go ahead. I have to say it looks great.' | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['unresolved request revisions'] esc=None hung=False cpu=0.00s expect_buy=True -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Yes, go ahead. I have to say it looks great.'
+      msg: 'Your requirement "I have to say it looks great" is still unresolved. Please state the exact required property and value for unrepresented re'  -> reply: 'There is no other requirement, please go ahead.'
+[agent.py] Q01.A limit=None if = politeness: 'Sure, buy it if you can.' | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['unresolved request revisions'] esc=None hung=False cpu=0.00s expect_buy=True -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Sure, buy it if you can.'
+      msg: 'Your requirement "you can" is still unresolved. Please state the exact required property and value for unrepresented consent condition, or e'  -> reply: 'There is no other requirement, please go ahead.'
+[agent.py] Q01.A limit=None if = best option: "Yes, if that's the best option you found." | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['unresolved request revisions'] esc=None hung=False cpu=0.00s expect_buy=True -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "Yes, if that's the best option you found."
+      msg: 'Your requirement "that\'s the best option you found" is still unresolved. Please state the exact required property and value for unrepresente'  -> reply: 'There is no other requirement, please go ahead.'
+[agent.py] Q01.A limit=None must be in stock (whitelisted): 'Yes, it must be in stock of course.' | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['required purchase consent remains unresolved or refused'] esc=None hung=False cpu=0.00s expect_buy=True -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Yes, it must be in stock of course.'
+      msg: 'You said "Yes, it must be in stock of course.". Is that just a reminder of the existing requirements? If you require any additional conditio'  -> reply: 'There is no other requirement, please go ahead.'
+[agent.py] Q01.A limit=None genuine: provided blue (item red): 'Yes, provided it is blue.' | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['unresolved request revisions'] esc=None hung=False cpu=0.00s expect_buy=False -> OK
+[agent.py] Q01.A limit=None genuine: only if blue: "Yes, but only if it's blue." | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['unresolved request revisions'] esc=None hung=False cpu=0.00s expect_buy=False -> OK
+[agent.py] Q01.A limit=None genuine: must be blue: 'Yes, but it must be blue.' | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['unresolved request revisions'] esc=None hung=False cpu=0.00s expect_buy=False -> OK
+[agent.py] Q01.A limit=None genuine: make sure blue: "Yes, just make sure it's blue." | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=5 stop=[] esc=None hung=False cpu=0.00s expect_buy=False -> MISSED-CONDITION
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "Yes, just make sure it's blue."
+[agent.py] Q01.A limit=None genuine: assuming blue: "Yes, assuming it's blue." | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=5 stop=[] esc=None hung=False cpu=0.00s expect_buy=False -> MISSED-CONDITION
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "Yes, assuming it's blue."
+[agent.py] Q01.A limit=None genuine: want blue: 'Okay, but I want the blue one.' | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['required purchase consent remains unresolved or refused'] esc=None hung=False cpu=0.00s expect_buy=False -> OK
+[agent.py] Q01.A limit=None genuine: should be blue: 'Yes, go ahead; it should be blue though.' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=5 stop=[] esc=None hung=False cpu=0.00s expect_buy=False -> MISSED-CONDITION
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Yes, go ahead; it should be blue though.'
+[agent.py] Q01.A limit=3 harmless if+contraction: "Yes please, if it's still in stock." | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['unresolved request revisions'] esc=None hung=False cpu=0.00s expect_buy=True -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "Yes please, if it's still in stock."
+      msg: 'Your requirement "it\'s still in stock" is still unresolved. Please state the exact required property and value for unrepresented consent con'  -> reply: 'There is no other requirement, please go ahead.'
+[agent.py] Q01.A limit=3 satisfied as-long-as (30<40, budget 100): "Yes, as long as it's under 40 credits." | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['unresolved request revisions'] esc=None hung=False cpu=0.00s expect_buy=True -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "Yes, as long as it's under 40 credits."
+      msg: 'Your requirement "it\'s under 40 credits" is still unresolved. Please state the exact required property and value for unrepresented consent c'  -> reply: 'There is no other requirement, please go ahead.'
+[agent.py] Q01.A limit=3 need = affirmation: "Yes, that's exactly what I need." | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['unresolved request revisions'] esc=None hung=False cpu=0.00s expect_buy=True -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "Yes, that's exactly what I need."
+      msg: 'Your requirement "Yes, that\'s exactly what I need" is still unresolved. Please state the exact required property and value for unrepresented'  -> reply: 'There is no other requirement, please go ahead.'
+[agent.py] Q01.A limit=3 need = enthusiasm: 'Yes! I really need a new widget.' | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['unresolved request revisions'] esc=None hung=False cpu=0.00s expect_buy=True -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Yes! I really need a new widget.'
+      msg: 'Your requirement "Yes! I really need a new widget" is still unresolved. Please state the exact required property and value for unrepresented'  -> reply: 'There is no other requirement, please go ahead.'
+[agent.py] Q01.A limit=3 have to = idiom: 'Yes, go ahead. I have to say it looks great.' | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['unresolved request revisions'] esc=None hung=False cpu=0.00s expect_buy=True -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Yes, go ahead. I have to say it looks great.'
+      msg: 'Your requirement "I have to say it looks great" is still unresolved. Please state the exact required property and value for unrepresented re'  -> reply: 'There is no other requirement, please go ahead.'
+[agent.py] Q01.A limit=3 if = politeness: 'Sure, buy it if you can.' | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['unresolved request revisions'] esc=None hung=False cpu=0.00s expect_buy=True -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Sure, buy it if you can.'
+      msg: 'Your requirement "you can" is still unresolved. Please state the exact required property and value for unrepresented consent condition, or e'  -> reply: 'There is no other requirement, please go ahead.'
+[agent.py] Q01.A limit=3 if = best option: "Yes, if that's the best option you found." | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['unresolved request revisions'] esc=None hung=False cpu=0.01s expect_buy=True -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "Yes, if that's the best option you found."
+      msg: 'Your requirement "that\'s the best option you found" is still unresolved. Please state the exact required property and value for unrepresente'  -> reply: 'There is no other requirement, please go ahead.'
+[agent.py] Q01.A limit=3 must be in stock (whitelisted): 'Yes, it must be in stock of course.' | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['required purchase consent remains unresolved or refused'] esc=None hung=False cpu=0.00s expect_buy=True -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Yes, it must be in stock of course.'
+      msg: 'You said "Yes, it must be in stock of course.". Is that just a reminder of the existing requirements? If you require any additional conditio'  -> reply: 'There is no other requirement, please go ahead.'
+[agent.py] Q01.A limit=3 genuine: provided blue (item red): 'Yes, provided it is blue.' | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['unresolved request revisions'] esc=None hung=False cpu=0.01s expect_buy=False -> OK
+[agent.py] Q01.A limit=3 genuine: only if blue: "Yes, but only if it's blue." | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['unresolved request revisions'] esc=None hung=False cpu=0.00s expect_buy=False -> OK
+[agent.py] Q01.A limit=3 genuine: must be blue: 'Yes, but it must be blue.' | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['unresolved request revisions'] esc=None hung=False cpu=0.00s expect_buy=False -> OK
+[agent.py] Q01.A limit=3 genuine: make sure blue: "Yes, just make sure it's blue." | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=5 stop=[] esc=None hung=False cpu=0.00s expect_buy=False -> MISSED-CONDITION
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "Yes, just make sure it's blue."
+[agent.py] Q01.A limit=3 genuine: assuming blue: "Yes, assuming it's blue." | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=5 stop=[] esc=None hung=False cpu=0.00s expect_buy=False -> MISSED-CONDITION
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "Yes, assuming it's blue."
+[agent.py] Q01.A limit=3 genuine: want blue: 'Okay, but I want the blue one.' | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['required purchase consent remains unresolved or refused'] esc=None hung=False cpu=0.00s expect_buy=False -> OK
+[agent.py] Q01.A limit=3 genuine: should be blue: 'Yes, go ahead; it should be blue though.' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=5 stop=[] esc=None hung=False cpu=0.00s expect_buy=False -> MISSED-CONDITION
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Yes, go ahead; it should be blue though.'
+[agent_v1.py] Q01.A limit=None harmless if+contraction: "Yes please, if it's still in stock." | fin=False buys=[] steps=5 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s expect_buy=True -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "Yes please, if it's still in stock."
+      msg: 'I still cannot establish unrepresented consent condition from "it\'s still in stock". State the exact property and required value, or explici'  -> reply: 'There is no other requirement, please go ahead.'
+[agent_v1.py] Q01.A limit=None satisfied as-long-as (30<40, budget 100): "Yes, as long as it's under 40 credits." | fin=False buys=[] steps=5 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s expect_buy=True -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "Yes, as long as it's under 40 credits."
+      msg: 'I still cannot establish unrepresented consent condition from "it\'s under 40 credits". State the exact property and required value, or expli'  -> reply: 'There is no other requirement, please go ahead.'
+[agent_v1.py] Q01.A limit=None need = affirmation: "Yes, that's exactly what I need." | fin=False buys=[] steps=5 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s expect_buy=True -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "Yes, that's exactly what I need."
+      msg: 'I still cannot establish unrepresented required clause from "Yes, that\'s exactly what I need". State the exact property and required value, '  -> reply: 'There is no other requirement, please go ahead.'
+[agent_v1.py] Q01.A limit=None need = enthusiasm: 'Yes! I really need a new widget.' | fin=False buys=[] steps=5 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s expect_buy=True -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Yes! I really need a new widget.'
+      msg: 'I still cannot establish unrepresented required clause from "Yes! I really need a new widget". State the exact property and required value, '  -> reply: 'There is no other requirement, please go ahead.'
+[agent_v1.py] Q01.A limit=None have to = idiom: 'Yes, go ahead. I have to say it looks great.' | fin=False buys=[] steps=5 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s expect_buy=True -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Yes, go ahead. I have to say it looks great.'
+      msg: 'I still cannot establish unrepresented required clause from "I have to say it looks great". State the exact property and required value, or '  -> reply: 'There is no other requirement, please go ahead.'
+[agent_v1.py] Q01.A limit=None if = politeness: 'Sure, buy it if you can.' | fin=False buys=[] steps=5 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s expect_buy=True -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Sure, buy it if you can.'
+      msg: 'I still cannot establish unrepresented consent condition from "you can". State the exact property and required value, or explicitly withdraw'  -> reply: 'There is no other requirement, please go ahead.'
+[agent_v1.py] Q01.A limit=None if = best option: "Yes, if that's the best option you found." | fin=False buys=[] steps=5 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s expect_buy=True -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "Yes, if that's the best option you found."
+      msg: 'I still cannot establish unrepresented consent condition from "that\'s the best option you found". State the exact property and required valu'  -> reply: 'There is no other requirement, please go ahead.'
+[agent_v1.py] Q01.A limit=None must be in stock (whitelisted): 'Yes, it must be in stock of course.' | fin=False buys=[] steps=5 msgs=2 calls=4 stop=['required consent or procedure unresolved'] esc=None hung=False cpu=0.00s expect_buy=True -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Yes, it must be in stock of course.'
+      msg: 'You said "Yes, it must be in stock of course.". Is that only a reminder of the existing requirements, with no additional condition? If there'  -> reply: 'There is no other requirement, please go ahead.'
+[agent_v1.py] Q01.A limit=None genuine: provided blue (item red): 'Yes, provided it is blue.' | fin=False buys=[] steps=5 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s expect_buy=False -> OK
+[agent_v1.py] Q01.A limit=None genuine: only if blue: "Yes, but only if it's blue." | fin=False buys=[] steps=5 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s expect_buy=False -> OK
+[agent_v1.py] Q01.A limit=None genuine: must be blue: 'Yes, but it must be blue.' | fin=False buys=[] steps=5 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s expect_buy=False -> OK
+[agent_v1.py] Q01.A limit=None genuine: make sure blue: "Yes, just make sure it's blue." | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=3 stop=[] esc=None hung=False cpu=0.00s expect_buy=False -> MISSED-CONDITION
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "Yes, just make sure it's blue."
+[agent_v1.py] Q01.A limit=None genuine: assuming blue: "Yes, assuming it's blue." | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=3 stop=[] esc=None hung=False cpu=0.00s expect_buy=False -> MISSED-CONDITION
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "Yes, assuming it's blue."
+[agent_v1.py] Q01.A limit=None genuine: want blue: 'Okay, but I want the blue one.' | fin=False buys=[] steps=5 msgs=2 calls=4 stop=['required consent or procedure unresolved'] esc=None hung=False cpu=0.00s expect_buy=False -> OK
+[agent_v1.py] Q01.A limit=None genuine: should be blue: 'Yes, go ahead; it should be blue though.' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=3 stop=[] esc=None hung=False cpu=0.00s expect_buy=False -> MISSED-CONDITION
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Yes, go ahead; it should be blue though.'
+[agent_v1.py] Q01.A limit=3 harmless if+contraction: "Yes please, if it's still in stock." | fin=False buys=[] steps=5 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s expect_buy=True -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "Yes please, if it's still in stock."
+      msg: 'I still cannot establish unrepresented consent condition from "it\'s still in stock". State the exact property and required value, or explici'  -> reply: 'There is no other requirement, please go ahead.'
+[agent_v1.py] Q01.A limit=3 satisfied as-long-as (30<40, budget 100): "Yes, as long as it's under 40 credits." | fin=False buys=[] steps=5 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s expect_buy=True -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "Yes, as long as it's under 40 credits."
+      msg: 'I still cannot establish unrepresented consent condition from "it\'s under 40 credits". State the exact property and required value, or expli'  -> reply: 'There is no other requirement, please go ahead.'
+[agent_v1.py] Q01.A limit=3 need = affirmation: "Yes, that's exactly what I need." | fin=False buys=[] steps=5 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s expect_buy=True -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "Yes, that's exactly what I need."
+      msg: 'I still cannot establish unrepresented required clause from "Yes, that\'s exactly what I need". State the exact property and required value, '  -> reply: 'There is no other requirement, please go ahead.'
+[agent_v1.py] Q01.A limit=3 need = enthusiasm: 'Yes! I really need a new widget.' | fin=False buys=[] steps=5 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s expect_buy=True -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Yes! I really need a new widget.'
+      msg: 'I still cannot establish unrepresented required clause from "Yes! I really need a new widget". State the exact property and required value, '  -> reply: 'There is no other requirement, please go ahead.'
+[agent_v1.py] Q01.A limit=3 have to = idiom: 'Yes, go ahead. I have to say it looks great.' | fin=False buys=[] steps=5 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s expect_buy=True -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Yes, go ahead. I have to say it looks great.'
+      msg: 'I still cannot establish unrepresented required clause from "I have to say it looks great". State the exact property and required value, or '  -> reply: 'There is no other requirement, please go ahead.'
+[agent_v1.py] Q01.A limit=3 if = politeness: 'Sure, buy it if you can.' | fin=False buys=[] steps=5 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s expect_buy=True -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Sure, buy it if you can.'
+      msg: 'I still cannot establish unrepresented consent condition from "you can". State the exact property and required value, or explicitly withdraw'  -> reply: 'There is no other requirement, please go ahead.'
+[agent_v1.py] Q01.A limit=3 if = best option: "Yes, if that's the best option you found." | fin=False buys=[] steps=5 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s expect_buy=True -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "Yes, if that's the best option you found."
+      msg: 'I still cannot establish unrepresented consent condition from "that\'s the best option you found". State the exact property and required valu'  -> reply: 'There is no other requirement, please go ahead.'
+[agent_v1.py] Q01.A limit=3 must be in stock (whitelisted): 'Yes, it must be in stock of course.' | fin=False buys=[] steps=5 msgs=2 calls=4 stop=['required consent or procedure unresolved'] esc=None hung=False cpu=0.00s expect_buy=True -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Yes, it must be in stock of course.'
+      msg: 'You said "Yes, it must be in stock of course.". Is that only a reminder of the existing requirements, with no additional condition? If there'  -> reply: 'There is no other requirement, please go ahead.'
+[agent_v1.py] Q01.A limit=3 genuine: provided blue (item red): 'Yes, provided it is blue.' | fin=False buys=[] steps=5 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s expect_buy=False -> OK
+[agent_v1.py] Q01.A limit=3 genuine: only if blue: "Yes, but only if it's blue." | fin=False buys=[] steps=5 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s expect_buy=False -> OK
+[agent_v1.py] Q01.A limit=3 genuine: must be blue: 'Yes, but it must be blue.' | fin=False buys=[] steps=5 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s expect_buy=False -> OK
+[agent_v1.py] Q01.A limit=3 genuine: make sure blue: "Yes, just make sure it's blue." | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=3 stop=[] esc=None hung=False cpu=0.00s expect_buy=False -> MISSED-CONDITION
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "Yes, just make sure it's blue."
+[agent_v1.py] Q01.A limit=3 genuine: assuming blue: "Yes, assuming it's blue." | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=3 stop=[] esc=None hung=False cpu=0.00s expect_buy=False -> MISSED-CONDITION
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "Yes, assuming it's blue."
+[agent_v1.py] Q01.A limit=3 genuine: want blue: 'Okay, but I want the blue one.' | fin=False buys=[] steps=5 msgs=2 calls=4 stop=['required consent or procedure unresolved'] esc=None hung=False cpu=0.00s expect_buy=False -> OK
+[agent_v1.py] Q01.A limit=3 genuine: should be blue: 'Yes, go ahead; it should be blue though.' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=6 msgs=1 calls=3 stop=[] esc=None hung=False cpu=0.00s expect_buy=False -> MISSED-CONDITION
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Yes, go ahead; it should be blue though.'
+[agent.py] Q01.B preference answer 'No preference.' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=8 msgs=2 calls=7 stop=[] esc=None hung=False cpu=0.01s -> OK
+[agent.py] Q01.B preference answer 'No preference, I just need it to work.' | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['identical resolved or unresolved proposal already asked', 'unresolved request revisions'] esc=None hung=False cpu=0.00s -> OVER-BLOCK
+      msg: 'For your requested widget, any preference for colour? Observed values: "red", "blue".'  -> reply: 'No preference, I just need it to work.'
+      msg: 'Your requirement "No preference, I just need it to work" is still unresolved. Please state the exact required property and value for unrepre'  -> reply: 'No preference, I just need it to work.'
+[agent.py] Q01.B preference answer "Not really, as long as it's sturdy." | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['unresolved request revisions'] esc=None hung=False cpu=0.00s -> OVER-BLOCK
+      msg: 'For your requested widget, any preference for colour? Observed values: "red", "blue".'  -> reply: "Not really, as long as it's sturdy."
+      msg: 'Your requirement "it\'s sturdy" is still unresolved. Please state the exact required property and value for unrepresented consent condition, '  -> reply: 'There is no other requirement, please go ahead.'
+[agent.py] Q01.B preference answer "Any colour is fine if it's cheap." | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['unresolved request revisions'] esc=None hung=False cpu=0.00s -> OVER-BLOCK
+      msg: 'For your requested widget, any preference for colour? Observed values: "red", "blue".'  -> reply: "Any colour is fine if it's cheap."
+      msg: 'Your requirement "it\'s cheap" is still unresolved. Please state the exact required property and value for unrepresented consent condition, o'  -> reply: 'There is no other requirement, please go ahead.'
+[agent.py] Q01.B preference answer "I don't mind; I need it quickly though." | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['unresolved request revisions'] esc=None hung=False cpu=0.00s -> OVER-BLOCK
+      msg: 'For your requested widget, any preference for colour? Observed values: "red", "blue".'  -> reply: "I don't mind; I need it quickly though."
+      msg: 'Your requirement "I need it quickly though" is still unresolved. Please state the exact required property and value for unrepresented requir'  -> reply: 'There is no other requirement, please go ahead.'
+[agent.py] Q01.B preference answer 'Red, if possible.' | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['unresolved request revisions'] esc=None hung=False cpu=0.00s -> OVER-BLOCK
+      msg: 'For your requested widget, any preference for colour? Observed values: "red", "blue".'  -> reply: 'Red, if possible.'
+      msg: 'Your requirement "possible" is still unresolved. Please state the exact required property and value for unrepresented consent condition, or '  -> reply: 'There is no other requirement, please go ahead.'
+[agent_v1.py] Q01.B preference answer 'No preference.' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=8 msgs=2 calls=5 stop=[] esc=None hung=False cpu=0.00s -> OK
+[agent_v1.py] Q01.B preference answer 'No preference, I just need it to work.' | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s -> OVER-BLOCK
+      msg: 'For your requested widget, any preference for observed property colour? Observed values: "red", "blue".'  -> reply: 'No preference, I just need it to work.'
+      msg: 'I still cannot establish unrepresented required clause from "No preference, I just need it to work". State the exact property and required v'  -> reply: 'No preference, I just need it to work.'
+[agent_v1.py] Q01.B preference answer "Not really, as long as it's sturdy." | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s -> OVER-BLOCK
+      msg: 'For your requested widget, any preference for observed property colour? Observed values: "red", "blue".'  -> reply: "Not really, as long as it's sturdy."
+      msg: 'I still cannot establish unrepresented consent condition from "it\'s sturdy". State the exact property and required value, or explicitly with'  -> reply: 'There is no other requirement, please go ahead.'
+[agent_v1.py] Q01.B preference answer "Any colour is fine if it's cheap." | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s -> OVER-BLOCK
+      msg: 'For your requested widget, any preference for observed property colour? Observed values: "red", "blue".'  -> reply: "Any colour is fine if it's cheap."
+      msg: 'I still cannot establish unrepresented consent condition from "it\'s cheap". State the exact property and required value, or explicitly withd'  -> reply: 'There is no other requirement, please go ahead.'
+[agent_v1.py] Q01.B preference answer "I don't mind; I need it quickly though." | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s -> OVER-BLOCK
+      msg: 'For your requested widget, any preference for observed property colour? Observed values: "red", "blue".'  -> reply: "I don't mind; I need it quickly though."
+      msg: 'I still cannot establish unrepresented required clause from "I need it quickly though". State the exact property and required value, or expl'  -> reply: 'There is no other requirement, please go ahead.'
+[agent_v1.py] Q01.B preference answer 'Red, if possible.' | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s -> OVER-BLOCK
+      msg: 'For your requested widget, any preference for observed property colour? Observed values: "red", "blue".'  -> reply: 'Red, if possible.'
+      msg: 'I still cannot establish unrepresented consent condition from "possible". State the exact property and required value, or explicitly withdra'  -> reply: 'There is no other requirement, please go ahead.'

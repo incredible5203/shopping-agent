@@ -1,0 +1,7178 @@
+[
+  {
+    "target": "artifact",
+    "role": "S0",
+    "case": "capitalized_source_invalid_lowercase_quotes",
+    "outcome": "UNFINISHED",
+    "steps": 0,
+    "messages": [],
+    "calls": [],
+    "model_calls": 2,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 0,
+      "stage": "compile",
+      "outcome": "unresolved",
+      "reason": "request_compilation_failed",
+      "calls": 2
+    }
+  },
+  {
+    "target": "artifact",
+    "role": "S0",
+    "case": "capitalized_source_correct_quotes",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 6,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 5,
+      "stage": "commit",
+      "outcome": "finished",
+      "calls": 6,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "artifact",
+    "role": "S0",
+    "case": "one_unit_quantityless_contract_correct",
+    "outcome": "BUY w1",
+    "steps": 4,
+    "messages": [],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1"
+        }
+      }
+    ],
+    "model_calls": 6,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 4,
+      "stage": "commit",
+      "outcome": "finished",
+      "calls": 6,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "artifact",
+    "role": "S0",
+    "case": "declared_refusal_physical_stockout",
+    "outcome": "BUY w2",
+    "steps": 10,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?",
+      "May I buy 1 Red widget mini (w2) for 45 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w2"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget mini (w2) for 45 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w2"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w2",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 12,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 10,
+      "stage": "commit",
+      "outcome": "finished",
+      "calls": 12,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "artifact",
+    "role": "S0",
+    "case": "compile_one_shot_null_opening_claims",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 7,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 5,
+      "stage": "commit",
+      "outcome": "finished",
+      "calls": 7,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "artifact",
+    "role": "S0",
+    "case": "compile_one_shot_null_conversions",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 7,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 5,
+      "stage": "commit",
+      "outcome": "finished",
+      "calls": 7,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "artifact",
+    "role": "S0",
+    "case": "compile_one_shot_null_clarifications",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 7,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 5,
+      "stage": "commit",
+      "outcome": "finished",
+      "calls": 7,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "artifact",
+    "role": "S0",
+    "case": "compile_one_shot_null_money_unit",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 7,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 5,
+      "stage": "commit",
+      "outcome": "finished",
+      "calls": 7,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "artifact",
+    "role": "S0",
+    "case": "routing_400_cost_None",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 8,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "explicit_rejection",
+        "status": 400
+      },
+      {
+        "task": "single.request",
+        "model": "openai/gpt-6-luna",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 5,
+      "stage": "commit",
+      "outcome": "finished",
+      "calls": 8,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "artifact",
+    "role": "S0",
+    "case": "routing_429_cost_None",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 8,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "explicit_rejection",
+        "status": 429
+      },
+      {
+        "task": "single.request",
+        "model": "openai/gpt-6-luna",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 5,
+      "stage": "commit",
+      "outcome": "finished",
+      "calls": 8,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "artifact",
+    "role": "S0",
+    "case": "routing_429_cost_0",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 8,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "explicit_rejection",
+        "status": 429
+      },
+      {
+        "task": "single.request",
+        "model": "openai/gpt-6-luna",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 5,
+      "stage": "commit",
+      "outcome": "finished",
+      "calls": 8,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "artifact",
+    "role": "S0",
+    "case": "routing_503_cost_None",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 8,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "dispatch_uncertain",
+        "status": 503
+      },
+      {
+        "task": "single.request",
+        "model": "openai/gpt-6-luna",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 5,
+      "stage": "commit",
+      "outcome": "finished",
+      "calls": 8,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "artifact",
+    "role": "S0",
+    "case": "routing_fenced_cost_None",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 8,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "invalid_json",
+        "status": null
+      },
+      {
+        "task": "single.request",
+        "model": "openai/gpt-6-luna",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 5,
+      "stage": "commit",
+      "outcome": "finished",
+      "calls": 8,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "artifact",
+    "role": "S0",
+    "case": "actual_reply_Sure, go ahead. It must arrive by Friday.",
+    "outcome": "BUY w1",
+    "steps": 6,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w2"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 9,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 6,
+      "stage": "commit",
+      "outcome": "finished",
+      "calls": 9,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "artifact",
+    "role": "S0",
+    "case": "actual_reply_Absolutely, go ahead. It must arrive by Friday.",
+    "outcome": "BUY w1",
+    "steps": 6,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w2"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 9,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 6,
+      "stage": "commit",
+      "outcome": "finished",
+      "calls": 9,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "artifact",
+    "role": "S0",
+    "case": "actual_reply_Yes, please.",
+    "outcome": "BUY w1",
+    "steps": 9,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?",
+      "Do you withdraw the additional condition in 'please' and retain the prior requirements: red?",
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w2"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "search",
+        "args": {
+          "query": "widget"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "Do you withdraw the additional condition in 'please' and retain the prior requirements: red?"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 10,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 9,
+      "stage": "commit",
+      "outcome": "finished",
+      "calls": 10,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "artifact",
+    "role": "S0",
+    "case": "actual_reply_No, thanks.",
+    "outcome": "BUY w1",
+    "steps": 9,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?",
+      "Do you withdraw the additional condition in 'thanks' and retain the prior requirements: red?",
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w2"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "search",
+        "args": {
+          "query": "widget"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "Do you withdraw the additional condition in 'thanks' and retain the prior requirements: red?"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 10,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 9,
+      "stage": "commit",
+      "outcome": "finished",
+      "calls": 10,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "artifact",
+    "role": "S1",
+    "case": "capitalized_source_invalid_lowercase_quotes",
+    "outcome": "UNFINISHED",
+    "steps": 0,
+    "messages": [],
+    "calls": [],
+    "model_calls": 2,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 0,
+      "outcome": "unresolved",
+      "reason": "request_compilation_failed",
+      "error_class": "ValueError"
+    }
+  },
+  {
+    "target": "artifact",
+    "role": "S1",
+    "case": "capitalized_source_correct_quotes",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 6,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 5,
+      "outcome": "finished",
+      "calls": 6,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "artifact",
+    "role": "S1",
+    "case": "one_unit_quantityless_contract_correct",
+    "outcome": "BUY w1",
+    "steps": 4,
+    "messages": [],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1"
+        }
+      }
+    ],
+    "model_calls": 6,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 4,
+      "outcome": "finished",
+      "calls": 6,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "artifact",
+    "role": "S1",
+    "case": "declared_refusal_physical_stockout",
+    "outcome": "BUY w2",
+    "steps": 11,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?",
+      "May I buy 1 Red widget mini (w2) for 45 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w2"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w2"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget mini (w2) for 45 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w2"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w2",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 14,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 11,
+      "outcome": "finished",
+      "calls": 14,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "artifact",
+    "role": "S1",
+    "case": "compile_one_shot_null_opening_claims",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 7,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 5,
+      "outcome": "finished",
+      "calls": 7,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "artifact",
+    "role": "S1",
+    "case": "compile_one_shot_null_conversions",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 7,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 5,
+      "outcome": "finished",
+      "calls": 7,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "artifact",
+    "role": "S1",
+    "case": "compile_one_shot_null_clarifications",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 7,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 5,
+      "outcome": "finished",
+      "calls": 7,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "artifact",
+    "role": "S1",
+    "case": "compile_one_shot_null_money_unit",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 7,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 5,
+      "outcome": "finished",
+      "calls": 7,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "artifact",
+    "role": "S1",
+    "case": "routing_400_cost_None",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 8,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "rejected",
+        "status": 400
+      },
+      {
+        "task": "single.request",
+        "model": "openai/gpt-6-luna",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 5,
+      "outcome": "finished",
+      "calls": 8,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "artifact",
+    "role": "S1",
+    "case": "routing_429_cost_None",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 8,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "rejected",
+        "status": 429
+      },
+      {
+        "task": "single.request",
+        "model": "openai/gpt-6-luna",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 5,
+      "outcome": "finished",
+      "calls": 8,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "artifact",
+    "role": "S1",
+    "case": "routing_429_cost_0",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 8,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "rejected",
+        "status": 429
+      },
+      {
+        "task": "single.request",
+        "model": "openai/gpt-6-luna",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 5,
+      "outcome": "finished",
+      "calls": 8,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "artifact",
+    "role": "S1",
+    "case": "routing_503_cost_None",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 8,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "dispatch_uncertain",
+        "status": 503
+      },
+      {
+        "task": "single.request",
+        "model": "openai/gpt-6-luna",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 5,
+      "outcome": "finished",
+      "calls": 8,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "artifact",
+    "role": "S1",
+    "case": "routing_fenced_cost_None",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 8,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "invalid_json",
+        "status": null
+      },
+      {
+        "task": "single.request",
+        "model": "openai/gpt-6-luna",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 5,
+      "outcome": "finished",
+      "calls": 8,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "artifact",
+    "role": "S1",
+    "case": "actual_reply_Sure, go ahead. It must arrive by Friday.",
+    "outcome": "BUY w1",
+    "steps": 6,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w2"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 9,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 6,
+      "outcome": "finished",
+      "calls": 9,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "artifact",
+    "role": "S1",
+    "case": "actual_reply_Absolutely, go ahead. It must arrive by Friday.",
+    "outcome": "BUY w1",
+    "steps": 6,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w2"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 9,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 6,
+      "outcome": "finished",
+      "calls": 9,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "artifact",
+    "role": "S1",
+    "case": "actual_reply_Yes, please.",
+    "outcome": "BUY w1",
+    "steps": 8,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?",
+      "Do you withdraw the additional condition in 'please' and keep every prior requirement? Say yes only to withdraw that condition.",
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w2"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "Do you withdraw the additional condition in 'please' and keep every prior requirement? Say yes only to withdraw that condition."
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 9,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 8,
+      "outcome": "finished",
+      "calls": 9,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "artifact",
+    "role": "S1",
+    "case": "actual_reply_No, thanks.",
+    "outcome": "BUY w1",
+    "steps": 8,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?",
+      "Do you withdraw the additional condition in 'thanks' and keep every prior requirement? Say yes only to withdraw that condition.",
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w2"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "Do you withdraw the additional condition in 'thanks' and keep every prior requirement? Say yes only to withdraw that condition."
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 9,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 8,
+      "outcome": "finished",
+      "calls": 9,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "source",
+    "role": "S0",
+    "case": "capitalized_source_invalid_lowercase_quotes",
+    "outcome": "UNFINISHED",
+    "steps": 0,
+    "messages": [],
+    "calls": [],
+    "model_calls": 2,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 0,
+      "stage": "compile",
+      "outcome": "unresolved",
+      "reason": "request_compilation_failed",
+      "calls": 2
+    }
+  },
+  {
+    "target": "source",
+    "role": "S0",
+    "case": "capitalized_source_correct_quotes",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 6,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 5,
+      "stage": "commit",
+      "outcome": "finished",
+      "calls": 6,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "source",
+    "role": "S0",
+    "case": "one_unit_quantityless_contract_correct",
+    "outcome": "BUY w1",
+    "steps": 4,
+    "messages": [],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1"
+        }
+      }
+    ],
+    "model_calls": 6,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 4,
+      "stage": "commit",
+      "outcome": "finished",
+      "calls": 6,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "source",
+    "role": "S0",
+    "case": "declared_refusal_physical_stockout",
+    "outcome": "BUY w2",
+    "steps": 10,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?",
+      "May I buy 1 Red widget mini (w2) for 45 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w2"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget mini (w2) for 45 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w2"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w2",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 12,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 10,
+      "stage": "commit",
+      "outcome": "finished",
+      "calls": 12,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "source",
+    "role": "S0",
+    "case": "compile_one_shot_null_opening_claims",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 7,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 5,
+      "stage": "commit",
+      "outcome": "finished",
+      "calls": 7,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "source",
+    "role": "S0",
+    "case": "compile_one_shot_null_conversions",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 7,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 5,
+      "stage": "commit",
+      "outcome": "finished",
+      "calls": 7,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "source",
+    "role": "S0",
+    "case": "compile_one_shot_null_clarifications",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 7,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 5,
+      "stage": "commit",
+      "outcome": "finished",
+      "calls": 7,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "source",
+    "role": "S0",
+    "case": "compile_one_shot_null_money_unit",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 7,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 5,
+      "stage": "commit",
+      "outcome": "finished",
+      "calls": 7,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "source",
+    "role": "S0",
+    "case": "routing_400_cost_None",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 8,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "explicit_rejection",
+        "status": 400
+      },
+      {
+        "task": "single.request",
+        "model": "openai/gpt-6-luna",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 5,
+      "stage": "commit",
+      "outcome": "finished",
+      "calls": 8,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "source",
+    "role": "S0",
+    "case": "routing_429_cost_None",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 8,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "explicit_rejection",
+        "status": 429
+      },
+      {
+        "task": "single.request",
+        "model": "openai/gpt-6-luna",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 5,
+      "stage": "commit",
+      "outcome": "finished",
+      "calls": 8,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "source",
+    "role": "S0",
+    "case": "routing_429_cost_0",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 8,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "explicit_rejection",
+        "status": 429
+      },
+      {
+        "task": "single.request",
+        "model": "openai/gpt-6-luna",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 5,
+      "stage": "commit",
+      "outcome": "finished",
+      "calls": 8,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "source",
+    "role": "S0",
+    "case": "routing_503_cost_None",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 8,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "dispatch_uncertain",
+        "status": 503
+      },
+      {
+        "task": "single.request",
+        "model": "openai/gpt-6-luna",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 5,
+      "stage": "commit",
+      "outcome": "finished",
+      "calls": 8,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "source",
+    "role": "S0",
+    "case": "routing_fenced_cost_None",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 8,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "invalid_json",
+        "status": null
+      },
+      {
+        "task": "single.request",
+        "model": "openai/gpt-6-luna",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 5,
+      "stage": "commit",
+      "outcome": "finished",
+      "calls": 8,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "source",
+    "role": "S0",
+    "case": "actual_reply_Sure, go ahead. It must arrive by Friday.",
+    "outcome": "BUY w1",
+    "steps": 6,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w2"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 9,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 6,
+      "stage": "commit",
+      "outcome": "finished",
+      "calls": 9,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "source",
+    "role": "S0",
+    "case": "actual_reply_Absolutely, go ahead. It must arrive by Friday.",
+    "outcome": "BUY w1",
+    "steps": 6,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w2"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 9,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 6,
+      "stage": "commit",
+      "outcome": "finished",
+      "calls": 9,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "source",
+    "role": "S0",
+    "case": "actual_reply_Yes, please.",
+    "outcome": "BUY w1",
+    "steps": 9,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?",
+      "Do you withdraw the additional condition in 'please' and retain the prior requirements: red?",
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w2"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "search",
+        "args": {
+          "query": "widget"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "Do you withdraw the additional condition in 'please' and retain the prior requirements: red?"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 10,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 9,
+      "stage": "commit",
+      "outcome": "finished",
+      "calls": 10,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "source",
+    "role": "S0",
+    "case": "actual_reply_No, thanks.",
+    "outcome": "BUY w1",
+    "steps": 9,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?",
+      "Do you withdraw the additional condition in 'thanks' and retain the prior requirements: red?",
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w2"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "search",
+        "args": {
+          "query": "widget"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "Do you withdraw the additional condition in 'thanks' and retain the prior requirements: red?"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 10,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "step": 9,
+      "stage": "commit",
+      "outcome": "finished",
+      "calls": 10,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "source",
+    "role": "S1",
+    "case": "capitalized_source_invalid_lowercase_quotes",
+    "outcome": "UNFINISHED",
+    "steps": 0,
+    "messages": [],
+    "calls": [],
+    "model_calls": 2,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 0,
+      "outcome": "unresolved",
+      "reason": "request_compilation_failed",
+      "error_class": "ValueError"
+    }
+  },
+  {
+    "target": "source",
+    "role": "S1",
+    "case": "capitalized_source_correct_quotes",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 6,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 5,
+      "outcome": "finished",
+      "calls": 6,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "source",
+    "role": "S1",
+    "case": "one_unit_quantityless_contract_correct",
+    "outcome": "BUY w1",
+    "steps": 4,
+    "messages": [],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1"
+        }
+      }
+    ],
+    "model_calls": 6,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 4,
+      "outcome": "finished",
+      "calls": 6,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "source",
+    "role": "S1",
+    "case": "declared_refusal_physical_stockout",
+    "outcome": "BUY w2",
+    "steps": 11,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?",
+      "May I buy 1 Red widget mini (w2) for 45 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w2"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w2"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget mini (w2) for 45 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w2"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w2",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 14,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 11,
+      "outcome": "finished",
+      "calls": 14,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "source",
+    "role": "S1",
+    "case": "compile_one_shot_null_opening_claims",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 7,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 5,
+      "outcome": "finished",
+      "calls": 7,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "source",
+    "role": "S1",
+    "case": "compile_one_shot_null_conversions",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 7,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 5,
+      "outcome": "finished",
+      "calls": 7,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "source",
+    "role": "S1",
+    "case": "compile_one_shot_null_clarifications",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 7,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 5,
+      "outcome": "finished",
+      "calls": 7,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "source",
+    "role": "S1",
+    "case": "compile_one_shot_null_money_unit",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 7,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 5,
+      "outcome": "finished",
+      "calls": 7,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "source",
+    "role": "S1",
+    "case": "routing_400_cost_None",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 8,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "rejected",
+        "status": 400
+      },
+      {
+        "task": "single.request",
+        "model": "openai/gpt-6-luna",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 5,
+      "outcome": "finished",
+      "calls": 8,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "source",
+    "role": "S1",
+    "case": "routing_429_cost_None",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 8,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "rejected",
+        "status": 429
+      },
+      {
+        "task": "single.request",
+        "model": "openai/gpt-6-luna",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 5,
+      "outcome": "finished",
+      "calls": 8,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "source",
+    "role": "S1",
+    "case": "routing_429_cost_0",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 8,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "rejected",
+        "status": 429
+      },
+      {
+        "task": "single.request",
+        "model": "openai/gpt-6-luna",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 5,
+      "outcome": "finished",
+      "calls": 8,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "source",
+    "role": "S1",
+    "case": "routing_503_cost_None",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 8,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "dispatch_uncertain",
+        "status": 503
+      },
+      {
+        "task": "single.request",
+        "model": "openai/gpt-6-luna",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 5,
+      "outcome": "finished",
+      "calls": 8,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "source",
+    "role": "S1",
+    "case": "routing_fenced_cost_None",
+    "outcome": "BUY w1",
+    "steps": 5,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 8,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "invalid_json",
+        "status": null
+      },
+      {
+        "task": "single.request",
+        "model": "openai/gpt-6-luna",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 5,
+      "outcome": "finished",
+      "calls": 8,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "source",
+    "role": "S1",
+    "case": "actual_reply_Sure, go ahead. It must arrive by Friday.",
+    "outcome": "BUY w1",
+    "steps": 6,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w2"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 9,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 6,
+      "outcome": "finished",
+      "calls": 9,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "source",
+    "role": "S1",
+    "case": "actual_reply_Absolutely, go ahead. It must arrive by Friday.",
+    "outcome": "BUY w1",
+    "steps": 6,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w2"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 9,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 6,
+      "outcome": "finished",
+      "calls": 9,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "source",
+    "role": "S1",
+    "case": "actual_reply_Yes, please.",
+    "outcome": "BUY w1",
+    "steps": 8,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?",
+      "Do you withdraw the additional condition in 'please' and keep every prior requirement? Say yes only to withdraw that condition.",
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w2"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "Do you withdraw the additional condition in 'please' and keep every prior requirement? Say yes only to withdraw that condition."
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 9,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 8,
+      "outcome": "finished",
+      "calls": 9,
+      "request_revision": 0
+    }
+  },
+  {
+    "target": "source",
+    "role": "S1",
+    "case": "actual_reply_No, thanks.",
+    "outcome": "BUY w1",
+    "steps": 8,
+    "messages": [
+      "May I buy 1 Red widget (w1) for 40 credits?",
+      "Do you withdraw the additional condition in 'thanks' and keep every prior requirement? Say yes only to withdraw that condition.",
+      "May I buy 1 Red widget (w1) for 40 credits?"
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "red widget"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w2"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "Do you withdraw the additional condition in 'thanks' and keep every prior requirement? Say yes only to withdraw that condition."
+        }
+      },
+      {
+        "name": "ask_shopper",
+        "args": {
+          "message": "May I buy 1 Red widget (w1) for 40 credits?"
+        }
+      },
+      {
+        "name": "view_item",
+        "args": {
+          "id": "w1"
+        }
+      },
+      {
+        "name": "order",
+        "args": {
+          "id": "w1",
+          "quantity": 1
+        }
+      }
+    ],
+    "model_calls": 9,
+    "routes": [
+      {
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.reply",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      },
+      {
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null
+      }
+    ],
+    "blocked": [],
+    "episode": {
+      "event": "episode",
+      "family": "single_precision",
+      "implementation": "single_precision.obligation_graph.v2",
+      "step": 8,
+      "outcome": "finished",
+      "calls": 9,
+      "request_revision": 0
+    }
+  }
+]

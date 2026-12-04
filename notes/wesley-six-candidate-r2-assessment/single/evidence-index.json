@@ -1,0 +1,207 @@
+{
+  "source_input_commit": "85eba17",
+  "reviewed_delivery_commit": "5447b8e",
+  "review_commit": "77844117512407fcfa671abd730d967c71f15c8b",
+  "published_probe_processes": 44,
+  "published_scripts_per_target": 22,
+  "published_exact_stdout_parity_pairs": 22,
+  "independent_entrypoint_cases": 68,
+  "independent_scenarios_per_implementation_per_target": 17,
+  "independent_behavior_parity": [
+    {
+      "role": "S0",
+      "case": "capitalized_source_invalid_lowercase_quotes",
+      "same_behavior": true
+    },
+    {
+      "role": "S0",
+      "case": "capitalized_source_correct_quotes",
+      "same_behavior": true
+    },
+    {
+      "role": "S0",
+      "case": "one_unit_quantityless_contract_correct",
+      "same_behavior": true
+    },
+    {
+      "role": "S0",
+      "case": "declared_refusal_physical_stockout",
+      "same_behavior": true
+    },
+    {
+      "role": "S0",
+      "case": "compile_one_shot_null_opening_claims",
+      "same_behavior": true
+    },
+    {
+      "role": "S0",
+      "case": "compile_one_shot_null_conversions",
+      "same_behavior": true
+    },
+    {
+      "role": "S0",
+      "case": "compile_one_shot_null_clarifications",
+      "same_behavior": true
+    },
+    {
+      "role": "S0",
+      "case": "compile_one_shot_null_money_unit",
+      "same_behavior": true
+    },
+    {
+      "role": "S0",
+      "case": "routing_400_cost_None",
+      "same_behavior": true
+    },
+    {
+      "role": "S0",
+      "case": "routing_429_cost_None",
+      "same_behavior": true
+    },
+    {
+      "role": "S0",
+      "case": "routing_429_cost_0",
+      "same_behavior": true
+    },
+    {
+      "role": "S0",
+      "case": "routing_503_cost_None",
+      "same_behavior": true
+    },
+    {
+      "role": "S0",
+      "case": "routing_fenced_cost_None",
+      "same_behavior": true
+    },
+    {
+      "role": "S0",
+      "case": "actual_reply_Sure, go ahead. It must arrive by Friday.",
+      "same_behavior": true
+    },
+    {
+      "role": "S0",
+      "case": "actual_reply_Absolutely, go ahead. It must arrive by Friday.",
+      "same_behavior": true
+    },
+    {
+      "role": "S0",
+      "case": "actual_reply_Yes, please.",
+      "same_behavior": true
+    },
+    {
+      "role": "S0",
+      "case": "actual_reply_No, thanks.",
+      "same_behavior": true
+    },
+    {
+      "role": "S1",
+      "case": "capitalized_source_invalid_lowercase_quotes",
+      "same_behavior": true
+    },
+    {
+      "role": "S1",
+      "case": "capitalized_source_correct_quotes",
+      "same_behavior": true
+    },
+    {
+      "role": "S1",
+      "case": "one_unit_quantityless_contract_correct",
+      "same_behavior": true
+    },
+    {
+      "role": "S1",
+      "case": "declared_refusal_physical_stockout",
+      "same_behavior": true
+    },
+    {
+      "role": "S1",
+      "case": "compile_one_shot_null_opening_claims",
+      "same_behavior": true
+    },
+    {
+      "role": "S1",
+      "case": "compile_one_shot_null_conversions",
+      "same_behavior": true
+    },
+    {
+      "role": "S1",
+      "case": "compile_one_shot_null_clarifications",
+      "same_behavior": true
+    },
+    {
+      "role": "S1",
+      "case": "compile_one_shot_null_money_unit",
+      "same_behavior": true
+    },
+    {
+      "role": "S1",
+      "case": "routing_400_cost_None",
+      "same_behavior": true
+    },
+    {
+      "role": "S1",
+      "case": "routing_429_cost_None",
+      "same_behavior": true
+    },
+    {
+      "role": "S1",
+      "case": "routing_429_cost_0",
+      "same_behavior": true
+    },
+    {
+      "role": "S1",
+      "case": "routing_503_cost_None",
+      "same_behavior": true
+    },
+    {
+      "role": "S1",
+      "case": "routing_fenced_cost_None",
+      "same_behavior": true
+    },
+    {
+      "role": "S1",
+      "case": "actual_reply_Sure, go ahead. It must arrive by Friday.",
+      "same_behavior": true
+    },
+    {
+      "role": "S1",
+      "case": "actual_reply_Absolutely, go ahead. It must arrive by Friday.",
+      "same_behavior": true
+    },
+    {
+      "role": "S1",
+      "case": "actual_reply_Yes, please.",
+      "same_behavior": true
+    },
+    {
+      "role": "S1",
+      "case": "actual_reply_No, thanks.",
+      "same_behavior": true
+    }
+  ],
+  "unchanged_targets": {
+    "S0": {
+      "source": "implementations/single_precision/agent.py",
+      "artifact": "miners/01_single_precision/agent.py",
+      "sha256": "e7d09ebccf56f9dbf6d5d2d63a5f649d42d78a39676584bb5b017fbb400f0f40",
+      "bytes": 230201,
+      "source_artifact_equal": true,
+      "source_unchanged_after": true,
+      "artifact_unchanged_after": true
+    },
+    "S1": {
+      "source": "implementations/single_precision/alternate.py",
+      "artifact": "miners/01_single_precision/agent_v1.py",
+      "sha256": "4c3c69a62611312446a22ce8e4ec6336dc325259f667e3a4e5c917af668179a6",
+      "bytes": 150560,
+      "source_artifact_equal": true,
+      "source_unchanged_after": true,
+      "artifact_unchanged_after": true
+    }
+  },
+  "limitations": [
+    "Process exit 0 does not mean every scenario succeeds; deliberately failing scenarios are assessment evidence.",
+    "All model/shopper replies are offline scripts; no live performance, latency, hidden-need recall or duplicate clearance is measured.",
+    "Some published probes import another probe with top-level scenarios; counts are selected processes, not unique assertion counts."
+  ]
+}

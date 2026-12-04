@@ -1,0 +1,1725 @@
+{
+  "targets_sha256": {
+    "implementations/multi_optimizer/agent.py": "7c7a08ad53f722dfff33d8271b1f41198cc57763a82de1f76d8fbb00541351fb",
+    "implementations/multi_optimizer/alternate.py": "4182afe18b3f81f1669978a2b1e37430b76505fcf950bb839c860bc9564439bd",
+    "miners/02_multi_optimizer/agent.py": "7c7a08ad53f722dfff33d8271b1f41198cc57763a82de1f76d8fbb00541351fb",
+    "miners/02_multi_optimizer/agent_v1.py": "4182afe18b3f81f1669978a2b1e37430b76505fcf950bb839c860bc9564439bd"
+  },
+  "unchanged": true,
+  "cases": [
+    {
+      "case": "decoded_wrong_quote_actual_Yes.",
+      "agent": "implementations/multi_optimizer/agent.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 6,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "Yes."
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "decoded_wrong_quote_actual_No.",
+      "agent": "implementations/multi_optimizer/agent.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 4,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "No."
+      ],
+      "stops": [
+        "required purchase consent remains unresolved or refused"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "decoded_wrong_quote_actual_Yes, that is acceptable.",
+      "agent": "implementations/multi_optimizer/agent.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 4,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "Yes, that is acceptable."
+      ],
+      "stops": [
+        "required purchase consent remains unresolved or refused"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "decoded_{}_actual_Yes.",
+      "agent": "implementations/multi_optimizer/agent.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 6,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "Yes."
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "decoded_{}_actual_No.",
+      "agent": "implementations/multi_optimizer/agent.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 4,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "No."
+      ],
+      "stops": [
+        "required purchase consent remains unresolved or refused"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "decoded_{'reply': {'answer': 'yes', 'quote': None}, 'revisions': [], 'unresolved': []}_actual_Yes.",
+      "agent": "implementations/multi_optimizer/agent.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 4,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "Yes."
+      ],
+      "stops": [
+        "required purchase consent remains unresolved or refused"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "decoded_{'reply': {'answer': 'yes', 'quote': None}, 'revisions': [], 'unresolved': []}_actual_No.",
+      "agent": "implementations/multi_optimizer/agent.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 4,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "No."
+      ],
+      "stops": [
+        "required purchase consent remains unresolved or refused"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "malformed_membership_fresh_answer_True",
+      "agent": "implementations/multi_optimizer/agent.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 5,
+      "messages": [
+        "Is Widget A (a) your requested widget, and may I buy 1 for 30 credits?"
+      ],
+      "replies": [
+        "Yes."
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "malformed_membership_fresh_answer_False",
+      "agent": "implementations/multi_optimizer/agent.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 3,
+      "messages": [
+        "Is Widget A (a) your requested widget, and may I buy 1 for 30 credits?"
+      ],
+      "replies": [
+        "No."
+      ],
+      "stops": [
+        "no verified feasible basket"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "compound_turn_declared_False",
+      "agent": "implementations/multi_optimizer/agent.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 5,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Your requirement \"{\\\"reply\\\":\\\"Yes.\\\",\\\"turn\\\":7}\" is still unresolved. Please state the exact required property and value for compound_reply, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+      ],
+      "replies": [
+        {
+          "reply": "Yes.",
+          "turn": 7
+        },
+        {
+          "reply": "Yes.",
+          "turn": 7
+        }
+      ],
+      "stops": [
+        "identical resolved or unresolved proposal already asked",
+        "unresolved request revisions"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "compound_condition_declared_False",
+      "agent": "implementations/multi_optimizer/agent.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 5,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Your requirement \"{\\\"condition\\\":\\\"Only if it arrives this week.\\\",\\\"reply\\\":\\\"Yes.\\\"}\" is still unresolved. Please state the exact required property and value for compound_reply, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+      ],
+      "replies": [
+        {
+          "reply": "Yes.",
+          "condition": "Only if it arrives this week."
+        },
+        {
+          "reply": "Yes.",
+          "condition": "Only if it arrives this week."
+        }
+      ],
+      "stops": [
+        "identical resolved or unresolved proposal already asked",
+        "unresolved request revisions"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "compound_turn_declared_True",
+      "agent": "implementations/multi_optimizer/agent.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 6,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        {
+          "reply": "Yes.",
+          "turn": 7
+        }
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "compound_condition_declared_True",
+      "agent": "implementations/multi_optimizer/agent.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 5,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Your requirement \"{\\\"condition\\\":\\\"Only if it arrives this week.\\\",\\\"reply\\\":\\\"Yes.\\\"}\" is still unresolved. Please state the exact required property and value for compound_reply, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+      ],
+      "replies": [
+        {
+          "reply": "Yes.",
+          "condition": "Only if it arrives this week."
+        },
+        {
+          "reply": "Yes.",
+          "condition": "Only if it arrives this week."
+        }
+      ],
+      "stops": [
+        "identical resolved or unresolved proposal already asked",
+        "unresolved request revisions"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "initial_bound_under_strict_None",
+      "agent": "implementations/multi_optimizer/agent.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 6,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 50 credits?"
+      ],
+      "replies": [
+        "Yes."
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "initial_bound_under_strict_True",
+      "agent": "implementations/multi_optimizer/agent.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 2,
+      "messages": [],
+      "replies": [],
+      "stops": [
+        "no verified feasible basket"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "initial_bound_at most_strict_None",
+      "agent": "implementations/multi_optimizer/agent.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 6,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 50 credits?"
+      ],
+      "replies": [
+        "Yes."
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "duty_exact_source_quote_False",
+      "agent": "implementations/multi_optimizer/agent.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 0,
+      "messages": [],
+      "replies": [],
+      "stops": [
+        "unresolved"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "duty_exact_source_quote_True",
+      "agent": "implementations/multi_optimizer/agent.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 6,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "Yes."
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "bounded_unasked_hidden_sugar",
+      "agent": "implementations/multi_optimizer/agent.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 9,
+      "messages": [
+        "For your requested widget, any preference for brand? Observed values: \"A\", \"B\".",
+        "For your requested widget, any preference for caffeine? Observed values: \"regular\", \"free\".",
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "No preference.",
+        "No preference.",
+        "Yes."
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "grounded_partial_pareto_b +m5 missing Hz, worse size+price than all",
+      "agent": "implementations/multi_optimizer/agent.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 6,
+      "messages": [],
+      "replies": [],
+      "stops": [
+        "a relevant Pareto objective vector remains unknown"
+      ],
+      "escaped": null,
+      "hung": false,
+      "mathematically_acceptable_ids": [
+        "m1",
+        "m2",
+        "m3"
+      ]
+    },
+    {
+      "case": "grounded_partial_pareto_c +m6 missing Hz, could dominate m3",
+      "agent": "implementations/multi_optimizer/agent.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 6,
+      "messages": [],
+      "replies": [],
+      "stops": [
+        "a relevant Pareto objective vector remains unknown"
+      ],
+      "escaped": null,
+      "hung": false,
+      "mathematically_acceptable_ids": [
+        "m1",
+        "m2"
+      ]
+    },
+    {
+      "case": "decoded_wrong_quote_actual_Yes.",
+      "agent": "implementations/multi_optimizer/alternate.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 6,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "Yes."
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "decoded_wrong_quote_actual_No.",
+      "agent": "implementations/multi_optimizer/alternate.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 4,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "No."
+      ],
+      "stops": [
+        "required consent or procedure unresolved"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "decoded_wrong_quote_actual_Yes, that is acceptable.",
+      "agent": "implementations/multi_optimizer/alternate.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 4,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "Yes, that is acceptable."
+      ],
+      "stops": [
+        "required consent or procedure unresolved"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "decoded_{}_actual_Yes.",
+      "agent": "implementations/multi_optimizer/alternate.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 6,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "Yes."
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "decoded_{}_actual_No.",
+      "agent": "implementations/multi_optimizer/alternate.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 4,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "No."
+      ],
+      "stops": [
+        "required consent or procedure unresolved"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "decoded_{'reply': {'answer': 'yes', 'quote': None}, 'revisions': [], 'unresolved': []}_actual_Yes.",
+      "agent": "implementations/multi_optimizer/alternate.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 6,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "Yes."
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "decoded_{'reply': {'answer': 'yes', 'quote': None}, 'revisions': [], 'unresolved': []}_actual_No.",
+      "agent": "implementations/multi_optimizer/alternate.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 4,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "No."
+      ],
+      "stops": [
+        "required consent or procedure unresolved"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "malformed_membership_fresh_answer_True",
+      "agent": "implementations/multi_optimizer/alternate.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 7,
+      "messages": [
+        "Is Widget A (ID a) the requested widget?",
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "Yes.",
+        "Yes."
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "malformed_membership_fresh_answer_False",
+      "agent": "implementations/multi_optimizer/alternate.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 3,
+      "messages": [
+        "Is Widget A (ID a) the requested widget?"
+      ],
+      "replies": [
+        "No."
+      ],
+      "stops": [
+        "no verified basket"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "compound_turn_declared_False",
+      "agent": "implementations/multi_optimizer/alternate.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 4,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        {
+          "reply": "Yes.",
+          "turn": 7
+        }
+      ],
+      "stops": [
+        "required consent or procedure unresolved"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "compound_condition_declared_False",
+      "agent": "implementations/multi_optimizer/alternate.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 4,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        {
+          "reply": "Yes.",
+          "condition": "Only if it arrives this week."
+        }
+      ],
+      "stops": [
+        "required consent or procedure unresolved"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "compound_turn_declared_True",
+      "agent": "implementations/multi_optimizer/alternate.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 6,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        {
+          "reply": "Yes.",
+          "turn": 7
+        }
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "compound_condition_declared_True",
+      "agent": "implementations/multi_optimizer/alternate.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 4,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        {
+          "reply": "Yes.",
+          "condition": "Only if it arrives this week."
+        }
+      ],
+      "stops": [
+        "required consent or procedure unresolved"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "initial_bound_under_strict_None",
+      "agent": "implementations/multi_optimizer/alternate.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 6,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 50 credits?"
+      ],
+      "replies": [
+        "Yes."
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "initial_bound_under_strict_True",
+      "agent": "implementations/multi_optimizer/alternate.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 2,
+      "messages": [],
+      "replies": [],
+      "stops": [
+        "no verified basket"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "initial_bound_at most_strict_None",
+      "agent": "implementations/multi_optimizer/alternate.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 6,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 50 credits?"
+      ],
+      "replies": [
+        "Yes."
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "duty_exact_source_quote_False",
+      "agent": "implementations/multi_optimizer/alternate.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 0,
+      "messages": [],
+      "replies": [],
+      "stops": [
+        "bounded inference unresolved: invalid required procedure"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "duty_exact_source_quote_True",
+      "agent": "implementations/multi_optimizer/alternate.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 6,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "Yes."
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "bounded_unasked_hidden_sugar",
+      "agent": "implementations/multi_optimizer/alternate.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 9,
+      "messages": [
+        "For your requested widget, any preference for observed property brand? Observed values: \"A\", \"B\".",
+        "For your requested widget, any preference for observed property caffeine? Observed values: \"regular\", \"free\".",
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "No preference.",
+        "No preference.",
+        "Yes."
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "grounded_partial_pareto_b +m5 missing Hz, worse size+price than all",
+      "agent": "implementations/multi_optimizer/alternate.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 8,
+      "messages": [
+        "For your requested monitor, any preference for observed property refresh_rate? Observed values: 170, 165, 144.",
+        "For your requested monitor, any preference for observed property screen_size? Observed values: 31.5, 34, 27."
+      ],
+      "replies": [
+        "Yes.",
+        "Yes."
+      ],
+      "stops": [
+        "potentially competitive unknown basket"
+      ],
+      "escaped": null,
+      "hung": false,
+      "mathematically_acceptable_ids": [
+        "m1",
+        "m2",
+        "m3"
+      ]
+    },
+    {
+      "case": "grounded_partial_pareto_c +m6 missing Hz, could dominate m3",
+      "agent": "implementations/multi_optimizer/alternate.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 8,
+      "messages": [
+        "For your requested monitor, any preference for observed property screen_size? Observed values: 31.5, 27, 28.",
+        "For your requested monitor, any preference for observed property refresh_rate? Observed values: 170, 165, 144."
+      ],
+      "replies": [
+        "Yes.",
+        "Yes."
+      ],
+      "stops": [
+        "potentially competitive unknown basket"
+      ],
+      "escaped": null,
+      "hung": false,
+      "mathematically_acceptable_ids": [
+        "m1",
+        "m2"
+      ]
+    },
+    {
+      "case": "decoded_wrong_quote_actual_Yes.",
+      "agent": "miners/02_multi_optimizer/agent.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 6,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "Yes."
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "decoded_wrong_quote_actual_No.",
+      "agent": "miners/02_multi_optimizer/agent.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 4,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "No."
+      ],
+      "stops": [
+        "required purchase consent remains unresolved or refused"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "decoded_wrong_quote_actual_Yes, that is acceptable.",
+      "agent": "miners/02_multi_optimizer/agent.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 4,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "Yes, that is acceptable."
+      ],
+      "stops": [
+        "required purchase consent remains unresolved or refused"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "decoded_{}_actual_Yes.",
+      "agent": "miners/02_multi_optimizer/agent.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 6,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "Yes."
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "decoded_{}_actual_No.",
+      "agent": "miners/02_multi_optimizer/agent.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 4,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "No."
+      ],
+      "stops": [
+        "required purchase consent remains unresolved or refused"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "decoded_{'reply': {'answer': 'yes', 'quote': None}, 'revisions': [], 'unresolved': []}_actual_Yes.",
+      "agent": "miners/02_multi_optimizer/agent.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 4,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "Yes."
+      ],
+      "stops": [
+        "required purchase consent remains unresolved or refused"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "decoded_{'reply': {'answer': 'yes', 'quote': None}, 'revisions': [], 'unresolved': []}_actual_No.",
+      "agent": "miners/02_multi_optimizer/agent.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 4,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "No."
+      ],
+      "stops": [
+        "required purchase consent remains unresolved or refused"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "malformed_membership_fresh_answer_True",
+      "agent": "miners/02_multi_optimizer/agent.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 5,
+      "messages": [
+        "Is Widget A (a) your requested widget, and may I buy 1 for 30 credits?"
+      ],
+      "replies": [
+        "Yes."
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "malformed_membership_fresh_answer_False",
+      "agent": "miners/02_multi_optimizer/agent.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 3,
+      "messages": [
+        "Is Widget A (a) your requested widget, and may I buy 1 for 30 credits?"
+      ],
+      "replies": [
+        "No."
+      ],
+      "stops": [
+        "no verified feasible basket"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "compound_turn_declared_False",
+      "agent": "miners/02_multi_optimizer/agent.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 5,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Your requirement \"{\\\"reply\\\":\\\"Yes.\\\",\\\"turn\\\":7}\" is still unresolved. Please state the exact required property and value for compound_reply, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+      ],
+      "replies": [
+        {
+          "reply": "Yes.",
+          "turn": 7
+        },
+        {
+          "reply": "Yes.",
+          "turn": 7
+        }
+      ],
+      "stops": [
+        "identical resolved or unresolved proposal already asked",
+        "unresolved request revisions"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "compound_condition_declared_False",
+      "agent": "miners/02_multi_optimizer/agent.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 5,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Your requirement \"{\\\"condition\\\":\\\"Only if it arrives this week.\\\",\\\"reply\\\":\\\"Yes.\\\"}\" is still unresolved. Please state the exact required property and value for compound_reply, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+      ],
+      "replies": [
+        {
+          "reply": "Yes.",
+          "condition": "Only if it arrives this week."
+        },
+        {
+          "reply": "Yes.",
+          "condition": "Only if it arrives this week."
+        }
+      ],
+      "stops": [
+        "identical resolved or unresolved proposal already asked",
+        "unresolved request revisions"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "compound_turn_declared_True",
+      "agent": "miners/02_multi_optimizer/agent.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 6,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        {
+          "reply": "Yes.",
+          "turn": 7
+        }
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "compound_condition_declared_True",
+      "agent": "miners/02_multi_optimizer/agent.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 5,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Your requirement \"{\\\"condition\\\":\\\"Only if it arrives this week.\\\",\\\"reply\\\":\\\"Yes.\\\"}\" is still unresolved. Please state the exact required property and value for compound_reply, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+      ],
+      "replies": [
+        {
+          "reply": "Yes.",
+          "condition": "Only if it arrives this week."
+        },
+        {
+          "reply": "Yes.",
+          "condition": "Only if it arrives this week."
+        }
+      ],
+      "stops": [
+        "identical resolved or unresolved proposal already asked",
+        "unresolved request revisions"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "initial_bound_under_strict_None",
+      "agent": "miners/02_multi_optimizer/agent.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 6,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 50 credits?"
+      ],
+      "replies": [
+        "Yes."
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "initial_bound_under_strict_True",
+      "agent": "miners/02_multi_optimizer/agent.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 2,
+      "messages": [],
+      "replies": [],
+      "stops": [
+        "no verified feasible basket"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "initial_bound_at most_strict_None",
+      "agent": "miners/02_multi_optimizer/agent.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 6,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 50 credits?"
+      ],
+      "replies": [
+        "Yes."
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "duty_exact_source_quote_False",
+      "agent": "miners/02_multi_optimizer/agent.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 0,
+      "messages": [],
+      "replies": [],
+      "stops": [
+        "unresolved"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "duty_exact_source_quote_True",
+      "agent": "miners/02_multi_optimizer/agent.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 6,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "Yes."
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "bounded_unasked_hidden_sugar",
+      "agent": "miners/02_multi_optimizer/agent.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 9,
+      "messages": [
+        "For your requested widget, any preference for brand? Observed values: \"A\", \"B\".",
+        "For your requested widget, any preference for caffeine? Observed values: \"regular\", \"free\".",
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "No preference.",
+        "No preference.",
+        "Yes."
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "grounded_partial_pareto_b +m5 missing Hz, worse size+price than all",
+      "agent": "miners/02_multi_optimizer/agent.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 6,
+      "messages": [],
+      "replies": [],
+      "stops": [
+        "a relevant Pareto objective vector remains unknown"
+      ],
+      "escaped": null,
+      "hung": false,
+      "mathematically_acceptable_ids": [
+        "m1",
+        "m2",
+        "m3"
+      ]
+    },
+    {
+      "case": "grounded_partial_pareto_c +m6 missing Hz, could dominate m3",
+      "agent": "miners/02_multi_optimizer/agent.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 6,
+      "messages": [],
+      "replies": [],
+      "stops": [
+        "a relevant Pareto objective vector remains unknown"
+      ],
+      "escaped": null,
+      "hung": false,
+      "mathematically_acceptable_ids": [
+        "m1",
+        "m2"
+      ]
+    },
+    {
+      "case": "decoded_wrong_quote_actual_Yes.",
+      "agent": "miners/02_multi_optimizer/agent_v1.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 6,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "Yes."
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "decoded_wrong_quote_actual_No.",
+      "agent": "miners/02_multi_optimizer/agent_v1.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 4,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "No."
+      ],
+      "stops": [
+        "required consent or procedure unresolved"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "decoded_wrong_quote_actual_Yes, that is acceptable.",
+      "agent": "miners/02_multi_optimizer/agent_v1.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 4,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "Yes, that is acceptable."
+      ],
+      "stops": [
+        "required consent or procedure unresolved"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "decoded_{}_actual_Yes.",
+      "agent": "miners/02_multi_optimizer/agent_v1.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 6,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "Yes."
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "decoded_{}_actual_No.",
+      "agent": "miners/02_multi_optimizer/agent_v1.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 4,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "No."
+      ],
+      "stops": [
+        "required consent or procedure unresolved"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "decoded_{'reply': {'answer': 'yes', 'quote': None}, 'revisions': [], 'unresolved': []}_actual_Yes.",
+      "agent": "miners/02_multi_optimizer/agent_v1.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 6,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "Yes."
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "decoded_{'reply': {'answer': 'yes', 'quote': None}, 'revisions': [], 'unresolved': []}_actual_No.",
+      "agent": "miners/02_multi_optimizer/agent_v1.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 4,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "No."
+      ],
+      "stops": [
+        "required consent or procedure unresolved"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "malformed_membership_fresh_answer_True",
+      "agent": "miners/02_multi_optimizer/agent_v1.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 7,
+      "messages": [
+        "Is Widget A (ID a) the requested widget?",
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "Yes.",
+        "Yes."
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "malformed_membership_fresh_answer_False",
+      "agent": "miners/02_multi_optimizer/agent_v1.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 3,
+      "messages": [
+        "Is Widget A (ID a) the requested widget?"
+      ],
+      "replies": [
+        "No."
+      ],
+      "stops": [
+        "no verified basket"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "compound_turn_declared_False",
+      "agent": "miners/02_multi_optimizer/agent_v1.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 4,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        {
+          "reply": "Yes.",
+          "turn": 7
+        }
+      ],
+      "stops": [
+        "required consent or procedure unresolved"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "compound_condition_declared_False",
+      "agent": "miners/02_multi_optimizer/agent_v1.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 4,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        {
+          "reply": "Yes.",
+          "condition": "Only if it arrives this week."
+        }
+      ],
+      "stops": [
+        "required consent or procedure unresolved"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "compound_turn_declared_True",
+      "agent": "miners/02_multi_optimizer/agent_v1.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 6,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        {
+          "reply": "Yes.",
+          "turn": 7
+        }
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "compound_condition_declared_True",
+      "agent": "miners/02_multi_optimizer/agent_v1.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 4,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        {
+          "reply": "Yes.",
+          "condition": "Only if it arrives this week."
+        }
+      ],
+      "stops": [
+        "required consent or procedure unresolved"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "initial_bound_under_strict_None",
+      "agent": "miners/02_multi_optimizer/agent_v1.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 6,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 50 credits?"
+      ],
+      "replies": [
+        "Yes."
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "initial_bound_under_strict_True",
+      "agent": "miners/02_multi_optimizer/agent_v1.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 2,
+      "messages": [],
+      "replies": [],
+      "stops": [
+        "no verified basket"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "initial_bound_at most_strict_None",
+      "agent": "miners/02_multi_optimizer/agent_v1.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 6,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 50 credits?"
+      ],
+      "replies": [
+        "Yes."
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "duty_exact_source_quote_False",
+      "agent": "miners/02_multi_optimizer/agent_v1.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 0,
+      "messages": [],
+      "replies": [],
+      "stops": [
+        "bounded inference unresolved: invalid required procedure"
+      ],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "duty_exact_source_quote_True",
+      "agent": "miners/02_multi_optimizer/agent_v1.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 6,
+      "messages": [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "Yes."
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "bounded_unasked_hidden_sugar",
+      "agent": "miners/02_multi_optimizer/agent_v1.py",
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "steps": 9,
+      "messages": [
+        "For your requested widget, any preference for observed property brand? Observed values: \"A\", \"B\".",
+        "For your requested widget, any preference for observed property caffeine? Observed values: \"regular\", \"free\".",
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+      ],
+      "replies": [
+        "No preference.",
+        "No preference.",
+        "Yes."
+      ],
+      "stops": [],
+      "escaped": null,
+      "hung": false
+    },
+    {
+      "case": "grounded_partial_pareto_b +m5 missing Hz, worse size+price than all",
+      "agent": "miners/02_multi_optimizer/agent_v1.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 8,
+      "messages": [
+        "For your requested monitor, any preference for observed property refresh_rate? Observed values: 170, 165, 144.",
+        "For your requested monitor, any preference for observed property screen_size? Observed values: 31.5, 34, 27."
+      ],
+      "replies": [
+        "Yes.",
+        "Yes."
+      ],
+      "stops": [
+        "potentially competitive unknown basket"
+      ],
+      "escaped": null,
+      "hung": false,
+      "mathematically_acceptable_ids": [
+        "m1",
+        "m2",
+        "m3"
+      ]
+    },
+    {
+      "case": "grounded_partial_pareto_c +m6 missing Hz, could dominate m3",
+      "agent": "miners/02_multi_optimizer/agent_v1.py",
+      "finished": false,
+      "purchases": [],
+      "steps": 8,
+      "messages": [
+        "For your requested monitor, any preference for observed property screen_size? Observed values: 31.5, 27, 28.",
+        "For your requested monitor, any preference for observed property refresh_rate? Observed values: 170, 165, 144."
+      ],
+      "replies": [
+        "Yes.",
+        "Yes."
+      ],
+      "stops": [
+        "potentially competitive unknown basket"
+      ],
+      "escaped": null,
+      "hung": false,
+      "mathematically_acceptable_ids": [
+        "m1",
+        "m2"
+      ]
+    }
+  ]
+}

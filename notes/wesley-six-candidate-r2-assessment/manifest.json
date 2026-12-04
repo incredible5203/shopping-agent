@@ -1,0 +1,728 @@
+{
+  "schema_version": 1,
+  "status": "assessment_complete_implementation_pending",
+  "review_commit": "77844117512407fcfa671abd730d967c71f15c8b",
+  "reviewed_source_commit": "85eba17e9990f7ca47f59e145008ee957f3ce0e7",
+  "reviewed_delivery_commit": "5447b8e88f58927ddf329f67cedc290fbe872023",
+  "targets": {
+    "path": "notes/wesley-six-candidate-r2-assessment/targets.json",
+    "bytes": 34458,
+    "sha256": "712f0654eb7c702268f7aa7ca745f606af2c6b07f792054d2ece971b529f6e25"
+  },
+  "assessment_documents": [
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment.md",
+      "bytes": 19284,
+      "sha256": "ec066aa872dc88d1e5d89e6c8550ab4aecd744d9cb4a1ce38be43e825db7d472"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single.md",
+      "bytes": 35049,
+      "sha256": "3eda9f5550be4bb4d33e1a3fa7f5f4f88d059f5aadaf45708078c1d16f286d63"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi.md",
+      "bytes": 32346,
+      "sha256": "97f0eb2edc395791d83ec5177995dc8edd2b8e2ee51eac531451858bb911b7df"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/mixed.md",
+      "bytes": 24150,
+      "sha256": "e53950ac1a3a2d2b29db383377277444e5bc4219bab542874c17b1441646c7d4"
+    }
+  ],
+  "new_assessment_evidence": [
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/baseline-suite.xml",
+      "bytes": 803507,
+      "sha256": "9e431c2a868b779588b28b17995a67b74710add496738a30c95351970f9829f1"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/delivery-validation.json",
+      "bytes": 130786,
+      "sha256": "01e1bf681d4dce0adaab90de507287133ec9537fe0e4c4585c54820caa25d499"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/independence/fast.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/independence/fast.stdout",
+      "bytes": 1451,
+      "sha256": "d428d851691faddbb3e8c3b143bc8c21898ae995617bdf06008799cdd452ea8c"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/independence/prompts.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/independence/prompts.stdout",
+      "bytes": 578,
+      "sha256": "4e90ec2507c67f22d7fc544a3b54508d85e3e200847e26928edf3f6ada394f18"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/independence/replay.json",
+      "bytes": 1413,
+      "sha256": "8cf1e6429b624e56cf9dc64a7fa3c8c332011c3f567f8ff3e1a6ccce2867862d"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/independence/winners_alt.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/independence/winners_alt.stdout",
+      "bytes": 348,
+      "sha256": "8bdf05a3522f04fc7454abd351eb30521ac86529d6f1ca8860030b7c6b27eb5a"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/mixed/dbg_x0_price.out",
+      "bytes": 2240,
+      "sha256": "53f843ecae8a3831d6c678b58cabbb90fc0bd037fff90dc0ab5875882937e35c"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/mixed/evidence-index.json",
+      "bytes": 13559,
+      "sha256": "da9b09440dfb5bfd83bd2c8b51e13166ca88cd889893f3c5afe1e6885bfb8f74"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/mixed/independent-checks.json",
+      "bytes": 29712,
+      "sha256": "14e306cd68bf4a27965eaab5e27644dad3ebf69c2a48c0ab2b1f7894624eaba4"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/mixed/independent-checks.out",
+      "bytes": 158,
+      "sha256": "6b66958e65c8ab4c71dbd4ff7c4d7364126b62d2915e9957c1c23c694508f7b5"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/mixed/independent_checks.py",
+      "bytes": 8645,
+      "sha256": "72c3b31dad54ba459ee4b529dda53ae96dc241c0b85a24556c0adf38a1a02622"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/mixed/p7_e2e_recovery.out",
+      "bytes": 1162,
+      "sha256": "31b6752d96b502a9adf88647e8bf0ff00a216a36fe47726f452c47f393016f72"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/mixed/p7_e2e_suite.out",
+      "bytes": 4269,
+      "sha256": "463f770b149a66c7705c0d162e114add635846191c5a7317a2198c418376b2dd"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/mixed/p7_e2e_tf6.out",
+      "bytes": 3995,
+      "sha256": "c098cfe7a28266eeb3a45385cccad13ea1f54b62797f5e6579e8e5292f2937d3"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/mixed/p7_reply_forms.out",
+      "bytes": 2349,
+      "sha256": "e02d969a50e20943a08ea66ade19829b7103cb24042f97b8893fe462da4c09ca"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/mixed/p7_supersede.out",
+      "bytes": 200840,
+      "sha256": "6bd56f8d1374e0cc0fb0ed179d25c94146c8ddb28fa888b84b561db74249332f"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/mixed/p7_x0_hidden_need.out",
+      "bytes": 8946,
+      "sha256": "aa799d36906564a885c2f56075a7d52d64e7e639b6bd6fde182c93f4ad5a6c04"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/mixed/p7_x0_revision_replies.out",
+      "bytes": 2990,
+      "sha256": "47ed5115a6cac4b1ec8ebc4360b69e9d1fd0d832f24e1eac690ba05648b09287"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/mixed/p7_x0_yes_value.out",
+      "bytes": 227,
+      "sha256": "9a7346ebec95fc4eb1c8a9a80812858bfc556e13ee9ad82a1e050c7c8db382a0"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/mixed/p7_x1_fuzz_newkeys.out",
+      "bytes": 415,
+      "sha256": "5864264af6a329c6d330c31e9ab5c6c4972edef6c5c93985d3f5eefd10d25cae"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/mixed/p7_x1_msglen.out",
+      "bytes": 822,
+      "sha256": "44d54bb1a5c9643348f55b8422fda30570440ba1d224a4990032900c824ff429"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/mixed/p7_x1_nulls.out",
+      "bytes": 1516,
+      "sha256": "06311cae973ba2a0cebdbe4a9a04d8add11f7a0468e785db3fa1efcc9ca08b36"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/mixed/p7_x1_polarity.out",
+      "bytes": 4928,
+      "sha256": "93da132abb41d298bd948eb6bbfefc648bd090ee3a30d9c5bac0406495f4c906"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/mixed/p7_x1_polarity_e2e2.out",
+      "bytes": 843,
+      "sha256": "88316babcfb7459df6faf4fc6627aee50b7237a00c1194ce8cc17f727195ca16"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/mixed/p7_x1_residual.out",
+      "bytes": 11800,
+      "sha256": "30a884d0944e2c25db8a2f6e99b42b2890dfa48cae8943a633520ab803b3afb8"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/mixed/published-replay.json",
+      "bytes": 7837,
+      "sha256": "1bcbb10b872bcdfb7796b1bae794981d17510445a07cc6f8f14723ab6012cacb"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/mixed.md",
+      "bytes": 24150,
+      "sha256": "e53950ac1a3a2d2b29db383377277444e5bc4219bab542874c17b1441646c7d4"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/artifacts-q01_condition_backstop.out",
+      "bytes": 31944,
+      "sha256": "ea19cc470b26121f87c6823d0a0675d838b46e03a4a15ee76a8f205a100ca1e9"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/artifacts-q02_refusal_need.out",
+      "bytes": 11349,
+      "sha256": "85c7d6b8527eba4f2a99fd612c99200ddaa7c60e5ae8d14cac6929a1809b157e"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/artifacts-q02b_confirm.out",
+      "bytes": 1179,
+      "sha256": "584e29f09be8323551c745203b6be7e5c0835b071b9c390395c110684de9ead8"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/artifacts-q03_fact_answers.out",
+      "bytes": 11844,
+      "sha256": "2e75c050cdcccdc9e874067543ed81ca6db527050e03a6343ef6e77cf2da5624"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/artifacts-q04_before_cart.out",
+      "bytes": 13397,
+      "sha256": "6ef431f68e0d49f8c1b2ad77785a331c765ddce31e274b1eac0c9a82c9d173d4"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/artifacts-q04b_trace.out",
+      "bytes": 5709,
+      "sha256": "3dd6bda51611a22ea24470a78c49d62fc7ee18bd67ce2b3867edb9850c1340b0"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/artifacts-q04c_duty_variants.out",
+      "bytes": 5917,
+      "sha256": "bccaa439a3178f1962d5727b0625c01916545bb5704ad9b7d6e5f0fea9532305"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/artifacts-q05_budget_conditions.out",
+      "bytes": 2955,
+      "sha256": "d2a0dcac37c19540bd428398e8587333cf08d1fabe8c703490913865b05433b8"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/artifacts-q06_stock_strict.out",
+      "bytes": 3061,
+      "sha256": "00fae84339117c0bb211dc9eeeb4b635965fd176619394bbcaf288779a1685c6"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/artifacts-q07_pareto.out",
+      "bytes": 1596,
+      "sha256": "ceb7bcc7e23530cd723023dd440bea084e9dde3616b693fbfb13c123ecdc6f28"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/artifacts-q08-120-seeds.out",
+      "bytes": 161,
+      "sha256": "646245dcb9d2d58fcbbf9473b2d66fb6e1fa2b7489deb48bf3ffe3ccf68e2d77"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/artifacts-q10_time_billing.out",
+      "bytes": 3352,
+      "sha256": "e449b1d48600d012adbc11d8e1c6b0f0fc62734eadc84aa59a085a4a68528f88"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/artifacts-q10b_overrun_sweep.out",
+      "bytes": 133,
+      "sha256": "1e02f2e659c764923514a748fb531f4a6246fde9e123f357e1153fb09b499dfb"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/artifacts-q11_decoding.out",
+      "bytes": 8197,
+      "sha256": "0068c34f8b0d1cdaedc9a21d48d3e0772673932aff544b57671e15dd08d0cfc0"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/artifacts-q12_end_to_end.out",
+      "bytes": 12264,
+      "sha256": "45e91d55e545dbe41e7a6f0742ea83a93c0a108f19acc06133fd59500e97677b"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/artifacts-q12b_tf6_fallback.out",
+      "bytes": 1812,
+      "sha256": "3c76a1ab69e0fe8500e9c565b5d69555ada4788a6998a7f63b04e3a5489bc86a"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/artifacts-q13_pin_telemetry.out",
+      "bytes": 852,
+      "sha256": "2b03b2e229979d26183deaa7cd233ffdc850738cb29a5f80acae4ce0a6333726"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/evidence-index.json",
+      "bytes": 7874,
+      "sha256": "bbf967fbbaa19afad39c6142aea539983397e46ee24989d33dbbdb6f6faa66f6"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/independent-controls.json",
+      "bytes": 44697,
+      "sha256": "843513c5c13ead08f4eb52354fe8c04b926dd07bee3c3508ca88c485b778b0ca"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/independent_controls.py",
+      "bytes": 8043,
+      "sha256": "56d643e5af506885116a07a3ea45d2dc8305f2456904fd67bc5ecceca437fff3"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/oracle-index.json",
+      "bytes": 337,
+      "sha256": "3ed3a597969f16a7906087ae1d43446b7d64a241953be02e02abb8e59525fad2"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/replay-index.json",
+      "bytes": 8715,
+      "sha256": "fefd4e9944c577b2379dbe10c90926710e543e540da76a690f5b3b72c351879b"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/source-artifact-parity.json",
+      "bytes": 1337,
+      "sha256": "1ccfe356d0a21f1f1fd223e68dc612b13a65a58f6ecb2482eb108cd0c23f1032"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/sources-q01_condition_backstop.out",
+      "bytes": 31980,
+      "sha256": "bd5644f9810d230be18050f1f0975f86460b70e2cccd6a3eed53a0e9f53e6e19"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/sources-q02_refusal_need.out",
+      "bytes": 11365,
+      "sha256": "747ad4125e5754d17ab1a5e2347d1a49a8b5e2cc54aa5b3a02ee7a76b91d4d7a"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/sources-q02b_confirm.out",
+      "bytes": 1182,
+      "sha256": "437aa312179a40e5996c578d5b3ea40486fa98cd9af4249e7f2e48a823e03c55"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/sources-q03_fact_answers.out",
+      "bytes": 11856,
+      "sha256": "0408e69a08605a499a0630d7e80764949c3a62e4f499d412dd4887b63b3eb1d3"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/sources-q04_before_cart.out",
+      "bytes": 13403,
+      "sha256": "8eea93b32762cdd184b216cdfe2f863198d0b5f4e99143c9421a46519ddcf833"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/sources-q04b_trace.out",
+      "bytes": 5712,
+      "sha256": "2f2dc89c98b67de644fe305bf0d5558a904493780d2c443b284c77685e55bdf9"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/sources-q04c_duty_variants.out",
+      "bytes": 5920,
+      "sha256": "d00c10fcd773ab28a3f7dc148403cd6686495fe40aac0c4ce12f9534bf805b4e"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/sources-q05_budget_conditions.out",
+      "bytes": 2959,
+      "sha256": "ba119c8817c2b3cf956fa8fd63586a6ada4046c2cefc78a4de41034950b63f4c"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/sources-q06_stock_strict.out",
+      "bytes": 3065,
+      "sha256": "8ec6f98235ffc7823780e7de23a8b341243dddc80c34e91ab845d714b8fc6715"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/sources-q07_pareto.out",
+      "bytes": 1600,
+      "sha256": "8c8003046673b1aff5519668fc3776c75267519457fc30a7c49c4023c9a4fccb"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/sources-q08-120-seeds.out",
+      "bytes": 162,
+      "sha256": "0ad2ed216cea436f754f0e134d300aea83fcfd49b0489a55838298cc91240257"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/sources-q10_time_billing.out",
+      "bytes": 3359,
+      "sha256": "afacb2539b781c11cf9b629c1bacc1a42199bfadc7b9d9dae2b0d1a1a3a9713b"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/sources-q10b_overrun_sweep.out",
+      "bytes": 134,
+      "sha256": "24f4c1dfad22a8bc95e64c0d33c25026a27c5d1673774e555484af449f49bfd7"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/sources-q11_decoding.out",
+      "bytes": 8220,
+      "sha256": "561ee39ab41c5838ac507bab5ee5714c09619cb81e0470714fc63d3f8209548a"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/sources-q12_end_to_end.out",
+      "bytes": 12276,
+      "sha256": "35b5ec86a2b63e28e68c59c1b3e5e36adddd865eb5e7ef20849886f02d16ba21"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/sources-q12b_tf6_fallback.out",
+      "bytes": 1816,
+      "sha256": "d0e6e6e4216fb64f2160fb737c445fec8f696d117747b616a13da71230792bf3"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi/sources-q13_pin_telemetry.out",
+      "bytes": 854,
+      "sha256": "6f7739309ccad255e4c8b8af025c51fc2983415ca04975dfcd694f4b0c8cd989"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/multi.md",
+      "bytes": 32346,
+      "sha256": "97f0eb2edc395791d83ec5177995dc8edd2b8e2ee51eac531451858bb911b7df"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/preservation.json",
+      "bytes": 725,
+      "sha256": "7e238359942f0b7c5a834a939422cb65a762ace7b931f0586c46226f25cdc0a7"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/artifact-replay.json",
+      "bytes": 2945,
+      "sha256": "65332086245e6300b302bb9b4d18e9225b7e14114f814ee5ab317ef50013d42e"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/e2e7.artifact.out",
+      "bytes": 16405,
+      "sha256": "085d00e41a467181a553235a8ab090ba993b3df51d1a8619cd60bb784c73ecfc"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/e2e7.source.out",
+      "bytes": 16405,
+      "sha256": "085d00e41a467181a553235a8ab090ba993b3df51d1a8619cd60bb784c73ecfc"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/evidence-index.json",
+      "bytes": 5358,
+      "sha256": "2d43aa315fe828e05f2c26d49ae9b1d609ac66fc2a14ef10f9796a687282a860"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/independent-controls.json",
+      "bytes": 158417,
+      "sha256": "a323df74e4e9ed98b50394c8222cfb6c0f1e38836b65d8c4e3e3f928db255c3f"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/independent-controls.out",
+      "bytes": 4816,
+      "sha256": "ddc506feb7facc6ce58e4fed21125e755f8d7526562b40de2b5ad6f8f3c2b84d"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/independent_controls.py",
+      "bytes": 9169,
+      "sha256": "b500a78ec3a7e12b3c932c8be8382d9da2e4abe68e9d91f4a8e3a24b408deea6"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/q02_tf6_faithful.artifact.out",
+      "bytes": 1722,
+      "sha256": "73c46e7c37d2825d2ea01003a7af591b092e6eb71d17db0673af99312a5c43f7"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/q02_tf6_faithful.source.out",
+      "bytes": 1722,
+      "sha256": "73c46e7c37d2825d2ea01003a7af591b092e6eb71d17db0673af99312a5c43f7"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/q03_new_condition.artifact.out",
+      "bytes": 4994,
+      "sha256": "6266c7c1e935fb93a95f5c7133782a301b5a826c1ed12cf7fe35905c94ca8351"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/q03_new_condition.source.out",
+      "bytes": 4994,
+      "sha256": "6266c7c1e935fb93a95f5c7133782a301b5a826c1ed12cf7fe35905c94ca8351"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/q04_semantics.artifact.out",
+      "bytes": 3661,
+      "sha256": "7df1f99b829e93ec78799f3bb7b6e6ce173a7254ee55c9e39223809821aeb566"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/q04_semantics.source.out",
+      "bytes": 3661,
+      "sha256": "7df1f99b829e93ec78799f3bb7b6e6ce173a7254ee55c9e39223809821aeb566"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/q04b_parent.artifact.out",
+      "bytes": 420,
+      "sha256": "5fce8a358fd274319b6750466e53ad61253953b979904c6e38215b6b842b73ac"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/q04b_parent.source.out",
+      "bytes": 420,
+      "sha256": "5fce8a358fd274319b6750466e53ad61253953b979904c6e38215b6b842b73ac"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/q05_liveness.artifact.out",
+      "bytes": 3896,
+      "sha256": "3985046b703c1a8be346215e09e4e8eaf9470ef4cdba916966c8f922fbd795ee"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/q05_liveness.source.out",
+      "bytes": 3896,
+      "sha256": "3985046b703c1a8be346215e09e4e8eaf9470ef4cdba916966c8f922fbd795ee"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/q06_compile.artifact.out",
+      "bytes": 6809,
+      "sha256": "acb613e4d4a887ae084f9a9b14ebebd3f82af151ba865c075382552a04d34915"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/q06_compile.source.out",
+      "bytes": 6809,
+      "sha256": "acb613e4d4a887ae084f9a9b14ebebd3f82af151ba865c075382552a04d34915"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/q07_routing.artifact.out",
+      "bytes": 7644,
+      "sha256": "9fe1b4076ca8466de05b1bb7b8cc36c095b4fdc7902f8bc9acfdc96712fbc32b"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/q07_routing.source.out",
+      "bytes": 7644,
+      "sha256": "9fe1b4076ca8466de05b1bb7b8cc36c095b4fdc7902f8bc9acfdc96712fbc32b"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/q08b_negated.artifact.out",
+      "bytes": 10395,
+      "sha256": "2ebbe932c886a07e909ebb95794b33cc227ad95e4526b43c57306ab0b9780438"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/q08b_negated.source.out",
+      "bytes": 10395,
+      "sha256": "2ebbe932c886a07e909ebb95794b33cc227ad95e4526b43c57306ab0b9780438"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/q09_order_errors.artifact.out",
+      "bytes": 2298,
+      "sha256": "b9a8be87efe699c41b400f366617c17a4cc79bd9af5c6e8a861798b688e10905"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/q09_order_errors.source.out",
+      "bytes": 2298,
+      "sha256": "b9a8be87efe699c41b400f366617c17a4cc79bd9af5c6e8a861798b688e10905"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/q10_nobudget.artifact.out",
+      "bytes": 1259,
+      "sha256": "dcc4247b40811fd5cd71fb6f3cdb8fc60f3cc49b4de82b19e253328a9baf8dc9"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/q10_nobudget.source.out",
+      "bytes": 1259,
+      "sha256": "dcc4247b40811fd5cd71fb6f3cdb8fc60f3cc49b4de82b19e253328a9baf8dc9"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/q12_decline_reason.artifact.out",
+      "bytes": 898,
+      "sha256": "d1f8e96f9cc57c51f95cfaed71f549189aa7357b3f4cec47b262a4c38dcef51e"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/q12_decline_reason.source.out",
+      "bytes": 898,
+      "sha256": "d1f8e96f9cc57c51f95cfaed71f549189aa7357b3f4cec47b262a4c38dcef51e"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/r01_residual_isolate.artifact.out",
+      "bytes": 17688,
+      "sha256": "f14354afd8658e44b13977b0e48d7a5d6b903520d84d4652d077da25b38b88d1"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/r01_residual_isolate.source.out",
+      "bytes": 17688,
+      "sha256": "f14354afd8658e44b13977b0e48d7a5d6b903520d84d4652d077da25b38b88d1"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/r02_consent_tails.artifact.out",
+      "bytes": 34231,
+      "sha256": "11d1994efd1e7cfc49ee4106a8e7e022d1ef07c12fab6ac99618e49a21852891"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/r02_consent_tails.source.out",
+      "bytes": 34231,
+      "sha256": "11d1994efd1e7cfc49ee4106a8e7e022d1ef07c12fab6ac99618e49a21852891"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/r03_not_polarity.artifact.out",
+      "bytes": 12042,
+      "sha256": "3b08cfddf5a2017a8fb1a0f6d10bf8ad972555357894292d412cf611975f25cc"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/r03_not_polarity.source.out",
+      "bytes": 12042,
+      "sha256": "3b08cfddf5a2017a8fb1a0f6d10bf8ad972555357894292d412cf611975f25cc"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/r04_parent_facts.artifact.out",
+      "bytes": 14326,
+      "sha256": "a5cd73822bd1716a70cea9fe6761061221c5f0701d27a838047eb52621dcf6ce"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/r04_parent_facts.source.out",
+      "bytes": 14326,
+      "sha256": "a5cd73822bd1716a70cea9fe6761061221c5f0701d27a838047eb52621dcf6ce"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/r05_literal_value_check.artifact.out",
+      "bytes": 11644,
+      "sha256": "0f6a66cf6e87c367d063e2110c09b944e9bb0e89360813e18f700e4815a39bdf"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/r05_literal_value_check.source.out",
+      "bytes": 11644,
+      "sha256": "0f6a66cf6e87c367d063e2110c09b944e9bb0e89360813e18f700e4815a39bdf"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/r06_cart_cost.artifact.out",
+      "bytes": 18296,
+      "sha256": "3e8c9f2bea0ed5f96a4edfaa1693bc232748348c7dd731b9c8a974714ae934ee"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/r06_cart_cost.source.out",
+      "bytes": 18296,
+      "sha256": "3e8c9f2bea0ed5f96a4edfaa1693bc232748348c7dd731b9c8a974714ae934ee"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/r07_nulls_and_caps.artifact.out",
+      "bytes": 4836,
+      "sha256": "34da1d3212939532a77a918cd03089155d92ccec4cc7106729d147a1b0741b14"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/r07_nulls_and_caps.source.out",
+      "bytes": 4836,
+      "sha256": "34da1d3212939532a77a918cd03089155d92ccec4cc7106729d147a1b0741b14"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/r08_time_and_ranking.artifact.out",
+      "bytes": 6350,
+      "sha256": "ae689dcebd126b90ef937dc5429bc8d71e2f6e594c0ae3cd004aaf71ec1559c1"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/r08_time_and_ranking.source.out",
+      "bytes": 6350,
+      "sha256": "ae689dcebd126b90ef937dc5429bc8d71e2f6e594c0ae3cd004aaf71ec1559c1"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/r09_status_checks.artifact.out",
+      "bytes": 7873,
+      "sha256": "c42911c94d4720bfff1ac732e5b57d79ef3a97b17635d715cf992ad530d25728"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/r09_status_checks.source.out",
+      "bytes": 7873,
+      "sha256": "c42911c94d4720bfff1ac732e5b57d79ef3a97b17635d715cf992ad530d25728"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/r10_member_order_cheapest.artifact.out",
+      "bytes": 1562,
+      "sha256": "1fe1f095b63f3eb35e91313c3adb5cfa2ddabd11269071b77f7404242a771d83"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/r10_member_order_cheapest.source.out",
+      "bytes": 1562,
+      "sha256": "1fe1f095b63f3eb35e91313c3adb5cfa2ddabd11269071b77f7404242a771d83"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/replay.py",
+      "bytes": 3555,
+      "sha256": "0c935c67ea45d2a71616d400f389de34195aadd9134d52e42004505e2d79bd26"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/source-artifact-parity.json",
+      "bytes": 1595,
+      "sha256": "a833c65ef04e87e1f64af87e0b12006eebb1bad9514612c6be7142862f7cc55a"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/source-replay.json",
+      "bytes": 2857,
+      "sha256": "873bb196b8924e1adffd2900d85486771be6a42c1dd59e5ac1d146df4465335f"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single/targets.json",
+      "bytes": 542,
+      "sha256": "6e0f1b84cbc12e642e0849fc8d9848f651e93d73a1180577d705493f258edb89"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/single.md",
+      "bytes": 35049,
+      "sha256": "3eda9f5550be4bb4d33e1a3fa7f5f4f88d059f5aadaf45708078c1d16f286d63"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/structure.json",
+      "bytes": 10750,
+      "sha256": "11371e6c81b24b30f416fc84d725dce227d41b249ed068aa2fff1d5c1f9ba84c"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-assessment/targets.json",
+      "bytes": 34458,
+      "sha256": "712f0654eb7c702268f7aa7ca745f606af2c6b07f792054d2ece971b529f6e25"
+    }
+  ],
+  "originals_preserved": {
+    "review_tree": "c3f40d3d2fd2f6457ce1fe5009eec1283fa4765b",
+    "original_tracked_files": 3137,
+    "review_payload_files": 145,
+    "all_review_commit_blobs_unchanged": true,
+    "six_sources_and_artifacts_unchanged": true
+  },
+  "validation": {
+    "unchanged_artifact_baseline_suite": {
+      "tests": 2669,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "elapsed_seconds_junit": 166.884,
+    "artifact_parity_environment": "ORO_PARITY_ARTIFACTS=1",
+    "published_script_processes": {
+      "single": 44,
+      "multi": 32,
+      "multi_additional_oracle": 2,
+      "mixed_main": 14,
+      "mixed_debug": 1
+    },
+    "independent_source_artifact_execution_records": {
+      "single": 68,
+      "multi": 84,
+      "mixed": 40
+    },
+    "execution_record_count": 192,
+    "counts_include_source_artifact_repetitions": true,
+    "diagnostics_are_not_passing_repair_tests": true,
+    "multi_oracle_seeds_per_target": 120,
+    "oracle_OPT_per_implementation": 103,
+    "oracle_OK_NONE_per_implementation": 17,
+    "OK_NONE_meaning": "No feasible basket, not an objective-free successful purchase.",
+    "six_build_check_passed": true,
+    "review_history_check_passed": true,
+    "delivery_validation_passed": true,
+    "candidate_structure_matches_prior_report": true,
+    "pair_count": 15,
+    "distinct_normalized_architectures": 6,
+    "published_static_audit_processes": 3,
+    "winner_source_paths_statically_scanned": 333,
+    "maximum_reported_rounded_archive_containment": 0.044,
+    "new_document_links_checked": 45
+  },
+  "miner_code_modified": false,
+  "baseline_promoted": false,
+  "live_inference_or_race_run": false,
+  "archived_winner_code_executed": false,
+  "registered_or_submitted": false,
+  "scope_limit": "Independent scripted behavioral assessment and scoped repair plan; no new repair, live extraction/score measurement or server integrity clearance."
+}

@@ -1,0 +1,14 @@
+X0 named   stockout after approval      bought=['L04'] steps=10 msgs=3 planner=9 actor=2 outcome=finished
+X1 named   stockout after approval      bought=-       steps=8  msgs=3 model_calls=16 outcome=unresolved escape=None
+      questions: ['For item 1, what do you require for bulb type?', 'Does each of Studio LED Desk Lamp - Black (L02), Slim LED De', 'May I buy 1 x Studio LED Desk Lamp - Black {"@stock": 2, "bu'] | diags: ['actual message budget exhausted']
+X1 generic stockout after approval      bought=['L04'] steps=10 msgs=3 model_calls=10 outcome=finished escape=None
+X0 named   price rise after approval    bought=-       steps=9  msgs=2 planner=11 actor=11 outcome=unresolved
+X1 named   price rise after approval    bought=-       steps=8  msgs=3 model_calls=16 outcome=unresolved escape=None
+      questions: ['For item 1, what do you require for bulb type?', 'Does each of Studio LED Desk Lamp - Black (L02), Slim LED De', 'May I buy 1 x Studio LED Desk Lamp - Black {"@stock": 2, "bu'] | diags: ['actual message budget exhausted']
+X1 generic price rise after approval    bought=['L02'] steps=10 msgs=3 model_calls=10 outcome=finished escape=None
+agent.py [('message_shopper', 'For the requested item, do you'), ('message_shopper', 'Does Studio LED Desk Lamp - Bl'), ('view_product', 'L02'), ('search_products', 'black desk lamp'), ('search_products', 'black desk lamp')] []
+    2 ('message_shopper', 'For the requested item, do you have a requirement for bulb type? Please give the value or ', True, 'nonterminal action ready')
+    2 ('message_shopper', 'Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I bu', True, 'nonterminal action ready')
+x0_reviewed.py [('message_shopper', 'For the requested item, do you'), ('message_shopper', 'Does Studio LED Desk Lamp - Bl'), ('view_product', 'L02'), ('search_products', 'black desk lamp'), ('search_products', 'black desk lamp')] []
+    2 ('message_shopper', 'For the requested item, do you have a requirement for bulb type? Please give the value or ', True, 'nonterminal action ready')
+    2 ('message_shopper', 'Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I bu', True, 'nonterminal action ready')

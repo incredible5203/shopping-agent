@@ -1,0 +1,66 @@
+[agent.py] Q02 limit=None 'No - it needs to be stainless steel.' | fin=False buys=[] steps=9 msgs=4 calls=8 stop=['identical resolved or unresolved proposal already asked', 'unresolved request revisions'] esc=None hung=False cpu=0.01s -> no-finish
+      msg: 'For your requested widget, any preference for material? Observed values: "plastic", "steel".'  -> reply: 'No preference.'
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'No - it needs to be stainless steel.'
+      msg: 'Your requirement "No - it needs to be stainless steel" is still unresolved. Please state the exact required property and value for unrepresented requi'  -> reply: 'It has to be stainless steel.'
+      msg: "Please confirm the proposed changes: add predicate:material for item 1 (widget), condition 'It has to be stainless steel' from {'field': 'material', '"  -> reply: 'It has to be stainless steel.'
+[agent.py] Q02 limit=None 'No, it needs to be stainless steel.' | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=11 msgs=3 calls=9 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+[agent.py] Q02 limit=None 'No. It needs to be stainless steel.' | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=11 msgs=3 calls=9 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+[agent.py] Q02 limit=None 'No it has to be steel.' | fin=False buys=[] steps=9 msgs=4 calls=8 stop=['identical resolved or unresolved proposal already asked', 'unresolved request revisions'] esc=None hung=False cpu=0.01s -> no-finish
+      msg: 'For your requested widget, any preference for material? Observed values: "plastic", "steel".'  -> reply: 'No preference.'
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'No it has to be steel.'
+      msg: 'Your requirement "No it has to be steel" is still unresolved. Please state the exact required property and value for unrepresented required clause, or'  -> reply: 'It has to be stainless steel.'
+      msg: "Please confirm the proposed changes: add predicate:material for item 1 (widget), condition 'It has to be stainless steel' from {'field': 'material', '"  -> reply: 'It has to be stainless steel.'
+[agent.py] Q02 limit=None 'Actually no, I need a steel one.' | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=11 msgs=3 calls=9 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+[agent.py] Q02 limit=None 'Not that one, I need steel.' | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=11 msgs=3 calls=9 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+[agent.py] Q02 limit=None 'Hmm, no plastic please - steel only.' | fin=False buys=[] steps=8 msgs=3 calls=7 stop=['unresolved request revisions'] esc=None hung=False cpu=0.01s -> no-finish
+      msg: 'For your requested widget, any preference for material? Observed values: "plastic", "steel".'  -> reply: 'No preference.'
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Hmm, no plastic please - steel only.'
+      msg: "Please confirm the proposed changes: add predicate:material from None to {'item': '1', 'field': 'material', 'op': 'eq', 'value': 'steel', 'unit': '', "  -> reply: 'It has to be stainless steel.'
+[agent.py] Q02 limit=None 'I need it in steel, not plastic.' | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=11 msgs=3 calls=9 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+[agent.py] Q02 limit=3 'No - it needs to be stainless steel.' | fin=False buys=[] steps=6 msgs=2 calls=6 stop=['required procedure allowance reserved', 'unresolved request revisions'] esc=None hung=False cpu=0.01s -> no-finish
+      msg: 'For your requested widget, any preference for material? Observed values: "plastic", "steel".'  -> reply: 'No preference.'
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'No - it needs to be stainless steel.'
+[agent.py] Q02 limit=3 'No, it needs to be stainless steel.' | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=11 msgs=3 calls=9 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+[agent.py] Q02 limit=3 'No. It needs to be stainless steel.' | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=11 msgs=3 calls=9 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+[agent.py] Q02 limit=3 'No it has to be steel.' | fin=False buys=[] steps=6 msgs=2 calls=6 stop=['required procedure allowance reserved', 'unresolved request revisions'] esc=None hung=False cpu=0.01s -> no-finish
+      msg: 'For your requested widget, any preference for material? Observed values: "plastic", "steel".'  -> reply: 'No preference.'
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'No it has to be steel.'
+[agent.py] Q02 limit=3 'Actually no, I need a steel one.' | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=11 msgs=3 calls=9 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+[agent.py] Q02 limit=3 'Not that one, I need steel.' | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=11 msgs=3 calls=9 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+[agent.py] Q02 limit=3 'Hmm, no plastic please - steel only.' | fin=False buys=[] steps=6 msgs=2 calls=6 stop=['required procedure allowance reserved', 'unresolved request revisions'] esc=None hung=False cpu=0.01s -> no-finish
+      msg: 'For your requested widget, any preference for material? Observed values: "plastic", "steel".'  -> reply: 'No preference.'
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Hmm, no plastic please - steel only.'
+[agent.py] Q02 limit=3 'I need it in steel, not plastic.' | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=11 msgs=3 calls=9 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+[alternate.py] Q02 limit=None 'No - it needs to be stainless steel.' | fin=False buys=[] steps=9 msgs=4 calls=7 stop=['unresolved shopper update'] esc=None hung=False cpu=0.01s -> no-finish
+      msg: 'For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".'  -> reply: 'No preference.'
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'No - it needs to be stainless steel.'
+      msg: 'I still cannot establish unrepresented required clause from "No - it needs to be stainless steel". State the exact property and required value, or exp'  -> reply: 'It has to be stainless steel.'
+      msg: 'Please confirm only these proposed changes: predicate:material from {"field":"material","hard":true,"item":"1","key":"material","op":"eq","quote":"It '  -> reply: 'It has to be stainless steel.'
+[alternate.py] Q02 limit=None 'No, it needs to be stainless steel.' | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=11 msgs=3 calls=7 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+[alternate.py] Q02 limit=None 'No. It needs to be stainless steel.' | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=11 msgs=3 calls=7 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+[alternate.py] Q02 limit=None 'No it has to be steel.' | fin=False buys=[] steps=9 msgs=4 calls=7 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s -> no-finish
+      msg: 'For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".'  -> reply: 'No preference.'
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'No it has to be steel.'
+      msg: 'I still cannot establish unrepresented required clause from "No it has to be steel". State the exact property and required value, or explicitly withdr'  -> reply: 'It has to be stainless steel.'
+      msg: 'Please confirm only these proposed changes: predicate:material from {"field":"material","hard":true,"item":"1","key":"material","op":"eq","quote":"It '  -> reply: 'It has to be stainless steel.'
+[alternate.py] Q02 limit=None 'Actually no, I need a steel one.' | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=11 msgs=3 calls=7 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+[alternate.py] Q02 limit=None 'Not that one, I need steel.' | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=11 msgs=3 calls=7 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+[alternate.py] Q02 limit=None 'Hmm, no plastic please - steel only.' | fin=False buys=[] steps=8 msgs=3 calls=6 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s -> no-finish
+      msg: 'For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".'  -> reply: 'No preference.'
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Hmm, no plastic please - steel only.'
+      msg: 'Please confirm only these proposed changes: predicate:material from null to {"field":"material","hard":true,"item":"1","op":"eq","unit":"","value":"st'  -> reply: 'It has to be stainless steel.'
+[alternate.py] Q02 limit=None 'I need it in steel, not plastic.' | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=11 msgs=3 calls=7 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+[alternate.py] Q02 limit=3 'No - it needs to be stainless steel.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s -> no-finish
+      msg: 'For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".'  -> reply: 'No preference.'
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'No - it needs to be stainless steel.'
+[alternate.py] Q02 limit=3 'No, it needs to be stainless steel.' | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=11 msgs=3 calls=7 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+[alternate.py] Q02 limit=3 'No. It needs to be stainless steel.' | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=11 msgs=3 calls=7 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+[alternate.py] Q02 limit=3 'No it has to be steel.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s -> no-finish
+      msg: 'For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".'  -> reply: 'No preference.'
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'No it has to be steel.'
+[alternate.py] Q02 limit=3 'Actually no, I need a steel one.' | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=11 msgs=3 calls=7 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+[alternate.py] Q02 limit=3 'Not that one, I need steel.' | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=11 msgs=3 calls=7 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+[alternate.py] Q02 limit=3 'Hmm, no plastic please - steel only.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s -> no-finish
+      msg: 'For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".'  -> reply: 'No preference.'
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Hmm, no plastic please - steel only.'
+[alternate.py] Q02 limit=3 'I need it in steel, not plastic.' | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=11 msgs=3 calls=7 stop=[] esc=None hung=False cpu=0.01s -> CORRECT

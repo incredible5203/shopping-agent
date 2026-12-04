@@ -1,0 +1,1124 @@
+{
+  "target_bytes": {
+    "X0": {
+      "implementations/mixed_adaptive/agent.py": {
+        "bytes": 388006,
+        "sha256": "75d9054e7a0cf02c4f6931e2f6ce965d0fb6d087fbd19e86d2fad8964b6cea81"
+      },
+      "miners/03_mixed_adaptive/agent.py": {
+        "bytes": 388006,
+        "sha256": "75d9054e7a0cf02c4f6931e2f6ce965d0fb6d087fbd19e86d2fad8964b6cea81"
+      }
+    },
+    "X1": {
+      "implementations/mixed_adaptive/alternate.py": {
+        "bytes": 106016,
+        "sha256": "05cc8d6ceac2487d52c4ecefece4fc9849e13c7da9b38897072713ea30cdd3ea"
+      },
+      "miners/03_mixed_adaptive/agent_v1.py": {
+        "bytes": 106016,
+        "sha256": "05cc8d6ceac2487d52c4ecefece4fc9849e13c7da9b38897072713ea30cdd3ea"
+      }
+    }
+  },
+  "cases": {
+    "X0:terse_positive": {
+      "steps": 8,
+      "messages": 2,
+      "planner_calls": 7,
+      "actor_calls": 2,
+      "planner_per_step": 0.88,
+      "bought": [
+        "L02"
+      ],
+      "declined": false,
+      "finished": true,
+      "outcome": "finished",
+      "actions": [
+        [
+          "search_products",
+          "black desk lamp"
+        ],
+        [
+          "view_product",
+          "L01"
+        ],
+        [
+          "view_product",
+          "L02"
+        ],
+        [
+          "view_product",
+          "L04"
+        ],
+        [
+          "message_shopper",
+          "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you ha"
+        ],
+        [
+          "message_shopper",
+          "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cent"
+        ],
+        [
+          "view_product",
+          "L02"
+        ],
+        [
+          "buy",
+          "L02"
+        ]
+      ],
+      "shopper_log": [
+        [
+          "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+          "LED, please."
+        ],
+        [
+          "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.",
+          "Yes, go ahead."
+        ]
+      ]
+    },
+    "X0:represented_must_answer": {
+      "steps": 8,
+      "messages": 3,
+      "planner_calls": 11,
+      "actor_calls": 9,
+      "planner_per_step": 1.38,
+      "bought": [],
+      "declined": false,
+      "finished": false,
+      "outcome": "unresolved",
+      "actions": [
+        [
+          "search_products",
+          "black desk lamp"
+        ],
+        [
+          "view_product",
+          "L01"
+        ],
+        [
+          "view_product",
+          "L02"
+        ],
+        [
+          "view_product",
+          "L04"
+        ],
+        [
+          "message_shopper",
+          "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you ha"
+        ],
+        [
+          "message_shopper",
+          "Do you withdraw the additional condition from reply 5: It must be LED.? Yes withdraws only it; all established"
+        ],
+        [
+          "message_shopper",
+          "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cent"
+        ],
+        [
+          "view_product",
+          "L02"
+        ]
+      ],
+      "shopper_log": [
+        [
+          "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+          "It must be LED."
+        ],
+        [
+          "Do you withdraw the additional condition from reply 5: It must be LED.? Yes withdraws only it; all established requirements stay.",
+          "No, I still want that."
+        ],
+        [
+          "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.",
+          "Yes, go ahead."
+        ]
+      ]
+    },
+    "X0:unrepresented_noncue_delivery": {
+      "steps": 8,
+      "messages": 2,
+      "planner_calls": 7,
+      "actor_calls": 2,
+      "planner_per_step": 0.88,
+      "bought": [
+        "L02"
+      ],
+      "declined": false,
+      "finished": true,
+      "outcome": "finished",
+      "actions": [
+        [
+          "search_products",
+          "black desk lamp"
+        ],
+        [
+          "view_product",
+          "L01"
+        ],
+        [
+          "view_product",
+          "L02"
+        ],
+        [
+          "view_product",
+          "L04"
+        ],
+        [
+          "message_shopper",
+          "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you ha"
+        ],
+        [
+          "message_shopper",
+          "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cent"
+        ],
+        [
+          "view_product",
+          "L02"
+        ],
+        [
+          "buy",
+          "L02"
+        ]
+      ],
+      "shopper_log": [
+        [
+          "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+          "LED. Delivery this week is required."
+        ],
+        [
+          "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.",
+          "Yes, go ahead."
+        ]
+      ]
+    },
+    "X0:unrepresented_brightness": {
+      "steps": 8,
+      "messages": 3,
+      "planner_calls": 11,
+      "actor_calls": 9,
+      "planner_per_step": 1.38,
+      "bought": [],
+      "declined": false,
+      "finished": false,
+      "outcome": "unresolved",
+      "actions": [
+        [
+          "search_products",
+          "black desk lamp"
+        ],
+        [
+          "view_product",
+          "L01"
+        ],
+        [
+          "view_product",
+          "L02"
+        ],
+        [
+          "view_product",
+          "L04"
+        ],
+        [
+          "message_shopper",
+          "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you ha"
+        ],
+        [
+          "message_shopper",
+          "Do you withdraw the additional condition from reply 5: LED, but nothing too bright.? Yes withdraws only it; al"
+        ],
+        [
+          "message_shopper",
+          "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cent"
+        ],
+        [
+          "view_product",
+          "L02"
+        ]
+      ],
+      "shopper_log": [
+        [
+          "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+          "LED, but nothing too bright."
+        ],
+        [
+          "Do you withdraw the additional condition from reply 5: LED, but nothing too bright.? Yes withdraws only it; all established requirements stay.",
+          "No, I still want that."
+        ],
+        [
+          "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.",
+          "Yes, go ahead."
+        ]
+      ]
+    },
+    "X0:real_conditional_then_generic_yes": {
+      "steps": 7,
+      "messages": 2,
+      "planner_calls": 10,
+      "actor_calls": 9,
+      "planner_per_step": 1.43,
+      "bought": [],
+      "declined": false,
+      "finished": false,
+      "outcome": "unresolved",
+      "actions": [
+        [
+          "search_products",
+          "black desk lamp"
+        ],
+        [
+          "view_product",
+          "L01"
+        ],
+        [
+          "view_product",
+          "L02"
+        ],
+        [
+          "view_product",
+          "L04"
+        ],
+        [
+          "message_shopper",
+          "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you ha"
+        ],
+        [
+          "message_shopper",
+          "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cent"
+        ],
+        [
+          "view_product",
+          "L02"
+        ]
+      ],
+      "shopper_log": [
+        [
+          "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+          "LED, please."
+        ],
+        [
+          "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.",
+          "Yes, but delivery this week is required."
+        ]
+      ]
+    },
+    "X0:tf6_yes": {
+      "bought": [
+        [
+          "3704520688053462282",
+          "4547174329-3"
+        ]
+      ],
+      "steps": 12,
+      "model_calls": 12,
+      "escape": null,
+      "messages": [
+        [
+          "For your requested headphones with qualifiers {}, does the listing Disney BL22B Bluetooth headset for girls with long battery life (6654650946622172303, SKU 4547174329-4) with observed attributes {\"condition\":\"new\",\"currency\":\"PHP\",\"in_stock\":true,\"model\":\"bl22b\",\"options\":\"red\",\"price\":459.0,\"sku\":\"4547174329-4\"} itself satisfy the requested product kind, including the requested component or bundle? Please answer yes or no.",
+          "Yes."
+        ],
+        [
+          "For your requested headphones with qualifiers {}, does the listing Disney BL22B Bluetooth headset for girls with long battery life (3704520688053462282, SKU 4547174329-3) with observed attributes {\"condition\":\"new\",\"currency\":\"PHP\",\"in_stock\":true,\"model\":\"bl22b\",\"options\":\"beige\",\"price\":459.0,\"sku\":\"4547174329-3\"} itself satisfy the requested product kind, including the requested component or bundle? Please answer yes or no.",
+          "Yes."
+        ]
+      ]
+    },
+    "X0:tf6_chatty_yes": {
+      "bought": [],
+      "steps": 4,
+      "model_calls": 15,
+      "escape": null,
+      "messages": [
+        [
+          "For your requested headphones with qualifiers {}, does the listing Disney BL22B Bluetooth headset for girls with long battery life (6654650946622172303, SKU 4547174329-4) with observed attributes {\"condition\":\"new\",\"currency\":\"PHP\",\"in_stock\":true,\"model\":\"bl22b\",\"options\":\"red\",\"price\":459.0,\"sku\":\"4547174329-4\"} itself satisfy the requested product kind, including the requested component or bundle? Please answer yes or no.",
+          "Yeah, that's the one."
+        ]
+      ]
+    },
+    "X0:targeted_revision_forms": {
+      "yes_budget": "budget=100 pending=['budget'] conds=[]",
+      "keep_budget": "budget=100 pending=['budget'] conds=[]",
+      "yes_colour": "value=red pending=['requested-color'] conds=[]",
+      "keep_colour": "value=red pending=['requested-color'] conds=[]"
+    },
+    "X0:ordinary_approval_then_fresh_yes": {
+      "steps": 7,
+      "messages": 2,
+      "planner_calls": 10,
+      "actor_calls": 9,
+      "planner_per_step": 1.43,
+      "bought": [],
+      "declined": false,
+      "finished": false,
+      "outcome": "unresolved",
+      "actions": [
+        [
+          "search_products",
+          "black desk lamp"
+        ],
+        [
+          "view_product",
+          "L01"
+        ],
+        [
+          "view_product",
+          "L02"
+        ],
+        [
+          "view_product",
+          "L04"
+        ],
+        [
+          "message_shopper",
+          "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you ha"
+        ],
+        [
+          "message_shopper",
+          "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cent"
+        ],
+        [
+          "view_product",
+          "L02"
+        ]
+      ],
+      "shopper_log": [
+        [
+          "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+          "LED, please."
+        ],
+        [
+          "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.",
+          "Sounds good, go ahead."
+        ]
+      ]
+    },
+    "X1:terse_positive": {
+      "bought": [
+        "L02"
+      ],
+      "declined": false,
+      "finished": true,
+      "steps": 8,
+      "messages": 2,
+      "model_calls": 8,
+      "calls_per_step": 1.0,
+      "outcome": "finished",
+      "escape": null,
+      "elapsed": 0.0,
+      "max_request_kb": 17.9,
+      "actions": [
+        [
+          "search_products",
+          "black desk lamp"
+        ],
+        [
+          "view_product",
+          "L01"
+        ],
+        [
+          "view_product",
+          "L02"
+        ],
+        [
+          "view_product",
+          "L04"
+        ],
+        [
+          "message_shopper",
+          "For item 1, what do you require for bulb type?"
+        ],
+        [
+          "message_shopper",
+          "May I buy 1 x Studio LED Desk Lamp - Black {\"@stock\": 2, \"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 U"
+        ],
+        [
+          "view_product",
+          "L02"
+        ],
+        [
+          "buy",
+          "L02"
+        ]
+      ],
+      "last_diags": [],
+      "shopper_log": [
+        [
+          "For item 1, what do you require for bulb type?",
+          "LED, please."
+        ],
+        [
+          "May I buy 1 x Studio LED Desk Lamp - Black {\"@stock\": 2, \"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+          "Yes."
+        ]
+      ]
+    },
+    "X1:represented_must_answer": {
+      "bought": [
+        "L02"
+      ],
+      "declined": false,
+      "finished": true,
+      "steps": 8,
+      "messages": 2,
+      "model_calls": 8,
+      "calls_per_step": 1.0,
+      "outcome": "finished",
+      "escape": null,
+      "elapsed": 0.0,
+      "max_request_kb": 17.9,
+      "actions": [
+        [
+          "search_products",
+          "black desk lamp"
+        ],
+        [
+          "view_product",
+          "L01"
+        ],
+        [
+          "view_product",
+          "L02"
+        ],
+        [
+          "view_product",
+          "L04"
+        ],
+        [
+          "message_shopper",
+          "For item 1, what do you require for bulb type?"
+        ],
+        [
+          "message_shopper",
+          "May I buy 1 x Studio LED Desk Lamp - Black {\"@stock\": 2, \"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 U"
+        ],
+        [
+          "view_product",
+          "L02"
+        ],
+        [
+          "buy",
+          "L02"
+        ]
+      ],
+      "last_diags": [],
+      "shopper_log": [
+        [
+          "For item 1, what do you require for bulb type?",
+          "It must be LED."
+        ],
+        [
+          "May I buy 1 x Studio LED Desk Lamp - Black {\"@stock\": 2, \"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+          "Yes."
+        ]
+      ]
+    },
+    "X1:unrepresented_noncue_delivery": {
+      "bought": [
+        "L02"
+      ],
+      "declined": false,
+      "finished": true,
+      "steps": 8,
+      "messages": 2,
+      "model_calls": 8,
+      "calls_per_step": 1.0,
+      "outcome": "finished",
+      "escape": null,
+      "elapsed": 0.0,
+      "max_request_kb": 17.9,
+      "actions": [
+        [
+          "search_products",
+          "black desk lamp"
+        ],
+        [
+          "view_product",
+          "L01"
+        ],
+        [
+          "view_product",
+          "L02"
+        ],
+        [
+          "view_product",
+          "L04"
+        ],
+        [
+          "message_shopper",
+          "For item 1, what do you require for bulb type?"
+        ],
+        [
+          "message_shopper",
+          "May I buy 1 x Studio LED Desk Lamp - Black {\"@stock\": 2, \"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 U"
+        ],
+        [
+          "view_product",
+          "L02"
+        ],
+        [
+          "buy",
+          "L02"
+        ]
+      ],
+      "last_diags": [],
+      "shopper_log": [
+        [
+          "For item 1, what do you require for bulb type?",
+          "LED. Delivery this week is required."
+        ],
+        [
+          "May I buy 1 x Studio LED Desk Lamp - Black {\"@stock\": 2, \"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+          "Yes."
+        ]
+      ]
+    },
+    "X1:unrepresented_brightness": {
+      "bought": [
+        "L02"
+      ],
+      "declined": false,
+      "finished": true,
+      "steps": 8,
+      "messages": 2,
+      "model_calls": 8,
+      "calls_per_step": 1.0,
+      "outcome": "finished",
+      "escape": null,
+      "elapsed": 0.0,
+      "max_request_kb": 17.9,
+      "actions": [
+        [
+          "search_products",
+          "black desk lamp"
+        ],
+        [
+          "view_product",
+          "L01"
+        ],
+        [
+          "view_product",
+          "L02"
+        ],
+        [
+          "view_product",
+          "L04"
+        ],
+        [
+          "message_shopper",
+          "For item 1, what do you require for bulb type?"
+        ],
+        [
+          "message_shopper",
+          "May I buy 1 x Studio LED Desk Lamp - Black {\"@stock\": 2, \"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 U"
+        ],
+        [
+          "view_product",
+          "L02"
+        ],
+        [
+          "buy",
+          "L02"
+        ]
+      ],
+      "last_diags": [],
+      "shopper_log": [
+        [
+          "For item 1, what do you require for bulb type?",
+          "LED, but nothing too bright."
+        ],
+        [
+          "May I buy 1 x Studio LED Desk Lamp - Black {\"@stock\": 2, \"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+          "Yes."
+        ]
+      ]
+    },
+    "X1:real_conditional_then_generic_yes": {
+      "bought": [],
+      "declined": false,
+      "finished": false,
+      "steps": 8,
+      "messages": 3,
+      "model_calls": 16,
+      "calls_per_step": 2.0,
+      "outcome": "unresolved",
+      "escape": null,
+      "elapsed": 0.0,
+      "max_request_kb": 19.4,
+      "actions": [
+        [
+          "search_products",
+          "black desk lamp"
+        ],
+        [
+          "view_product",
+          "L01"
+        ],
+        [
+          "view_product",
+          "L02"
+        ],
+        [
+          "view_product",
+          "L04"
+        ],
+        [
+          "message_shopper",
+          "For item 1, what do you require for bulb type?"
+        ],
+        [
+          "message_shopper",
+          "May I buy 1 x Studio LED Desk Lamp - Black {\"@stock\": 2, \"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 U"
+        ],
+        [
+          "message_shopper",
+          "May I buy 1 x Studio LED Desk Lamp - Black {\"@stock\": 2, \"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 U"
+        ],
+        [
+          "view_product",
+          "L02"
+        ]
+      ],
+      "last_diags": [
+        "purchase proof is incomplete or infeasible",
+        "purchase proof is incomplete or infeasible",
+        "purchase proof is incomplete or infeasible"
+      ],
+      "shopper_log": [
+        [
+          "For item 1, what do you require for bulb type?",
+          "LED, please."
+        ],
+        [
+          "May I buy 1 x Studio LED Desk Lamp - Black {\"@stock\": 2, \"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+          "Yes, but delivery this week is required."
+        ],
+        [
+          "May I buy 1 x Studio LED Desk Lamp - Black {\"@stock\": 2, \"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+          "Yes."
+        ]
+      ]
+    },
+    "X1:tf6_yes": {
+      "bought": [
+        [
+          "3704520688053462282",
+          "4547174329-3"
+        ]
+      ],
+      "steps": 11,
+      "model_calls": 11,
+      "escape": null,
+      "messages": [
+        [
+          "Does Disney BL22B Bluetooth headset for girls with long battery life (6654650946622172303/4547174329-4) meet your requested headphones identity for item 1?",
+          "Yes."
+        ],
+        [
+          "Does Disney BL22B Bluetooth headset for girls with long battery life (3704520688053462282/4547174329-3) meet your requested headphones identity for item 1?",
+          "Yes."
+        ]
+      ]
+    },
+    "X1:tf6_chatty_yes": {
+      "bought": [],
+      "steps": 4,
+      "model_calls": 12,
+      "escape": null,
+      "messages": [
+        [
+          "Does Disney BL22B Bluetooth headset for girls with long battery life (6654650946622172303/4547174329-4) meet your requested headphones identity for item 1?",
+          "Yeah, that's the one."
+        ]
+      ]
+    },
+    "X1:all_clauses_committed_separately": {
+      "bought": [],
+      "declined": false,
+      "finished": false,
+      "steps": 7,
+      "messages": 2,
+      "model_calls": 15,
+      "calls_per_step": 2.14,
+      "outcome": "unresolved",
+      "escape": null,
+      "elapsed": 0.0,
+      "max_request_kb": 18.5,
+      "actions": [
+        [
+          "search_products",
+          "black desk lamp"
+        ],
+        [
+          "view_product",
+          "L01"
+        ],
+        [
+          "view_product",
+          "L02"
+        ],
+        [
+          "view_product",
+          "L04"
+        ],
+        [
+          "message_shopper",
+          "For item 1, what do you require for bulb type?"
+        ],
+        [
+          "message_shopper",
+          "May I buy 1 x Studio LED Desk Lamp - Black {\"@stock\": 2, \"bulb type\": \"LED\", \"colour\": \"black\", \"power source\": \"mains\"}"
+        ],
+        [
+          "view_product",
+          "L02"
+        ]
+      ],
+      "last_diags": [
+        "purchase proof is incomplete or infeasible",
+        "purchase proof is incomplete or infeasible",
+        "purchase proof is incomplete or infeasible"
+      ],
+      "committed": {
+        "tests": {
+          "colour": {
+            "item": "1",
+            "field": "colour",
+            "op": "eq",
+            "value": "black",
+            "hard": true,
+            "quote": "the colour has to be black"
+          },
+          "stock": {
+            "item": "1",
+            "field": "@stock",
+            "op": "eq",
+            "value": true,
+            "hard": true,
+            "quote": "nothing that's sold out"
+          },
+          "bulb": {
+            "item": "1",
+            "field": "bulb type",
+            "op": "eq",
+            "value": "LED",
+            "hard": true,
+            "quote": "LED.",
+            "source": "s5"
+          },
+          "usb": {
+            "item": "1",
+            "field": "power source",
+            "op": "eq",
+            "value": "USB",
+            "hard": false,
+            "quote": "I'd prefer USB.",
+            "source": "s5"
+          }
+        },
+        "pending": {
+          "s5": {
+            "kind": "unrepresented_statement",
+            "material": true,
+            "value": "LED. I'd prefer USB.",
+            "reason": "A scoped transaction does not resolve every remaining shopper clause."
+          }
+        }
+      }
+    },
+    "X1:25_second_model_calls": {
+      "bought": [
+        "L02"
+      ],
+      "declined": false,
+      "finished": true,
+      "steps": 9,
+      "messages": 3,
+      "model_calls": 9,
+      "calls_per_step": 1.0,
+      "outcome": "finished",
+      "escape": null,
+      "elapsed": 225.0,
+      "max_request_kb": 18.3,
+      "actions": [
+        [
+          "search_products",
+          "black desk lamp"
+        ],
+        [
+          "view_product",
+          "L01"
+        ],
+        [
+          "view_product",
+          "L02"
+        ],
+        [
+          "view_product",
+          "L04"
+        ],
+        [
+          "message_shopper",
+          "For item 1, what do you require for bulb type?"
+        ],
+        [
+          "message_shopper",
+          "Does each of Studio LED Desk Lamp - Black (L02), Slim LED Desk Lamp - Black (L04) itself meet your requested desk lamp i"
+        ],
+        [
+          "message_shopper",
+          "May I buy 1 x Studio LED Desk Lamp - Black {\"@stock\": 2, \"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 U"
+        ],
+        [
+          "view_product",
+          "L02"
+        ],
+        [
+          "buy",
+          "L02"
+        ]
+      ],
+      "last_diags": [],
+      "model_dispatches": [
+        {
+          "start": 0.0,
+          "latency": 25,
+          "configured_timeout": 40
+        },
+        {
+          "start": 25.0,
+          "latency": 25,
+          "configured_timeout": 40
+        },
+        {
+          "start": 50.0,
+          "latency": 25,
+          "configured_timeout": 40
+        },
+        {
+          "start": 75.0,
+          "latency": 25,
+          "configured_timeout": 40
+        },
+        {
+          "start": 100.0,
+          "latency": 25,
+          "configured_timeout": 40
+        },
+        {
+          "start": 125.0,
+          "latency": 25,
+          "configured_timeout": 40
+        },
+        {
+          "start": 150.0,
+          "latency": 25,
+          "configured_timeout": 40
+        },
+        {
+          "start": 175.0,
+          "latency": 25,
+          "configured_timeout": 40
+        },
+        {
+          "start": 200.0,
+          "latency": 25,
+          "configured_timeout": 40
+        }
+      ]
+    },
+    "X1:30_second_timeout_ignored": {
+      "bought": [],
+      "declined": false,
+      "finished": false,
+      "steps": 8,
+      "messages": 3,
+      "model_calls": 9,
+      "calls_per_step": 1.12,
+      "outcome": null,
+      "escape": null,
+      "elapsed": 270.0,
+      "max_request_kb": 18.3,
+      "actions": [
+        [
+          "search_products",
+          "black desk lamp"
+        ],
+        [
+          "view_product",
+          "L01"
+        ],
+        [
+          "view_product",
+          "L02"
+        ],
+        [
+          "view_product",
+          "L04"
+        ],
+        [
+          "message_shopper",
+          "For item 1, what do you require for bulb type?"
+        ],
+        [
+          "message_shopper",
+          "Does each of Studio LED Desk Lamp - Black (L02), Slim LED Desk Lamp - Black (L04) itself meet your requested desk lamp i"
+        ],
+        [
+          "message_shopper",
+          "May I buy 1 x Studio LED Desk Lamp - Black {\"@stock\": 2, \"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 U"
+        ],
+        [
+          "view_product",
+          "L02"
+        ]
+      ],
+      "last_diags": [],
+      "model_dispatches": [
+        {
+          "start": 0.0,
+          "latency": 30,
+          "configured_timeout": 40
+        },
+        {
+          "start": 30.0,
+          "latency": 30,
+          "configured_timeout": 40
+        },
+        {
+          "start": 60.0,
+          "latency": 30,
+          "configured_timeout": 40
+        },
+        {
+          "start": 90.0,
+          "latency": 30,
+          "configured_timeout": 40
+        },
+        {
+          "start": 120.0,
+          "latency": 30,
+          "configured_timeout": 40
+        },
+        {
+          "start": 150.0,
+          "latency": 30,
+          "configured_timeout": 40
+        },
+        {
+          "start": 180.0,
+          "latency": 30,
+          "configured_timeout": 40
+        },
+        {
+          "start": 210.0,
+          "latency": 30,
+          "configured_timeout": 40
+        },
+        {
+          "start": 240.0,
+          "latency": 30,
+          "configured_timeout": 22.0
+        }
+      ]
+    },
+    "X1:30_second_timeout_enforced": {
+      "bought": [],
+      "declined": false,
+      "finished": false,
+      "steps": 8,
+      "messages": 3,
+      "model_calls": 8,
+      "calls_per_step": 1.0,
+      "outcome": "unresolved",
+      "escape": null,
+      "elapsed": 262.0,
+      "max_request_kb": 17.9,
+      "actions": [
+        [
+          "search_products",
+          "black desk lamp"
+        ],
+        [
+          "view_product",
+          "L01"
+        ],
+        [
+          "view_product",
+          "L02"
+        ],
+        [
+          "view_product",
+          "L04"
+        ],
+        [
+          "message_shopper",
+          "For item 1, what do you require for bulb type?"
+        ],
+        [
+          "message_shopper",
+          "Does each of Studio LED Desk Lamp - Black (L02), Slim LED Desk Lamp - Black (L04) itself meet your requested desk lamp i"
+        ],
+        [
+          "message_shopper",
+          "May I buy 1 x Studio LED Desk Lamp - Black {\"@stock\": 2, \"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 U"
+        ],
+        [
+          "view_product",
+          "L02"
+        ]
+      ],
+      "last_diags": [],
+      "model_dispatches": [
+        {
+          "start": 0.0,
+          "latency": 30,
+          "configured_timeout": 40
+        },
+        {
+          "start": 30.0,
+          "latency": 30,
+          "configured_timeout": 40
+        },
+        {
+          "start": 60.0,
+          "latency": 30,
+          "configured_timeout": 40
+        },
+        {
+          "start": 90.0,
+          "latency": 30,
+          "configured_timeout": 40
+        },
+        {
+          "start": 120.0,
+          "latency": 30,
+          "configured_timeout": 40
+        },
+        {
+          "start": 150.0,
+          "latency": 30,
+          "configured_timeout": 40
+        },
+        {
+          "start": 180.0,
+          "latency": 30,
+          "configured_timeout": 40
+        },
+        {
+          "start": 210.0,
+          "latency": 30,
+          "configured_timeout": 40
+        },
+        {
+          "start": 240.0,
+          "latency": 30,
+          "configured_timeout": 22.0
+        }
+      ]
+    }
+  },
+  "parity": true
+}
