@@ -38,7 +38,7 @@ then six-candidate generation bound to that exact checkpoint:
 
 ```sh
 python3 prepare_miners.py
-python3 prepare_six_miners.py --source-commit COMMITTED_PRIMARY_INPUT_CHECKPOINT
+python3 prepare_six_miners.py --source-commit e78fa25d08d8d2f0caa0e875965d4a752fcf73d4
 ORO_PARITY_ARTIFACTS=1 python3 notes/six-candidate-r5-remediation/run_artifact_suite.py
 ```
 
@@ -51,6 +51,20 @@ in `artifact-suite-invocation.json`, then exit code and stdout/JUnit hashes in
 ORO_PARITY_ARTIFACTS=1 python3 -m pytest -q tests --tb=short --junitxml=notes/six-candidate-r5-remediation/full-suite.xml -o junit_family=legacy
 ```
 
+The source checkpoint is `947c82fb8e34a83604896250315e1b92b8f0ad0f`.
+Primary generation succeeded and its outputs were committed at the explicit
+`e78fa25d08d8d2f0caa0e875965d4a752fcf73d4` checkpoint before the six-candidate
+build. `build-primary.out` and `build-six.out` retain the actual builder output.
+All six outputs match the frozen source hashes. The complete artifact suite
+was invoked only after both builds succeeded.
+
+The actual complete run exited 0: **5924 passed**, zero failures/errors/skips,
+**423.85 seconds**. The JUnit case inventory authenticates all 5178 earlier
+cases plus 298 SINGLE, 228 MULTI and 220 MIXED new cases. The runner's actual
+invocation and result JSON bind all 62 test-file hashes, the committed test
+tree, all six built-file hashes and the exact stdout/XML. This is the final
+generated-artifact acceptance result; overlapping source gates are not added.
+
 ## Delivery and preservation
 
 ```sh
@@ -62,6 +76,15 @@ python3 notes/six-candidate-r5-remediation/verify_preservation.py
 python3 notes/six-candidate-r5-remediation/record_manifest.py
 git diff --check -- '*.md' '*.py' '*.json'
 ```
+
+The six-candidate check, preserved-review check, strategy-delivery verifier,
+structural report and preservation verifier all exited 0. `check-*.out` keeps
+their stdout. Preservation authenticates 4643 original paths and 3942 Git blobs,
+with 4613 unchanged paths, exactly 30 authorized changes and zero violations.
+The pinned public reference remains clean. Six normalized architectures and
+all 15 pair comparisons are recorded in `structure.json`. Authored Python AST,
+JSON, whitespace and local Markdown links are also checked separately from
+unmodified raw output. Final evidence is bound by the new `manifest.json`.
 
 The preservation verifier authenticates every original metadata record against
 real immutable Git blobs, checks all protected history, exact frozen base/control
