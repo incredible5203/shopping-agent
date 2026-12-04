@@ -1,0 +1,104 @@
+[S0] recorded TF6 shape (cart rows w/o quantity/total, no quote tool)    -> UNFINISHED   steps=2 q=0 mc=5 seq=['search(headphones)', 'view()'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+[S1] recorded TF6 shape (cart rows w/o quantity/total, no quote tool)    -> UNFINISHED   steps=2 q=0 mc=5 seq=['search(headphones)', 'view()'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+[S0] TF6 + inspect_cart reports total+currency (still no quote tool)     -> UNFINISHED   steps=2 q=0 mc=5 seq=['search(headphones)', 'view()'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+[S1] TF6 + inspect_cart reports total+currency (still no quote tool)     -> UNFINISHED   steps=2 q=0 mc=5 seq=['search(headphones)', 'view()'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+[S0] TF6 + separate quote_cart tool (lines with quantity + total)        -> UNFINISHED   steps=2 q=0 mc=5 seq=['search(headphones)', 'view()'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+[S1] TF6 + separate quote_cart tool (lines with quantity + total)        -> UNFINISHED   steps=2 q=0 mc=5 seq=['search(headphones)', 'view()'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+== world=P plain style=terse expected=r03
+   [S0]                                                       BUY r03     [CORRECT  ] steps= 8 q=2 model_calls=14 tasks={'request': 1, 'observe': 5, 'relation': 7, 'reply': 1}
+      msgs: ['For your request for a router, do you have a requirement for the observed property wifi st', 'May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?']
+   [S1]                                                       BUY r03     [CORRECT  ] steps= 8 q=2 model_calls=14 tasks={'request': 1, 'observe': 5, 'relation': 7, 'reply': 1}
+      msgs: ['For your request for a router, do you have a requirement for the observed property wifi st', 'May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?']
+   [S0v3]                                                     BUY r03     [CORRECT  ] steps= 9 q=3 model_calls=15 tasks={'request': 1, 'observe': 5, 'relation': 7, 'reply': 2}
+   [S1v1]                                                     BUY r03     [CORRECT  ] steps= 9 q=3 model_calls=12 tasks={'request': 1, 'observe': 5, 'relation': 4, 'reply': 2}
+== world=P plain style=chatty expected=r03
+   [S0]                                                       BUY r03     [CORRECT  ] steps= 8 q=2 model_calls=15 tasks={'request': 1, 'observe': 5, 'relation': 7, 'reply': 2}
+      msgs: ['For your request for a router, do you have a requirement for the observed property wifi st', 'May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?']
+   [S1]                                                       BUY r03     [CORRECT  ] steps= 8 q=2 model_calls=15 tasks={'request': 1, 'observe': 5, 'relation': 7, 'reply': 2}
+      msgs: ['For your request for a router, do you have a requirement for the observed property wifi st', 'May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?']
+   [S0v3]                                                     BUY r03     [CORRECT  ] steps= 9 q=3 model_calls=16 tasks={'request': 1, 'observe': 5, 'relation': 7, 'reply': 3}
+   [S1v1]                                                     BUY r03     [CORRECT  ] steps= 9 q=3 model_calls=13 tasks={'request': 1, 'observe': 5, 'relation': 4, 'reply': 3}
+== world=P cheapest(global:false) style=terse expected=r07
+   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=29 tasks={'request': 1, 'observe': 12, 'relation': 14, 'reply': 2}
+      msgs: ['For your request for a router, do you have a requirement for the observed property wifi st', 'For your request for a router, do you have a requirement for the observed property color?', 'May I buy 1 Home WiFi Router R7 (r07) for 1350 US cents?']
+   [S1]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=36 tasks={'request': 1, 'observe': 12, 'relation': 21, 'reply': 2}
+      msgs: ['For your request for a router, do you have a requirement for the observed property wifi st', 'For your request for a router, do you have a requirement for the observed property color?', 'May I buy 1 Home WiFi Router R7 (r07) for 1350 US cents?']
+   [S0v3]                                                     BUY r07     [CORRECT  ] steps=16 q=3 model_calls=29 tasks={'request': 1, 'observe': 12, 'relation': 14, 'reply': 2}
+   [S1v1]                                                     UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=25 tasks={'request': 1, 'observe': 11, 'relation': 10, 'reply': 2, 'search': 1}
+== world=P cheapest(global:false) style=chatty expected=r07
+   [S0]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=30 tasks={'request': 1, 'observe': 12, 'relation': 14, 'reply': 3}
+      msgs: ['For your request for a router, do you have a requirement for the observed property wifi st', 'For your request for a router, do you have a requirement for the observed property color?', 'May I buy 1 Home WiFi Router R7 (r07) for 1350 US cents?']
+   [S1]                                                       BUY r07     [CORRECT  ] steps=16 q=3 model_calls=37 tasks={'request': 1, 'observe': 12, 'relation': 21, 'reply': 3}
+      msgs: ['For your request for a router, do you have a requirement for the observed property wifi st', 'For your request for a router, do you have a requirement for the observed property color?', 'May I buy 1 Home WiFi Router R7 (r07) for 1350 US cents?']
+   [S0v3]                                                     BUY r07     [CORRECT  ] steps=16 q=3 model_calls=30 tasks={'request': 1, 'observe': 12, 'relation': 14, 'reply': 3}
+   [S1v1]                                                     UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=25 tasks={'request': 1, 'observe': 11, 'relation': 10, 'reply': 2, 'search': 1}
+== world=T-parent plain style=terse expected=r03
+   [S0]                                                       UNFINISHED  [NO-FINISH] steps=11 q=0 model_calls=23 tasks={'request': 1, 'observe': 11, 'relation': 10, 'search': 1}
+      msgs: []
+   [S1]                                                       UNFINISHED  [NO-FINISH] steps=11 q=0 model_calls=23 tasks={'request': 1, 'observe': 11, 'relation': 10, 'search': 1}
+      msgs: []
+   [S0v3]                                                     UNFINISHED  [NO-FINISH] steps=11 q=0 model_calls=23 tasks={'request': 1, 'observe': 11, 'relation': 10, 'search': 1}
+   [S1v1]                                                     UNFINISHED  [NO-FINISH] steps=11 q=0 model_calls=23 tasks={'request': 1, 'observe': 11, 'relation': 10, 'search': 1}
+== world=T-parent plain style=chatty expected=r03
+   [S0]                                                       UNFINISHED  [NO-FINISH] steps=11 q=0 model_calls=23 tasks={'request': 1, 'observe': 11, 'relation': 10, 'search': 1}
+      msgs: []
+   [S1]                                                       UNFINISHED  [NO-FINISH] steps=11 q=0 model_calls=23 tasks={'request': 1, 'observe': 11, 'relation': 10, 'search': 1}
+      msgs: []
+   [S0v3]                                                     UNFINISHED  [NO-FINISH] steps=11 q=0 model_calls=23 tasks={'request': 1, 'observe': 11, 'relation': 10, 'search': 1}
+   [S1v1]                                                     UNFINISHED  [NO-FINISH] steps=11 q=0 model_calls=23 tasks={'request': 1, 'observe': 11, 'relation': 10, 'search': 1}
+== world=T-parent cheapest(global:false) style=terse expected=r07
+   [S0]                                                       UNFINISHED  [NO-FINISH] steps=11 q=0 model_calls=23 tasks={'request': 1, 'observe': 11, 'relation': 10, 'search': 1}
+      msgs: []
+   [S1]                                                       UNFINISHED  [NO-FINISH] steps=11 q=0 model_calls=23 tasks={'request': 1, 'observe': 11, 'relation': 10, 'search': 1}
+      msgs: []
+   [S0v3]                                                     UNFINISHED  [NO-FINISH] steps=11 q=0 model_calls=23 tasks={'request': 1, 'observe': 11, 'relation': 10, 'search': 1}
+   [S1v1]                                                     UNFINISHED  [NO-FINISH] steps=11 q=0 model_calls=23 tasks={'request': 1, 'observe': 11, 'relation': 10, 'search': 1}
+== world=T-parent cheapest(global:false) style=chatty expected=r07
+   [S0]                                                       UNFINISHED  [NO-FINISH] steps=11 q=0 model_calls=23 tasks={'request': 1, 'observe': 11, 'relation': 10, 'search': 1}
+      msgs: []
+   [S1]                                                       UNFINISHED  [NO-FINISH] steps=11 q=0 model_calls=23 tasks={'request': 1, 'observe': 11, 'relation': 10, 'search': 1}
+      msgs: []
+   [S0v3]                                                     UNFINISHED  [NO-FINISH] steps=11 q=0 model_calls=23 tasks={'request': 1, 'observe': 11, 'relation': 10, 'search': 1}
+   [S1v1]                                                     UNFINISHED  [NO-FINISH] steps=11 q=0 model_calls=23 tasks={'request': 1, 'observe': 11, 'relation': 10, 'search': 1}
+== world=T-variant plain style=terse expected=r03
+   [S0]                                                       BUY r03     [CORRECT  ] steps=11 q=2 model_calls=17 tasks={'request': 1, 'observe': 8, 'relation': 7, 'reply': 1}
+      msgs: ['For your request for a router, do you have a requirement for the observed property wifi st', 'May I buy 1 Home WiFi Router R3 (r03/r03-1) for 1400 US cents?']
+   [S1]                                                       BUY r03     [CORRECT  ] steps=12 q=2 model_calls=19 tasks={'request': 1, 'observe': 9, 'relation': 8, 'reply': 1}
+      msgs: ['For your request for a router, do you have a requirement for the observed property wifi st', 'May I buy 1 Home WiFi Router R3 (r03/r03-1) for 1400 US cents?']
+   [S0v3]                                                     UNFINISHED  [NO-FINISH] steps=38 q=2 model_calls=54 tasks={'request': 1, 'observe': 36, 'relation': 13, 'reply': 2, 'search': 2}
+   [S1v1]                                                     UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=25 tasks={'request': 1, 'observe': 11, 'relation': 10, 'reply': 2, 'search': 1}
+== world=T-variant plain style=chatty expected=r03
+   [S0]                                                       BUY r03     [CORRECT  ] steps=11 q=2 model_calls=18 tasks={'request': 1, 'observe': 8, 'relation': 7, 'reply': 2}
+      msgs: ['For your request for a router, do you have a requirement for the observed property wifi st', 'May I buy 1 Home WiFi Router R3 (r03/r03-1) for 1400 US cents?']
+   [S1]                                                       BUY r03     [CORRECT  ] steps=12 q=2 model_calls=20 tasks={'request': 1, 'observe': 9, 'relation': 8, 'reply': 2}
+      msgs: ['For your request for a router, do you have a requirement for the observed property wifi st', 'May I buy 1 Home WiFi Router R3 (r03/r03-1) for 1400 US cents?']
+   [S0v3]                                                     UNFINISHED  [NO-FINISH] steps=38 q=2 model_calls=54 tasks={'request': 1, 'observe': 36, 'relation': 13, 'reply': 2, 'search': 2}
+   [S1v1]                                                     UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=25 tasks={'request': 1, 'observe': 11, 'relation': 10, 'reply': 2, 'search': 1}
+== world=T-variant cheapest(global:false) style=terse expected=r07
+   [S0]                                                       BUY r07     [CORRECT  ] steps=22 q=3 model_calls=35 tasks={'request': 1, 'observe': 18, 'relation': 14, 'reply': 2}
+      msgs: ['For your request for a router, do you have a requirement for the observed property wifi st', 'For your request for a router, do you have a requirement for the observed property color?', 'May I buy 1 Home WiFi Router R7 (r07/r07-1) for 1350 US cents?']
+   [S1]                                                       BUY r07     [CORRECT  ] steps=20 q=3 model_calls=41 tasks={'request': 1, 'observe': 16, 'relation': 22, 'reply': 2}
+      msgs: ['For your request for a router, do you have a requirement for the observed property wifi st', 'For your request for a router, do you have a requirement for the observed property color?', 'May I buy 1 Home WiFi Router R7 (r07/r07-1) for 1350 US cents?']
+   [S0v3]                                                     UNFINISHED  [NO-FINISH] steps=38 q=2 model_calls=54 tasks={'request': 1, 'observe': 36, 'relation': 13, 'reply': 2, 'search': 2}
+   [S1v1]                                                     UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=25 tasks={'request': 1, 'observe': 11, 'relation': 10, 'reply': 2, 'search': 1}
+== world=T-variant cheapest(global:false) style=chatty expected=r07
+   [S0]                                                       BUY r07     [CORRECT  ] steps=22 q=3 model_calls=36 tasks={'request': 1, 'observe': 18, 'relation': 14, 'reply': 3}
+      msgs: ['For your request for a router, do you have a requirement for the observed property wifi st', 'For your request for a router, do you have a requirement for the observed property color?', 'May I buy 1 Home WiFi Router R7 (r07/r07-1) for 1350 US cents?']
+   [S1]                                                       BUY r07     [CORRECT  ] steps=20 q=3 model_calls=42 tasks={'request': 1, 'observe': 16, 'relation': 22, 'reply': 3}
+      msgs: ['For your request for a router, do you have a requirement for the observed property wifi st', 'For your request for a router, do you have a requirement for the observed property color?', 'May I buy 1 Home WiFi Router R7 (r07/r07-1) for 1350 US cents?']
+   [S0v3]                                                     UNFINISHED  [NO-FINISH] steps=38 q=2 model_calls=54 tasks={'request': 1, 'observe': 36, 'relation': 13, 'reply': 2, 'search': 2}
+   [S1v1]                                                     UNFINISHED  [NO-FINISH] steps=13 q=2 model_calls=25 tasks={'request': 1, 'observe': 11, 'relation': 10, 'reply': 2, 'search': 1}
+
+SUMMARY (world, cheapest, style) -> S0 / S1 / S0v3 / S1v1
+  ('P', False, 'chatty')                   CORRECT / CORRECT / CORRECT / CORRECT
+  ('P', False, 'terse')                    CORRECT / CORRECT / CORRECT / CORRECT
+  ('P', True, 'chatty')                    CORRECT / CORRECT / CORRECT / NO-FINISH
+  ('P', True, 'terse')                     CORRECT / CORRECT / CORRECT / NO-FINISH
+  ('T-parent', False, 'chatty')            NO-FINISH / NO-FINISH / NO-FINISH / NO-FINISH
+  ('T-parent', False, 'terse')             NO-FINISH / NO-FINISH / NO-FINISH / NO-FINISH
+  ('T-parent', True, 'chatty')             NO-FINISH / NO-FINISH / NO-FINISH / NO-FINISH
+  ('T-parent', True, 'terse')              NO-FINISH / NO-FINISH / NO-FINISH / NO-FINISH
+  ('T-variant', False, 'chatty')           CORRECT / CORRECT / NO-FINISH / NO-FINISH
+  ('T-variant', False, 'terse')            CORRECT / CORRECT / NO-FINISH / NO-FINISH
+  ('T-variant', True, 'chatty')            CORRECT / CORRECT / NO-FINISH / NO-FINISH
+  ('T-variant', True, 'terse')             CORRECT / CORRECT / NO-FINISH / NO-FINISH

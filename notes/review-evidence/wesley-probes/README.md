@@ -30,7 +30,7 @@ git -c safe.directory=$PWD archive 6280bf1 | tar -x -C /tmp/oro-6280bf1
 ORO_PRIVATE_ROOT=/tmp/oro-6280bf1 python3 notes/review-evidence/wesley-probes/round2-6280bf1/probe_new.py
 ```
 
-Round 4 runs against an extracted `1211214`; the agents have changed since. Round 7 runs against the tree at `5447b8e`, whose six agents are the ones it reviewed.
+Round 4 runs against an extracted `1211214`; the agents have changed since. Round 7 runs against an extracted `5447b8e`; round 8 runs against the tree at `e139b4b`.
 
 ## Layout
 
@@ -46,6 +46,10 @@ Round 4 runs against an extracted `1211214`; the agents have changed since. Roun
 | `round7-5447b8e/multi/` | `5447b8e` (sources `85eba17`) | `miners/02_multi_optimizer/REVIEW_Wesley_six_candidates_r2.md` | `h7.py`; `q01`–`q13`: M0-N1 to M0-N6, M1-N1 to M1-N5 |
 | `round7-5447b8e/mixed/` | `5447b8e` (sources `85eba17`) | `miners/03_mixed_adaptive/REVIEW_Wesley_six_candidates_r2.md` | `common7.py`, `x0world.py`, `x1world.py`, `tf6world.py`; `p7_*`: X0-N1 to X0-N5, X1-N1 to X1-N5; `dbg_x0_price.py`: X0-N3 |
 | `round7-5447b8e/independence/` | `5447b8e` | §2.2 of every round-7 review | `fast.py` (round 4's `structure.py` without its quadratic step), `prompts.py` (7-word-shingle Jaccard), `winners_alt.py` (archive containment, `ast` only) |
+| `round8-e139b4b/single/` | `e139b4b` (sources `d017022`) | `miners/01_single_precision/REVIEW_Wesley_six_candidates_r3.md` | the round-7 scripts with updated hash pins and corrected shoppers, plus `r8_s1`–`r8_s6`: S0-A1/A2, S1-A1/A2 |
+| `round8-e139b4b/multi/` | `e139b4b` | `miners/02_multi_optimizer/REVIEW_Wesley_six_candidates_r3.md` | the round-7 scripts, plus `r8_m1`–`r8_m3`: M0-A1–A4, M1-A1–A4 |
+| `round8-e139b4b/mixed/` | `e139b4b` | `miners/03_mixed_adaptive/REVIEW_Wesley_six_candidates_r3.md` | the round-7 harness, plus `r8_x3`–`r8_x5`: X0-A1, X1-A1 |
+| `round8-e139b4b/independence/`, `rerun-round7/` | `e139b4b` | §2.2 and status tables of every round-8 review | round-7 independence scripts' outputs; unmodified round-7 probes run against `e139b4b` |
 
 To recreate the pre-rebuild calibration file for `structure.py`:
 
@@ -71,6 +75,12 @@ python3 notes/review-evidence/wesley-probes/round4-1211214/independence/structur
   - **Dev dependencies.** The mixed probes `p7_x0_revision_replies`, `p7_x0_yes_value` and `p7_supersede` import `tests/test_mining_runtime.py`, so they need pytest (`requirements-dev.txt`).
   - **Changed since the run.** Only path handling changed, and `fast.py` now sorts its list of shared function names, which was printed in hash order.
   - **Not included.** The round-6 scripts that round 7 re-ran were never committed, and their reruns aren't included.
+
+- **Round 8.** These are the scripts and outputs from the review of the repaired six candidates (`e139b4b`), run on 2026-12-04.
+  - **Changes to the round-7 single copies.** `base7.py` pins the new hashes. `e2e_src.py`, `q03_new_condition.py` and `q11_hidden_order.py` accept the new readable field label "wifi standard"; their old shoppers keyed on `wifi_standard`.
+  - **Single outputs.** `*.r8.out` are the reruns after the shopper fixes. `rerun-round7/single/` holds the earlier, uncorrected shopper runs.
+  - **Derived scripts.** `r8_s3_h4_restore` is round-7 `r09` with a shopper that answers the new "would you say blue counts as red?" wording. `r8_m2_refusal_need` is round-7 Q02 with consistent "steel" wording. `r8_s6_parent_facts_atmost` is round-7 `r04` with "at most" in place of "at or below".
+  - **Labels.** The round-7 mixed probes label the current files "v4"/"v2" in their output.
 
 ## Limits
 

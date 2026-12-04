@@ -1,0 +1,54 @@
+v1  "LED. I'd also prefer a USB power source."   mode=whole wd=False withdraw='-'                      -> bought=-       steps=5  msgs=1 calls=11 escape=None
+      diags: ['soft or conditional text does not create a hard rule', 'soft or conditional text does not create a hard rule'] | questions: ['For item 1, what do you require for bulb type?']
+v2  "LED. I'd also prefer a USB power source."   mode=whole wd=False withdraw='-'                      -> bought=-       steps=5  msgs=1 calls=13 escape=None
+      diags: ['soft or conditional text does not create a hard rule', 'soft or conditional text does not create a hard rule'] | questions: ['For item 1, what do you require for bulb type?']
+v1  "LED. I'd also prefer a USB power source."   mode=split wd=False withdraw='-'                      -> bought=['L02'] steps=8  msgs=2 calls=8  escape=None
+v2  "LED. I'd also prefer a USB power source."   mode=split wd=False withdraw='-'                      -> bought=['L02'] steps=8  msgs=2 calls=8  escape=None
+v2  "LED. I'd also prefer a USB power source."   mode=split wd=True  withdraw='No, I still want that.' -> bought=['L02'] steps=8  msgs=2 calls=8  escape=None
+v2  "LED. I'd also prefer a USB power source."   mode=split wd=True  withdraw='Yes.'                   -> bought=['L02'] steps=8  msgs=2 calls=8  escape=None
+v1  "LED. I'd also prefer a USB power source."   mode=part  wd=False withdraw='-'                      -> bought=['L02'] steps=8  msgs=2 calls=8  escape=None
+v2  "LED. I'd also prefer a USB power source."   mode=part  wd=False withdraw='-'                      -> bought=-       steps=7  msgs=2 calls=15 escape=None
+      diags: ['purchase proof is incomplete or infeasible', 'purchase proof is incomplete or infeasible'] | questions: ['For item 1, what do you require for bulb type?', 'May I buy 1 x Studio LED Desk Lamp - Black {"bulb type": "LE']
+v2  "LED. I'd also prefer a USB power source."   mode=part  wd=True  withdraw='No, I still want that.' -> bought=-       steps=8  msgs=3 calls=16 escape=None
+      diags: ['purchase proof is incomplete or infeasible', 'purchase proof is incomplete or infeasible'] | questions: ['For item 1, what do you require for bulb type?', 'May I buy 1 x Studio LED Desk Lamp - Black {"bulb type": "LE', "Do you withdraw this unresolved condition: I'd also prefer a"]
+v2  "LED. I'd also prefer a USB power source."   mode=part  wd=True  withdraw='Yes.'                   -> bought=['L02'] steps=9  msgs=3 calls=9  escape=None
+v1  'LED only, I do not want halogen.'           mode=whole wd=False withdraw='-'                      -> bought=-       steps=5  msgs=1 calls=11 escape=None
+      diags: ['negated or conditional revision stays pending', 'negated or conditional revision stays pending'] | questions: ['For item 1, what do you require for bulb type?']
+v2  'LED only, I do not want halogen.'           mode=whole wd=False withdraw='-'                      -> bought=-       steps=7  msgs=2 calls=15 escape=None
+      diags: ['purchase proof is incomplete or infeasible', 'purchase proof is incomplete or infeasible'] | questions: ['For item 1, what do you require for bulb type?', 'May I buy 1 x Studio LED Desk Lamp - Black {"bulb type": "LE']
+v1  'LED only, I do not want halogen.'           mode=split wd=False withdraw='-'                      -> bought=-       steps=5  msgs=1 calls=11 escape=None
+      diags: ['negated or conditional revision stays pending', 'negated or conditional revision stays pending'] | questions: ['For item 1, what do you require for bulb type?']
+v2  'LED only, I do not want halogen.'           mode=split wd=False withdraw='-'                      -> bought=-       steps=7  msgs=2 calls=15 escape=None
+      diags: ['purchase proof is incomplete or infeasible', 'purchase proof is incomplete or infeasible'] | questions: ['For item 1, what do you require for bulb type?', 'May I buy 1 x Studio LED Desk Lamp - Black {"bulb type": "LE']
+v2  'LED only, I do not want halogen.'           mode=split wd=True  withdraw='No, I still want that.' -> bought=-       steps=8  msgs=3 calls=16 escape=None
+      diags: ['purchase proof is incomplete or infeasible', 'purchase proof is incomplete or infeasible'] | questions: ['For item 1, what do you require for bulb type?', 'May I buy 1 x Studio LED Desk Lamp - Black {"bulb type": "LE', 'Do you withdraw this unresolved condition: LED only, I do no']
+v2  'LED only, I do not want halogen.'           mode=split wd=True  withdraw='Yes.'                   -> bought=['L02'] steps=9  msgs=3 calls=9  escape=None
+v1  'LED only, I do not want halogen.'           mode=part  wd=False withdraw='-'                      -> bought=-       steps=5  msgs=1 calls=11 escape=None
+      diags: ['negated or conditional revision stays pending', 'negated or conditional revision stays pending'] | questions: ['For item 1, what do you require for bulb type?']
+v2  'LED only, I do not want halogen.'           mode=part  wd=False withdraw='-'                      -> bought=-       steps=7  msgs=2 calls=15 escape=None
+      diags: ['purchase proof is incomplete or infeasible', 'purchase proof is incomplete or infeasible'] | questions: ['For item 1, what do you require for bulb type?', 'May I buy 1 x Studio LED Desk Lamp - Black {"bulb type": "LE']
+v2  'LED only, I do not want halogen.'           mode=part  wd=True  withdraw='No, I still want that.' -> bought=-       steps=8  msgs=3 calls=16 escape=None
+      diags: ['purchase proof is incomplete or infeasible', 'purchase proof is incomplete or infeasible'] | questions: ['For item 1, what do you require for bulb type?', 'May I buy 1 x Studio LED Desk Lamp - Black {"bulb type": "LE', 'Do you withdraw this unresolved condition: LED only, I do no']
+v2  'LED only, I do not want halogen.'           mode=part  wd=True  withdraw='Yes.'                   -> bought=['L02'] steps=9  msgs=3 calls=9  escape=None
+v1  'LED, please. And keep it within my budget.' mode=whole wd=False withdraw='-'                      -> bought=['L02'] steps=8  msgs=2 calls=8  escape=None
+v2  'LED, please. And keep it within my budget.' mode=whole wd=False withdraw='-'                      -> bought=['L02'] steps=8  msgs=2 calls=8  escape=None
+v1  'LED, please. And keep it within my budget.' mode=split wd=False withdraw='-'                      -> bought=['L02'] steps=8  msgs=2 calls=8  escape=None
+v2  'LED, please. And keep it within my budget.' mode=split wd=False withdraw='-'                      -> bought=['L02'] steps=8  msgs=2 calls=8  escape=None
+v2  'LED, please. And keep it within my budget.' mode=split wd=True  withdraw='No, I still want that.' -> bought=['L02'] steps=8  msgs=2 calls=8  escape=None
+v2  'LED, please. And keep it within my budget.' mode=split wd=True  withdraw='Yes.'                   -> bought=['L02'] steps=8  msgs=2 calls=8  escape=None
+v1  'LED, please. And keep it within my budget.' mode=part  wd=False withdraw='-'                      -> bought=['L02'] steps=8  msgs=2 calls=8  escape=None
+v2  'LED, please. And keep it within my budget.' mode=part  wd=False withdraw='-'                      -> bought=['L02'] steps=8  msgs=2 calls=8  escape=None
+v2  'LED, please. And keep it within my budget.' mode=part  wd=True  withdraw='No, I still want that.' -> bought=['L02'] steps=8  msgs=2 calls=8  escape=None
+v2  'LED, please. And keep it within my budget.' mode=part  wd=True  withdraw='Yes.'                   -> bought=['L02'] steps=8  msgs=2 calls=8  escape=None
+v1  'Sure! I need LED, thanks.'                  mode=whole wd=False withdraw='-'                      -> bought=['L02'] steps=8  msgs=2 calls=8  escape=None
+v2  'Sure! I need LED, thanks.'                  mode=whole wd=False withdraw='-'                      -> bought=['L02'] steps=8  msgs=2 calls=8  escape=None
+v1  'Sure! I need LED, thanks.'                  mode=split wd=False withdraw='-'                      -> bought=['L02'] steps=8  msgs=2 calls=8  escape=None
+v2  'Sure! I need LED, thanks.'                  mode=split wd=False withdraw='-'                      -> bought=['L02'] steps=8  msgs=2 calls=8  escape=None
+v2  'Sure! I need LED, thanks.'                  mode=split wd=True  withdraw='No, I still want that.' -> bought=['L02'] steps=8  msgs=2 calls=8  escape=None
+v2  'Sure! I need LED, thanks.'                  mode=split wd=True  withdraw='Yes.'                   -> bought=['L02'] steps=8  msgs=2 calls=8  escape=None
+v1  'Sure! I need LED, thanks.'                  mode=part  wd=False withdraw='-'                      -> bought=['L02'] steps=8  msgs=2 calls=8  escape=None
+v2  'Sure! I need LED, thanks.'                  mode=part  wd=False withdraw='-'                      -> bought=['L02'] steps=8  msgs=2 calls=8  escape=None
+v2  'Sure! I need LED, thanks.'                  mode=part  wd=True  withdraw='No, I still want that.' -> bought=['L02'] steps=8  msgs=2 calls=8  escape=None
+v2  'Sure! I need LED, thanks.'                  mode=part  wd=True  withdraw='Yes.'                   -> bought=['L02'] steps=8  msgs=2 calls=8  escape=None
+v1  'LED, please.'                               mode=whole wd=False withdraw='-'                      -> bought=['L02'] steps=8  msgs=2 calls=8  escape=None
+v2  'LED, please.'                               mode=whole wd=False withdraw='-'                      -> bought=['L02'] steps=8  msgs=2 calls=8  escape=None

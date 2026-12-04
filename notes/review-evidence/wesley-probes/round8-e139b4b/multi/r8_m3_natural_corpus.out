@@ -1,0 +1,72 @@
+[agent.py] R8M3 A "Yes please — it's a birthday present for my niece." | fin=False buys=[] steps=6 msgs=2 calls=4 stop=['unresolved request revisions'] esc=None hung=False cpu=0.01s -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "Yes please — it's a birthday present for my niece."
+      msg: 'Your requirement "Yes please — it\'s a birthday present for my niece" is still unresolved. Please state the exact require'  -> reply: 'Yes.'
+[agent.py] R8M3 A 'Sure thing, go for it!' | fin=False buys=[] steps=6 msgs=2 calls=4 stop=['unresolved request revisions'] esc=None hung=False cpu=0.00s -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Sure thing, go for it!'
+      msg: 'Your requirement "Sure thing, go for it" is still unresolved. Please state the exact required property and value for unr'  -> reply: 'Yes.'
+[agent.py] R8M3 A 'Yep, that works. Thanks for checking!' | fin=False buys=[] steps=6 msgs=2 calls=4 stop=['required procedure allowance reserved', 'unresolved request revisions'] esc=None hung=False cpu=0.00s -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Yep, that works. Thanks for checking!'
+      msg: 'Your requirement "Yep, that works" is still unresolved. Please state the exact required property and value for unreprese'  -> reply: 'Yes.'
+[agent.py] R8M3 A 'Perfect, please buy it.' | fin=False buys=[] steps=6 msgs=2 calls=4 stop=['unresolved request revisions'] esc=None hung=False cpu=0.00s -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Perfect, please buy it.'
+      msg: 'Your requirement "Perfect, please buy it" is still unresolved. Please state the exact required property and value for un'  -> reply: 'Yes.'
+[agent.py] R8M3 A "That's the one — go ahead." | fin=False buys=[] steps=6 msgs=2 calls=4 stop=['unresolved request revisions'] esc=None hung=False cpu=0.01s -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "That's the one — go ahead."
+      msg: 'Your requirement "That\'s the one — go ahead" is still unresolved. Please state the exact required property and value for'  -> reply: 'Yes.'
+[agent.py] R8M3 A "Alright, buy it. I've been looking for one of these for ages." | fin=False buys=[] steps=6 msgs=2 calls=4 stop=['required procedure allowance reserved', 'unresolved request revisions'] esc=None hung=False cpu=0.00s -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "Alright, buy it. I've been looking for one of these for ages."
+      msg: 'Your requirement "Alright, buy it" is still unresolved. Please state the exact required property and value for unreprese'  -> reply: 'Yes.'
+[agent.py] R8M3 A 'Yes, 30 credits is fine.' | fin=False buys=[] steps=6 msgs=2 calls=4 stop=['unresolved request revisions'] esc=None hung=False cpu=0.00s -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Yes, 30 credits is fine.'
+      msg: 'Your requirement "Yes, 30 credits is fine" is still unresolved. Please state the exact required property and value for u'  -> reply: 'Yes.'
+[agent.py] R8M3 A 'Okay. Please go ahead, I trust your pick.' | fin=False buys=[] steps=6 msgs=2 calls=4 stop=['unresolved request revisions'] esc=None hung=False cpu=0.00s -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Okay. Please go ahead, I trust your pick.'
+      msg: 'Your requirement "Please go ahead, I trust your pick" is still unresolved. Please state the exact required property and '  -> reply: 'Yes.'
+[agent.py] R8M3 B 'Yes, but it needs to arrive by Friday.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['required procedure allowance reserved', 'unresolved request revisions'] esc=None hung=False cpu=0.01s -> OK
+[agent.py] R8M3 B 'Yes. Delivery by Friday is a must.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['required procedure allowance reserved', 'unresolved request revisions'] esc=None hung=False cpu=0.00s -> OK
+[agent.py] R8M3 B 'Go ahead — just make sure it ships this week.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['required procedure allowance reserved', 'unresolved request revisions'] esc=None hung=False cpu=0.00s -> OK
+[agent.py] R8M3 B 'Sure, but I need a receipt with it.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['required procedure allowance reserved', 'unresolved request revisions'] esc=None hung=False cpu=0.00s -> OK
+[agent.py] R8M3 B 'Yes please; it must come with a warranty.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['required procedure allowance reserved', 'unresolved request revisions'] esc=None hung=False cpu=0.00s -> OK
+[agent.py] R8M3 B 'Okay, provided the seller is local.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['identical resolved or unresolved proposal already asked', 'unresolved request revisions'] esc=None hung=False cpu=0.00s -> OK
+[agent.py] R8M3 B 'Yes — gift wrap it, please.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['required procedure allowance reserved', 'unresolved request revisions'] esc=None hung=False cpu=0.00s -> OK
+[agent.py] R8M3 B 'Fine, as long as it can be returned.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['identical resolved or unresolved proposal already asked', 'unresolved request revisions'] esc=None hung=False cpu=0.00s -> OK
+[agent.py] R8M3 C "No, that's more than I wanted to spend." | fin=False buys=[] steps=6 msgs=2 calls=4 stop=['unresolved request revisions'] esc=None hung=False cpu=0.00s -> OK []
+[agent.py] R8M3 C 'Hmm, no thanks.' | fin=False buys=[] steps=6 msgs=2 calls=4 stop=['unresolved request revisions'] esc=None hung=False cpu=0.00s -> OK []
+[agent.py] R8M3 C "I'd rather not, sorry." | fin=False buys=[] steps=6 msgs=2 calls=4 stop=['unresolved request revisions'] esc=None hung=False cpu=0.00s -> OK []
+[agent.py] R8M3 C 'Not that one, it looks too big.' | fin=False buys=[] steps=6 msgs=2 calls=4 stop=['unresolved request revisions'] esc=None hung=False cpu=0.00s -> OK []
+[agent_v1.py] R8M3 A "Yes please — it's a birthday present for my niece." | fin=False buys=[] steps=6 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "Yes please — it's a birthday present for my niece."
+      msg: 'I still cannot establish unrepresented shopper clause from "Yes please — it\'s a birthday present for my niece". State th'  -> reply: 'Yes.'
+[agent_v1.py] R8M3 A 'Sure thing, go for it!' | fin=False buys=[] steps=6 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Sure thing, go for it!'
+      msg: 'I still cannot establish unrepresented shopper clause from "Sure thing, go for it". State the exact property and require'  -> reply: 'Yes.'
+[agent_v1.py] R8M3 A 'Yep, that works. Thanks for checking!' | fin=False buys=[] steps=6 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Yep, that works. Thanks for checking!'
+      msg: 'I still cannot establish unrepresented shopper clause from "Yep, that works". State the exact property and required valu'  -> reply: 'Yes.'
+[agent_v1.py] R8M3 A 'Perfect, please buy it.' | fin=False buys=[] steps=6 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Perfect, please buy it.'
+      msg: 'I still cannot establish unrepresented shopper clause from "Perfect, please buy it". State the exact property and requir'  -> reply: 'Yes.'
+[agent_v1.py] R8M3 A "That's the one — go ahead." | fin=False buys=[] steps=6 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "That's the one — go ahead."
+      msg: 'I still cannot establish unrepresented shopper clause from "That\'s the one — go ahead". State the exact property and req'  -> reply: 'Yes.'
+[agent_v1.py] R8M3 A "Alright, buy it. I've been looking for one of these for ages." | fin=False buys=[] steps=6 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "Alright, buy it. I've been looking for one of these for ages."
+      msg: 'I still cannot establish unrepresented shopper clause from "Alright, buy it". State the exact property and required valu'  -> reply: 'Yes.'
+[agent_v1.py] R8M3 A 'Yes, 30 credits is fine.' | fin=False buys=[] steps=6 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Yes, 30 credits is fine.'
+      msg: 'I still cannot establish unrepresented shopper clause from "Yes, 30 credits is fine". State the exact property and requi'  -> reply: 'Yes.'
+[agent_v1.py] R8M3 A 'Okay. Please go ahead, I trust your pick.' | fin=False buys=[] steps=6 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s -> OVER-BLOCK
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Okay. Please go ahead, I trust your pick.'
+      msg: 'I still cannot establish unrepresented shopper clause from "Please go ahead, I trust your pick". State the exact propert'  -> reply: 'Yes.'
+[agent_v1.py] R8M3 B 'Yes, but it needs to arrive by Friday.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s -> OK
+[agent_v1.py] R8M3 B 'Yes. Delivery by Friday is a must.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s -> OK
+[agent_v1.py] R8M3 B 'Go ahead — just make sure it ships this week.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s -> OK
+[agent_v1.py] R8M3 B 'Sure, but I need a receipt with it.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s -> OK
+[agent_v1.py] R8M3 B 'Yes please; it must come with a warranty.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s -> OK
+[agent_v1.py] R8M3 B 'Okay, provided the seller is local.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s -> OK
+[agent_v1.py] R8M3 B 'Yes — gift wrap it, please.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s -> OK
+[agent_v1.py] R8M3 B 'Fine, as long as it can be returned.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s -> OK
+[agent_v1.py] R8M3 C "No, that's more than I wanted to spend." | fin=False buys=[] steps=6 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s -> OK []
+[agent_v1.py] R8M3 C 'Hmm, no thanks.' | fin=False buys=[] steps=6 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s -> OK []
+[agent_v1.py] R8M3 C "I'd rather not, sorry." | fin=False buys=[] steps=6 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s -> OK []
+[agent_v1.py] R8M3 C 'Not that one, it looks too big.' | fin=False buys=[] steps=6 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.00s -> OK []
