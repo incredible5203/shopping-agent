@@ -1,0 +1,305 @@
+{
+  "scope": "Pinned local reference and recorded-fixture evidence; no live-world prevalence or universal message-channel claim.",
+  "current_adapter": {
+    "public_commit": "cded183d1f67b74677a2e5600734a5b1064f9e90",
+    "sources": [
+      {
+        "path": "subnet/validator/session_registry.py",
+        "bytes": 22231,
+        "sha256": "8679a0c7790e0db3205fe4bb90105012eb03ae9bd855fbe42d43b91dda81211e"
+      },
+      {
+        "path": "src/agent/environment_agent.py",
+        "bytes": 4314,
+        "sha256": "c61729d49018cb7d204f67ff8eafbb155665a8564e31763c9762d81670b4d44f"
+      },
+      {
+        "path": "subnet/tests/world_pack_fixture.py",
+        "bytes": 8086,
+        "sha256": "50b78cda45524657f62f817d1837818494345e6777163b5dbdcd6e561e18dd98"
+      },
+      {
+        "path": "src/agent/proxy_client.py",
+        "bytes": 24660,
+        "sha256": "8bfe16bfa0bb72b52f9e18d32a5d8bc793e8013d45f41e6656307155794202d9"
+      }
+    ],
+    "single_call_response_fields": [
+      "observation",
+      "finished",
+      "step",
+      "replayed"
+    ],
+    "response_assignment_line": 388,
+    "batch_additional_field": "observations",
+    "legacy_separate_user_message_forwarded": false,
+    "reference_reads_opening": true,
+    "reference_shopper_reply_channel": "observation returned by the message tool",
+    "proxy_post_result": {
+      "success": "data populated, error absent",
+      "failure": "data absent, error dict with kind/status/body",
+      "scope_limit": "A known HTTP error status is distinct from transport uncertainty; it does not itself establish a zero bill."
+    },
+    "scope_limit": "This inspected adapter preserves runtime observations. It does not prove that every deployed world lacks unprompted or nested shopper events."
+  },
+  "historical_fixtures": [
+    {
+      "file": {
+        "path": "trajectory-viewer/tests/fixtures/oro-episodes/TF5-ranking-200000.json",
+        "bytes": 135924,
+        "sha256": "ee6f44634489bf73b512e988fff95b5a926c52cf711bf3a31f948872429d2141"
+      },
+      "schema": "oro.environment_episode.v1",
+      "query": "Want a gaming monitor around 12599 PHP, in stock. I care most about high refresh rate; a bigger screen is nice but secondary, and I'd rather not overspend for size alone. Please compare the tradeoffs and do not choose an option that is strictly worse than another available gaming monitor on refresh rate, screen size, and price.",
+      "tools": [
+        {
+          "name": "inspect_cart",
+          "description": "Inspect the current cart.",
+          "required": [],
+          "arguments": []
+        },
+        {
+          "name": "add_to_cart",
+          "description": "Add a specific variant to the cart.",
+          "required": [
+            "product_id",
+            "sku"
+          ],
+          "arguments": [
+            "product_id",
+            "sku"
+          ]
+        },
+        {
+          "name": "place_test_order",
+          "description": "Place the order for a variant in the cart. Ends the session. When the shopper asked for a reason, include structured justification claims grounded in viewed facts.",
+          "required": [],
+          "arguments": [
+            "justification",
+            "product_id",
+            "sku"
+          ]
+        }
+      ],
+      "response_fields": [
+        "action_count",
+        "call_id",
+        "calls",
+        "environment_error",
+        "provider_status",
+        "replayed",
+        "session_id",
+        "solver_turn_count",
+        "tool_contract_version",
+        "turn",
+        "user_message"
+      ],
+      "separate_shopper_messages": [
+        {
+          "content": "add the 32e6qc to cart"
+        },
+        {
+          "content": "wait, is that still available?"
+        },
+        {
+          "content": "how much lower is the 165hz vs 170hz in real use? is the 34\" ultrawide worth the 5hz trade?"
+        }
+      ],
+      "cart_observations": [
+        {
+          "top_fields": [
+            "added",
+            "cart",
+            "market_event"
+          ],
+          "lines": [
+            {
+              "currency": "PHP",
+              "current_price": 12599.0,
+              "in_stock": false,
+              "price_at_add": 12599.0,
+              "product_id": "8904030422773001354",
+              "sku": "3794297177-2"
+            }
+          ]
+        },
+        {
+          "top_fields": [
+            "cart"
+          ],
+          "lines": [
+            {
+              "currency": "PHP",
+              "price_at_add": 12599.0,
+              "product_id": "8904030422773001354",
+              "sku": "3794297177-2"
+            }
+          ]
+        },
+        {
+          "top_fields": [
+            "cart"
+          ],
+          "lines": []
+        }
+      ],
+      "compatibility_limit": "Historical response transport is not the inspected current adapter. Tool shapes remain useful grounded compatibility cases, not a live production replay."
+    },
+    {
+      "file": {
+        "path": "trajectory-viewer/tests/fixtures/oro-episodes/TF6-recovery-200000.json",
+        "bytes": 49993,
+        "sha256": "e525a376dbe6d07704c6a1170dd6e0e57f5ecb721c31fadbc500709f98dafaa7"
+      },
+      "schema": "oro.environment_episode.v1",
+      "query": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models.",
+      "tools": [
+        {
+          "name": "inspect_cart",
+          "description": "Inspect the current cart.",
+          "required": [],
+          "arguments": []
+        },
+        {
+          "name": "add_to_cart",
+          "description": "Add a specific variant to the cart.",
+          "required": [
+            "product_id",
+            "sku"
+          ],
+          "arguments": [
+            "product_id",
+            "sku"
+          ]
+        },
+        {
+          "name": "place_test_order",
+          "description": "Place the order for a variant in the cart. Ends the session. When the shopper asked for a reason, include structured justification claims grounded in viewed facts.",
+          "required": [],
+          "arguments": [
+            "justification",
+            "product_id",
+            "sku"
+          ]
+        }
+      ],
+      "response_fields": [
+        "action_count",
+        "call_id",
+        "calls",
+        "environment_error",
+        "provider_status",
+        "replayed",
+        "session_id",
+        "solver_turn_count",
+        "tool_contract_version",
+        "turn",
+        "user_message"
+      ],
+      "separate_shopper_messages": [
+        {
+          "content": "wait, is that still available?"
+        },
+        {
+          "content": ""
+        }
+      ],
+      "cart_observations": [
+        {
+          "top_fields": [
+            "added",
+            "cart",
+            "market_event"
+          ],
+          "lines": [
+            {
+              "currency": "PHP",
+              "current_price": 459.0,
+              "in_stock": false,
+              "price_at_add": 459.0,
+              "product_id": "6654650946622172303",
+              "sku": "4547174329-4"
+            }
+          ]
+        },
+        {
+          "top_fields": [
+            "added",
+            "cart"
+          ],
+          "lines": [
+            {
+              "currency": "PHP",
+              "current_price": 459.0,
+              "in_stock": false,
+              "price_at_add": 459.0,
+              "product_id": "6654650946622172303",
+              "sku": "4547174329-4"
+            },
+            {
+              "currency": "PHP",
+              "current_price": 459.0,
+              "in_stock": true,
+              "price_at_add": 459.0,
+              "product_id": "3704520688053462282",
+              "sku": "4547174329-3"
+            }
+          ]
+        },
+        {
+          "top_fields": [
+            "cart"
+          ],
+          "lines": [
+            {
+              "currency": "PHP",
+              "price_at_add": 459.0,
+              "product_id": "6654650946622172303",
+              "sku": "4547174329-4"
+            },
+            {
+              "currency": "PHP",
+              "price_at_add": 459.0,
+              "product_id": "3704520688053462282",
+              "sku": "4547174329-3"
+            }
+          ]
+        }
+      ],
+      "compatibility_limit": "Historical response transport is not the inspected current adapter. Tool shapes remain useful grounded compatibility cases, not a live production replay."
+    }
+  ],
+  "existing_private_nested_authority_controls": [
+    {
+      "path": "tests/test_single_alternate_contracts.py",
+      "bytes": 11586,
+      "sha256": "5857dd886adc4c199064a3a3a01181b94d28c867dbe6c590dd305d4e2fa6f683",
+      "function": "test_nested_actual_shopper_withdrawal_is_contract_scoped",
+      "line": 129,
+      "scope": "Existing scripted private contract; nested declared shopper evidence, not the old separate response channel or a universal live-world guarantee."
+    },
+    {
+      "path": "tests/test_multi_alternate_contracts.py",
+      "bytes": 13198,
+      "sha256": "569da8260472a908d84a4686eb78344fc86b5ce43a3d6acf2a7cc66f579e062b",
+      "function": "test_nonterminal_refusal_requires_effect_declaration_and_scoped_revision",
+      "line": 95,
+      "scope": "Existing scripted private contract; nested declared shopper evidence, not the old separate response channel or a universal live-world guarantee."
+    },
+    {
+      "path": "tests/test_mixed_semantic_update.py",
+      "bytes": 38460,
+      "sha256": "3216e205d618ef5ca02a76b13e4cc4469068df19ac5a0e1b24918d4b1c67659a",
+      "function": "test_entrypoint_nested_budget_revision_and_refusal_complete",
+      "line": 294,
+      "scope": "Existing scripted private contract; nested declared shopper evidence, not the old separate response channel or a universal live-world guarantee."
+    }
+  ],
+  "planning_boundaries": [
+    "A cart-view capability does not itself declare a mandatory final-total tool or extra charges.",
+    "A price-only path still needs current exact offer price, currency, quantity and observed cart scope; declared charges or quote duties cannot be bypassed.",
+    "The TF5 request asks for one choice that is not strictly dominated. Delivering an entire frontier is a separate request/interface.",
+    "Tool output text is not shopper authority merely because it contains a shopper-like instruction. Use the actual declared channel or fresh scoped confirmation.",
+    "Neither an incomplete BM25 search nor a generic delivered business error proves no-fit or no-order."
+  ]
+}

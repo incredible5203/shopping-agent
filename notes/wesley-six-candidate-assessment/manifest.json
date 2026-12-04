@@ -1,0 +1,524 @@
+{
+  "schema_version": 1,
+  "status": "assessment_complete_implementation_pending",
+  "assessment_date": "2026-12-04",
+  "branch": "master",
+  "checkpoints": {
+    "review_commit": "3aeecaca518479ce0840c89cd4baa1ea60f17933",
+    "candidate_source_commit": "f85f1bc03d4b6a4bc97c2ea86907539f907003b3",
+    "delivery_commit": "36a046bded72529c24035b39dbe48d937f9f63ec",
+    "public_reference_commit": "cded183d1f67b74677a2e5600734a5b1064f9e90"
+  },
+  "scope": "Independent scoped review assessment and future repair plan. Existing miners, original reviews, frozen baselines, controls and historical evidence are unchanged.",
+  "miner_code_changed": false,
+  "registered_or_submitted": false,
+  "live_inference_used": false,
+  "archived_winner_code_executed": false,
+  "pushed": false,
+  "review_targets": [
+    {
+      "family": "single_precision",
+      "slot": "repaired_primary",
+      "implementation_id": "single_precision.verification_fsm.v3",
+      "source": {
+        "path": "implementations/single_precision/agent.py",
+        "bytes": 212740,
+        "sha256": "1f8adf52d9b9b206ff93dd91e07f41a78a7c4774a16cfe8d38d3c2c39ebe82b4"
+      },
+      "artifact": {
+        "path": "miners/01_single_precision/agent.py",
+        "bytes": 212740,
+        "sha256": "1f8adf52d9b9b206ff93dd91e07f41a78a7c4774a16cfe8d38d3c2c39ebe82b4"
+      }
+    },
+    {
+      "family": "single_precision",
+      "slot": "independent_alternative",
+      "implementation_id": "single_precision.obligation_graph.v1",
+      "source": {
+        "path": "implementations/single_precision/alternate.py",
+        "bytes": 128688,
+        "sha256": "b1554821972d40607634f58c1b519c373d59ed062b44bb80c47382ceb044df89"
+      },
+      "artifact": {
+        "path": "miners/01_single_precision/agent_v1.py",
+        "bytes": 128688,
+        "sha256": "b1554821972d40607634f58c1b519c373d59ed062b44bb80c47382ceb044df89"
+      }
+    },
+    {
+      "family": "multi_optimizer",
+      "slot": "repaired_primary",
+      "implementation_id": "multi_optimizer.constraint_table.v3",
+      "source": {
+        "path": "implementations/multi_optimizer/agent.py",
+        "bytes": 198850,
+        "sha256": "f75a7b8bb14bd6f5470c8251f67bee904287d1ac0b8a5d0a9b3d9b09f599ce08"
+      },
+      "artifact": {
+        "path": "miners/02_multi_optimizer/agent.py",
+        "bytes": 198850,
+        "sha256": "f75a7b8bb14bd6f5470c8251f67bee904287d1ac0b8a5d0a9b3d9b09f599ce08"
+      }
+    },
+    {
+      "family": "multi_optimizer",
+      "slot": "independent_alternative",
+      "implementation_id": "multi_optimizer.basket_frontier.v1",
+      "source": {
+        "path": "implementations/multi_optimizer/alternate.py",
+        "bytes": 110402,
+        "sha256": "7fa8a70405dd22ad090b119230db26409ec88ffcba307d99873b66a46415d85b"
+      },
+      "artifact": {
+        "path": "miners/02_multi_optimizer/agent_v1.py",
+        "bytes": 110402,
+        "sha256": "7fa8a70405dd22ad090b119230db26409ec88ffcba307d99873b66a46415d85b"
+      }
+    },
+    {
+      "family": "mixed_adaptive",
+      "slot": "repaired_primary",
+      "implementation_id": "mixed_adaptive.orchestrator.v3",
+      "source": {
+        "path": "implementations/mixed_adaptive/agent.py",
+        "bytes": 382512,
+        "sha256": "50f2ad94ddd2eed1e63e753ccfa6a23baaf3288cfc1ab8df242da40b63c85da6"
+      },
+      "artifact": {
+        "path": "miners/03_mixed_adaptive/agent.py",
+        "bytes": 382512,
+        "sha256": "50f2ad94ddd2eed1e63e753ccfa6a23baaf3288cfc1ab8df242da40b63c85da6"
+      }
+    },
+    {
+      "family": "mixed_adaptive",
+      "slot": "independent_alternative",
+      "implementation_id": "mixed_adaptive.transaction_workflow.v1",
+      "source": {
+        "path": "implementations/mixed_adaptive/alternate.py",
+        "bytes": 83876,
+        "sha256": "a6df2bf8c5125a01e7ac19679989836230e3bce989e2eb28961f1fa3c0d255c6"
+      },
+      "artifact": {
+        "path": "miners/03_mixed_adaptive/agent_v1.py",
+        "bytes": 83876,
+        "sha256": "a6df2bf8c5125a01e7ac19679989836230e3bce989e2eb28961f1fa3c0d255c6"
+      }
+    }
+  ],
+  "protected_files": [
+    {
+      "path": "candidate_structure.py",
+      "bytes": 6204,
+      "sha256": "c813d23d326111b1bd87d7d814700ae49b761d8237111ccd06ccca1c22f49e80"
+    },
+    {
+      "path": "implementations/mixed_adaptive/agent.py",
+      "bytes": 382512,
+      "sha256": "50f2ad94ddd2eed1e63e753ccfa6a23baaf3288cfc1ab8df242da40b63c85da6"
+    },
+    {
+      "path": "implementations/mixed_adaptive/alternate.py",
+      "bytes": 83876,
+      "sha256": "a6df2bf8c5125a01e7ac19679989836230e3bce989e2eb28961f1fa3c0d255c6"
+    },
+    {
+      "path": "implementations/multi_optimizer/agent.py",
+      "bytes": 198850,
+      "sha256": "f75a7b8bb14bd6f5470c8251f67bee904287d1ac0b8a5d0a9b3d9b09f599ce08"
+    },
+    {
+      "path": "implementations/multi_optimizer/alternate.py",
+      "bytes": 110402,
+      "sha256": "7fa8a70405dd22ad090b119230db26409ec88ffcba307d99873b66a46415d85b"
+    },
+    {
+      "path": "implementations/single_precision/agent.py",
+      "bytes": 212740,
+      "sha256": "1f8adf52d9b9b206ff93dd91e07f41a78a7c4774a16cfe8d38d3c2c39ebe82b4"
+    },
+    {
+      "path": "implementations/single_precision/alternate.py",
+      "bytes": 128688,
+      "sha256": "b1554821972d40607634f58c1b519c373d59ed062b44bb80c47382ceb044df89"
+    },
+    {
+      "path": "miners/01_single_precision/README.md",
+      "bytes": 3056,
+      "sha256": "9feb6b55c61292b783577933b37174f71f8e72864adcc15224a5f9936eda5d59"
+    },
+    {
+      "path": "miners/01_single_precision/REVIEW_Wesley_six_candidates.md",
+      "bytes": 17410,
+      "sha256": "e1d63b302b77a27a6b00cb6f124f2b2aec1610861eeab4618025c4108f3c76a5"
+    },
+    {
+      "path": "miners/01_single_precision/agent.py",
+      "bytes": 212740,
+      "sha256": "1f8adf52d9b9b206ff93dd91e07f41a78a7c4774a16cfe8d38d3c2c39ebe82b4"
+    },
+    {
+      "path": "miners/01_single_precision/agent_v1.py",
+      "bytes": 128688,
+      "sha256": "b1554821972d40607634f58c1b519c373d59ed062b44bb80c47382ceb044df89"
+    },
+    {
+      "path": "miners/01_single_precision/baselines/v1/agent.py",
+      "bytes": 92884,
+      "sha256": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a"
+    },
+    {
+      "path": "miners/01_single_precision/controls/reviewed_agent_v1/README.md",
+      "bytes": 2330,
+      "sha256": "d11debb90a7f72a0fe0a2b6186b0b15505972f04fb3f2a6c06f20206e9b3c02b"
+    },
+    {
+      "path": "miners/01_single_precision/controls/reviewed_agent_v1/REVIEW_Wesley_agent_v1.md",
+      "bytes": 20492,
+      "sha256": "567db77eaeed639f311276fa7e7173a3430f49eefa634a27059ab3559fe6e703"
+    },
+    {
+      "path": "miners/01_single_precision/controls/reviewed_agent_v1/agent.py",
+      "bytes": 197752,
+      "sha256": "4cfa75d88b2cea95643ab422e504ca1837ab8e45bd1c60af9d6427f5126a7b9b"
+    },
+    {
+      "path": "miners/01_single_precision/controls/reviewed_agent_v1/agent_v1.py",
+      "bytes": 197752,
+      "sha256": "4cfa75d88b2cea95643ab422e504ca1837ab8e45bd1c60af9d6427f5126a7b9b"
+    },
+    {
+      "path": "miners/01_single_precision/controls/reviewed_agent_v1/registry.json",
+      "bytes": 3811,
+      "sha256": "c2457793a6575d8dcdf30a4cafd0f1b5c11dcb7e38cbdc0490b724785fbe20b7"
+    },
+    {
+      "path": "miners/01_single_precision/registry.json",
+      "bytes": 3811,
+      "sha256": "4e5318d6ab9580ca9a529a6f5d0b47d866bce1648ab13b532c7cb8520aa577b1"
+    },
+    {
+      "path": "miners/02_multi_optimizer/README.md",
+      "bytes": 3078,
+      "sha256": "99a6fe6106af525a6b57e9811d70221620d786900b33659a9e62d45892fe1513"
+    },
+    {
+      "path": "miners/02_multi_optimizer/REVIEW_Wesley_six_candidates.md",
+      "bytes": 17097,
+      "sha256": "b06ca90530c055430f793b34fb2f8a1d6625b8cd9e34c598e9a4abb652910ce4"
+    },
+    {
+      "path": "miners/02_multi_optimizer/agent.py",
+      "bytes": 198850,
+      "sha256": "f75a7b8bb14bd6f5470c8251f67bee904287d1ac0b8a5d0a9b3d9b09f599ce08"
+    },
+    {
+      "path": "miners/02_multi_optimizer/agent_v1.py",
+      "bytes": 110402,
+      "sha256": "7fa8a70405dd22ad090b119230db26409ec88ffcba307d99873b66a46415d85b"
+    },
+    {
+      "path": "miners/02_multi_optimizer/baselines/v1/agent.py",
+      "bytes": 92883,
+      "sha256": "346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9"
+    },
+    {
+      "path": "miners/02_multi_optimizer/controls/reviewed_agent_v1/README.md",
+      "bytes": 2353,
+      "sha256": "9058144f3bf76ad9fce2a70d76b15a662d9a6622800a3abfe2b26b85547c0bb5"
+    },
+    {
+      "path": "miners/02_multi_optimizer/controls/reviewed_agent_v1/REVIEW_Wesley_agent_v1.md",
+      "bytes": 22043,
+      "sha256": "5d24b127fe3b276b7497972737801e75062c57e6b6069f8885a0e625d9eba079"
+    },
+    {
+      "path": "miners/02_multi_optimizer/controls/reviewed_agent_v1/agent.py",
+      "bytes": 180792,
+      "sha256": "012e17c8fa5d22ce8f978a4a2e7525d41c40156d316868a804aeb4771bd93044"
+    },
+    {
+      "path": "miners/02_multi_optimizer/controls/reviewed_agent_v1/agent_v1.py",
+      "bytes": 180792,
+      "sha256": "012e17c8fa5d22ce8f978a4a2e7525d41c40156d316868a804aeb4771bd93044"
+    },
+    {
+      "path": "miners/02_multi_optimizer/controls/reviewed_agent_v1/registry.json",
+      "bytes": 3829,
+      "sha256": "312c9245594fa846b61e47a07a63f3c04ae267248e30c65880bb4e4de6b3ba82"
+    },
+    {
+      "path": "miners/02_multi_optimizer/registry.json",
+      "bytes": 3829,
+      "sha256": "19dc83c355842b4386afd916e6656903d9a45bd6360c7cf5a9ddff116b4d3e00"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/README.md",
+      "bytes": 3064,
+      "sha256": "8c11ed8b51ab4552d292d09672ec2aa059d78fd477b6ad135104a972af66ce03"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/REVIEW_Wesley_six_candidates.md",
+      "bytes": 17157,
+      "sha256": "998e46a09216b23686ce034c65deedcd620793dc92b874a982d71e6d592fc235"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/agent.py",
+      "bytes": 382512,
+      "sha256": "50f2ad94ddd2eed1e63e753ccfa6a23baaf3288cfc1ab8df242da40b63c85da6"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/agent_v1.py",
+      "bytes": 83876,
+      "sha256": "a6df2bf8c5125a01e7ac19679989836230e3bce989e2eb28961f1fa3c0d255c6"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/baselines/v1/agent.py",
+      "bytes": 92882,
+      "sha256": "2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/controls/preserved_round3/README.md",
+      "bytes": 3437,
+      "sha256": "0528f61a8169dac63116bc967680b375ed935f7ddd3ddb4e727bb76952a55cba"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/controls/preserved_round3/agent.py",
+      "bytes": 272012,
+      "sha256": "71e26ed46429e72c15c760314adb71fcd1c7466208fa5a94daa3edc67abd4394"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/controls/preserved_round3/refactor-control.v1.json",
+      "bytes": 893,
+      "sha256": "2e43456bfa783e28d3952700d455f83e51d2dfb84927d07e9d63464164be442f"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/controls/preserved_round3/registry.json",
+      "bytes": 4069,
+      "sha256": "0c4088b9d71a47d728813747370b5cc3252f09a7db797aa549ec9a93d1afb7eb"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/controls/reviewed_agent_v1/README.md",
+      "bytes": 2340,
+      "sha256": "ccf3d5a475a92fa42529276c46737ea4e2d739778e725234b2a44621d899d1bd"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/controls/reviewed_agent_v1/REVIEW_Wesley_agent_v1.md",
+      "bytes": 21262,
+      "sha256": "0cdfc3967bd37464bfe9dafb9b55212fe1e144f74bc7d2f7d80bf637a4ee376a"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/controls/reviewed_agent_v1/agent.py",
+      "bytes": 371771,
+      "sha256": "1c6ca9c726a69693eb8665c37b52e8194709dcdbdf49566669e42144b2fa4e3b"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/controls/reviewed_agent_v1/agent_v1.py",
+      "bytes": 371771,
+      "sha256": "1c6ca9c726a69693eb8665c37b52e8194709dcdbdf49566669e42144b2fa4e3b"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/controls/reviewed_agent_v1/registry.json",
+      "bytes": 4015,
+      "sha256": "6f5919d07c3aec6386285cbe73e1c9e3f408a3445b5c597b244815a13451174d"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/registry.json",
+      "bytes": 4015,
+      "sha256": "47c944947206aba89882769bd66cb419870b7d157c1d1ebc3c762afb1718b520"
+    },
+    {
+      "path": "miners/baselines.json",
+      "bytes": 1764,
+      "sha256": "c1390e1c8ad466f930e172bd0edf90c9519eca937e14fe2371e63098b67b24cf"
+    },
+    {
+      "path": "miners/refactor-control.json",
+      "bytes": 1596,
+      "sha256": "b7fa485d87971972904317fd5395b4c679652dcd72ff02ce5429249640b007bf"
+    },
+    {
+      "path": "miners/registry.json",
+      "bytes": 14364,
+      "sha256": "400fccf9fe25733f696a0f57f845c9875a5f66cd5f1b943fbe62e6ed846d01a1"
+    },
+    {
+      "path": "miners/reviewed-v1-preservation.json",
+      "bytes": 4543,
+      "sha256": "7537b04a275c051963099f6cadf4152317f90b8fa657a7ea9a34673c9e4afc81"
+    },
+    {
+      "path": "miners/six-candidates.json",
+      "bytes": 20692,
+      "sha256": "d8e12a3aa576fb19146cd78ebeb84e550f32686212989351dbbe79d26faa727e"
+    },
+    {
+      "path": "notes/six-agent-delivery.md",
+      "bytes": 21171,
+      "sha256": "c1d8e4206aa4c88bfa5e77524525e639cf69ac5f59f033e5c02231c419149e4d"
+    },
+    {
+      "path": "notes/six-agent-delivery/artifact-suite.xml",
+      "bytes": 691953,
+      "sha256": "1d6f0a70647a4cbdc1d0e43a71394e2c9006fc3121717f017026c614ab01f2c8"
+    },
+    {
+      "path": "notes/six-agent-delivery/historical-bindings.json",
+      "bytes": 2100,
+      "sha256": "7c3ff0cd226acaf3e9acaa9b45c7cada0a863eda7a273f407660a0f98704d21a"
+    },
+    {
+      "path": "notes/six-agent-delivery/packaging.xml",
+      "bytes": 11588,
+      "sha256": "bbe7b9d2304b02f4c52d9b66ecfb4a26ce24c04f0191f44bb404ac76f9f5b245"
+    },
+    {
+      "path": "notes/six-agent-delivery/previous-review-candidates-v1.json",
+      "bytes": 10220,
+      "sha256": "3a27409045eea942edf0584bc8b1fdcd5bc0d2b1e8c581c59aba83ffe9da7115"
+    },
+    {
+      "path": "notes/six-agent-delivery/structure.json",
+      "bytes": 10625,
+      "sha256": "529ddfe4abd0bf5b605dfc987f196557290b5d1c5a40ece29df5f0086dcba28c"
+    },
+    {
+      "path": "notes/six-agent-delivery/suite.xml",
+      "bytes": 690007,
+      "sha256": "aa448fe4630aa21436829080b1e4c32ab87bc377d4799753560ef733888b2301"
+    },
+    {
+      "path": "notes/six-agent-delivery/validation.json",
+      "bytes": 13910,
+      "sha256": "1d1d9d8dfc169afa6a9bfbadaecf80a5c108cd9d226d31b4271de7c943358ec6"
+    },
+    {
+      "path": "prepare_miners.py",
+      "bytes": 33182,
+      "sha256": "3a4d948b0858d46183caa42f90647ae26164151f244b8759ae1f12d3d544b0ea"
+    },
+    {
+      "path": "prepare_six_miners.py",
+      "bytes": 7786,
+      "sha256": "beb395c98d63893fa9cf63533f26dc23c0d066ecc9736e1cbbc8c6d68c774e87"
+    },
+    {
+      "path": "review_history.py",
+      "bytes": 2960,
+      "sha256": "1abfe16fa6cc878170aed874f116661970274f374be5348677c604d12578e336"
+    }
+  ],
+  "protected_git_witness": "3aeecaca518479ce0840c89cd4baa1ea60f17933",
+  "previously_tracked_changes_at_assessment": [],
+  "validation": {
+    "baseline_suite": {
+      "tests": 2177,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "pytest_reported_seconds": 108.32,
+      "junit_suite_seconds": 108.289,
+      "report": "notes/wesley-six-candidate-assessment/baseline-suite.xml",
+      "command": "env ORO_PARITY_ARTIFACTS=1 PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q tests --basetemp /tmp/oro-six-review-assessment-suite --junitxml notes/wesley-six-candidate-assessment/baseline-suite.xml -o junit_family=legacy --tb=short",
+      "meaning": "Unchanged baseline passes; independently demonstrated defects remain unfixed and expose coverage gaps."
+    },
+    "targeted_evidence": {
+      "total_named_records": 251,
+      "single": {
+        "actual_entrypoint": 82
+      },
+      "multi": {
+        "actual_entrypoint": 84,
+        "direct_current_ledger": 6
+      },
+      "mixed": {
+        "mixed_entrypoint_helper_simulated_clock": 79
+      },
+      "scope": "Diagnostic records include known failures and deliberate safety negatives; not 251 passing tests, a live benchmark, fuzz replay or a frequency estimate."
+    },
+    "six_builder_check": "passed; artifact/source bytes, approved inference policy and committed build inputs unchanged",
+    "review_preservation": {
+      "preserved_files": 16,
+      "source_commit": "e66d4db3dd354f1db56e6cfc01be130d0de422b5",
+      "command": "python3 review_history.py --check"
+    },
+    "local_structure": {
+      "existing_report": "notes/six-agent-delivery/structure.json",
+      "exactly_reproduced": true,
+      "candidate_count": 6,
+      "pair_count": 15,
+      "distinct_normalized_architectures": 6,
+      "scope": "Local report only; unavailable Wesley scripts, archived333-source scan and server acceptance not independently reproduced."
+    },
+    "mixed_report_byte_exact_rerun": "python3 notes/wesley-six-candidate-assessment/probe_mixed_six.py --check: Verified79 independent cases"
+  },
+  "outputs": [
+    {
+      "path": "notes/wesley-six-candidate-assessment.md",
+      "bytes": 21044,
+      "sha256": "4a96ba2fa142fe50f9174b5f99dd1a4df5baabc449ffc212e368c16c8567abf7"
+    },
+    {
+      "path": "notes/wesley-six-candidate-assessment/baseline-suite.xml",
+      "bytes": 691953,
+      "sha256": "00402bfbef83c49c442a3dc33bde7fd7827c61899413348f8a30c8afb77300cc"
+    },
+    {
+      "path": "notes/wesley-six-candidate-assessment/contracts.json",
+      "bytes": 10628,
+      "sha256": "feec0a6330479f9219d7b51c11bc0c88da9b1a15232eee27ce2606da060eb2a2"
+    },
+    {
+      "path": "notes/wesley-six-candidate-assessment/contracts.py",
+      "bytes": 7163,
+      "sha256": "904a79e5d6f5aed25f49168ba408f361fa65eb2a4d6aa22b818e5283443aeafe"
+    },
+    {
+      "path": "notes/wesley-six-candidate-assessment/mixed.md",
+      "bytes": 32213,
+      "sha256": "cfa48c2845acc3ca508ff805be4cc98d8058b925d3db13ca20ec7e1fe0f29638"
+    },
+    {
+      "path": "notes/wesley-six-candidate-assessment/multi.md",
+      "bytes": 35929,
+      "sha256": "1a98dfa785d0c4250b198861b769a394b133841f7a4afa167be79cc3b743eefd"
+    },
+    {
+      "path": "notes/wesley-six-candidate-assessment/probe_mixed_six.json",
+      "bytes": 38085,
+      "sha256": "55dfbed4cfd243b58090d46ab7c965eff6094aa7c9a2996780d3be825e2af2c3"
+    },
+    {
+      "path": "notes/wesley-six-candidate-assessment/probe_mixed_six.py",
+      "bytes": 19681,
+      "sha256": "2886a961e77b3b677d7584e017063e9fe0fe3d34e1218e49b861ab323efdb332"
+    },
+    {
+      "path": "notes/wesley-six-candidate-assessment/probe_multi.json",
+      "bytes": 333874,
+      "sha256": "edb7514c68f6585a230d6e682f2b282d3793221666ab812e6e9234c7168696ca"
+    },
+    {
+      "path": "notes/wesley-six-candidate-assessment/probe_multi.py",
+      "bytes": 22041,
+      "sha256": "05d2afe7a3fc9dab856076dd213ec01f1746a943150535a8085889f5a7518cf4"
+    },
+    {
+      "path": "notes/wesley-six-candidate-assessment/probe_single.json",
+      "bytes": 278903,
+      "sha256": "04b7af562f15f79b898dde8c868933e81900516409c126105a6f78eee52882f0"
+    },
+    {
+      "path": "notes/wesley-six-candidate-assessment/probe_single.py",
+      "bytes": 23554,
+      "sha256": "75a743d70e2bdc3786bb632c7591e95de9eac314679dcbaa29c9dcb6eaae1e62"
+    },
+    {
+      "path": "notes/wesley-six-candidate-assessment/single.md",
+      "bytes": 30401,
+      "sha256": "3c222a9b21df46f34806ff9c8152ca4c7b6f8c9dd894d9217f24000083df7f2d"
+    }
+  ],
+  "manifest_scope": "This manifest binds all other assessment files; its own digest is provided by the assessment Git commit. No historical manifest was rewritten."
+}

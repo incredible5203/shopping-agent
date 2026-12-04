@@ -1,0 +1,1686 @@
+{
+  "scope": "Independent named targeted cases, not a replay of unavailable Wesley review6 scripts, fuzz counts, live models or performance rates.",
+  "sources": {
+    "implementations/mixed_adaptive/agent.py": {
+      "bytes": 382512,
+      "sha256": "50f2ad94ddd2eed1e63e753ccfa6a23baaf3288cfc1ab8df242da40b63c85da6"
+    },
+    "implementations/mixed_adaptive/alternate.py": {
+      "bytes": 83876,
+      "sha256": "a6df2bf8c5125a01e7ac19679989836230e3bce989e2eb28961f1fa3c0d255c6"
+    },
+    "miners/03_mixed_adaptive/agent.py": {
+      "bytes": 382512,
+      "sha256": "50f2ad94ddd2eed1e63e753ccfa6a23baaf3288cfc1ab8df242da40b63c85da6"
+    },
+    "miners/03_mixed_adaptive/agent_v1.py": {
+      "bytes": 83876,
+      "sha256": "a6df2bf8c5125a01e7ac19679989836230e3bce989e2eb28961f1fa3c0d255c6"
+    }
+  },
+  "case_count": 79,
+  "cases": [
+    {
+      "case": "X0.baseline-control",
+      "escaped": null,
+      "finished": true,
+      "bought": [
+        "a"
+      ],
+      "steps": 8,
+      "messages": [
+        "May I buy 1 Red item a (a) for 30 credits?"
+      ],
+      "models": [
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-sonnet-5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "case": "X0.bounded-decline",
+      "escaped": null,
+      "finished": true,
+      "bought": [],
+      "steps": 5,
+      "messages": [],
+      "models": [
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "alpha"
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "beta"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "decline"
+          }
+        }
+      ]
+    },
+    {
+      "case": "X1.baseline-control",
+      "escaped": null,
+      "finished": true,
+      "bought": [
+        "a"
+      ],
+      "steps": 8,
+      "messages": [
+        "May I buy 1 x a (item 1) for 30 credits?"
+      ],
+      "models": [
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x a (item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "case": "X1.bounded-decline",
+      "escaped": null,
+      "finished": false,
+      "bought": [],
+      "steps": 4,
+      "messages": [],
+      "models": [
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-sonnet-5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-sonnet-5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "alpha"
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "beta"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        }
+      ]
+    },
+    {
+      "case": "X1.named-kind.baseline",
+      "escaped": null,
+      "finished": true,
+      "bought": [
+        "a"
+      ],
+      "steps": 9,
+      "messages": [
+        "Does a meet your requested widget identity for item 1?",
+        "May I buy 1 x a (item 1) for 30 credits?"
+      ],
+      "models": [
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Does a meet your requested widget identity for item 1?"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x a (item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "case": "X1.named-kind.after_approval",
+      "escaped": null,
+      "finished": false,
+      "bought": [],
+      "steps": 12,
+      "messages": [
+        "Does a meet your requested widget identity for item 1?",
+        "May I buy 1 x a (item 1) for 30 credits?",
+        "Does b meet your requested widget identity for item 1?"
+      ],
+      "models": [
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-sonnet-5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-sonnet-5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Does a meet your requested widget identity for item 1?"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x a (item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Does b meet your requested widget identity for item 1?"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "case": "X1.named-kind.price_increase",
+      "escaped": null,
+      "finished": false,
+      "bought": [],
+      "steps": 12,
+      "messages": [
+        "Does a meet your requested widget identity for item 1?",
+        "May I buy 1 x a (item 1) for 30 credits?",
+        "Does b meet your requested widget identity for item 1?"
+      ],
+      "models": [
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-sonnet-5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-sonnet-5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Does a meet your requested widget identity for item 1?"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x a (item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Does b meet your requested widget identity for item 1?"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "case": "X0.reply.Yes.",
+      "vote": true
+    },
+    {
+      "case": "X0.reply.Yes, go ahead.",
+      "vote": true
+    },
+    {
+      "case": "X0.reply.sure, go ahead",
+      "vote": true
+    },
+    {
+      "case": "X0.reply.Absolutely.",
+      "vote": true
+    },
+    {
+      "case": "X0.reply.Yes! Go ahead.",
+      "vote": true
+    },
+    {
+      "case": "X0.reply.Yes, that works for me.",
+      "vote": null
+    },
+    {
+      "case": "X0.reply.Yep, buy it.",
+      "vote": null
+    },
+    {
+      "case": "X0.reply.Yes, please proceed with the purchase.",
+      "vote": null
+    },
+    {
+      "case": "X0.reply.No problem, but please hurry.",
+      "vote": true
+    },
+    {
+      "case": "X0.reply.Yes, but not red.",
+      "vote": null
+    },
+    {
+      "case": "X1.reply.Yes.",
+      "vote": true
+    },
+    {
+      "case": "X1.reply.Yes, go ahead.",
+      "vote": null
+    },
+    {
+      "case": "X1.reply.sure, go ahead",
+      "vote": null
+    },
+    {
+      "case": "X1.reply.Absolutely.",
+      "vote": null
+    },
+    {
+      "case": "X1.reply.Yes! Go ahead.",
+      "vote": null
+    },
+    {
+      "case": "X1.reply.Yes, that works for me.",
+      "vote": null
+    },
+    {
+      "case": "X1.reply.Yep, buy it.",
+      "vote": null
+    },
+    {
+      "case": "X1.reply.Yes, please proceed with the purchase.",
+      "vote": null
+    },
+    {
+      "case": "X1.reply.No problem, but please hurry.",
+      "vote": true
+    },
+    {
+      "case": "X1.reply.Yes, but not red.",
+      "vote": null
+    },
+    {
+      "case": "X0.confirm.Yes, blue.",
+      "budget": 100,
+      "pending": true
+    },
+    {
+      "case": "X0.confirm.Keep it at 100.",
+      "budget": 100,
+      "pending": true
+    },
+    {
+      "case": "X0.confirm.No, don't change it.",
+      "budget": 100,
+      "pending": true
+    },
+    {
+      "case": "X0.confirm.No, keep it at 100.",
+      "budget": 100,
+      "pending": false
+    },
+    {
+      "case": "X0.confirm.Yes.",
+      "budget": 80,
+      "pending": false
+    },
+    {
+      "case": "X0.confirm-color.Yes-blue",
+      "value": "red",
+      "pending": true,
+      "question": "Confirm change: color for item 1 from red to blue? Yes changes it; no keeps red. All other requirements remain."
+    },
+    {
+      "case": "X0.direct-budget.Actually, I can only spend 80 credits now.",
+      "budget": 80,
+      "pending": false,
+      "confirmation_allowed": null
+    },
+    {
+      "case": "X0.direct-budget.I can't go over 80 credits.",
+      "budget": 100,
+      "pending": true,
+      "confirmation_allowed": false
+    },
+    {
+      "case": "X0.direct-budget.Make it 80 credits max.",
+      "budget": 100,
+      "pending": true,
+      "confirmation_allowed": false
+    },
+    {
+      "case": "X1.negated-entry.approval-False",
+      "escaped": null,
+      "finished": true,
+      "bought": [
+        "b"
+      ],
+      "steps": 7,
+      "messages": [
+        "For item 1, what do you require for color?"
+      ],
+      "models": [
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "For item 1, what do you require for color?"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "b",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "case": "X1.negated-entry.approval-True",
+      "escaped": null,
+      "finished": true,
+      "bought": [
+        "b"
+      ],
+      "steps": 9,
+      "messages": [
+        "For item 1, what do you require for color?",
+        "May I buy 1 x b (item 1) for 40 credits?"
+      ],
+      "models": [
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "For item 1, what do you require for color?"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x b (item 1) for 40 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "b",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "case": "X1.negated-helper.Keep red, not blue.",
+      "value": "blue",
+      "error": null
+    },
+    {
+      "case": "X1.negated-helper.I said red, not blue.",
+      "value": "blue",
+      "error": null
+    },
+    {
+      "case": "X1.negated-helper.Blue? No, red.",
+      "value": "blue",
+      "error": null
+    },
+    {
+      "case": "X1.negated-helper.Do not change to blue.",
+      "value": "red",
+      "error": "ContractError"
+    },
+    {
+      "case": "X1.direct-negative-add-counterexample",
+      "op": "ne",
+      "value": "blue"
+    },
+    {
+      "case": "X0.fresh-approval-after-unknown",
+      "escaped": null,
+      "finished": true,
+      "bought": [
+        "a"
+      ],
+      "steps": 9,
+      "messages": [
+        "May I buy 1 Red item a (a) for 30 credits?",
+        "May I buy 1 Red item a (a) for 30 credits?"
+      ],
+      "models": [
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-sonnet-5",
+        "anthropic/claude-sonnet-5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "case": "X0.unknown-effect-reserve",
+      "escaped": null,
+      "finished": false,
+      "bought": [],
+      "steps": 13,
+      "messages": [
+        "May I buy 1 Red item a (a) for 30 credits?",
+        "May I buy 1 Red item b (b) for 40 credits?"
+      ],
+      "models": [
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-sonnet-5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-sonnet-5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "openai/gpt-6-luna",
+        "anthropic/claude-haiku-5.5",
+        "openai/gpt-6-luna",
+        "openai/gpt-6-luna",
+        "anthropic/claude-haiku-5.5",
+        "openai/gpt-6-luna",
+        "openai/gpt-6-luna",
+        "anthropic/claude-haiku-5.5",
+        "openai/gpt-6-luna",
+        "openai/gpt-6-luna"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item b (b) for 40 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        }
+      ],
+      "messages_after_unknown": 1
+    },
+    {
+      "case": "X1.fresh-approval-after-unknown",
+      "escaped": null,
+      "finished": false,
+      "bought": [],
+      "steps": 8,
+      "messages": [
+        "May I buy 1 x a (item 1) for 30 credits?",
+        "May I buy 1 x a (item 1) for 30 credits?"
+      ],
+      "models": [
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-sonnet-5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-sonnet-5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x a (item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x a (item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ]
+    },
+    {
+      "case": "X1.unknown-effect-reserve",
+      "escaped": null,
+      "finished": false,
+      "bought": [],
+      "steps": 13,
+      "messages": [
+        "May I buy 1 x a (item 1) for 30 credits?",
+        "May I buy 1 x b (item 1) for 40 credits?"
+      ],
+      "models": [
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-sonnet-5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-sonnet-5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x a (item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "RemoveFromCart",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x b (item 1) for 40 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        }
+      ],
+      "messages_after_unknown": 1
+    },
+    {
+      "case": "X1.shape.missing-next",
+      "escaped": {
+        "type": "AttributeError",
+        "message": "'NoneType' object has no attribute 'get'"
+      },
+      "finished": false,
+      "bought": [],
+      "steps": 0,
+      "messages": [],
+      "models": [
+        "anthropic/claude-haiku-5.5"
+      ],
+      "calls": []
+    },
+    {
+      "case": "X1.shape.string-next",
+      "escaped": {
+        "type": "AttributeError",
+        "message": "'str' object has no attribute 'get'"
+      },
+      "finished": false,
+      "bought": [],
+      "steps": 0,
+      "messages": [],
+      "models": [
+        "anthropic/claude-haiku-5.5"
+      ],
+      "calls": []
+    },
+    {
+      "case": "X1.shape.string-question",
+      "escaped": {
+        "type": "AttributeError",
+        "message": "'str' object has no attribute 'get'"
+      },
+      "finished": false,
+      "bought": [],
+      "steps": 0,
+      "messages": [],
+      "models": [
+        "anthropic/claude-haiku-5.5"
+      ],
+      "calls": []
+    },
+    {
+      "case": "X1.shape.string-interface",
+      "escaped": {
+        "type": "AttributeError",
+        "message": "'str' object has no attribute 'get'"
+      },
+      "finished": false,
+      "bought": [],
+      "steps": 0,
+      "messages": [],
+      "models": [
+        "anthropic/claude-haiku-5.5"
+      ],
+      "calls": []
+    },
+    {
+      "case": "X1.shape.string-update",
+      "escaped": {
+        "type": "AttributeError",
+        "message": "'str' object has no attribute 'get'"
+      },
+      "finished": false,
+      "bought": [],
+      "steps": 0,
+      "messages": [],
+      "models": [
+        "anthropic/claude-haiku-5.5"
+      ],
+      "calls": []
+    },
+    {
+      "case": "X1.shape.string-profile",
+      "escaped": {
+        "type": "AttributeError",
+        "message": "'str' object has no attribute 'get'"
+      },
+      "finished": false,
+      "bought": [],
+      "steps": 0,
+      "messages": [],
+      "models": [
+        "anthropic/claude-haiku-5.5"
+      ],
+      "calls": []
+    },
+    {
+      "case": "X1.shape.string-item",
+      "escaped": {
+        "type": "AttributeError",
+        "message": "'str' object has no attribute 'get'"
+      },
+      "finished": false,
+      "bought": [],
+      "steps": 0,
+      "messages": [],
+      "models": [
+        "anthropic/claude-haiku-5.5"
+      ],
+      "calls": []
+    },
+    {
+      "case": "X1.shape.string-relation",
+      "escaped": {
+        "type": "AttributeError",
+        "message": "'str' object has no attribute 'get'"
+      },
+      "finished": false,
+      "bought": [],
+      "steps": 0,
+      "messages": [],
+      "models": [
+        "anthropic/claude-haiku-5.5"
+      ],
+      "calls": []
+    },
+    {
+      "case": "X1.shape.string-clause",
+      "escaped": {
+        "type": "AttributeError",
+        "message": "'str' object has no attribute 'get'"
+      },
+      "finished": false,
+      "bought": [],
+      "steps": 0,
+      "messages": [],
+      "models": [
+        "anthropic/claude-haiku-5.5"
+      ],
+      "calls": []
+    },
+    {
+      "case": "X1.shape.null-objective",
+      "escaped": {
+        "type": "AttributeError",
+        "message": "'NoneType' object has no attribute 'get'"
+      },
+      "finished": false,
+      "bought": [],
+      "steps": 0,
+      "messages": [],
+      "models": [
+        "anthropic/claude-haiku-5.5"
+      ],
+      "calls": []
+    },
+    {
+      "case": "X1.routing.400",
+      "escaped": null,
+      "finished": false,
+      "bought": [],
+      "steps": 2,
+      "messages": [],
+      "models": [
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-sonnet-5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-sonnet-5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ]
+    },
+    {
+      "case": "X1.routing.429",
+      "escaped": null,
+      "finished": false,
+      "bought": [],
+      "steps": 2,
+      "messages": [],
+      "models": [
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-sonnet-5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-sonnet-5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ]
+    },
+    {
+      "case": "X1.routing.503",
+      "escaped": null,
+      "finished": false,
+      "bought": [],
+      "steps": 0,
+      "messages": [],
+      "models": [
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5"
+      ],
+      "calls": []
+    },
+    {
+      "case": "X1.routing.mismatch-counterexample",
+      "escaped": null,
+      "finished": true,
+      "bought": [
+        "a"
+      ],
+      "steps": 8,
+      "messages": [
+        "May I buy 1 x a (item 1) for 30 credits?"
+      ],
+      "models": [
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-sonnet-5",
+        "openai/gpt-6-luna",
+        "openai/gpt-6-luna",
+        "openai/gpt-6-luna",
+        "openai/gpt-6-luna",
+        "openai/gpt-6-luna",
+        "openai/gpt-6-luna",
+        "openai/gpt-6-luna"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x a (item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "case": "X1.json.fenced",
+      "escaped": null,
+      "finished": false,
+      "bought": [],
+      "steps": 0,
+      "messages": [],
+      "models": [
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-sonnet-5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-sonnet-5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5"
+      ],
+      "calls": []
+    },
+    {
+      "case": "X1.json.prose",
+      "escaped": null,
+      "finished": false,
+      "bought": [],
+      "steps": 0,
+      "messages": [],
+      "models": [
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-sonnet-5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-sonnet-5",
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5"
+      ],
+      "calls": []
+    },
+    {
+      "case": "X1.number.40 W",
+      "number": "None"
+    },
+    {
+      "case": "X1.number.5 V",
+      "number": "None"
+    },
+    {
+      "case": "X1.number.$24.00",
+      "number": "None"
+    },
+    {
+      "case": "X1.number.2,400",
+      "number": "None"
+    },
+    {
+      "case": "X1.no-budget.currency-missing",
+      "payable": "None",
+      "feasible": null
+    },
+    {
+      "case": "X1.no-budget.explicit-store-currency-counterexample",
+      "payable": "30",
+      "feasible": true
+    },
+    {
+      "case": "X1.confirm-schema.100",
+      "length": 104,
+      "error": "ContractError"
+    },
+    {
+      "case": "X1.confirm-schema.200",
+      "length": 104,
+      "error": null
+    },
+    {
+      "case": "X1.membership-display-reserve",
+      "message": "Does a meet your requested widget identity for item 1?",
+      "reserve": {
+        "steps": 6,
+        "messages": 0
+      }
+    },
+    {
+      "case": "X1.opening-not-ingested",
+      "document_keys": [
+        "query"
+      ],
+      "has_opening": false
+    },
+    {
+      "case": "X1.unit-literal-equality-counterexample",
+      "equal": true,
+      "ordered": null,
+      "joint_contains": true
+    },
+    {
+      "case": "X1.independent-clause.LED only.",
+      "installed": true,
+      "error": null
+    },
+    {
+      "case": "X1.independent-clause.LED only, I do not want halogen.",
+      "installed": false,
+      "error": "ContractError"
+    },
+    {
+      "case": "X1.deadline-simulated-40-second-calls",
+      "escaped": null,
+      "finished": false,
+      "bought": [],
+      "steps": 1,
+      "messages": [],
+      "models": [
+        "anthropic/claude-haiku-5.5",
+        "anthropic/claude-haiku-5.5"
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        }
+      ],
+      "simulated_seconds": 461
+    },
+    {
+      "case": "X1.named-kind-delivered-certificate-counterexample",
+      "eligible": true,
+      "questions": 0
+    },
+    {
+      "case": "X1.grouped-withdraw-observe",
+      "error": "ContractError",
+      "retained": true
+    }
+  ]
+}
