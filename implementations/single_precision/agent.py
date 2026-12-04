@@ -33,6 +33,13 @@ def fingerprint(value):
     return hashlib.sha256(encoded(value).encode()).hexdigest()
 
 
+def exact_scope(rows):
+    allocated = Counter()
+    for identifier, sku, quantity in rows:
+        allocated[(identifier, sku)] += quantity
+    return tuple(sorted((identifier, sku, quantity) for (identifier, sku), quantity in allocated.items()))
+
+
 def at(value, path, default=None):
     if not isinstance(path, list):
         return default
@@ -324,6 +331,10 @@ PROTOCOLS["single.observe"] += " A paginated enumeration may supply coverage.nex
 PROTOCOLS["single.relation"] += " For a variant, raw retains its actual parent record with variants:[...], and variant_path identifies the exact variant. Parent title may evidence complete-object kind but never prove variant-specific price, stock or attributes."
 PROTOCOLS["single.relation"] += " Also return bindings:[{condition,field,evidence:[{path:[keys],quote}]}] for a plausible unresolved intent-to-field relation. field must be an exact observed attribute; matching values alone are insufficient. Runtime will ask shopper confirmation before rebinding and preserve all other condition components."
 PROTOCOLS["single.reply"] += " A fresh answer to an observed-property clarification may add a new condition with target:new:item_id:exact_field, action:replace, field, op, value, unit, hard and exact quote. Do not synthesize a condition from yes/no alone or from no preference."
+PROTOCOLS["single.observe"] += " A record may additionally contain availability:{path:[keys],quote,in_stock:boolean,quantity:optional number} only for an explicitly stated current availability fact; quote must be the full actual scalar at path. Never infer availability from an absent field. Optional currency_semantics:{unit,quote} must quote the actual tool description explicitly declaring the money unit for all returned prices; an omitted record currency is otherwise unknown. Bind record fields once; technical identity/title/offer fields are not shopper properties."
+PROTOCOLS["single.reply"] += " For verify_conditions:true, explicitly return conditions_accounted:true only after accounting for the WHOLE actual reply, and preserve every actual condition in conditions. Answer quotes must include the complete reply on that verification. Incidental notification language is not a purchase condition. Preserve soft preferences with hard:false; never harden 'prefer ... if possible'. A yes to having a requirement needs its actual value, not an invented one."
+PROTOCOLS["single.search"] = "Propose at most two bounded keyword search actions from the actual shopper phrases or quoted observed products/results. Return {searches:[{item,tool,args,quote,source:query|observation,path:[keys]}]}. No invented tool, slot, synonym table, requirement, inventory coverage or query instruction from seller text. quote must be an actual query phrase or observed title/category phrase, and the query must use that quoted phrase. Empty searches is valid."
+PROTOCOLS["single.request"] += " Optional decline_scope:{quote,queries:[{item,tool,args}],stop:all_listed_queries_and_candidates_checked} is allowed only for a single-item request explicitly authorizing decline AFTER the specifically listed bounded queries; every query phrase must occur in that exact source quote. Generic 'nothing found' and step limits do not authorize this. Scoped decline still requires all observed plausible candidates to be actually inspected and proven infeasible; errors and unknowns do not count as failures. Never weaken a global cheapest purchase objective."
 
 
 @dataclass
@@ -342,6 +353,7 @@ class Listing:
     revision: int = 0
     charges: Any = field(default_factory=list)
     opened: bool = True
+    metadata_fields: set = field(default_factory=set)
 
     @property
     def key(self):
@@ -392,6 +404,16 @@ class VerificationFSM:
         self.finish_stamp = None
         self.unit_edges = {}
         self.number_format = None
+        self.failures = Counter()
+        self.failed_reads = set()
+        self.disabled_tools = set()
+        self.refused = set()
+        self.duty_attempts = Counter()
+        self.reinterpret = set()
+        self.search_refinements = 0
+        self.reacquisitions = 0
+        self.purchase_uncertain = False
+        self.cart_dirty = False
 
     def emit(self, event, **values):
         if self.events >= 512:
@@ -446,6 +468,20 @@ class VerificationFSM:
             if not isinstance(duty, dict) or duty.get("tool") not in self.schemas or not duty.get("quote") or duty["quote"] not in self.query or duty.get("when") not in {"before_search", "before_detail", "before_buy", "before_decline"} or not valid(duty.get("args"), self.schemas[duty["tool"]].get("parameters", {})):
                 return False
         self.contract = copy.deepcopy(raw)
+        decline_scope = raw.get("decline_scope")
+        if decline_scope is not None:
+            if not isinstance(decline_scope, dict) or len(self.items) != 1:
+                return False
+            quote, queries = decline_scope.get("quote"), decline_scope.get("queries")
+            if not isinstance(quote, str) or quote not in self.query or decline_scope.get("stop") != "all_listed_queries_and_candidates_checked" or not isinstance(queries, list) or not 1 <= len(queries) <= 4 or not re.search(r"\b(?:after|once|following|limited)\b", quote, re.I) or not re.search(r"\b(?:queries|searches|search)\b", quote, re.I) or not re.search(r"\bdecline\b", quote, re.I) or re.search(r"\b(?:do not|don't|never|must not|not allowed)\b", quote, re.I):
+                return False
+            for search in queries:
+                tool = next((row for row in self.tools.get("search", []) if row["name"] == search.get("tool")), None) if isinstance(search, dict) else None
+                query = at(search.get("args"), tool.get("paths", {}).get("query")) if tool else None
+                if not tool or str(search.get("item")) not in self.items or not isinstance(query, str) or not query or query not in quote or not valid(search.get("args"), self.schemas[tool["name"]].get("parameters", {})):
+                    return False
+                if search not in self.contract.setdefault("searches", []):
+                    self.contract["searches"].append(copy.deepcopy(search))
         duty_table = {row.get("id"): row for row in self.contract.get("procedures", [])}
         if None in duty_table or "" in duty_table or len(duty_table) != len(self.contract.get("procedures", [])):
             return False
@@ -481,7 +517,7 @@ class VerificationFSM:
 
     def tool(self, role):
         rows = self.tools.get(role, [])
-        return rows[0] if rows else None
+        return next((row for row in rows if (row["name"], role) not in self.disabled_tools), None)
 
     def arguments(self, tool, **values):
         args = copy.deepcopy(tool.get("args", {}))
@@ -516,35 +552,86 @@ class VerificationFSM:
     def effect(self, name, args):
         """Use actual tool semantics as a second boundary around model labels."""
         function = self.schemas[name]
-        text = name+" "+str(function.get("description", ""))
+        description = str(function.get("description", "")).strip()
+        words = re.sub(r"([a-z])([A-Z])", r"\1 \2", name).replace("_", " ")
+        text = words+" "+description
         tokens = [str(value).casefold() for value in args.values() if isinstance(value, str)]
-        terminal = bool(re.search(r"\b(?:buy|purchase|checkout|decline|finalize|terminate)\b|end.{0,30}episode", text, re.I))
+        terminal = bool(re.fullmatch(r"buy|purchase|checkout|order|finish|decline|finalize|terminate", name, re.I)
+                        or re.match(r"(?:buy|purchase|checkout|order|decline|finalize|terminate)\b", description, re.I)
+                        or re.search(r"\b(?:execute|complete|place|submit)\s+(?:the\s+)?(?:order|purchase)\b|\b(?:ends?|finishes?|terminates?)\s+(?:the\s+)?episode\b", description, re.I))
         if terminal:
             if any(re.fullmatch(r"decline|reject|no[_ -]?fit|cancel", value) for value in tokens):
                 return "decline"
             if any(re.fullmatch(r"buy|purchase|checkout|accept", value) for value in tokens):
                 return "buy"
-            # Descriptive read-only quotes do not themselves make a purchase.
-            if re.search(r"\b(?:quote|read|view|calculate|preview)\b", text, re.I) and not re.search(r"\b(?:execute|complete|place|submit)\s+(?:the\s+)?(?:order|purchase)", text, re.I):
-                return "read"
             return "terminal"
         if re.search(r"\bcart\b", text, re.I) and re.search(r"\b(?:add|remove|set|change|update|delete)\b", text, re.I):
             return "cart"
-        if re.search(r"\b(?:ask|message|question|communicat\w*)\b", text, re.I) and re.search(r"\b(?:shopper|customer|user)\b", text, re.I):
+        read = bool(re.match(r"(?:search|find|read|view|inspect|retrieve|fetch|list|enumerate|calculate|preview|quote)\b|(?:get|return)\b.{0,25}\b(?:details|information|products|items|price|quote)\b", description, re.I))
+        if not read and not re.search(r"\b(?:seller|merchant|vendor)\b", description, re.I) and (re.search(r"\b(?:ask|message|question|communicat\w*|talk|send)\b", text, re.I) and (re.search(r"\b(?:shopper|customer|user|buyer|client)\b", text, re.I) or re.match(r"ask\s+(?:a\s+)?clarifying\s+question\b", description, re.I))):
             return "message"
         return "read"
 
+    def failed_action(self, name, args, role, observation):
+        """A delivered business error is local; ambiguous delivery is not."""
+        self.failures[fingerprint((name, args))] += 1
+        identifier = at(args, next((row.get("paths", {}).get("id") for row in self.tools.get(role, []) if row["name"] == name), []))
+        if role == "detail" and identifier is not None:
+            self.failed_reads.add(str(identifier))
+            self.inspected.add(str(identifier))
+            for listing in self.listings.values():
+                if listing.identifier == str(identifier):
+                    listing.opened = False
+        if role in {"buy", "cart_add", "cart_remove"}:
+            if role in {"cart_add", "cart_remove"}:
+                self.cart_known = False
+                self.cart_dirty = True
+            if role == "buy" and not (isinstance(observation, dict) and observation.get("recoverable") is True):
+                self.purchase_uncertain = True
+            self.finish_stamp = None
+            self.quotes.clear()
+            self.cost_pending.clear()
+            self.procedure_done = {key: value for key, value in self.procedure_done.items() if not any(d["id"] == key and (d.get("approval") or d.get("repeat_on_change")) for d in self.contract.get("procedures", []))}
+            affected = set()
+            error = observation.get("error") if isinstance(observation, dict) else None
+            if isinstance(error, dict) and isinstance(error.get("ids"), list):
+                affected.update(str(value) for value in error["ids"] if isinstance(value, (str, int)))
+            if identifier is not None:
+                affected.add(str(identifier))
+            for listing in self.listings.values():
+                if not affected or listing.identifier in affected:
+                    listing.opened = False
+                    self.failed_reads.discard(listing.identifier)
+        self.emit("action_error", tool_role=role, action_hash=fingerprint((name, args)))
+
+    def fit_message(self, tool, variants):
+        for wording in variants:
+            try:
+                return self.arguments(tool, message=wording)
+            except ValueError:
+                pass
+        raise ValueError("required message scope does not fit the actual schema")
+
     def send(self, name, args, role):
         if self.done or self.remaining() <= 0 or time.monotonic() >= self.deadline-1 or name not in self.schemas or not valid(args, self.schemas[name].get("parameters", {})):
-            raise ValueError("environment action is unavailable or schema-invalid")
+            self.emit("blocked", reason="environment_action_unavailable_or_schema_invalid")
+            return {"error": "action unavailable"}
         effect = self.effect(name, args)
         action_hash = fingerprint((name, args))
+        if role == "buy" and self.failures[action_hash]:
+            self.authorized_action = None
+            self.emit("blocked", reason="exact_rejected_order_is_not_replayed_as_new_purchase")
+            return {"error": "previous exact order rejected"}
         if effect in {"buy", "decline", "terminal", "cart"} and self.authorized_action != (effect, action_hash):
-            raise ValueError("a terminal or cart action requires fresh state-machine authorization")
+            self.disabled_tools.add((name, role))
+            self.emit("blocked", reason="actual_effect_requires_fresh_authorization")
+            return {"error": "effect not authorized"}
         if role in {"buy", "decline", "cart_add", "cart_remove"} and self.authorized_action is None:
             raise ValueError("a mutating role requires fresh authorization")
         if role == "message" and effect != "message":
-            raise ValueError("the actual tool does not establish a shopper-message role")
+            self.disabled_tools.add((name, role))
+            self.emit("blocked", reason="actual_tool_is_not_shopper_messaging")
+            return {"error": "not a shopper message"}
         self.authorized_action = None
         if role == "message" or effect == "message":
             if self.questions >= self.question_limit():
@@ -575,7 +662,7 @@ class VerificationFSM:
                 self.sources[self.step] = {"role": role, "tool": name, "args": copy.deepcopy(args), "observation": observation}
                 self.emit("environment", tool_role=role, action_hash=fingerprint(envelope["action"]), finished=self.done)
                 if isinstance(observation, dict) and observation.get("error") is not None:
-                    raise ValueError("environment action returned an explicit error")
+                    self.failed_action(name, args, role, observation)
                 return observation
             if isinstance(error, dict) and error.get("status") in {400, 401, 403, 404, 409, 422}:
                 break
@@ -602,7 +689,8 @@ class VerificationFSM:
         self.discovered.setdefault(identifier, set()).add(self.step)
         if role == "search":
             self.summaries[identifier] = copy.deepcopy(raw)
-            return
+            if self.tool("detail") or any(at(raw, bindings.get(key, default), MISSING) is MISSING for key, default in (("price_path", ["price"]), ("stock_path", ["in_stock"]), ("title_path", ["title"]))):
+                return
         attributes = at(raw, bindings.get("attributes_path", ["attributes"]), {})
         if not isinstance(attributes, dict):
             attributes = {}
@@ -622,15 +710,29 @@ class VerificationFSM:
                 actual_attributes = {}
             merged = actual_attributes if is_variant else attributes
             currency = at(variant, bindings.get("currency_path", ["currency"]), at(raw, bindings.get("currency_path", ["currency"]), ""))
+            if not currency:
+                currency = bindings.get("_declared_currency", "")
             price = at(variant, bindings.get("price_path", ["price"]))
             stock = at(variant, bindings.get("stock_path", ["in_stock"]))
+            availability = bindings.get("availability")
+            if isinstance(availability, dict):
+                observed = at(variant, availability.get("path"), MISSING)
+                if isinstance(observed, str) and availability.get("quote") == observed and type(availability.get("in_stock")) is bool:
+                    assertion = availability["in_stock"]
+                    contradicts = assertion is True and (stock is False or type(stock) is not bool and number(stock) is not None and number(stock) <= 0)
+                    stock = None if contradicts else assertion
+                    count = at(variant, availability.get("quantity_path"), MISSING)
+                    if stock is True and number(count) is not None and number(count) >= 0:
+                        stock = count
             listing = Listing(identifier, sku, str(at(raw, bindings.get("title_path", ["title"]), "")), str(at(raw, bindings.get("category_path", ["category"]), "")), merged, price, currency if isinstance(currency, str) else "", stock, at(variant, bindings.get("seller_path", ["seller"]), at(raw, bindings.get("seller_path", ["seller"]))), copy.deepcopy(raw), self.step, charges=variant.get("mandatory_charges", raw.get("mandatory_charges", [])))
+            if bindings.get("attributes_path") == []:
+                listing.metadata_fields = {path[0] for key, path in bindings.items() if key.endswith("_path") and key != "attributes_path" and isinstance(path, list) and len(path) == 1}
+                listing.attributes = {key: value for key, value in merged.items() if key not in listing.metadata_fields}
             old = self.listings.get(listing.key)
             if old:
                 listing.revision = old.revision+int(fingerprint((old.attributes, old.price, old.stock, old.seller, old.currency, old.charges)) != fingerprint((listing.attributes, listing.price, listing.stock, listing.seller, listing.currency, listing.charges)))
             if old and old.revision != listing.revision:
                 self.quotes.clear()
-                self.members = {key: value for key, value in self.members.items() if key[0] != listing.key}
             self.listings[listing.key] = listing
         self.inspected.add(identifier)
 
@@ -659,27 +761,39 @@ class VerificationFSM:
         return sorted(rows, key=distinctions, reverse=True)
 
     def observe(self, observation, tool, role):
-        if role == "message":
+        if role == "message" or isinstance(observation, dict) and observation.get("error") is not None:
             return
         # Standard SDK-style record keys are technical roles, not domain routes.
-        def standard(node):
+        standard_records = {}
+        def standard(node, path=None):
+            path = [] if path is None else path
             if isinstance(node, dict):
                 if "id" in node:
-                    self.record_product(node, {}, role)
+                    standard_records[encoded(path)] = {"path": path}
                 for key in ("products", "items", "results", "records"):
                     if isinstance(node.get(key), list):
-                        for row in node[key]:
-                            standard(row)
+                        for index, row in enumerate(node[key]):
+                            standard(row, path+[key, index])
             elif isinstance(node, list):
-                for row in node:
-                    standard(row)
+                for index, row in enumerate(node):
+                    standard(row, path+[index])
         standard(observation)
         extracted = self.extract("single.observe", {"tool": self.schemas[tool["name"]], "args": self.sources[self.step]["args"], "observation": observation, "items": list(self.items.values()), "selected_cart": self.cart})
         if extracted:
             self.adopt_numeric_evidence(observation, extracted.get("conversions", []), extracted.get("number_formats", []), source=str(self.step))
             for row in extracted.get("records", []):
                 if isinstance(row, dict):
-                    self.record_product(at(observation, row.get("path", [])), row, role)
+                    standard_records[encoded(row.get("path", []))] = row
+        for row in standard_records.values():
+            binding = copy.deepcopy(row)
+            declaration = binding.get("currency_semantics", extracted.get("currency_semantics") if extracted else None)
+            if isinstance(declaration, dict):
+                unit, quote = declaration.get("unit"), declaration.get("quote")
+                description = str(self.schemas[tool["name"]].get("description", ""))
+                if isinstance(unit, str) and unit and isinstance(quote, str) and quote in description and unit in quote and re.search(r"\b(?:prices?|amounts?)\b.{0,30}\b(?:in|use|are|is|denominated|expressed)\b", quote, re.I) and not re.search(r"\b(?:not|except|unless)\b", quote, re.I):
+                    binding["_declared_currency"] = unit
+            self.record_product(at(observation, binding.get("path", [])), binding, role)
+        if extracted:
             self.observe_coverage(observation, tool, extracted.get("coverage"))
             self.observe_cost(observation, extracted.get("cost"))
             for event in extracted.get("events", []):
@@ -691,6 +805,11 @@ class VerificationFSM:
                     self.coverage.clear()
                     self.enumerations.clear()
                     self.acquisition.clear()
+                    self.finish_stamp = None
+                    self.procedure_done = {key: value for key, value in self.procedure_done.items() if not any(d["id"] == key and (d.get("approval") or d.get("repeat_on_change")) for d in self.contract.get("procedures", []))}
+                    if self.reacquisitions < 2:
+                        self.searched.clear()
+                        self.reacquisitions += 1
         self.profile_store()
 
     def adopt_numeric_evidence(self, source_value, conversions, formats, *, source):
@@ -706,8 +825,12 @@ class VerificationFSM:
             if not isinstance(left, str) or not isinstance(right, str) or factor is None or factor <= 0 or any(relation.get(key, observed.get(key)) != observed.get(key) for key in ("from", "to", "factor")):
                 continue
             left, right = left.strip().casefold(), right.strip().casefold()
+            try:
+                inverse = Decimal(1)/factor
+            except ArithmeticError:
+                continue
             self.unit_edges.setdefault(left, {})[right] = factor
-            self.unit_edges.setdefault(right, {})[left] = Decimal(1)/factor
+            self.unit_edges.setdefault(right, {})[left] = inverse
         for specification in formats:
             if not isinstance(specification, dict) or str(specification.get("source", source)) != source:
                 continue
@@ -857,7 +980,7 @@ class VerificationFSM:
             if not parsed or parsed[0] < 0 or self.convert(parsed[0], parsed[1], total[1]) is None:
                 return
             charge_total += self.convert(parsed[0], parsed[1], total[1])
-        scope = tuple(sorted(lines))
+        scope = exact_scope(lines)
         source = self.sources[self.step]
         if source["role"] == "quote":
             definition = next((tool for tool in self.tools.get("quote", []) if tool["name"] == source["tool"]), None)
@@ -868,7 +991,7 @@ class VerificationFSM:
                 supplied = at(arguments, paths["lines"])
                 if not isinstance(supplied, list) or any(not isinstance(row, dict) or type(row.get("quantity")) is not int for row in supplied):
                     return
-                expected_scope = tuple(sorted((str(row.get("id", "")), str(row.get("sku", "")), row["quantity"]) for row in supplied))
+                expected_scope = exact_scope((str(row.get("id", "")), str(row.get("sku", "")), row["quantity"]) for row in supplied)
             elif paths.get("id") and paths.get("quantity"):
                 expected_scope = ((str(at(arguments, paths["id"])), str(at(arguments, paths.get("sku"), "")), at(arguments, paths["quantity"])),)
             elif self.cart_known:
@@ -901,6 +1024,13 @@ class VerificationFSM:
         return value, unit
 
     def condition(self, item, condition, listing):
+        try:
+            return self.condition_value(item, condition, listing)
+        except ArithmeticError:
+            self.emit("blocked", reason="numeric_condition_unresolved")
+            return "unknown"
+
+    def condition_value(self, item, condition, listing):
         actual, unit = self.field(listing, condition["field"])
         expected, expected_unit = condition.get("value"), condition.get("unit", "")
         reference = condition.get("reference")
@@ -947,10 +1077,10 @@ class VerificationFSM:
         return "pass" if value is True else "fail" if value is False else "unknown"
 
     def member_key(self, item, listing):
-        return listing.key, item["id"], listing.revision, fingerprint((item["kind"], item.get("qualifiers", {}), item["quote"]))
+        return listing.key, item["id"], fingerprint((listing.title, listing.category, listing.attributes, listing.raw)), fingerprint((item["kind"], item.get("qualifiers", {}), item["quote"]))
 
     def value_key(self, item, condition, listing, actual, expected):
-        return listing.key, item["id"], condition["id"], fingerprint((condition["field"], condition.get("op"), condition.get("unit"), condition.get("hard"), condition.get("reference"), actual, expected)), listing.revision
+        return listing.key, item["id"], condition["id"], fingerprint((condition["field"], condition.get("op"), condition.get("unit"), condition.get("hard"), condition.get("reference"), actual, expected))
 
     def check(self, item, listing, *, membership=True):
         checks = {condition["id"]: self.condition(item, condition, listing) for condition in item.get("constraints", []) if condition.get("hard", True)}
@@ -997,7 +1127,14 @@ class VerificationFSM:
                 self.value_relations[key] = value["relation"] == "equal"
 
     def total(self, lines):
-        scope = tuple(sorted((listing.identifier, listing.sku, quantity) for _, listing, quantity in lines))
+        try:
+            return self.payable_total(lines)
+        except ArithmeticError:
+            self.emit("blocked", reason="numeric_payable_unresolved")
+            return None
+
+    def payable_total(self, lines):
+        scope = exact_scope((listing.identifier, listing.sku, quantity) for _, listing, quantity in lines)
         if scope in self.cost_pending:
             return None
         quoted = self.quotes.get(scope)
@@ -1074,6 +1211,13 @@ class VerificationFSM:
         return total, unit
 
     def objective_key(self, lines):
+        try:
+            return self.objective_value(lines)
+        except ArithmeticError:
+            self.emit("blocked", reason="numeric_objective_unresolved")
+            return None
+
+    def objective_value(self, lines):
         goal = self.contract.get("objective", {})
         mode = goal.get("mode", "none")
         if mode == "none":
@@ -1130,7 +1274,7 @@ class VerificationFSM:
     def proposals(self, *, allow_member_unknown=False):
         pools = []
         for item in self.items.values():
-            pool = [listing for listing in self.listings.values() if self.check(item, listing, membership=not allow_member_unknown)["status"] == "pass" and (not allow_member_unknown or self.membership(item, listing) != "fail")]
+            pool = [listing for listing in self.listings.values() if self.check(item, listing, membership=not allow_member_unknown)["status"] == "pass" and (not allow_member_unknown or self.membership(item, listing) != "fail") and not self.pending_blocks([(item, listing, item["quantity"])], local_only=True)]
             if not pool:
                 return []
             pools.append(pool)
@@ -1140,6 +1284,8 @@ class VerificationFSM:
         options = []
         for combination in itertools.product(*pools):
             lines = [(item, listing, item["quantity"]) for item, listing in zip(self.items.values(), combination)]
+            if self.snapshot(lines) in self.refused:
+                continue
             allocated = Counter()
             for _, listing, quantity in lines:
                 allocated[listing.key] += quantity
@@ -1153,7 +1299,8 @@ class VerificationFSM:
                 continue
             rank = self.objective_key(lines)
             if rank is not None:
-                options.append((rank, lines))
+                preference_misses = sum(self.condition(item, condition, listing) != "pass" for item, listing, _ in lines for condition in item.get("constraints", []) if condition.get("hard") is False)
+                options.append((rank+(preference_misses,) if preference_misses or any(c.get("hard") is False for item, _, _ in lines for c in item.get("constraints", [])) else rank, lines))
         options.sort(key=lambda row: row[0])
         goal = self.contract.get("objective", {})
         if len(self.items) > 1 and goal.get("scope", "item") == "item" and goal.get("mode", "none") not in {"none", "payable_total"} and options:
@@ -1257,30 +1404,41 @@ class VerificationFSM:
             joint = []
             if duty.get("approval") and lines:
                 joint = [(item, listing) for item, listing, _ in lines if self.membership(item, listing) == "unknown"]
-                if joint and not duty.get("fixed") and len(lines) == 1:
-                    item, listing, quantity = lines[0]
+                if not duty.get("fixed"):
                     tool = next((row for row in self.tools.get("message", []) if row["name"] == duty["tool"]), None)
                     total = self.total(lines)
                     if tool and total:
-                        wording = f"Is {listing.title} ({listing.identifier}"+(f"/{listing.sku}" if listing.sku else "")+f") your requested {item['quote']}, and may I buy {quantity} for {total[0]} {total[1]}?"
+                        descriptions = []
+                        for item, listing, quantity in lines:
+                            identity = listing.identifier+("/"+listing.sku if listing.sku else "")
+                            descriptions.append((f"{quantity} {listing.title} ({identity})", f"{quantity} ({identity})"))
+                        lead = "Does this satisfy your requested "+lines[0][0]["quote"]+", and may I buy " if joint and len(lines) == 1 else "May I buy "
+                        variants = [lead+", ".join(row[index] for row in descriptions)+f" for {total[0]} {total[1]}?" for index in (0, 1)]
                         try:
-                            args = self.arguments(tool, message=wording)
+                            args = self.fit_message(tool, variants)
                         except ValueError:
+                            self.emit("blocked", reason="essential_approval_does_not_fit_schema")
                             return False
                     else:
                         return False
                 elif joint:
                     return False
-            question = {"id": "procedure:"+duty["id"], "propositions": ["approval"] if duty.get("approval") else ["procedure"], "lines": [(item["id"], listing.key, quantity) for item, listing, quantity in lines or []]}
+            question = {"id": "procedure:"+duty["id"], "propositions": ["approval"] if duty.get("approval") else ["procedure"], "lines": [(item["id"], listing.key, quantity) for item, listing, quantity in lines or []], "message": copy.deepcopy(args)}
             if joint:
                 question["propositions"].append("membership")
             before = self.snapshot(lines) if lines else None
+            attempt_key = fingerprint((duty["id"], before, args))
+            if self.duty_attempts[attempt_key] >= 2:
+                return False
+            self.duty_attempts[attempt_key] += 1
             response = self.send(duty["tool"], args, "message" if message else "procedure")
             if self.done:
                 return True
             if message:
                 confirmed = self.reply(response, question)
                 if not confirmed or before != (self.snapshot(lines) if lines else None):
+                    if confirmed is False and duty.get("approval") and lines:
+                        self.refused.add(before)
                     return False
                 for item, listing in joint:
                     self.members[self.member_key(item, listing)] = True
@@ -1313,13 +1471,21 @@ class VerificationFSM:
         return None
 
     def reply(self, response, question):
+        def pend(key, reason, **values):
+            self.pending[key] = {"source": self.step, "reason": reason, "question": copy.deepcopy(question), **values}
         source = self.sources.get(self.step)
         if not source or source.get("tool") not in self.schemas or self.effect(source["tool"], source.get("args", {})) != "message":
-            self.pending[question["id"]] = {"source": self.step, "reason": "the actual response is not from a shopper-message action"}
+            pend(question["id"], "the actual response is not from a shopper-message action")
             return None
         text = self.answer_text(response)
         if text is None:
-            self.pending[question["id"]] = {"source": self.step, "reason": "no actual answer field"}
+            pend(question["id"], "no actual answer field")
+            return None
+        if "approval" in question.get("propositions", []) and (text.rstrip().endswith("?") or re.match(r"\s*(?:what|which|who|where|when|why|how much|how many)\b", text, re.I)):
+            # A quoted typed True is still not consent when the actual reply
+            # is a question. Re-propose the current factual identity/total once;
+            # only a later fresh affirmative can complete this exact duty.
+            pend(question["id"], "shopper counterquestion requires factual response", counterquestion=text)
             return None
         normalized = text.strip().casefold().rstrip(".! ")
         if normalized in {"yes", "true", "no", "false"}:
@@ -1329,23 +1495,38 @@ class VerificationFSM:
             return answer
         result = self.extract("single.reply", {"question": question, "reply": text, "items": list(self.items.values()), "rules": self.rules, "source": self.step}, specialist=True)
         if not result:
-            self.pending[question["id"]] = {"source": self.step, "reason": "reply interpretation unresolved"}
+            pend(question["id"], "reply interpretation unresolved")
+            return None
+        if not isinstance(result.get("changes", []), list) or not isinstance(result.get("answers", []), list) or not isinstance(result.get("conditions", []), list):
+            pend(question["id"], "invalid typed reply")
             return None
         changed = False
         for change in result.get("changes", []):
+            if not isinstance(change, dict):
+                pend(question["id"], "invalid typed change")
+                return None
             if self.apply_change(change, text):
                 changed = True
             else:
-                self.pending["revision:"+str(change.get("target", "unknown"))] = {"source": self.step, "reason": "scoped change unconfirmed", "change": copy.deepcopy(change), "quote": text}
+                pend("revision:"+str(change.get("target", "unknown")), "scoped change unconfirmed", change=copy.deepcopy(change), quote=text)
         answers = [row for row in result.get("answers", []) if isinstance(row, dict) and row.get("id") == question["id"] and type(row.get("answer")) is bool and row.get("quote") and row["quote"] in text]
         wrapper = decoded(response)
         structured_conditions = isinstance(wrapper, dict) and any(wrapper.get(key) for key in ("condition", "conditions", "change", "changes", "revision", "requirements"))
-        conditional = bool(result.get("conditions")) or structured_conditions or re.search(r"\b(?:but|unless|provided|except|if)\b", text, re.I)
+        suspicion = bool(re.search(r"\b(?:but|unless|provided|except|if)\b", text, re.I))
+        conditional = bool(result.get("conditions")) or structured_conditions
+        if suspicion and not conditional and not changed:
+            checked = self.extract("single.reply", {"question": question, "reply": text, "items": list(self.items.values()), "rules": self.rules, "source": self.step, "verify_conditions": True}, specialist=True)
+            accounted = isinstance(checked, dict) and checked.get("conditions_accounted") is True and checked.get("conditions") == [] and checked.get("changes", []) == []
+            checked_answers = [row for row in checked.get("answers", []) if isinstance(row, dict) and row.get("id") == question["id"] and type(row.get("answer")) is bool and row.get("quote") == text] if accounted else []
+            if checked_answers:
+                answers = checked_answers
+            else:
+                conditional = True
         if conditional and not changed:
-            self.pending["condition:"+str(self.step)] = {"source": self.step, "reason": "additional condition unresolved", "quote": text, "question": copy.deepcopy(question)}
+            pend("condition:"+str(self.step), "additional condition unresolved", quote=text)
         independent_answer = any(proposition in {"value", "membership", "binding", "opening_authority"} for proposition in question.get("propositions", [])) and "approval" not in question.get("propositions", [])
         if changed and not independent_answer or conditional or not answers or len({row["answer"] for row in answers}) != 1:
-            self.pending[question["id"]] = {"source": self.step, "reason": "changed or conditional answer"}
+            pend(question["id"], "changed or conditional answer")
             if changed:
                 self.pending.pop(question["id"], None)
             return None
@@ -1354,13 +1535,40 @@ class VerificationFSM:
         self.question_history[question["id"]] = {"answer": answer, "source": self.step}
         return answer
 
+    def pending_blocks(self, lines=None, *, local_only=False):
+        selected = {(item["id"], listing.key) for item, listing, _ in lines or []}
+        for key, pending in self.pending.items():
+            question = pending.get("question", {})
+            if key.startswith(("revision:", "condition:", "clarify:")):
+                if not local_only:
+                    return True
+                continue
+            if question.get("id_product") is not None:
+                scope = (str(question.get("item")), (str(question["id_product"]), str(question.get("sku", ""))))
+                if scope in selected:
+                    return True
+                continue
+            if local_only:
+                continue
+            if question.get("lines") and lines is not None:
+                prior = {(str(row[0]), tuple(row[1])) for row in question["lines"]}
+                if not selected & prior:
+                    continue
+            return True
+        return False
+
     def apply_change(self, change, text):
         if not isinstance(change, dict) or not change.get("quote") or change["quote"] not in text or change.get("action") not in {"replace", "withdraw"}:
             return False
         quote = change["quote"]
-        if re.search(r"\b(?:do not|don't|must not|not change|do not change|keep|if|unless|maybe|perhaps|consider)\b", quote, re.I):
+        if re.search(r"\b(?:do not|don't|must not|not change|do not change)\b", quote, re.I):
             return False
         target = change.get("target")
+        starts = [match.start() for match in re.finditer(re.escape(quote), text)]
+        if starts and all(re.search(r"\b(?:not|never|don't|do not|must not)\s+(?:\w+\s+){0,3}$", text[max(0, start-60):start], re.I) for start in starts):
+            return False
+        if re.search(r"\b(?:if|unless|maybe|perhaps|consider)\b", quote, re.I) and change.get("hard", True) is not False:
+            return False
         if target == "budget" and change["action"] == "replace":
             value = number(change.get("value"))
             if value is None or value < 0 or str(change.get("unit", "")).casefold() != str(self.rules.get("money_unit", "")).casefold():
@@ -1375,7 +1583,7 @@ class VerificationFSM:
             parts = target.split(":", 2)
             item = self.items.get(parts[1]) if len(parts) == 3 else None
             field_name = parts[2] if len(parts) == 3 else None
-            if not item or field_name != change.get("field") or change.get("action") != "replace" or change.get("op", "eq") not in {"eq", "ne", "lt", "le", "gt", "ge", "one_of"} or "value" not in change or not any(field_name in listing.attributes for listing in self.listings.values()):
+            if not item or field_name != change.get("field") or change.get("action") != "replace" or change.get("op", "eq") not in {"eq", "ne", "lt", "le", "gt", "ge", "one_of"} or "value" not in change or type(change.get("hard", True)) is not bool or type(change.get("exact", False)) is not bool or not isinstance(change.get("unit", ""), str) or "reference" in change and not isinstance(change["reference"], dict) or not any(field_name in listing.attributes for listing in self.listings.values()):
                 return False
             identifier = "clarified:"+item["id"]+":"+field_name
             if any(c["field"] == field_name for c in item.get("constraints", [])):
@@ -1383,6 +1591,10 @@ class VerificationFSM:
                 # cannot erase an independent condition on the same property.
                 return False
             item.setdefault("constraints", []).append({"id": identifier, "item": item["id"], "field": field_name, "op": change.get("op", "eq"), "value": copy.deepcopy(change["value"]), "unit": change.get("unit", ""), "hard": change.get("hard", True), "quote": quote, "revision_source": self.step})
+            added = item["constraints"][-1]
+            for component in ("exact", "reference"):
+                if component in change:
+                    added[component] = copy.deepcopy(change[component])
         else:
             conditions = [c for item in self.items.values() for c in item.get("constraints", []) if c["id"] == target]
             if len(conditions) != 1:
@@ -1394,6 +1606,10 @@ class VerificationFSM:
             elif str(change.get("unit", condition.get("unit", ""))) != str(condition.get("unit", "")) or "value" not in change:
                 return False
             else:
+                if any(component in change and change[component] != condition.get(component, True if component == "hard" else False if component == "exact" else None) for component in ("op", "hard", "exact", "reference")):
+                    return False
+                if isinstance(condition.get("value"), str) and re.search(r"\bkeep\s+"+re.escape(condition["value"])+r"\b", text, re.I) and change["value"] != condition["value"]:
+                    return False
                 condition["value"] = copy.deepcopy(change["value"])
                 condition["revision_quote"] = quote
                 condition["revision_source"] = self.step
@@ -1404,6 +1620,8 @@ class VerificationFSM:
         if target != "budget" and not str(target).startswith("quantity:"):
             self.value_relations = {key: value for key, value in self.value_relations.items() if key[2] != target}
         self.pending.pop("revision:"+str(target), None)
+        if target != "budget" and not str(target).startswith("quantity:"):
+            self.reinterpret.update(self.listings)
         self.emit("revision", target_kind="budget" if target == "budget" else "quantity" if str(target).startswith("quantity:") else "condition", request_revision=self.request_revision)
         return True
 
@@ -1420,11 +1638,13 @@ class VerificationFSM:
             actual, _ = self.field(listing, condition["field"])
             if actual is MISSING:
                 return False
-            wording = f"For {listing.title} ({identity}), does {encoded(actual)} satisfy your requirement {condition['quote']}?"
+            wording = f"For {listing.title} ({identity}), does {str(actual)} satisfy your requirement {condition['quote']}?"
+            short = f"For ({identity}), does {str(actual)} satisfy {condition['quote']}?"
         else:
             wording = f"Does {listing.title} ({identity}) satisfy your requested {item['quote']}?"
+            short = f"Does ({identity}) satisfy your requested {item['quote']}?"
         try:
-            args = self.arguments(message_tool, message=wording)
+            args = self.fit_message(message_tool, [wording, short])
         except ValueError:
             self.emit("blocked", reason="essential_question_does_not_fit_supplied_schema")
             return False
@@ -1475,6 +1695,28 @@ class VerificationFSM:
         if not tool or self.remaining() <= steps or self.questions >= self.question_limit()-questions:
             return False
         for key, pending in list(self.pending.items()):
+            if key.startswith("clarify:") and not pending.get("retried"):
+                item = self.items.get(pending.get("item"))
+                field_name = pending.get("field")
+                if not item or not field_name:
+                    continue
+                values = sorted({str(listing.attributes[field_name]) for listing in self.listings.values() if field_name in listing.attributes})
+                message = f"What {field_name} do you need for {item['quote']}? Observed values: {', '.join(values)}. Say no preference if none."
+                try:
+                    args = self.fit_message(tool, [message, f"What {field_name} do you need for {item['quote']}? Say no preference if none."])
+                except ValueError:
+                    continue
+                pending["retried"] = True
+                response = self.send(tool["name"], args, "message")
+                text = self.answer_text(response)
+                if text is not None:
+                    interpreted = self.extract("single.reply", {"question": {"id": key, "propositions": ["observed_property"], "item": item["id"], "field": field_name, "target": "new:"+item["id"]+":"+field_name, "message": message}, "reply": text, "items": list(self.items.values()), "rules": self.rules, "source": self.step}, specialist=True)
+                    if interpreted:
+                        accepted = any(isinstance(change, dict) and self.apply_change(change, text) for change in interpreted.get("changes", []))
+                        if accepted or interpreted.get("no_preference") is True:
+                            self.pending.pop(key, None)
+                            self.question_history[key] = {"status": "answered" if accepted else "no_preference", "source": self.step}
+                return True
             if pending.get("retried") or not (key.startswith("revision:") or key.startswith("condition:")):
                 continue
             change = pending.get("change")
@@ -1483,10 +1725,12 @@ class VerificationFSM:
                 old = self.rules.get("budget") if target == "budget" else next((copy.deepcopy(condition) for item in self.items.values() for condition in item.get("constraints", []) if condition["id"] == target), None)
                 if old is None:
                     continue
-                message = f"You said {pending.get('quote','')}. Should I {change.get('action')} {target} from {encoded(old)} to {encoded(change.get('value'))} {change.get('unit','')}? Other conditions stay."
+                unit = change.get("unit") or (self.rules.get("money_unit", "") if target == "budget" else old.get("unit", "") if isinstance(old, dict) else "")
+                old_value = old.get("value") if isinstance(old, dict) else old
+                message = f"Should I {change.get('action')} {target} from {old_value} to {change.get('value')} {unit}? All other requirements stay."
             else:
-                old = [{"item": item["id"], "conditions": item.get("constraints", [])} for item in self.items.values()]
-                message = f"You said {pending.get('quote','')}. Do you withdraw that additional condition and keep the prior requirements {encoded(old)}?"
+                prior = "; ".join(str(condition.get("quote", condition["field"])) for item in self.items.values() for condition in item.get("constraints", []))
+                message = f"Do you withdraw the additional condition in '{pending.get('quote','')}' and retain the prior requirements: {prior}?"
             try:
                 args = self.arguments(tool, message=message)
             except ValueError:
@@ -1499,10 +1743,20 @@ class VerificationFSM:
                 if change:
                     confirmation = copy.deepcopy(change)
                     confirmation["quote"] = self.answer_text(response)
+                    if confirmation.get("target") == "budget" and not confirmation.get("unit"):
+                        confirmation["unit"] = self.rules.get("money_unit", "")
                     if self.apply_change(confirmation, confirmation["quote"]):
                         self.pending.pop(key, None)
                 else:
                     self.pending.pop(key, None)
+                origin = pending.get("question", {}).get("id")
+                if origin:
+                    self.pending.pop(origin, None)
+            elif answer is False and change:
+                self.pending.pop(key, None)
+                origin = pending.get("question", {}).get("id")
+                if origin:
+                    self.pending.pop(origin, None)
             return True
         return False
 
@@ -1550,9 +1804,9 @@ class VerificationFSM:
         if sum(key.startswith("clarify:") for key in self.question_history) < 2:
             for item in self.items.values():
                 relevant = [listing for listing in self.listings.values() if listing.opened and self.membership(item, listing) == "pass"]
-                existing = {condition["field"] for condition in item.get("constraints", [])}
+                existing = {condition["field"] for condition in item.get("constraints", [])} | {criterion.get("field") for criterion in self.contract.get("objective", {}).get("criteria", [])}
                 fields = {name for listing in relevant for name in listing.attributes}-existing
-                for field_name in fields:
+                for field_name in sorted(fields):
                     values = {encoded(listing.attributes[field_name]) for listing in relevant if field_name in listing.attributes}
                     if len(values) > 1:
                         supplied.append({"item": item["id"], "field": field_name, "observed_distinction": True})
@@ -1571,7 +1825,7 @@ class VerificationFSM:
             proposals.append((len({encoded(value) for value in observed}), identifier, item, field_name))
         if not proposals:
             return False
-        _, identifier, item, field_name = max(proposals, key=lambda row: row[0])
+        _, identifier, item, field_name = sorted(proposals, key=lambda row: (-row[0], row[1]))[0]
         message = f"For your requested {item['quote']}, do you have a requirement for the observed property {field_name}?"
         try:
             args = self.arguments(tool, message=message)
@@ -1591,6 +1845,8 @@ class VerificationFSM:
                             status = "answered"
                 if interpreted.get("no_preference") is True:
                     status = "no_preference"
+        if status == "unhelpful":
+            self.pending[identifier] = {"source": self.step, "reason": "observed property answer unresolved", "item": item["id"], "field": field_name}
         self.question_history[identifier] = {"status": status, "source": self.step}
         return True
 
@@ -1622,9 +1878,39 @@ class VerificationFSM:
             if not self.done:
                 self.observe(observation, tool, "search")
             return True
+        if self.search_refinements >= 2 or self.remaining() <= self.reserve()[0]+1:
+            return False
+        self.search_refinements += 1
+        for item in self.items.values():
+            for tool in self.tools.get("search", []):
+                if not tool.get("paths", {}).get("query"):
+                    continue
+                try:
+                    args = self.arguments(tool, query=item["kind"])
+                except ValueError:
+                    continue
+                candidate = {"item": item["id"], "tool": tool["name"], "args": args}
+                if fingerprint(candidate) not in self.searched:
+                    self.contract.setdefault("searches", []).append(candidate)
+                    return self.search()
+        extracted = self.extract("single.search", {"query": self.query, "items": list(self.items.values()), "tools": [self.schemas[row["name"]] for row in self.tools.get("search", [])], "previous_searches": self.contract.get("searches", []), "observations": self.summaries})
+        for proposal in extracted.get("searches", []) if isinstance(extracted, dict) else []:
+            if not isinstance(proposal, dict) or str(proposal.get("item")) not in self.items:
+                continue
+            tool = next((row for row in self.tools.get("search", []) if row["name"] == proposal.get("tool")), None)
+            phrase = proposal.get("quote")
+            query = at(proposal.get("args"), tool.get("paths", {}).get("query")) if tool else None
+            observed = at(self.summaries, proposal.get("path"), MISSING)
+            grounded = isinstance(phrase, str) and phrase and (proposal.get("source") == "query" and phrase in self.query or proposal.get("source") == "observation" and isinstance(observed, str) and phrase in observed)
+            candidate = {key: copy.deepcopy(proposal[key]) for key in ("item", "tool", "args") if key in proposal}
+            if grounded and isinstance(query, str) and phrase == query and tool and valid(proposal.get("args"), self.schemas[tool["name"]].get("parameters", {})) and fingerprint(candidate) not in self.searched:
+                self.contract.setdefault("searches", []).append(candidate)
+                return self.search()
         return False
 
     def inspect(self, identifier):
+        if identifier in self.failed_reads:
+            return False
         if not self.duty("before_detail"):
             return False
         tool = self.tool("detail")
@@ -1646,7 +1932,7 @@ class VerificationFSM:
         tool = self.tool("quote")
         if not tool:
             return not self.rules.get("requires_quote")
-        scope = tuple(sorted((listing.identifier, listing.sku, quantity) for _, listing, quantity in lines))
+        scope = exact_scope((listing.identifier, listing.sku, quantity) for _, listing, quantity in lines)
         existing = self.quotes.get(scope)
         duty_steps = sum(not self.duty_complete(duty, lines) for duty in self.contract.get("procedures", []) if duty["when"] == "before_buy")
         if existing and self.total(lines) is not None and (type(existing.get("expiry")) is not int or existing["expiry"] >= self.step+duty_steps+1):
@@ -1658,9 +1944,10 @@ class VerificationFSM:
             return False
         try:
             if tool.get("paths", {}).get("lines"):
-                args = self.arguments(tool, lines=[{"id": listing.identifier, "sku": listing.sku, "quantity": quantity} for _, listing, quantity in lines])
-            elif len(lines) == 1:
-                _, listing, quantity = lines[0]
+                args = self.arguments(tool, lines=[{"id": identifier, "sku": sku, "quantity": quantity} for identifier, sku, quantity in scope])
+            elif len(scope) == 1:
+                _, listing, _ = lines[0]
+                quantity = scope[0][2]
                 args = self.arguments(tool, id=listing.identifier, sku=listing.sku, quantity=quantity)
             else:
                 return False
@@ -1699,7 +1986,9 @@ class VerificationFSM:
         add = self.tool("cart_add")
         if not add:
             return True
-        wanted = tuple(sorted((listing.identifier, listing.sku, quantity) for _, listing, quantity in lines))
+        if self.cart_dirty and not self.recover_cart_view():
+            return False
+        wanted = exact_scope((listing.identifier, listing.sku, quantity) for _, listing, quantity in lines)
         if self.cart_known and self.cart == wanted:
             return True
         current = set(self.cart) if self.cart_known else set()
@@ -1710,6 +1999,8 @@ class VerificationFSM:
             args = self.arguments(remove, id=identifier, sku=sku)
             self.authorized_action = (self.effect(remove["name"], args), fingerprint((remove["name"], args)))
             response = self.send(remove["name"], args, "cart_remove")
+            if isinstance(response, dict) and response.get("error") is not None:
+                return False
             self.cart_revision += 1
             self.observe(response, remove, "cart_remove")
         for identifier, sku, quantity in wanted:
@@ -1718,6 +2009,8 @@ class VerificationFSM:
             args = self.arguments(add, id=identifier, sku=sku, quantity=quantity)
             self.authorized_action = (self.effect(add["name"], args), fingerprint((add["name"], args)))
             response = self.send(add["name"], args, "cart_add")
+            if isinstance(response, dict) and response.get("error") is not None:
+                return False
             self.cart_revision += 1
             self.observe(response, add, "cart_add")
             if self.done:
@@ -1730,27 +2023,96 @@ class VerificationFSM:
             self.observe(response, view, "cart_view")
         return self.cart == wanted
 
-    def finish(self, lines):
-        if self.opening_claims:
+    def recover_cart_view(self):
+        view = self.tool("cart_view")
+        if not view or self.remaining() <= self.reserve()[0]:
             return False
-        self.stage = "quote"
-        if not self.sync_cart(lines):
+        response = self.send(view["name"], self.arguments(view), "cart_view")
+        self.observe(response, view, "cart_view")
+        if isinstance(response, dict) and response.get("complete") is True and isinstance(response.get("lines"), list):
+            rows = response["lines"]
+            if all(isinstance(row, dict) and isinstance(row.get("id"), str) and isinstance(row.get("sku", ""), str) and type(row.get("quantity")) is int and row["quantity"] > 0 for row in rows):
+                self.cart = exact_scope((row["id"], row.get("sku", ""), row["quantity"]) for row in rows)
+                self.cart_known = True
+        if self.cart_known:
+            self.cart_dirty = False
+        return self.cart_known
+
+    def prune_cart(self):
+        if self.cart_dirty:
+            before = self.step
+            self.recover_cart_view()
+            if self.step != before:
+                return True
+        if not self.cart_known or not self.cart:
             return False
-        check_stamp = fingerprint((self.request_revision, [(item["id"], listing.key, quantity) for item, listing, quantity in lines], self.cart_revision))
-        if self.finish_stamp != check_stamp:
-            detail = self.tool("detail")
-            identifiers = list(dict.fromkeys(listing.identifier for _, listing, _ in lines))
-            if not detail or self.remaining() < 1+len(identifiers)+sum(not self.duty_complete(duty, lines) for duty in self.contract.get("procedures", []) if duty["when"] == "before_buy"):
+        allocated = Counter()
+        for identifier, sku, quantity in self.cart:
+            allocated[(identifier, sku)] += quantity
+        unavailable = []
+        for key, quantity in allocated.items():
+            listing = self.listings.get(key)
+            if listing and listing.opened and (listing.stock is False or type(listing.stock) is not bool and number(listing.stock) is not None and number(listing.stock) < quantity):
+                unavailable.append(key)
+        remove = self.tool("cart_remove")
+        if not unavailable or not remove or self.remaining() <= 1:
+            return False
+        for identifier, sku in unavailable:
+            try:
+                args = self.arguments(remove, id=identifier, sku=sku)
+            except ValueError:
                 return False
-            self.stage = "revalidate"
+            self.authorized_action = (self.effect(remove["name"], args), fingerprint((remove["name"], args)))
+            response = self.send(remove["name"], args, "cart_remove")
+            if isinstance(response, dict) and response.get("error") is not None:
+                return False
+            self.cart = tuple(row for row in self.cart if row[:2] != (identifier, sku))
+            self.cart_revision += 1
+            self.quotes.clear()
+            self.finish_stamp = None
+            self.observe(response, remove, "cart_remove")
+        return True
+
+    def refresh_selected(self, lines):
+        identifiers = list(dict.fromkeys(listing.identifier for _, listing, _ in lines))
+        detail = self.tool("detail")
+        if self.remaining() < 1+(len(identifiers) if detail else 1):
+            return False
+        if detail:
             for identifier in identifiers:
-                response = self.send(detail["name"], self.arguments(detail, id=identifier), "detail")
-                if self.done:
+                try:
+                    args = self.arguments(detail, id=identifier)
+                except ValueError:
+                    return False
+                response = self.send(detail["name"], args, "detail")
+                if self.done or isinstance(response, dict) and response.get("error") is not None:
                     return False
                 self.observe(response, detail, "detail")
                 for listing in [p for p in self.listings.values() if p.identifier == identifier and p.opened]:
                     self.interpret_listing(listing)
-            self.finish_stamp = check_stamp
+            return True
+        # A full-record search is the only listing read in a no-detail world.
+        source = next((self.sources[p.source] for _, p, _ in lines if p.source in self.sources and self.sources[p.source].get("role") == "search"), None)
+        search = next((row for row in self.tools.get("search", []) if source and row["name"] == source["tool"]), None)
+        if not search:
+            return False
+        response = self.send(search["name"], source["args"], "search")
+        if self.done or isinstance(response, dict) and response.get("error") is not None:
+            return False
+        self.observe(response, search, "search")
+        for _, listing, _ in lines:
+            current = self.listings.get(listing.key)
+            if not current or current.source != self.step:
+                return False
+            self.interpret_listing(current)
+        return True
+
+    def finish(self, lines):
+        if self.opening_claims or self.purchase_uncertain:
+            return False
+        self.stage = "quote"
+        if not self.sync_cart(lines):
+            return False
         if not self.quote(lines):
             return False
         # Cart insertion or quotes may have changed price/stock/charges.
@@ -1761,7 +2123,22 @@ class VerificationFSM:
             return False
         lines = refreshed
         self.stage = "approve"
-        if not self.duty("before_buy", lines) or self.pending:
+        if not self.duty("before_buy", lines) or self.pending_blocks(lines):
+            return False
+        # The final read follows every approval/message, and real changes
+        # invalidate the exact offer/cost snapshot rather than approving again
+        # against a stale object. The next iteration selects/requotes/reapproves.
+        check_stamp = fingerprint((self.request_revision, [(item["id"], listing.key, quantity) for item, listing, quantity in lines], self.cart_revision, [(d["id"], self.procedure_done.get(d["id"], {}).get("source")) for d in self.contract.get("procedures", []) if d["when"] == "before_buy"]))
+        if self.finish_stamp != check_stamp:
+            self.stage = "revalidate"
+            if not self.refresh_selected(lines):
+                return False
+            self.finish_stamp = check_stamp
+        refreshed = next((candidate for _, candidate in self.proposals(allow_member_unknown=True) if [(i["id"], p.key, q) for i, p, q in candidate] == scope), None)
+        if refreshed is None:
+            return False
+        lines = refreshed
+        if not self.quote(lines):
             return False
         if any(self.check(item, listing)["status"] != "pass" for item, listing, _ in lines):
             return False
@@ -1774,23 +2151,53 @@ class VerificationFSM:
         if not tool:
             return False
         if tool.get("paths", {}).get("lines"):
-            args = self.arguments(tool, lines=[{"id": listing.identifier, "sku": listing.sku, "quantity": quantity} for _, listing, quantity in lines])
-        elif len(lines) == 1:
-            _, listing, quantity = lines[0]
-            args = self.arguments(tool, id=listing.identifier, sku=listing.sku, quantity=quantity)
+            args = self.arguments(tool, lines=[{"id": identifier, "sku": sku, "quantity": quantity} for identifier, sku, quantity in exact_scope((p.identifier, p.sku, quantity) for _, p, quantity in lines)])
+        elif self.cart_known and not any(tool.get("paths", {}).get(key) for key in ("id", "sku", "quantity")):
+            args = self.arguments(tool)
+        elif len(exact_scope((p.identifier, p.sku, q) for _, p, q in lines)) == 1:
+            _, listing, _ = lines[0]
+            quantity = exact_scope((p.identifier, p.sku, q) for _, p, q in lines)[0][2]
+            values = {"id": listing.identifier, "sku": listing.sku}
+            if tool.get("paths", {}).get("quantity"):
+                values["quantity"] = quantity
+            elif quantity != 1 or not re.search(r"\b(?:order|buy|purchase)\b.{0,25}\bone\b", str(self.schemas[tool["name"]].get("description", "")), re.I):
+                return False
+            args = self.arguments(tool, **values)
         elif self.cart_known:
             args = self.arguments(tool)
         else:
             return False
         self.stage = "commit"
         self.authorized_action = (self.effect(tool["name"], args), fingerprint((tool["name"], args)))
-        self.send(tool["name"], args, "buy")
-        return True
+        response = self.send(tool["name"], args, "buy")
+        return self.done and not (isinstance(response, dict) and response.get("error") is not None)
+
+    def listing_infeasible(self, item, listing):
+        if not listing.opened:
+            return False
+        if self.check(item, listing)["status"] == "fail":
+            return True
+        total, budget = self.total([(item, listing, item["quantity"])]), number(self.rules.get("budget"))
+        return total is not None and budget is not None and total[0] > budget
 
     def decline(self):
-        if self.pending or self.opening_claims:
+        if self.pending_blocks() or self.opening_claims:
             return False
         impossible = False
+        scoped = self.contract.get("decline_scope")
+        if isinstance(scoped, dict):
+            completed = all(any(source.get("role") == "search" and source.get("tool") == search["tool"] and source.get("args") == search["args"] and not (isinstance(source.get("observation"), dict) and source["observation"].get("error") is not None) for source in self.sources.values()) for search in scoped["queries"])
+            item = next(iter(self.items.values()))
+            listings = list(self.listings.values())
+            fully_inspected = set(self.discovered).issubset({listing.identifier for listing in listings})
+            states = []
+            for listing in listings:
+                status = self.check(item, listing)["status"]
+                total, budget = self.total([(item, listing, item["quantity"])]), number(self.rules.get("budget"))
+                states.append(listing.opened and (status == "fail" or total is not None and budget is not None and total[0] > budget))
+            impossible = completed and fully_inspected and all(states)
+            if impossible:
+                self.emit("scoped_decline", source_hash=fingerprint(scoped["quote"]), queries=len(scoped["queries"]), inspected=len(listings), remaining_steps=self.remaining())
         for item in self.items.values():
             if not self.coverage_complete(item["id"]):
                 continue
@@ -1798,11 +2205,11 @@ class VerificationFSM:
             listings = [p for p in self.listings.values() if p.identifier in ids]
             if not ids:
                 impossible = True
-            elif ids.issubset({p.identifier for p in listings}) and all(self.check(item, p)["status"] == "fail" for p in listings):
+            elif ids.issubset({p.identifier for p in listings}) and all(self.listing_infeasible(item, p) for p in listings):
                 impossible = True
         if not impossible and len(self.items) > 1 and all(self.coverage_complete(item) for item in self.items):
             pools = [[p for p in self.listings.values() if p.identifier in self.coverage[item["id"]]["ids"]] for item in self.items.values()]
-            fully_opened = all(self.coverage[item["id"]]["ids"].issubset({p.identifier for p in pool}) for item, pool in zip(self.items.values(), pools))
+            fully_opened = all(self.coverage[item["id"]]["ids"].issubset({p.identifier for p in pool if p.opened}) for item, pool in zip(self.items.values(), pools))
             if fully_opened and all(pools) and math.prod(len(pool) for pool in pools) <= 4096:
                 states = []
                 for combination in itertools.product(*pools):
@@ -1840,7 +2247,7 @@ class VerificationFSM:
             self.sources[0] = {"role": "opening", "observation": opening}
             def opening_ids(node):
                 if isinstance(node, dict):
-                    if "id" in node:
+                    if "id" in node and (isinstance(node.get("title"), str) or isinstance(node.get("attributes"), dict)):
                         self.discovered.setdefault(str(node["id"]), set()).add(0)
                     for value in node.values():
                         if isinstance(value, (dict, list)):
@@ -1864,11 +2271,18 @@ class VerificationFSM:
                 continue
             if self.recover_pending():
                 continue
+            if self.reinterpret:
+                keys, self.reinterpret = self.reinterpret, set()
+                for key in keys:
+                    if key in self.listings and self.listings[key].opened:
+                        self.interpret_listing(self.listings[key])
             if self.clarify_observed_hint():
                 continue
             if self.acquire_missing_quote():
                 continue
             options = self.proposals(allow_member_unknown=True)
+            if not options and self.prune_cart():
+                continue
             if options:
                 _, lines = options[0]
                 unknown_members = [(item, listing) for item, listing, _ in lines if self.membership(item, listing) == "unknown"]
@@ -1895,7 +2309,7 @@ class VerificationFSM:
                     break
             if acquired:
                 continue
-            unknown_ids = self.inspection_order([identifier for identifier in self.discovered if identifier not in self.inspected or any(not p.opened for p in self.listings.values() if p.identifier == identifier)])
+            unknown_ids = self.inspection_order([identifier for identifier in self.discovered if identifier not in self.failed_reads and (identifier not in self.inspected or any(not p.opened for p in self.listings.values() if p.identifier == identifier))])
             if unknown_ids and self.inspect(unknown_ids[0]):
                 continue
             if self.search():
@@ -1920,12 +2334,18 @@ def run_episode(problem_data, *, telemetry=None):
         else:
             print(json.dumps({"oro_telemetry": event}), file=sys.stderr)
         return []
-    machine = VerificationFSM(problem_data, model, telemetry)
+    machine = None
     try:
+        machine = VerificationFSM(problem_data, model, telemetry)
         return machine.run()
-    except (ValueError, TypeError, KeyError, IndexError, AttributeError) as caught:
-        machine.emit("episode", outcome="unresolved", error_class=type(caught).__name__)
-        return machine.dialogue
+    except (ValueError, TypeError, KeyError, IndexError, AttributeError, ArithmeticError) as caught:
+        if machine is not None:
+            machine.emit("episode", outcome="unresolved", error_class=type(caught).__name__)
+            return machine.dialogue
+        event = {"event": "episode", "family": BUILD_FAMILY, "outcome": "unresolved", "error_class": type(caught).__name__}
+        if telemetry is not None:
+            telemetry.append(event)
+        return []
 
 
 def agent_main(problem_data):

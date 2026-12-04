@@ -33,12 +33,15 @@ LUNA = "openai/gpt-6-luna"
 APPROVED = {HAIKU, SONNET, LUNA}
 
 
-def load_candidate(family):
+def load_candidate(family, *, preserved_control=False):
     """Use a built independent artifact when available, otherwise its source."""
     registry = json.loads((PRIVATE / "miners" / "registry.json").read_text())
     entries = registry.get("entries", [])
     entry = next((row for row in entries if row.get("family") == family), {})
-    if family == "mixed_adaptive" or entry.get("implementation", {}).get("kind") == "independent":
+    if preserved_control:
+        assert family == "mixed_adaptive"
+        path = PRIVATE / "miners/03_mixed_adaptive/controls/preserved_round3/agent.py"
+    elif family == "mixed_adaptive" or entry.get("implementation", {}).get("kind") == "independent":
         path = PRIVATE / entry["artifact"]
     else:
         path = PRIVATE / "implementations" / family / "agent.py"
@@ -1076,13 +1079,17 @@ def test_unscoped_request_shape_rejection_does_not_disable_other_extraction_task
 @pytest.mark.parametrize("confirmed", [True, False])
 def test_material_opening_claim_needs_fresh_shopper_authority(candidate, monkeypatch, record_property, confirmed):
     statement = "The requested finish must be matte."
+    no_finish_preference = "I have no preference for finish."
     world = World(products=[product("a", attributes={"color": "red", "finish": "glossy"}),
                             product("b", color="blue", attributes={"color": "blue", "finish": "matte"}),
                             product("c", attributes={"color": "red", "finish": "matte"})])
     world.opening = {"request": statement}
+    world.clarification_replies[no_finish_preference] = {"status": "no_preference", "quote": no_finish_preference}
     def shopper(message):
         if statement in message:
             return "Yes." if confirmed else "No."
+        if "finish" in message.casefold() and "observed property" in message.casefold():
+            return no_finish_preference
         if "glossy" in message.casefold() or "blue" in message.casefold():
             return "No."
         return "Yes."
@@ -1188,10 +1195,10 @@ def test_custom_nested_quote_argument_paths_keep_exact_basket_scope(candidate, m
 def test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome(candidate, monkeypatch, record_property, stock):
     family, _ = candidate
     # Read historical development source as data only. The executable control
-    # is the unchanged current mixed artifact after proving the normalized AST
+    # is the immutable mixed control after proving the normalized AST
     # equals the corresponding pre-refactor family implementation.
     old = subprocess.check_output(["git", "show", "9fff25e:miners/"+DIRECTORIES[family]+"/agent.py"], cwd=PRIVATE)
-    control_path = PRIVATE / "miners/03_mixed_adaptive/agent.py"
+    control_path = PRIVATE / "miners/03_mixed_adaptive/controls/preserved_round3/agent.py"
     def normalized_tree(source):
         tree = ast.parse(source)
         for node in tree.body:
@@ -1199,7 +1206,7 @@ def test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome(c
                 node.value = ast.Constant("same-implementation-proof")
         return ast.dump(tree, include_attributes=False)
     assert normalized_tree(old) == normalized_tree(control_path.read_bytes())
-    control = load_candidate("mixed_adaptive")
+    control = load_candidate("mixed_adaptive", preserved_control=True)
     prior_world = World(products=[product(stock=stock)], generic=True)
     prior_proxy = TraceProxy("mixed_adaptive", prior_world)
     monkeypatch.setattr(control, "ProxyClient", lambda **options: prior_proxy)

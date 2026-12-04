@@ -55,11 +55,11 @@ within the authorized scope, preserve valid existing behavior, and verify the
 result. Do not change working code merely to satisfy an incorrect review claim.
 Use this process for future reviews of all three agents.
 
-### Next update: cart stockout recovery
+### Cart stockout recovery
 
-Carry this user-requested follow-up into the next miner update together with
-the independently assessed Wesley review findings. It is recorded for that
-update; do not treat this reminder as a completed implementation or test.
+This user-requested follow-up is part of the independently assessed round-four
+repairs. The implementation and validation record, rather than this standing
+requirement, establishes which recovery paths have been demonstrated.
 
 The upstream fixture
 `../../public/oro/trajectory-viewer/tests/fixtures/oro-episodes/TF6-recovery-200000.json`
@@ -85,7 +85,8 @@ The current assessment and settled work packages are recorded in
 decline/procedure decisions in `notes/wesley-round4-reply-assessment.md`.
 Preserve the stockout paths already shown
 to work; implement the confirmed missing paths together with the verified
-review repairs. The assessment records decisions, not completed code changes.
+review repairs. The assessments record decisions; implementation status and
+validation belong in `notes/round4-remediation.md`.
 
 ## Inference cost policy
 
@@ -97,12 +98,11 @@ Use only `anthropic/claude-haiku-5.5`, `anthropic/claude-sonnet-5` and
 Do not retain other model overrides, compatibility aliases or special cases.
 Validate the model contract on every generated submission before delivery.
 
-Independent single/multi implementations use `ORO_MINER_MODEL_PIN` for an
-explicit approved-model pin. The upstream reference agent's `SANDBOX_MODEL`
-does not select their models, regardless of its value. Unsupported explicit
-miner pins/providers still stop before calls. The unchanged mixed control
-retains its older `SANDBOX_MODEL` contract; do not silently claim its local
-configuration defect is fixed.
+All three active implementations use `ORO_MINER_MODEL_PIN` for an explicit
+approved-model pin. The upstream reference agent's `SANDBOX_MODEL` does not
+select their models. Unsupported explicit miner pins/providers stop before
+calls. The immutable historical mixed control retains its older contract and
+defects; it is separate from the repaired active mixed version.
 
 Use non-thinking inference for miner planning, action selection, reply
 interpretation and recovery. The user selected this default to control cost.
@@ -127,24 +127,30 @@ All subsequent family updates start from these miners. Historical winners
 remain research donors and do not replace the designated development bases.
 See `notes/development-baselines-ko.md` for the update workflow.
 
-Build the independent single/multi candidates with `python3 prepare_miners.py`
-or select `--families single_precision` / `--families multi_optimizer`.
+Build all three active candidates with `python3 prepare_miners.py`, or select
+one or more names with `--families`.
 Their exact source provenance, implementation identities, hashes and byte
 counts are in `miners/registry.json`. Each independent implementation lives
 under `implementations/<family>/agent.py`; its standalone source is the
-reproducible build input. Do not copy the large legacy engine or its full
-planner prompt into a replacement. Shared behavioral fixtures are allowed.
+reproducible build input. Single and multi remain independent replacements;
+do not copy the large legacy engine or its full planner prompt into either.
+Shared behavioral fixtures are allowed.
 
-The current mixed artifact, registry and README are an unchanged refactor
-control bound to committed bytes by `miners/refactor-control.json`. The builder
-verifies them and refuses to rebuild them. Preserve them exactly during the
-two specialist replacements. A later mixed functional repair needs a separate
-version identity; it is not part of the current two-family update. Legacy
+The original mixed artifact, registry, README and v1 control manifest are
+preserved under `miners/03_mixed_adaptive/controls/preserved_round3/`.
+`miners/refactor-control.json` version two binds the snapshot to its original
+Git paths and an original-manifest witness. The builder verifies these before
+any output changes; replacing expected snapshot hashes cannot bless edits.
+Never rebuild or alter the snapshot or frozen mixed_adaptive.v1. The repaired
+active mixed source is `implementations/mixed_adaptive/agent.py`, identified as
+`mixed_adaptive.orchestrator.v2`. It retains its own broad orchestration design;
+do not copy substantial specialist engines or prompts into it. Legacy
 common modules `profile_support.py`, `strategy_engine.py`, `clarification.py`,
 `decision_support.py` and `mining_runtime.py` remain regression inputs for the
 preserved control. Functional basis and historical conflict analysis remain
 in `notes/strategy-families-ko.md`; current changes and limits are recorded in
-`notes/independent-family-remediation.md`. Current outputs are experimental development candidates
+`notes/independent-family-remediation.md`, superseded for the current repairs
+by `notes/round4-remediation.md`. Current outputs are experimental development candidates
 derived from the unchanged frozen v1 files, not automatically promoted bases.
 `agent.py` is the earlier regression baseline, not the current submission file.
 Its fixed domain routes must not enter the new candidates.
@@ -189,13 +195,13 @@ are in `notes/competition-requirements-and-variants-ko.md`.
 
 Enforce a strict UTF-8 source size below 900,000 bytes before packaging. Do not
 use compression, encoding, exec/eval or dead padding to fit. Rebuild the changed
-independent families, then run `python3 verify_strategy_delivery.py`. Its
+active families, then run `python3 verify_strategy_delivery.py`. Its
 local checks do not certify server acceptance or race performance.
 
 For each update, retain its `development_baseline` identity and compare the
-candidate with that family's frozen v1. Develop the independent source,
+candidate with that family's frozen v1. Develop the family source,
 then rebuild the current family artifacts; never edit a generated bundle as
-the sole source change. Run behavioral contracts against both replacements
+the sole source change. Run behavioral contracts against the active sources
 and preservation checks against mixed. Record functional changes, conflicts, validation and source
 size. A changed artifact is a development candidate, not an automatically
 promoted or measured improvement over its baseline.

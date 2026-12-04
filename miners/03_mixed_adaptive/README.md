@@ -1,54 +1,36 @@
 # Mixed adaptive strategy
 
-The designated development base is **`mixed_adaptive.v1`**. Its exact
-original bytes are preserved in [baselines/v1/agent.py](baselines/v1/agent.py),
-selected from `4be7bf0ee261759b2513196b6f79a5c7cce5b8c1` with SHA-256 `2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73`.
+Current implementation: **`mixed_adaptive.orchestrator.v2`**, a separately versioned broad evidence and procedure orchestrator.
+The standalone submission candidate is [agent.py](agent.py): **322,754
+UTF-8 bytes**, strictly below 900,000. Status: `development_candidate`.
 
-The current standalone submission candidate is `agent.py`: **272,012
-UTF-8 bytes**, strictly below 900,000. Status: `development_candidate`. Develop
-shared sources and rebuild; preserve the frozen base and compare changes with
-it. See the [baseline workflow](../../notes/development-baselines-ko.md).
+The designated development base remains **`mixed_adaptive.v1`**;
+[baselines/v1/agent.py](baselines/v1/agent.py) retains its original bytes and
+SHA-256 `2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73`. This update reimplements its behavioral
+requirements; it does not promote or overwrite the frozen base.
 
-- REIGN: observed search, changes and final checks
-- Ken: question planning, exclusions and references
-- Separate request, procedure and basket revisions
-- Fresh evidence required to clear stale facts
-- Exact approval snapshots and question reserves
-- Five initial samples with change and clarification priority
-- Observed-field clarification with per-property answer provenance
-- Current item, SKU, quantity and payable-cost eligibility
-- Persistent revisions, explicit field binding and semantic uncertainty
-- Positive product-kind membership and discovered inventory coverage
-- Separate hard-exclusion and optimality evidence
-- Objective-specific dominance, final-total and bounded joint search
-- Canonical requirement/procedure fingerprints and exact approval snapshots
-- Atomic critical patches with field-specific repair diagnostics
-- Dependency-aware queues, bounded inference and identical-envelope recovery
-- Ken-inspired Haiku director, bounded non-thinking Sonnet 5 specialist and Luna recovery
-- Explicit OpenRouter thinking controls and actual usage telemetry
-- Context limits and record-only latency telemetry; no measured performance claim
+Source provenance and exact hashes are in [registry.json](registry.json).
+Edit this family's source under `implementations/`, then rebuild this family:
 
-The [implementation record](../../notes/wesley-remediation.md) documents the
-review fixes, protocol, regression results and remaining semantic limits.
-The [model-routing update](../../notes/ken-model-routing-update.md) describes
-the default OpenRouter Haiku 5.5 director, bounded Sonnet 5 specialist and
-GPT-6 Luna recovery, with explicit thinking OFF on every request. An explicit
-non-OpenRouter configuration is rejected before inference. Supported OpenRouter
-`SANDBOX_MODEL` overrides pin the model and do not waive specialist limits.
-Only those three role models are allowed. The builder and delivery verifier
-check the final bundle's model IDs and explicit off controls; responses with
-reported model mismatches, errors, refusals or truncated choices are rejected.
-These are experimental development candidates. No practice score, paid
-inference, live submission or automatic baseline promotion is claimed.
+```bash
+python3 prepare_miners.py --families mixed_adaptive
+python3 verify_strategy_delivery.py
+```
 
-`registry.json` distinguishes the actual `development_baseline`, historical
-`baseline_sources`, and independently reviewed `feature_sources`. Winner code
-is archived research and is never imported. Child's hidden-needs superiority
-remains unproved; no learned winner coefficients are copied. The current
-profile guides work and never proves eligibility. There are no fixed product,
-attribute or unit tables, or race/validator/calendar switches.
+The original mixed adaptive artifact and metadata are preserved in an immutable
+snapshot bound by [refactor-control.json](../refactor-control.json). The builder
+verifies that snapshot before any active output changes. Single and multi keep
+their independent engines; the separately versioned mixed source retains its
+own broad orchestration design. There are exactly three active families.
 
-Unknown membership, revised intent, cost, authority or competitive alternatives
-remain pending until supported evidence resolves them. Global objectives need
-appropriate coverage; bounded joint search may remain unresolved. Static and
-offline checks do not certify server acceptance or race performance.
+OpenRouter only; approved Haiku 5.5, Sonnet 5 and GPT-6 Luna roles, thinking OFF.
+`ORO_MINER_MODEL_PIN` is the explicit approved-model pin for this implementation.
+The reference agent's `SANDBOX_MODEL` does not select this miner's models.
+Unsupported explicit miner pins/providers stop before calls. The historical
+mixed control retains its original configuration contract and known defects.
+
+See the [round-three plan](../../notes/wesley-round3-decisions.md) and
+[implementation and validation record](../../notes/round4-remediation.md)
+for behavioral coverage, measurements and limitations. Offline checks do not
+establish race performance, multi-hotkey originality clearance or server
+acceptance. No live submission or automatic baseline promotion is implied.

@@ -4,6 +4,12 @@ Date: December 3, 2026. This implements the
 [round-three decisions](wesley-round3-decisions.md) for the single and multi
 families. It does not promote a development baseline or deploy a miner.
 
+Historical record: the sizes, hashes and results below describe the December 3
+delivery. The [round-four remediation record](round4-remediation.md) supersedes
+its active-version status. Its original mixed control is now preserved under
+`miners/03_mixed_adaptive/controls/preserved_round3/`; the active mixed path is a
+separately versioned candidate. Current source links may contain later repairs.
+
 ## Result and identities
 
 The two replacements preserve the intended behavioral obligations through
@@ -14,7 +20,7 @@ planner, `LivePlan`, `StrategyEngine` or `DecisionEvidence`.
 | --- | --- | --- |
 | Single precision | `single_precision.verification_fsm.v2` | [Standalone source](../implementations/single_precision/agent.py), [generated submission](../miners/01_single_precision/agent.py) |
 | Multi optimizer | `multi_optimizer.constraint_table.v2` | [Standalone source](../implementations/multi_optimizer/agent.py), [generated submission](../miners/02_multi_optimizer/agent.py) |
-| Mixed adaptive | `mixed_adaptive.preserved_round3` | [Unchanged control](../miners/03_mixed_adaptive/agent.py) |
+| Mixed adaptive | `mixed_adaptive.preserved_round3` | [Unchanged control](../miners/03_mixed_adaptive/controls/preserved_round3/agent.py) |
 
 The source and generated artifact of each replacement are byte-identical.
 [The registry](../miners/registry.json) records their exact current SHA-256,

@@ -1,6 +1,7 @@
 # Non-thinking inference cost policy
 
-Date: 2026-12-03. This records the user's cost preference as a requirement for
+Recorded: 2026-12-03; active implementation status updated 2026-12-04.
+This records the user's cost preference as a requirement for
 the miner implementations, alongside the
 [Wesley round-two decisions](wesley-round2-decisions.md). It is a selected
 development policy, not a measured claim that thinking is always less useful
@@ -31,7 +32,9 @@ The [Ken-inspired routing update](ken-model-routing-update.md) introduced
 explicit OpenRouter model-specific off controls. The independent single/multi
 replacements retain the same approved roles: Haiku 5.5 for ordinary extraction,
 Sonnet 5 for bounded shopper-reply interpretation, and GPT-6 Luna for fallback.
-The preserved mixed control retains its earlier planning/repair implementation.
+The active mixed orchestrator retains its own planning/action/repair design
+under the same approved non-thinking policy. Its immutable historical control
+retains the original implementation separately.
 Sonnet 5.5 is excluded. Specialist attempts are capped at two per episode
 and suppressed during finishing or after unknown cost. OpenRouter is the only
 supported provider. Other provider settings and legacy model IDs stop before
@@ -53,17 +56,18 @@ does not currently inject a thinking control and preserves other allowed
 request fields. An SDK-style `extra_body` object is not automatically
 flattened here; the runtime writes the actual wire contract directly.
 
-The independent replacements ignore the harness reference variable
+All three active implementations ignore the harness reference variable
 `SANDBOX_MODEL` when selecting models. Their optional explicit pin is
 `ORO_MINER_MODEL_PIN`; an unsupported value stops before client construction,
-and an approved pin cannot silently fall back to another model. The unchanged
+and an approved pin cannot silently fall back to another model. The immutable
 mixed control still uses its older `SANDBOX_MODEL` contract and retains the
-documented default-practice configuration defect. The upstream sandbox does
+documented default-practice configuration defect; it is not the active v2.
+The upstream sandbox does
 not automatically forward the new pin; setting a host environment variable
 alone is not evidence that a validator run received it. Default role selection
 does not require a pin.
 
-The replacements distinguish successful missing-cost responses, definite
+The active implementations distinguish successful missing-cost responses, definite
 request rejection and indeterminate dispatched failures. Valid reported costs
 are accumulated even on rejected responses. Unknown billing stays unknown;
 successful missing receipts and dispatched uncertainty conservatively suppress
@@ -92,13 +96,16 @@ Acceptance requirements for subsequent updates:
    Do not report unobserved reasoning usage or cost savings as measured data.
 5. Add offline request-capture checks for planner, actor, interpretation and
    recovery paths. Verify that retries preserve the non-thinking setting.
-   Rebuild the changed independent families and retain the existing source-size,
-   frozen-baseline and exact mixed-control preservation checks. Rebuilding mixed
-   requires a separately identified version outside this refactor.
+   Rebuild the changed active families and retain the existing source-size,
+   frozen-baseline and exact historical mixed-control preservation checks.
+   The repaired mixed candidate has its own version and source; never rebuild
+   the preserved control snapshot.
 
 No paid inference, provider experiment, practice evaluation or live submission
 was performed for the routing update. Performance, latency and monetary savings
 remain unmeasured. Historical winner sources and frozen v1 baselines are
-unchanged. The two replacements remain development candidates; mixed's current
-artifact, child registry and README are byte-for-byte unchanged. See the
-[implementation and validation record](independent-family-remediation.md).
+unchanged. All three active outputs remain development candidates. Mixed's
+original artifact, child registry and README remain byte-for-byte unchanged
+in their immutable snapshot. See the [current implementation and validation
+record](round4-remediation.md) and [historical independent-family
+record](independent-family-remediation.md).

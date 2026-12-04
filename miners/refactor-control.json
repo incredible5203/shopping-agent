@@ -1,24 +1,35 @@
 {
-  "schema_version": 1,
   "family": "mixed_adaptive",
   "implementation_id": "mixed_adaptive.preserved_round3",
   "source_commit": "9fff25e0219c7db1ff44e797fbb75566fc32046c",
-  "purpose": "Exact unchanged current artifact and metadata during independent specialist replacement. This does not replace frozen mixed_adaptive.v1 or certify completion/performance.",
+  "schema_version": 2,
+  "purpose": "Immutable original mixed refactor control. Active mixed repairs use a separate source/identity; frozen mixed_adaptive.v1 is unchanged. Original relative README links describe the original Git paths.",
+  "snapshot_root": "miners/03_mixed_adaptive/controls/preserved_round3",
   "files": [
     {
-      "path": "miners/03_mixed_adaptive/agent.py",
+      "path": "miners/03_mixed_adaptive/controls/preserved_round3/agent.py",
+      "original_path": "miners/03_mixed_adaptive/agent.py",
       "bytes": 272012,
       "sha256": "71e26ed46429e72c15c760314adb71fcd1c7466208fa5a94daa3edc67abd4394"
     },
     {
-      "path": "miners/03_mixed_adaptive/registry.json",
+      "path": "miners/03_mixed_adaptive/controls/preserved_round3/registry.json",
+      "original_path": "miners/03_mixed_adaptive/registry.json",
       "bytes": 4069,
       "sha256": "0c4088b9d71a47d728813747370b5cc3252f09a7db797aa549ec9a93d1afb7eb"
     },
     {
-      "path": "miners/03_mixed_adaptive/README.md",
+      "path": "miners/03_mixed_adaptive/controls/preserved_round3/README.md",
+      "original_path": "miners/03_mixed_adaptive/README.md",
       "bytes": 3437,
       "sha256": "0528f61a8169dac63116bc967680b375ed935f7ddd3ddb4e727bb76952a55cba"
     }
-  ]
+  ],
+  "previous_manifest": {
+    "path": "miners/03_mixed_adaptive/controls/preserved_round3/refactor-control.v1.json",
+    "original_path": "miners/refactor-control.json",
+    "source_commit": "60b35981f0b3049f011e4b0813ee98cdddb94650",
+    "bytes": 893,
+    "sha256": "2e43456bfa783e28d3952700d455f83e51d2dfb84927d07e9d63464164be442f"
+  }
 }

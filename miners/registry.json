@@ -48,7 +48,7 @@
         "hioro: per-attribute verification"
       ],
       "enhancements": [
-        "Independent single_precision.verification_fsm.v2",
+        "Versioned single_precision.verification_fsm.v2",
         "Observed store profiling and per-item evidence",
         "Hard conditions, objectives and duties remain separate",
         "Current payable costs, revisions and fresh approval",
@@ -75,10 +75,10 @@
         "model_override": "approved_roles_only"
       },
       "preflight": {
-        "bytes": 119033,
-        "sha256": "d4c6b2e66f922a80a68a66a89c6039067e6c19d868ad89083d1c203ed528e4be",
+        "bytes": 148763,
+        "sha256": "c9578787b42d52694097b9fa3de674d423b978d26420fe689c54e6bb8d599666",
         "safety_limit_bytes": 900000,
-        "headroom_bytes": 780967,
+        "headroom_bytes": 751237,
         "utf8": true,
         "syntax": true,
         "single_entry_point": true,
@@ -93,8 +93,8 @@
         "sources": [
           {
             "path": "implementations/single_precision/agent.py",
-            "bytes": 119033,
-            "sha256": "d4c6b2e66f922a80a68a66a89c6039067e6c19d868ad89083d1c203ed528e4be"
+            "bytes": 148763,
+            "sha256": "c9578787b42d52694097b9fa3de674d423b978d26420fe689c54e6bb8d599666"
           }
         ]
       },
@@ -148,7 +148,7 @@
         "C.RONALDO: retrieval coverage"
       ],
       "enhancements": [
-        "Independent multi_optimizer.constraint_table.v2",
+        "Versioned multi_optimizer.constraint_table.v2",
         "Observed store profiling and per-item evidence",
         "Hard conditions, objectives and duties remain separate",
         "Current payable costs, revisions and fresh approval",
@@ -175,10 +175,10 @@
         "model_override": "approved_roles_only"
       },
       "preflight": {
-        "bytes": 116147,
-        "sha256": "787bf830b87d9d5567b54cfbe87a00073b32c0a3a75e71ff6f3f44299210dcdf",
+        "bytes": 144577,
+        "sha256": "80adeb10f5972d66e19bd73e92b3c7ebd2364d0d5152132a285f6eeb42c100ee",
         "safety_limit_bytes": 900000,
-        "headroom_bytes": 783853,
+        "headroom_bytes": 755423,
         "utf8": true,
         "syntax": true,
         "single_entry_point": true,
@@ -193,8 +193,8 @@
         "sources": [
           {
             "path": "implementations/multi_optimizer/agent.py",
-            "bytes": 116147,
-            "sha256": "787bf830b87d9d5567b54cfbe87a00073b32c0a3a75e71ff6f3f44299210dcdf"
+            "bytes": 144577,
+            "sha256": "80adeb10f5972d66e19bd73e92b3c7ebd2364d0d5152132a285f6eeb42c100ee"
           }
         ]
       },
@@ -248,22 +248,11 @@
         "Ken: question planning, exclusions and references"
       ],
       "enhancements": [
-        "Separate request, procedure and basket revisions",
-        "Fresh evidence required to clear stale facts",
-        "Exact approval snapshots and question reserves",
-        "Five initial samples with change and clarification priority",
-        "Observed-field clarification with per-property answer provenance",
-        "Current item, SKU, quantity and payable-cost eligibility",
-        "Persistent revisions, explicit field binding and semantic uncertainty",
-        "Positive product-kind membership and discovered inventory coverage",
-        "Separate hard-exclusion and optimality evidence",
-        "Objective-specific dominance, final-total and bounded joint search",
-        "Canonical requirement/procedure fingerprints and exact approval snapshots",
-        "Atomic critical patches with field-specific repair diagnostics",
-        "Dependency-aware queues, bounded inference and identical-envelope recovery",
-        "Ken-inspired Haiku director, bounded non-thinking Sonnet 5 specialist and Luna recovery",
-        "Explicit OpenRouter thinking controls and actual usage telemetry",
-        "Context limits and record-only latency telemetry; no measured performance claim"
+        "Versioned mixed_adaptive.orchestrator.v2",
+        "Observed store profiling and per-item evidence",
+        "Hard conditions, objectives and duties remain separate",
+        "Current payable costs, revisions and fresh approval",
+        "Approved non-thinking model roles and bounded recovery"
       ],
       "inference_policy": {
         "provider": "openrouter",
@@ -286,10 +275,10 @@
         "model_override": "approved_roles_only"
       },
       "preflight": {
-        "bytes": 272012,
-        "sha256": "71e26ed46429e72c15c760314adb71fcd1c7466208fa5a94daa3edc67abd4394",
+        "bytes": 322754,
+        "sha256": "2b7ae428f33c4336e57798baeffa952f254e82760b818508fa52f83dc1a0bfee",
         "safety_limit_bytes": 900000,
-        "headroom_bytes": 627988,
+        "headroom_bytes": 577246,
         "utf8": true,
         "syntax": true,
         "single_entry_point": true,
@@ -297,7 +286,27 @@
         "server_acceptance_guaranteed": false
       },
       "practice_evaluated": false,
-      "submitted": false
+      "submitted": false,
+      "implementation": {
+        "id": "mixed_adaptive.orchestrator.v2",
+        "kind": "orchestration",
+        "sources": [
+          {
+            "path": "implementations/mixed_adaptive/agent.py",
+            "bytes": 322754,
+            "sha256": "2b7ae428f33c4336e57798baeffa952f254e82760b818508fa52f83dc1a0bfee"
+          }
+        ],
+        "preserved_control": {
+          "manifest": "miners/refactor-control.json",
+          "implementation_id": "mixed_adaptive.preserved_round3",
+          "source_commit": "9fff25e0219c7db1ff44e797fbb75566fc32046c"
+        }
+      },
+      "inference_configuration": {
+        "pin_environment": "ORO_MINER_MODEL_PIN",
+        "reference_model_environment_ignored": true
+      }
     }
   ],
   "implementations": {
@@ -307,8 +316,8 @@
       "sources": [
         {
           "path": "implementations/single_precision/agent.py",
-          "bytes": 119033,
-          "sha256": "d4c6b2e66f922a80a68a66a89c6039067e6c19d868ad89083d1c203ed528e4be"
+          "bytes": 148763,
+          "sha256": "c9578787b42d52694097b9fa3de674d423b978d26420fe689c54e6bb8d599666"
         }
       ]
     },
@@ -318,16 +327,26 @@
       "sources": [
         {
           "path": "implementations/multi_optimizer/agent.py",
-          "bytes": 116147,
-          "sha256": "787bf830b87d9d5567b54cfbe87a00073b32c0a3a75e71ff6f3f44299210dcdf"
+          "bytes": 144577,
+          "sha256": "80adeb10f5972d66e19bd73e92b3c7ebd2364d0d5152132a285f6eeb42c100ee"
         }
       ]
     },
     "mixed_adaptive": {
-      "id": "mixed_adaptive.preserved_round3",
-      "kind": "preserved",
-      "manifest": "miners/refactor-control.json",
-      "source_commit": "9fff25e0219c7db1ff44e797fbb75566fc32046c"
+      "id": "mixed_adaptive.orchestrator.v2",
+      "kind": "orchestration",
+      "sources": [
+        {
+          "path": "implementations/mixed_adaptive/agent.py",
+          "bytes": 322754,
+          "sha256": "2b7ae428f33c4336e57798baeffa952f254e82760b818508fa52f83dc1a0bfee"
+        }
+      ],
+      "preserved_control": {
+        "manifest": "miners/refactor-control.json",
+        "implementation_id": "mixed_adaptive.preserved_round3",
+        "source_commit": "9fff25e0219c7db1ff44e797fbb75566fc32046c"
+      }
     }
   }
 }

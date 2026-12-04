@@ -153,3 +153,96 @@ Offline checks are in `tests/test_single_precision_v2.py` and the independent
 external entrypoint suite. Source/generation checks and exact source-size
 verification remain the release gates. No paid inference or practice-score
 measurement is represented by those tests.
+
+## Round-four remediation
+
+The December 4 update retains this FSM and frozen development identity. It
+repairs the accepted S1–S13 scopes; it does not adopt missing-stock/currency
+defaults, trust schema-valid model role labels as shopper authority, weaken
+global cheapest/no-fit, normalize literal identifiers, or assume an unpriced
+dispatched inference was free.
+
+Observation records are reconciled once before updating a listing. Grounded
+model bindings supersede technical fallback paths within that observation, so
+an unchanged stock-key reread no longer manufactures two revisions. Membership
+uses current listing content; semantic value answers use the exact condition,
+actual and expected values. Actual changes still invalidate dependent approval
+and cost. Flat-record identity/title/offer bindings are excluded from optional
+property questions, and equally discriminating observed fields have a stable
+order. New conditions schedule current listings for fresh interpretation.
+
+`single.observe.records[].availability` optionally binds `path`, the full actual
+scalar `quote`, `in_stock:boolean`, and an optional actual numeric
+`quantity_path`. No absent field becomes availability. An affirmative text
+interpretation contradicting a bound false/zero stock fact remains unknown.
+`currency_semantics:{unit,quote}` may bind a declaration in the actual tool
+description that prices use that unit; negated declarations and missing
+declarations cannot fill an absent record currency. Existing source-backed
+conversion records remain supported; there is no alias table.
+
+Ordinary buyer/client messaging and incidental purchase words in read-tool
+descriptions are classified by actual action semantics. The independent effect
+and mutation gates remain. Contractually one-unit `order(id)`, current-cart
+argumentless checkout, and full listing search records without a detail tool
+have supported shapes. A quantity greater than one is never omitted from a
+tool lacking the required quantity semantics. When search is the listing read,
+the actual search is repeated to refresh the selected record before purchase.
+
+Definitively delivered business errors invalidate local evidence and preserve
+unrelated candidates. Stale opening store IDs are not inspected as listings.
+Cart mutation errors require an actual cart view before recovery; uncertain
+purchase effects stay unresolved. A recoverable failed order is refreshed and
+can select an alternative, without replaying the rejected exact order as a new
+purchase. Transport ambiguity still retains its exact outstanding envelope.
+Arithmetic failures remain local unknown evidence, and construction has a
+defensive outer guard.
+
+Flexible approvals name exact product/SKU, quantity and payable total, with an
+ID-only schema-fitting fallback. Fixed wording stays exact. Proposal refusal
+is retained without converting every No into permanent product ineligibility;
+identical duty retries are bounded. Listing-local unanswered membership does
+not block a verified different candidate. Rejected revision proposals are
+retired; omitted budget units get an explicit current-unit confirmation.
+An actual approval counterquestion cannot become consent through a model's
+quoted `answer:true`; the bounded next proposal supplies the factual current
+identity/quantity/total and still requires a fresh affirmative reply.
+Unresolved property answers receive one value follow-up and remain scoped
+pending if still incomplete. Recovery questions use shopper-facing wording.
+
+Conditional words trigger one bounded whole-reply verification rather than an
+unconditional lexical veto. The verification extension requires
+`conditions_accounted:true`, complete reply quotes, and explicit empty
+`conditions`/`changes` before treating suspicious language as unconditional.
+Genuine or unresolved conditions stay pending. New soft conditions retain
+`hard:false`; literal `exact:true` and existing operator/unit/reference/hardness
+are preserved instead of silently rewritten.
+
+Selected stock is read after approval and before purchase. Cart insertion,
+approval-time shortage and definitive atomic stockout use removal, fresh
+selection/cost and reapproval. Logical allocations sharing one product/SKU are
+summed into exact physical cart, quote and order quantities. Removing the last
+unavailable line can reacquire invalidated coverage before a sound no-fit.
+Missing removal/quote/approval capacity prevents a stale purchase. A last read
+does not promise future availability or create an atomic reservation guarantee.
+
+Global single-item no-fit includes known payable budget infeasibility.
+Retrieval may broaden a request-derived keyword phrase to the actual compiled
+kind, then use at most two source-grounded refinement rounds via optional
+`single.search`. No refinement creates coverage. Optional top-level
+`decline_scope:{quote,queries:[{item,tool,args}],stop:
+all_listed_queries_and_candidates_checked}` supports only a single-item
+instruction explicitly authorizing decline after the specifically quoted
+queries. Every listed action must actually complete, every discovered candidate
+must be inspected and proven infeasible, and errors/unknowns do not count as
+failures. The generic “Nothing found?” sentence, a deadline or an invented
+query limit does not establish this authorization. Global purchase objectives
+remain unchanged. Unsupported basket-scoped limited-decline contracts remain
+unresolved.
+
+Desired-behavior and adversarial entrypoint regressions are in
+`tests/test_single_round4_remediation.py`; shared real-cart fixtures and recovery
+acceptance are in `tests/test_round4_cart_recovery.py`. They cover positive
+compatibility, explicit/negated scope and unit claims, local failures, scoped
+consent/revisions, semantic versus literal changes, quantity aggregation and
+stockout alternatives. Their scripted responses do not establish live model
+accuracy, provider cost, race performance or server admission.

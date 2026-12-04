@@ -112,6 +112,87 @@ global account/model rejection requires explicit matching scope metadata.
 Local JSON schema references and exclusive numeric bounds are validated.
 Required reads and actual shopper-message procedures retain distinct effects.
 
+## Round-four remediation
+
+The candidate retains its independent constraint table and deterministic episode
+controller. Request compilation and reply interpretation receive typed validation
+inside the existing two-attempt inference bound. A semantic retry includes a
+bounded diagnostic and the original source; an invalid quote is never repaired
+by accepting invented text. Optional preference interpretation starts on Haiku,
+leaving the bounded Sonnet attempts for material shopper interpretation. All
+three approved OpenRouter models continue to request thinking OFF.
+
+Single answer wrappers are interpreted as the complete actual proposition.
+Compound fields remain present, conditional consent cannot authorize an unchanged
+order, and negated revision substrings cannot change a budget. A fresh complete
+`predicate:NEW` revision can add an observed item field while retaining negative
+operators, soft intent and previous requirements. Unchanged budget/value/quantity
+repetitions do not manufacture progress. Other semantic pair records survive
+unrelated revisions; dependent approvals and costs are invalidated.
+
+Approval text identifies title, ID/SKU, quantity and payable total. Rejected or
+unresolved identical proposals are bounded; one factual counterquestion can be
+answered before a fresh exact approval. Actual Message/Chat/Talk descriptions are
+recognized while terminal, cart and shopper-authority guards remain separate.
+
+Procedures support `when:before_search|after_selection|before_cart|after_cart|
+after_quote|after_approval|before_buy`, actual duty-key dependencies and
+`selected_message:true`. Unknown/cyclic phases or dependencies fail closed.
+Selection-dependent reports are rendered from the actual chosen order, and are
+repeated when their selected order, relevant requirements or payable amount
+changes. Genuine fixed wording remains exact. Legacy sourced references to a
+chosen/selected/picked product also wait for selection instead of announcing an
+unknown choice before search. Required message replies can update requirements;
+the send itself is not purchase consent.
+
+Declared exhaustive page-size bounds are distinguished from top-k truncation.
+Source-bound cursor traversal remains supported. After an unsuccessful initial
+search, up to three refinements can use exact requested kind/qualifier words or
+a schema-declared larger result limit derived from the observed result count.
+These improve acquisition without proving unseen inventory absent. Automatic
+field proposals can continue to another observed differing field after an answer
+or no preference; unresolved attempts are bounded and use a precise follow-up.
+Required procedure messages, reapproval and ending steps retain priority.
+
+An optional `decline_scope:{quote,stop:all_observed_fail,searches:[{tool,args}]}`
+requires an explicit numeric `after N searches/queries ... decline` instruction
+and exactly N distinct actual planned searches. Only successful observed result
+lists count toward that effort; any plausible unresolved candidate still blocks
+decline. The sentence "Nothing found? Just say so" alone does not enable it.
+This separate stopping rule never authorizes buying a sampled global optimum.
+
+Definitive detail errors invalidate only their affected offers and retain useful
+alternatives. A failed order triggers current stock/cart/cost/approval recovery;
+the same rejected mutation is not blindly repeated. Real cart replacement removes
+unavailable lines, preserves quantity and seller constraints, obtains a new quote
+and asks for any required fresh approval. Verified multi-line current-cart checkout
+can have no line arguments when the actual tool consumes that cart. Missing cart
+quantities become one only under an actual each-row-is-one-unit guarantee.
+Unrepresentable cart reads are bounded. Local quote validity is checked for the
+next action, including required postapproval reports and purchase dispatch.
+
+New desired-behavior checks are in `tests/test_multi_round4_remediation.py` and run
+against this source. They cover typed consent/revisions, phase ordering and
+reselection, actual cart recovery, missing capabilities, joint physical stock,
+bounded decline, page-size guarantees and retrieval. The original review probes
+remain historical evidence of the prior bytes, not expected current outcomes.
+The dynamic joint-stock cases start with two logical requested items sharing one
+physical SKU quantity2. They check the valid aggregated-cart control, then a
+2-to1 shortage after insertion or approval, replacement by quantity2 of another
+seller's SKU while preserving same-seller coupling and the global payable
+objective. Those coupled traces declare40 steps; smaller budgets may remain
+unresolved. Identical kind/qualifier scopes can cover both logical requests;
+different kinds or component qualifiers cannot share that catalogue proof.
+
+Remaining limits are explicit: natural-language extraction still requires a
+grounded interpretation; unsupported/ambiguous new fields remain pending; general
+search syntax and search-limited stopping clauses beyond the represented numeric
+form are not guessed. Retrieval cannot guarantee a global optimum from BM25.
+Missing removal/quote/message capacity can prevent a safe finish. A definitive
+mutation error with no changed eligible proposal remains unresolved rather than
+being assumed safe to repeat. No last read controls a later external stock/price
+change, and these offline tests do not establish live performance.
+
 ## Validation and remaining limits
 
 `tests/test_multi_optimizer_v2.py` exercises the independent table, pruning,

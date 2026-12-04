@@ -25,7 +25,8 @@ The [registry](miners/registry.json) records current sizes, roles and provenance
 For CLI deployment with the `emerald` wallet, follow the
 [registration and submission procedure](notes/cli-registration-and-submission.md).
 Single and multi now have separate standalone implementations and extraction
-protocols; mixed is the unchanged refactor control. The local delivery check
+protocols; mixed has a separately versioned broad orchestrator with its original
+refactor control preserved in a snapshot. The local delivery check
 detects accidentally packaging one common engine under different family flags.
 It does not certify ORO's integrity decision or authorize deployment. The
 procedure retains provisional hotkey mappings and distinguishes the inspected
@@ -79,8 +80,13 @@ tables. Shared synthetic fixtures verify their common behavioral obligations.
 
 The legacy modules `profile_support.py`, `strategy_engine.py`,
 `clarification.py`, `decision_support.py` and `mining_runtime.py` remain
-regression inputs for the unchanged mixed control, whose known review defects
-remain documented. The earlier [`agent.py`](agent.py) and
+regression inputs for the immutable mixed control. The repaired active mixed
+source under [`implementations/mixed_adaptive/`](implementations/mixed_adaptive/README.md)
+retains its own broad evidence and procedure orchestration. The original code,
+registry and README remain byte-preserved under
+`miners/03_mixed_adaptive/controls/preserved_round3/`. The
+[round-four implementation record](notes/round4-remediation.md) records the
+repairs, their verification and remaining limitations. The earlier [`agent.py`](agent.py) and
 [store-profile notes](notes/store-strategy.md) are historical inputs.
 
 The archive preserves 181 recorded-winner/former-top source versions and 152
@@ -102,9 +108,11 @@ python3 winners/research/validate_strategy_research.py
 python3 verify_strategy_delivery.py
 ```
 
-`prepare_miners.py` rebuilds only the two independent families by default;
-`--families single_precision` or `--families multi_optimizer` selects one.
-It verifies the committed mixed control and frozen bases before writing.
+`prepare_miners.py` rebuilds all three active families by default;
+`--families single_precision`, `--families multi_optimizer` or
+`--families mixed_adaptive` selects one. It verifies the immutable original
+mixed control and frozen bases before writing. The archived control is never
+a fourth active submission family.
 It rejects UTF-8 source files at or above 900,000 bytes,
 before the documented 1 MB submission limit. It generates readable source
 without encoding or compression. See [development requirements](AGENTS.md)

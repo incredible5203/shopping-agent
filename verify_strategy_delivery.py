@@ -218,7 +218,7 @@ def verify() -> dict[str, Any]:
         require(preflight == entry.get("preflight"), f"stored preflight/hash is stale for {family}; rebuild with prepare_miners.py")
         require(prepare_miners.bundle(family) == payload, f"artifact differs from the current source bundle for {family}; rebuild with prepare_miners.py")
         implementation = implementations[family]
-        if implementation["kind"] == "independent":
+        if implementation["kind"] in {"independent", "orchestration"}:
             require(entry.get("implementation") == implementation, f"independent source provenance is stale: {family}")
             require(entry.get("inference_configuration") == {"pin_environment": "ORO_MINER_MODEL_PIN", "reference_model_environment_ignored": True}, f"independent inference configuration is stale: {family}")
             for source in implementation["sources"]:
