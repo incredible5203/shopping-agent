@@ -1,7 +1,7 @@
 # Single-attribute precision
 
 Current implementation: **`single_precision.verification_fsm.v2`**, an independent verification state machine.
-The standalone submission candidate is [agent.py](agent.py): **148,763
+The standalone submission candidate is [agent.py](agent.py): **197,752
 UTF-8 bytes**, strictly below 900,000. Status: `development_candidate`.
 
 The designated development base remains **`single_precision.v1`**;
@@ -31,6 +31,11 @@ mixed control retains its original configuration contract and known defects.
 
 See the [round-three plan](../../notes/wesley-round3-decisions.md) and
 [implementation and validation record](../../notes/round4-remediation.md)
-for behavioral coverage, measurements and limitations. Offline checks do not
+for earlier behavioral coverage, measurements and limitations. The
+[semantic and recovery update](../../notes/semantic-recovery-update.md)
+records grouped requirements, scoped revisions, result contracts and current
+validation. The [branch-count decision](../../notes/miner-branch-counts.md)
+keeps one refinement candidate per family and three active submissions.
+Offline checks do not
 establish race performance, multi-hotkey originality clearance or server
 acceptance. No live submission or automatic baseline promotion is implied.

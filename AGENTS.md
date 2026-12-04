@@ -205,3 +205,11 @@ the sole source change. Run behavioral contracts against the active sources
 and preservation checks against mixed. Record functional changes, conflicts, validation and source
 size. A changed artifact is a development candidate, not an automatically
 promoted or measured improvement over its baseline.
+
+The pre-branch semantic update and its actual completion evidence are recorded
+in `notes/semantic-recovery-update.md`. Follow the joint completion gate in
+`notes/staged-agent-update-and-branch-plan.md` before family refinement. Keep
+the completed checkpoint distinct from frozen v1 bases. The initial refinement
+round has one candidate slot per family, as recorded in
+`notes/miner-branch-counts.md`; neither integration branches nor preserved
+controls add active submission families.

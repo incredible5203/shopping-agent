@@ -142,8 +142,8 @@ margin checked against the saved selected-model context size. These estimates
 are labelled separately from actual reported usage; evidence is not silently
 truncated to make a request fit.
 
-Current fresh rule-revision targets are budget, quantities and individual
-conditions. An arbitrary new money-unit, voucher, seller or objective rule
+Current fresh rule-revision targets include budget, quantities, individual
+conditions, explicitly typed objectives and procedures. An arbitrary new money-unit, voucher or seller rule
 requires a supported typed revision contract; an unsupported target remains
 unresolved instead of silently changing the existing rule. A complete-frontier
 cart or an interface lacking a real completeness guarantee likewise remains
@@ -246,3 +246,78 @@ compatibility, explicit/negated scope and unit claims, local failures, scoped
 consent/revisions, semantic versus literal changes, quantity aggregation and
 stockout alternatives. Their scripted responses do not establish live model
 accuracy, provider cost, race performance or server admission.
+
+## Stage A semantic and nonterminal-result update
+
+The FSM now accepts an item-scoped `requirement` tree with `all`, `any`, `not`
+and `atom` nodes, retaining the flat-AND path. `eligibility_by_item` (or a
+dictionary `requirements`) is an input alias. Trees are bounded by depth and
+node count, bind existing stable condition IDs, and retain unknowns. Independent
+hard conditions outside a tree remain mandatory. A retired or explicitly
+softened condition is removed from the eligibility proof, with its source kept;
+it is never implemented as a false numeric value.
+
+`choice_groups:[{id,items,min,max,quote}]` activates explicit item cardinality;
+ungrouped items stay mandatory. `relations` bind exact selected fields or an
+opened reference, with actual numeric/unit comparisons and literal list
+membership for declared compatibility IDs. Reference records are acquired
+through the supplied detail tool. These records are not pooled with unrelated
+components or variants. The existing physical shared-SKU allocation, seller,
+voucher, quote and consent gates apply to each allowed activation set.
+
+`fallbacks:[{item,quote,tiers:[{conditions:[IDs]}]}]` represents ordered soft
+tiers separately from hard eligibility. A lower tier needs complete supported
+item scope and proof that a potentially available earlier tier has not been
+missed. A deadline, top-k result or unknown competitor cannot activate it.
+Global objectives examine all allowed item alternatives and competitive unknowns;
+combination bounds do not become no-fit evidence. Sourced hard budget/stock
+rules survive fallback and recovery.
+
+New compilers emit exact `clauses:[{span:[start,end],quote,kind,targets}]`.
+Provided ledgers must cover every nonwhitespace character and bind valid targets;
+explicit `coverage_complete:false`, unresolved rows, gaps and incorrect spans
+reject compilation. Absent ledgers preserve the existing flat-contract input
+interface and are labelled `legacy_flat` in telemetry. Neither a full span ledger
+nor `complete:true` mathematically certifies an LLM's natural-language
+interpretation; the source-bound structure and adversarial behavioral fixtures
+are the available checks. No extra unconditional classification call is added.
+
+Each delivered result records termination separately from an accepted/refused/
+unknown business effect. The historical outer `refusal` wrapper is recognized
+only when the actual tool description guarantees that it means no order was
+placed. Explicit `result_contract` bindings use actual description quotes and
+paths; negated guarantees cannot prove rejection. A definite refusal invalidates
+affected cost, stock, cart and approval evidence and re-enters normal recovery.
+Rejection memory includes the action and current request/offer/cart context.
+Fresh reads alone do not revive the same rejected proposal; an actual relevant
+change can allow identical arguments after fresh gates. A delivered order with
+unknown effect stops safely rather than being repeated as a new order. Exact
+envelope retry for uncertain transport remains unchanged.
+
+A nested shopper source requires its exact path and an affirmative actual
+description declaration; seller text and negated declarations remain data.
+Ambiguous attribution receives one bounded actual-shopper confirmation. Typed
+updates support add, replace, withdraw and set-strength, including complete
+explicit tuple replacements, objective and procedure revisions. Transactions
+validate all members and procedure dependencies before committing; failed
+compound changes roll back together. No-op scalar updates do not manufacture
+a new request context. Historical conditions and new update provenance remain
+available; unrelated conditions and facts survive. Unsupported targets and
+unresolved meanings remain pending. A nested update never promotes the whole
+purchase result to shopper authority.
+
+P1 routing retains the observed mixed/unknown store profile and actual tool
+capabilities for every query producer. Refinement receives the same profile,
+actual schema and scoped capability evidence; no unsupported query operator or
+coverage is invented. Question candidates are conditioned on currently plausible
+item records, and unknown tree branches prioritize useful atom questions.
+Optional work reserves real outstanding duties, cart insertion/removal/view,
+quote, confirmation and selected-stock refresh steps/messages. This is a bounded
+heuristic scheduler, not a proven optimal information-gain policy.
+
+The new source-entrypoint positive/adversarial tests are in
+`tests/test_single_semantic_update.py`, alongside the existing single and shared
+contracts. They include the unchanged historical probe's tool description and
+wrapper shape with exactly one rejected order followed by B and fresh approval;
+the original research script/results remain unchanged. Live LLM parsing,
+unseen contracts, live scores and provider acceptance are not measured here.

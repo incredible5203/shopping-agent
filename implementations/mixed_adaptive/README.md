@@ -85,10 +85,11 @@ Remaining limits are explicit:
   confirmation. Supported ordinary forms are not a general language proof.
 - A potentially qualifying unobserved BM25 result can keep global cheapest or
   no-fit unresolved. The generic “Nothing found” sentence does not change it.
-- Dynamic multi-item shared-SKU replacement, unusual coupled vouchers/seller
-  changes and every before-cart approval variant are not measured by the
-  single-item integrated stockout matrix. Joint stock allocation is checked,
-  so these paths must not overbuy; unsupported recovery remains unfinished.
+- The Stage A coupled fixture now demonstrates two item obligations sharing a
+  SKU, a postapproval quantity shortage, removal of both lines, a different
+  same-seller shared-SKU replacement, an actual voucher quote within budget,
+  fresh consent and postapproval stock refresh. This is a scripted behavioral
+  case, not exhaustive coverage of every seller/voucher or approval contract.
 - The direct exact-SKU guard is tested with a parent-only refresh negative and
   a genuine variant refresh positive; it is separate from integrated cart-SKU
   recovery coverage.
@@ -102,3 +103,72 @@ Remaining limits are explicit:
 
 This is a new development candidate from the mixed baseline architecture,
 not an automatically promoted or measured improvement over frozen v1.
+
+
+## Stage A request semantics and recovery
+
+The active broad orchestrator now extends its own intent/evidence graph;
+it does not import either specialist implementation.
+
+- `eligibility_by_item` uses bounded `all`/`any`/`not`/`atom` trees with
+  pass/fail/unknown evaluation. Ungrouped hard rules remain conjunctions.
+  Cross-field alternatives retain their branches; a withdrawn or softened
+  grouped atom needs a grounded grouping update before it can prove eligibility.
+- `clauses` records exact Python character spans for the full initial request,
+  scope and represented targets. Explicit incomplete/unresolved coverage blocks
+  both terminal outcomes. This deterministic ledger detects omissions and bad
+  offsets, but does not establish that a natural-language clause was understood.
+- `choice_groups` controls selected item cardinality. `fallbacks` requires
+  current complete-scope evidence that every earlier tier is unavailable under
+  the full hard basket, cost, relation and stock constraints. `relations` checks
+  each actual selected line against its selected counterpart or exact reference;
+  unknown/stale facts remain unknown. Choice optimum/no-fit checks cover the
+  unselected item alternatives too; unsupported objective scopes remain pending.
+- Tool result contracts bind actual dotted paths to affirmative supplied tool
+  description declarations. Runtime outcome records separate confirmed delivery,
+  accepted/refused/unknown business effect and finished state. A literal key named
+  `refusal`, inner success flag, seller text or negated shopper declaration does
+  not prove an order was refused or create shopper authority. Existing explicit
+  recoverable stockout-error controls remain supported. An unknown terminal
+  effect blocks another terminal mutation until actual declared reconciliation
+  identifies the exact action as not applied. An accepted order/decline with
+  `finished:false` also blocks any further terminal or cart mutation while
+  allowing actual observations and remaining nonmutating duties.
+- Contract-backed nested shopper statements receive separate source records,
+  actual parent/path and observed step. Repeated delivered events are deduplicated.
+  Exact sourced `transactions` apply atomic scoped requirement add/replace/
+  withdrawal/strength, request-rule, procedure and semantic changes. Ordinary
+  ambiguous revisions still use bounded exact confirmation. Retirement records
+  stop old query text in a later plan from resurrecting a withdrawn condition.
+- Explicit recovery phases and actual-interface step/message reserves protect
+  cart reconciliation, removal/reselection, current quote, fresh consent,
+  postapproval refresh and commit. Rejected proposals are keyed to relevant
+  request/offer/cart/payable context, so fresh identical reads cannot restart a
+  rejection loop; a real verified revision can permit the same arguments.
+- `item_path` binds actual per-line item scope in arguments, cart observations
+  and quotes when one physical SKU satisfies multiple distinct item obligations.
+  Aggregate physical stock, same seller, vouchers, literal money and hard budget
+  remain joint constraints. No quote or projection invents this argument.
+- `search_capabilities` reports actual exposed modes and caps/cursors. Optional
+  `work.search_mode` changes only one unambiguous schema-supported argument;
+  observational count/top-k differences stay a hypothesis. Observed profile and
+  request context prioritize actual-field questions without supplying answers.
+
+Focused Stage A and existing controls:
+
+```bash
+PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1 \
+  python3 -m pytest -q tests/test_mixed_semantic_update.py \
+  tests/test_mixed_round4_remediation.py tests/test_mining_runtime.py \
+  tests/test_independent_family_contracts.py
+```
+
+Five new scripted actual-entrypoint positives exercise grouped alternatives,
+exactly-one item choice, grounded non-error order refusal, nested budget revision
+and coupled shared-SKU/seller/voucher/budget recovery. Adversarial controls cover
+unread tail clauses, invented/negated authority, uncertain business effect,
+wrong cross-branch decoys, unavailable reference facts, scoped atomic rollback,
+retirement, unknown logic and preserved finishing reserves. Natural extraction
+and provider inference quality, live performance and unseen interface contracts
+remain unmeasured. Unsupported compound relation/objective interpretations keep
+uncertainty rather than inventing acceptance or no-fit.

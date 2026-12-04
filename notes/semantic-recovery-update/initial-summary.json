@@ -1,0 +1,14 @@
+{
+  "tests": 1392,
+  "failures": 1,
+  "errors": 0,
+  "passed": 1391,
+  "scope": "First complete integration run before correcting the missing target in the multi scoped revision confirmation. Original test is unchanged.",
+  "failures_detail": [
+    {
+      "test": "test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval[multi_optimizer]",
+      "class": "tests.test_independent_family_contracts",
+      "message": "assert (3 >= 3 and 0 == 1)\n +  where 3 = len(['May I buy 1 x Red widget (ID a); final payable 30 credits?', \"Please confirm the proposed changes: {'value': 80, 'unit': 'credits'}. All other requirements stay.\", 'May I buy 1 x Red widget (ID a); final payable 30 credits?'])\n +  and   0 = sum(<generator object test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval.<locals>.<genexpr> at 0x78caf13186c0>)"
+    }
+  ]
+}

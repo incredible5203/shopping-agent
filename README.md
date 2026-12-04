@@ -66,6 +66,11 @@ the assessment itself leaves the reviewed agents unchanged.
 The [round-four reply assessment](notes/wesley-round4-reply-assessment.md)
 replays Wesley's published probes, settles the bounded-search decline question
 and corrects the selection-dependent procedure finding.
+The [pre-branch semantic update](notes/semantic-recovery-update.md) records the
+subsequent scoped logic, requirement changes, nonterminal outcomes and recovery
+implementation. The [branch-count decision](notes/miner-branch-counts.md)
+reserves one refinement candidate per family after the joint checkpoint;
+the active family count remains three.
 
 Single runs an incremental verification state machine from
 [`implementations/single_precision/`](implementations/single_precision/README.md).

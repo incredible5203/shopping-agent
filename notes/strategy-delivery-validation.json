@@ -1,11 +1,11 @@
 {
   "valid": true,
-  "verified_at_utc": "2026-12-04T01:20:43.501690+00:00",
+  "verified_at_utc": "2026-12-04T04:46:46.587290+00:00",
   "scope": "Offline file/hash consistency, AST preflight, exact source rebuild, research record counts and provenance. No archived agent or submission was imported/executed; no network, paid inference, practice evaluation or submission occurred. This is not a benchmark or server-acceptance guarantee.",
   "stats": {
     "prepared_families": 3,
     "designated_development_baselines": 3,
-    "artifact_bytes": 616094,
+    "artifact_bytes": 750315,
     "strict_artifact_limit_bytes": 900000,
     "original_archive_versions": 181,
     "raw_leader_versions": 277,
@@ -38,17 +38,17 @@
   "input_sha256": {
     "clarification.py": "2a21601e6627ca729292002d432efc432374f5c646f7b8f4fafd168e7116d7f3",
     "decision_support.py": "364c627bb2bec5125f8647bb575b894d6d107ebd4453249a81d9c89f5da9bbf8",
-    "implementations/mixed_adaptive/agent.py": "2b7ae428f33c4336e57798baeffa952f254e82760b818508fa52f83dc1a0bfee",
-    "implementations/multi_optimizer/agent.py": "80adeb10f5972d66e19bd73e92b3c7ebd2364d0d5152132a285f6eeb42c100ee",
-    "implementations/single_precision/agent.py": "c9578787b42d52694097b9fa3de674d423b978d26420fe689c54e6bb8d599666",
-    "miners/01_single_precision/registry.json": "6862b931fe2009a2ecad165184eb71451b0684789dc27926b3342bab9ce064e1",
-    "miners/02_multi_optimizer/registry.json": "ec8b66a5fd62d1424f5380d29944e74acdccdc56c39ad4f739a6b6fe05f76b32",
-    "miners/03_mixed_adaptive/registry.json": "0f87c3f8d916755ba91dc865f22639449168d901a238e2b6b773e366642cfd3e",
+    "implementations/mixed_adaptive/agent.py": "1c6ca9c726a69693eb8665c37b52e8194709dcdbdf49566669e42144b2fa4e3b",
+    "implementations/multi_optimizer/agent.py": "012e17c8fa5d22ce8f978a4a2e7525d41c40156d316868a804aeb4771bd93044",
+    "implementations/single_precision/agent.py": "4cfa75d88b2cea95643ab422e504ca1837ab8e45bd1c60af9d6427f5126a7b9b",
+    "miners/01_single_precision/registry.json": "c2457793a6575d8dcdf30a4cafd0f1b5c11dcb7e38cbdc0490b724785fbe20b7",
+    "miners/02_multi_optimizer/registry.json": "312c9245594fa846b61e47a07a63f3c04ae267248e30c65880bb4e4de6b3ba82",
+    "miners/03_mixed_adaptive/registry.json": "6f5919d07c3aec6386285cbe73e1c9e3f408a3445b5c597b244815a13451174d",
     "miners/baselines.json": "c1390e1c8ad466f930e172bd0edf90c9519eca937e14fe2371e63098b67b24cf",
     "miners/refactor-control.json": "b7fa485d87971972904317fd5395b4c679652dcd72ff02ce5429249640b007bf",
-    "miners/registry.json": "88f20299c9be732d5c8d56599c35b9bc6ea41b6074abe6ea5ccf6a3596e447fa",
+    "miners/registry.json": "1658003346442fa30e07b8dda004b885d6d9f53a47abd56d3756f03d3fbf10f5",
     "mining_runtime.py": "022bb17b893cc9a4d0cf8a3c60a2736cbb37903868a5b1d114f1f6abfb1e2c3b",
-    "prepare_miners.py": "6fc86d2cd14cfccb5791b2535537e935d0139b3dcf16ca45a5daa19648061794",
+    "prepare_miners.py": "18eb7bb0f822647e4736c83374e0d95c25196714c2ac0fe18609843f1c8c5fd9",
     "profile_support.py": "869f02c874a3eff962f575670c706bbfe56fa248277749dbb27089388903027b",
     "strategy_engine.py": "39054b260a2096d25eb257830391452fce9f00bdd830e02d657ebdcec2496361",
     "verify_strategy_delivery.py": "3887b4178d0b77b76c9bb87f7aa6140f628028923f89481296f160b95719f273",
@@ -215,10 +215,10 @@
     {
       "family": "mixed_adaptive",
       "path": "miners/03_mixed_adaptive/agent.py",
-      "bytes": 322754,
-      "sha256": "2b7ae428f33c4336e57798baeffa952f254e82760b818508fa52f83dc1a0bfee",
+      "bytes": 371771,
+      "sha256": "1c6ca9c726a69693eb8665c37b52e8194709dcdbdf49566669e42144b2fa4e3b",
       "safety_limit_bytes": 900000,
-      "headroom_bytes": 577246,
+      "headroom_bytes": 528229,
       "utf8": true,
       "syntax": true,
       "single_entry_point": true,
@@ -231,8 +231,8 @@
         "sources": [
           {
             "path": "implementations/mixed_adaptive/agent.py",
-            "bytes": 322754,
-            "sha256": "2b7ae428f33c4336e57798baeffa952f254e82760b818508fa52f83dc1a0bfee"
+            "bytes": 371771,
+            "sha256": "1c6ca9c726a69693eb8665c37b52e8194709dcdbdf49566669e42144b2fa4e3b"
           }
         ],
         "preserved_control": {
@@ -242,7 +242,7 @@
         }
       },
       "structure": {
-        "normalized_ast_sha256": "cd677b31061706e19b7e54b849389e5068630b3160a2fdd9f762b8794310c1c6",
+        "normalized_ast_sha256": "8303fd23cb0e53ecebdee66e890e1da0c829325f9b977eb47460bdd66c75fee0",
         "classes": [
           "Assessment",
           "CandidateState",
@@ -305,10 +305,10 @@
     {
       "family": "multi_optimizer",
       "path": "miners/02_multi_optimizer/agent.py",
-      "bytes": 144577,
-      "sha256": "80adeb10f5972d66e19bd73e92b3c7ebd2364d0d5152132a285f6eeb42c100ee",
+      "bytes": 180792,
+      "sha256": "012e17c8fa5d22ce8f978a4a2e7525d41c40156d316868a804aeb4771bd93044",
       "safety_limit_bytes": 900000,
-      "headroom_bytes": 755423,
+      "headroom_bytes": 719208,
       "utf8": true,
       "syntax": true,
       "single_entry_point": true,
@@ -321,13 +321,13 @@
         "sources": [
           {
             "path": "implementations/multi_optimizer/agent.py",
-            "bytes": 144577,
-            "sha256": "80adeb10f5972d66e19bd73e92b3c7ebd2364d0d5152132a285f6eeb42c100ee"
+            "bytes": 180792,
+            "sha256": "012e17c8fa5d22ce8f978a4a2e7525d41c40156d316868a804aeb4771bd93044"
           }
         ]
       },
       "structure": {
-        "normalized_ast_sha256": "feaa1dd7157ae40b4641fa6521edbb06f6169f02a0c65ddf003115ffca518f25",
+        "normalized_ast_sha256": "4a88f419f7508abbcdcdff893d94c5fe30d01e7fd607871348076e6a31cc8cc3",
         "classes": [
           "CandidateTable",
           "InferenceModelPolicy",
@@ -362,10 +362,10 @@
     {
       "family": "single_precision",
       "path": "miners/01_single_precision/agent.py",
-      "bytes": 148763,
-      "sha256": "c9578787b42d52694097b9fa3de674d423b978d26420fe689c54e6bb8d599666",
+      "bytes": 197752,
+      "sha256": "4cfa75d88b2cea95643ab422e504ca1837ab8e45bd1c60af9d6427f5126a7b9b",
       "safety_limit_bytes": 900000,
-      "headroom_bytes": 751237,
+      "headroom_bytes": 702248,
       "utf8": true,
       "syntax": true,
       "single_entry_point": true,
@@ -378,13 +378,13 @@
         "sources": [
           {
             "path": "implementations/single_precision/agent.py",
-            "bytes": 148763,
-            "sha256": "c9578787b42d52694097b9fa3de674d423b978d26420fe689c54e6bb8d599666"
+            "bytes": 197752,
+            "sha256": "4cfa75d88b2cea95643ab422e504ca1837ab8e45bd1c60af9d6427f5126a7b9b"
           }
         ]
       },
       "structure": {
-        "normalized_ast_sha256": "cc634b16371f105d8016abba4e467b997e767b7fabcd464b3be9d0941451b6ba",
+        "normalized_ast_sha256": "b904ecd71ddaa54fc9d2316f161818f80761a15a67b9d57421fd2a4221e1df4d",
         "classes": [
           "InferenceModelPolicy",
           "Listing",

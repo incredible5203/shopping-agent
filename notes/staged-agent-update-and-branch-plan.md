@@ -1,6 +1,9 @@
 # Complete the current agents before family refinement branches
 
-Plan date: December 4, 2026. **Planning record; implementation has not started.**
+Plan date: December 4, 2026. Stage A is now implemented and its joint offline
+gate has passed; see the [implementation record](semantic-recovery-update.md).
+The starting identities below describe the pre-update reference, not the new
+artifact hashes. Branch/checkpoint creation is recorded after that validation.
 This document implements the user's requested order:
 
 1. Update all three current latest agents with every settled required repair
@@ -9,10 +12,11 @@ This document implements the user's requested order:
 3. Only then create family refinement branches from that new checkpoint.
 4. Evaluate and integrate useful refinements while retaining three miners.
 
-No miner code, generated submission, frozen baseline, original review or
-research evidence changes in this planning commit. No refinement branches or
-checkpoint tags have been created. Branch names and evidence paths below are
-proposals. Completion statuses must be updated from actual execution records.
+The original planning commit `97325e8` changed no miner code or generated
+submission and created no branch/tag. Subsequent implementation leaves frozen
+baselines, original reviews and historical research evidence unchanged.
+Completion statuses below distinguish implementation, checkpoint creation and
+optional refinement.
 
 This document determines execution order for the
 [semantic routing and recovery decisions](semantic-routing-and-recovery-plan.md).
@@ -284,7 +288,7 @@ commit messages and Korean user-facing reports.
 
 - [x] Research decisions and starting source identities recorded.
 - [x] Two-stage order and gate defined in this plan.
-- [ ] Stage A implemented in all three families.
+- [x] Stage A implemented in all three families.
 - [ ] Joint G-A verification and actual `C_ready` recorded.
 - [ ] Stage B branches created from `C_ready`.
 - [ ] Refinements compared, accepted changes integrated and jointly verified.

@@ -193,6 +193,63 @@ mutation error with no changed eligible proposal remains unresolved rather than
 being assumed safe to repeat. No last read controls a later external stock/price
 change, and these offline tests do not establish live performance.
 
+## Stage A semantics and action results
+
+The optional `eligibility_by_item` map (alias `eligibility`) contains bounded
+`all`, `any`, `not` and `atom` trees over existing predicate IDs. The table
+evaluates them lazily with pass/fail/unknown evidence, retaining the legacy
+flat conjunction when absent. Disjoint `choice_groups` carry exact selected
+item cardinalities. `relations` compare actual selected component fields or
+an exact opened reference; an explicitly requested reference may be acquired
+even when it was absent from search results. Numeric/unit and literal exact
+checks remain independent from interpreted label relations.
+Initial eligibility trees cannot use soft or retired predicates as hard
+alternatives. A later scoped withdrawal or softening removes a conjunct from
+the live tree; changing an OR/NOT branch requires an explicit revised tree.
+
+`fallbacks` retain ordered conditional predicate tiers rather than adding
+their preference atoms to unconditional eligibility. Tier selection uses
+complete joint baskets, including compatibility and actual payable cost.
+A lower tier requires complete relevant coverage and no plausible higher-tier
+basket. Unknown preferred fields, truncated joint search and incomparable
+cross-item priorities stay unresolved. Soft tier atoms are still tested as
+conditions of that tier; they do not become unconditional hard requirements.
+
+The optional `clauses` ledger validates exact full-request string spans and
+scoped target IDs. `coverage_complete:true` requires all nonspace characters
+covered. Explicit false coverage or an unresolved clause blocks compilation;
+absent new fields preserve legacy fixture compatibility. A valid source span
+does not independently prove a model preserved arbitrary natural language.
+
+Action `result_contract` bindings require actual description quotes, named
+result paths and affirmative rejection/no-order or nested shopper semantics.
+A denial of a no-order guarantee or a possible accepted order cannot declare
+definitive rejection.
+A wrapper success marker or an arbitrary `refusal` field cannot authorize a
+new order. Definitive nonterminal rejection invalidates the dependent offer,
+cart, cost and consent evidence; the controller reconciles and retries only
+after a relevant verified context change. Ambiguous delivery retains bounded
+identical-envelope redelivery and never becomes a definite failed purchase.
+`finished:true` stops processing before another mutation.
+
+Contract-backed nested statements retain their actual parent source and path.
+Typed add/replace/withdraw/set-strength, quantity, objective and procedure
+updates validate as one transaction. Failure restores the entire patch and
+requests bounded confirmation. Withdrawal retains a retired record instead
+of using null as a deletion sentinel. A disjunctive withdrawal/strength change
+requires the explicitly revised expression. Unsupported retrospective duties,
+dependency rewrites and ambiguous operations remain pending. Actual questions
+and literal refusals cannot authorize purchase through an erroneous model yes.
+
+Observed profiles prioritize candidate-relevant fields; all actual queries
+retain the original eligibility formula and supplied schema. Declared search
+matching evidence is scoped to the interface, while unknown matching uses
+bounded literal decomposition without invented mode arguments or completeness.
+Optional profiling/questions reserve concrete remaining reads, cart actions,
+quote, required messages and final purchase. New regressions are in
+`tests/test_multi_semantic_update.py`; they use source entrypoints and scripted
+model/store responses, not live inference or archived agent execution.
+
 ## Validation and remaining limits
 
 `tests/test_multi_optimizer_v2.py` exercises the independent table, pruning,

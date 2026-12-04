@@ -353,7 +353,12 @@ mixed control retains its original configuration contract and known defects.
 
 See the [round-three plan](../../notes/wesley-round3-decisions.md) and
 [implementation and validation record](../../notes/round4-remediation.md)
-for behavioral coverage, measurements and limitations. Offline checks do not
+for earlier behavioral coverage, measurements and limitations. The
+[semantic and recovery update](../../notes/semantic-recovery-update.md)
+records grouped requirements, scoped revisions, result contracts and current
+validation. The [branch-count decision](../../notes/miner-branch-counts.md)
+keeps one refinement candidate per family and three active submissions.
+Offline checks do not
 establish race performance, multi-hotkey originality clearance or server
 acceptance. No live submission or automatic baseline promotion is implied.
 """
@@ -410,7 +415,7 @@ def main(families: list[str] | None = None):
         record["implementation"] = implementation
         if implementation["kind"] in {"independent", "orchestration"}:
             record["inference_configuration"] = {"pin_environment": "ORO_MINER_MODEL_PIN", "reference_model_environment_ignored": True}
-            record["enhancements"] = ["Versioned " + implementation["id"], "Observed store profiling and per-item evidence", "Hard conditions, objectives and duties remain separate", "Current payable costs, revisions and fresh approval", "Approved non-thinking model roles and bounded recovery"]
+            record["enhancements"] = ["Versioned " + implementation["id"], "Observed store profiling and per-item evidence", "Hard conditions, objectives and duties remain separate", "Grouped eligibility, item choices, fallback and scoped relations", "Typed source-grounded revisions and nonterminal action outcomes", "Current payable costs, revisions and fresh approval", "Approved non-thinking model roles and bounded recovery"]
             readme = render_independent_readme(spec, baseline, source, role, implementation)
         else:
             readme = render_readme(spec, baseline, source, role, enhancements)
