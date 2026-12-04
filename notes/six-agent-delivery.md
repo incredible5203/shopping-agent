@@ -1,7 +1,8 @@
 # Six independent family candidates for Wesley review
 
-Status: implementation and integration in progress. Final identities, validation
-and remaining limits will be recorded here before delivery.
+Status: **ready for Wesley review**. Six generated candidates are prepared on
+`master`; the final whole offline suite passed 2,177 tests, including 440
+comparative cases executed from the generated candidate filenames.
 
 ## Version decision
 
@@ -212,6 +213,135 @@ the shopper's requirements or assumes unsupported evidence.
 
 Final evidence must distinguish current offline behavior from unavailable live
 model accuracy, latency/billing, hidden-need recall, race scores and server
-acceptance. The alternatives are experimental implementations until their
-actual coverage and comparative behavior are recorded; a new architecture is
-not itself proof of equivalent performance.
+acceptance. The alternatives remain development candidates; a new architecture
+and passing scripted contracts do not establish equivalent live performance.
+
+## Built files and pinned provenance
+
+The six files are built from source checkpoint
+`f85f1bc03d4b6a4bc97c2ea86907539f907003b3` on `master`. The
+[six-target manifest](../miners/six-candidates.json) binds exact source/artifact
+bytes, SHA-256, implementation identity, static/model preflight and committed
+inputs. Each generated source equals its own implementation input byte for byte.
+The separate final delivery commit adds publication artifacts and evidence; it
+does not change these pinned source bytes.
+
+| Audit ID | Current review file | UTF-8 bytes | Gap to 900,000-byte limit |
+| --- | --- | ---: | ---: |
+| S0 | [Single primary](../miners/01_single_precision/agent.py) | 212,740 | 687,260 |
+| S1 | [Single alternative](../miners/01_single_precision/agent_v1.py) | 128,688 | 771,312 |
+| M0 | [Multi primary](../miners/02_multi_optimizer/agent.py) | 198,850 | 701,150 |
+| M1 | [Multi alternative](../miners/02_multi_optimizer/agent_v1.py) | 110,402 | 789,598 |
+| X0 | [Mixed primary](../miners/03_mixed_adaptive/agent.py) | 382,512 | 517,488 |
+| X1 | [Mixed alternative](../miners/03_mixed_adaptive/agent_v1.py) | 83,876 | 816,124 |
+
+These are six separate standalone files, each strictly below the local limit.
+There is no combined six-file submission or runtime import between candidates.
+All six fixed architecture IDs are listed in the version-decision table above.
+
+## All-pair local structure evidence
+
+The [raw structure report](six-agent-delivery/structure.json) records six
+distinct normalized architectures and all 15 pairs. The figures below are
+set-Jaccard ratios from this local utility, **not server similarity percentages
+or acceptance thresholds**. Structural shingles contain 12 AST node types;
+prompt shingles contain seven words from long string literals. Function counts
+use normalized subtrees of at least 25 nodes and do not mean verbatim copies.
+Containment in each direction and exact function names remain in the JSON.
+
+| Pair | Structural Jaccard | Matching normalized function pairs | Prompt-shingle Jaccard |
+| --- | ---: | ---: | ---: |
+| S0 / S1 | 0.0250 | 0 | 0.0248 |
+| S0 / M0 | 0.0150 | 0 | 0.0053 |
+| S0 / M1 | 0.0119 | 0 | 0.0065 |
+| S0 / X0 | 0.0113 | 0 | 0.0011 |
+| S0 / X1 | 0.0089 | 0 | 0.0013 |
+| S1 / M0 | 0.0121 | 0 | 0.0062 |
+| S1 / M1 | 0.0110 | 0 | 0.0111 |
+| S1 / X0 | 0.0093 | 0 | 0.0015 |
+| S1 / X1 | 0.0097 | 0 | 0.0047 |
+| M0 / M1 | 0.0341 | 6 | 0.0436 |
+| M0 / X0 | 0.0131 | 1 | 0.0012 |
+| M0 / X1 | 0.0127 | 0 | 0.0025 |
+| M1 / X0 | 0.0101 | 0 | 0.0015 |
+| M1 / X1 | 0.0100 | 0 | 0.0055 |
+| X0 / X1 | 0.0092 | 0 | 0.0019 |
+
+The M0/M1 matches are path assignment, schema validation, normalization,
+physical-quantity addition, componentwise fallback dominance and source-quote
+lookup. M0/X0 matches the token-count wrapper. These are reported openly;
+renaming them to alter the score would not improve independence. The substantial
+controllers, state/evidence stores, search algorithms and model protocols are
+reviewed separately in the family design notes. The utility normalizes import
+aliases, exception bindings, global/nonlocal and pattern bindings as well as
+ordinary names; regression controls prevent an alias-only copy from becoming a
+new architecture identity. It still does not reproduce ORO's integrity system.
+
+## Final validation
+
+The [validation manifest](six-agent-delivery/validation.json) binds the current
+candidate manifest, structural/historical reports, raw XML results and committed
+test sources. Exact input provenance, all six source/artifact equalities, approved
+nonthinking model contracts and size checks passed with
+`python3 prepare_six_miners.py --check`.
+
+| Gate | Result | Raw evidence |
+| --- | --- | --- |
+| Final entire suite, generated-path parity enabled | **2,177 passed; zero failed, errored or skipped** | [artifact-suite.xml](six-agent-delivery/artifact-suite.xml) |
+| Earlier full source gate | 2,169 passed | [suite.xml](six-agent-delivery/suite.xml) |
+| Final packaging/structure guard recheck | 53 passed | [packaging.xml](six-agent-delivery/packaging.xml) |
+| All current normalized architectures/pairs | Six distinct / 15 pairs recorded | [structure.json](six-agent-delivery/structure.json) |
+| Original reviewed-file preservation | 16 exact Git witnesses verified | [Preservation manifest](../miners/reviewed-v1-preservation.json) |
+| Historical evidence bindings | 56 Stage A, 15 reviewed inputs and 13 assessment records verified at the prior Git witness | [historical-bindings.json](six-agent-delivery/historical-bindings.json) |
+| Primary artifacts, frozen bases/control and winner research | Offline delivery verification passed | [Primary/research report](strategy-delivery-validation.json) |
+
+The final count **includes** 416 specialist comparative cases (104 per version
+in each of two families) and 24 mixed comparative cases (12 per version).
+The same worlds, requests, replies, assertions and budgets are used within
+each comparison; only the appropriate scripted extraction protocol differs.
+The earlier/focused reports overlap the final suite and are not additive new
+tasks or live benchmarks. The final gate also includes the alias-binding
+regressions added after peer review of the local structure tool.
+
+The final reproduction command from this private repository is:
+
+```bash
+env ORO_PARITY_ARTIFACTS=1 PYTHONPATH=/tmp/oro-private-test-deps \
+  PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q tests \
+  --basetemp /tmp/oro-six-candidates-review \
+  --junitxml /tmp/oro-six-candidates-review.xml -o junit_family=legacy
+python3 prepare_six_miners.py --check
+python3 review_history.py --check
+```
+
+Use the development environment's installed dependencies in place of the local
+`PYTHONPATH` when appropriate. Keep new review results separate from the bound
+delivery XML. Historical manifests were not rewritten to claim that changed
+current sources still match old hashes: their original bindings are checked
+against `e66d4db3dd354f1db56e6cfc01be130d0de422b5`. Frozen bases, original mixed
+control, original reviews, winner sources and prior assessment records retain
+their recorded bytes. No registration, submission, live inference or push was
+performed.
+
+## Remaining limits for review
+
+- Scripted outcomes establish the asserted contracts. Real-model extraction
+  accuracy, hidden-need recall, race performance, latency and billed cost remain
+  unmeasured; the smaller alternatives are not proven live score equivalents.
+- Unsupported schemas, money conversion, reference identity, source authority,
+  payable charges or incomplete competitive inventory remain unknown. Unknown
+  cannot satisfy a hard condition or establish optimum/no-fit.
+- The mixed alternative has no generic external order-status reconciliation.
+  It recognizes supported refusal/acceptance declarations on the business action
+  and guards an unknown effect rather than dispatching another order.
+- Bounded combination/frontier work, inference, time, step and question limits
+  can leave an episode unresolved. An unstated full-frontier output interface
+  cannot be replaced with a guessed purchase. Fresh stock/price checks do not
+  reserve an item or control later external changes.
+- The local 15-pair report supports structural review. It does not disclose or
+  reproduce the server's detector and cannot guarantee its integrity decision.
+
+The current decision is to hand all six pinned candidates to Wesley for review.
+Further repairs must identify a reachable failure, preserve unrelated hard
+requirements and pass the same external positive/negative cases before a new
+source checkpoint is built.
