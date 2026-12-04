@@ -22,7 +22,7 @@ from typing import Any
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = 'multi_optimizer'
-IMPLEMENTATION_ID = 'multi_optimizer.constraint_table.v6'
+IMPLEMENTATION_ID = 'multi_optimizer.constraint_table.v7'
 ABSENT = object()
 
 
@@ -125,16 +125,46 @@ def positive_revision_asserted(text,quote,value):
 
 
 def bound_strictness(text,value,unit):
-    """Recover an operator only from an exact, sourced monetary operand."""
-    operators=[]
-    operand=r'(\d+(?:\.\d+)?)\s+'+re.escape(unit)+r'(?!\w)'
-    for match in re.finditer(r'\b(at or (?:below|under)|under|below|less than|up to|within|at most|no more than)\s+'+operand,text or '',re.I):
-        if re.search(r"\b(?:not|never|don't|do not)\s*$",(text or '')[:match.start()],re.I):raise ValueError('negated source money bound requires clarification')
-        if number(match[2])==number(value):operators.append(match[1].casefold() in {'under','below','less than'})
-    for match in re.finditer(r'\b'+operand+r'\s+or\s+(?:below|under|less)\b',text or '',re.I):
-        if number(match[1])==number(value):operators.append(False)
-    if len(set(operators))>1:raise ValueError('conflicting source money-bound operators require clarification')
-    return operators[0] if operators else None
+    """Interpret the complete comparison adjoining this exact money operand.
+
+    Longest expressions own their operand before their strict subexpressions.
+    A sourced lower bound or denied upper bound cannot compile as a cap.
+    """
+    if not isinstance(text,str) or not isinstance(unit,str) or not unit:return None
+    operand=r'(?<![\w.])(\d+(?:\.\d+)?)\s+'+re.escape(unit)+r'(?!\w)'
+    comparisons=[]
+    for term in re.finditer(operand,text,re.I):
+        if number(term[1])!=number(value):continue
+        before=text[:term.start()];after=text[term.end():]
+        # Operators are a small comparison grammar, not substring keywords.
+        match=re.search(r"(?P<neg>(?:(?:do not|don't|never|not)\s+(?:(?:spend|pay)\s+)?)?)"
+            r"(?P<op>(?:(?:<=|>=|[<>≤≥])|(?:strictly\s+)?(?:less|more|cheaper|higher|lower|greater)\s+than(?:\s+or\s+equal\s+to)?|"
+            r"(?:at\s+or\s+)?(?:strictly\s+)?(?:below|under|beneath|above|over)|"
+            r"up\s+to(?:\s+and\s+including)?|at\s+(?:most|least)|(?:no|not)\s+(?:more|higher|less|lower)\s+than|"
+            r"(?:not\s+)?exceeding|within|(?:a\s+)?(?:maximum|minimum)\s+of))\s*$",before,re.I)
+        strict=None
+        if match:
+            op=' '.join(match['op'].casefold().split());neg=bool(match['neg'])
+            lower=bool(re.search(r'\b(?:more|higher|greater) than|\b(?:above|over|least|minimum)\b',op))
+            inclusive=bool(re.search(r'or equal to|at or|up to|most|least|maximum|minimum|within|including',op))
+            if re.match(r'(?:no|not) (?:more|higher) than|not exceeding',op):lower=False;inclusive=True
+            elif re.match(r'(?:no|not) (?:less|lower) than',op):lower=True;inclusive=True
+            if op=='exceeding':lower=True
+            if op in {'<','<=','≤','>','>=','≥'}:lower=op in {'>','>=','≥'};inclusive=op in {'<=','≤','>=','≥'}
+            if neg:lower=not lower;inclusive=not inclusive
+            # A directive forbidding a greater cost is itself an upper bound.
+            if lower:raise ValueError('source money comparison is not an upper bound')
+            strict=not inclusive
+        else:
+            suffix=re.match(r'\s*(or\s+(less|below|under|more|above|over)|max(?:imum)?\b|min(?:imum)?\b)',after,re.I)
+            if suffix:
+                lower=bool((suffix[2] or '').casefold() in {'more','above','over'} or suffix[1].casefold().startswith('min'))
+                neg=bool(re.search(r"\b(?:not|never|don't|do not)\s+(?:(?:spend|pay)\s+)?$",before,re.I))
+                if lower is not neg:raise ValueError('source money suffix is not an upper bound')
+                strict=neg
+        if strict is not None:comparisons.append(strict)
+    if len(set(comparisons))>1:raise ValueError('conflicting source money-bound operators require clarification')
+    return comparisons[0] if comparisons else None
 
 
 def conditional_tail(text):
@@ -147,38 +177,43 @@ def explicit_detail_withdrawal(text,detail):
 
 
 def fact_span(value,proposed,actual,expected,operator,quote,question=''):
-    """Witness one atomic answer in its question scope, leaving other clauses live.
+    """Own one atomic, question-bound proposition and its explicit polarity.
 
-    A shortened noun phrase is resolved only against this question's observed
-    value. This does not install an alias or classify any material globally.
+    Deictic subjects resolve only in this atomic question; a new request or
+    sibling proposition never inherits the fact witness.
     """
     text=reply_text(value)
-    if not text or quote!=text or proposed is None or actual is ABSENT or actual is None:
-        return None
+    if not text or quote!=text or type(proposed) is not bool or actual is ABSENT or actual is None:return None
     first=re.split(r'[!?;\n]|\.(?=\s|$)|\b(?:and|but|also)\b',text,maxsplit=1,flags=re.I)[0].strip(' ,')
-    lower=normalized(first)
-    lower=re.sub(r"\bisn['’]t\b",'is not',lower)
-    if '?' in text[:len(first)+1] or not re.match(r'^(?:yes|no)\b',lower) or re.search(r"\b(?:if|unless|however|except|violat\w*|i said|i meant|doesn.t satisfy|do not satisfy|not what|cannot tell|maybe|perhaps|must|need|require|should|unacceptable|acceptable|want|avoid|arriv\w*|deliver\w*)\b",lower):
-        return None
-    if lower.startswith('yes') is not proposed:
-        return None
-    if re.fullmatch(r'(?:yes|no),?\s+it\s+(?:is|is not)[.! ]*',lower):
-        return first if ('is not' in lower) is (not proposed) else None
-    statement=re.fullmatch(r'(yes|no),?\s+(.+?)\s+(is|means|equals)\s+(.+)',lower)
+    phrase=normalized(first.replace('’',"'"))
+    phrase=re.sub(r"\b(isn)'t\b",'is not',phrase)
+    phrase=re.sub(r"\b(it|that|this)'s\b",r'\1 is',phrase)
+    # Possessive-looking copulas are resolved only for the actual local value.
+    phrase=re.sub(r'(?<!\w)'+re.escape(normalized(str(actual)))+r"'s\b",normalized(str(actual))+' is',phrase)
+    lead=re.match(r'^(yes|yep|yeah|no|nope|nah)\b[\s,:—–-]*',phrase)
+    if not lead or (lead[1] in {'yes','yep','yeah'}) is not proposed:return None
+    body=phrase[lead.end():]
+    if re.fullmatch(r'it is(?: not)?',body):return first if body.endswith(' not') is (not proposed) else None
+    statement=re.fullmatch(r'(.+?)\s+(is|means|equals)\s+(.+)',body)
     if not statement:return None
-    subject=statement[2];observed=normalized(str(actual))
-    exact=subject==observed
-    words_actual=str(actual).split()
-    local_short=bool(isinstance(actual,str) and len(words_actual)==2 and re.fullmatch('[A-Z][a-z]+',words_actual[0]) and re.fullmatch('[a-z]+',words_actual[1]) and subject==words_actual[0].casefold() and normalized(str(actual)) in normalized(question) and len(re.findall(r'(?<!\w)'+re.escape(subject)+r'(?!\w)',question,re.I))==1)
-    if not (exact or local_short):return None
-    predicate=re.sub(r'^(?:a|an|the)\s+','',statement[4])
-    if re.search(r'[,—–]|\b(?:buy|order|wrap|ship|send|ensure|make sure|go ahead)\b',predicate):return None
-    pair=re.fullmatch(r'(not\s+)?(?:a\s+|an\s+|the\s+)?'+re.escape(normalized(str(expected))),statement[4])
-    if pair and operator in {'eq','ne'}:
-        verdict=bool(pair.group(1))==(operator=='ne')
-        if verdict is not proposed:return None
-    elif re.search(r'\b(?:not|never|no longer|isn.t|isnt|doesn.t|doesnt)\b',predicate) or operator=='ne' and proposed is False:
-        return None
+    subject,predicate=statement[1],statement[3]
+    observed=normalized(str(actual))
+    anchored=observed in normalized(question)
+    local_short=bool(isinstance(actual,str) and len(actual.split())==2 and re.fullmatch('[A-Z][a-z]+',actual.split()[0]) and re.fullmatch('[a-z]+',actual.split()[1]) and subject==actual.split()[0].casefold() and len(re.findall(r'(?<!\w)'+re.escape(subject)+r'(?!\w)',question,re.I))==1)
+    if subject!=observed and not (anchored and (subject in {'it','that','this'} or local_short)):return None
+    if '?' in text[:len(first)+1] or re.search(r"\b(?:if|unless|however|except|violat\w*|i said|i meant|not what|doesn.t satisfy|do not satisfy|unacceptable|acceptable|cannot tell|maybe|perhaps|must|need|require|should|want|avoid|buy|order|wrap|ship|send|ensure|make sure|go ahead|arriv\w*|deliver\w*)\b",body):return None
+    # An appositive negation is part of this same proposition, not a new task.
+    parts=[p.strip(' ,—–-') for p in re.split(r'[,—–]',predicate) if p.strip(' ,—–-')]
+    if len(parts)>2 or len(parts)==2 and not parts[1].startswith('not '):return None
+    expected_text=re.escape(normalized(str(expected)))
+    polarity=[]
+    for part in parts:
+        atom=re.fullmatch(r'(not\s+)?(?:(?:a|an|the)\s+)?(?:(?:type|kind)\s+of\s+)?'+expected_text+r'(?:\s+at all)?',part)
+        if atom:polarity.append(bool(atom[1]))
+        elif re.search(r"\b(?:not|never|no longer|doesn.t)\b",part):return None
+        elif not re.fullmatch(r'(?:(?:a|an|the)\s+)?(?:[a-z][a-z-]*\s+){0,4}[a-z][a-z-]*',part):return None
+    if polarity and operator in {'eq','ne'}:
+        if len(set(polarity))!=1 or ((not polarity[0]) if operator=='eq' else polarity[0]) is not proposed:return None
     return first
 
 
@@ -187,14 +222,38 @@ def fact_reply(value,proposed,actual,expected,operator,quote,question=''):
 
 
 def local_stance(clause):
-    """A selection-to-speaker stance, not an instruction about its properties.
+    """Recognize speech-act syntax owned by an exact typed proposal response.
 
-    This syntactic ownership check permits new model-interpreted verbs and
-    adverbs; the interpretation still needs the exact pending question scope.
+    The open verb slots concern the proposal's effect on the speaker. Other
+    forms have closed deictic objects; property/nominal requests have none.
     """
-    text=clause.strip(' .!;,').replace('’',"'")
-    if re.search(r'\?|\d|\b(?:not|no|need\w*|require\w*|must|should|want|prefer|insist|demand|if|unless|with|without|in|by|before|after|from|under|over|only|deliver\w*|arriv\w*|ship\w*|wrap\w*|receipt|warranty|return\w*|unacceptable)\b',text,re.I):return False
-    return bool(re.fullmatch(r'(?:this|that|it)\s+[a-z]+(?:\s+[a-z]+ly)?\s+me(?:\s+[a-z]+ly)?|you\s+have\s+my\s+[a-z]+\s+to\s+[a-z]+\s+(?:this|that)\s+(?:one|order|selection)',text,re.I))
+    text=normalized(clause.replace('’',"'")).strip(' .!;,—–-')
+    text=re.sub(r"\b(that|this|it|one)'s\b",r'\1 is',text)
+    if re.search(r'\?|\d|\b(?:if|unless|with|without|must|should|need\w*|require\w*|want|prefer|before|after|from|under|over|only|deliver\w*|arriv\w*|ship\w*|wrap\w*)\b',text):return False
+    if re.fullmatch(r'(?:this|that|it)\s+[a-z]+(?:\s+[a-z]+ly)?\s+me(?:\s+[a-z]+ly)?|you\s+have\s+my\s+[a-z]+\s+to\s+[a-z]+\s+(?:this|that)\s+(?:one|order|selection)',text):return True
+    # Commas coordinate discourse moves. Every component must have an owned
+    # speech-act form; a bare Blue/adapter/etc. cannot acquire one from a yes.
+    atoms=[p.strip() for p in re.split(r'[,—–]|\band\b',text) if p.strip()]
+    def act(part):
+        while True:
+            stripped=re.sub(r'^(?:yes|yeah|yep|yup|nah|nope|no|okay|ok|alright|sure|absolutely|please)\b\s*','',part).strip()
+            if stripped==part:break
+            part=stripped
+        if not part:return True
+        if re.fullmatch(r'(?:thanks?(?: a lot)?|thank you|please)',part):return True
+        if re.fullmatch(r'(?:lovely|brilliant|great|perfect|fine|sounds great|great choice)(?:\s+(?:yes|please|for me|by me))*',part):return True
+        if re.fullmatch(r'(?:that|this|it)(?: one)? is (?:great|perfect|fine|lovely|brilliant)(?: for me)?',part):return True
+        return bool(re.fullmatch(r"(?:please )?(?:(?:go (?:ahead|for it))(?: to (?:buy|order|purchase))?|(?:buy|order|purchase)(?: (?:it|them|this|that)(?: one)?)?|place the order|let's (?:do it|not buy (?:this|that) one)|(?:i(?:'ll| will) )?pass on (?:this|that) one|i (?:do not|don't) think so|not (?:this|that) one|show me something else)",part))
+    return bool(atoms) and all(act(p) for p in atoms)
+
+
+def speech_vote(text):
+    """Keep overt response negation independent of a proposed semantic label."""
+    if not isinstance(text,str):return None
+    clause=normalized(text.replace('’',"'")).strip(' .!;,—–-')
+    if re.match(r'^(?:no|nah|nope)\b',clause) or re.search(r"\b(?:let's not buy|i (?:don't|do not) think so|pass on (?:this|that) one|not (?:this|that) one)\b",clause):return False
+    if re.match(r'^(?:yes|yep|yeah)\b|^(?:please )?(?:go (?:ahead|for it)|(?:buy|order|purchase) (?:it|this|that))\b',clause):return True
+    return None
 
 
 def discourse_only(clause,kind,amount=None,unit=''):
@@ -205,7 +264,7 @@ def discourse_only(clause,kind,amount=None,unit=''):
     context in the live question; it cannot certify a new product condition.
     """
     text=clause.strip(' ,.!;:—–-').replace('’',"'")
-    text=re.sub(r"\b(it|that|there)'s\b",r'\1 is',text,flags=re.I)
+    text=re.sub(r"\b(it|that|there|one)'s\b",r'\1 is',text,flags=re.I)
     text=re.sub(r'\bI have to say\b','',text,flags=re.I).strip()
     if kind in {'approval','combined'} and re.fullmatch(r'(?:What is (?:the )?total price|Which (?:one|[a-z]+) is (?:that|it))\?',text,re.I):return True
     text=re.sub(r'\bif (?:that helps|you please|that is okay with you)\b','',text,flags=re.I)
@@ -216,6 +275,9 @@ def discourse_only(clause,kind,amount=None,unit=''):
         if len(parts)>1:return all(discourse_only(p,kind,amount,unit) for p in parts)
     text=re.sub(r'^(?:yes|yeah|yep|yup|sure(?: thing)?|certainly|absolutely|okay|ok|alright|fine|perfect|great|oh|hmm)\b\s*','',text,flags=re.I).strip()
     if not text:return True
+    if re.fullmatch(r'(?:that|this|it)(?: one)? (?:is )?(?:great|perfect|fine|lovely|brilliant)(?: for me)?',text,re.I):return kind in {'approval','combined'}
+    if re.fullmatch(r'thanks?(?: a lot)?|thank you',text,re.I):return True
+    if kind in {'approval','combined'} and re.fullmatch(r'(?:please )?show me something else',text,re.I):return True
     if kind=='information' and re.fullmatch(r'that answers my question',text,re.I):return True
     if re.fullmatch(r'that is exactly what I need',text,re.I):return kind in {'approval','combined'}
     if kind in {'consent_scope','task_scope','revision','speech_scope'} and re.fullmatch(r'(?:that|it) (?:was|is) (?:just|only) (?:a )?reminder',text,re.I):return True
@@ -232,8 +294,10 @@ def discourse_only(clause,kind,amount=None,unit=''):
 def represented_clause(clause,literals,field='',item=''):
     """A minimal asserted predicate must leave no second proposition behind."""
     text=re.sub(r'^\s*hmm\s*,\s*','',clause.replace('’',"'"),flags=re.I)
-    text=re.sub(r"\b(it|that|there)'s\b",r'\1 is',text,flags=re.I)
+    text=re.sub(r"\b(it|that|there|one)'s\b",r'\1 is',text,flags=re.I)
     text=re.sub(r"\bdoesn['’]t\b",'does not',text,flags=re.I)
+    text=re.sub(r"\bI['’]d\s+like\b",'I would like',text,flags=re.I)
+    text=re.sub(r'^\s*(?:nope|nah)\b\s*[,—–:-]?\s*','',text,flags=re.I)
     for literal in sorted(literals,key=len,reverse=True):
         text=re.sub(r'(?<!\w)'+re.escape(literal)+r'(?!\w)',' VALUE ',text,flags=re.I)
     if 'VALUE' not in text:return False
@@ -569,6 +633,7 @@ class CandidateTable:
         if self.budget is not None and (number(self.budget.get('value')) is None or not isinstance(self.budget.get('unit'), str) or not self.budget['unit'] or not quoted(self.budget.get('quote'), self.query)):
             raise ValueError('budget needs a value, literal unit and request quote')
         if self.budget:
+            if 'strict' in self.budget and type(self.budget['strict']) is not bool:raise ValueError('budget strictness must be boolean')
             strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'])
             if strict is None:strict=bound_strictness(self.budget['quote'],self.budget['value'],self.budget['unit'])
             if strict is not None:self.budget['strict']=strict
@@ -1891,10 +1956,12 @@ class CandidateTable:
         self.pending=[row for row in self.pending if not (row.get('source')==source and row.get('source_residual'))]
         ledger=self.source_accounting.setdefault(source,{'covered':[],'clauses':[]})
         if kind is not None:ledger['question_kind']=kind
+        if accounting is not None:ledger['dispositions']=deepcopy(accounting)
+        else:accounting=ledger.get('dispositions',[])
         # Break conjunctions and sentences before applying any broad model quote.
         pieces=[]
         for match in re.finditer(r'[^.!?;\n]+[.!?;]*',text):
-            for piece in re.split(r'\b(?:and|but|also)\b',match[0],flags=re.I):
+            for piece in re.split(r'\b(?:but|also)\b|\band\b(?!\s+(?:buy|order|purchase)\b)',match[0],flags=re.I):
                 clean=piece.strip(' ,.!;:-')
                 if clean:pieces.append((text.find(clean,match.start()),clean))
         def content_covered(clause):
@@ -1904,12 +1971,15 @@ class CandidateTable:
             role=ledger.get('question_kind')
             if ledger.get('confirmed'):clause=re.sub(r'\b(?:maybe|perhaps)\b','',clause,flags=re.I).strip()
             if role in {'meaning','relation','membership'} and re.fullmatch(r"I (?:am not sure(?: what you mean)?|do not know|don't know|am unsure)",clause,re.I):return True
+            if any(clause.strip(' ,.!;')==witness.get('quote','').strip(' ,.!;') for witness in ledger.get('facts',[])):return True
+            parts=[p.strip() for p in re.split(r'[,—–]',clause) if p.strip()]
+            if len(parts)>1 and all(content_covered(part) for part in parts):return True
             if discourse_only(clause,role,ledger.get('payable'),ledger.get('unit','')):return True
             if clause in ledger.get('scoped_stances',[]):return True
             if role in {'approval','combined'} and local_stance(clause):
                 for proposal in accounting or []:
                     basis=proposal.get('basis',{}) if isinstance(proposal,dict) else {}
-                    if proposal.get('quote','').strip(' .!;,')==clause.strip(' .!;,') and basis.get('question')==ledger.get('question') and basis.get('scope')=='current_proposal' and basis.get('act')==('approve' if ledger.get('answer') is True else 'refuse' if ledger.get('answer') is False else None) and basis.get('items')==ledger.get('items'):return True
+                    if proposal.get('kind')=='answer' and proposal.get('quote','').strip(' .!;,—–-')==clause.strip(' .!;,—–-') and basis.get('question')==ledger.get('question') and basis.get('scope')=='current_proposal' and basis.get('act')==('approve' if ledger.get('answer') is True else 'refuse' if ledger.get('answer') is False else None) and basis.get('items')==ledger.get('items'):return True
             for preference in ledger.get('no_preference',[]):
                 if self.source_item_scope(source,preference['item'],clause) and re.fullmatch(r"(?:I have |there is )?no preference(?: (?:for|about|on) (?:the )?"+re.escape(preference['field'].replace('_',' '))+r")?",clause,re.I):return True
                 if self.source_item_scope(source,preference['item'],clause):
@@ -2148,9 +2218,11 @@ class CandidateTable:
         if source not in self.sources or self.source_roles.get(source)!='message' or not quoted(quote,self.sources[source]) or self.source_steps.get(source,0)<=0:
             raise ValueError('revision requires an actual fresh shopper source')
         if target=='budget':
-            if not isinstance(value,dict) or number(value.get('value')) is None or not value.get('unit'):
+            if not isinstance(value,dict) or number(value.get('value')) is None or not value.get('unit') or 'strict' in value and type(value['strict']) is not bool:
                 raise ValueError('revision needs value and literal unit')
-            if self.budget and number(self.budget['value'])==number(value['value']) and normalized(self.budget['unit'])==normalized(value['unit']):
+            strict=bound_strictness(reply_text(self.sources[source]),value['value'],value['unit'])
+            if strict is not None:value={**value,'strict':strict}
+            if self.budget and number(self.budget['value'])==number(value['value']) and normalized(self.budget['unit'])==normalized(value['unit']) and self.budget.get('strict',False)==value.get('strict',False):
                 return
             self.budget={**deepcopy(value),'quote':quote,'source':source,'tier':'interpreted'}
         elif target.startswith('predicate:'):
@@ -2596,6 +2668,9 @@ class OptimizerEpisode:
                     self.table.completed={k:v for k,v in self.table.completed.items() if not self.table.duties[k].get('repeat_on_change',True)}
                 else:
                     ledger.update(status='unknown',source=source)
+        source_vote=speech_vote(reply_text(response)) if kind in {'approval','combined'} else None
+        if source_vote is not None and answer is not None and source_vote is not answer:answer=None
+        context['answer']=answer
         if fingerprint is not None and fingerprint!=self.table.approval_key(lines):
             answer=None
         if isinstance(response,dict) and len(response)!=1:
@@ -2603,7 +2678,6 @@ class OptimizerEpisode:
             if not any(row.get('source')==source for row in self.table.pending):
                 self.table.pending.append({'target':'compound_reply','source':source,'quote':canonical(response)})
         actual_text=reply_text(response)
-        context['answer']=answer
         guard_text=re.sub(r"\bif (?:that helps|you please|that'?s okay with you|that is okay with you)\b",'',actual_text or '',flags=re.I)
         if kind in {'approval','combined'} and actual_text and ('?' in actual_text or re.match(r'\s*(?:what|which|who|where|when|why|how)\b',actual_text,re.I)):
             answer=None

@@ -1,7 +1,7 @@
 """Private ORO submission. Runtime-derived evidence; no archived agent imports."""
 from __future__ import annotations
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v6'
+IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v7'
 import json
 import math
 import re
@@ -123,6 +123,62 @@ def _reply_frame(text):
     if re.fullmatch(r'(?:yes|yep|okay|fine)[, ]+\d+(?:\.\d+)? .+ is fine', value):
         return 'money'
     return None
+
+
+def _conversational_frame(text):
+    """Recognize complete discourse productions, never a residual/no-veto rule.
+
+    Each comma member must be a speech act, evaluation, or courtesy. Unknown
+    noun phrases, predicates and directives therefore remain unaccounted for.
+    The offered transaction supplies the object only for a transaction verb.
+    """
+    text = ' '.join(text.casefold().replace('’', "'").strip(' ,.!;:').split())
+    if not text:return None
+    yes = r'(?:yes|yeah|yep|sure|absolutely|okay|ok|alright|lovely|brilliant|great|excellent|wonderful|perfect|fine)(?: (?:sure|please))?'
+    evaluation = r"(?:(?:that|this|it)(?:'s| is)|that one(?:'s| is)|sounds) (?:really |absolutely )?(?:great|good|perfect|lovely|brilliant|fine|excellent|wonderful)(?: for me)?|fine by me|great choice"
+    command = r"(?:please |kindly )?(?:go (?:for it|ahead)(?: and (?:buy|order|purchase)(?: it| that one)?)?|(?:buy|purchase|order) (?:it|that one|this one)|place the order|let(?:'s| us) do it)"
+    refusal = r"(?:no|nope|nah)(?: (?:thanks|thank you))?|(?:i(?:'ll| will) pass on|not) (?:that|this) one|i (?:don't|do not) think so|let(?:'s| us) not (?:buy|order|purchase) (?:it|that one|this one)"
+    courtesy = r'(?:thanks|thank you)(?: a lot| very much| so much| for (?:asking|checking|your help|your patience))?'
+    votes=[];alternative=False
+    for member in re.split(r'\s*,\s*',text):
+        if member=='please show me something else':alternative=True;continue
+        if re.fullmatch(courtesy,member):continue
+        if re.fullmatch(refusal,member):votes.append(False);continue
+        if re.fullmatch(yes,member) or re.fullmatch(evaluation,member) or re.fullmatch(command,member):votes.append(True);continue
+        # An acknowledgement can precede a complete transaction command.
+        if re.fullmatch(yes+r' +'+command,member):votes.append(True);continue
+        return None
+    if alternative and (not votes or any(votes)):return None
+    if not votes:return 'context'
+    return ('yes' if votes[0] else 'no') if len(set(votes))==1 else None
+
+
+def _property_disposition(text, field):
+    """Indifference to the delivered optional property, never permission."""
+    text=' '.join(text.casefold().replace('’', "'").strip(' ,.!;:').split())
+    if re.fullmatch(r"(?:i have )?no (?:strong )?(?:preference|feelings)(?: either way| on that| on this)?|(?:it )?(?:doesn't|does not) matter(?: to me)?|i(?:'m| am) easy on (?:that|this)",text):return True
+    noun=re.fullmatch(r'any (.+?) (?:works|is fine|would be fine)',text)
+    return bool(noun and set(_words(noun[1])) <= (set(_words(field))|{'type','kind','one'}) and set(_words(noun[1])))
+
+
+def _source_money_comparisons(text, unit, *, complete=False):
+    """Read a complete operator adjacent to its exact monetary operand.
+
+    Longer inclusive and negated forms precede strict ones. Matching the full
+    operator prevents a strict substring in `less than or equal to` or `not
+    below` from reversing its meaning. No unit conversion is performed.
+    """
+    inclusive=r'at (?:or )?(?:below|under)|at most|up to(?: and including)?|no (?:more|higher|greater) than|not (?:more|higher|greater) than|(?:a )?maximum of|less than or equal to|not exceeding|not (?:above|over)|within'
+    strict=r'strictly (?:below|under|less than)|less than|cheaper than|lower than|beneath|under|below'
+    lower=r'not (?:less than or equal to|at (?:or )?(?:below|under)|at most|below|under|less than|cheaper than|lower than|beneath)|no (?:less|lower|cheaper) than|at least|more than|greater than|above|over'
+    pattern=r'(?<!\w)(?P<op>'+inclusive+'|'+lower+'|'+strict+r')\s+(?P<n>\d+(?:\.\d+)?)\s+'+re.escape(unit)+r'\b|(?P<post>\d+(?:\.\d+)?)\s+'+re.escape(unit)+r'\s+(?P<tail>or (?:below|under|less)|max(?:imum)?)\b'
+    for match in re.finditer(pattern,text,re.I):
+        op=' '.join((match['op'] or match['tail']).casefold().split())
+        if complete and text.strip()!=match[0].strip():continue
+        lower_bound=bool(re.fullmatch(lower,op))
+        exclusive=op in {'more than','greater than','above','over','not less than or equal to','not at most','not at or below','not at or under','not at below','not at under'} if lower_bound else bool(re.fullmatch(strict,op))
+        unsupported=bool(re.search(r"\b(?:not|no|never|don't|do not)\s*$",text[:match.start()],re.I))
+        yield {'value':match['n'] or match['post'],'unit':unit,'strict':exclusive,'lower':lower_bound,'unresolved':unsupported}
 
 
 def _stock_fact(value):
@@ -2168,7 +2224,7 @@ _PLANNER += "\nMixed v2 procedure records additionally declare phase:initial|sel
 
 _PLANNER += "\nMixed semantic update protocol: On the first compile supply clauses:[{span:[start,end],quote,kind:hard|soft|objective|quantity|choice|procedure|context|unresolved,item,targets:[stable IDs]}], covering ALL alphanumeric initial request text with exact Python character offsets. Every decision clause names represented requirement/procedure/item/request-rule targets. Do not mark a binding tail clause as context. Clauses are an omission ledger, not proof of interpretation. requirements_complete:false when any intent remains unresolved.\neligibility_by_item:{item:tree} represents grouped hard logic with {all:[trees]}/{any:[trees]}/{not:tree}/{atom:requirement_id}. Do not flatten cross-field alternatives. Non-group hard requirements remain conjunctions. Keep leaf requirements scoped and sourced; unknown facts stay unknown. choice_groups:[{id,items:[item IDs],min,max,source_id,quote}] distinguishes alternatives from buying all items; expected_quantities declares quantity for each selectable item. fallbacks:[{item,source_id,quote,tiers:[{conditions:[requirement IDs]}]} keeps preferred order separate from hard eligibility: a lower tier needs proven earlier unavailability under current hard rules, budget, quantity and stock. relations:[{id,left:{item,field},op,right:{item,field}|reference:{id,sku,field},hard,source_id,quote}] binds exact observed reference identity or actually selected counterpart; never guess compatibility.\nA function/role result_contract:{quote,refusal_path,accepted_path,shopper_path,shopper_quote,event_id_path,reconciled_path} is allowed only where the actual tool description verbatim declares each dotted result path and shopper attribution. Runtime extracts separately sourced shopper:<step>:<n> statements; source observed_step defines freshness. A buy role, seller text, refusal text without shopper attribution, an inner success flag or a model draft is not shopper authority. Use the exact extracted source for nested revisions.\nAtomic transactions:[{id,source_id,quote,authority:{source_id,path},updates:[{kind:requirement|rule|procedure|semantics,id|field,action:add|replace|withdraw|set-strength,value,hard}]}] require an actual shopper record at authority path equal to {id,updates}. Requirement replacements retain item/field scope; set-strength changes hard only, withdrawal retires only that ID. Rules include budget, money_unit, expected_quantities, same_seller, criteria, pareto, questions_limit, voucher. Semantic replacements use IDs eligibility_by_item/choice_groups/fallbacks/relations and carry complete new scoped values. No suitable typed authority means preserve a pending scoped revision and request bounded confirmation; do not fabricate authority records.\nThe recovery object gives actual dependency reserves and stage: reconcile, reselect, quote, approve, refresh. A refused nonterminal order must re-enter recovery; never repeat an unchanged refused proposal. Unknown business effects forbid another terminal mutation until actual contract-backed reconciliation says that exact action was not applied; finished stops all calls. result success markers alone prove neither. Obtain fresh exact cart, stock, price, literal currency, required final charges and repeatable approval after affected changes. Shared SKU quantity, seller/voucher eligibility, alternative cardinality and selected compatibility are joint basket constraints.\nUse search_capabilities from actual supplied parameters. work[].search_mode:any|all is optional and applied only to an unambiguous supported argument. Counts/top-k, product kind and a tentative observational hypothesis cannot establish matching semantics or global exhaustion. All query producers preserve the shopper tree. Reuse opened observed profiles to prioritize exact-field questions whose answers could change a candidate branch; never map product keywords to hidden answers. Optional probe:true work must respect recovery reserves."
 
-_PLANNER += "\nUse field @title only for the actual opened listing title. Its contains predicate performs a literal whole-token text check; it proves no product-kind or parent attribute ontology and cannot replace membership. A soft model-token preference may use that observed title without inventing property inheritance.\nReply interpretations reuse this existing planning call: reply_interpretations:[{source_id,action:{tool,args},proposition:EXACT_COPY_OF_SOURCE_reply_scope,parts:[{span:[start,end],quote,kind:accept|reject|neutral|no_preference|condition|answer|revision}]}]. Cover every actual character-bearing clause without overlaps, cite the delivered source/action and copy its runtime-authored reply_scope exactly. Classify the speech act of the actual reply, not the desired next action. Accept/reject means unconditional assent/refusal to that exact proposition; independent conditions and revisions remain separate represented decisions or pending. A context tag or complete quote cannot certify meaning. Optional no-preference applies only to its asked property; it never completes mandatory membership/purchase consent. Do not invent reply_scope or collapse a compound condition into an approval.\nReply accounting: represent every actual substantive shopper clause, including property answers and separately declared nested statements. Quoting the entire reply for one predicate never represents unrelated delivery or functional content. Retain all committed scoped predicates and harmless no-preference/restatement clauses without demanding their withdrawal. An unresolved clause needs a precise detail or scoped revision question; a later ordinary purchase Yes does not relax it. Price-only changes retain valid item-kind evidence but require independently bound fresh payable approval. Initial under/below limits remain strict at final payable, including actual charges and quantity."
+_PLANNER += "\nUse field @title only for the actual opened listing title. Its contains predicate performs a literal whole-token text check; it proves no product-kind or parent attribute ontology and cannot replace membership. A soft model-token preference may use that observed title without inventing property inheritance.\nReply interpretations reuse this existing planning call: reply_interpretations:[{source_id,action:{tool,args},proposition:EXACT_COPY_OF_SOURCE_reply_scope,parts:[{span:[start,end],quote,kind:accept|reject|neutral|no_preference|condition|answer|revision}]}]. Cover every actual character-bearing clause without overlaps, cite the delivered source/action and copy its runtime-authored reply_scope exactly. Classify the speech act of the actual reply, not the desired next action. Accept/reject means unconditional assent/refusal to that exact proposition; independent conditions and revisions remain separate represented decisions or pending. A context tag or complete quote cannot certify meaning. For an actual optional property question with no reply_scope, keep proposition:null and use answer/no_preference parts (never accept); committed same-source field answers and subjective choice explanations are accounted separately. Optional no-preference applies only to its asked property; it never completes mandatory membership/purchase consent. Do not invent reply_scope or collapse a compound condition into an approval.\nReply accounting: represent every actual substantive shopper clause, including property answers and separately declared nested statements. Quoting the entire reply for one predicate never represents unrelated delivery or functional content. Retain all committed scoped predicates and harmless no-preference/restatement clauses without demanding their withdrawal. An unresolved clause needs a precise detail or scoped revision question; a later ordinary purchase Yes does not relax it. Price-only changes retain valid item-kind evidence but require independently bound fresh payable approval. Initial under/below limits remain strict at final payable, including actual charges and quantity."
 
 def _path(value: Any, parts: Any) -> Any:
     if parts is None:
@@ -2964,7 +3020,7 @@ class LivePlan:
         # necessary, but a semantic label alone never clears material text.
         votes=[]
         for _,_,clause in _reply_segments(text):
-            legacy=_reply_frame(clause)
+            legacy=_reply_frame(clause) or _conversational_frame(clause)
             if legacy=='money':
                 outline=self.permission_outline(source_id,clause)
                 if outline is None:return None
@@ -3001,7 +3057,7 @@ class LivePlan:
         if evidence and evidence.get('kind')=='membership':return _reply_polarity(text)
         votes = []
         for _, _, clause in _reply_segments(text):
-            frame = _reply_frame(clause)
+            frame = _reply_frame(clause) or _conversational_frame(clause)
             if frame == 'money':
                 payable = self.decision_evidence().payable(self, lines) if lines else None
                 match = re.fullmatch(r'\s*(?:yes|yep|okay|fine)[, ]+(\d+(?:\.\d+)?)\s+(.+?)\s+is fine[.! ]*', clause, re.I)
@@ -3026,6 +3082,40 @@ class LivePlan:
             words = set(_words(any_value[1]))
             return bool(words and words <= set(_words(question.field)))
         return bool(re.fullmatch(r'(?:i have )?no preference(?: (?:on|for) (?:that|this|'+re.escape(question.field)+r'))?', first, re.I))
+
+    def property_reply_accounted(self, source_id, text):
+        source=self.sources.get(str(source_id),{})
+        question=self.clarifications.questions.get(self.question_actions.get(_stable((source.get('tool'),source.get('args')))))
+        if question is None or self.question_attempt_sources.get(question.identifier)!=str(source_id):return False
+        rows=[]
+        for identifier,row in self.requirements.items():
+            if str(row.get('source_id'))!=str(source_id) or str(row.get('item','1'))!=str(question.item) or row.get('field')!=question.field or row.get('hard',True) is not True or row.get('op','eq') not in {'eq','ne','not_contains'}:continue
+            tree=self.eligibility_by_item.get(str(question.item))
+            if tree and identifier in self.semantic_ids(tree) and identifier not in self.reply_positive_atoms(tree):continue
+            if any(identifier in tier['conditions'] for fallback in self.fallbacks for tier in fallback['tiers']):continue
+            rows.append(row)
+        # Values come from the committed same-source predicate, never a label.
+        observed={str(row[question.field]) for row in self.question_inventory().get(question.item,[]) if question.field in row and isinstance(row[question.field],(str,int,float))}
+        answer_seen=False
+        for part in re.split(r'[.!?;](?!\d)|[—–]|,\s*',text):
+            part=' '.join(part.casefold().replace('’',"'").strip(' ,:').split())
+            if not part:continue
+            if _property_disposition(part,question.field):answer_seen=True;continue
+            if _conversational_frame(part)=='context' or part in {'please','thanks','thank you'}:continue
+            matched=False
+            for row in rows:
+                value=re.escape(str(row.get('value')).casefold())
+                if row.get('op','eq')=='eq':
+                    pattern=r"(?:definitely |(?:i(?:'d| would) (?:go with|choose|like|prefer) )?|(?:an? )?)"+value+r"(?: one)?(?: only| please)?"
+                    matched=bool(re.fullmatch(pattern,part) or re.fullmatch(r'(?:it must be |i (?:need|want|require) )'+value,part))
+                else:matched=bool(re.fullmatch(r"(?:i (?:do not|don't) want |not |without )"+value,part))
+                if matched:answer_seen=True;break
+            if matched:continue
+            # These explain a choice; they establish no additional product fact.
+            if re.fullmatch(r"i(?:'m| am) trying to (?:save|conserve|reduce) [a-z]+(?: [a-z]+)?",part):continue
+            if any(re.fullmatch(re.escape(value.casefold())+r' (?:gets?|is) too [a-z]+',part) for value in observed):continue
+            return False
+        return answer_seen
 
     def compile_reply_interpretations(self, patch):
         """Reuse the planner call; semantic claims cannot manufacture authority."""
@@ -3054,6 +3144,9 @@ class LivePlan:
                 if kind in {'accept','reject'}:vote_claims.append(kind=='accept')
                 elif kind not in {'neutral','no_preference','condition','answer','revision'}:valid=False;break
             if not valid or any(ch.isalnum() and not any(a<=i<b for a,b in intervals) for i,ch in enumerate(text)):
+                continue
+            if not vote_claims and record.get('proposition') is None and self.property_reply_accounted(source_id,text):
+                self.reply_interpretations[source_id]={'property':True,'text':text,'signature':_stable((source.get('tool'),source.get('args')))}
                 continue
             outline = self.semantic_permission(source_id,record,text,vote_claims[0]) if vote_claims and len(set(vote_claims))==1 else None
             if not vote_claims or len(set(vote_claims))!=1 or outline is None or outline!=vote_claims[0]:
@@ -3122,6 +3215,9 @@ class LivePlan:
                 self.reply_neutral_sources[source_id]=text
                 self.pending_reply_conditions.pop(source_id,None)
                 continue
+            if self.property_reply_accounted(source_id,text):
+                self.pending_reply_conditions.pop(source_id,None)
+                continue
             pending = []
             for clause in _statement_parts(text):
                 low = clause.casefold().replace('’', "'")
@@ -3188,10 +3284,11 @@ class LivePlan:
                         represented = True
                 # Conditional money bounds are retained separately, and checked
                 # against the final exact payable rather than a sampled price.
-                bound = re.fullmatch(r"(?:if |only if )?(?:it(?:'s| is) |the total is |it stays )?(under|below|less than|at most|no more than)\s+(\d+(?:\.\d+)?)\s*" + re.escape(str(self.plan.get('money_unit', ''))) + r"", low, re.I) if self.plan.get('money_unit') else None
-                if bound:
-                    self.reply_budget_bounds[source_id, clause] = {'value': bound[2], 'unit': self.plan['money_unit'], 'strict': bound[1] in {'under', 'below', 'less than'}}
-                    represented = True
+                money_text=re.sub(r"^(?:if |only if )?(?:it(?:'s| is) |the total is |it stays )?",'',low)
+                bounds=list(_source_money_comparisons(money_text,str(self.plan.get('money_unit','')),complete=True)) if self.plan.get('money_unit') else []
+                if len(bounds)==1:
+                    self.reply_budget_bounds[source_id, clause]=bounds[0]
+                    represented=True
                 if not represented:
                     pending.append(clause)
             if pending:
@@ -3230,10 +3327,14 @@ class LivePlan:
         budget, unit = self.plan.get('budget'), str(self.plan.get('money_unit', ''))
         bounds = list(self.reply_budget_bounds.values())
         if budget is not None and unit:
-            amount = re.escape(str(budget))
-            if re.search(r'(?<!not )(?<!or )\b(?:under|below|less than)\s+' + amount + r'\s+' + re.escape(unit) + r'\b', text, re.I):
-                bounds.append({'value': budget, 'unit': unit, 'strict': True})
-        return all(total is not None and total.unit == _label(row['unit']) and (_decimal(total.amount) < _decimal(row['value']) if row['strict'] else _decimal(total.amount) <= _decimal(row['value'])) for row in bounds)
+            bounds.extend(row for row in _source_money_comparisons(text,unit) if _decimal(row['value'])==_decimal(budget))
+        for row in bounds:
+            if row.get('unresolved') or total is None or total.unit!=_label(row['unit']):return False
+            actual,limit=_decimal(total.amount),_decimal(row['value'])
+            if row.get('lower'):
+                if not (actual>limit if row['strict'] else actual>=limit):return False
+            elif not (actual<limit if row['strict'] else actual<=limit):return False
+        return True
 
     def schedule_observed_question(self):
         """Use revisable store evidence to choose one useful optional property."""
