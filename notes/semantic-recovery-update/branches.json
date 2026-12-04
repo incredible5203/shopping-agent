@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "implementation_commit": "bc9b6d4ddd8d925ad10637d1e0c212ac2c6cafd3",
+  "checkpoint_commit": "dd7884b61fcd1b4645cd0b403dd517d8702b8115",
+  "checkpoint_tag": "semantic-recovery-ready-v1",
+  "gate": "1393 tests passed; delivery/model/size/source and preservation/reproducibility checks passed before branch creation.",
+  "branches": [
+    {
+      "name": "refine/single-precision",
+      "commit": "dd7884b61fcd1b4645cd0b403dd517d8702b8115",
+      "family": "single_precision",
+      "role": "family_refinement",
+      "refinement_candidate_slots": 1
+    },
+    {
+      "name": "refine/multi-optimizer",
+      "commit": "dd7884b61fcd1b4645cd0b403dd517d8702b8115",
+      "family": "multi_optimizer",
+      "role": "family_refinement",
+      "refinement_candidate_slots": 1
+    },
+    {
+      "name": "refine/mixed-adaptive",
+      "commit": "dd7884b61fcd1b4645cd0b403dd517d8702b8115",
+      "family": "mixed_adaptive",
+      "role": "family_refinement",
+      "refinement_candidate_slots": 1
+    },
+    {
+      "name": "integrate/family-refinements",
+      "commit": "dd7884b61fcd1b4645cd0b403dd517d8702b8115",
+      "family": null,
+      "role": "integration",
+      "refinement_candidate_slots": 0
+    }
+  ],
+  "counts": {
+    "active_submission_families": 3,
+    "completed_checkpoint_controls": 3,
+    "planned_refinement_candidate_slots": 3,
+    "maximum_control_plus_changed_candidate_versions": 6,
+    "distinct_implementations_immediately_after_branch_creation": 3,
+    "additional_distinct_refinement_implementations_currently": 0,
+    "integration_branch_additional_miners": 0
+  },
+  "optional_refinements_implemented": false,
+  "current_artifact_sha256": {
+    "single_precision": "4cfa75d88b2cea95643ab422e504ca1837ab8e45bd1c60af9d6427f5126a7b9b",
+    "multi_optimizer": "012e17c8fa5d22ce8f978a4a2e7525d41c40156d316868a804aeb4771bd93044",
+    "mixed_adaptive": "1c6ca9c726a69693eb8665c37b52e8194709dcdbdf49566669e42144b2fa4e3b"
+  },
+  "scope": "Local development branches from the same completed three-agent checkpoint. No additional active family, wallet action, submission, live score or remote push."
+}

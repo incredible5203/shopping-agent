@@ -289,8 +289,8 @@ commit messages and Korean user-facing reports.
 - [x] Research decisions and starting source identities recorded.
 - [x] Two-stage order and gate defined in this plan.
 - [x] Stage A implemented in all three families.
-- [ ] Joint G-A verification and actual `C_ready` recorded.
-- [ ] Stage B branches created from `C_ready`.
+- [x] Joint G-A verification and actual `C_ready` recorded: `dd7884b`, tag `semantic-recovery-ready-v1`.
+- [x] Stage B branches created from `C_ready`; see the [actual branch record](semantic-recovery-update/branches.json).
 - [ ] Refinements compared, accepted changes integrated and jointly verified.
 
 The unchecked items are future work. This document does not claim their

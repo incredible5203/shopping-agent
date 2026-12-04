@@ -15,6 +15,10 @@ Implementation commit: `bc9b6d4ddd8d925ad10637d1e0c212ac2c6cafd3`.
 The [source and evidence manifest](semantic-recovery-update/manifest.json)
 binds the tested inputs. The completed checkpoint is named by the local tag
 `semantic-recovery-ready-v1`; its branch-creation record is added separately.
+Completed checkpoint: `dd7884b61fcd1b4645cd0b403dd517d8702b8115`.
+The [actual branch record](semantic-recovery-update/branches.json) confirms
+three refinement branches and one integration branch created from it; optional
+refinement code remains future work.
 
 | Family | Current submission | UTF-8 bytes | Source and artifact SHA-256 |
 | --- | --- | ---: | --- |

@@ -23,3 +23,5 @@ provider compliance, registration, submission or remote push is established.
 The [manifest](manifest.json) binds the tested implementation commit, artifacts,
 immutable references and raw evidence. The branch record is added after the
 checkpoint exists and does not change those source bindings.
+The [branch record](branches.json) contains the actual completed tag/commit,
+four branch references, three refinement slots and three active families.

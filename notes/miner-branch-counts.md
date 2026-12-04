@@ -57,9 +57,18 @@ count explicitly rather than automatically creating a cross-product of miners.
 
 ## Creation and delivery status
 
-The implementation record supplies the actual completion gate, source hashes,
-validation commands and checkpoint identity. Branches may be created only
-after that gate passes for the complete three-family set. Branch creation is
-not proof that optional refinements have already been implemented or evaluated.
-The active registry continues to contain exactly three families and one
-standalone submission file per family.
+The joint gate passed 1,393 offline tests and delivery/preservation/build checks.
+Implementation commit: `bc9b6d4`; completed checkpoint: `dd7884b`, named by the
+local annotated tag `semantic-recovery-ready-v1`.
+
+All three refinement branches and the integration branch were created from
+that checkpoint. The [actual branch record](semantic-recovery-update/branches.json)
+contains full Git identities and candidate counts. Every branch initially
+contains the same completed three-agent set. Optional refinement code has not
+yet changed any candidate, so there are currently three distinct current
+implementations and zero additional distinct refinement implementations.
+
+The active registry still contains exactly three families and one standalone
+submission file per family. No additional miner is created by the integration
+branch. Branch creation is not evidence that optional improvements have been
+implemented, evaluated, registered or submitted.
