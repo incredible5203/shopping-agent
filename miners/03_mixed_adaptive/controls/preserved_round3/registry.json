@@ -1,0 +1,96 @@
+{
+  "family": "mixed_adaptive",
+  "title": "Mixed adaptive strategy",
+  "artifact": "miners/03_mixed_adaptive/agent.py",
+  "role": "development_candidate",
+  "development_baseline": {
+    "family": "mixed_adaptive",
+    "baseline_id": "mixed_adaptive.v1",
+    "artifact": "miners/03_mixed_adaptive/baselines/v1/agent.py",
+    "sha256": "2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73",
+    "bytes": 92882,
+    "original_artifact": "miners/03_mixed_adaptive/agent.py",
+    "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+  },
+  "derivation": "Reviewed winner mechanisms independently reimplemented; original winner files are preserved as research baselines. This is not a literal source fork or a measured performance descendant.",
+  "baseline_sources_role": "historical_research_donors",
+  "baseline_sources": [
+    {
+      "version": "06b105ae-7172-74b7-8000-55560959112a",
+      "path": "winners/agents/06b105ae-7172-74b7-8000-55560959112a/agent.py",
+      "sha256": "83e6908e9bf4b25032b8486d5f79ea58e90014dbf43e6f256b3a6c76d3319a30",
+      "name": "REIGN"
+    },
+    {
+      "version": "06b09b00-4a6a-7ea4-8000-24cdb7213321",
+      "path": "winners/agents/06b09b00-4a6a-7ea4-8000-24cdb7213321/agent.py",
+      "sha256": "e4bb720f55c10c164c911ca8100e69f5e409c9e22b4e863c5cb3be9993137994",
+      "name": "Ken"
+    }
+  ],
+  "feature_sources": [
+    {
+      "version": "06b04862-d027-72e3-8000-e940138627b3",
+      "name": "child",
+      "path": "winners/research/raw-leaders/06b04862-d027-72e3-8000-e940138627b3/agent.py",
+      "sha256": "b4261eed9381afbdbf7db3f58e88300ebbea701e5bd0e53c9dd1e670c1d5e74c",
+      "review": "winners/notes/child-hidden-needs-ko.md",
+      "adoption": "Independent observed-field question ledger, one-property questions and item fairness. No learned winner coefficients or claim of established hidden-needs superiority."
+    }
+  ],
+  "mechanisms": [
+    "REIGN: observed search, changes and final checks",
+    "Ken: question planning, exclusions and references"
+  ],
+  "enhancements": [
+    "Separate request, procedure and basket revisions",
+    "Fresh evidence required to clear stale facts",
+    "Exact approval snapshots and question reserves",
+    "Five initial samples with change and clarification priority",
+    "Observed-field clarification with per-property answer provenance",
+    "Current item, SKU, quantity and payable-cost eligibility",
+    "Persistent revisions, explicit field binding and semantic uncertainty",
+    "Positive product-kind membership and discovered inventory coverage",
+    "Separate hard-exclusion and optimality evidence",
+    "Objective-specific dominance, final-total and bounded joint search",
+    "Canonical requirement/procedure fingerprints and exact approval snapshots",
+    "Atomic critical patches with field-specific repair diagnostics",
+    "Dependency-aware queues, bounded inference and identical-envelope recovery",
+    "Ken-inspired Haiku director, bounded non-thinking Sonnet 5 specialist and Luna recovery",
+    "Explicit OpenRouter thinking controls and actual usage telemetry",
+    "Context limits and record-only latency telemetry; no measured performance claim"
+  ],
+  "inference_policy": {
+    "provider": "openrouter",
+    "roles": {
+      "LIGHT": "anthropic/claude-haiku-5.5",
+      "SPECIALIST": "anthropic/claude-sonnet-5",
+      "FALLBACK": "openai/gpt-6-luna"
+    },
+    "reasoning_controls": {
+      "anthropic/claude-haiku-5.5": {
+        "enabled": false
+      },
+      "anthropic/claude-sonnet-5": {
+        "enabled": false
+      },
+      "openai/gpt-6-luna": {
+        "effort": "none"
+      }
+    },
+    "model_override": "approved_roles_only"
+  },
+  "preflight": {
+    "bytes": 272012,
+    "sha256": "71e26ed46429e72c15c760314adb71fcd1c7466208fa5a94daa3edc67abd4394",
+    "safety_limit_bytes": 900000,
+    "headroom_bytes": 627988,
+    "utf8": true,
+    "syntax": true,
+    "single_entry_point": true,
+    "local_static_checks": true,
+    "server_acceptance_guaranteed": false
+  },
+  "practice_evaluated": false,
+  "submitted": false
+}
