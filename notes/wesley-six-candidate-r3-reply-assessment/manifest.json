@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "status": "reply_assessed_plan_refined_implementation_pending",
+  "reply_commit": "ee82453eb4b86c36dcb7b139f75b8849d912195e",
+  "starting_tree": "a7abd25b880b6c71427a3759c1ecbbfdf9a6be2e",
+  "assessment_commit": "30333ee14a2e587a9139758bf3493dcc46399759",
+  "delivery_commit": "e139b4bb889d2a2290db93bb754aa7813c0db810",
+  "source_input_commit": "d017022438be9dd40bcf8b6ae7ce965fa1774b50",
+  "accepted_refinements": [
+    "Same actual question may provide an unambiguous local referent, without a global alias/prefix rule or mandatory extra message.",
+    "Withdraw our misattribution of objective X0 superiority; accept the actual provisional keep-X0 recommendation.",
+    "Retain full public TF6 and reviewer-held-out acceptance plans."
+  ],
+  "unchanged_candidates": 6,
+  "original_files_git_verified_unchanged": 3792,
+  "focused_checks": {
+    "mixed": {
+      "unchanged_script_controller_scenarios": 12,
+      "returncode": 0,
+      "stdout_matches_published_bytes": true
+    },
+    "multi": {
+      "source_entrypoint_executions": 18,
+      "expected_positive_runs": 10,
+      "positive_runs_buying": 6,
+      "short_form_positive_runs_reproducing_gap": 4,
+      "expected_negative_runs": 8,
+      "negative_runs_blocked": 8,
+      "hangs": 0,
+      "escaped_episode_errors": 0,
+      "pre_episode_dependency_failure_preserved": true
+    }
+  },
+  "counts_scope": "Scripted current-controller observations, including known defects, not passing repairs or new full-suite/live performance results. Artifact byte equality is verified; focused multi execution used sources only.",
+  "prior_complete_suite": {
+    "summary": {
+      "path": "notes/six-candidate-r2-remediation/full-suite.json",
+      "bytes": 3776,
+      "sha256": "3305bbfc5d37cec3d64400090a7b76e4c04d53736259f7a20ae232b33934044d"
+    },
+    "xml": {
+      "path": "notes/six-candidate-r2-remediation/full-suite.xml",
+      "bytes": 884014,
+      "sha256": "d8dc725ea47ccded0f282b5036baf14eee8d78e0b2f91d573b91fc0fc4111b39"
+    },
+    "tests": 3036,
+    "historical_result": true,
+    "new_whole_suite_run": false
+  },
+  "preservation": {
+    "path": "notes/wesley-six-candidate-r3-reply-assessment/preservation.json",
+    "bytes": 953,
+    "sha256": "13c3ba4485a93f70a1aff164ebc0acabf2a2d5eb592e73cc68f7358e0130672c"
+  },
+  "checked_nested_bindings": 50,
+  "local_markdown_links_checked_before_manifest": 26,
+  "scope": "New English assessment and focused evidence only. No original file/source/test/build/policy/history rewrite, archived winner execution, paid inference, live practice, wallet/registration/submission action, external feedback message or push.",
+  "files": [
+    {
+      "path": "../../public/oro/trajectory-viewer/tests/fixtures/oro-episodes/TF6-recovery-200000.json",
+      "bytes": 49993,
+      "sha256": "e525a376dbe6d07704c6a1170dd6e0e57f5ecb721c31fadbc500709f98dafaa7"
+    },
+    {
+      "path": "implementations/mixed_adaptive/agent.py",
+      "bytes": 401810,
+      "sha256": "31e9d96795668b6c50624762eea9cdc36d2b6bfd96e97a296b56da9a60fb74ec"
+    },
+    {
+      "path": "implementations/mixed_adaptive/alternate.py",
+      "bytes": 125807,
+      "sha256": "551767a666568080294b075e87044500d8d6786c0b285b129b575aa2a2d5c59c"
+    },
+    {
+      "path": "implementations/multi_optimizer/agent.py",
+      "bytes": 232703,
+      "sha256": "4d76ba5024354dadc827b275a930b6ed2550b6f927550f8994962ab6c7c47f88"
+    },
+    {
+      "path": "implementations/multi_optimizer/alternate.py",
+      "bytes": 149511,
+      "sha256": "92e5692841749d9549b4090a0a543b475982d70fff7ce6a9b45b2d626326aeda"
+    },
+    {
+      "path": "implementations/single_precision/agent.py",
+      "bytes": 244514,
+      "sha256": "98a72407d0c2ca7557dfc2787183e03ccc639b3366c518a0ffc8cc60f23941c3"
+    },
+    {
+      "path": "implementations/single_precision/alternate.py",
+      "bytes": 163154,
+      "sha256": "283a36dd564e11c316196e5457653a553efc0ccbce47d3edb903ecfb1a4160ec"
+    },
+    {
+      "path": "miners/02_multi_optimizer/agent.py",
+      "bytes": 232703,
+      "sha256": "4d76ba5024354dadc827b275a930b6ed2550b6f927550f8994962ab6c7c47f88"
+    },
+    {
+      "path": "miners/02_multi_optimizer/agent_v1.py",
+      "bytes": 149511,
+      "sha256": "92e5692841749d9549b4090a0a543b475982d70fff7ce6a9b45b2d626326aeda"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/REVIEW_Wesley_six_candidates_r3.md",
+      "bytes": 19080,
+      "sha256": "39343553442bd81c226d7fe4901580a6e0e1eccd720cdcc47a8e59188bc2cfd0"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/agent.py",
+      "bytes": 401810,
+      "sha256": "31e9d96795668b6c50624762eea9cdc36d2b6bfd96e97a296b56da9a60fb74ec"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/agent_v1.py",
+      "bytes": 125807,
+      "sha256": "551767a666568080294b075e87044500d8d6786c0b285b129b575aa2a2d5c59c"
+    },
+    {
+      "path": "miners/six-candidates.json",
+      "bytes": 20695,
+      "sha256": "2f8c00b32ef4711cc313654f62bad14e6732fa8ff57a5be570e122f02153b911"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/README.md",
+      "bytes": 9177,
+      "sha256": "c646d4a9283445f0c97b6601d0f5e5ac44eb455369a928a0ad0cbb5d8808c34d"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/mixed/common7.py",
+      "bytes": 3045,
+      "sha256": "52e66f1d4cac88c1bc7b933fc3f6df0f4e98a000ef729abbcf24c15c204bc0ec"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/mixed/p7_x1_residual.py",
+      "bytes": 3258,
+      "sha256": "c245e12e61e781810f82f1bf5e1e60fac2c30a94640666ed1d8f382b39a81e42"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/mixed/x0world.py",
+      "bytes": 17884,
+      "sha256": "2591e1efb8f9fdc537acd87da8814b474bc13aec9f71809d7bd9d6994cde72d3"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/mixed/x1world.py",
+      "bytes": 21568,
+      "sha256": "34adf2cfacadb4ba1875042203a7e31b448f015a0fb098c5798a8fa0c21ee23c"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/multi/h7.py",
+      "bytes": 19256,
+      "sha256": "c3d22f566d0ece6d1479dfff729132b43e7dc706713314c93baf568d22a9b163"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/multi/q03_fact_answers.py",
+      "bytes": 4560,
+      "sha256": "55a038c78ddbdc874b627fbc955853c0f307cdae1d511d4c5bb1a54adb916943"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round9-30333ee/r9_mixed_checks.out",
+      "bytes": 2485,
+      "sha256": "d0cf3e8d3d9346721a635e34d38279a8577ef7195ffdedff289da62e46d0de12"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round9-30333ee/r9_mixed_checks.py",
+      "bytes": 2560,
+      "sha256": "7081d1bed213c382a750ff9bede077df48e7ff9bbb60089acc4d9d4fc2518c1a"
+    },
+    {
+      "path": "notes/six-candidate-r2-remediation/full-suite.json",
+      "bytes": 3776,
+      "sha256": "3305bbfc5d37cec3d64400090a7b76e4c04d53736259f7a20ae232b33934044d"
+    },
+    {
+      "path": "notes/six-candidate-r2-remediation/full-suite.xml",
+      "bytes": 884014,
+      "sha256": "d8dc725ea47ccded0f282b5036baf14eee8d78e0b2f91d573b91fc0fc4111b39"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r3-assessment/mixed.md",
+      "bytes": 21425,
+      "sha256": "b823588ee1fc1b822c9973650b797b304983aeed418033da473caa47f6e5f71f"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r3-feedback-reply.md",
+      "bytes": 5710,
+      "sha256": "10ccfd7b6fc45ba7f4b30f40136fa04ba3a2c6afbab20d306e3e26becf09d965"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r3-reply-assessment.md",
+      "bytes": 8365,
+      "sha256": "fbd3eccc6ce09b1f279518c3c085b09cf3695dbea7140743a6d2f191f07d6d02"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r3-reply-assessment/mixed.md",
+      "bytes": 5371,
+      "sha256": "696091f0f31856d5323ee45d0da6b3f38397919635e728be436dceffb7dc3670"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r3-reply-assessment/mixed/r9_mixed_checks.replay.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r3-reply-assessment/mixed/r9_mixed_checks.replay.out",
+      "bytes": 2485,
+      "sha256": "d0cf3e8d3d9346721a635e34d38279a8577ef7195ffdedff289da62e46d0de12"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r3-reply-assessment/mixed/replay.json",
+      "bytes": 6168,
+      "sha256": "8f167b0b2def7fae0c2a2db88ec1c4a8bd85c577c600e8bf8f27b12c585b7085"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r3-reply-assessment/mixed/replay.py",
+      "bytes": 2579,
+      "sha256": "fb4d174ade2df50d3dbf76f2c58afc8c4cd34a335a898b33580758cef0c03aad"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r3-reply-assessment/multi.md",
+      "bytes": 9741,
+      "sha256": "5d4b3a6c6e23e36fb2e67d6ebd86017e56aeab3d5451b724336f42cc2bd4edbf"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r3-reply-assessment/multi/controls.py",
+      "bytes": 6631,
+      "sha256": "55540ea40b3f2b4a3906ae5a9c4e54bf6ab5dd0d05e040938456f8a9eae29db1"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r3-reply-assessment/multi/dependency-failure.stderr.txt",
+      "bytes": 1127,
+      "sha256": "4f909e2fb24ee5fb9c18d49b65f91035c39ba74f11def4c583664baff453e1e1"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r3-reply-assessment/multi/dependency-failure.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r3-reply-assessment/multi/results.json",
+      "bytes": 157660,
+      "sha256": "603022bdb8daf3720d958f7f1107db80cf371bb1428f2a7c1cfb3f466dd6045a"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r3-reply-assessment/multi/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r3-reply-assessment/multi/stdout.json",
+      "bytes": 3538,
+      "sha256": "bea66bac2696a408cf78a4e1c6294ae26997faa27d0ceb3ed070fa1be85b657d"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r3-reply-assessment/multi/validation.json",
+      "bytes": 1740,
+      "sha256": "cfcf1dbc2bafa26329bb6afba693b9e6838f441d2391783819e692005afcd378"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r3-reply-assessment/preservation.json",
+      "bytes": 953,
+      "sha256": "13c3ba4485a93f70a1aff164ebc0acabf2a2d5eb592e73cc68f7358e0130672c"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r3-reply-assessment/targets.json",
+      "bytes": 14014,
+      "sha256": "a9351f6a6d7678c57baa4c9ed300c1fd970d9e0992cd305322b3bc07df0adde1"
+    }
+  ]
+}

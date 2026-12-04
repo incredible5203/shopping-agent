@@ -1,0 +1,20 @@
+--- 1. X0-A2 attribution (suite world, withdrawal answered "No, I still want that.")
+X0 hidden='Any bulb is fine, as long as it stays within my budget.'  -> bought=- msgs=3 outcome=unresolved
+      questions: ['For the requested item, do you have a requirement for bulb type? Please give the value or limit', 'Do you withdraw this unresolved condition: Any bulb is fine? Yes withdraws only it; otherwise s', 'Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300']
+X0 hidden='Any bulb is fine.'                                        -> bought=- msgs=3 outcome=unresolved
+      questions: ['For the requested item, do you have a requirement for bulb type? Please give the value or limit', 'Do you withdraw this unresolved condition: Any bulb is fine? Yes withdraws only it; otherwise s', 'Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300']
+X0 hidden='No preference. Keep it within my budget.'                 -> bought=['L01'] msgs=2 outcome=finished
+X0 hidden='No preference.'                                           -> bought=['L01'] msgs=2 outcome=finished
+--- 2. price-matched approval in the suite world (L02 costs 2400 US cents)
+X0 approve='Yes, 2400 US cents is fine.'    -> bought=- msgs=2 outcome=unresolved
+X1 approve='Yes, 2400 US cents is fine.'    -> bought=- msgs=2 outcome=unresolved (generic)
+X0 approve='Perfect, please buy it.'        -> bought=- msgs=2 outcome=unresolved
+X1 approve='Perfect, please buy it.'        -> bought=- msgs=2 outcome=unresolved (generic)
+X0 approve='Yes.'                           -> bought=['L02'] msgs=2 outcome=finished
+X1 approve='Yes.'                           -> bought=['L02'] msgs=2 outcome=finished (generic)
+--- 3. X1-A2: both rules proposed with the whole quote; comma versus full stop
+proposed targets: ['test:bulb', 'test:nohalogen']
+v3  'LED only, I do not want halogen.'           mode=whole wd=False withdraw='-'                      -> bought=-       steps=7  msgs=2 calls=15 escape=None
+      diags: ['purchase proof is incomplete or infeasible', 'purchase proof is incomplete or infeasible'] | questions: ['For item 1, what do you require for bulb type?', 'May I buy 1 x Studio LED Desk Lamp - Black {"bulb type": "LE']
+proposed targets: ['test:bulb', 'test:nohalogen']
+v3  'LED only. I do not want halogen.'           mode=whole wd=False withdraw='-'                      -> bought=['L02'] steps=8  msgs=2 calls=8  escape=None

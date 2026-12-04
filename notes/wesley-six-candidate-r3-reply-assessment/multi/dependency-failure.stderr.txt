@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/wesley-six-candidate-r3-reply-assessment/multi/controls.py", line 89, in <module>
+    result = h.run(ROOT / target, world, contract(negative), relate=h.relate_member_only,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-probes/round8-e139b4b/multi/h7.py", line 341, in run
+    module = load(agent)
+             ^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-probes/round8-e139b4b/multi/h7.py", line 42, in load
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py", line 22, in <module>
+    from src.agent.proxy_client import ProxyClient
+  File "/work/_tensor/oro/public/oro/src/agent/proxy_client.py", line 14, in <module>
+    import requests
+ModuleNotFoundError: No module named 'requests'

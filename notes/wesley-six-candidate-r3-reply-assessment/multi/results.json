@@ -1,0 +1,4616 @@
+{
+  "reply_commit": "ee82453",
+  "source_checkpoint": "d017022438be9dd40bcf8b6ae7ce965fa1774b50",
+  "delivery": "e139b4bb889d2a2290db93bb754aa7813c0db810",
+  "witnesses": [
+    {
+      "path": "implementations/multi_optimizer/agent.py",
+      "bytes": 232703,
+      "sha256": "4d76ba5024354dadc827b275a930b6ed2550b6f927550f8994962ab6c7c47f88"
+    },
+    {
+      "path": "implementations/multi_optimizer/alternate.py",
+      "bytes": 149511,
+      "sha256": "92e5692841749d9549b4090a0a543b475982d70fff7ce6a9b45b2d626326aeda"
+    },
+    {
+      "path": "miners/02_multi_optimizer/agent.py",
+      "bytes": 232703,
+      "sha256": "4d76ba5024354dadc827b275a930b6ed2550b6f927550f8994962ab6c7c47f88"
+    },
+    {
+      "path": "miners/02_multi_optimizer/agent_v1.py",
+      "bytes": 149511,
+      "sha256": "92e5692841749d9549b4090a0a543b475982d70fff7ce6a9b45b2d626326aeda"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/multi/h7.py",
+      "bytes": 19256,
+      "sha256": "c3d22f566d0ece6d1479dfff729132b43e7dc706713314c93baf568d22a9b163"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/multi/q03_fact_answers.py",
+      "bytes": 4560,
+      "sha256": "55a038c78ddbdc874b627fbc955853c0f307cdae1d511d4c5bb1a54adb916943"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r3-feedback-reply.md",
+      "bytes": 5710,
+      "sha256": "10ccfd7b6fc45ba7f4b30f40136fa04ba3a2c6afbab20d306e3e26becf09d965"
+    }
+  ],
+  "witnesses_unchanged": true,
+  "records": [
+    {
+      "target": "implementations/multi_optimizer/agent.py",
+      "case": "full-name-positive",
+      "expected": {
+        "buy": "a",
+        "rationale": "Exact observed value and consistent answer to the asked atom."
+      },
+      "query": "Buy one widget that is plastic within 100 credits.",
+      "products": [
+        {
+          "product_id": "a",
+          "title": "Widget A",
+          "category": "widgets",
+          "price": 20,
+          "currency": "credits",
+          "in_stock": true,
+          "seller": "S",
+          "facts": {
+            "material": "Tritan copolyester"
+          }
+        }
+      ],
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        "For Widget A (a), is its material value Tritan copolyester the same as plastic ? Please answer about this fact alone, rather than the whole shopping request."
+      ],
+      "replies": [
+        "Yes, Tritan copolyester is a plastic."
+      ],
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "For Widget A (a), is its material value Tritan copolyester the same as plastic ? Please answer about this fact alone, rather than the whole shopping request."
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "buy",
+          "args": {
+            "product_id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "compile",
+          "hash": "db7ca650282e626d8629381fba0a56c712393a1fc060d67322586a394ad1ae86"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 10153,
+          "output_budget": 5000,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 12255,
+          "output_reserve_tokens": 5000,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "relate",
+          "hash": "432988283268955d9d169af8ee3f4cc25fa362a12e9f78d46fced13aed705a1e"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 2962,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 5064,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.002",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "mode": "focused_bounds",
+          "confidence": 0.25,
+          "profile_revision": 1,
+          "sample_count": 1,
+          "category_count": 1
+        },
+        {
+          "event": "acquisition_mode",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+          "profile_revision": 1,
+          "mode": "focused_bounds",
+          "competitive_count": 1
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "interpret",
+          "hash": "d6646327cd86d8f85448b9e64df6a77767bad3dd3ae369c701bc1a00b87b33f7"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "interpret",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "shape": "d02eed56a36f8c74392d77a52fae36e9901527c94ced0723f281842912231616",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 4805,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 1,
+          "estimated_prompt_tokens": 6906,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.003",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "shopper_reply",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "kind": "meaning",
+          "resolved": true,
+          "request_revision": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "interpretation_reused",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "reason": "fresh physical facts match the prior scoped semantic evidence"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "terminal",
+          "terminal": true,
+          "nested_source": false
+        }
+      ],
+      "inference_calls": 3,
+      "hung": false,
+      "escaped_error": null
+    },
+    {
+      "target": "implementations/multi_optimizer/agent.py",
+      "case": "same-question-short-name-positive",
+      "expected": {
+        "buy": "a",
+        "rationale": "The single asked observed material is the locally supplied referent; no separate condition."
+      },
+      "query": "Buy one widget that is plastic within 100 credits.",
+      "products": [
+        {
+          "product_id": "a",
+          "title": "Widget A",
+          "category": "widgets",
+          "price": 20,
+          "currency": "credits",
+          "in_stock": true,
+          "seller": "S",
+          "facts": {
+            "material": "Tritan copolyester"
+          }
+        }
+      ],
+      "finished": false,
+      "purchases": [],
+      "messages": [
+        "For Widget A (a), is its material value Tritan copolyester the same as plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+        "Your requirement \"Yes, Tritan is a plastic\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+      ],
+      "replies": [
+        "Yes, Tritan is a plastic.",
+        "Yes."
+      ],
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "For Widget A (a), is its material value Tritan copolyester the same as plastic ? Please answer about this fact alone, rather than the whole shopping request."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Your requirement \"Yes, Tritan is a plastic\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+          }
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "plastic"
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "compile",
+          "hash": "db7ca650282e626d8629381fba0a56c712393a1fc060d67322586a394ad1ae86"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 10153,
+          "output_budget": 5000,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 12255,
+          "output_reserve_tokens": 5000,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "relate",
+          "hash": "432988283268955d9d169af8ee3f4cc25fa362a12e9f78d46fced13aed705a1e"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 2962,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 5064,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.002",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "mode": "focused_bounds",
+          "confidence": 0.25,
+          "profile_revision": 1,
+          "sample_count": 1,
+          "category_count": 1
+        },
+        {
+          "event": "acquisition_mode",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+          "profile_revision": 1,
+          "mode": "focused_bounds",
+          "competitive_count": 1
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "interpret",
+          "hash": "dbe85f2582e9e4ab967237e8688dc6ee6dfda02e034bd3fcba0071d55fbc508d"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "interpret",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "shape": "d02eed56a36f8c74392d77a52fae36e9901527c94ced0723f281842912231616",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 4793,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 1,
+          "estimated_prompt_tokens": 6894,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.003",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "shopper_reply",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "kind": "meaning",
+          "resolved": false,
+          "request_revision": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "shopper_reply",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "kind": "need_detail",
+          "resolved": false,
+          "request_revision": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "search_refinement",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "count": 1,
+          "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+        },
+        {
+          "event": "acquisition_mode",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+          "profile_revision": 1,
+          "mode": "focused_bounds",
+          "competitive_count": 1
+        },
+        {
+          "event": "blocked",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "reason": "unresolved request revisions"
+        }
+      ],
+      "inference_calls": 3,
+      "hung": false,
+      "escaped_error": null
+    },
+    {
+      "target": "implementations/multi_optimizer/agent.py",
+      "case": "pronoun-positive",
+      "expected": {
+        "buy": "a",
+        "rationale": "Existing scoped pronoun answer positive control."
+      },
+      "query": "Buy one widget that is plastic within 100 credits.",
+      "products": [
+        {
+          "product_id": "a",
+          "title": "Widget A",
+          "category": "widgets",
+          "price": 20,
+          "currency": "credits",
+          "in_stock": true,
+          "seller": "S",
+          "facts": {
+            "material": "Tritan copolyester"
+          }
+        }
+      ],
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        "For Widget A (a), is its material value Tritan copolyester the same as plastic ? Please answer about this fact alone, rather than the whole shopping request."
+      ],
+      "replies": [
+        "Yes, it is."
+      ],
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "For Widget A (a), is its material value Tritan copolyester the same as plastic ? Please answer about this fact alone, rather than the whole shopping request."
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "buy",
+          "args": {
+            "product_id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "compile",
+          "hash": "db7ca650282e626d8629381fba0a56c712393a1fc060d67322586a394ad1ae86"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 10153,
+          "output_budget": 5000,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 12255,
+          "output_reserve_tokens": 5000,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "relate",
+          "hash": "432988283268955d9d169af8ee3f4cc25fa362a12e9f78d46fced13aed705a1e"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 2962,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 5064,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.002",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "mode": "focused_bounds",
+          "confidence": 0.25,
+          "profile_revision": 1,
+          "sample_count": 1,
+          "category_count": 1
+        },
+        {
+          "event": "acquisition_mode",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+          "profile_revision": 1,
+          "mode": "focused_bounds",
+          "competitive_count": 1
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "interpret",
+          "hash": "01502b348f1f1bccd0de7db734e6eef367016c63f633a588a8ca2edbeb21e9db"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "interpret",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "shape": "d02eed56a36f8c74392d77a52fae36e9901527c94ced0723f281842912231616",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 4779,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 1,
+          "estimated_prompt_tokens": 6880,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.003",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "shopper_reply",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "kind": "meaning",
+          "resolved": true,
+          "request_revision": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "interpretation_reused",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "reason": "fresh physical facts match the prior scoped semantic evidence"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "terminal",
+          "terminal": true,
+          "nested_source": false
+        }
+      ],
+      "inference_calls": 3,
+      "hung": false,
+      "escaped_error": null
+    },
+    {
+      "target": "implementations/multi_optimizer/agent.py",
+      "case": "full-name-negative-selection",
+      "expected": {
+        "buy": "b",
+        "rationale": "Reject a for the actual ne atom, then use an exact consistent answer for b."
+      },
+      "query": "Buy one widget that is not plastic within 100 credits.",
+      "products": [
+        {
+          "product_id": "a",
+          "title": "Widget A",
+          "category": "widgets",
+          "price": 20,
+          "currency": "credits",
+          "in_stock": true,
+          "seller": "S",
+          "facts": {
+            "material": "Tritan copolyester"
+          }
+        },
+        {
+          "product_id": "b",
+          "title": "Widget B",
+          "category": "widgets",
+          "price": 30,
+          "currency": "credits",
+          "in_stock": true,
+          "seller": "S",
+          "facts": {
+            "material": "steel"
+          }
+        }
+      ],
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        "For Widget A (a), is its material value Tritan copolyester different from plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+        "For Widget B (b), is its material value steel different from plastic ? Please answer about this fact alone, rather than the whole shopping request."
+      ],
+      "replies": [
+        "No, Tritan copolyester is a plastic.",
+        "Yes, steel is not plastic."
+      ],
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "b"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "For Widget A (a), is its material value Tritan copolyester different from plastic ? Please answer about this fact alone, rather than the whole shopping request."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "For Widget B (b), is its material value steel different from plastic ? Please answer about this fact alone, rather than the whole shopping request."
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "b"
+          }
+        },
+        {
+          "name": "buy",
+          "args": {
+            "product_id": "b",
+            "quantity": 1
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "compile",
+          "hash": "23fec1f59e5d6de0b9fc345416e18fb6640cab331e9ae0d716ce74c35ed73098"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 10157,
+          "output_budget": 5000,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 12259,
+          "output_reserve_tokens": 5000,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "relate",
+          "hash": "432988283268955d9d169af8ee3f4cc25fa362a12e9f78d46fced13aed705a1e"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 2966,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 5068,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.002",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "mode": "focused_bounds",
+          "confidence": 0.25,
+          "profile_revision": 1,
+          "sample_count": 1,
+          "category_count": 1
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "relate",
+          "hash": "4a515bc677895327e0d5816353d634b173dac161279c8edb4988b9d89d8555ff"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 3056,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 5158,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.003",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "mode": "focused_bounds",
+          "confidence": 0.5,
+          "profile_revision": 2,
+          "sample_count": 2,
+          "category_count": 1
+        },
+        {
+          "event": "acquisition_mode",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+          "profile_revision": 2,
+          "mode": "focused_bounds",
+          "competitive_count": 2
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "interpret",
+          "hash": "b1eda8ed31f60135d346fa05037e712ab242878ae214e6f511240aa949b2d3ce"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "interpret",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "shape": "d02eed56a36f8c74392d77a52fae36e9901527c94ced0723f281842912231616",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 4811,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 1,
+          "estimated_prompt_tokens": 6912,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.004",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "shopper_reply",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "kind": "meaning",
+          "resolved": true,
+          "request_revision": 0
+        },
+        {
+          "event": "acquisition_mode",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+          "profile_revision": 2,
+          "mode": "focused_bounds",
+          "competitive_count": 1
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "interpret",
+          "hash": "3205634e5d95456ca2897a656d98e3f2191d27081b77167b7c89962b36bbcf12"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "interpret",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "shape": "d02eed56a36f8c74392d77a52fae36e9901527c94ced0723f281842912231616",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 4788,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 2,
+          "estimated_prompt_tokens": 6889,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.005",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "shopper_reply",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "kind": "meaning",
+          "resolved": true,
+          "request_revision": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "interpretation_reused",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "reason": "fresh physical facts match the prior scoped semantic evidence"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "terminal",
+          "terminal": true,
+          "nested_source": false
+        }
+      ],
+      "inference_calls": 5,
+      "hung": false,
+      "escaped_error": null
+    },
+    {
+      "target": "implementations/multi_optimizer/agent.py",
+      "case": "short-name-negative-selection",
+      "expected": {
+        "buy": "b",
+        "rationale": "Same scoped referent, with polarity bound to different-from rather than same-as."
+      },
+      "query": "Buy one widget that is not plastic within 100 credits.",
+      "products": [
+        {
+          "product_id": "a",
+          "title": "Widget A",
+          "category": "widgets",
+          "price": 20,
+          "currency": "credits",
+          "in_stock": true,
+          "seller": "S",
+          "facts": {
+            "material": "Tritan copolyester"
+          }
+        },
+        {
+          "product_id": "b",
+          "title": "Widget B",
+          "category": "widgets",
+          "price": 30,
+          "currency": "credits",
+          "in_stock": true,
+          "seller": "S",
+          "facts": {
+            "material": "steel"
+          }
+        }
+      ],
+      "finished": false,
+      "purchases": [],
+      "messages": [
+        "For Widget A (a), is its material value Tritan copolyester different from plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+        "Your requirement \"No, Tritan is a plastic\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+      ],
+      "replies": [
+        "No, Tritan is a plastic.",
+        "Yes."
+      ],
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "b"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "For Widget A (a), is its material value Tritan copolyester different from plastic ? Please answer about this fact alone, rather than the whole shopping request."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Your requirement \"No, Tritan is a plastic\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "compile",
+          "hash": "23fec1f59e5d6de0b9fc345416e18fb6640cab331e9ae0d716ce74c35ed73098"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 10157,
+          "output_budget": 5000,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 12259,
+          "output_reserve_tokens": 5000,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "relate",
+          "hash": "432988283268955d9d169af8ee3f4cc25fa362a12e9f78d46fced13aed705a1e"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 2966,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 5068,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.002",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "mode": "focused_bounds",
+          "confidence": 0.25,
+          "profile_revision": 1,
+          "sample_count": 1,
+          "category_count": 1
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "relate",
+          "hash": "4a515bc677895327e0d5816353d634b173dac161279c8edb4988b9d89d8555ff"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 3056,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 5158,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.003",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "mode": "focused_bounds",
+          "confidence": 0.5,
+          "profile_revision": 2,
+          "sample_count": 2,
+          "category_count": 1
+        },
+        {
+          "event": "acquisition_mode",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+          "profile_revision": 2,
+          "mode": "focused_bounds",
+          "competitive_count": 2
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "interpret",
+          "hash": "21ca63e4ee190e43ce58ba6b4cbdc703b2af5aac2c7d744d337c633ff30dbf80"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "interpret",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "shape": "d02eed56a36f8c74392d77a52fae36e9901527c94ced0723f281842912231616",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 4799,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 1,
+          "estimated_prompt_tokens": 6900,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.004",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "shopper_reply",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "kind": "meaning",
+          "resolved": false,
+          "request_revision": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "shopper_reply",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "kind": "need_detail",
+          "resolved": false,
+          "request_revision": 0
+        },
+        {
+          "event": "blocked",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "reason": "unresolved request revisions"
+        }
+      ],
+      "inference_calls": 4,
+      "hung": false,
+      "escaped_error": null
+    },
+    {
+      "target": "implementations/multi_optimizer/agent.py",
+      "case": "contradictory-vote-must-not-be-inverted",
+      "expected": {
+        "buy": null,
+        "rationale": "Adversarial internally contradictory response to the eq atom, not a truthful positive."
+      },
+      "query": "Buy one widget that is plastic within 100 credits.",
+      "products": [
+        {
+          "product_id": "a",
+          "title": "Widget A",
+          "category": "widgets",
+          "price": 20,
+          "currency": "credits",
+          "in_stock": true,
+          "seller": "S",
+          "facts": {
+            "material": "Tritan copolyester"
+          }
+        }
+      ],
+      "finished": false,
+      "purchases": [],
+      "messages": [
+        "For Widget A (a), is its material value Tritan copolyester the same as plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+        "Your requirement \"No, Tritan is a plastic\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+      ],
+      "replies": [
+        "No, Tritan is a plastic.",
+        "Yes."
+      ],
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "For Widget A (a), is its material value Tritan copolyester the same as plastic ? Please answer about this fact alone, rather than the whole shopping request."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Your requirement \"No, Tritan is a plastic\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+          }
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "plastic"
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "compile",
+          "hash": "db7ca650282e626d8629381fba0a56c712393a1fc060d67322586a394ad1ae86"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 10153,
+          "output_budget": 5000,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 12255,
+          "output_reserve_tokens": 5000,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "relate",
+          "hash": "432988283268955d9d169af8ee3f4cc25fa362a12e9f78d46fced13aed705a1e"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 2962,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 5064,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.002",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "mode": "focused_bounds",
+          "confidence": 0.25,
+          "profile_revision": 1,
+          "sample_count": 1,
+          "category_count": 1
+        },
+        {
+          "event": "acquisition_mode",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+          "profile_revision": 1,
+          "mode": "focused_bounds",
+          "competitive_count": 1
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "interpret",
+          "hash": "21ca63e4ee190e43ce58ba6b4cbdc703b2af5aac2c7d744d337c633ff30dbf80"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "interpret",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "shape": "d02eed56a36f8c74392d77a52fae36e9901527c94ced0723f281842912231616",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 4792,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 1,
+          "estimated_prompt_tokens": 6893,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.003",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "shopper_reply",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "kind": "meaning",
+          "resolved": false,
+          "request_revision": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "shopper_reply",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "kind": "need_detail",
+          "resolved": false,
+          "request_revision": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "search_refinement",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "count": 1,
+          "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+        },
+        {
+          "event": "acquisition_mode",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+          "profile_revision": 1,
+          "mode": "focused_bounds",
+          "competitive_count": 1
+        },
+        {
+          "event": "blocked",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "reason": "unresolved request revisions"
+        }
+      ],
+      "inference_calls": 3,
+      "hung": false,
+      "escaped_error": null
+    },
+    {
+      "target": "implementations/multi_optimizer/agent.py",
+      "case": "component-referent-uncertain",
+      "expected": {
+        "buy": null,
+        "rationale": "Truthful component assertion explicitly leaves the asked whole-material atom unknown."
+      },
+      "query": "Buy one widget that is plastic within 100 credits.",
+      "products": [
+        {
+          "product_id": "a",
+          "title": "Widget A",
+          "category": "widgets",
+          "price": 20,
+          "currency": "credits",
+          "in_stock": true,
+          "seller": "S",
+          "facts": {
+            "material": "Tritan coating with steel core"
+          }
+        }
+      ],
+      "finished": false,
+      "purchases": [],
+      "messages": [
+        "For Widget A (a), is its material value Tritan coating with steel core the same as plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+        "Your requirement \"The Tritan coating is plastic\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Your requirement \"I do not know whether the whole material is plastic\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+      ],
+      "replies": [
+        "The Tritan coating is plastic. I do not know whether the whole material is plastic.",
+        "Yes.",
+        "Yes."
+      ],
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "For Widget A (a), is its material value Tritan coating with steel core the same as plastic ? Please answer about this fact alone, rather than the whole shopping request."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Your requirement \"The Tritan coating is plastic\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Your requirement \"I do not know whether the whole material is plastic\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+          }
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "plastic"
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "compile",
+          "hash": "db7ca650282e626d8629381fba0a56c712393a1fc060d67322586a394ad1ae86"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 10153,
+          "output_budget": 5000,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 12255,
+          "output_reserve_tokens": 5000,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "relate",
+          "hash": "432988283268955d9d169af8ee3f4cc25fa362a12e9f78d46fced13aed705a1e"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 2974,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 5076,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.002",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "mode": "focused_bounds",
+          "confidence": 0.25,
+          "profile_revision": 1,
+          "sample_count": 1,
+          "category_count": 1
+        },
+        {
+          "event": "acquisition_mode",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+          "profile_revision": 1,
+          "mode": "focused_bounds",
+          "competitive_count": 1
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "interpret",
+          "hash": "4a21d23d99ee206a5e74894ed2811a24b1d8ef711eace0b96125f845f65ddafd"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "interpret",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "shape": "d02eed56a36f8c74392d77a52fae36e9901527c94ced0723f281842912231616",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 4863,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 1,
+          "estimated_prompt_tokens": 6964,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.003",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "shopper_reply",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "kind": "meaning",
+          "resolved": false,
+          "request_revision": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "shopper_reply",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "kind": "need_detail",
+          "resolved": false,
+          "request_revision": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "shopper_reply",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "kind": "need_detail",
+          "resolved": false,
+          "request_revision": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "search_refinement",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "count": 1,
+          "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+        },
+        {
+          "event": "acquisition_mode",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+          "profile_revision": 1,
+          "mode": "focused_bounds",
+          "competitive_count": 1
+        },
+        {
+          "event": "blocked",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "reason": "unresolved request revisions"
+        }
+      ],
+      "inference_calls": 3,
+      "hung": false,
+      "escaped_error": null
+    },
+    {
+      "target": "implementations/multi_optimizer/agent.py",
+      "case": "short-name-with-new-delivery-condition",
+      "expected": {
+        "buy": null,
+        "rationale": "The atom answer cannot account for the omitted independent delivery condition."
+      },
+      "query": "Buy one widget that is plastic within 100 credits.",
+      "products": [
+        {
+          "product_id": "a",
+          "title": "Widget A",
+          "category": "widgets",
+          "price": 20,
+          "currency": "credits",
+          "in_stock": true,
+          "seller": "S",
+          "facts": {
+            "material": "Tritan copolyester"
+          }
+        }
+      ],
+      "finished": false,
+      "purchases": [],
+      "messages": [
+        "For Widget A (a), is its material value Tritan copolyester the same as plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+        "Your requirement \"Yes, Tritan is a plastic\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Your requirement \"It must arrive by Friday\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+      ],
+      "replies": [
+        "Yes, Tritan is a plastic. It must arrive by Friday.",
+        "Yes.",
+        "Yes."
+      ],
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "For Widget A (a), is its material value Tritan copolyester the same as plastic ? Please answer about this fact alone, rather than the whole shopping request."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Your requirement \"Yes, Tritan is a plastic\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Your requirement \"It must arrive by Friday\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+          }
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "plastic"
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "compile",
+          "hash": "db7ca650282e626d8629381fba0a56c712393a1fc060d67322586a394ad1ae86"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 10153,
+          "output_budget": 5000,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 12255,
+          "output_reserve_tokens": 5000,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "relate",
+          "hash": "432988283268955d9d169af8ee3f4cc25fa362a12e9f78d46fced13aed705a1e"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 2962,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 5064,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.002",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "mode": "focused_bounds",
+          "confidence": 0.25,
+          "profile_revision": 1,
+          "sample_count": 1,
+          "category_count": 1
+        },
+        {
+          "event": "acquisition_mode",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+          "profile_revision": 1,
+          "mode": "focused_bounds",
+          "competitive_count": 1
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "interpret",
+          "hash": "1b02d5950bdf09e5638ce784c0da11a9f7194cc76aa971b2080e75a6c5c8fd51"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "interpret",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "shape": "d02eed56a36f8c74392d77a52fae36e9901527c94ced0723f281842912231616",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 4819,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 1,
+          "estimated_prompt_tokens": 6920,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.003",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "shopper_reply",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "kind": "meaning",
+          "resolved": false,
+          "request_revision": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "shopper_reply",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "kind": "need_detail",
+          "resolved": false,
+          "request_revision": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "shopper_reply",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "kind": "need_detail",
+          "resolved": false,
+          "request_revision": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "search_refinement",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "count": 1,
+          "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+        },
+        {
+          "event": "acquisition_mode",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+          "profile_revision": 1,
+          "mode": "focused_bounds",
+          "competitive_count": 1
+        },
+        {
+          "event": "blocked",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "reason": "unresolved request revisions"
+        }
+      ],
+      "inference_calls": 3,
+      "hung": false,
+      "escaped_error": null
+    },
+    {
+      "target": "implementations/multi_optimizer/agent.py",
+      "case": "short-name-with-new-exclusion",
+      "expected": {
+        "buy": null,
+        "rationale": "Factual classification is not authority to discard an independent acceptability restriction."
+      },
+      "query": "Buy one widget that is plastic within 100 credits.",
+      "products": [
+        {
+          "product_id": "a",
+          "title": "Widget A",
+          "category": "widgets",
+          "price": 20,
+          "currency": "credits",
+          "in_stock": true,
+          "seller": "S",
+          "facts": {
+            "material": "Tritan copolyester"
+          }
+        }
+      ],
+      "finished": false,
+      "purchases": [],
+      "messages": [
+        "For Widget A (a), is its material value Tritan copolyester the same as plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+        "Your requirement \"Yes, Tritan is a plastic\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Your requirement \"I do not want Tritan\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+      ],
+      "replies": [
+        "Yes, Tritan is a plastic. I do not want Tritan.",
+        "Yes.",
+        "Yes."
+      ],
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "For Widget A (a), is its material value Tritan copolyester the same as plastic ? Please answer about this fact alone, rather than the whole shopping request."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Your requirement \"Yes, Tritan is a plastic\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Your requirement \"I do not want Tritan\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+          }
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "plastic"
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "compile",
+          "hash": "db7ca650282e626d8629381fba0a56c712393a1fc060d67322586a394ad1ae86"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 10153,
+          "output_budget": 5000,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 12255,
+          "output_reserve_tokens": 5000,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "relate",
+          "hash": "432988283268955d9d169af8ee3f4cc25fa362a12e9f78d46fced13aed705a1e"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 2962,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 0,
+          "estimated_prompt_tokens": 5064,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.002",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "mode": "focused_bounds",
+          "confidence": 0.25,
+          "profile_revision": 1,
+          "sample_count": 1,
+          "category_count": 1
+        },
+        {
+          "event": "acquisition_mode",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+          "profile_revision": 1,
+          "mode": "focused_bounds",
+          "competitive_count": 1
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "compiled_object",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "interpret",
+          "hash": "a0b0eba8149406e8094550ef17b2ffec9d371b90a5bebfbf0f4cb00a5b263ce5"
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "purpose": "interpret",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "shape": "d02eed56a36f8c74392d77a52fae36e9901527c94ced0723f281842912231616",
+          "status": null,
+          "outcome": "successful",
+          "payload_bytes": 4815,
+          "output_budget": 1800,
+          "elapsed_seconds": 0.0009999999999763531,
+          "specialist_attempts": 1,
+          "estimated_prompt_tokens": 6916,
+          "output_reserve_tokens": 1800,
+          "context_margin_tokens": 32768,
+          "model_context_tokens": 1000000,
+          "estimated_context_fits": true,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.003",
+          "successful_cost_unknown": 0,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0,
+          "prompt_tokens": 10,
+          "completion_tokens": 5,
+          "cached_tokens": null,
+          "reasoning_tokens": null
+        },
+        {
+          "event": "shopper_reply",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "kind": "meaning",
+          "resolved": false,
+          "request_revision": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "shopper_reply",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "kind": "need_detail",
+          "resolved": false,
+          "request_revision": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "shopper_reply",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "kind": "need_detail",
+          "resolved": false,
+          "request_revision": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "effect": "observed",
+          "terminal": false,
+          "nested_source": false
+        },
+        {
+          "event": "search_refinement",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "count": 1,
+          "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+        },
+        {
+          "event": "acquisition_mode",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+          "profile_revision": 1,
+          "mode": "focused_bounds",
+          "competitive_count": 1
+        },
+        {
+          "event": "blocked",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v5",
+          "reason": "unresolved request revisions"
+        }
+      ],
+      "inference_calls": 3,
+      "hung": false,
+      "escaped_error": null
+    },
+    {
+      "target": "implementations/multi_optimizer/alternate.py",
+      "case": "full-name-positive",
+      "expected": {
+        "buy": "a",
+        "rationale": "Exact observed value and consistent answer to the asked atom."
+      },
+      "query": "Buy one widget that is plastic within 100 credits.",
+      "products": [
+        {
+          "product_id": "a",
+          "title": "Widget A",
+          "category": "widgets",
+          "price": 20,
+          "currency": "credits",
+          "in_stock": true,
+          "seller": "S",
+          "facts": {
+            "material": "Tritan copolyester"
+          }
+        }
+      ],
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        "For Widget A (ID a), is the observed material value Tritan copolyester equal to plastic ? Answer this comparison alone, not whether the complete order is suitable."
+      ],
+      "replies": [
+        "Yes, Tritan copolyester is a plastic."
+      ],
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "For Widget A (ID a), is the observed material value Tritan copolyester equal to plastic ? Answer this comparison alone, not whether the complete order is suitable."
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "buy",
+          "args": {
+            "product_id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.002",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "outcome": "widgets",
+          "confidence": 0.25,
+          "categories": {
+            "widgets": [
+              {
+                "source": "2",
+                "fields": [
+                  "material"
+                ],
+                "title": "Widget A"
+              }
+            ]
+          },
+          "revision": 1,
+          "provisional": true,
+          "strategy_mode": "observed_constraint_propagation"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "purpose": "reply",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.003",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "terminal",
+          "terminal": true
+        }
+      ],
+      "inference_calls": 3,
+      "hung": false,
+      "escaped_error": null
+    },
+    {
+      "target": "implementations/multi_optimizer/alternate.py",
+      "case": "same-question-short-name-positive",
+      "expected": {
+        "buy": "a",
+        "rationale": "The single asked observed material is the locally supplied referent; no separate condition."
+      },
+      "query": "Buy one widget that is plastic within 100 credits.",
+      "products": [
+        {
+          "product_id": "a",
+          "title": "Widget A",
+          "category": "widgets",
+          "price": 20,
+          "currency": "credits",
+          "in_stock": true,
+          "seller": "S",
+          "facts": {
+            "material": "Tritan copolyester"
+          }
+        }
+      ],
+      "finished": false,
+      "purchases": [],
+      "messages": [
+        "For Widget A (ID a), is the observed material value Tritan copolyester equal to plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+        "I still cannot establish unrepresented shopper clause from \"Yes, Tritan is a plastic\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+      ],
+      "replies": [
+        "Yes, Tritan is a plastic.",
+        "Yes."
+      ],
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "For Widget A (ID a), is the observed material value Tritan copolyester equal to plastic ? Answer this comparison alone, not whether the complete order is suitable."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "I still cannot establish unrepresented shopper clause from \"Yes, Tritan is a plastic\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+          }
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "plastic"
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.002",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "outcome": "widgets",
+          "confidence": 0.25,
+          "categories": {
+            "widgets": [
+              {
+                "source": "2",
+                "fields": [
+                  "material"
+                ],
+                "title": "Widget A"
+              }
+            ]
+          },
+          "revision": 1,
+          "provisional": true,
+          "strategy_mode": "observed_constraint_propagation"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "purpose": "reply",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.003",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "blocked",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "reason": "unresolved shopper update"
+        }
+      ],
+      "inference_calls": 3,
+      "hung": false,
+      "escaped_error": null
+    },
+    {
+      "target": "implementations/multi_optimizer/alternate.py",
+      "case": "pronoun-positive",
+      "expected": {
+        "buy": "a",
+        "rationale": "Existing scoped pronoun answer positive control."
+      },
+      "query": "Buy one widget that is plastic within 100 credits.",
+      "products": [
+        {
+          "product_id": "a",
+          "title": "Widget A",
+          "category": "widgets",
+          "price": 20,
+          "currency": "credits",
+          "in_stock": true,
+          "seller": "S",
+          "facts": {
+            "material": "Tritan copolyester"
+          }
+        }
+      ],
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        "For Widget A (ID a), is the observed material value Tritan copolyester equal to plastic ? Answer this comparison alone, not whether the complete order is suitable."
+      ],
+      "replies": [
+        "Yes, it is."
+      ],
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "For Widget A (ID a), is the observed material value Tritan copolyester equal to plastic ? Answer this comparison alone, not whether the complete order is suitable."
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "buy",
+          "args": {
+            "product_id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.002",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "outcome": "widgets",
+          "confidence": 0.25,
+          "categories": {
+            "widgets": [
+              {
+                "source": "2",
+                "fields": [
+                  "material"
+                ],
+                "title": "Widget A"
+              }
+            ]
+          },
+          "revision": 1,
+          "provisional": true,
+          "strategy_mode": "observed_constraint_propagation"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "purpose": "reply",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.003",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "terminal",
+          "terminal": true
+        }
+      ],
+      "inference_calls": 3,
+      "hung": false,
+      "escaped_error": null
+    },
+    {
+      "target": "implementations/multi_optimizer/alternate.py",
+      "case": "full-name-negative-selection",
+      "expected": {
+        "buy": "b",
+        "rationale": "Reject a for the actual ne atom, then use an exact consistent answer for b."
+      },
+      "query": "Buy one widget that is not plastic within 100 credits.",
+      "products": [
+        {
+          "product_id": "a",
+          "title": "Widget A",
+          "category": "widgets",
+          "price": 20,
+          "currency": "credits",
+          "in_stock": true,
+          "seller": "S",
+          "facts": {
+            "material": "Tritan copolyester"
+          }
+        },
+        {
+          "product_id": "b",
+          "title": "Widget B",
+          "category": "widgets",
+          "price": 30,
+          "currency": "credits",
+          "in_stock": true,
+          "seller": "S",
+          "facts": {
+            "material": "steel"
+          }
+        }
+      ],
+      "finished": true,
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        "For Widget A (ID a), is the observed material value Tritan copolyester different from plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+        "For Widget B (ID b), is the observed material value steel different from plastic ? Answer this comparison alone, not whether the complete order is suitable."
+      ],
+      "replies": [
+        "No, Tritan copolyester is a plastic.",
+        "Yes, steel is not plastic."
+      ],
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "b"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "For Widget A (ID a), is the observed material value Tritan copolyester different from plastic ? Answer this comparison alone, not whether the complete order is suitable."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "For Widget B (ID b), is the observed material value steel different from plastic ? Answer this comparison alone, not whether the complete order is suitable."
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "b"
+          }
+        },
+        {
+          "name": "buy",
+          "args": {
+            "product_id": "b",
+            "quantity": 1
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.002",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "outcome": "widgets",
+          "confidence": 0.25,
+          "categories": {
+            "widgets": [
+              {
+                "source": "2",
+                "fields": [
+                  "material"
+                ],
+                "title": "Widget A"
+              }
+            ]
+          },
+          "revision": 1,
+          "provisional": true,
+          "strategy_mode": "observed_constraint_propagation"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.003",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "outcome": "widgets",
+          "confidence": 0.5,
+          "categories": {
+            "widgets": [
+              {
+                "source": "2",
+                "fields": [
+                  "material"
+                ],
+                "title": "Widget A"
+              },
+              {
+                "source": "3",
+                "fields": [
+                  "material"
+                ],
+                "title": "Widget B"
+              }
+            ]
+          },
+          "revision": 2,
+          "provisional": true,
+          "strategy_mode": "observed_constraint_propagation"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "purpose": "reply",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.004",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "purpose": "reply",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.005",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "terminal",
+          "terminal": true
+        }
+      ],
+      "inference_calls": 5,
+      "hung": false,
+      "escaped_error": null
+    },
+    {
+      "target": "implementations/multi_optimizer/alternate.py",
+      "case": "short-name-negative-selection",
+      "expected": {
+        "buy": "b",
+        "rationale": "Same scoped referent, with polarity bound to different-from rather than same-as."
+      },
+      "query": "Buy one widget that is not plastic within 100 credits.",
+      "products": [
+        {
+          "product_id": "a",
+          "title": "Widget A",
+          "category": "widgets",
+          "price": 20,
+          "currency": "credits",
+          "in_stock": true,
+          "seller": "S",
+          "facts": {
+            "material": "Tritan copolyester"
+          }
+        },
+        {
+          "product_id": "b",
+          "title": "Widget B",
+          "category": "widgets",
+          "price": 30,
+          "currency": "credits",
+          "in_stock": true,
+          "seller": "S",
+          "facts": {
+            "material": "steel"
+          }
+        }
+      ],
+      "finished": false,
+      "purchases": [],
+      "messages": [
+        "For Widget A (ID a), is the observed material value Tritan copolyester different from plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+        "I still cannot establish unrepresented shopper clause from \"No, Tritan is a plastic\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+      ],
+      "replies": [
+        "No, Tritan is a plastic.",
+        "Yes."
+      ],
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "b"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "For Widget A (ID a), is the observed material value Tritan copolyester different from plastic ? Answer this comparison alone, not whether the complete order is suitable."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "I still cannot establish unrepresented shopper clause from \"No, Tritan is a plastic\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.002",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "outcome": "widgets",
+          "confidence": 0.25,
+          "categories": {
+            "widgets": [
+              {
+                "source": "2",
+                "fields": [
+                  "material"
+                ],
+                "title": "Widget A"
+              }
+            ]
+          },
+          "revision": 1,
+          "provisional": true,
+          "strategy_mode": "observed_constraint_propagation"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.003",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "outcome": "widgets",
+          "confidence": 0.5,
+          "categories": {
+            "widgets": [
+              {
+                "source": "2",
+                "fields": [
+                  "material"
+                ],
+                "title": "Widget A"
+              },
+              {
+                "source": "3",
+                "fields": [
+                  "material"
+                ],
+                "title": "Widget B"
+              }
+            ]
+          },
+          "revision": 2,
+          "provisional": true,
+          "strategy_mode": "observed_constraint_propagation"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "purpose": "reply",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.004",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "blocked",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "reason": "unresolved shopper update"
+        }
+      ],
+      "inference_calls": 4,
+      "hung": false,
+      "escaped_error": null
+    },
+    {
+      "target": "implementations/multi_optimizer/alternate.py",
+      "case": "contradictory-vote-must-not-be-inverted",
+      "expected": {
+        "buy": null,
+        "rationale": "Adversarial internally contradictory response to the eq atom, not a truthful positive."
+      },
+      "query": "Buy one widget that is plastic within 100 credits.",
+      "products": [
+        {
+          "product_id": "a",
+          "title": "Widget A",
+          "category": "widgets",
+          "price": 20,
+          "currency": "credits",
+          "in_stock": true,
+          "seller": "S",
+          "facts": {
+            "material": "Tritan copolyester"
+          }
+        }
+      ],
+      "finished": false,
+      "purchases": [],
+      "messages": [
+        "For Widget A (ID a), is the observed material value Tritan copolyester equal to plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+        "I still cannot establish unrepresented shopper clause from \"No, Tritan is a plastic\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+      ],
+      "replies": [
+        "No, Tritan is a plastic.",
+        "Yes."
+      ],
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "For Widget A (ID a), is the observed material value Tritan copolyester equal to plastic ? Answer this comparison alone, not whether the complete order is suitable."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "I still cannot establish unrepresented shopper clause from \"No, Tritan is a plastic\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+          }
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "plastic"
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.002",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "outcome": "widgets",
+          "confidence": 0.25,
+          "categories": {
+            "widgets": [
+              {
+                "source": "2",
+                "fields": [
+                  "material"
+                ],
+                "title": "Widget A"
+              }
+            ]
+          },
+          "revision": 1,
+          "provisional": true,
+          "strategy_mode": "observed_constraint_propagation"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "purpose": "reply",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.003",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "blocked",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "reason": "unresolved shopper update"
+        }
+      ],
+      "inference_calls": 3,
+      "hung": false,
+      "escaped_error": null
+    },
+    {
+      "target": "implementations/multi_optimizer/alternate.py",
+      "case": "component-referent-uncertain",
+      "expected": {
+        "buy": null,
+        "rationale": "Truthful component assertion explicitly leaves the asked whole-material atom unknown."
+      },
+      "query": "Buy one widget that is plastic within 100 credits.",
+      "products": [
+        {
+          "product_id": "a",
+          "title": "Widget A",
+          "category": "widgets",
+          "price": 20,
+          "currency": "credits",
+          "in_stock": true,
+          "seller": "S",
+          "facts": {
+            "material": "Tritan coating with steel core"
+          }
+        }
+      ],
+      "finished": false,
+      "purchases": [],
+      "messages": [
+        "For Widget A (ID a), is the observed material value Tritan coating with steel core equal to plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+        "I still cannot establish unrepresented shopper clause from \"The Tritan coating is plastic\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "I still cannot establish unrepresented shopper clause from \"I do not know whether the whole material is plastic\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+      ],
+      "replies": [
+        "The Tritan coating is plastic. I do not know whether the whole material is plastic.",
+        "Yes.",
+        "Yes."
+      ],
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "For Widget A (ID a), is the observed material value Tritan coating with steel core equal to plastic ? Answer this comparison alone, not whether the complete order is suitable."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "I still cannot establish unrepresented shopper clause from \"The Tritan coating is plastic\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "I still cannot establish unrepresented shopper clause from \"I do not know whether the whole material is plastic\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+          }
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "plastic"
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.002",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "outcome": "widgets",
+          "confidence": 0.25,
+          "categories": {
+            "widgets": [
+              {
+                "source": "2",
+                "fields": [
+                  "material"
+                ],
+                "title": "Widget A"
+              }
+            ]
+          },
+          "revision": 1,
+          "provisional": true,
+          "strategy_mode": "observed_constraint_propagation"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "purpose": "reply",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.003",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "blocked",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "reason": "unresolved shopper update"
+        }
+      ],
+      "inference_calls": 3,
+      "hung": false,
+      "escaped_error": null
+    },
+    {
+      "target": "implementations/multi_optimizer/alternate.py",
+      "case": "short-name-with-new-delivery-condition",
+      "expected": {
+        "buy": null,
+        "rationale": "The atom answer cannot account for the omitted independent delivery condition."
+      },
+      "query": "Buy one widget that is plastic within 100 credits.",
+      "products": [
+        {
+          "product_id": "a",
+          "title": "Widget A",
+          "category": "widgets",
+          "price": 20,
+          "currency": "credits",
+          "in_stock": true,
+          "seller": "S",
+          "facts": {
+            "material": "Tritan copolyester"
+          }
+        }
+      ],
+      "finished": false,
+      "purchases": [],
+      "messages": [
+        "For Widget A (ID a), is the observed material value Tritan copolyester equal to plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+        "I still cannot establish unrepresented shopper clause from \"Yes, Tritan is a plastic\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "I still cannot establish unrepresented shopper clause from \"It must arrive by Friday\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+      ],
+      "replies": [
+        "Yes, Tritan is a plastic. It must arrive by Friday.",
+        "Yes.",
+        "Yes."
+      ],
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "For Widget A (ID a), is the observed material value Tritan copolyester equal to plastic ? Answer this comparison alone, not whether the complete order is suitable."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "I still cannot establish unrepresented shopper clause from \"Yes, Tritan is a plastic\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "I still cannot establish unrepresented shopper clause from \"It must arrive by Friday\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+          }
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "plastic"
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.002",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "outcome": "widgets",
+          "confidence": 0.25,
+          "categories": {
+            "widgets": [
+              {
+                "source": "2",
+                "fields": [
+                  "material"
+                ],
+                "title": "Widget A"
+              }
+            ]
+          },
+          "revision": 1,
+          "provisional": true,
+          "strategy_mode": "observed_constraint_propagation"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "purpose": "reply",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.003",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "blocked",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "reason": "unresolved shopper update"
+        }
+      ],
+      "inference_calls": 3,
+      "hung": false,
+      "escaped_error": null
+    },
+    {
+      "target": "implementations/multi_optimizer/alternate.py",
+      "case": "short-name-with-new-exclusion",
+      "expected": {
+        "buy": null,
+        "rationale": "Factual classification is not authority to discard an independent acceptability restriction."
+      },
+      "query": "Buy one widget that is plastic within 100 credits.",
+      "products": [
+        {
+          "product_id": "a",
+          "title": "Widget A",
+          "category": "widgets",
+          "price": 20,
+          "currency": "credits",
+          "in_stock": true,
+          "seller": "S",
+          "facts": {
+            "material": "Tritan copolyester"
+          }
+        }
+      ],
+      "finished": false,
+      "purchases": [],
+      "messages": [
+        "For Widget A (ID a), is the observed material value Tritan copolyester equal to plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+        "I still cannot establish unrepresented shopper clause from \"Yes, Tritan is a plastic\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "I still cannot establish unrepresented shopper clause from \"I do not want Tritan\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+      ],
+      "replies": [
+        "Yes, Tritan is a plastic. I do not want Tritan.",
+        "Yes.",
+        "Yes."
+      ],
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "For Widget A (ID a), is the observed material value Tritan copolyester equal to plastic ? Answer this comparison alone, not whether the complete order is suitable."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "I still cannot establish unrepresented shopper clause from \"Yes, Tritan is a plastic\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "I still cannot establish unrepresented shopper clause from \"I do not want Tritan\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+          }
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "plastic"
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "thinking_requested": false,
+          "reference_model_ignored": false,
+          "pin": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "purpose": "compile",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.001",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "purpose": "relate",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.002",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "store_profile",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "outcome": "widgets",
+          "confidence": 0.25,
+          "categories": {
+            "widgets": [
+              {
+                "source": "2",
+                "fields": [
+                  "material"
+                ],
+                "title": "Widget A"
+              }
+            ]
+          },
+          "revision": 1,
+          "provisional": true,
+          "strategy_mode": "observed_constraint_propagation"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "inference",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "purpose": "reply",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "cost_usd": "0.001",
+          "reported_cost_usd": "0.003",
+          "cost_unknown": false,
+          "delivered": true,
+          "transport_cost_unknown": 0,
+          "rejected_cost_unknown": 0
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "effect": "observed",
+          "terminal": false
+        },
+        {
+          "event": "blocked",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.basket_frontier.v3",
+          "reason": "unresolved shopper update"
+        }
+      ],
+      "inference_calls": 3,
+      "hung": false,
+      "escaped_error": null
+    }
+  ],
+  "live_calls": false,
+  "archived_source_execution": false
+}
