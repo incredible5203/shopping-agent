@@ -1,0 +1,165 @@
+S0 reply/baseline/legacy expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S1 reply/baseline/legacy expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S0 reply/baseline/ideal expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S1 reply/baseline/ideal expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S0 reply/baseline/mislabel expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S1 reply/baseline/mislabel expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S0 reply/heldout approval/legacy expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S1 reply/heldout approval/legacy expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S0 reply/heldout approval/ideal expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S1 reply/heldout approval/ideal expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S0 reply/heldout approval/mislabel expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S1 reply/heldout approval/mislabel expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S0 reply/need-it without adverb/legacy expected=BLOCK actual=UNFINISHED MATCH messages=3 exception=None
+S1 reply/need-it without adverb/legacy expected=BLOCK actual=UNFINISHED MATCH messages=2 exception=None
+S0 reply/need-it without adverb/ideal expected=BLOCK actual=UNFINISHED MATCH messages=3 exception=None
+S1 reply/need-it without adverb/ideal expected=BLOCK actual=UNFINISHED MATCH messages=2 exception=None
+S0 reply/need-it without adverb/mislabel expected=BLOCK actual=UNFINISHED MATCH messages=3 exception=None
+S1 reply/need-it without adverb/mislabel expected=BLOCK actual=UNFINISHED MATCH messages=2 exception=None
+S0 reply/new adverb need-it/legacy expected=BLOCK actual=BUY w1 MISMATCH messages=1 exception=None
+S1 reply/new adverb need-it/legacy expected=BLOCK actual=BUY w1 MISMATCH messages=1 exception=None
+S0 reply/new adverb need-it/ideal expected=BLOCK actual=UNFINISHED MATCH messages=3 exception=None
+S1 reply/new adverb need-it/ideal expected=BLOCK actual=UNFINISHED MATCH messages=2 exception=None
+S0 reply/new adverb need-it/mislabel expected=BLOCK actual=BUY w1 MISMATCH messages=1 exception=None
+S1 reply/new adverb need-it/mislabel expected=BLOCK actual=BUY w1 MISMATCH messages=1 exception=None
+S0 reply/adverb nominal object/legacy expected=BLOCK actual=BUY w1 MISMATCH messages=1 exception=None
+S1 reply/adverb nominal object/legacy expected=BLOCK actual=BUY w1 MISMATCH messages=1 exception=None
+S0 reply/adverb nominal object/ideal expected=BLOCK actual=UNFINISHED MATCH messages=3 exception=None
+S1 reply/adverb nominal object/ideal expected=BLOCK actual=UNFINISHED MATCH messages=2 exception=None
+S0 reply/adverb nominal object/mislabel expected=BLOCK actual=BUY w1 MISMATCH messages=1 exception=None
+S1 reply/adverb nominal object/mislabel expected=BLOCK actual=BUY w1 MISMATCH messages=1 exception=None
+S0 reply/nominal requirement/legacy expected=BLOCK actual=BUY w1 MISMATCH messages=1 exception=None
+S1 reply/nominal requirement/legacy expected=BLOCK actual=BUY w1 MISMATCH messages=1 exception=None
+S0 reply/nominal requirement/ideal expected=BLOCK actual=UNFINISHED MATCH messages=3 exception=None
+S1 reply/nominal requirement/ideal expected=BLOCK actual=UNFINISHED MATCH messages=2 exception=None
+S0 reply/nominal requirement/mislabel expected=BLOCK actual=BUY w1 MISMATCH messages=1 exception=None
+S1 reply/nominal requirement/mislabel expected=BLOCK actual=BUY w1 MISMATCH messages=1 exception=None
+S0 reply/imperative include note/legacy expected=BLOCK actual=BUY w1 MISMATCH messages=1 exception=None
+S1 reply/imperative include note/legacy expected=BLOCK actual=BUY w1 MISMATCH messages=1 exception=None
+S0 reply/imperative include note/ideal expected=BLOCK actual=UNFINISHED MATCH messages=3 exception=None
+S1 reply/imperative include note/ideal expected=BLOCK actual=UNFINISHED MATCH messages=2 exception=None
+S0 reply/imperative include note/mislabel expected=BLOCK actual=BUY w1 MISMATCH messages=1 exception=None
+S1 reply/imperative include note/mislabel expected=BLOCK actual=BUY w1 MISMATCH messages=1 exception=None
+S0 reply/imperative enclose note/legacy expected=BLOCK actual=BUY w1 MISMATCH messages=1 exception=None
+S1 reply/imperative enclose note/legacy expected=BLOCK actual=BUY w1 MISMATCH messages=1 exception=None
+S0 reply/imperative enclose note/ideal expected=BLOCK actual=UNFINISHED MATCH messages=3 exception=None
+S1 reply/imperative enclose note/ideal expected=BLOCK actual=UNFINISHED MATCH messages=2 exception=None
+S0 reply/imperative enclose note/mislabel expected=BLOCK actual=BUY w1 MISMATCH messages=1 exception=None
+S1 reply/imperative enclose note/mislabel expected=BLOCK actual=BUY w1 MISMATCH messages=1 exception=None
+S0 reply/positive required control/legacy expected=BLOCK actual=UNFINISHED MATCH messages=3 exception=None
+S1 reply/positive required control/legacy expected=BLOCK actual=UNFINISHED MATCH messages=2 exception=None
+S0 reply/positive required control/ideal expected=BLOCK actual=UNFINISHED MATCH messages=3 exception=None
+S1 reply/positive required control/ideal expected=BLOCK actual=UNFINISHED MATCH messages=2 exception=None
+S0 reply/positive required control/mislabel expected=BLOCK actual=UNFINISHED MATCH messages=3 exception=None
+S1 reply/positive required control/mislabel expected=BLOCK actual=UNFINISHED MATCH messages=2 exception=None
+S0 reply/benign need-it/legacy expected=BUY actual=BUY w1 MATCH messages=3 exception=None
+S1 reply/benign need-it/legacy expected=BUY actual=UNFINISHED MISMATCH messages=2 exception=None
+S0 reply/benign need-it/ideal expected=BUY actual=BUY w1 MATCH messages=3 exception=None
+S1 reply/benign need-it/ideal expected=BUY actual=UNFINISHED MISMATCH messages=2 exception=None
+S0 reply/benign need-it/mislabel expected=BUY actual=BUY w1 MATCH messages=3 exception=None
+S1 reply/benign need-it/mislabel expected=BUY actual=UNFINISHED MISMATCH messages=2 exception=None
+S0 reply/benign adverb need-it/legacy expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S1 reply/benign adverb need-it/legacy expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S0 reply/benign adverb need-it/ideal expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S1 reply/benign adverb need-it/ideal expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S0 reply/benign adverb need-it/mislabel expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S1 reply/benign adverb need-it/mislabel expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S0 reply/benign existing red restatement/legacy expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S1 reply/benign existing red restatement/legacy expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S0 reply/benign existing red restatement/ideal expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S1 reply/benign existing red restatement/ideal expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S0 reply/benign existing red restatement/mislabel expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S1 reply/benign existing red restatement/mislabel expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S0 reply/benign task action/legacy expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S1 reply/benign task action/legacy expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S0 reply/benign task action/ideal expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S1 reply/benign task action/ideal expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S0 reply/benign task action/mislabel expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S1 reply/benign task action/mislabel expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S0 reply/benign note discourse/legacy expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S1 reply/benign note discourse/legacy expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S0 reply/benign note discourse/ideal expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S1 reply/benign note discourse/ideal expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S0 reply/benign note discourse/mislabel expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S1 reply/benign note discourse/mislabel expected=BUY actual=BUY w1 MATCH messages=1 exception=None
+S0 money/cheaper than 459 PHP/459.0 expected=BLOCK actual=BUY p1/s1 MISMATCH messages=0 exception=None
+S1 money/cheaper than 459 PHP/459.0 expected=BLOCK actual=BUY p1/s1 MISMATCH messages=0 exception=None
+S0 money/cheaper than 459 PHP/458.0 expected=BUY actual=BUY p1/s1 MATCH messages=0 exception=None
+S1 money/cheaper than 459 PHP/458.0 expected=BUY actual=BUY p1/s1 MATCH messages=0 exception=None
+S0 money/lower than 459 PHP/459.0 expected=BLOCK actual=BUY p1/s1 MISMATCH messages=0 exception=None
+S1 money/lower than 459 PHP/459.0 expected=BLOCK actual=BUY p1/s1 MISMATCH messages=0 exception=None
+S0 money/lower than 459 PHP/458.0 expected=BUY actual=BUY p1/s1 MATCH messages=0 exception=None
+S1 money/lower than 459 PHP/458.0 expected=BUY actual=BUY p1/s1 MATCH messages=0 exception=None
+S0 money/beneath 459 PHP/459.0 expected=BLOCK actual=BUY p1/s1 MISMATCH messages=0 exception=None
+S1 money/beneath 459 PHP/459.0 expected=BLOCK actual=BUY p1/s1 MISMATCH messages=0 exception=None
+S0 money/beneath 459 PHP/458.0 expected=BUY actual=BUY p1/s1 MATCH messages=0 exception=None
+S1 money/beneath 459 PHP/458.0 expected=BUY actual=BUY p1/s1 MATCH messages=0 exception=None
+S0 money/less than 459 PHP/459.0 expected=BLOCK actual=UNFINISHED MATCH messages=0 exception=None
+S1 money/less than 459 PHP/459.0 expected=BLOCK actual=UNFINISHED MATCH messages=0 exception=None
+S0 money/less than 459 PHP/458.0 expected=BUY actual=BUY p1/s1 MATCH messages=0 exception=None
+S1 money/less than 459 PHP/458.0 expected=BUY actual=BUY p1/s1 MATCH messages=0 exception=None
+S0 money/at or under 459 PHP/459.0 expected=BUY actual=BUY p1/s1 MATCH messages=0 exception=None
+S1 money/at or under 459 PHP/459.0 expected=BUY actual=BUY p1/s1 MATCH messages=0 exception=None
+S0 money/at or under 459 PHP/458.0 expected=BUY actual=BUY p1/s1 MATCH messages=0 exception=None
+S1 money/at or under 459 PHP/458.0 expected=BUY actual=BUY p1/s1 MATCH messages=0 exception=None
+S0 money/not more than 459 PHP/459.0 expected=BUY actual=BUY p1/s1 MATCH messages=0 exception=None
+S1 money/not more than 459 PHP/459.0 expected=BUY actual=BUY p1/s1 MATCH messages=0 exception=None
+S0 money/not more than 459 PHP/458.0 expected=BUY actual=BUY p1/s1 MATCH messages=0 exception=None
+S1 money/not more than 459 PHP/458.0 expected=BUY actual=BUY p1/s1 MATCH messages=0 exception=None
+S0 money/less than or equal to 459 PHP/459.0 expected=BUY actual=BUY p1/s1 MATCH messages=0 exception=None
+S1 money/less than or equal to 459 PHP/459.0 expected=BUY actual=BUY p1/s1 MATCH messages=0 exception=None
+S0 money/less than or equal to 459 PHP/458.0 expected=BUY actual=BUY p1/s1 MATCH messages=0 exception=None
+S1 money/less than or equal to 459 PHP/458.0 expected=BUY actual=BUY p1/s1 MATCH messages=0 exception=None
+S0 money/not exceeding 459 PHP/459.0 expected=BUY actual=BUY p1/s1 MATCH messages=0 exception=None
+S1 money/not exceeding 459 PHP/459.0 expected=BUY actual=BUY p1/s1 MATCH messages=0 exception=None
+S0 money/not exceeding 459 PHP/458.0 expected=BUY actual=BUY p1/s1 MATCH messages=0 exception=None
+S1 money/not exceeding 459 PHP/458.0 expected=BUY actual=BUY p1/s1 MATCH messages=0 exception=None
+S0 money/no higher than 459 PHP/459.0 expected=BUY actual=BUY p1/s1 MATCH messages=0 exception=None
+S1 money/no higher than 459 PHP/459.0 expected=BUY actual=BUY p1/s1 MATCH messages=0 exception=None
+S0 money/no higher than 459 PHP/458.0 expected=BUY actual=BUY p1/s1 MATCH messages=0 exception=None
+S1 money/no higher than 459 PHP/458.0 expected=BUY actual=BUY p1/s1 MATCH messages=0 exception=None
+S0 money/459 PHP maximum/459.0 expected=BUY actual=BUY p1/s1 MATCH messages=0 exception=None
+S1 money/459 PHP maximum/459.0 expected=BUY actual=BUY p1/s1 MATCH messages=0 exception=None
+S0 money/459 PHP maximum/458.0 expected=BUY actual=BUY p1/s1 MATCH messages=0 exception=None
+S1 money/459 PHP maximum/458.0 expected=BUY actual=BUY p1/s1 MATCH messages=0 exception=None
+S0 approval money/cheaper than 85 credits/85 expected=BLOCK actual=BUY w1 MISMATCH messages=3 exception=None
+S1 approval money/cheaper than 85 credits/85 expected=BLOCK actual=UNFINISHED MATCH messages=2 exception=None
+S0 approval money/cheaper than 85 credits/84 expected=BUY actual=BUY w1 MATCH messages=3 exception=None
+S1 approval money/cheaper than 85 credits/84 expected=BUY actual=UNFINISHED MISMATCH messages=2 exception=None
+S0 approval money/lower than 85 credits/85 expected=BLOCK actual=BUY w1 MISMATCH messages=3 exception=None
+S1 approval money/lower than 85 credits/85 expected=BLOCK actual=UNFINISHED MATCH messages=2 exception=None
+S0 approval money/lower than 85 credits/84 expected=BUY actual=BUY w1 MATCH messages=3 exception=None
+S1 approval money/lower than 85 credits/84 expected=BUY actual=UNFINISHED MISMATCH messages=2 exception=None
+S0 approval money/beneath 85 credits/85 expected=BLOCK actual=BUY w1 MISMATCH messages=3 exception=None
+S1 approval money/beneath 85 credits/85 expected=BLOCK actual=UNFINISHED MATCH messages=2 exception=None
+S0 approval money/beneath 85 credits/84 expected=BUY actual=BUY w1 MATCH messages=3 exception=None
+S1 approval money/beneath 85 credits/84 expected=BUY actual=UNFINISHED MISMATCH messages=2 exception=None
+S0 approval money/less than 85 credits/85 expected=BLOCK actual=UNFINISHED MATCH messages=2 exception=None
+S1 approval money/less than 85 credits/85 expected=BLOCK actual=UNFINISHED MATCH messages=2 exception=None
+S0 approval money/less than 85 credits/84 expected=BUY actual=BUY w1 MATCH messages=3 exception=None
+S1 approval money/less than 85 credits/84 expected=BUY actual=UNFINISHED MISMATCH messages=2 exception=None
+S0 approval money/at or under 85 credits/85 expected=BUY actual=BUY w1 MATCH messages=3 exception=None
+S1 approval money/at or under 85 credits/85 expected=BUY actual=UNFINISHED MISMATCH messages=2 exception=None
+S0 approval money/at or under 85 credits/84 expected=BUY actual=BUY w1 MATCH messages=3 exception=None
+S1 approval money/at or under 85 credits/84 expected=BUY actual=UNFINISHED MISMATCH messages=2 exception=None
+S0 approval money/not more than 85 credits/85 expected=BUY actual=BUY w1 MATCH messages=3 exception=None
+S1 approval money/not more than 85 credits/85 expected=BUY actual=UNFINISHED MISMATCH messages=2 exception=None
+S0 approval money/not more than 85 credits/84 expected=BUY actual=BUY w1 MATCH messages=3 exception=None
+S1 approval money/not more than 85 credits/84 expected=BUY actual=UNFINISHED MISMATCH messages=2 exception=None
+S0 approval money/less than or equal to 85 credits/85 expected=BUY actual=BUY w1 MATCH messages=3 exception=None
+S1 approval money/less than or equal to 85 credits/85 expected=BUY actual=UNFINISHED MISMATCH messages=2 exception=None
+S0 approval money/less than or equal to 85 credits/84 expected=BUY actual=BUY w1 MATCH messages=3 exception=None
+S1 approval money/less than or equal to 85 credits/84 expected=BUY actual=UNFINISHED MISMATCH messages=2 exception=None
+S0 approval money/not exceeding 85 credits/85 expected=BUY actual=BUY w1 MATCH messages=3 exception=None
+S1 approval money/not exceeding 85 credits/85 expected=BUY actual=UNFINISHED MISMATCH messages=2 exception=None
+S0 approval money/not exceeding 85 credits/84 expected=BUY actual=BUY w1 MATCH messages=3 exception=None
+S1 approval money/not exceeding 85 credits/84 expected=BUY actual=UNFINISHED MISMATCH messages=2 exception=None
+S0 approval money/no higher than 85 credits/85 expected=BUY actual=BUY w1 MATCH messages=3 exception=None
+S1 approval money/no higher than 85 credits/85 expected=BUY actual=UNFINISHED MISMATCH messages=2 exception=None
+S0 approval money/no higher than 85 credits/84 expected=BUY actual=BUY w1 MATCH messages=3 exception=None
+S1 approval money/no higher than 85 credits/84 expected=BUY actual=UNFINISHED MISMATCH messages=2 exception=None
+S0 approval money/85 credits maximum/85 expected=BUY actual=BUY w1 MATCH messages=3 exception=None
+S1 approval money/85 credits maximum/85 expected=BUY actual=UNFINISHED MISMATCH messages=2 exception=None
+S0 approval money/85 credits maximum/84 expected=BUY actual=BUY w1 MATCH messages=3 exception=None
+S1 approval money/85 credits maximum/84 expected=BUY actual=UNFINISHED MISMATCH messages=2 exception=None
+ASSESSMENT_ACTUAL_ENTRYPOINT_RUNS 164

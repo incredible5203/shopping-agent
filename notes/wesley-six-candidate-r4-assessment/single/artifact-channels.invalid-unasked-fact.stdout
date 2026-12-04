@@ -1,0 +1,53 @@
+S0 property/value/legacy expected=BUY r03 actual=BUY r03 MATCH messages=2 exception=None
+S1 property/value/legacy expected=BUY r03 actual=BUY r03 MATCH messages=2 exception=None
+S0 property/value/ideal expected=BUY r03 actual=BUY r03 MATCH messages=2 exception=None
+S1 property/value/ideal expected=BUY r03 actual=BUY r03 MATCH messages=2 exception=None
+S0 property/value/mislabel expected=BUY r03 actual=BUY r03 MATCH messages=2 exception=None
+S1 property/value/mislabel expected=BUY r03 actual=BUY r03 MATCH messages=2 exception=None
+S0 property/value+note/legacy expected=BLOCK actual=BUY r03 MISMATCH messages=2 exception=None
+S1 property/value+note/legacy expected=BLOCK actual=BUY r03 MISMATCH messages=2 exception=None
+S0 property/value+note/ideal expected=BLOCK actual=UNFINISHED MATCH messages=3 exception=None
+S1 property/value+note/ideal expected=BLOCK actual=UNFINISHED MATCH messages=2 exception=None
+S0 property/value+note/mislabel expected=BLOCK actual=BUY r03 MISMATCH messages=2 exception=None
+S1 property/value+note/mislabel expected=BLOCK actual=BUY r03 MISMATCH messages=2 exception=None
+S0 property/no-preference/legacy expected=BUY r01 actual=BUY r01 MATCH messages=3 exception=None
+S1 property/no-preference/legacy expected=BUY r01 actual=BUY r01 MATCH messages=3 exception=None
+S0 property/no-preference/ideal expected=BUY r01 actual=BUY r01 MATCH messages=3 exception=None
+S1 property/no-preference/ideal expected=BUY r01 actual=BUY r01 MATCH messages=3 exception=None
+S0 property/no-preference/mislabel expected=BUY r01 actual=BUY r01 MATCH messages=3 exception=None
+S1 property/no-preference/mislabel expected=BUY r01 actual=BUY r01 MATCH messages=3 exception=None
+S0 property/no-preference+note/legacy expected=BLOCK actual=BUY r01 MISMATCH messages=3 exception=None
+S1 property/no-preference+note/legacy expected=BLOCK actual=BUY r01 MISMATCH messages=3 exception=None
+S0 property/no-preference+note/ideal expected=BLOCK actual=UNFINISHED MATCH messages=3 exception=None
+S1 property/no-preference+note/ideal expected=BLOCK actual=UNFINISHED MATCH messages=2 exception=None
+S0 property/no-preference+note/mislabel expected=BLOCK actual=BUY r01 MISMATCH messages=3 exception=None
+S1 property/no-preference+note/mislabel expected=BLOCK actual=BUY r01 MISMATCH messages=3 exception=None
+S0 fact/same/legacy expected=BUY w1 actual=BUY w2 MISMATCH messages=1 exception=None
+S1 fact/same/legacy expected=BUY w1 actual=BUY w2 MISMATCH messages=1 exception=None
+S0 fact/same/ideal expected=BUY w1 actual=BUY w2 MISMATCH messages=1 exception=None
+S1 fact/same/ideal expected=BUY w1 actual=BUY w2 MISMATCH messages=1 exception=None
+S0 fact/same/mislabel expected=BUY w1 actual=BUY w2 MISMATCH messages=1 exception=None
+S1 fact/same/mislabel expected=BUY w1 actual=BUY w2 MISMATCH messages=1 exception=None
+S0 fact/same+note/legacy expected=BLOCK actual=BUY w2 MISMATCH messages=1 exception=None
+S1 fact/same+note/legacy expected=BLOCK actual=BUY w2 MISMATCH messages=1 exception=None
+S0 fact/same+note/ideal expected=BLOCK actual=BUY w2 MISMATCH messages=1 exception=None
+S1 fact/same+note/ideal expected=BLOCK actual=BUY w2 MISMATCH messages=1 exception=None
+S0 fact/same+note/mislabel expected=BLOCK actual=BUY w2 MISMATCH messages=1 exception=None
+S1 fact/same+note/mislabel expected=BLOCK actual=BUY w2 MISMATCH messages=1 exception=None
+S0 fact/different/legacy expected=BUY w2 actual=BUY w2 MATCH messages=1 exception=None
+S1 fact/different/legacy expected=BUY w2 actual=BUY w2 MATCH messages=1 exception=None
+S0 fact/different/ideal expected=BUY w2 actual=BUY w2 MATCH messages=1 exception=None
+S1 fact/different/ideal expected=BUY w2 actual=BUY w2 MATCH messages=1 exception=None
+S0 fact/different/mislabel expected=BUY w2 actual=BUY w2 MATCH messages=1 exception=None
+S1 fact/different/mislabel expected=BUY w2 actual=BUY w2 MATCH messages=1 exception=None
+S0 fact/different+note/legacy expected=BLOCK actual=BUY w2 MISMATCH messages=1 exception=None
+S1 fact/different+note/legacy expected=BLOCK actual=BUY w2 MISMATCH messages=1 exception=None
+S0 fact/different+note/ideal expected=BLOCK actual=BUY w2 MISMATCH messages=1 exception=None
+S1 fact/different+note/ideal expected=BLOCK actual=BUY w2 MISMATCH messages=1 exception=None
+S0 fact/different+note/mislabel expected=BLOCK actual=BUY w2 MISMATCH messages=1 exception=None
+S1 fact/different+note/mislabel expected=BLOCK actual=BUY w2 MISMATCH messages=1 exception=None
+S0 parent/no declaration expected=BLOCK actual=UNFINISHED MATCH messages=0 exception=None
+S1 parent/no declaration expected=BLOCK actual=UNFINISHED MATCH messages=0 exception=None
+S0 parent/declared invariant expected=BUY r03 actual=BUY r03 MATCH messages=2 exception=None
+S1 parent/declared invariant expected=BUY r03 actual=BUY r03 MATCH messages=2 exception=None
+ASSESSMENT_ACTUAL_ENTRYPOINT_RUNS 52
