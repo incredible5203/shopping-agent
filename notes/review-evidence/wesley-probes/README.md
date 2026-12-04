@@ -50,6 +50,7 @@ Round 4 runs against an extracted `1211214`; the agents have changed since. Roun
 | `round8-e139b4b/multi/` | `e139b4b` | `miners/02_multi_optimizer/REVIEW_Wesley_six_candidates_r3.md` | the round-7 scripts, plus `r8_m1`–`r8_m3`: M0-A1–A4, M1-A1–A4 |
 | `round8-e139b4b/mixed/` | `e139b4b` | `miners/03_mixed_adaptive/REVIEW_Wesley_six_candidates_r3.md` | the round-7 harness, plus `r8_x3`–`r8_x5`: X0-A1, X1-A1 |
 | `round8-e139b4b/independence/`, `rerun-round7/` | `e139b4b` | §2.2 and status tables of every round-8 review | round-7 independence scripts' outputs; unmodified round-7 probes run against `e139b4b` |
+| `round9-30333ee/` | `e139b4b` (assessment `30333ee`) | `notes/wesley-six-candidate-r3-feedback-reply.md` | `r9_mixed_checks.py`: checks of the X0-A2, X1-A2 and suite-approval claims in the round-3 assessment (uses the round-8 mixed harness) |
 
 To recreate the pre-rebuild calibration file for `structure.py`:
 
