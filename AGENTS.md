@@ -143,7 +143,7 @@ Git paths and an original-manifest witness. The builder verifies these before
 any output changes; replacing expected snapshot hashes cannot bless edits.
 Never rebuild or alter the snapshot or frozen mixed_adaptive.v1. The repaired
 active mixed source is `implementations/mixed_adaptive/agent.py`, identified as
-`mixed_adaptive.orchestrator.v7`. It retains its own broad orchestration design;
+`mixed_adaptive.orchestrator.v8`. It retains its own broad orchestration design;
 do not copy substantial specialist engines or prompts into it. Legacy
 common modules `profile_support.py`, `strategy_engine.py`, `clarification.py`,
 `decision_support.py` and `mining_runtime.py` remain regression inputs for the
@@ -324,7 +324,7 @@ builds, and a new whole generated-artifact suite must substantiate delivery.
 The settled scope is in `notes/wesley-six-candidate-r4-assessment.md`; prepared
 feedback is in `notes/wesley-six-candidate-r4-feedback.md`. Implementation and
 new validation belong in `notes/six-candidate-r4-remediation.md` and its evidence
-directory. Current source revisions are primary v7 and independent alternate v5.
+directory. That repair used primary v7 and independent alternate v5.
 Keep all six filenames, separate algorithms and original development bases.
 
 Account for each independent shopper clause in its actual question/proposal
@@ -347,3 +347,30 @@ suite. Published review corpora are development evidence; do not inspect a
 future unseen corpus until the repaired source bytes are frozen. Approved model
 roles, non-thinking controls, actual dispatch caps, budgets, deadlines, stock,
 cost and procedure gates remain unchanged.
+
+
+## Fifth six-candidate repair
+
+The settled scope is in `notes/wesley-six-candidate-r5-assessment.md`, with
+prepared feedback in `notes/wesley-six-candidate-r5-feedback.md`. Implementation
+and new evidence belong in `notes/six-candidate-r5-remediation.md` and its
+evidence directory. Current primary identities are v8 and independent
+alternatives v6; preserve the six requested filenames and separate algorithms.
+
+Broaden actual question/proposition-bound response and explanation ownership
+without enumerating published sentences or treating absence of known vetoes as
+complete semantic proof. Preserve unowned independent clauses under omitted or
+dishonest labels, optional-property strength, atomic fact polarity and NOT/OR.
+Retain a refusal's original act and exact proposal through scope confirmation;
+meta-question assent is not purchase consent. Bound SINGLE recovery by stable
+semantic root across replacement IDs, with at most one recovery question for an
+unchanged root and actual completion reserves. Do not waive mandatory approval
+or globally relax optional-probe budgets.
+
+All historical reviews, assessments, probes, saved outputs, manifests, tests
+(except the current mixed alternate identity selector), frozen bases and
+controls retain their original bytes. Source-focused gates precede committed
+input builds and a new whole generated-artifact suite. Record direct recognition
+and recovered completion separately. Approved model roles, non-thinking policy,
+actual dispatch caps, budgets, deadlines, stock/cost/procedure gates and strict
+sub-900000-byte source size remain unchanged.

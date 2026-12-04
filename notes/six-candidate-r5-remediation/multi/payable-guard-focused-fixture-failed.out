@@ -1,0 +1,11 @@
+...F                                                                     [100%]
+=================================== FAILURES ===================================
+_ test_saved_frontier_refusal_never_binds_changed_proposal_state[expired_quote] _
+tests/test_multi_r5_remediation.py:209: in test_saved_frontier_refusal_never_binds_changed_proposal_state
+    assert old_signature not in instances[-1].state.declined_selections
+E   assert '[0,[["1","a","",1,"{\\"category\\":\\"widget\\",\\"currency\\":\\"credits\\",\\"fields\\":{\\"capacity\\":12,\\"color...ce\\":\\"30\\",\\"ready\\":true,\\"seller\\":\\"S\\",\\"stock\\":true,\\"title\\":\\"Red widget\\",\\"units\\":{}}"]]]' not in {'[0,[["1","a","",1,"{\\"category\\":\\"widget\\",\\"currency\\":\\"credits\\",\\"fields\\":{\\"capacity\\":12,\\"colo...e\\":\\"30\\",\\"ready\\":true,\\"seller\\":\\"S\\",\\"stock\\":true,\\"title\\":\\"Red widget\\",\\"units\\":{}}"]]]'}
+E    +  where {'[0,[["1","a","",1,"{\\"category\\":\\"widget\\",\\"currency\\":\\"credits\\",\\"fields\\":{\\"capacity\\":12,\\"colo...e\\":\\"30\\",\\"ready\\":true,\\"seller\\":\\"S\\",\\"stock\\":true,\\"title\\":\\"Red widget\\",\\"units\\":{}}"]]]'} = <review7_alternate_483.FrontierLedger object at 0x7ff7b2344cb0>.declined_selections
+E    +    where <review7_alternate_483.FrontierLedger object at 0x7ff7b2344cb0> = <review7_alternate_483.BasketFrontierAgent object at 0x7ff7b2346d50>.state
+=========================== short test summary info ============================
+FAILED tests/test_multi_r5_remediation.py::test_saved_frontier_refusal_never_binds_changed_proposal_state[expired_quote]
+1 failed, 3 passed, 224 deselected in 0.59s

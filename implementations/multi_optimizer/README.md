@@ -1,8 +1,8 @@
 # Independent multi-attribute optimizer
 
-Current source identity: **`multi_optimizer.constraint_table.v7`**. The latest changes and checks are
-recorded in [the multi remediation record](../../notes/six-candidate-r3-remediation/multi.md)
-and [the six-candidate delivery record](../../notes/six-candidate-r4-remediation.md).
+Current source identity: **`multi_optimizer.constraint_table.v8`**. The latest changes and checks are
+recorded in [the multi remediation record](../../notes/six-candidate-r5-remediation/multi.md)
+and [the six-candidate delivery record](../../notes/six-candidate-r5-remediation.md).
 The checkpoint descriptions and test totals below document earlier revisions;
 they do not supersede that current record.
 

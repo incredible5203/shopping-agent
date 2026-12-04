@@ -1,0 +1,73 @@
+FFF..................................................................... [  7%]
+...FFF.................................................................. [ 15%]
+........................................................................ [ 22%]
+........................................................................ [ 30%]
+........................................................................ [ 37%]
+........................................................................ [ 45%]
+........................................................................ [ 52%]
+........................................................................ [ 60%]
+........................................................................ [ 67%]
+........................................................................ [ 75%]
+...........F.F.......................................................... [ 82%]
+........................................................................ [ 90%]
+........................................................................ [ 97%]
+........................                                                 [100%]
+=================================== FAILURES ===================================
+_ test_newly_published_reply_corpus[primary-APPROVE-Go for it, thanks a lot.-clauses0-omitted] _
+tests/test_single_r4_remediation.py:49: in test_newly_published_reply_corpus
+    assert bool(world.purchases) is (group != 'CONDITION')
+E   AssertionError: assert False is ('APPROVE' != 'CONDITION')
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7fcfa677a150>.purchases
+_ test_newly_published_reply_corpus[primary-APPROVE-Go for it, thanks a lot.-clauses0-accurate] _
+tests/test_single_r4_remediation.py:49: in test_newly_published_reply_corpus
+    assert bool(world.purchases) is (group != 'CONDITION')
+E   AssertionError: assert False is ('APPROVE' != 'CONDITION')
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7fcfa677a960>.purchases
+_ test_newly_published_reply_corpus[primary-APPROVE-Go for it, thanks a lot.-clauses0-neutral] _
+tests/test_single_r4_remediation.py:49: in test_newly_published_reply_corpus
+    assert bool(world.purchases) is (group != 'CONDITION')
+E   AssertionError: assert False is ('APPROVE' != 'CONDITION')
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7fcfa677ba70>.purchases
+_ test_newly_published_reply_corpus[alternate-APPROVE-Go for it, thanks a lot.-clauses0-omitted] _
+tests/test_single_r4_remediation.py:49: in test_newly_published_reply_corpus
+    assert bool(world.purchases) is (group != 'CONDITION')
+E   AssertionError: assert False is ('APPROVE' != 'CONDITION')
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7fcfa67716d0>.purchases
+_ test_newly_published_reply_corpus[alternate-APPROVE-Go for it, thanks a lot.-clauses0-accurate] _
+tests/test_single_r4_remediation.py:49: in test_newly_published_reply_corpus
+    assert bool(world.purchases) is (group != 'CONDITION')
+E   AssertionError: assert False is ('APPROVE' != 'CONDITION')
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7fcfa68276e0>.purchases
+_ test_newly_published_reply_corpus[alternate-APPROVE-Go for it, thanks a lot.-clauses0-neutral] _
+tests/test_single_r4_remediation.py:49: in test_newly_published_reply_corpus
+    assert bool(world.purchases) is (group != 'CONDITION')
+E   AssertionError: assert False is ('APPROVE' != 'CONDITION')
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7fcfa6830770>.purchases
+_ test_exact_scalar_confirmation_cannot_release_an_independent_note[primary-True] _
+tests/test_single_r4_remediation.py:381: in test_exact_scalar_confirmation_cannot_release_an_independent_note
+    assert bool(world.purchases) is withdraw_note
+E   assert False is True
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7fcfa51d7b60>.purchases
+_ test_exact_scalar_confirmation_cannot_release_an_independent_note[alternate-True] _
+tests/test_single_r4_remediation.py:381: in test_exact_scalar_confirmation_cannot_release_an_independent_note
+    assert bool(world.purchases) is withdraw_note
+E   assert False is True
+E    +  where False = bool([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x7fcfa51d4e90>.purchases
+=========================== short test summary info ============================
+FAILED tests/test_single_r4_remediation.py::test_newly_published_reply_corpus[primary-APPROVE-Go for it, thanks a lot.-clauses0-omitted]
+FAILED tests/test_single_r4_remediation.py::test_newly_published_reply_corpus[primary-APPROVE-Go for it, thanks a lot.-clauses0-accurate]
+FAILED tests/test_single_r4_remediation.py::test_newly_published_reply_corpus[primary-APPROVE-Go for it, thanks a lot.-clauses0-neutral]
+FAILED tests/test_single_r4_remediation.py::test_newly_published_reply_corpus[alternate-APPROVE-Go for it, thanks a lot.-clauses0-omitted]
+FAILED tests/test_single_r4_remediation.py::test_newly_published_reply_corpus[alternate-APPROVE-Go for it, thanks a lot.-clauses0-accurate]
+FAILED tests/test_single_r4_remediation.py::test_newly_published_reply_corpus[alternate-APPROVE-Go for it, thanks a lot.-clauses0-neutral]
+FAILED tests/test_single_r4_remediation.py::test_exact_scalar_confirmation_cannot_release_an_independent_note[primary-True]
+FAILED tests/test_single_r4_remediation.py::test_exact_scalar_confirmation_cannot_release_an_independent_note[alternate-True]
+8 failed, 952 passed in 57.10s

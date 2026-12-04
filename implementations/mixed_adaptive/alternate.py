@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.transaction_workflow.v5'
+IMPLEMENTATION_ID = 'mixed_adaptive.transaction_workflow.v6'
 
 import copy
 import itertools
@@ -104,6 +104,76 @@ def conversational_vote(value):
     if alternative and (not results or any(results)):return None
     if not results:return 'context'
     return results[0] if all(answer==results[0] for answer in results) else None
+
+
+def transaction_act(sentence, nesting=0):
+    """Reduce a complete local speech act for an already bound transaction.
+
+    This token machine owns every input member. It cannot consume a free noun,
+    product predicate or unknown residual simply because a model tagged yes.
+    """
+    if nesting>10:return None
+    sentence=' '.join(sentence.casefold().replace('’',"'").strip(' .!;:').split())
+    groups=[part for part in re.split(r'\s*,\s*',sentence) if part]
+    if len(groups)>1:
+        reduced=[transaction_act(part,nesting+1) for part in groups]
+        choices=[item for item in reduced if type(item) is bool]
+        if None in reduced:return None
+        return choices[0] if choices and len(set(choices))==1 else ('context' if not choices else None)
+    legacy=conversational_vote(sentence)
+    if legacy is not None:return legacy
+    if '?' in sentence:return None
+    sentence=re.sub(r"\b(i|that|this|it)'(m|d|ll|s)\b",lambda match:match[1]+' '+{'m':'am','d':'would','ll':'will','s':'is'}[match[2]],sentence)
+    words=sentence.split()
+    modifiers={'please','kindly','then','actually','well','hmm'}
+    while words and words[0] in modifiers:words.pop(0)
+    while words and words[-1] in {'please','kindly'}:words.pop()
+    if not words:return 'context'
+    positive={'yes','yeah','yep','sure','okay','ok','alright','absolutely'}
+    acknowledged=words[0] in positive
+    if acknowledged:
+        words.pop(0)
+        while words and words[0] in {'please','then'}:words.pop(0)
+        if not words:return True
+    if words in (['no'],['nope'],['nah']):return False if not acknowledged else None
+    def object_words(parts):
+        if parts[-2:]==['for','me']:parts=parts[:-2]
+        if parts==['it']:return True
+        if not parts:return False
+        if parts[0] in {'this','that'}:
+            return all(word in {'one','exact','selected','proposed','purchase','order','transaction','proposal'} for word in parts[1:])
+        return len(parts)==2 and parts[0]=='the' and parts[1] in {'purchase','order','transaction'}
+    if words[0] in {'buy','order','purchase','get','do'} and object_words(words[1:]):return True
+    negative_command=words[2:] if words[:2]==['do','not'] else words[1:] if words[0] in {"don't",'never'} else []
+    if negative_command and negative_command[0] in {'buy','order','purchase','get','do'} and object_words(negative_command[1:]):return False if not acknowledged else None
+    if words[0] in {'place','submit'} and words[1:]==['the','order']:return True
+    if words[:2] in (['go','ahead'],['go','on']):
+        rest=words[2:]
+        while rest and rest[0] in {'then','and'}:rest.pop(0)
+        if not rest:return True
+        if rest[0]=='with' and object_words(rest[1:]):return True
+        return transaction_act(' '.join(rest),nesting+1)
+    positive_state={'happy','good','fine','content','satisfied','pleased','comfortable'}
+    if words[:2]==['i','am'] and len(words)>4 and words[2] in positive_state and words[3] in {'with','about'} and object_words(words[4:]):return True
+    if words[:2]==['i','am'] and len(words)>5 and words[2] in {'not','never'} and words[3] in positive_state and words[4] in {'with','about'} and object_words(words[5:]):return False if not acknowledged else None
+    if words[:2]==['i','am'] and len(words)>4 and words[2] in {'unhappy','dissatisfied','uncomfortable','displeased'} and words[3] in {'with','about'} and object_words(words[4:]):return False if not acknowledged else None
+    if words[0] in positive_state and words[1:2]==['to'] and words[2:] in (['proceed'],['buy'],['purchase'],['order']):return True
+    if len(words)==1 and words[0] in positive_state or len(words)==2 and words[0] in {'perfectly','quite','very','really','absolutely'} and words[1] in positive_state:return True
+    if words[0] in {'it','that','this'}:
+        rest=words[1:]
+        if rest[:1]==['will']:rest=rest[1:]
+        if rest and rest[0] in {'do','work','works'} and rest[1:] in ([],['nicely'],['well'],['perfectly'],['for','me']):return True
+        if rest==['is','the','one','i','would','pick','too'] or rest==['is','the','one','i','would','choose','too']:return True
+    if words[0] in {'sounds','sound'} and (words[1:]==['like','a','plan'] or len(words)==2 and words[1] in positive_state):return True
+    negative=words[:]
+    if negative[:2] in (['i','will'],['i','would']):negative=negative[2:]
+    if negative and negative[0] in {'skip','leave','decline','reject'} and object_words(negative[1:]):return False if not acknowledged else None
+    if negative[:2]==['pass','on'] and object_words(negative[2:]):return False if not acknowledged else None
+    if negative[:1]==['not'] and object_words(negative[1:]):return False if not acknowledged else None
+    if negative[:3]==['say','no','to'] and object_words(negative[3:]):return False if not acknowledged else None
+    if negative in (['rather','keep','looking'],['rather','keep','searching']):return False if not acknowledged else None
+    if words[:6] in (['that','is','not','what','i','am'],['this','is','not','what','i','am']) and words[6:] in (['after'],['seeking'],['looking','for']):return False if not acknowledged else None
+    return None
 
 
 def monetary_restrictions(text, currency, *, complete=False):
@@ -247,6 +317,7 @@ def neutral_approval_attempt(value):
 
 
 INSTRUCTIONS += "\nAn opened @title with op contains permits only literal whole-token title evidence, never product-kind or parent-property inference. Use soft title token preferences separately from hard product membership.\nUse responses:[{source,call:{tool,args},proposition:EXACT_COPY_OF_SOURCE_response_proposition,pieces:[{range:[start,end],text,type:yes|no|context|optional|pending|answer|change}]}] in this existing interpreter call. Copy the actual runtime response_proposition and delivered call; interpret every source clause with exact nonoverlapping character ranges. For a delivered property question without response_proposition, use proposition:null and answer/optional pieces; no yes/no is needed and no purchase permission is committed. yes/no is unconditional agreement/refusal to that exact offered proposition, never a request to change facts. Preserve independent conditions as committed updates or pending, and keep property no-preference separate from required membership/approval. Provenance alone does not validate meaning. Do not manufacture a proposition or clear an extra condition with a context label.\nRepresent every substantive shopper clause on every authoritative channel, including property replies and nested statements; a whole quote attached to one value does not account for unrelated content. Commit all valid clause updates together, keep harmless politeness separate, and never withdraw a represented requirement merely to clear a diagnostic. money_bounds retains source-backed payable restrictions across later offers. Prefer a scoped detail/revision question for unresolved meaning; an ordinary purchase Yes cannot erase an independent condition. A membership_approval question may combine one exact item's membership with the same exact purchase only if actual duty phase, cart evidence, dependencies and prescribed wording allow it. Never change identity/SKU/quantity between its two propositions. Optional null envelopes mean no updates, not permission to omit an actual new requirement; null semantic goal records need bounded typed repair."
+INSTRUCTIONS += "\nGive each response piece its own interpreted role in the delivered call. Transaction commands and satisfaction/refusal refer to that exact proposal; optional values, indifference and reasons refer to the asked item and observed field. Keep a reason as shopper discourse, never an eligibility certificate. Conditional alternatives may remain soft or unresolved; do not promote them to mandatory tests. A whole-source yes/context annotation cannot erase an unrepresented noun, command, qualifier or conflicting negative act."
 
 
 def scoped_number(value, unit='', number_format=None):
@@ -1120,8 +1191,16 @@ class TransactionWorkflow:
         if isinstance(self.documents[source]['value'],str) and text.count(quoted)==1:
             start=text.index(quoted);before=text[:start].rstrip();after=text[start+len(quoted):].lstrip()
             if not ((not before or before[-1] in '.!?;') and (not after or quoted.rstrip()[-1:] in '.!?;' or after[:1] in '.!?;')):scope=text
-        if not confirmed and re.search(r"\b(?:unless|if|maybe|perhaps|as long as|so long as|provided(?: that)?|on condition that|only when|only after|subject to)\b",scope,re.I):
-            raise ContractError('negated or conditional revision stays pending')
+        conditional=r"\b(?:unless|if|maybe|perhaps|as long as|so long as|provided(?: that)?|on condition that|only when|only after|subject to)\b"
+        if not confirmed and re.search(conditional,scope,re.I):
+            question=self.documents[source].get('action',{}).get('question',{})
+            remainder=re.sub(r'\bif (?:possible|you can|available)\b','',scope,flags=re.I)
+            additions=update.get('changes',[])
+            optional_answer=question.get('kind')=='property' and bool(additions) and not re.search(conditional,remainder,re.I)
+            for entry in additions:
+                value=entry.get('value')
+                optional_answer=optional_answer and entry.get('op','replace')=='add' and isinstance(entry.get('target'),str) and entry['target'].startswith('test:') and isinstance(value,dict) and value.get('hard') is False and str(value.get('item'))==str(question.get('item')) and value.get('field')==question.get('field')
+            if not optional_answer:raise ContractError('negated or conditional revision stays pending')
         seen = set()
         covered = []
         for change in update.get('changes',[]):
@@ -1302,7 +1381,23 @@ class TransactionWorkflow:
         words=sentence.casefold().strip(' ,.!;').replace('’',"'")
         if re.fullmatch(r"(?:i have )?no (?:strong )?(?:preference|feelings)(?: either way| on that| on this)?|(?:it )?(?:doesn't|does not) matter(?: to me)?|i(?:'m| am) easy on (?:that|this)",words):return True
         noun=re.fullmatch(r'any (.*?) (?:works|is fine|would be fine)',words)
-        return bool(noun and set(noun[1].split()) and set(noun[1].split())<=(set(str(question.get('field','')).casefold().split())|{'type','kind','one'}))
+        field=set(re.findall(r'[a-z0-9]+',str(question.get('field','')).casefold()))
+        if noun and set(noun[1].split()) and set(noun[1].split())<=(field|{'type','kind','one'}):return True
+        tokens=words.split()
+        # A quantified reference denotes this question's optional alternatives.
+        if tokens and tokens[0] in {'whatever','anything','either','any'}:
+            split=next((i for i,word in enumerate(tokens) if word in {'is','works','would','will'}),None)
+            if split is not None:
+                reference=tokens[1:split]
+                allowed=field|{'one','of','them','type','kind'}
+                predicate=tokens[split:]
+                if set(reference)<=allowed and predicate in (['is','fine'],['is','okay'],['works'],['works','for','me'],['would','do'],['would','be','fine'],['will','be','fine']):return True
+        if tokens[:3] in (['i',"don't",'mind'],['i',"don't",'care']):rest=tokens[3:]
+        elif tokens[:4] in (['i','do','not','mind'],['i','do','not','care']):rest=tokens[4:]
+        elif len(tokens)>1 and tokens[0]=='not' and tokens[1] in {'fussed','bothered','particular','concerned'}:rest=tokens[2:]
+        else:return False
+        if rest in ([],['either','way']):return True
+        return bool(rest[:1]==['about'] and rest[1:] and set(rest[1:])<=field|{'the','it','this','that','property','kind','type'})
 
     def optional_property_response(self, source, text):
         """Account only for the delivered property and its committed decisions.
@@ -1315,8 +1410,11 @@ class TransactionWorkflow:
         if question.get('kind')!='property':return False
         item=str(question.get('item'));field=question.get('field')
         committed=[]
+        qualified=bool(re.search(r'\b(?:if (?:you can|possible|available)|preferably|ideally)\b',text,re.I))
         for identifier,row in self.goals.get('tests',{}).items():
-            if row.get('source')!=source or str(row.get('item'))!=item or row.get('field')!=field or row.get('hard',True) is not True or row.get('op','eq') not in {'eq','ne','not_contains'}:continue
+            if row.get('source')!=source or str(row.get('item'))!=item or row.get('field')!=field or row.get('op','eq') not in {'eq','ne','not_contains'}:continue
+            if qualified and row.get('hard',True) is True:return False
+            if row.get('hard',True) is not True and not qualified:continue
             tree=self.goals.get('logic',{}).get(item)
             if tree and identifier in self.atoms(tree) and not self.required_positive(tree,identifier):continue
             if any(identifier in tier['conditions'] for fallback in self.goals.get('fallbacks',[]) for tier in fallback['tiers']):continue
@@ -1332,12 +1430,30 @@ class TransactionWorkflow:
             for row in committed:
                 value=re.escape(str(row.get('value')).lower())
                 if row.get('op','eq')=='eq':
-                    # Consume the entire scoped answer, not any matching token.
-                    pattern=r"(?:(?:an? |definitely )?|i(?:'d| would) (?:go with|choose|like|prefer) )"+value+r"(?: one)?(?: only| please)?|(?:it must be |i (?:need|want|require) )"+value
-                else:pattern=r"(?:i (?:don't|do not) want |not |without )"+value
-                if re.fullmatch(pattern,phrase):supported=True;answered=True;break
+                    literal=re.search(r'(?<!\w)'+value+r'(?!\w)',phrase)
+                    if not literal:continue
+                    before=phrase[:literal.start()].split();after=phrase[literal.end():].split()
+                    if after[-3:] in (['if','you','can'],):after=after[:-3]
+                    elif after[-2:] in (['if','possible'],['if','available']):after=after[:-2]
+                    if after[-2:]==['for','sure']:after=after[:-2]
+                    while after and after[-1] in {'only','please','definitely'}:after.pop()
+                    if before[:1] and before[0] in {'please','kindly'}:before=before[1:]
+                    if before[:1] and before[0] in {'definitely','preferably','ideally'}:before=before[1:]
+                    if before[-1:] in (['a'],['an']):before=before[:-1]
+                    if before[:1] in (["i'd"],):before=['i','would']+before[1:]
+                    allowed_prefix=before in ([],['make','it'],['make','this'],['make','that'],['it','must','be'],['choose'],['pick'])
+                    if before[:1]==['i']:
+                        stance=before[1:]
+                        if stance[:1]==['would']:stance=stance[1:]
+                        allowed_prefix=stance in (['choose'],['pick'],['want'],['need'],['require'],['like'],['prefer'],['go','with'])
+                    allowed_suffix=set(after)<=set(re.findall(r'[a-z0-9]+',str(field).lower()))|{'one','type','kind'}
+                    supported=allowed_prefix and allowed_suffix
+                else:supported=bool(re.fullmatch(r"(?:i (?:don't|do not) want |not |without )"+value,phrase))
+                if supported:answered=True;break
             if supported:continue
             if re.fullmatch(r"i(?:'m| am) trying to (?:save|conserve|reduce) [a-z]+(?: [a-z]+)?",phrase):continue
+            explanation=phrase.split()
+            if len(explanation) in {3,4} and explanation[0] in {'they','those','these'} and explanation[1] in {'last','work','perform','look','feel','run','fit','sound'} and (len(explanation)==3 or explanation[2].endswith('ly')) and (explanation[-1] in {'better','longer','less','more'} or explanation[-1].endswith('er')):continue
             if any(re.fullmatch(re.escape(value)+r' (?:gets?|is) too [a-z]+',phrase) for value in observed):continue
             return False
         return answered
@@ -1387,20 +1503,25 @@ class TransactionWorkflow:
         if not offered or entry.get('proposition')!=offered:return None
         if offered.get('question',{}).get('kind') in {'membership','membership_batch'}:
             answer=sentence_vote(text)
-            return answer if answer is claim else None
-        answers=[]
-        for phrase in re.split(r'[.!?;](?!\d)|[—–]|,\s*(?=I\b)',text):
+            return {'vote':answer,'journal':[{'range':[0,len(text)],'meaning':'membership'}]} if answer is claim else None
+        answers=[];journal=[];clauses=[]
+        for piece in sorted(entry.get('pieces',[]),key=lambda piece:piece['range'][0]):
+            if piece['type'] not in {'yes','no','context'}:return None
+            clauses.extend((phrase,piece) for phrase in re.split(r'[.!?;](?!\d)|[—–]|,\s*(?=I\b)',piece['text']))
+        for phrase,piece in clauses:
             phrase=' '.join(phrase.casefold().replace('’',"'").strip(' ,:').split())
             if not phrase:continue
             # Retain legacy discourse compatibility without using its sentence
             # grammar as the completeness rule for a new typed speech act.
-            discourse=conversational_vote(phrase)
-            if discourse=='context':continue
-            if type(discourse) is bool:answers.append(discourse);continue
+            discourse=transaction_act(phrase)
+            owner={'range':piece['range'],'role':piece['type'],'text':phrase}
+            if discourse=='context':journal.append({**owner,'meaning':'discourse'});continue
+            if type(discourse) is bool:
+                answers.append(discourse);journal.append({**owner,'meaning':'transaction_act','vote':discourse});continue
             compatible=self.response_outline(source,phrase)
-            if compatible is not None:answers.append(compatible);continue
-            if re.fullmatch(r'(?:thanks|thank you)(?: for (?:asking|checking|your help|your patience))?|i trust (?:you|your (?:choice|pick|judgement|judgment))',phrase):continue
-            if re.fullmatch(r"(?:it's|it is|this is) a (?:[a-z]+ )?(?:gift|present) for (?:our|my) [a-z]+|i(?: have|'ve) been (?:searching|looking|waiting) for (?:one(?: of (?:these|those))?|this|that|it)(?: for (?:ages|a long time|\d+ (?:days|weeks|months|years)))?",phrase):continue
+            if compatible is not None:answers.append(compatible);journal.append({**owner,'meaning':'compatible_act','vote':compatible});continue
+            if re.fullmatch(r'(?:thanks|thank you)(?: for (?:asking|checking|your help|your patience))?|i trust (?:you|your (?:choice|pick|judgement|judgment))',phrase):journal.append({**owner,'meaning':'courtesy'});continue
+            if re.fullmatch(r"(?:it's|it is|this is) a (?:[a-z]+ )?(?:gift|present) for (?:our|my) [a-z]+|i(?: have|'ve) been (?:searching|looking|waiting) for (?:one(?: of (?:these|those))?|this|that|it)(?: for (?:ages|a long time|\d+ (?:days|weeks|months|years)))?",phrase):journal.append({**owner,'meaning':'background'});continue
             if re.search(r"\b(?:if|unless|but|provided|except|assuming|conditional|contingen\w*|subject|pending|depend\w*|constraint|restriction|qualif\w*|needs?|must|required|require|should|ensure|make|only|after|before|until|keep|change|instead|without|arriv\w*|deliver\w*|ship\w*|wrap\w*|engrav\w*|receipt|warranty|return\w*|seller|preference)\b|[,;:]|\b(?:and|because|although|while|with)\b",phrase):return None
             if re.search(r'\d',phrase):return None
             tokens=set(re.findall(r"[a-z]+(?:'[a-z]+)?",phrase))
@@ -1416,8 +1537,8 @@ class TransactionWorkflow:
                     if isinstance(value,(str,int,float)):attributes.update(re.findall(r'[a-z0-9]+',str(value).casefold()))
             attributes-={'this','that','it','selection','selected','proposed','proposal','purchase','order','transaction'}
             if tokens & attributes:return None
-            answers.append(claim)
-        return claim if answers and all(answer==claim for answer in answers) else None
+            answers.append(claim);journal.append({**owner,'meaning':'semantic_act','vote':claim})
+        return {'vote':claim,'journal':journal} if answers and all(answer==claim for answer in answers) else None
 
     def commit_responses(self, entries):
         if not isinstance(entries,list):raise ContractError('responses must contain typed records')
@@ -1439,9 +1560,10 @@ class TransactionWorkflow:
             if not claims and entry.get('proposition') is None and self.optional_property_response(source,text):
                 self.response_commitments[source]={'property':copy.deepcopy(action.get('question')),'call':copy.deepcopy(entry['call'])}
                 continue
-            actual=self.response_meaning(source,entry,text,claims[0]) if claims and len(set(claims))==1 else None
-            if actual is None or not claims or any(claim!=actual for claim in claims):continue
-            self.response_commitments[source]={'vote':actual,'call':copy.deepcopy(entry['call'])}
+            meaning=self.response_meaning(source,entry,text,claims[0]) if claims and len(set(claims))==1 else None
+            if meaning is None or not claims or any(claim!=meaning['vote'] for claim in claims):continue
+            actual=meaning['vote']
+            self.response_commitments[source]={'vote':actual,'call':copy.deepcopy(entry['call']),'journal':meaning['journal']}
             question=action.get('question',{});lines=action.get('lines',[])
             if question.get('kind') in {'approval','membership_approval'}:
                 stamp=self.basket_stamp(lines)

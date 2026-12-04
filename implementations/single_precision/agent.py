@@ -22,7 +22,7 @@ from typing import Any
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = "single_precision"
-IMPLEMENTATION_ID = "single_precision.verification_fsm.v7"
+IMPLEMENTATION_ID = "single_precision.verification_fsm.v8"
 MISSING = object()
 
 
@@ -349,6 +349,7 @@ PROTOCOLS["single.reply"] += " For a number-word or other presentation spelling,
 PROTOCOLS["single.reply"] += " Also return source_clauses:[{quote,kind:answer|neutral|condition|change|no_preference,targets:[ids]}] for the complete actual reply. Each quote is one minimal source clause; optional span:[start,end] binds its exact occurrence. Cover the whole reply with proposition-bound answer, neutral explanation, committed change, or condition units. Condition subspans remain obligations even inside a longer clause. An imperative requesting another action is separate from consent to the purchase action. Optional value_evidence:{kind:presentation,quote,value} must witness a source spelling against the exact observed field/value; it is not an alias table. Politeness and past explanations are neutral; real new duties remain conditions even in factual/preference replies. A change quote never accounts for neighboring directives; only committed exact tuples own their clauses. For atomic_equality questions answer whether actual counts as expected, independent of exclusions/NOT and leading conversational yes/no. Preserve any contradictory explanation. "
 PROTOCOLS["single.reply"] += " Typed atomic transactions:[{changes:[{action:add|replace|withdraw|set_strength,target,field,op,value,unit,hard,quote}]}] may add a complete condition, replace a complete explicitly changed tuple, withdraw only its exact target, or set_strength with an explicit boolean hard. New conditions use target new:ITEM:FIELD. Compound changes must all validate or none apply. Objective replacement uses target objective and a complete sourced objective object; procedure updates use procedure:ID with a complete schema-valid duty. Preserve unrelated requirements, connectives and fallback tiers."
 PROTOCOLS["single.reply"] += " An explicitly changed complete condition tuple uses replace_tuple:true with its preserved field and explicit op,value,unit,hard; never rebind field identity through this path."
+PROTOCOLS["single.reply"] += " On a source clause, optional owner:{question_id,role:response|explanation|change,target} binds its local speech meaning to this exact delivered question and, for a changed-property explanation, its actual committed target. Explain past or contextual reasons separately from the answer and changed value. Include polarity in answers; a negative stance cannot be positive consent. A relation does not cover neighboring clauses or manufacture an absent scalar/property proof. Missing or contradictory ownership stays unresolved."
 PROTOCOLS["single.request"] += " A tool's declared result_contract may additionally bind accepted_path:[keys] and accepted_quote to an actual true flag explicitly guaranteeing an accepted order; this is separate from finished. An absent ledger preserves legacy flat input, but explicit coverage_complete:false always blocks compilation."
 PROTOCOLS["single.request"] += " Clause targets may be item/condition/duty/choice/relation IDs or reserved budget,objective,questions_limit,stock,steps. Give verbatim unique quotes; runtime may derive their spans. Null is not an empty obligation. Preserve source-bearing null/ambiguous duties as incomplete and repair them."
 PROTOCOLS["single.observe"] += " Optional shared_attributes:{field:{path:[keys],quote}} may expose parent facts to variants ONLY when the actual tool description explicitly declares those fields shared/invariant across variants; quote that declaration. Do not inherit parent price/stock. Events may include event_id_path and freshness_quote only when the actual result explicitly establishes occurrence identity or that the returned row is current AFTER that event. A recurring bare notice is not a new event identity."
@@ -409,6 +410,7 @@ class VerificationFSM:
         self.opening_claims = {}
         self.question_history = {}
         self.pending = {}
+        self.recovery_attempts = Counter()
         self.procedure_done = {}
         self.quotes = {}
         self.cost_pending = set()
@@ -2163,6 +2165,7 @@ class VerificationFSM:
         for _, _, (a,b) in reversed(self.money_operators(clause)):
             remainder = remainder[:a]+" "+remainder[b:]
         remainder = re.sub(r"(?<![\w.+-])\d+(?:\.\d+)?\s+"+re.escape(unit)+r"(?!\w)", " ", remainder, flags=re.I)
+        remainder = re.sub(r"^(?:actually|wait)\s+", "", remainder, flags=re.I)
         grammar = {"set","replace","change","make","use","keep","my","the","our","budget","cost","price","total","ceiling","cap","limit","spend","spending","is","to","with","now","please","only","if","as","long","provided","that","when","it","stays","costs","yes","maybe","perhaps","consider","should","be"}
         return all(word in grammar for word in re.findall(r"[a-z]+", remainder.casefold()))
 
@@ -2203,17 +2206,63 @@ class VerificationFSM:
         This parses an action and its object, not complete approval utterances.
         An extra modifier/request is deliberately left outside this owner.
         """
-        if not question or not self.tool("buy"):
+        if not set(question.get("propositions", [])) & {"approval", "membership", "value", "binding", "opening_authority"} or not self.tool("buy"):
             return False
-        words = re.findall(r"[a-z]+", clause.casefold())
-        while words and words[0] in {"please", "just", "perfect", "alright", "sure", "thing"}:
-            words.pop(0)
-        return words in (["proceed"], ["proceed", "with", "the", "purchase"], ["buy"], ["buy", "it"], ["buy", "that", "one"], ["purchase", "it"], ["order", "it"], ["place", "it"], ["place", "the", "order"],
-                         ["let", "s", "do", "it"], ["go", "for", "it"], ["go", "ahead"], ["go", "ahead", "buy", "it"])
+        action = clause.casefold().strip()
+        action = re.sub(r"^(?:(?:please|just|kindly|perfect|alright|sure|thing|then)\s+)+", "", action)
+        action = re.sub(r"\s+(?:please|now|then|for me|for us)$", "", action)
+        action = re.sub(r"^let['’]s\s+", "", action)
+        # A purchase speech act has a deictic object or the actual order act.
+        # Extra requested objects/modifiers cannot be consumed by this frame.
+        object_form = r"(?:it|this|that|(?:this|that) one|the (?:purchase|order))"
+        direct = re.fullmatch(r"(?:buy|purchase|order)(?:\s+"+object_form+r")?|(?:place|get|do)\s+"+object_form, action)
+        progress = re.fullmatch(r"proceed(?:\s+with\s+"+object_form+r")?|go\s+(?:(?:ahead|on)(?:\s+then)?(?:\s+(?:(?:with|for)\s+)?"+object_form+r"|\s+(?:buy|order|get|do)\s+"+object_form+r")?|for\s+"+object_form+r")", action)
+        return bool(direct or progress)
+
+    def proposal_refusal(self, clause, question, reading):
+        if "approval" not in question.get("propositions", []) or not any(isinstance(a, dict) and a.get("id") == question.get("id") and a.get("answer") is False for a in reading.get("answers", [])):
+            return False
+        deictic = r"(?:it|this|that|(?:this|that) one)"
+        return bool(re.fullmatch(r"(?:I(?:'d| would)\s+rather\s+(?:keep|continue)\s+(?:looking|searching)|I(?:'ll| will)\s+(?:skip|decline|reject|pass on)\s+"+deictic+r"|(?:leave|skip|decline|reject)\s+"+deictic+r"|(?:this|that)(?:'s| is)\s+not\s+what\s+I(?:'m| am)\s+after|I(?:'ll| will)\s+say\s+no\s+to\s+"+deictic+r")", clause, re.I))
 
     def speech_clause_owner(self, body, question, reading, text, left):
         """Assign a speech act to this question, never to a sibling tuple."""
+        # A supplied ownership relation is checked before surface inference.
+        # The absence of that optional relation supports old reply schemas;
+        # a contradictory relation cannot fall back to a generic speech proof.
+        for disposition in reading.get("source_clauses", []):
+            if not isinstance(disposition, dict) or not isinstance(disposition.get("quote"), str):
+                continue
+            quote = disposition["quote"]
+            if body.casefold() not in quote.casefold() or quote not in text:
+                continue
+            owner = disposition.get("owner")
+            committed = reading.get("_committed_changes", [])
+            if owner is not None:
+                if not isinstance(owner, dict) or owner.get("question_id") != question.get("id") or owner.get("role") not in {"response", "explanation", "change"}:
+                    return False
+                if owner.get("role") == "change" and owner.get("target") not in {change.get("target") for change in committed if isinstance(change, dict)}:
+                    return False
+                if owner.get("role") == "explanation" and owner.get("target") and owner.get("target") not in {change.get("target") for change in committed if isinstance(change, dict)}:
+                    return False
+                if owner.get("role") == "response" and owner.get("target"):
+                    return False
+                if owner.get("role") == "explanation" and owner.get("target") and disposition.get("kind") == "neutral" and quote.strip(" .!?;").casefold() == body.casefold():
+                    # The prior-item subject supplies the reason's object;
+                    # the committed scalar supplies its current-question edge.
+                    # Only a past predicate with pronoun/adverb arguments is
+                    # consumed. New noun objects or further predicates remain.
+                    background = r"(?:my|our|the)\s+(?:old|previous|former|last)\s+[a-z]+(?:\s+[a-z]+)?\s+[a-z]+ed(?:\s+(?:me|us|it|them|again|sometimes|often|always|[a-z]+ly))*"
+                    if re.fullmatch(background, body, re.I):
+                        return True
+            targets = disposition.get("targets", [])
+            if disposition.get("kind") == "answer" and targets and question.get("id") not in targets:
+                return False
         answers = [a for a in reading.get("answers", []) if isinstance(a, dict) and a.get("id") == question.get("id") and type(a.get("answer")) is bool and a.get("quote") == text]
+        if self.proposal_refusal(body, question, reading):
+            return True
+        if answers and re.fullmatch(r"(?:alright|okay|sure)\s+then|actually", body, re.I):
+            return True
         if self.bound_purchase_act(body, question):
             return True
         if any(p in {"membership", "value", "binding", "observed_property"} for p in question.get("propositions", [])) and re.fullmatch(r"(?:I|we)\s+(?:cannot|can't|can not)\s+(?:tell|say)|(?:I|we)\s+(?:don't|do not)\s+know", body, re.I):
@@ -2235,6 +2284,17 @@ class VerificationFSM:
             return True
         if re.fullmatch(r"(?:yes|no|yep|yeah|nah|nope|sure|please|thanks|thank you|sorry|okay|ok|absolutely|certainly)(?:\s+(?:please|thanks|thank you|sure|thing))*", body, re.I) or body.casefold() == "thing" and re.search(r"\bsure\s+thing\b", text, re.I):
             return bool(answers or reading.get("no_preference") is True)
+        if answers or reading.get("changes") or reading.get("no_preference") is True:
+            # Context belongs to the answered source, never to an unrelated
+            # newly requested object. Duty alarms are checked before this path.
+            prior_subject = r"(?:(?:my|our|the)\s+(?:old|previous|former|last)\s+[a-z][a-z\s'-]*?)"
+            if re.fullmatch(prior_subject+r"\s+(?:was|were|had|kept|used|broke|couldn't|could not|can't|cannot|didn't|did not)\s+.+", body, re.I):
+                return True
+        if answers:
+            attitude = re.fullmatch(r"(?:I|we)(?:'m|'re| am| are)\s+(?:(?:very|quite|really|entirely|fully)\s+)*(happy|good|fine|content|comfortable|satisfied|unhappy|dissatisfied|uncomfortable)\s+(?:with|about)\s+(?:it|this|that)", body, re.I)
+            assessment = re.fullmatch(r"(?:(?:it|that|this)(?:'ll| will)\s+do(?:\s+nicely)?|(?:sounds|looks|seems)\s+like\s+(?:a|the)\s+(?:plan|choice|decision)|(?:(?:perfectly|entirely|fully|completely)\s+)+(?:fine|good|acceptable)|(?:(?:I|we)(?:'m|'re| am| are| feel)?\s+)?(?:happy|ready|content)\s+to\s+(?:proceed|order|buy))", body, re.I)
+            if attitude and all(a["answer"] is (attitude.group(1).casefold() not in {"unhappy", "dissatisfied", "uncomfortable"}) for a in answers) or assessment:
+                return True
         # A personal subject alone proves nothing. These grammatical speech
         # acts describe assent/evaluation or prior context, rather than a new
         # requested object. An unknown present predicate retains its clause.
@@ -2404,6 +2464,7 @@ class VerificationFSM:
         field = question.get("field") or (question.get("condition") or {}).get("field")
         conditions = [c for identifier in bound for c in self.entailed_positive_conditions(self.items[identifier]) if not field or c.get("field") == field]
         committed = [c for c in applied_changes if isinstance(c, dict)]
+        interpretation = {**interpretation, "_committed_changes": committed}
         prior_end, governing_directive = 0, False
         for left, right, clause in self.reply_segments(text):
             gap = text[prior_end:left]
@@ -2503,8 +2564,7 @@ class VerificationFSM:
             if represented or re.fullmatch(r"(?:keep|retain) (?:that|this) (?:additional |arrival )?(?:condition|requirement)", body, re.I):
                 continue
             independent_speech = bool(re.match(r"(?:I|we|it is|it's|that is|that's|thanks|thank you)\b", body, re.I))
-            material = (self.material_clause(body) or inherited and not independent_speech) and not self.bound_purchase_act(body, question)
-            neutral = any(isinstance(d, dict) and d.get("kind") in {"neutral", "answer", "no_preference"} and d.get("quote") == clause and d["quote"] in text for d in dispositions)
+            material = (self.material_clause(body) or inherited and not independent_speech) and not (self.bound_purchase_act(body, question) or self.proposal_refusal(body, question, interpretation))
             # Exact semantic condition dispositions may add a new concern even
             # without a syntactic marker. A neutral label cannot hide a must.
             semantic_condition = any(start < right and finish > left for start, finish in concern_spans)
@@ -2536,7 +2596,10 @@ class VerificationFSM:
 
     def reply(self, response, question):
         def pend(key, reason, **values):
-            self.pending[key] = {"source": self.step, "reason": reason, "question": copy.deepcopy(question), **values}
+            kind = "condition" if key.startswith("condition:") else "revision" if key.startswith("revision:") else "reply"
+            parent = question.get("root")
+            root = parent if parent and (kind != "condition" or question.get("root_kind") == "condition") else fingerprint((parent or question.get("id"), kind, self.request_revision))
+            self.pending[key] = {"source": self.step, "reason": reason, "root": root, "root_kind": kind, "question": copy.deepcopy(question), **values}
         source = self.sources.get(self.step)
         if not source or source.get("tool") not in self.schemas or self.effect(source["tool"], source.get("args", {})) != "message":
             pend(question["id"], "the actual response is not from a shopper-message action")
@@ -3070,6 +3133,10 @@ class VerificationFSM:
         if not tool or self.remaining() <= steps or self.questions >= self.question_limit()-questions:
             return False
         for key, pending in list(self.pending.items()):
+            pending.setdefault("root_kind", "condition" if key.startswith("condition:") else "revision" if key.startswith("revision:") else "reply")
+            root = pending.setdefault("root", pending.get("question", {}).get("root") or fingerprint((pending.get("question", {}).get("id", key), self.request_revision)))
+            if self.recovery_attempts[root]:
+                continue
             if pending.get("transaction") and not pending.get("retried"):
                 pending["retried"] = True
                 message = "Should I "+", and ".join(self.describe_change(change) for change in pending["transaction"])+" together? All other requirements stay."
@@ -3078,7 +3145,8 @@ class VerificationFSM:
                 except ValueError:
                     continue
                 response = self.send(tool["name"], args, "message")
-                answer = self.reply(response, {"id": "recover:"+key, "propositions": ["revision_confirmation"], "message": message})
+                self.recovery_attempts[root] += 1
+                answer = self.reply(response, {"id": "recover:"+key, "root": root, "root_kind": pending.get("root_kind"), "propositions": ["revision_confirmation"], "message": message})
                 if answer is False or answer is True and self.apply_transaction(pending["transaction"], pending["quote"], source_evidence={"confirmation_source": self.step, "question": message}):
                     self.pending.pop(key, None)
                     if answer is False and pending.get("deferred_conditions"):
@@ -3099,6 +3167,7 @@ class VerificationFSM:
                     continue
                 pending["retried"] = True
                 response = self.send(tool["name"], args, "message")
+                self.recovery_attempts[root] += 1
                 text = self.answer_text(response)
                 if text is not None:
                     interpreted = self.extract("single.reply", {"question": {"id": key, "propositions": ["observed_property"], "item": item["id"], "field": field_name, "target": "new:"+item["id"]+":"+field_name, "message": message}, "reply": text, "items": list(self.items.values()), "rules": self.rules, "source": self.step}, specialist=True)
@@ -3106,7 +3175,7 @@ class VerificationFSM:
                         changes = list(interpreted.get("changes", []))+[change for transaction in interpreted.get("transactions", []) if isinstance(transaction, dict) for change in transaction.get("changes", [])]
                         accepted = self.apply_transaction(changes, text)
                         if self.residual_conditions(text, changes if accepted else [], interpretation=interpreted, question={"id": key, "propositions": ["observed_property"], "item": item["id"], "field": field_name}):
-                            self.pending["condition:"+str(self.step)] = {"source": self.step, "reason": "additional clarification condition unresolved", "quote": text}
+                            self.pending["condition:"+str(self.step)] = {"source": self.step, "reason": "additional clarification condition unresolved", "quote": text, "root": root}
                         if accepted or interpreted.get("no_preference") is True:
                             self.pending.pop(key, None)
                             self.question_history[key] = {"status": "answered" if accepted else "no_preference", "source": self.step}
@@ -3143,7 +3212,8 @@ class VerificationFSM:
                 continue
             pending["retried"] = True
             response = self.send(tool["name"], args, "message")
-            answer = self.reply(response, {"id": "recover:"+key, "propositions": ["revision_confirmation"], "message": message})
+            self.recovery_attempts[root] += 1
+            answer = self.reply(response, {"id": "recover:"+key, "root": root, "root_kind": pending.get("root_kind"), "propositions": ["revision_confirmation"], "message": message})
             if answer is True:
                 if change:
                     confirmation = copy.deepcopy(change)

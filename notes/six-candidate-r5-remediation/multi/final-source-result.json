@@ -1,0 +1,99 @@
+{
+  "scope": "Offline source-only full MULTI family and MULTI specialist parity; no artifact build",
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "/tmp/oro-private-test-deps",
+    "ORO_PARITY_ARTIFACTS": "0"
+  },
+  "source_preflight_hashes_match_after_gate": true,
+  "targets": [
+    {
+      "path": "implementations/multi_optimizer/agent.py",
+      "id": "multi_optimizer.constraint_table.v8",
+      "bytes": 261702,
+      "sha256": "81d7d310cd0090e912888f453f8705d4d2f228586f13bfdac8e59b818ceb5bd2",
+      "inference_policy_ast_unchanged": true,
+      "protected_methods": {
+        "CandidateTable": [
+          "basket_key",
+          "payable",
+          "basket_assessment",
+          "objective_values",
+          "compare",
+          "possible_dominator",
+          "competitive",
+          "bounded_baskets",
+          "best_basket",
+          "approval_key"
+        ],
+        "OptimizerEpisode": [
+          "infer",
+          "reserve",
+          "prepare_cart",
+          "execute_duty",
+          "run"
+        ]
+      }
+    },
+    {
+      "path": "implementations/multi_optimizer/alternate.py",
+      "id": "multi_optimizer.basket_frontier.v6",
+      "bytes": 177454,
+      "sha256": "d754fa9d952305541cbe8c4405af281a9bb24f8c0b23a27371a09df49baef861",
+      "inference_policy_ast_unchanged": true,
+      "protected_methods": {
+        "FrontierLedger": [
+          "signature",
+          "price",
+          "vector",
+          "compare",
+          "dominance_possible",
+          "frontier",
+          "_expand"
+        ],
+        "BasketFrontierAgent": [
+          "infer",
+          "allowance",
+          "reconcile",
+          "duty",
+          "run"
+        ]
+      }
+    }
+  ],
+  "counts": {
+    "tests": 1569,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "new_module_cases": 228,
+  "deselected_other_family": 210,
+  "outputs": {
+    "final-family-source.out": {
+      "sha256": "eb8629c1ec8ebb92713cb67282f73a28b5fb471cfc9696b0f0eebb26e692a84f",
+      "bytes": 1809
+    },
+    "final-family-source.xml": {
+      "sha256": "a149c3b4c47eb5f1d177eec0ddc6a3f39db067e495f17828de9f3d16f081f248",
+      "bytes": 430009
+    },
+    "source-validation.json": {
+      "sha256": "67b2801ff54371843cce0f7604009a48add2c0195744c2449c1551df30d75308",
+      "bytes": 1508
+    },
+    "source-validation.out": {
+      "sha256": "420285344e80b4b76b30fe77772502599716c667b0c21c1d544c26f13cdd614a",
+      "bytes": 1046
+    },
+    "payable-guard-focused.out": {
+      "sha256": "8bdf72de1be13524bcd8713ddd4afe6ce58ca1ca1c5cd25f3558a7ef10a8e292",
+      "bytes": 114
+    }
+  },
+  "new_test": {
+    "path": "tests/test_multi_r5_remediation.py",
+    "sha256": "7ce4586dd12ced2f5cbea2d150b408653a0d592702dfbaa2cfac627007393d14",
+    "bytes": 12649
+  }
+}

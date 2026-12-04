@@ -1,0 +1,131 @@
+{
+  "frozen_at_utc": "2026-12-04T23:39:33.989341+00:00",
+  "starting_commit": "0b1e5a649c71b657c33cd8efdefcb2b0939710b2",
+  "sources": [
+    {
+      "path": "implementations/mixed_adaptive/agent.py",
+      "bytes": 435638,
+      "sha256": "cb544d28cd1d95cd20b6b543353ac2ef39ce4780eaadd5d52a73ab57ac26155c"
+    },
+    {
+      "path": "implementations/mixed_adaptive/alternate.py",
+      "bytes": 158118,
+      "sha256": "f102a3d84d7dedfa467c2b868588b602aecf8ef1ece24dd4b4abbfd4d652f781"
+    },
+    {
+      "path": "implementations/multi_optimizer/agent.py",
+      "bytes": 261702,
+      "sha256": "81d7d310cd0090e912888f453f8705d4d2f228586f13bfdac8e59b818ceb5bd2"
+    },
+    {
+      "path": "implementations/multi_optimizer/alternate.py",
+      "bytes": 177454,
+      "sha256": "d754fa9d952305541cbe8c4405af281a9bb24f8c0b23a27371a09df49baef861"
+    },
+    {
+      "path": "implementations/single_precision/agent.py",
+      "bytes": 277677,
+      "sha256": "f10b5e01ebb8ceae870d544c04fc72c98035d1c3205ed0f523bb7ddfd18437e3"
+    },
+    {
+      "path": "implementations/single_precision/alternate.py",
+      "bytes": 199116,
+      "sha256": "667cd0e54bec69ec22410663a1aec654581409112b2abd32aa601a81871de356"
+    }
+  ],
+  "new_tests": [
+    {
+      "path": "tests/test_mixed_r5_remediation.py",
+      "bytes": 12355,
+      "sha256": "15c2c89af2a2517a382faada768bb8fe975c93502dc17f5093fdf2a0118cfa6a"
+    },
+    {
+      "path": "tests/test_multi_r5_remediation.py",
+      "bytes": 12649,
+      "sha256": "7ce4586dd12ced2f5cbea2d150b408653a0d592702dfbaa2cfac627007393d14"
+    },
+    {
+      "path": "tests/test_single_r5_remediation.py",
+      "bytes": 17557,
+      "sha256": "b335b6357c50f43e71584d63bd125995448556634495ced871ec7c6caf15c83e"
+    }
+  ],
+  "source_preflight": {
+    "path": "notes/six-candidate-r5-remediation/source-preflight-final.json",
+    "bytes": 7066,
+    "sha256": "798a24182dd0bce8a5b89ab6ea05e22905fbfd0ed57a71e4a650bf94f2a6cebb"
+  },
+  "source_gates": [
+    {
+      "name": "single_family",
+      "junit": {
+        "path": "notes/six-candidate-r5-remediation/single/final-family-source.xml",
+        "bytes": 659862,
+        "sha256": "909bcb042a96ae86b066d52edb8ae9a077cb382454fb200799032ca14090acc9"
+      },
+      "totals": {
+        "tests": 2347,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "multi_family",
+      "junit": {
+        "path": "notes/six-candidate-r5-remediation/multi/final-family-source.xml",
+        "bytes": 430009,
+        "sha256": "a149c3b4c47eb5f1d177eec0ddc6a3f39db067e495f17828de9f3d16f081f248"
+      },
+      "totals": {
+        "tests": 1569,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "mixed_broad",
+      "junit": {
+        "path": "notes/six-candidate-r5-remediation/mixed/broad-source-gate.xml",
+        "bytes": 242628,
+        "sha256": "b0d8fe6ce2e7203241e92e91a934512369a3f440cb02d6648f794e718bb7b610"
+      },
+      "totals": {
+        "tests": 1077,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "mixed_final_new",
+      "junit": {
+        "path": "notes/six-candidate-r5-remediation/mixed/final-new-source-gate.xml",
+        "bytes": 52003,
+        "sha256": "5c30e91ab97e62fa59c3c0a0b004e76d6ee12dcda3e653711a22c5d5b845a67b"
+      },
+      "totals": {
+        "tests": 220,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "common_recorded_tf6",
+      "junit": {
+        "path": "notes/six-candidate-r5-remediation/common-source-tf6.xml",
+        "bytes": 4299,
+        "sha256": "b69b679629178e81bbd18630223be0d96b81cc02dca81ec659584b186fbfff37"
+      },
+      "totals": {
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "scope": "Six independent sources frozen after all family and shared source gates. Family gates overlap; counts are not additive. Published review fixtures are development evidence; no future held-out corpus was inspected. Generated-artifact acceptance follows committed-input builds."
+}

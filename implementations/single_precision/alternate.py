@@ -22,7 +22,7 @@ from decimal import Decimal, InvalidOperation
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = "single_precision"
-IMPLEMENTATION_ID = "single_precision.obligation_graph.v5"
+IMPLEMENTATION_ID = "single_precision.obligation_graph.v6"
 ABSENT = object()
 
 
@@ -267,6 +267,7 @@ class Demand:
 
 BOUNDARY["single.reply"] += " Presentation-only changes may attach value_evidence:{kind:presentation,quote:exact_value_phrase,value:observed_literal} with the exact field. Number-word evidence must preserve the complete value and match a live observation; it cannot assert a synonym, unit conversion or different version."
 BOUNDARY["single.reply"] += " Return source_clauses:[{quote,kind:answer|neutral|condition|change|no_preference,targets:[ids]}] for minimal clauses of the whole actual reply. Ground every disposition to the exact source, optionally span:[start,end] for its occurrence. Partition source meaning into answer/action, neutral context, actual update and unresolved duty nodes; consume condition subspans even across a local token boundary. Wrapping or another new requested action is not consent to an order. For presentation spelling include value_evidence:{kind:presentation,quote,value} on a change only when the quoted actual reply and an observed exact field jointly witness it; never create a general alias. A quoted whole answer does not prove unrelated duties represented by one committed value. Politeness and past explanations are neutral, but new required clauses remain conditions in any reply channel. For atomic_equality questions interpret whether actual counts as expected, without applying NOT/exclusions; a leading conversational no cannot overrule an opposite explicit explanation."
+BOUNDARY["single.reply"] += " A clause may carry owner:{question_id,role:response|explanation|change,target}. Its proof edge must identify the supplied question, with target only for a change actually in that reply. Split the source answer, its reason and independent requested objects into separate nodes. The answer's Boolean must agree with the source stance. Explaining a prior item is not a new item fact, and an explanation edge is not permission or authority to discard an unowned duty."
 
 
 class DemandGraph:
@@ -1566,6 +1567,7 @@ class PrecisionProofs:
         for match in re.finditer(r"(?<![\w.+-])[0-9]+(?:\.[0-9]+)?\s+"+re.escape(currency)+r"(?!\w)", phrase, re.I):
             erased.update(range(*match.span()))
         remaining = "".join(letter if index not in erased else " " for index,letter in enumerate(phrase))
+        remaining = re.sub(r"^(?:actually|wait)\s+", "", remaining, flags=re.I)
         roles = {"set","replace","change","make","use","keep","my","the","our","budget","cost","price","total","ceiling","cap","limit","spend","spending","is","to","with","now","please","only","if","as","long","provided","that","when","it","stays","costs","yes","maybe","perhaps","consider","should","be"}
         return set(re.findall(r"[a-z]+", remaining.lower())) <= roles
 
@@ -1652,27 +1654,87 @@ class PrecisionProofs:
         return bool(re.search(r"\b(?:delivery|arrival|recipient)\b.{0,50}\b(?:need|before|by|confirm)\b|\b(?:only if|as long as|on condition that|only when)\b|^\s*(?:do not|don't)\b", content, re.I))
 
     def proposed_action_owner(self, content, question):
-        if not question or self.action("buy") is None:
+        if not {"approval", "membership", "value", "binding", "opening_authority"}.intersection(question.get("propositions", [])) or self.action("buy") is None:
             return False
         tokens = re.findall(r"[a-z]+", content.lower())
-        edges = {"please", "just", "perfect", "alright", "sure", "thing"}
+        edges = {"please", "just", "kindly", "perfect", "alright", "sure", "thing", "then"}
         start = 0
         while start < len(tokens) and tokens[start] in edges:
             start += 1
         action = tokens[start:]
-        if len(action) == 2 and action[0] in {"buy", "purchase", "order", "place"} and action[1] == "it":
-            return True
-        if action in [["proceed"], ["proceed", "with", "the", "purchase"], ["buy"], ["buy", "that", "one"], ["place", "the", "order"], ["let", "s", "do", "it"]]:
-            return True
-        if action[:1] == ["go"]:
-            tail = action[1:]
-            return tail == ["for", "it"] or tail == ["ahead"] or tail == ["ahead", "buy", "it"]
-        return False
+        while action and action[-1] in {"please", "now", "then"}:
+            action.pop()
+        if action[-2:] in [["for", "me"], ["for", "us"]]:
+            action = action[:-2]
+        if action[:2] == ["let", "s"]:
+            action = action[2:]
+        if action[:1] == ["go"] and len(action) > 1:
+            if action[1] in {"ahead", "on"}:
+                action = action[2:]
+                if action[:1] == ["then"]: action = action[1:]
+                if not action: return True
+                if action[:1] in [["with"], ["for"]]: action = action[1:]
+            elif action[1] == "for":
+                action = action[2:]
+            else:
+                return False
+            if action in [["it"], ["this"], ["that"], ["this", "one"], ["that", "one"], ["the", "purchase"], ["the", "order"]]:
+                return True
+        if action[:1] == ["proceed"]:
+            action = action[1:]
+            if not action: return True
+            if action[:1] == ["with"]: action = action[1:]
+        elif action and action[0] in {"buy", "purchase", "order", "place", "get", "do"}:
+            verb = action[0]
+            action = action[1:]
+            if not action: return verb in {"buy", "purchase", "order"}
+        else:
+            return False
+        return action in [["it"], ["this"], ["that"], ["this", "one"], ["that", "one"], ["the", "purchase"], ["the", "order"]]
+
+    def rejection_edge(self, clause, proposition, reading):
+        rows = [r for r in reading.get("answers", []) if isinstance(r, dict) and r.get("id") == proposition.get("id")]
+        if "approval" not in proposition.get("propositions", []) or not rows or any(r.get("answer") is not False for r in rows):
+            return False
+        item = r"(?:this one|that one|this|that|it)"
+        personal_act = r"I(?:'ll| will) (?:say no to |skip |pass on |decline |reject )"+item
+        continuation = r"I(?: would|'d) rather (?:continue|keep) (?:searching|looking)"
+        mismatch = r"(?:that|this)(?: is|'s) not what I(?: am|'m) after"
+        instruction = r"(?:reject|decline|skip|leave) "+item
+        return re.fullmatch("(?:"+"|".join([personal_act, continuation, mismatch, instruction])+")", clause, re.I) is not None
 
     def speech_proof(self, content, position, source, proposition, reading):
         # Proofs are proposition-local. A successful answer cannot supply a
         # generic proof edge to every other clause in the same shopper reply.
+        for node in reading.get("source_clauses", []):
+            if not isinstance(node, dict) or not isinstance(node.get("quote"), str) or node["quote"] not in source or content.casefold() not in node["quote"].casefold():
+                continue
+            relation = node.get("owner")
+            if relation is not None:
+                valid_relation = isinstance(relation, dict) and relation.get("question_id") == proposition.get("id") and relation.get("role") in {"response", "explanation", "change"}
+                if not valid_relation:
+                    return False
+                if relation.get("target"):
+                    actual_targets = {row.get("target") for row in reading.get("_proof_changes", []) if isinstance(row, dict)}
+                    if relation["target"] not in actual_targets:
+                        return False
+                if relation.get("role") == "explanation" and relation.get("target") and node.get("kind") == "neutral" and node["quote"].strip(" .!?;").lower() == content.lower():
+                    terms = content.lower().split()
+                    if len(terms) >= 4 and terms[0] in {"our", "my", "the"} and terms[1] in {"previous", "former", "old", "last"}:
+                        # The explanation edge is to a committed property node,
+                        # not a vote about another candidate or a new object.
+                        for verb_index in (3, 4):
+                            if verb_index < len(terms) and re.fullmatch(r"[a-z]+ed", terms[verb_index]) and all(re.fullmatch(r"[a-z]+", t) for t in terms[2:verb_index]):
+                                arguments = terms[verb_index+1:]
+                                if all(t in {"us", "me", "them", "it", "again", "often", "sometimes", "always"} or re.fullmatch(r"[a-z]+ly", t) for t in arguments):
+                                    return True
+            if node.get("kind") == "answer" and node.get("targets") and proposition.get("id") not in node["targets"]:
+                return False
         replies = [entry for entry in reading.get("answers", []) if isinstance(entry, dict) and entry.get("id") == proposition.get("id") and type(entry.get("answer")) is bool and entry.get("quote") == source]
+        if self.rejection_edge(content, proposition, reading):
+            return True
+        if replies and re.fullmatch(r"actually|(?:sure|okay|alright) then", content, re.I):
+            return True
         if self.proposed_action_owner(content, proposition):
             return True
         if set(proposition.get("propositions", [])) & {"membership", "value", "binding", "observed_property"} and re.fullmatch(r"(?:I|we)\s+(?:cannot|can't|can not)\s+(?:tell|say)|(?:I|we)\s+(?:don't|do not)\s+know", content, re.I):
@@ -1694,6 +1756,15 @@ class PrecisionProofs:
             return True
         if re.fullmatch(r"(?:yes|no|yep|yeah|nah|nope|sure|please|thanks|thank you|sorry|okay|ok|absolutely|certainly)(?:\s+(?:please|thanks|thank you|sure|thing))*", content, re.I) or content.casefold() == "thing" and re.search(r"\bsure\s+thing\b", source, re.I):
             return bool(replies or reading.get("no_preference") is True)
+        if replies or reading.get("changes") or reading.get("no_preference") is True:
+            context_subject = re.match(r"(?:my|our|the)\s+(?:old|previous|former|last)\s+", content, re.I)
+            if context_subject and re.search(r"\s(?:was|were|had|kept|used|broke|couldn't|could not|can't|cannot|didn't|did not)\s+\S", content[context_subject.end():], re.I):
+                return True
+        if replies:
+            self_evaluation = re.fullmatch(r"(?:I|we)(?: am| are|'m|'re)\s+(?:(?:fully|entirely|really|quite|very)\s+)*(satisfied|comfortable|content|fine|good|happy|uncomfortable|dissatisfied|unhappy)\s+(?:with|about)\s+(?:this|that|it)", content, re.I)
+            proposal_evaluation = re.fullmatch(r"(?:this|that|it)(?: will|'ll)\s+do(?:\s+nicely)?|(?:looks|sounds|seems)\s+like\s+(?:the|a)\s+(?:decision|plan|choice)|(?:(?:completely|fully|entirely|perfectly)\s+)+(?:acceptable|fine|good)|(?:(?:we|I)(?: are| am|'re|'m| feel)?\s+)?(?:ready|happy|content)\s+to\s+(?:buy|order|proceed)", content, re.I)
+            if self_evaluation and all(entry["answer"] is (self_evaluation.group(1).lower() not in {"uncomfortable", "dissatisfied", "unhappy"}) for entry in replies) or proposal_evaluation:
+                return True
         tokens = re.findall(r"[a-z]+", content.lower())
         evaluative = re.match(r"(?:I|we)\s+(?:[a-z]+ly\s+)*(?:approve|agree|accept|trust|appreciate)\b|(?:it|that|this)(?:'s| is| one(?:'s| is))?\s+(?:works|looks|sounds|seems|a|an|the|fine|perfect|great|good|too|more|less)\b|(?:thanks|thank you)\b|(?:I|we|my|our)\b.*\b(?:was|were|had|kept|used|been|broke)\b|(?:because|since)\s+(?:I|we|my|our|it|they)\b", content, re.I)
         deictic = bool(tokens and tokens[0] in {"i","we"} and any(tokens[index] in {"need","want"} and tokens[index+1:] in [["it"],["that"],["this"],["them"],["one"],["it","please"],["it","now"]] for index in range(1,len(tokens))))
@@ -1831,6 +1902,7 @@ class PrecisionProofs:
         never authority to infer a product value or erase an obligation.
         """
         reading = reading if isinstance(reading, dict) else {}
+        reading = {**reading, "_proof_changes": changes}
         semantic = reading.get("source_clauses", [])
         semantic = list(semantic) if isinstance(semantic, list) else []
         concerns = reading.get("conditions", [])
@@ -1938,7 +2010,7 @@ class PrecisionProofs:
                     self.revision += 1
                 continue
             separate_statement = re.match(r"(?:I|we|it is|it's|that is|that's|thanks|thank you)\b",core,re.I)
-            material = (self.directive_form(core) or coordinate and not separate_statement) and not self.proposed_action_owner(core, question)
+            material = (self.directive_form(core) or coordinate and not separate_statement) and not (self.proposed_action_owner(core, question) or self.rejection_edge(core, question, reading))
             condition_disposition = any(a < finish and b > start for a,b in condition_ranges)
             if re.fullmatch(r"let me know if anything comes up", core, re.I) or core.casefold() == "if anything comes up" and re.search(r"let me know\s+if anything comes up", text, re.I):
                 continue
@@ -1980,6 +2052,8 @@ class PrecisionProofs:
 
     def ask(self, key, message, question, on_yes=None, on_no=None):
         question = {**question, "id": key, "message": message}
+        question.setdefault("root", digest((key, self.revision)))
+        condition_root = question["root"] if question.get("root_kind") == "condition" else digest((question["root"], "condition"))
         descriptor = self.action("message")
         if descriptor is None or self.questions >= self.question_limit():
             return False
@@ -2009,8 +2083,8 @@ class PrecisionProofs:
                 deferred = [phrase for phrase in residual if self.scalar_confirmation_edge(phrase, changes)]
                 independent = [phrase for phrase in residual if phrase not in deferred]
                 if independent:
-                    self.pending["condition:"+str(self.step)] = {"kind": "condition", "text": "; ".join(independent), "question": copy.deepcopy(question)}
-                self.pending[key] = {"kind": "revision", "changes": changes, "text": text, "question": question, "deferred_conditions": deferred, "source": self.step}
+                    self.pending["condition:"+str(self.step)] = {"kind": "condition", "text": "; ".join(independent), "question": copy.deepcopy(question), "root": condition_root}
+                self.pending[key] = {"kind": "revision", "changes": changes, "text": text, "question": question, "deferred_conditions": deferred, "source": self.step, "root": question["root"]}
                 return True
             if not isinstance(interpretation, dict) or any(not isinstance(interpretation.get(k, []), list) for k in ("answers", "changes", "conditions", "transactions", "source_clauses")):
                 self.pending[key] = {"kind": "reply", "question": question, "text": text}
@@ -2018,7 +2092,7 @@ class PrecisionProofs:
             residual = self.omitted_conditions(text, changes, consent="approval" in question.get("propositions", []), reading=interpretation, question=question)
             if changes:
                 if residual:
-                    self.pending["condition:"+str(self.step)] = {"kind": "condition", "text": "; ".join(residual) if residual else text, "conditions": copy.deepcopy(interpretation.get("conditions", [])), "question": copy.deepcopy(question)}
+                    self.pending["condition:"+str(self.step)] = {"kind": "condition", "text": "; ".join(residual) if residual else text, "conditions": copy.deepcopy(interpretation.get("conditions", [])), "question": copy.deepcopy(question), "root": condition_root}
                 self.pending.pop(key, None)
                 self.question_history[key] = "answered"
                 return True
@@ -2036,7 +2110,7 @@ class PrecisionProofs:
                     conditional = True
             if conditional:
                 condition_key = "condition:"+str(self.step)
-                self.pending[condition_key] = {"kind": "condition", "text": "; ".join(residual) if residual else text, "conditions": copy.deepcopy(interpretation.get("conditions", [])), "question": copy.deepcopy(question)}
+                self.pending[condition_key] = {"kind": "condition", "text": "; ".join(residual) if residual else text, "conditions": copy.deepcopy(interpretation.get("conditions", [])), "question": copy.deepcopy(question), "root": condition_root}
             if answer is None and not residual and re.match(r"^\s*(?:yes|sure|absolutely|certainly)\b", text, re.I) and "approval" in question.get("propositions", []):
                 answer = True
             verdict = self.atomic_evidence(text, question)
@@ -2047,7 +2121,7 @@ class PrecisionProofs:
         if "approval" in question.get("propositions", []) and (text.rstrip().endswith("?") or re.match(r"\s*(?:what|which|who|where|why|how)\b", text, re.I)):
             answer = None
         if answer is None:
-            self.pending[key] = {"kind": "property" if property_question else "reply", "question": question, "text": text, "message": message, "root": question.get("root", key)}
+            self.pending[key] = {"kind": "property" if property_question else "reply", "question": question, "text": text, "message": message, "root": question["root"]}
         else:
             self.pending.pop(key, None)
             self.question_history[key] = answer
@@ -2294,9 +2368,20 @@ class PrecisionProofs:
 
     def recover(self, key):
         pending = self.pending.get(key)
-        if not pending or self.followups[key] >= 1 or pending.get("kind") == "evidence" or not self.can_probe():
+        if not pending or self.followups[key] >= 1 or pending.get("kind") == "evidence":
             return False
         root = pending.get("root", key)
+        if key.startswith("duty:") and pending.get("kind") != "revision":
+            # Unlocking a duty sends no question. Reserve the actual mandatory
+            # completion path, rather than an extra optional probe and reply.
+            steps, replies = self.essential_reserve()
+            if self.remaining() < steps or self.questions+replies > self.question_limit() or time.monotonic()+8 >= self.deadline:
+                return False
+            self.followups[key] += 1
+            self.pending.pop(key, None)
+            return True
+        if not self.can_probe():
+            return False
         if self.followups["root:"+root] >= 1:
             return False
         self.followups["root:"+root] += 1
@@ -2307,7 +2392,7 @@ class PrecisionProofs:
             text = self.fitting_question(["Do you withdraw the additional condition in '"+pending.get("text", "")+"' and keep every prior requirement? Say yes only to withdraw that condition."])
             if text is None:
                 return False
-            return self.ask("withdraw:"+key, text, {"propositions": ["revision_confirmation"], "root": root}, lambda: self.pending.pop(key, None))
+            return self.ask("withdraw:"+key, text, {"propositions": ["revision_confirmation"], "root": root, "root_kind": "condition"}, lambda: self.pending.pop(key, None))
         if key.startswith("duty:") and pending.get("kind") != "revision":
             # A counterquestion is not consent. Unlock one fresh factual duty
             # proposal, still bound to the current identity and total.

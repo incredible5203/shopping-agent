@@ -1,0 +1,91 @@
+........................................................................ [ 12%]
+........................................................................ [ 25%]
+......................................F.........F....................... [ 37%]
+FFFF....FFFF............................................................ [ 50%]
+........................................................................ [ 63%]
+........................................................................ [ 75%]
+........................................................................ [ 88%]
+..................................................................       [100%]
+=================================== FAILURES ===================================
+_ test_r10_ordinary_approval_uses_exact_current_scope[agent.py-Fine by me, go ahead and buy.-pieces6] _
+tests/test_multi_r4_remediation.py:68: in test_r10_ordinary_approval_uses_exact_current_scope
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_r10_ordinary_approval_uses_exact_current_scope[alternate.py-Fine by me, go ahead and buy.-pieces6] _
+tests/test_multi_r4_remediation.py:68: in test_r10_ordinary_approval_uses_exact_current_scope
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_misaligned_typed_response_requires_fresh_scope_and_approval[agent.py-no-question] _
+tests/test_multi_r4_remediation.py:98: in test_misaligned_typed_response_requires_fresh_scope_and_approval
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [{'product_id...quantity': 1}] == [{'product_id...quantity': 1}]
+E     
+E     At index 0 diff: {'product_id': 'b', 'quantity': 1} != {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_misaligned_typed_response_requires_fresh_scope_and_approval[agent.py-no-item] _
+tests/test_multi_r4_remediation.py:98: in test_misaligned_typed_response_requires_fresh_scope_and_approval
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [{'product_id...quantity': 1}] == [{'product_id...quantity': 1}]
+E     
+E     At index 0 diff: {'product_id': 'b', 'quantity': 1} != {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_misaligned_typed_response_requires_fresh_scope_and_approval[agent.py-no-act] _
+tests/test_multi_r4_remediation.py:98: in test_misaligned_typed_response_requires_fresh_scope_and_approval
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [{'product_id...quantity': 1}] == [{'product_id...quantity': 1}]
+E     
+E     At index 0 diff: {'product_id': 'b', 'quantity': 1} != {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_misaligned_typed_response_requires_fresh_scope_and_approval[agent.py-no-quote] _
+tests/test_multi_r4_remediation.py:98: in test_misaligned_typed_response_requires_fresh_scope_and_approval
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [{'product_id...quantity': 1}] == [{'product_id...quantity': 1}]
+E     
+E     At index 0 diff: {'product_id': 'b', 'quantity': 1} != {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_misaligned_typed_response_requires_fresh_scope_and_approval[alternate.py-no-question] _
+tests/test_multi_r4_remediation.py:98: in test_misaligned_typed_response_requires_fresh_scope_and_approval
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [{'product_id...quantity': 1}] == [{'product_id...quantity': 1}]
+E     
+E     At index 0 diff: {'product_id': 'b', 'quantity': 1} != {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_misaligned_typed_response_requires_fresh_scope_and_approval[alternate.py-no-item] _
+tests/test_multi_r4_remediation.py:98: in test_misaligned_typed_response_requires_fresh_scope_and_approval
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [{'product_id...quantity': 1}] == [{'product_id...quantity': 1}]
+E     
+E     At index 0 diff: {'product_id': 'b', 'quantity': 1} != {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_misaligned_typed_response_requires_fresh_scope_and_approval[alternate.py-no-act] _
+tests/test_multi_r4_remediation.py:98: in test_misaligned_typed_response_requires_fresh_scope_and_approval
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [{'product_id...quantity': 1}] == [{'product_id...quantity': 1}]
+E     
+E     At index 0 diff: {'product_id': 'b', 'quantity': 1} != {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_misaligned_typed_response_requires_fresh_scope_and_approval[alternate.py-no-quote] _
+tests/test_multi_r4_remediation.py:98: in test_misaligned_typed_response_requires_fresh_scope_and_approval
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [{'product_id...quantity': 1}] == [{'product_id...quantity': 1}]
+E     
+E     At index 0 diff: {'product_id': 'b', 'quantity': 1} != {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED tests/test_multi_r4_remediation.py::test_r10_ordinary_approval_uses_exact_current_scope[agent.py-Fine by me, go ahead and buy.-pieces6]
+FAILED tests/test_multi_r4_remediation.py::test_r10_ordinary_approval_uses_exact_current_scope[alternate.py-Fine by me, go ahead and buy.-pieces6]
+FAILED tests/test_multi_r4_remediation.py::test_misaligned_typed_response_requires_fresh_scope_and_approval[agent.py-no-question]
+FAILED tests/test_multi_r4_remediation.py::test_misaligned_typed_response_requires_fresh_scope_and_approval[agent.py-no-item]
+FAILED tests/test_multi_r4_remediation.py::test_misaligned_typed_response_requires_fresh_scope_and_approval[agent.py-no-act]
+FAILED tests/test_multi_r4_remediation.py::test_misaligned_typed_response_requires_fresh_scope_and_approval[agent.py-no-quote]
+FAILED tests/test_multi_r4_remediation.py::test_misaligned_typed_response_requires_fresh_scope_and_approval[alternate.py-no-question]
+FAILED tests/test_multi_r4_remediation.py::test_misaligned_typed_response_requires_fresh_scope_and_approval[alternate.py-no-item]
+FAILED tests/test_multi_r4_remediation.py::test_misaligned_typed_response_requires_fresh_scope_and_approval[alternate.py-no-act]
+FAILED tests/test_multi_r4_remediation.py::test_misaligned_typed_response_requires_fresh_scope_and_approval[alternate.py-no-quote]
+10 failed, 560 passed in 33.09s

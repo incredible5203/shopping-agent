@@ -19,7 +19,7 @@ import time
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = 'multi_optimizer'
-IMPLEMENTATION_ID = 'multi_optimizer.basket_frontier.v5'
+IMPLEMENTATION_ID = 'multi_optimizer.basket_frontier.v6'
 MISSING = object()
 
 
@@ -175,9 +175,14 @@ def explanation_fragment(response,vote,observed,wanted,op,source_quote,question=
     if not lead or (lead[1] in ('yes','yeah','yep'))!=vote:return None
     assertion=phrase[lead.end():]
     if assertion in ('it is','it is not'):return fragment if assertion.endswith(' not')==(not vote) else None
-    triple=re.fullmatch(r'(.+?) (?:is|equals|means) (.+)',assertion)
+    ending=re.search(r'[,—–]\s*(?:therefore|so|hence) (yes|no)[ .!]*$',assertion)
+    if ending:
+        if (ending[1]=='yes')!=vote:return None
+        assertion=assertion[:ending.start()].strip()
+    triple=re.fullmatch(r'(.+?) (?:is|equals|means|counts as|is classified as) (.+)',assertion)
     if triple is None:return None
     name,claim=triple.groups();label=words(str(observed));named=label in words(question)
+    claim=re.sub(r'^(?:actually|really|still|quite|indeed) +','',claim)
     # Pronouns and a shortened name exist only in this question's local scope.
     pieces=str(observed).split()
     shortened=bool(isinstance(observed,str) and len(pieces)==2 and re.fullmatch('[A-Z][a-z]+',pieces[0]) and re.fullmatch('[a-z]+',pieces[1]) and name==pieces[0].casefold() and len(re.findall(r'(?<!\w)'+re.escape(name)+r'(?!\w)',question,re.I))==1)
@@ -188,7 +193,8 @@ def explanation_fragment(response,vote,observed,wanted,op,source_quote,question=
     polarities=[]
     for part in claims:
         direct=re.fullmatch(r'(not )?(?:(?:an?|the) )?(?:(?:type|kind) of )?'+re.escape(words(str(wanted)))+r'(?: at all)?',part)
-        if direct:polarities.append(bool(direct[1]))
+        if re.fullmatch(r'(?:quite )?different from '+re.escape(words(str(wanted))),part):polarities.append(True)
+        elif direct:polarities.append(bool(direct[1]))
         elif re.search(r'\b(?:not|never|no longer|doesn.t)\b',part):return None
         elif not re.fullmatch(r'(?:(?:an?|the) )?(?:[a-z][a-z-]* ){0,4}[a-z][a-z-]*',part):return None
     if polarities and op in ('eq','ne'):
@@ -201,25 +207,65 @@ def explained_vote(response,vote,observed,wanted,op,source_quote,question=''):
     return vote if explanation_fragment(response,vote,observed,wanted,op,source_quote,question) is not None else None
 
 
-def response_attitude(part):
-    """Own response acts with deictic proposal objects and speaker stances."""
+def selection_sign(clause):
+    """Recover the event direction from its actor/action, not an adapter vote."""
+    clause=re.sub(r'\bnot a problem\b','',clause)
+    negative=r"\b(?:leave|skip|no|not|pass|else|repel[a-z]*|disquiet[a-z]*|unsettle[a-z]*|deter[a-z]*|alarm[a-z]*|worr[a-z]*|uncomfortable|displeased|unhappy|uneasy|dissatisfied)\b|don't|rather (?:keep|continue)"
+    if re.search(negative,clause):return False
+    positive=r'\b(?:buy|order|purchase|acquire|take|get|do|pick|choose|select|proceed|happy|good|fine|satisfied|ready|content|comfortable|delighted|pleased|permission|consent|approval|blessing|authorization|confirmation|reassur[a-z]*|embolden[a-z]*|inspir[a-z]*|delight[a-z]*)\b'
+    if re.search(positive,clause):return True
+    return None
+
+
+def selection_expression(part):
+    """Recognize arguments of a selection event, independently of its label.
+
+    Commands take deictic selection objects. Speaker reactions take the current
+    proposal as their complement; arbitrary product predicates stay unowned.
+    """
     phrase=words(part.replace('’',"'")).strip(' .,;!—–-')
-    phrase=re.sub(r"\b(that|this|it|one)'s\b",r'\1 is',phrase)
-    if re.search(r'\d|\?|\b(?:if|unless|only|need\w*|require\w*|must|should|want|prefer|with|without|before|after|from|under|over|arriv\w*|deliver\w*|ship\w*|wrapp?\w*)\b',phrase):return False
-    if re.fullmatch(r'(this|that|it) ([a-z]+(?: [a-z]+ly)?) me(?: [a-z]+ly)?|you have my [a-z]+ to [a-z]+ (?:this|that) (?:one|selection|order)',phrase):return True
-    components=[p.strip() for p in re.split(r'[,—–]|\band\b',phrase) if p.strip()]
-    for component in components:
+    phrase=re.sub(r"\bi'm\b",'i am',phrase);phrase=re.sub(r"\bi'd\b",'i would',phrase)
+    phrase=re.sub(r"\bi'll\b",'i will',phrase);phrase=re.sub(r"\b(that|this|it)'s\b",r'\1 is',phrase)
+    phrase=re.sub(r"\b(that|this|it)'ll\b",r'\1 will',phrase)
+    if '?' in phrase or re.search(r'\d|\b(?:unless|if|only|require\w*|need\w*|must|should|want|under|over|from|arriv\w*|deliver\w*|ship\w*|wrapp?\w*)\b',phrase):return None
+    personal=re.fullmatch(r'(?:this|that|it) [a-z]+(?: [a-z]+ly)? me(?: [a-z]+ly)?|you have my [a-z]+ to (?:purchase|buy|order|acquire|obtain|pick|select|choose|get|take) (?:this|that) (?:one|selection|order)',phrase)
+    if personal:
+        orientation=selection_sign(phrase)
+        return {'construction':'speaker_effect','argument':'selection','parts':[phrase],'orientation':orientation} if orientation is not None else None
+    constructions=[]
+    pieces=re.split(r'[,—–]|\b(?:and|then)\b',phrase)
+    for piece in pieces:
+        part=piece.strip()
+        if not part:constructions.append({'construction':'answer_particle','argument':'selection','orientation':selection_sign(piece)});continue
         while True:
-            stripped=re.sub(r'^(?:yes|yeah|yep|yup|nah|nope|no|ok|okay|sure|alright|absolutely|please)\b\s*','',component).strip()
-            if component==stripped:break
-            component=stripped
-        if not component:continue
-        if re.fullmatch(r'(?:thank you|thanks?(?: a lot)?|please)',component):continue
-        if re.fullmatch(r'(?:lovely|brilliant|great|perfect|fine|sounds great|great choice)(?: (?:yes|please|for me|by me))*',component):continue
-        if re.fullmatch(r'(?:that|this|it)(?: one)? is (?:great|perfect|fine|lovely|brilliant)(?: for me)?',component):continue
-        if re.fullmatch(r"(?:please )?(?:go (?:ahead|for it)|(?:buy|purchase|order)(?: (?:it|them|this|that)(?: one)?)?|place the order|let's (?:do it|not buy (?:that|this) one)|(?:i(?:'ll| will) )?pass on (?:that|this) one|i (?:don't|do not) think so|not (?:this|that) one|show me something else)",component):continue
-        return False
-    return bool(components)
+            remaining=re.sub(r'^(?:actually|hmm|yes|no|yeah|yep|yup|nah|nope|ok|okay|alright|sure|certainly|absolutely|please)\b\s*','',part).strip()
+            if remaining==part:break
+            part=remaining
+        part=re.sub(r'\s+(?:too|for me|please)$','',part)
+        if not part:constructions.append({'construction':'answer_particle','argument':'selection','orientation':selection_sign(piece)});continue
+        accepted=False
+        for rule in (
+            r'thanks?(?: a lot)?|thank you|of course|not a problem',
+            r'(?:(?:quite|very|perfectly|absolutely) )?(?:fine|perfect|great|lovely|brilliant)(?: (?:with|by|for) me)?|great choice',
+            r'(?:sounds|seems|feels|looks) (?:good|fine|great|like a (?:deal|plan))',
+            r'(?:it|this|that)(?: one)? (?:works(?: for me)?|(?:will )?do(?: [a-z]+ly)?|is (?:fine|great|perfect|lovely|brilliant)(?: (?:for|with) me)?)',
+            r'i am [a-z]+(?: [a-z]+ly)? (?:about|with) (?:it|this|that)|(?:i am )?(?:ready|happy|content) to (?:buy|order|continue|proceed|purchase)',
+            r'(?:buy|purchase|order)|(?:i will )?(?:do|get|take|acquire|order|buy|purchase|leave|skip) (?:(?:that|this|it|them)(?: one| order| selection)?|(?:this|the|that) (?:purchase|selection|order))|place (?:this|the|that) order|go (?:on|ahead|for it)(?: with (?:that|this|it)(?: one)?)?',
+            r"(?:let's|let us) (?:do it|not buy (?:that|this) one)|(?:i(?: will)? )?pass on (?:that|this) one|i (?:don't|do not) think so|not (?:that|this) one|show me something else",
+            r'i (?:would rather )?(?:continue|keep) (?:searching|looking)|(?:that|it|this) is not what i am (?:seeking|after)|i (?:will )?say no to (?:that|this)(?: one)?',
+            r'(?:it|that|this) is the one i would (?:choose|pick|select)(?: too)?',
+        ):
+            if re.fullmatch(rule,part):
+                orientation=selection_sign(part)
+                if 'i am ' in part and orientation is None:return None
+                constructions.append({'construction':'selection_or_speaker_clause','argument':'selection','text':part,'orientation':orientation});accepted=True;break
+        if not accepted:return None
+    return {'construction':'coordinated_response','parts':constructions} if constructions else None
+
+
+def response_attitude(part):
+    """Only the legacy clarification route uses this Boolean shortcut."""
+    return selection_expression(part) is not None
 
 
 def response_polarity(statement):
@@ -229,7 +275,8 @@ def response_polarity(statement):
     negative=re.match(r'(?:no|nope|nah)\b',phrase) or re.search(r"\b(?:not (?:that|this) one|pass on (?:that|this) one|let's not buy|i (?:do not|don't) think so)\b",phrase)
     if negative:return False
     positive=re.match(r'(?:yes|yeah|yep)\b|(?:please )?(?:go (?:for it|ahead)|(?:order|purchase|buy) (?:this|that|it))\b',phrase)
-    return True if positive else None
+    if positive:return True
+    return selection_sign(phrase) if selection_expression(phrase) is not None else None
 
 
 def conversational(part,phase,total=None,currency=''):
@@ -249,6 +296,7 @@ def conversational(part,phase,total=None,currency=''):
     if re.fullmatch(r'thanks?(?: a lot)?|thank you',phrase):return True
     if phase in ('approval','combined') and re.fullmatch(r'(?:please )?show me something else',phrase):return True
     if phase=='information' and phrase=='that answers my question':return True
+    if phase in ('approval','combined') and re.fullmatch(r"(?:that|it|this) is the one i(?: would|'d) (?:choose|select|pick)(?: too)?",phrase):return True
     if phrase=='that is exactly what i need':return phase in ('approval','combined')
     if phase in ('consent_scope','execution_scope','revision','response_scope') and re.fullmatch(r'(?:that|it) (?:was|is) (?:just|only) (?:a )?reminder',phrase):return True
     if re.fullmatch(r'(?:thanks|thank you|sorry|please|no(?: thanks)?|of course|not that one|not a problem|i(?: would|\'d)? rather not)',phrase):return True
@@ -277,6 +325,8 @@ def instruction_shape(part,coordinates,labels=()):
         if label:residue=re.sub(r'(?<!\w)'+re.escape(str(label).replace('_',' '))+r'(?!\w)',' SUBJECT ',residue,flags=re.I)
     residue=re.sub(r'^\s*(?:(?:hmm|actually)\s+)?(?:no|not that one)\s*[,—–:-]\s*','',residue,flags=re.I)
     residue=re.sub(r'\bI have to say\b|\bnot a problem\b','',residue,flags=re.I)
+    coordinate_choice=re.fullmatch(r"(?:go for|I(?: would|'d) rather (?:have|pick|choose))\s+(?:the\s+)?COORD(?:\s+one)?(?:\s+instead)?[ .!]*",residue.strip(),re.I)
+    if coordinate_choice:return True
     # These are grammatical arguments/operators around a witnessed coordinate,
     # not a permitted vocabulary for arbitrary unrepresented shopper clauses.
     residue=re.sub(r"\b(?:i|we|my|our|your|it|its|this|that|one|SUBJECT|yes|no|sure|okay|ok|oh|please|thanks|thank you|actually|exactly|really|still|only|though|instead|a|an|the|new|is|are|be|has|have|do|does|to|must|should|need|needs|want|wants|require|requires|required|would like|as long as|provided|assuming|make sure|unless|if|for|in|of|not|without|different from|rather than|from|at least|at most|no less than|no more than|less than|more than|up to|under|below|within|and|but|also|remains|stays|keep|prefer|optional|essential|drop|withdraw|remove|anymore|no longer|matter|change|replace|set|make|buy|order|budget|total|price|now|made|cost|costs|requirement|requirements|say|buying|soft|hard|nonessential|alternative)\b",' ',residue,flags=re.I)
@@ -1137,7 +1187,25 @@ class FrontierLedger:
         else:dispositions=report.get('dispositions',[])
         former={p.get('detail'):p for p in self.pending if p.get('instruction_residue') and p.get('source')==source}
         self.pending=[p for p in self.pending if not (p.get('instruction_residue') and p.get('source')==source)]
+        response_spans=set()
+        # Interpret exact response_to events before joining them to instruction
+        # coverage. This join grants no credit to a sibling outside the event.
+        for record in dispositions or []:
+            if not isinstance(record,dict) or record.get('kind')!='answer':continue
+            reference=record.get('response_to',{});literal=record.get('quote')
+            if not isinstance(reference,dict) or not in_source(literal,statement):continue
+            expected='accept' if entry.get('vote') is True else 'reject' if entry.get('vote') is False else None
+            if entry.get('question_kind')!='approval' or expected is None or reference.get('question')!=entry.get('question') or reference.get('subject')!='selection' or reference.get('items')!=entry.get('items') or reference.get('act')!=expected:continue
+            expression=selection_expression(literal)
+            if expression is None:continue
+            directions=[p.get('orientation') for p in expression.get('parts',[]) if isinstance(p,dict)]+[expression.get('orientation')]
+            if any(direction is not None and direction is not entry.get('vote') for direction in directions):continue
+            position=statement.find(literal);event={'source':source,'clause':literal,'span':[position,position+len(literal)],'reference':deepcopy(reference),'expression':expression}
+            if event not in report.setdefault('response_events',[]):report['response_events'].append(event)
+            response_spans.update(range(position,position+len(literal)))
         def witnessed(part):
+            position=statement.find(part)
+            if response_spans and position>=0 and all(position+i in response_spans or ch.isspace() or ch in ',.;!?:—–-' for i,ch in enumerate(part)):return True
             withdrawn=report.get('withdrawn_detail')
             if withdrawn and in_source(withdrawn,part) and re.search(r'\b(?:withdraw|drop|remove)\b',part,re.I) and not re.search(r"\b(?:do not|don.t|never|unless|if|maybe)\b",part,re.I):return True
             if plain_boolean(part) is not None:return True
@@ -1149,10 +1217,16 @@ class FrontierLedger:
             if len(sections)>1 and all(witnessed(section) for section in sections):return True
             if conversational(part,phase,entry.get('payable'),entry.get('unit','')):return True
             if part in report.get('attitudes_confirmed',[]):return True
-            if phase=='approval' and response_attitude(part):
+            if phase=='approval':
                 for disposition in dispositions or []:
                     reference=disposition.get('response_to',{}) if isinstance(disposition,dict) else {}
-                    if disposition.get('kind')=='answer' and disposition.get('quote','').strip(' .!;,—–-')==part.strip(' .!;,—–-') and reference.get('question')==entry.get('question') and reference.get('subject')=='selection' and reference.get('items')==entry.get('items') and reference.get('act')==('accept' if entry.get('vote') is True else 'reject' if entry.get('vote') is False else None):return True
+                    aligned=disposition.get('kind')=='answer' and disposition.get('quote','').strip(' .!;,—–-')==part.strip(' .!;,—–-') and reference.get('question')==entry.get('question') and reference.get('subject')=='selection' and reference.get('items')==entry.get('items') and reference.get('act')==('accept' if entry.get('vote') is True else 'reject' if entry.get('vote') is False else None)
+                    if aligned:
+                        expression=selection_expression(part)
+                        if expression is not None and all(piece.get('orientation') is None or piece['orientation'] is entry.get('vote') for piece in expression.get('parts',[]) if isinstance(piece,dict)) and (expression.get('orientation') is None or expression['orientation'] is entry.get('vote')):
+                            acceptance={'source':source,'clause':part,'reference':deepcopy(reference),'expression':expression}
+                            if acceptance not in report.setdefault('response_events',[]):report['response_events'].append(acceptance)
+                            return True
             for neutral in report.get('no_preference',[]):
                 if self.reply_scope_matches(source,neutral['item'],part) and re.fullmatch(r"(?:I have |there is )?no preference(?: (?:on|for|about) (?:the )?"+re.escape(neutral['field'].replace('_',' '))+r")?",part,re.I):return True
                 if self.reply_scope_matches(source,neutral['item'],part):
@@ -1220,7 +1294,7 @@ class FrontierLedger:
                     if not any(w['span']==span for w in report['witnesses']):report['witnesses'].append({'span':span,'quote':part,'validated_claims':len(claims)})
                 else:
                     tail=re.search(r'\b(?:as long as|provided(?: that)?|only if|if|on condition that|only when)\s+(.+)',part,re.I);detail=tail[1].strip(' .!;,') if tail else part
-                    self.pending.append({'target':'unrepresented shopper clause','detail':detail,'clause':part,'quote':statement,'source':source,'detail_only':True,'instruction_residue':True,'response_scope':entry.get('question_kind')=='approval' and response_attitude(part),'task_pace':bool(re.fullmatch(r'(?:please\s+)?be\s+(?:quick|brief|concise)',part,re.I)),'attempted':former.get(detail,{}).get('attempted',False)})
+                    self.pending.append({'target':'unrepresented shopper clause','detail':detail,'clause':part,'quote':statement,'source':source,'detail_only':True,'instruction_residue':True,'response_scope':entry.get('question_kind')=='approval' and not entry.get('direction_conflict') and response_attitude(part),'task_pace':bool(re.fullmatch(r'(?:please\s+)?be\s+(?:quick|brief|concise)',part,re.I)),'attempted':former.get(detail,{}).get('attempted',False)})
                     self.consent=None
         return any(p.get('source')==source and p.get('instruction_residue') for p in self.pending)
 
@@ -1496,7 +1570,9 @@ class BasketFrontierAgent:
         source=str(self.step);literal=plain_boolean(response);parsed=None
         self.state.journal[source]['question_kind']=kind
         self.state.journal[source]['question']=text
-        if lines:self.state.journal[source]['payable'],self.state.journal[source]['unit']=self.state.price(lines,self.step)
+        if lines:
+            self.state.journal[source]['payable'],self.state.journal[source]['unit']=self.state.price(lines,self.step)
+            self.state.journal[source]['selection_event']={'signature':scope,'lines':deepcopy(lines),'epoch':before}
         self.state.journal[source]['items']=[str(item)] if item is not None else sorted({str(line['item']) for line in lines}) if lines else None
         if literal is None or kind in ('approval','preference'):
             parsed=self.interpret_reply(response,kind,text,source)
@@ -1507,6 +1583,11 @@ class BasketFrontierAgent:
         actual=scalar_reply(response)
         overt=response_polarity(actual) if kind=='approval' else None
         if overt is not None and answer is not None and overt!=answer:answer=None
+        self.state.journal[source]['direction_conflict']=overt is not None and answer is None and proposition.get('answer') in ('yes','no')
+        self.state.journal[source]['untyped_decision']=not any(isinstance(row,dict) and 'response_to' in row for row in (parsed or {}).get('clauses',[]))
+        source_words=words((actual or '').replace('’',"'"))
+        self.state.journal[source]['source_rejection']=kind=='approval' and bool(re.match(r'^(?:(?:hmm|actually)[ ,—–]*)?(?:no|nope|nah|not (?:that|this) one)\b',source_words) or re.search(r"\b(?:leave|skip) (?:this|that|it)(?: one)?\b|\bpass on (?:that|this) one\b|\bsay no to (?:that|this)(?: one)?\b|\blet's not buy\b",source_words))
+        self.state.journal[source]['source_direction']=overt
         self.state.journal[source]['vote']=answer
         if isinstance(response,dict) and len(response)!=1:answer=None;self.state.pending.append({'target':'compound reply','quote':stable(response),'attempted':True})
         if self.state.epoch!=before:answer=None
@@ -1539,7 +1620,12 @@ class BasketFrontierAgent:
         if kind=='response_scope' and revision is not None and revision.get('response_scope') and literal is True:
             origin=revision['source'];self.state.instruction_coverage.setdefault(origin,{'witnesses':[]}).setdefault('attitudes_confirmed',[]).append(revision['clause'])
             self.state.pending=[row for row in self.state.pending if row is not revision]
-            self.state.retain_instruction(origin);self.reopen_consent();answer=True
+            self.state.retain_instruction(origin);self.reopen_consent()
+            original=self.state.journal.get(origin,{})
+            event=original.get('selection_event',{})
+            if (original.get('source_rejection') or original.get('untyped_decision') and original.get('vote') is False) and event.get('epoch')==self.state.epoch and event.get('lines') and event.get('signature')==self.state.signature(event['lines']) and original.get('payable') is not None and (original.get('payable'),original.get('unit'))==self.state.price(event['lines'],self.step):
+                self.state.declined_selections.add(event['signature'])
+            answer=True
         if kind=='need_detail' and revision is not None:
             answer=None
             detail=revision.get('detail',revision.get('quote'))

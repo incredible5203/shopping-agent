@@ -1,0 +1,70 @@
+........................................................................ [  4%]
+........................................................................ [  9%]
+........................................................................ [ 14%]
+........................................................................ [ 18%]
+........................................................................ [ 23%]
+....................................................F.F.F.F............. [ 28%]
+........................................................................ [ 32%]
+........................................................................ [ 37%]
+........................................................................ [ 42%]
+........................................................................ [ 46%]
+........................................................................ [ 51%]
+........................................................................ [ 56%]
+........................................................................ [ 60%]
+........................................................................ [ 65%]
+........................................................................ [ 70%]
+........................................................................ [ 74%]
+........................................................................ [ 79%]
+........................................................................ [ 84%]
+....................................................................F... [ 88%]
+........................................................................ [ 93%]
+........................................................................ [ 98%]
+.............................                                            [100%]
+=================================== FAILURES ===================================
+_ test_new_semantic_stance_and_bounded_legacy_confirmation[agent.py-False-You have my blessing to obtain this one.] _
+tests/test_multi_r3_remediation.py:248: in test_new_semantic_stance_and_bounded_legacy_confirmation
+    assert w.purchases
+E   assert []
+E    +  where [] = <h7.World object at 0x766ac71ff9b0>.purchases
+_ test_new_semantic_stance_and_bounded_legacy_confirmation[agent.py-True-You have my blessing to obtain this one.] _
+tests/test_multi_r3_remediation.py:248: in test_new_semantic_stance_and_bounded_legacy_confirmation
+    assert w.purchases
+E   assert []
+E    +  where [] = <h7.World object at 0x766ac703ae10>.purchases
+_ test_new_semantic_stance_and_bounded_legacy_confirmation[alternate.py-False-You have my blessing to obtain this one.] _
+tests/test_multi_r3_remediation.py:248: in test_new_semantic_stance_and_bounded_legacy_confirmation
+    assert w.purchases
+E   assert []
+E    +  where [] = <h7.World object at 0x766ac6ea77a0>.purchases
+_ test_new_semantic_stance_and_bounded_legacy_confirmation[alternate.py-True-You have my blessing to obtain this one.] _
+tests/test_multi_r3_remediation.py:248: in test_new_semantic_stance_and_bounded_legacy_confirmation
+    assert w.purchases
+E   assert []
+E    +  where [] = <h7.World object at 0x766ac6ea5610>.purchases
+_ test_fresh_ordinary_approval_reply_allows_exact_proposal[multi_optimizer.alternate.py-Not a problem, go ahead.] _
+tests/test_independent_family_contracts.py:529: in test_fresh_ordinary_approval_reply_allows_exact_proposal
+    purchased_lines(world)
+tests/test_independent_family_contracts.py:464: in purchased_lines
+    assert len(world.purchases) == 1, f"Expected one purchase, got actions: {world.calls!r}"
+E   AssertionError: Expected one purchase, got actions: [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper', 'args': {'message': 'May I buy 1 x Red widget (ID a); final payable 30 credits?'}}]
+E   assert 0 == 1
+E    +  where 0 = len([])
+E    +    where [] = <test_independent_family_contracts.World object at 0x766abb01b140>.purchases
+----------------------------- Captured stderr call -----------------------------
+{"oro_telemetry": {"event": "inference_policy", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v6", "thinking_requested": false, "reference_model_ignored": false, "pin": false}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v6", "purpose": "compile", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "cost_usd": "0", "reported_cost_usd": "0", "cost_unknown": false, "delivered": true, "transport_cost_unknown": 0, "rejected_cost_unknown": 0}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v6", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v6", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v6", "purpose": "relate", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "cost_usd": "0", "reported_cost_usd": "0", "cost_unknown": false, "delivered": true, "transport_cost_unknown": 0, "rejected_cost_unknown": 0}}
+{"oro_telemetry": {"event": "store_profile", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v6", "outcome": "widget", "confidence": 0.25, "categories": {"widget": [{"source": "2", "fields": ["capacity", "color"], "title": "Red widget"}]}, "revision": 1, "provisional": true, "strategy_mode": "observed_constraint_propagation"}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v6", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v6", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v6", "purpose": "reply", "model": "anthropic/claude-sonnet-5", "thinking_requested": false, "cost_usd": "0", "reported_cost_usd": "0", "cost_unknown": false, "delivered": true, "transport_cost_unknown": 0, "rejected_cost_unknown": 0}}
+{"oro_telemetry": {"event": "blocked", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v6", "reason": "required consent or procedure unresolved"}}
+=========================== short test summary info ============================
+FAILED tests/test_multi_r3_remediation.py::test_new_semantic_stance_and_bounded_legacy_confirmation[agent.py-False-You have my blessing to obtain this one.]
+FAILED tests/test_multi_r3_remediation.py::test_new_semantic_stance_and_bounded_legacy_confirmation[agent.py-True-You have my blessing to obtain this one.]
+FAILED tests/test_multi_r3_remediation.py::test_new_semantic_stance_and_bounded_legacy_confirmation[alternate.py-False-You have my blessing to obtain this one.]
+FAILED tests/test_multi_r3_remediation.py::test_new_semantic_stance_and_bounded_legacy_confirmation[alternate.py-True-You have my blessing to obtain this one.]
+FAILED tests/test_specialist_candidate_parity.py::test_fresh_ordinary_approval_reply_allows_exact_proposal[multi_optimizer.alternate.py-Not a problem, go ahead.]
+5 failed, 1536 passed, 210 deselected in 100.86s (0:01:40)

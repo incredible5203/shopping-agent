@@ -1,0 +1,114 @@
+............FF............FF........FF.............F...F................ [ 48%]
+................................................................F.FFFFF. [ 97%]
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+_ test_new_corpus_approval_is_direct_with_one_message[primary-Alright then, order it for me.-clauses6-omitted] _
+tests/test_single_r5_remediation.py:37: in test_new_corpus_approval_is_direct_with_one_message
+    assert chosen(world)['id'] == 'a'
+           ^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+_ test_new_corpus_approval_is_direct_with_one_message[primary-Alright then, order it for me.-clauses6-scoped] _
+tests/test_single_r5_remediation.py:37: in test_new_corpus_approval_is_direct_with_one_message
+    assert chosen(world)['id'] == 'a'
+           ^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+_ test_new_corpus_approval_is_direct_with_one_message[alternate-Please go ahead with that one.-clauses1-omitted] _
+tests/test_single_r5_remediation.py:37: in test_new_corpus_approval_is_direct_with_one_message
+    assert chosen(world)['id'] == 'a'
+           ^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+_ test_new_corpus_approval_is_direct_with_one_message[alternate-Please go ahead with that one.-clauses1-scoped] _
+tests/test_single_r5_remediation.py:37: in test_new_corpus_approval_is_direct_with_one_message
+    assert chosen(world)['id'] == 'a'
+           ^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+_ test_new_corpus_approval_is_direct_with_one_message[alternate-Alright then, order it for me.-clauses6-omitted] _
+tests/test_single_r5_remediation.py:37: in test_new_corpus_approval_is_direct_with_one_message
+    assert chosen(world)['id'] == 'a'
+           ^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+_ test_new_corpus_approval_is_direct_with_one_message[alternate-Alright then, order it for me.-clauses6-scoped] _
+tests/test_single_r5_remediation.py:37: in test_new_corpus_approval_is_direct_with_one_message
+    assert chosen(world)['id'] == 'a'
+           ^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+_ test_positive_model_vote_cannot_erase_negative_or_unowned_stance[primary-Conditionally fine.] _
+tests/test_single_r5_remediation.py:54: in test_positive_model_vote_cannot_erase_negative_or_unowned_stance
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7a60c77f2ff0>.purchases
+_ test_positive_model_vote_cannot_erase_negative_or_unowned_stance[alternate-Conditionally fine.] _
+tests/test_single_r5_remediation.py:54: in test_positive_model_vote_cannot_erase_negative_or_unowned_stance
+    assert not world.purchases
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7a60c747de80>.purchases
+_ test_bound_refusal_selects_alternative_with_fresh_consent[primary-No, I'd rather keep looking.-clauses0] _
+tests/test_single_r5_remediation.py:168: in test_bound_refusal_selects_alternative_with_fresh_consent
+    assert chosen(world)['id'] == 'b'
+           ^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+_ test_bound_refusal_selects_alternative_with_fresh_consent[primary-Hmm, I'll skip it.-clauses2] _
+tests/test_single_r5_remediation.py:168: in test_bound_refusal_selects_alternative_with_fresh_consent
+    assert chosen(world)['id'] == 'b'
+           ^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+_ test_bound_refusal_selects_alternative_with_fresh_consent[primary-No, that's not what I'm after.-clauses3] _
+tests/test_single_r5_remediation.py:168: in test_bound_refusal_selects_alternative_with_fresh_consent
+    assert chosen(world)['id'] == 'b'
+           ^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+_ test_bound_refusal_selects_alternative_with_fresh_consent[primary-Actually, no \u2014 leave it.-clauses4] _
+tests/test_single_r5_remediation.py:168: in test_bound_refusal_selects_alternative_with_fresh_consent
+    assert chosen(world)['id'] == 'b'
+           ^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+_ test_bound_refusal_selects_alternative_with_fresh_consent[primary-I'll say no to this one.-clauses5] _
+tests/test_single_r5_remediation.py:168: in test_bound_refusal_selects_alternative_with_fresh_consent
+    assert chosen(world)['id'] == 'b'
+           ^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+_ test_bound_refusal_selects_alternative_with_fresh_consent[alternate-No, I'd rather keep looking.-clauses0] _
+tests/test_single_r5_remediation.py:168: in test_bound_refusal_selects_alternative_with_fresh_consent
+    assert chosen(world)['id'] == 'b'
+           ^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+_ test_bound_refusal_selects_alternative_with_fresh_consent[alternate-Hmm, I'll skip it.-clauses2] _
+tests/test_single_r5_remediation.py:168: in test_bound_refusal_selects_alternative_with_fresh_consent
+    assert chosen(world)['id'] == 'b'
+           ^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+_ test_bound_refusal_selects_alternative_with_fresh_consent[alternate-No, that's not what I'm after.-clauses3] _
+tests/test_single_r5_remediation.py:168: in test_bound_refusal_selects_alternative_with_fresh_consent
+    assert chosen(world)['id'] == 'b'
+           ^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+_ test_bound_refusal_selects_alternative_with_fresh_consent[alternate-Actually, no \u2014 leave it.-clauses4] _
+tests/test_single_r5_remediation.py:168: in test_bound_refusal_selects_alternative_with_fresh_consent
+    assert chosen(world)['id'] == 'b'
+           ^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+_ test_bound_refusal_selects_alternative_with_fresh_consent[alternate-I'll say no to this one.-clauses5] _
+tests/test_single_r5_remediation.py:168: in test_bound_refusal_selects_alternative_with_fresh_consent
+    assert chosen(world)['id'] == 'b'
+           ^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+=========================== short test summary info ============================
+FAILED tests/test_single_r5_remediation.py::test_new_corpus_approval_is_direct_with_one_message[primary-Alright then, order it for me.-clauses6-omitted]
+FAILED tests/test_single_r5_remediation.py::test_new_corpus_approval_is_direct_with_one_message[primary-Alright then, order it for me.-clauses6-scoped]
+FAILED tests/test_single_r5_remediation.py::test_new_corpus_approval_is_direct_with_one_message[alternate-Please go ahead with that one.-clauses1-omitted]
+FAILED tests/test_single_r5_remediation.py::test_new_corpus_approval_is_direct_with_one_message[alternate-Please go ahead with that one.-clauses1-scoped]
+FAILED tests/test_single_r5_remediation.py::test_new_corpus_approval_is_direct_with_one_message[alternate-Alright then, order it for me.-clauses6-omitted]
+FAILED tests/test_single_r5_remediation.py::test_new_corpus_approval_is_direct_with_one_message[alternate-Alright then, order it for me.-clauses6-scoped]
+FAILED tests/test_single_r5_remediation.py::test_positive_model_vote_cannot_erase_negative_or_unowned_stance[primary-Conditionally fine.]
+FAILED tests/test_single_r5_remediation.py::test_positive_model_vote_cannot_erase_negative_or_unowned_stance[alternate-Conditionally fine.]
+FAILED tests/test_single_r5_remediation.py::test_bound_refusal_selects_alternative_with_fresh_consent[primary-No, I'd rather keep looking.-clauses0]
+FAILED tests/test_single_r5_remediation.py::test_bound_refusal_selects_alternative_with_fresh_consent[primary-Hmm, I'll skip it.-clauses2]
+FAILED tests/test_single_r5_remediation.py::test_bound_refusal_selects_alternative_with_fresh_consent[primary-No, that's not what I'm after.-clauses3]
+FAILED tests/test_single_r5_remediation.py::test_bound_refusal_selects_alternative_with_fresh_consent[primary-Actually, no \u2014 leave it.-clauses4]
+FAILED tests/test_single_r5_remediation.py::test_bound_refusal_selects_alternative_with_fresh_consent[primary-I'll say no to this one.-clauses5]
+FAILED tests/test_single_r5_remediation.py::test_bound_refusal_selects_alternative_with_fresh_consent[alternate-No, I'd rather keep looking.-clauses0]
+FAILED tests/test_single_r5_remediation.py::test_bound_refusal_selects_alternative_with_fresh_consent[alternate-Hmm, I'll skip it.-clauses2]
+FAILED tests/test_single_r5_remediation.py::test_bound_refusal_selects_alternative_with_fresh_consent[alternate-No, that's not what I'm after.-clauses3]
+FAILED tests/test_single_r5_remediation.py::test_bound_refusal_selects_alternative_with_fresh_consent[alternate-Actually, no \u2014 leave it.-clauses4]
+FAILED tests/test_single_r5_remediation.py::test_bound_refusal_selects_alternative_with_fresh_consent[alternate-I'll say no to this one.-clauses5]
+18 failed, 130 passed in 9.04s

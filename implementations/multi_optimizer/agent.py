@@ -22,7 +22,7 @@ from typing import Any
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = 'multi_optimizer'
-IMPLEMENTATION_ID = 'multi_optimizer.constraint_table.v7'
+IMPLEMENTATION_ID = 'multi_optimizer.constraint_table.v8'
 ABSENT = object()
 
 
@@ -194,9 +194,14 @@ def fact_span(value,proposed,actual,expected,operator,quote,question=''):
     if not lead or (lead[1] in {'yes','yep','yeah'}) is not proposed:return None
     body=phrase[lead.end():]
     if re.fullmatch(r'it is(?: not)?',body):return first if body.endswith(' not') is (not proposed) else None
-    statement=re.fullmatch(r'(.+?)\s+(is|means|equals)\s+(.+)',body)
+    conclusion=re.search(r'[,—–]\s*(?:so|therefore|hence)\s+(yes|no)[ .!]*$',body)
+    if conclusion:
+        if (conclusion[1]=='yes') is not proposed:return None
+        body=body[:conclusion.start()].strip()
+    statement=re.fullmatch(r'(.+?)\s+(is|means|equals|counts as|is classified as)\s+(.+)',body)
     if not statement:return None
     subject,predicate=statement[1],statement[3]
+    predicate=re.sub(r'^(?:still|actually|really|indeed|quite)\s+','',predicate)
     observed=normalized(str(actual))
     anchored=observed in normalized(question)
     local_short=bool(isinstance(actual,str) and len(actual.split())==2 and re.fullmatch('[A-Z][a-z]+',actual.split()[0]) and re.fullmatch('[a-z]+',actual.split()[1]) and subject==actual.split()[0].casefold() and len(re.findall(r'(?<!\w)'+re.escape(subject)+r'(?!\w)',question,re.I))==1)
@@ -208,7 +213,9 @@ def fact_span(value,proposed,actual,expected,operator,quote,question=''):
     expected_text=re.escape(normalized(str(expected)))
     polarity=[]
     for part in parts:
+        relation=re.fullmatch(r'(?:quite\s+)?different from\s+'+expected_text,part)
         atom=re.fullmatch(r'(not\s+)?(?:(?:a|an|the)\s+)?(?:(?:type|kind)\s+of\s+)?'+expected_text+r'(?:\s+at all)?',part)
+        if relation:polarity.append(True);continue
         if atom:polarity.append(bool(atom[1]))
         elif re.search(r"\b(?:not|never|no longer|doesn.t)\b",part):return None
         elif not re.fullmatch(r'(?:(?:a|an|the)\s+)?(?:[a-z][a-z-]*\s+){0,4}[a-z][a-z-]*',part):return None
@@ -221,30 +228,61 @@ def fact_reply(value,proposed,actual,expected,operator,quote,question=''):
     return proposed if fact_span(value,proposed,actual,expected,operator,quote,question) is not None else None
 
 
-def local_stance(clause):
-    """Recognize speech-act syntax owned by an exact typed proposal response.
+def explicit_proposal_refusal(text):
+    """An overt rejection sign/command has its own source authority."""
+    if not isinstance(text,str):return False
+    surface=normalized(text.replace('’',"'"))
+    return bool(re.match(r'^(?:(?:actually|hmm)[ ,—–]*)?(?:no|nah|nope|not (?:this|that) one)\b',surface) or re.search(r"\b(?:skip|leave) (?:it|this|that)(?: one)?\b|\bpass on (?:this|that) one\b|\bsay no to (?:this|that)(?: one)?\b|\blet's not buy\b",surface))
 
-    The open verb slots concern the proposal's effect on the speaker. Other
-    forms have closed deictic objects; property/nominal requests have none.
+
+def proposal_orientation(text):
+    """Polarity of a speaker/selection construction, never a product fact."""
+    if re.search(r"\b(?:skip|leave|not|no|pass|repel\w*|disquiet\w*|unsettle\w*|alarm\w*|worr\w*|deter\w*|unhappy|dissatisfied|displeased|uncomfortable|uneasy)\b|don't",text):return False
+    if re.search(r'\b(?:happy|good|fine|ready|content|comfortable|satisfied|pleased|delighted|consent|permission|approval|authorization|blessing|confirmation|reassur\w*|embolden\w*|delight\w*|inspir\w*)\b',text):return True
+    return None
+
+
+def proposal_parts(clause):
+    """Own compositional proposal acts with closed deictic arguments.
+
+    This is positive source evidence for an act, not a no-veto test. Unknown
+    noun/property complements cannot become harmless through an adapter label.
     """
     text=normalized(clause.replace('’',"'")).strip(' .!;,—–-')
-    text=re.sub(r"\b(that|this|it|one)'s\b",r'\1 is',text)
-    if re.search(r'\?|\d|\b(?:if|unless|with|without|must|should|need\w*|require\w*|want|prefer|before|after|from|under|over|only|deliver\w*|arriv\w*|ship\w*|wrap\w*)\b',text):return False
-    if re.fullmatch(r'(?:this|that|it)\s+[a-z]+(?:\s+[a-z]+ly)?\s+me(?:\s+[a-z]+ly)?|you\s+have\s+my\s+[a-z]+\s+to\s+[a-z]+\s+(?:this|that)\s+(?:one|order|selection)',text):return True
-    # Commas coordinate discourse moves. Every component must have an owned
-    # speech-act form; a bare Blue/adapter/etc. cannot acquire one from a yes.
-    atoms=[p.strip() for p in re.split(r'[,—–]|\band\b',text) if p.strip()]
-    def act(part):
-        while True:
-            stripped=re.sub(r'^(?:yes|yeah|yep|yup|nah|nope|no|okay|ok|alright|sure|absolutely|please)\b\s*','',part).strip()
-            if stripped==part:break
-            part=stripped
-        if not part:return True
-        if re.fullmatch(r'(?:thanks?(?: a lot)?|thank you|please)',part):return True
-        if re.fullmatch(r'(?:lovely|brilliant|great|perfect|fine|sounds great|great choice)(?:\s+(?:yes|please|for me|by me))*',part):return True
-        if re.fullmatch(r'(?:that|this|it)(?: one)? is (?:great|perfect|fine|lovely|brilliant)(?: for me)?',part):return True
-        return bool(re.fullmatch(r"(?:please )?(?:(?:go (?:ahead|for it))(?: to (?:buy|order|purchase))?|(?:buy|order|purchase)(?: (?:it|them|this|that)(?: one)?)?|place the order|let's (?:do it|not buy (?:this|that) one)|(?:i(?:'ll| will) )?pass on (?:this|that) one|i (?:do not|don't) think so|not (?:this|that) one|show me something else)",part))
-    return bool(atoms) and all(act(p) for p in atoms)
+    for contraction,expanded in [("i'm","i am"),("i'd","i would"),("i'll","i will"),("that's","that is"),("it's","it is"),("that'll","that will")]:
+        text=re.sub(r'(?<!\w)'+re.escape(contraction)+r'(?!\w)',expanded,text)
+    if re.search(r'\?|\d|\b(?:if|unless|must|should|need\w*|require\w*|want|from|under|over|only|deliver\w*|arriv\w*|ship\w*|wrap\w*)\b',text):return None
+    if re.fullmatch(r'(?:this|that|it)\s+[a-z]+(?:\s+[a-z]+ly)?\s+me(?:\s+[a-z]+ly)?|you\s+have\s+my\s+[a-z]+\s+to\s+(?:buy|order|purchase|acquire|obtain|choose|select|pick|take|get)\s+(?:this|that)\s+(?:one|order|selection)',text):return [{'role':'speaker_effect','object':'current_proposal','text':text,'decision':proposal_orientation(text)}] if proposal_orientation(text) is not None else None
+    proofs=[]
+    atoms=[p.strip() for p in re.split(r'[,—–]|\band\b|\bthen\b',text) if p.strip()]
+    object_=r'(?:it|them|this|that)(?: one| selection| order)?|(?:the|this|that) (?:order|purchase|selection)'
+    for part in atoms:
+        particle=False if re.search(r'\b(?:no|nah|nope)\b',part) else True if re.match(r'^(?:yes|yeah|yep|yup)\b',part) else None
+        part=re.sub(r'^(?:actually|hmm)\s+','',part)
+        part=re.sub(r'^(?:(?:actually|hmm|yes|yeah|yep|yup|nah|nope|no|okay|ok|alright|sure|certainly|absolutely|please)\b\s*)+','',part).strip()
+        part=re.sub(r'\s+(?:please|for me|too)$','',part).strip()
+        if not part:
+            proof={'role':'literal_response','text':part}
+            if particle is not None:proof['decision']=particle
+            proofs.append(proof);continue
+        if re.fullmatch(r'(?:thank you|thanks(?: a lot)?|of course|not a problem)',part):proofs.append({'role':'courtesy','object':'current_proposal','text':part});continue
+        # Evaluation of the ongoing plan, rather than a product predicate.
+        if re.fullmatch(r'(?:(?:perfectly|quite|very|absolutely) )?(?:fine|great|perfect|lovely|brilliant)(?: (?:by|for|with) me)?|(?:sounds|looks|seems|feels) (?:great|good|fine|like a (?:plan|deal))|great choice',part):proofs.append({'role':'proposal_expression','object':'current_proposal','text':part});continue
+        if re.fullmatch(r'(?:this|that|it)(?: one)? (?:works(?: for me)?|(?:will )?do(?: [a-z]+ly)?|is (?:fine|great|perfect|lovely|brilliant)(?: (?:with|for) me)?)',part):proofs.append({'role':'proposal_expression','object':'current_proposal','text':part});continue
+        if re.fullmatch(r'i am [a-z]+(?: [a-z]+ly)? (?:with|about) (?:this|that|it)|(?:i am )?(?:happy|ready|content) to (?:proceed|continue|order|buy|purchase)',part):
+            orientation=proposal_orientation(part)
+            if orientation is None:return None
+            proofs.append({'role':'speaker_state','object':'current_proposal','text':part,'decision':orientation});continue
+        if re.fullmatch(r'(?:(?:buy|order|purchase)|go (?:ahead|on|for it)(?: with (?:this|that|it)(?: one)?)?|(?:i will )?(?:do|get|buy|order|purchase|acquire|take|skip|leave) (?:'+object_+r')|place (?:the|this|that) order)',part):proofs.append({'role':'deictic_command','object':'current_proposal','text':part,'decision':not bool(re.search(r'\b(?:skip|leave)\b',part))});continue
+        if re.fullmatch(r"(?:let's|let us) (?:do it|not buy (?:this|that) one)|(?:i(?: will)? )?pass on (?:this|that) one|i (?:do not|don't) think so|not (?:this|that) one|show me something else",part):proofs.append({'role':'selection_decision','object':'current_proposal','text':part,'decision':not bool(re.search(r"\b(?:not|pass|else)\b|don't",part))});continue
+        if re.fullmatch(r'i (?:would rather )?(?:keep|continue) (?:looking|searching)|(?:this|that|it) is not what i am (?:after|seeking)|i (?:will )?say no to (?:this|that)(?: one)?',part):proofs.append({'role':'speaker_state','object':'current_proposal','text':part,'decision':False});continue
+        if re.fullmatch(r'(?:that|this|it) is the one i would (?:pick|choose|select)(?: too)?',part):proofs.append({'role':'proposal_expression','object':'current_proposal','text':part});continue
+        return None
+    return proofs if proofs else None
+
+def local_stance(clause):
+    """Legacy scope follow-up eligibility; typed events use their own binding."""
+    return proposal_parts(clause) is not None
 
 
 def speech_vote(text):
@@ -253,7 +291,9 @@ def speech_vote(text):
     clause=normalized(text.replace('’',"'")).strip(' .!;,—–-')
     if re.match(r'^(?:no|nah|nope)\b',clause) or re.search(r"\b(?:let's not buy|i (?:don't|do not) think so|pass on (?:this|that) one|not (?:this|that) one)\b",clause):return False
     if re.match(r'^(?:yes|yep|yeah)\b|^(?:please )?(?:go (?:ahead|for it)|(?:buy|order|purchase) (?:it|this|that))\b',clause):return True
-    return None
+    parts=proposal_parts(text)
+    signs={part['decision'] for part in parts or [] if 'decision' in part}
+    return next(iter(signs)) if len(signs)==1 else None
 
 
 def discourse_only(clause,kind,amount=None,unit=''):
@@ -279,6 +319,7 @@ def discourse_only(clause,kind,amount=None,unit=''):
     if re.fullmatch(r'thanks?(?: a lot)?|thank you',text,re.I):return True
     if kind in {'approval','combined'} and re.fullmatch(r'(?:please )?show me something else',text,re.I):return True
     if kind=='information' and re.fullmatch(r'that answers my question',text,re.I):return True
+    if kind in {'approval','combined'} and re.fullmatch(r"(?:that|this|it) is the one I(?: would|'d) (?:pick|choose|select)(?: too)?",text,re.I):return True
     if re.fullmatch(r'that is exactly what I need',text,re.I):return kind in {'approval','combined'}
     if kind in {'consent_scope','task_scope','revision','speech_scope'} and re.fullmatch(r'(?:that|it) (?:was|is) (?:just|only) (?:a )?reminder',text,re.I):return True
     if re.fullmatch(r'(?:no(?: thanks)?|thanks|thank you|sorry|not a problem|of course|please|not that one|I(?: would|\'d)? rather not)',text,re.I):return True
@@ -307,6 +348,7 @@ def represented_clause(clause,literals,field='',item=''):
         if label:text=re.sub(r'(?<!\w)'+re.escape(label)+r'(?!\w)',' SUBJECT ',text,flags=re.I)
     text=re.sub(r'^\s*(?:(?:actually|hmm)\s+)?(?:no|not that one)\s*[,—–:-]\s*','',text,flags=re.I)
     text=re.sub(r'\bnot a problem\b|\bI have to say\b','',text,flags=re.I)
+    if re.fullmatch(r"(?:I(?: would|'d) rather (?:have|choose|pick)|go for)\s+(?:the\s+)?VALUE(?:\s+one)?(?:\s+instead)?[ .!]*",text.strip(),re.I):return True
     text=re.sub(r"\b(?:yes|no|please|thanks|thank you|sure|okay|ok|oh|actually|exactly|really|still|only|though|instead|new|a|an|the|my|your|our|I|we|it|its|this|that|one|SUBJECT|is|are|be|has|have|does|do|to|must|should|needs?|wants?|require[sd]?|would like|as long as|provided|assuming|make sure|if|unless|in|of|for|not|without|different from|rather than|from|at least|at most|less than|more than|no more than|no less than|under|below|up to|within|and|but|also|remains|stays|keep|prefer|optional|required|essential|drop|withdraw|remove|anymore|no longer|matter|change|replace|set|make|buy|order|budget|price|total|now|made|costs?|requirements?|say|buying|soft|hard|nonessential|alternative)\b",' ',text,flags=re.I)
     return not re.sub(r'VALUE|[\s,.;!:\-—–]+','',text)
 
@@ -1958,6 +2000,21 @@ class CandidateTable:
         if kind is not None:ledger['question_kind']=kind
         if accounting is not None:ledger['dispositions']=deepcopy(accounting)
         else:accounting=ledger.get('dispositions',[])
+        # Bind minimal typed acts first. A coverage union includes only clauses
+        # with positive actor/object evidence; it never includes arbitrary neutral
+        # text merely because it shares a whole-answer quote.
+        event_positions=set()
+        for row in accounting or []:
+            if not isinstance(row,dict) or row.get('kind')!='answer':continue
+            quote=row.get('quote');basis=row.get('basis',{})
+            if not quoted(quote,text) or not isinstance(basis,dict):continue
+            expected='approve' if ledger.get('answer') is True else 'refuse' if ledger.get('answer') is False else None
+            if ledger.get('question_kind') not in {'approval','combined'} or basis.get('question')!=ledger.get('question') or basis.get('scope')!='current_proposal' or basis.get('items')!=ledger.get('items') or basis.get('act')!=expected or expected is None:continue
+            parts=proposal_parts(quote)
+            if parts is None or any(part.get('decision',ledger['answer']) is not ledger['answer'] for part in parts):continue
+            start=text.find(quote);event={'quote':quote,'span':[start,start+len(quote)],'question':basis['question'],'act':basis['act'],'items':deepcopy(basis['items']),'arguments':parts}
+            if event not in ledger.setdefault('answer_events',[]):ledger['answer_events'].append(event)
+            event_positions.update(range(start,start+len(quote)))
         # Break conjunctions and sentences before applying any broad model quote.
         pieces=[]
         for match in re.finditer(r'[^.!?;\n]+[.!?;]*',text):
@@ -1965,6 +2022,8 @@ class CandidateTable:
                 clean=piece.strip(' ,.!;:-')
                 if clean:pieces.append((text.find(clean,match.start()),clean))
         def content_covered(clause):
+            offset=text.find(clause)
+            if event_positions and offset>=0 and all(ch.isspace() or ch in ',.;!?:—–-' or offset+i in event_positions for i,ch in enumerate(clause)):return True
             detail=ledger.get('withdrawn_detail')
             if detail and explicit_detail_withdrawal(clause,detail):return True
             if OptimizerEpisode.simple_answer(clause) is not None:return True
@@ -1976,10 +2035,16 @@ class CandidateTable:
             if len(parts)>1 and all(content_covered(part) for part in parts):return True
             if discourse_only(clause,role,ledger.get('payable'),ledger.get('unit','')):return True
             if clause in ledger.get('scoped_stances',[]):return True
-            if role in {'approval','combined'} and local_stance(clause):
+            if role in {'approval','combined'}:
                 for proposal in accounting or []:
                     basis=proposal.get('basis',{}) if isinstance(proposal,dict) else {}
-                    if proposal.get('kind')=='answer' and proposal.get('quote','').strip(' .!;,—–-')==clause.strip(' .!;,—–-') and basis.get('question')==ledger.get('question') and basis.get('scope')=='current_proposal' and basis.get('act')==('approve' if ledger.get('answer') is True else 'refuse' if ledger.get('answer') is False else None) and basis.get('items')==ledger.get('items'):return True
+                    bound=proposal.get('kind')=='answer' and proposal.get('quote','').strip(' .!;,—–-')==clause.strip(' .!;,—–-') and basis.get('question')==ledger.get('question') and basis.get('scope')=='current_proposal' and basis.get('act')==('approve' if ledger.get('answer') is True else 'refuse' if ledger.get('answer') is False else None) and basis.get('items')==ledger.get('items')
+                    if bound:
+                        arguments=proposal_parts(clause)
+                        if arguments is not None and all(part.get('decision',ledger.get('answer')) is ledger.get('answer') for part in arguments):
+                            event={'quote':clause,'question':basis['question'],'act':basis['act'],'items':deepcopy(basis['items']),'arguments':arguments}
+                            if event not in ledger.setdefault('answer_events',[]):ledger['answer_events'].append(event)
+                            return True
             for preference in ledger.get('no_preference',[]):
                 if self.source_item_scope(source,preference['item'],clause) and re.fullmatch(r"(?:I have |there is )?no preference(?: (?:for|about|on) (?:the )?"+re.escape(preference['field'].replace('_',' '))+r")?",clause,re.I):return True
                 if self.source_item_scope(source,preference['item'],clause):
@@ -2050,7 +2115,7 @@ class CandidateTable:
             else:
                 detail=conditional_tail(clause) or clause
                 existing=previous.get(detail,{})
-                self.pending.append({'target':'unrepresented shopper clause','detail':detail,'clause':clause,'quote':text,'source':source,'detail_only':True,'source_residual':True,'reply_scope':ledger.get('question_kind') in {'approval','combined'} and local_stance(clause),'task_pace':bool(re.fullmatch(r'(?:please\s+)?be\s+(?:quick|brief|concise)',clause,re.I)),'attempted':existing.get('attempted',False)})
+                self.pending.append({'target':'unrepresented shopper clause','detail':detail,'clause':clause,'quote':text,'source':source,'detail_only':True,'source_residual':True,'reply_scope':ledger.get('question_kind') in {'approval','combined'} and not ledger.get('polarity_conflict') and local_stance(clause),'task_pace':bool(re.fullmatch(r'(?:please\s+)?be\s+(?:quick|brief|concise)',clause,re.I)),'attempted':existing.get('attempted',False)})
                 self.approved=None
         ledger['clauses']=validated
         return any(row.get('source')==source and row.get('source_residual') for row in self.pending)
@@ -2609,7 +2674,9 @@ class OptimizerEpisode:
         context=self.table.source_accounting.setdefault(source,{'covered':[],'clauses':[]})
         context['question']=text
         context['question_kind']=kind
-        if lines:context['payable'],context['unit']=self.table.payable(lines)
+        if lines:
+            context['payable'],context['unit']=self.table.payable(lines)
+            context['proposal_witness']={'lines':deepcopy(lines),'basket':self.table.basket_key(lines),'approval':fingerprint,'revision':self.table.request_revision}
         context['items']=[str(item)] if item is not None else sorted({str(line['item']) for line in lines}) if lines else None
         response=result['observation']
         declaration=action.get('reply_contract')
@@ -2670,6 +2737,10 @@ class OptimizerEpisode:
                     ledger.update(status='unknown',source=source)
         source_vote=speech_vote(reply_text(response)) if kind in {'approval','combined'} else None
         if source_vote is not None and answer is not None and source_vote is not answer:answer=None
+        context['polarity_conflict']=source_vote is not None and answer is None and (interpreted or {}).get('reply',{}).get('answer') in {'yes','no'}
+        context['legacy_decision']=not any(isinstance(row,dict) and 'basis' in row for row in (interpreted or {}).get('clauses',[]))
+        context['overt_refusal']=kind in {'approval','combined'} and explicit_proposal_refusal(reply_text(response))
+        context['source_decision']=source_vote
         context['answer']=answer
         if fingerprint is not None and fingerprint!=self.table.approval_key(lines):
             answer=None
@@ -2712,6 +2783,9 @@ class OptimizerEpisode:
             self.table.retain_source_conditions(revision['source'])
             self.table.approved=None
             self.proposal_replies={marker:value for marker,value in self.proposal_replies.items() if json.loads(marker)[0] not in {'approval','combined'}}
+            witness=origin.get('proposal_witness',{})
+            if (origin.get('overt_refusal') or origin.get('legacy_decision') and origin.get('answer') is False) and witness.get('revision')==self.table.request_revision and witness.get('lines') and witness.get('approval')==self.table.approval_key(witness['lines']):
+                self.table.refused_selections.add(witness['basket'])
             answer=True
         if kind=='need_detail' and revision is not None:
             answer=None
