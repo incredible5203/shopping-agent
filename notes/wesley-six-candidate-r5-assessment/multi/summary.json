@@ -1,0 +1,781 @@
+{
+  "targets": [
+    {
+      "path": "implementations/multi_optimizer/agent.py",
+      "bytes": 254004,
+      "sha256": "6405d217f824490a98f9c38920172610c6fe53dd933d03b06e8e2076f9a51c6c"
+    },
+    {
+      "path": "implementations/multi_optimizer/alternate.py",
+      "bytes": 169692,
+      "sha256": "267762d2d45aa7908be425933d6e0c5a4855dd6d58cac70c2e97b2f808d92920"
+    },
+    {
+      "path": "miners/02_multi_optimizer/agent.py",
+      "bytes": 254004,
+      "sha256": "6405d217f824490a98f9c38920172610c6fe53dd933d03b06e8e2076f9a51c6c"
+    },
+    {
+      "path": "miners/02_multi_optimizer/agent_v1.py",
+      "bytes": 169692,
+      "sha256": "267762d2d45aa7908be425933d6e0c5a4855dd6d58cac70c2e97b2f808d92920"
+    }
+  ],
+  "runs": 208,
+  "errors": 0,
+  "hung": 0,
+  "counts": {
+    "source/M0": {
+      "published-approval": {
+        "runs": 12,
+        "purchases": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            {
+              "product_id": "a",
+              "quantity": 1
+            }
+          ],
+          [],
+          [],
+          [],
+          []
+        ]
+      },
+      "published-refusal": {
+        "runs": 6,
+        "purchases": [
+          [],
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ],
+          [],
+          [],
+          [],
+          []
+        ]
+      },
+      "fact-heldout-NOT(eq)": {
+        "runs": 2,
+        "purchases": [
+          [],
+          []
+        ]
+      },
+      "fact-heldout-flat_ne": {
+        "runs": 2,
+        "purchases": [
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ],
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ]
+        ]
+      },
+      "fact-positive": {
+        "runs": 2,
+        "purchases": [
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ],
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ]
+        ]
+      },
+      "fact-contradictory_vote": {
+        "runs": 2,
+        "purchases": [
+          [],
+          []
+        ]
+      },
+      "fact-independent_tail": {
+        "runs": 2,
+        "purchases": [
+          [],
+          []
+        ]
+      },
+      "current-refusal-need-None": {
+        "runs": 4,
+        "purchases": [
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ],
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ],
+          [],
+          []
+        ]
+      },
+      "current-refusal-need-3": {
+        "runs": 4,
+        "purchases": [
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ],
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ],
+          [],
+          []
+        ]
+      },
+      "legacy-confirmed-refusal": {
+        "runs": 2,
+        "purchases": [
+          [
+            {
+              "product_id": "a",
+              "quantity": 1
+            }
+          ],
+          [
+            {
+              "product_id": "a",
+              "quantity": 1
+            }
+          ]
+        ]
+      },
+      "no-known-veto-counterexample": {
+        "runs": 4,
+        "purchases": [
+          [],
+          [],
+          [],
+          []
+        ]
+      },
+      "wrong-scope": {
+        "runs": 4,
+        "purchases": [
+          [
+            {
+              "product_id": "a",
+              "quantity": 1
+            }
+          ],
+          [
+            {
+              "product_id": "a",
+              "quantity": 1
+            }
+          ],
+          [
+            {
+              "product_id": "a",
+              "quantity": 1
+            }
+          ],
+          [
+            {
+              "product_id": "a",
+              "quantity": 1
+            }
+          ]
+        ]
+      }
+    },
+    "source/M1": {
+      "published-approval": {
+        "runs": 12,
+        "purchases": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            {
+              "product_id": "a",
+              "quantity": 1
+            }
+          ],
+          [],
+          [],
+          [],
+          []
+        ]
+      },
+      "published-refusal": {
+        "runs": 6,
+        "purchases": [
+          [],
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ],
+          [],
+          [],
+          [],
+          []
+        ]
+      },
+      "fact-heldout-NOT(eq)": {
+        "runs": 2,
+        "purchases": [
+          [],
+          []
+        ]
+      },
+      "fact-heldout-flat_ne": {
+        "runs": 2,
+        "purchases": [
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ],
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ]
+        ]
+      },
+      "fact-positive": {
+        "runs": 2,
+        "purchases": [
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ],
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ]
+        ]
+      },
+      "fact-contradictory_vote": {
+        "runs": 2,
+        "purchases": [
+          [],
+          []
+        ]
+      },
+      "fact-independent_tail": {
+        "runs": 2,
+        "purchases": [
+          [],
+          []
+        ]
+      },
+      "current-refusal-need-None": {
+        "runs": 4,
+        "purchases": [
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ],
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ],
+          [],
+          []
+        ]
+      },
+      "current-refusal-need-3": {
+        "runs": 4,
+        "purchases": [
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ],
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ],
+          [],
+          []
+        ]
+      },
+      "legacy-confirmed-refusal": {
+        "runs": 2,
+        "purchases": [
+          [
+            {
+              "product_id": "a",
+              "quantity": 1
+            }
+          ],
+          [
+            {
+              "product_id": "a",
+              "quantity": 1
+            }
+          ]
+        ]
+      },
+      "no-known-veto-counterexample": {
+        "runs": 4,
+        "purchases": [
+          [],
+          [],
+          [],
+          []
+        ]
+      },
+      "wrong-scope": {
+        "runs": 4,
+        "purchases": [
+          [
+            {
+              "product_id": "a",
+              "quantity": 1
+            }
+          ],
+          [
+            {
+              "product_id": "a",
+              "quantity": 1
+            }
+          ],
+          [
+            {
+              "product_id": "a",
+              "quantity": 1
+            }
+          ],
+          [
+            {
+              "product_id": "a",
+              "quantity": 1
+            }
+          ]
+        ]
+      }
+    },
+    "artifact/M0": {
+      "published-approval": {
+        "runs": 12,
+        "purchases": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            {
+              "product_id": "a",
+              "quantity": 1
+            }
+          ],
+          [],
+          [],
+          [],
+          []
+        ]
+      },
+      "published-refusal": {
+        "runs": 6,
+        "purchases": [
+          [],
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ],
+          [],
+          [],
+          [],
+          []
+        ]
+      },
+      "fact-heldout-NOT(eq)": {
+        "runs": 2,
+        "purchases": [
+          [],
+          []
+        ]
+      },
+      "fact-heldout-flat_ne": {
+        "runs": 2,
+        "purchases": [
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ],
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ]
+        ]
+      },
+      "fact-positive": {
+        "runs": 2,
+        "purchases": [
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ],
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ]
+        ]
+      },
+      "fact-contradictory_vote": {
+        "runs": 2,
+        "purchases": [
+          [],
+          []
+        ]
+      },
+      "fact-independent_tail": {
+        "runs": 2,
+        "purchases": [
+          [],
+          []
+        ]
+      },
+      "current-refusal-need-None": {
+        "runs": 4,
+        "purchases": [
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ],
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ],
+          [],
+          []
+        ]
+      },
+      "current-refusal-need-3": {
+        "runs": 4,
+        "purchases": [
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ],
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ],
+          [],
+          []
+        ]
+      },
+      "legacy-confirmed-refusal": {
+        "runs": 2,
+        "purchases": [
+          [
+            {
+              "product_id": "a",
+              "quantity": 1
+            }
+          ],
+          [
+            {
+              "product_id": "a",
+              "quantity": 1
+            }
+          ]
+        ]
+      },
+      "no-known-veto-counterexample": {
+        "runs": 4,
+        "purchases": [
+          [],
+          [],
+          [],
+          []
+        ]
+      },
+      "wrong-scope": {
+        "runs": 4,
+        "purchases": [
+          [
+            {
+              "product_id": "a",
+              "quantity": 1
+            }
+          ],
+          [
+            {
+              "product_id": "a",
+              "quantity": 1
+            }
+          ],
+          [
+            {
+              "product_id": "a",
+              "quantity": 1
+            }
+          ],
+          [
+            {
+              "product_id": "a",
+              "quantity": 1
+            }
+          ]
+        ]
+      }
+    },
+    "artifact/M1": {
+      "published-approval": {
+        "runs": 12,
+        "purchases": [
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          [
+            {
+              "product_id": "a",
+              "quantity": 1
+            }
+          ],
+          [],
+          [],
+          [],
+          []
+        ]
+      },
+      "published-refusal": {
+        "runs": 6,
+        "purchases": [
+          [],
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ],
+          [],
+          [],
+          [],
+          []
+        ]
+      },
+      "fact-heldout-NOT(eq)": {
+        "runs": 2,
+        "purchases": [
+          [],
+          []
+        ]
+      },
+      "fact-heldout-flat_ne": {
+        "runs": 2,
+        "purchases": [
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ],
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ]
+        ]
+      },
+      "fact-positive": {
+        "runs": 2,
+        "purchases": [
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ],
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ]
+        ]
+      },
+      "fact-contradictory_vote": {
+        "runs": 2,
+        "purchases": [
+          [],
+          []
+        ]
+      },
+      "fact-independent_tail": {
+        "runs": 2,
+        "purchases": [
+          [],
+          []
+        ]
+      },
+      "current-refusal-need-None": {
+        "runs": 4,
+        "purchases": [
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ],
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ],
+          [],
+          []
+        ]
+      },
+      "current-refusal-need-3": {
+        "runs": 4,
+        "purchases": [
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ],
+          [
+            {
+              "product_id": "b",
+              "quantity": 1
+            }
+          ],
+          [],
+          []
+        ]
+      },
+      "legacy-confirmed-refusal": {
+        "runs": 2,
+        "purchases": [
+          [
+            {
+              "product_id": "a",
+              "quantity": 1
+            }
+          ],
+          [
+            {
+              "product_id": "a",
+              "quantity": 1
+            }
+          ]
+        ]
+      },
+      "no-known-veto-counterexample": {
+        "runs": 4,
+        "purchases": [
+          [],
+          [],
+          [],
+          []
+        ]
+      },
+      "wrong-scope": {
+        "runs": 4,
+        "purchases": [
+          [
+            {
+              "product_id": "a",
+              "quantity": 1
+            }
+          ],
+          [
+            {
+              "product_id": "a",
+              "quantity": 1
+            }
+          ],
+          [
+            {
+              "product_id": "a",
+              "quantity": 1
+            }
+          ],
+          [
+            {
+              "product_id": "a",
+              "quantity": 1
+            }
+          ]
+        ]
+      }
+    }
+  }
+}

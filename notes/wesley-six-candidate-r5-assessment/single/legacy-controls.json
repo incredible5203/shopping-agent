@@ -1,0 +1,2042 @@
+{
+  "historical_identities": {
+    "S0": {
+      "git_object": "06c1461:implementations/single_precision/agent.py",
+      "sha256": "4a2ac368be02db77f414ea1821c5f9679256a115da82465b429bad38f58caeab",
+      "bytes": 255464,
+      "identity": "single_precision.verification_fsm.v6"
+    },
+    "S1": {
+      "git_object": "06c1461:implementations/single_precision/alternate.py",
+      "sha256": "ff804f77ae8ec8817cada4fd42e27fc19afe387477e75dc01d8225432f0c3e03",
+      "bytes": 176396,
+      "identity": "single_precision.obligation_graph.v4"
+    }
+  },
+  "records": [
+    {
+      "label": "prior-need explained=False withdrawal='Yes.'",
+      "candidate": "S0",
+      "outcome": "BUY r03",
+      "steps": 8,
+      "questions": 2,
+      "model_calls": 13,
+      "models": {
+        "anthropic/claude-haiku-5.5": 12,
+        "anthropic/claude-sonnet-5": 1
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 5,
+        "single.relation": 6,
+        "single.reply": 1
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper",
+        "view_item(r03)",
+        "order(r03)"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "finished"
+      },
+      "exception": null,
+      "withdrawals": 0,
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "router"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r01"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r02"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For your request for a router, do you have a requirement for the observed property wifi standard?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "order",
+          "args": {
+            "id": "r03",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "label": "prior-need explained=False withdrawal='Yes.'",
+      "candidate": "S1",
+      "outcome": "BUY r03",
+      "steps": 8,
+      "questions": 2,
+      "model_calls": 13,
+      "models": {
+        "anthropic/claude-haiku-5.5": 12,
+        "anthropic/claude-sonnet-5": 1
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 5,
+        "single.relation": 6,
+        "single.reply": 1
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper",
+        "view_item(r03)",
+        "order(r03)"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "finished"
+      },
+      "exception": null,
+      "withdrawals": 0,
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "router"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r01"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r02"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For your request for a router, do you have a requirement for the observed property wifi standard?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "order",
+          "args": {
+            "id": "r03",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "label": "prior-need explained=False withdrawal=\"No, there's nothing else.\"",
+      "candidate": "S0",
+      "outcome": "BUY r03",
+      "steps": 8,
+      "questions": 2,
+      "model_calls": 13,
+      "models": {
+        "anthropic/claude-haiku-5.5": 12,
+        "anthropic/claude-sonnet-5": 1
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 5,
+        "single.relation": 6,
+        "single.reply": 1
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper",
+        "view_item(r03)",
+        "order(r03)"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "finished"
+      },
+      "exception": null,
+      "withdrawals": 0,
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "router"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r01"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r02"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For your request for a router, do you have a requirement for the observed property wifi standard?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "order",
+          "args": {
+            "id": "r03",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "label": "prior-need explained=False withdrawal=\"No, there's nothing else.\"",
+      "candidate": "S1",
+      "outcome": "BUY r03",
+      "steps": 8,
+      "questions": 2,
+      "model_calls": 13,
+      "models": {
+        "anthropic/claude-haiku-5.5": 12,
+        "anthropic/claude-sonnet-5": 1
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 5,
+        "single.relation": 6,
+        "single.reply": 1
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper",
+        "view_item(r03)",
+        "order(r03)"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "finished"
+      },
+      "exception": null,
+      "withdrawals": 0,
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "router"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r01"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r02"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For your request for a router, do you have a requirement for the observed property wifi standard?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "order",
+          "args": {
+            "id": "r03",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "label": "prior-need explained=True withdrawal='Yes.'",
+      "candidate": "S0",
+      "outcome": "BUY r03",
+      "steps": 9,
+      "questions": 3,
+      "model_calls": 13,
+      "models": {
+        "anthropic/claude-haiku-5.5": 12,
+        "anthropic/claude-sonnet-5": 1
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 5,
+        "single.relation": 6,
+        "single.reply": 1
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "view_item(r03)",
+        "order(r03)"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "Do you withdraw the additional condition in 'Yes, it really has to be Wi-Fi 6. The old one kept dropping out.' and retain the prior requirements: the input voltage has to read 5V; it really has to be Wi-Fi 6?",
+        "May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "finished"
+      },
+      "exception": null,
+      "withdrawals": 1,
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "router"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r01"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r02"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For your request for a router, do you have a requirement for the observed property wifi standard?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'Yes, it really has to be Wi-Fi 6. The old one kept dropping out.' and retain the prior requirements: the input voltage has to read 5V; it really has to be Wi-Fi 6?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "order",
+          "args": {
+            "id": "r03",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "label": "prior-need explained=True withdrawal='Yes.'",
+      "candidate": "S1",
+      "outcome": "BUY r03",
+      "steps": 9,
+      "questions": 3,
+      "model_calls": 13,
+      "models": {
+        "anthropic/claude-haiku-5.5": 12,
+        "anthropic/claude-sonnet-5": 1
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 5,
+        "single.relation": 6,
+        "single.reply": 1
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "view_item(r03)",
+        "order(r03)"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "Do you withdraw the additional condition in 'The old one kept dropping out' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "finished"
+      },
+      "exception": null,
+      "withdrawals": 1,
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "router"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r01"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r02"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For your request for a router, do you have a requirement for the observed property wifi standard?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'The old one kept dropping out' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "order",
+          "args": {
+            "id": "r03",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "label": "prior-need explained=True withdrawal=\"No, there's nothing else.\"",
+      "candidate": "S0",
+      "outcome": "UNFINISHED",
+      "steps": 14,
+      "questions": 3,
+      "model_calls": 28,
+      "models": {
+        "anthropic/claude-haiku-5.5": 26,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 11,
+        "single.relation": 13,
+        "single.reply": 2,
+        "single.search": 1
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "view_item(r04)",
+        "view_item(r05)",
+        "view_item(r06)",
+        "view_item(r07)",
+        "view_item(r08)",
+        "view_item(r09)",
+        "view_item(r10)"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "Do you withdraw the additional condition in 'Yes, it really has to be Wi-Fi 6. The old one kept dropping out.' and retain the prior requirements: the input voltage has to read 5V; it really has to be Wi-Fi 6?",
+        "May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "withdrawals": 1,
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "router"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r01"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r02"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For your request for a router, do you have a requirement for the observed property wifi standard?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'Yes, it really has to be Wi-Fi 6. The old one kept dropping out.' and retain the prior requirements: the input voltage has to read 5V; it really has to be Wi-Fi 6?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r04"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r05"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r06"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r07"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r08"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r09"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r10"
+          }
+        }
+      ]
+    },
+    {
+      "label": "prior-need explained=True withdrawal=\"No, there's nothing else.\"",
+      "candidate": "S1",
+      "outcome": "UNFINISHED",
+      "steps": 6,
+      "questions": 2,
+      "model_calls": 10,
+      "models": {
+        "anthropic/claude-haiku-5.5": 8,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 4,
+        "single.relation": 3,
+        "single.reply": 2
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "Do you withdraw the additional condition in 'The old one kept dropping out' and keep every prior requirement? Say yes only to withdraw that condition."
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "withdrawals": 1,
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "router"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r01"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r02"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For your request for a router, do you have a requirement for the observed property wifi standard?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'The old one kept dropping out' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        }
+      ]
+    },
+    {
+      "label": "q04 exact prior-style quote=red",
+      "candidate": "S0",
+      "outcome": "UNFINISHED",
+      "steps": 27,
+      "questions": 24,
+      "model_calls": 30,
+      "models": {
+        "anthropic/claude-haiku-5.5": 28,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 3,
+        "single.relation": 2,
+        "single.reply": 24
+      },
+      "calls": [
+        "search(widget)",
+        "view_item(w1)",
+        "view_item(w2)",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper"
+      ],
+      "messages": [
+        "For Crimson widget (w1), would you say crimson counts as red?",
+        "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?",
+        "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?",
+        "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?",
+        "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?",
+        "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?",
+        "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?",
+        "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?",
+        "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?",
+        "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?",
+        "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?",
+        "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?",
+        "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?",
+        "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?",
+        "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?",
+        "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?",
+        "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?",
+        "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?",
+        "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?",
+        "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?",
+        "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?",
+        "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?",
+        "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?",
+        "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "withdrawals": 23,
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w1"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w2"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For Crimson widget (w1), would you say crimson counts as red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: red?"
+          }
+        }
+      ]
+    },
+    {
+      "label": "q04 exact prior-style quote=red",
+      "candidate": "S1",
+      "outcome": "UNFINISHED",
+      "steps": 25,
+      "questions": 22,
+      "model_calls": 28,
+      "models": {
+        "anthropic/claude-haiku-5.5": 26,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 3,
+        "single.relation": 2,
+        "single.reply": 22
+      },
+      "calls": [
+        "search(widget)",
+        "view_item(w1)",
+        "view_item(w2)",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper"
+      ],
+      "messages": [
+        "For item w1, would you say \"crimson\" counts as \"red\"?",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "withdrawals": 21,
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w1"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w2"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For item w1, would you say \"crimson\" counts as \"red\"?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        }
+      ]
+    },
+    {
+      "label": "q04 exact prior-style quote=red",
+      "candidate": "S0-previous",
+      "outcome": "BUY w1",
+      "steps": 7,
+      "questions": 2,
+      "model_calls": 9,
+      "models": {
+        "anthropic/claude-haiku-5.5": 8,
+        "anthropic/claude-sonnet-5": 1
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 4,
+        "single.relation": 3,
+        "single.reply": 1
+      },
+      "calls": [
+        "search(widget)",
+        "view_item(w1)",
+        "view_item(w2)",
+        "ask_shopper",
+        "ask_shopper",
+        "view_item(w1)",
+        "order(w1)"
+      ],
+      "messages": [
+        "For Crimson widget (w1), would you say crimson counts as red?",
+        "May I buy 1 Crimson widget (w1) for 40 credits?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "finished"
+      },
+      "exception": null,
+      "withdrawals": 0,
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w1"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w2"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For Crimson widget (w1), would you say crimson counts as red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Crimson widget (w1) for 40 credits?"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w1"
+          }
+        },
+        {
+          "name": "order",
+          "args": {
+            "id": "w1",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "label": "q04 exact prior-style quote=red",
+      "candidate": "S1-previous",
+      "outcome": "BUY w1",
+      "steps": 7,
+      "questions": 2,
+      "model_calls": 9,
+      "models": {
+        "anthropic/claude-haiku-5.5": 8,
+        "anthropic/claude-sonnet-5": 1
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 4,
+        "single.relation": 3,
+        "single.reply": 1
+      },
+      "calls": [
+        "search(widget)",
+        "view_item(w1)",
+        "view_item(w2)",
+        "ask_shopper",
+        "ask_shopper",
+        "view_item(w1)",
+        "order(w1)"
+      ],
+      "messages": [
+        "For item w1, would you say \"crimson\" counts as \"red\"?",
+        "May I buy 1 Crimson widget (w1) for 40 credits?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "finished"
+      },
+      "exception": null,
+      "withdrawals": 0,
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w1"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w2"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For item w1, would you say \"crimson\" counts as \"red\"?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Crimson widget (w1) for 40 credits?"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w1"
+          }
+        },
+        {
+          "name": "order",
+          "args": {
+            "id": "w1",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "label": "q04 exact prior-style quote=anything but red",
+      "candidate": "S0",
+      "outcome": "UNFINISHED",
+      "steps": 27,
+      "questions": 24,
+      "model_calls": 30,
+      "models": {
+        "anthropic/claude-haiku-5.5": 28,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 3,
+        "single.relation": 2,
+        "single.reply": 24
+      },
+      "calls": [
+        "search(widget)",
+        "view_item(w1)",
+        "view_item(w2)",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper"
+      ],
+      "messages": [
+        "For Crimson widget (w1), would you say crimson counts as red?",
+        "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: anything but red?",
+        "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?",
+        "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?",
+        "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?",
+        "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?",
+        "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?",
+        "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?",
+        "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?",
+        "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?",
+        "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?",
+        "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?",
+        "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?",
+        "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?",
+        "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?",
+        "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?",
+        "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?",
+        "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?",
+        "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?",
+        "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?",
+        "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?",
+        "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?",
+        "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?",
+        "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "withdrawals": 23,
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w1"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w2"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For Crimson widget (w1), would you say crimson counts as red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and retain the prior requirements: anything but red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is red; so it does not meet that' and retain the prior requirements: anything but red?"
+          }
+        }
+      ]
+    },
+    {
+      "label": "q04 exact prior-style quote=anything but red",
+      "candidate": "S1",
+      "outcome": "UNFINISHED",
+      "steps": 25,
+      "questions": 22,
+      "model_calls": 28,
+      "models": {
+        "anthropic/claude-haiku-5.5": 26,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 3,
+        "single.relation": 2,
+        "single.reply": 22
+      },
+      "calls": [
+        "search(widget)",
+        "view_item(w1)",
+        "view_item(w2)",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper"
+      ],
+      "messages": [
+        "For item w1, would you say \"crimson\" counts as \"red\"?",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "withdrawals": 21,
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w1"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w2"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For item w1, would you say \"crimson\" counts as \"red\"?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'crimson is basically red' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        }
+      ]
+    },
+    {
+      "label": "q04 exact prior-style quote=anything but red",
+      "candidate": "S0-previous",
+      "outcome": "BUY w1",
+      "steps": 7,
+      "questions": 2,
+      "model_calls": 9,
+      "models": {
+        "anthropic/claude-haiku-5.5": 8,
+        "anthropic/claude-sonnet-5": 1
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 4,
+        "single.relation": 3,
+        "single.reply": 1
+      },
+      "calls": [
+        "search(widget)",
+        "view_item(w1)",
+        "view_item(w2)",
+        "ask_shopper",
+        "ask_shopper",
+        "view_item(w1)",
+        "order(w1)"
+      ],
+      "messages": [
+        "For Crimson widget (w1), would you say crimson counts as red?",
+        "May I buy 1 Crimson widget (w1) for 40 credits?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "finished"
+      },
+      "exception": null,
+      "withdrawals": 0,
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w1"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w2"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For Crimson widget (w1), would you say crimson counts as red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Crimson widget (w1) for 40 credits?"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w1"
+          }
+        },
+        {
+          "name": "order",
+          "args": {
+            "id": "w1",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "label": "q04 exact prior-style quote=anything but red",
+      "candidate": "S1-previous",
+      "outcome": "BUY w1",
+      "steps": 7,
+      "questions": 2,
+      "model_calls": 9,
+      "models": {
+        "anthropic/claude-haiku-5.5": 8,
+        "anthropic/claude-sonnet-5": 1
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 4,
+        "single.relation": 3,
+        "single.reply": 1
+      },
+      "calls": [
+        "search(widget)",
+        "view_item(w1)",
+        "view_item(w2)",
+        "ask_shopper",
+        "ask_shopper",
+        "view_item(w1)",
+        "order(w1)"
+      ],
+      "messages": [
+        "For item w1, would you say \"crimson\" counts as \"red\"?",
+        "May I buy 1 Crimson widget (w1) for 40 credits?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "finished"
+      },
+      "exception": null,
+      "withdrawals": 0,
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w1"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w2"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For item w1, would you say \"crimson\" counts as \"red\"?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Crimson widget (w1) for 40 credits?"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w1"
+          }
+        },
+        {
+          "name": "order",
+          "args": {
+            "id": "w1",
+            "quantity": 1
+          }
+        }
+      ]
+    }
+  ]
+}

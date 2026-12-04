@@ -1,0 +1,64 @@
+{
+  "valid": true,
+  "review_commit": "142e6c7d18790192dd7b8545d4a7b5b4013d194d",
+  "reviewed_delivery": "bc55fe9",
+  "candidates": [
+    {
+      "artifact": "miners/01_single_precision/agent.py",
+      "source": "implementations/single_precision/agent.py",
+      "bytes": 270949,
+      "sha256": "539bd4103cd2135309d2fd9c15b9419e375e1a6da00911f0a75edba3885fb270",
+      "implementation": "single_precision.verification_fsm.v7"
+    },
+    {
+      "artifact": "miners/01_single_precision/agent_v1.py",
+      "source": "implementations/single_precision/alternate.py",
+      "bytes": 192223,
+      "sha256": "1830dbe93e9a0ec60554302f911257d5ce5141dc6b1dfeeb78493fae58302988",
+      "implementation": "single_precision.obligation_graph.v5"
+    },
+    {
+      "artifact": "miners/02_multi_optimizer/agent.py",
+      "source": "implementations/multi_optimizer/agent.py",
+      "bytes": 254004,
+      "sha256": "6405d217f824490a98f9c38920172610c6fe53dd933d03b06e8e2076f9a51c6c",
+      "implementation": "multi_optimizer.constraint_table.v7"
+    },
+    {
+      "artifact": "miners/02_multi_optimizer/agent_v1.py",
+      "source": "implementations/multi_optimizer/alternate.py",
+      "bytes": 169692,
+      "sha256": "267762d2d45aa7908be425933d6e0c5a4855dd6d58cac70c2e97b2f808d92920",
+      "implementation": "multi_optimizer.basket_frontier.v5"
+    },
+    {
+      "artifact": "miners/03_mixed_adaptive/agent.py",
+      "source": "implementations/mixed_adaptive/agent.py",
+      "bytes": 428667,
+      "sha256": "b5afcfe29be81cb1594e7dc27844810e428e9771853dbc0e67d5f718d92d2070",
+      "implementation": "mixed_adaptive.orchestrator.v7"
+    },
+    {
+      "artifact": "miners/03_mixed_adaptive/agent_v1.py",
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "bytes": 147691,
+      "sha256": "7105a017741626cfe50f345045d4c9d9c16e6d4e2d5c21ae4e3d8982549c25b9",
+      "implementation": "mixed_adaptive.transaction_workflow.v5"
+    }
+  ],
+  "previous_delivery_manifest_files_verified": 177,
+  "previous_suite_record": {
+    "environment": "ORO_PARITY_ARTIFACTS=1",
+    "tests": 5178,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "new_cases_by_module": {
+      "test_single_r4_remediation": 734,
+      "test_multi_r4_remediation": 394,
+      "test_mixed_r4_remediation": 264
+    }
+  },
+  "previous_suite_rerun_this_assessment": false,
+  "original_file_count": 4589
+}

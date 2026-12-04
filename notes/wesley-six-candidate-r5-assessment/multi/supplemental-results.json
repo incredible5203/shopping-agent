@@ -1,0 +1,2676 @@
+{
+  "identities": {
+    "implementations/multi_optimizer/agent.py": "6405d217f824490a98f9c38920172610c6fe53dd933d03b06e8e2076f9a51c6c",
+    "implementations/multi_optimizer/alternate.py": "267762d2d45aa7908be425933d6e0c5a4855dd6d58cac70c2e97b2f808d92920",
+    "miners/02_multi_optimizer/agent.py": "6405d217f824490a98f9c38920172610c6fe53dd933d03b06e8e2076f9a51c6c",
+    "miners/02_multi_optimizer/agent_v1.py": "267762d2d45aa7908be425933d6e0c5a4855dd6d58cac70c2e97b2f808d92920"
+  },
+  "results": [
+    {
+      "shape": "source",
+      "engine": "M0",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "I'd rather have the steel one."
+        ],
+        [
+          "Your requirement \"I'd rather have the steel one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+          "It has to be steel."
+        ],
+        [
+          "Please confirm the proposed changes: add predicate:material for item 1 (widget), condition 'the steel one' from {'field': 'material', 'op': 'eq', 'value': 'steel', 'unit': '', 'hard': True} to {'item': '1', 'field': 'material', 'op': 'eq', 'value': 'steel', 'unit': '', 'hard': True}. All other requirements stay.",
+          "Yes."
+        ]
+      ],
+      "stops": [
+        "unresolved request revisions"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "I'd rather have the steel one.",
+      "quote": "the steel one",
+      "limit": null
+    },
+    {
+      "shape": "source",
+      "engine": "M0",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "I'd rather have the steel one."
+        ]
+      ],
+      "stops": [
+        "required procedure allowance reserved",
+        "unresolved request revisions"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "I'd rather have the steel one.",
+      "quote": "the steel one",
+      "limit": 3
+    },
+    {
+      "shape": "source",
+      "engine": "M0",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "I'd rather have the steel one."
+        ],
+        [
+          "Your requirement \"I'd rather have the steel one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+          "It has to be steel."
+        ],
+        [
+          "Please confirm the proposed changes: add predicate:material for item 1 (widget), condition 'I'd rather have the steel one' from {'field': 'material', 'op': 'eq', 'value': 'steel', 'unit': '', 'hard': True} to {'item': '1', 'field': 'material', 'op': 'eq', 'value': 'steel', 'unit': '', 'hard': True}. All other requirements stay.",
+          "Yes."
+        ]
+      ],
+      "stops": [
+        "unresolved request revisions"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "I'd rather have the steel one.",
+      "quote": "I'd rather have the steel one",
+      "limit": null
+    },
+    {
+      "shape": "source",
+      "engine": "M0",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "I'd rather have the steel one."
+        ]
+      ],
+      "stops": [
+        "required procedure allowance reserved",
+        "unresolved request revisions"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "I'd rather have the steel one.",
+      "quote": "I'd rather have the steel one",
+      "limit": 3
+    },
+    {
+      "shape": "source",
+      "engine": "M0",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "No, go for steel instead."
+        ],
+        [
+          "Your requirement \"No, go for steel instead\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+          "It has to be steel."
+        ],
+        [
+          "Please confirm the proposed changes: add predicate:material for item 1 (widget), condition 'go for steel instead' from {'field': 'material', 'op': 'eq', 'value': 'steel', 'unit': '', 'hard': True} to {'item': '1', 'field': 'material', 'op': 'eq', 'value': 'steel', 'unit': '', 'hard': True}. All other requirements stay.",
+          "Yes."
+        ]
+      ],
+      "stops": [
+        "unresolved request revisions"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "No, go for steel instead.",
+      "quote": "go for steel instead",
+      "limit": null
+    },
+    {
+      "shape": "source",
+      "engine": "M0",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "No, go for steel instead."
+        ]
+      ],
+      "stops": [
+        "required procedure allowance reserved",
+        "unresolved request revisions"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "No, go for steel instead.",
+      "quote": "go for steel instead",
+      "limit": 3
+    },
+    {
+      "shape": "source",
+      "engine": "M0",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "No, go for steel instead."
+        ],
+        [
+          "Your requirement \"No, go for steel instead\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+          "It has to be steel."
+        ],
+        [
+          "Please confirm the proposed changes: add predicate:material for item 1 (widget), condition 'No, go for steel instead' from {'field': 'material', 'op': 'eq', 'value': 'steel', 'unit': '', 'hard': True} to {'item': '1', 'field': 'material', 'op': 'eq', 'value': 'steel', 'unit': '', 'hard': True}. All other requirements stay.",
+          "Yes."
+        ]
+      ],
+      "stops": [
+        "unresolved request revisions"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "No, go for steel instead.",
+      "quote": "No, go for steel instead",
+      "limit": null
+    },
+    {
+      "shape": "source",
+      "engine": "M0",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "No, go for steel instead."
+        ]
+      ],
+      "stops": [
+        "required procedure allowance reserved",
+        "unresolved request revisions"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "No, go for steel instead.",
+      "quote": "No, go for steel instead",
+      "limit": 3
+    },
+    {
+      "shape": "source",
+      "engine": "M0",
+      "case": "refusal-quote-boundary",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Not this one; I'd like steel."
+        ],
+        [
+          "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+          "Yes."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "first": "Not this one; I'd like steel.",
+      "quote": "I'd like steel",
+      "limit": null
+    },
+    {
+      "shape": "source",
+      "engine": "M0",
+      "case": "refusal-quote-boundary",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Not this one; I'd like steel."
+        ],
+        [
+          "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+          "Yes."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "first": "Not this one; I'd like steel.",
+      "quote": "I'd like steel",
+      "limit": 3
+    },
+    {
+      "shape": "source",
+      "engine": "M0",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Not this one; I'd like steel."
+        ],
+        [
+          "Does \"Not this one\" express only your acceptance or rejection of my exact proposal, with no additional request? This clarification does not authorize an order.",
+          "It has to be steel."
+        ],
+        [
+          "Please confirm the proposed changes: add predicate:material for item 1 (widget), condition 'Not this one; I'd like steel' from {'field': 'material', 'op': 'eq', 'value': 'steel', 'unit': '', 'hard': True} to {'item': '1', 'field': 'material', 'op': 'eq', 'value': 'steel', 'unit': '', 'hard': True}. All other requirements stay.",
+          "Yes."
+        ]
+      ],
+      "stops": [
+        "unresolved request revisions"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "Not this one; I'd like steel.",
+      "quote": "Not this one; I'd like steel",
+      "limit": null
+    },
+    {
+      "shape": "source",
+      "engine": "M0",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Not this one; I'd like steel."
+        ]
+      ],
+      "stops": [
+        "required procedure allowance reserved",
+        "unresolved request revisions"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "Not this one; I'd like steel.",
+      "quote": "Not this one; I'd like steel",
+      "limit": 3
+    },
+    {
+      "shape": "source",
+      "engine": "M0",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "I'd rather have steel."
+        ],
+        [
+          "Your requirement \"I'd rather have steel\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+          "It has to be steel."
+        ],
+        [
+          "Please confirm the proposed changes: add predicate:material for item 1 (widget), condition 'I'd rather have steel' from {'field': 'material', 'op': 'eq', 'value': 'steel', 'unit': '', 'hard': True} to {'item': '1', 'field': 'material', 'op': 'eq', 'value': 'steel', 'unit': '', 'hard': True}. All other requirements stay.",
+          "Yes."
+        ]
+      ],
+      "stops": [
+        "unresolved request revisions"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "I'd rather have steel.",
+      "quote": "I'd rather have steel",
+      "limit": null
+    },
+    {
+      "shape": "source",
+      "engine": "M0",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "I'd rather have steel."
+        ]
+      ],
+      "stops": [
+        "required procedure allowance reserved",
+        "unresolved request revisions"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "I'd rather have steel.",
+      "quote": "I'd rather have steel",
+      "limit": 3
+    },
+    {
+      "shape": "source",
+      "engine": "M0",
+      "case": "refusal-quote-boundary",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "No. Steel, please."
+        ],
+        [
+          "Please confirm the proposed changes: add predicate:material from None to {'item': '1', 'field': 'material', 'op': 'eq', 'value': 'steel', 'unit': '', 'hard': True}. All other requirements stay.",
+          "Yes."
+        ],
+        [
+          "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+          "Yes."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "first": "No. Steel, please.",
+      "quote": "Steel, please",
+      "limit": null
+    },
+    {
+      "shape": "source",
+      "engine": "M0",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "No. Steel, please."
+        ]
+      ],
+      "stops": [
+        "required procedure allowance reserved",
+        "unresolved request revisions"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "No. Steel, please.",
+      "quote": "Steel, please",
+      "limit": 3
+    },
+    {
+      "shape": "source",
+      "engine": "M0",
+      "case": "fact-lexical-localization",
+      "purchases": [],
+      "messages": [
+        [
+          "For Widget A (a), is its material value Tritan copolyester the same as plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+          "Yes — Tritan copolyester counts as a plastic."
+        ],
+        [
+          "Your requirement \"Yes — Tritan copolyester counts as a plastic\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+          "Yes."
+        ]
+      ],
+      "stops": [
+        "unresolved request revisions"
+      ],
+      "error": null,
+      "hung": false,
+      "condition_shape": "NOT(eq)",
+      "phrase_variant": "original-0"
+    },
+    {
+      "shape": "source",
+      "engine": "M0",
+      "case": "fact-lexical-localization",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For Widget A (a), is its material value Tritan copolyester the same as plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+          "Yes — Tritan copolyester is a plastic."
+        ],
+        [
+          "For Widget B (b), is its material value steel the same as plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+          "No, steel is not plastic."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "condition_shape": "NOT(eq)",
+      "phrase_variant": "copula-0"
+    },
+    {
+      "shape": "source",
+      "engine": "M0",
+      "case": "fact-lexical-localization",
+      "purchases": [],
+      "messages": [
+        [
+          "For Widget A (a), is its material value Tritan copolyester the same as plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+          "Yeah, it's plastic."
+        ],
+        [
+          "For Widget B (b), is its material value steel the same as plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+          "Nope — it's steel, so no."
+        ],
+        [
+          "Your requirement \"Nope — it's steel, so no\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+          "Yes."
+        ]
+      ],
+      "stops": [
+        "unresolved request revisions"
+      ],
+      "error": null,
+      "hung": false,
+      "condition_shape": "NOT(eq)",
+      "phrase_variant": "original-1"
+    },
+    {
+      "shape": "source",
+      "engine": "M0",
+      "case": "fact-lexical-localization",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For Widget A (a), is its material value Tritan copolyester the same as plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+          "Yeah, it's plastic."
+        ],
+        [
+          "For Widget B (b), is its material value steel the same as plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+          "Nope — steel is not plastic."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "condition_shape": "NOT(eq)",
+      "phrase_variant": "explicit-1"
+    },
+    {
+      "shape": "source",
+      "engine": "M0",
+      "case": "fact-lexical-localization",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For Widget A (a), is its material value Tritan copolyester different from plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+          "No, Tritan copolyester is still a plastic."
+        ],
+        [
+          "For Widget B (b), is its material value steel different from plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+          "Yes, steel is quite different from plastic."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "condition_shape": "flat_ne",
+      "phrase_variant": "original-0"
+    },
+    {
+      "shape": "source",
+      "engine": "M0",
+      "case": "fact-lexical-localization",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For Widget A (a), is its material value Tritan copolyester different from plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+          "No, Tritan copolyester is still a plastic."
+        ],
+        [
+          "For Widget B (b), is its material value steel different from plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+          "Yes, steel is quite different from plastic."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "condition_shape": "flat_ne",
+      "phrase_variant": "copula-0"
+    },
+    {
+      "shape": "source",
+      "engine": "M0",
+      "case": "fact-lexical-localization",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For Widget A (a), is its material value Tritan copolyester different from plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+          "Nope, it's plastic."
+        ],
+        [
+          "For Widget B (b), is its material value steel different from plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+          "Yeah, it's steel."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "condition_shape": "flat_ne",
+      "phrase_variant": "original-1"
+    },
+    {
+      "shape": "source",
+      "engine": "M0",
+      "case": "fact-lexical-localization",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For Widget A (a), is its material value Tritan copolyester different from plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+          "Nope, it's plastic."
+        ],
+        [
+          "For Widget B (b), is its material value steel different from plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+          "Yeah, it's steel."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "condition_shape": "flat_ne",
+      "phrase_variant": "explicit-1"
+    },
+    {
+      "shape": "source",
+      "engine": "M1",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "I'd rather have the steel one."
+        ],
+        [
+          "I still cannot establish unrepresented shopper clause from \"I'd rather have the steel one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+          "It has to be steel."
+        ],
+        [
+          "Please confirm only these proposed changes: predicate:material from {\"field\":\"material\",\"hard\":true,\"item\":\"1\",\"key\":\"material\",\"op\":\"eq\",\"quote\":\"the steel one\",\"source\":\"6\",\"unit\":\"\",\"value\":\"steel\"} to {\"field\":\"material\",\"hard\":true,\"item\":\"1\",\"op\":\"eq\",\"unit\":\"\",\"value\":\"steel\"}. All other requirements remain.",
+          "Yes."
+        ]
+      ],
+      "stops": [
+        "unresolved shopper update"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "I'd rather have the steel one.",
+      "quote": "the steel one",
+      "limit": null
+    },
+    {
+      "shape": "source",
+      "engine": "M1",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "I'd rather have the steel one."
+        ]
+      ],
+      "stops": [
+        "unresolved shopper update"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "I'd rather have the steel one.",
+      "quote": "the steel one",
+      "limit": 3
+    },
+    {
+      "shape": "source",
+      "engine": "M1",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "I'd rather have the steel one."
+        ],
+        [
+          "I still cannot establish unrepresented shopper clause from \"I'd rather have the steel one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+          "It has to be steel."
+        ],
+        [
+          "Please confirm only these proposed changes: predicate:material from {\"field\":\"material\",\"hard\":true,\"item\":\"1\",\"key\":\"material\",\"op\":\"eq\",\"quote\":\"I'd rather have the steel one\",\"source\":\"6\",\"unit\":\"\",\"value\":\"steel\"} to {\"field\":\"material\",\"hard\":true,\"item\":\"1\",\"op\":\"eq\",\"unit\":\"\",\"value\":\"steel\"}. All other requirements remain.",
+          "Yes."
+        ]
+      ],
+      "stops": [
+        "unresolved shopper update"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "I'd rather have the steel one.",
+      "quote": "I'd rather have the steel one",
+      "limit": null
+    },
+    {
+      "shape": "source",
+      "engine": "M1",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "I'd rather have the steel one."
+        ]
+      ],
+      "stops": [
+        "unresolved shopper update"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "I'd rather have the steel one.",
+      "quote": "I'd rather have the steel one",
+      "limit": 3
+    },
+    {
+      "shape": "source",
+      "engine": "M1",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "No, go for steel instead."
+        ],
+        [
+          "I still cannot establish unrepresented shopper clause from \"No, go for steel instead\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+          "It has to be steel."
+        ],
+        [
+          "Please confirm only these proposed changes: predicate:material from {\"field\":\"material\",\"hard\":true,\"item\":\"1\",\"key\":\"material\",\"op\":\"eq\",\"quote\":\"go for steel instead\",\"source\":\"6\",\"unit\":\"\",\"value\":\"steel\"} to {\"field\":\"material\",\"hard\":true,\"item\":\"1\",\"op\":\"eq\",\"unit\":\"\",\"value\":\"steel\"}. All other requirements remain.",
+          "Yes."
+        ]
+      ],
+      "stops": [
+        "unresolved shopper update"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "No, go for steel instead.",
+      "quote": "go for steel instead",
+      "limit": null
+    },
+    {
+      "shape": "source",
+      "engine": "M1",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "No, go for steel instead."
+        ]
+      ],
+      "stops": [
+        "unresolved shopper update"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "No, go for steel instead.",
+      "quote": "go for steel instead",
+      "limit": 3
+    },
+    {
+      "shape": "source",
+      "engine": "M1",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "No, go for steel instead."
+        ],
+        [
+          "I still cannot establish unrepresented shopper clause from \"No, go for steel instead\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+          "It has to be steel."
+        ],
+        [
+          "Please confirm only these proposed changes: predicate:material from {\"field\":\"material\",\"hard\":true,\"item\":\"1\",\"key\":\"material\",\"op\":\"eq\",\"quote\":\"No, go for steel instead\",\"source\":\"6\",\"unit\":\"\",\"value\":\"steel\"} to {\"field\":\"material\",\"hard\":true,\"item\":\"1\",\"op\":\"eq\",\"unit\":\"\",\"value\":\"steel\"}. All other requirements remain.",
+          "Yes."
+        ]
+      ],
+      "stops": [
+        "unresolved shopper update"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "No, go for steel instead.",
+      "quote": "No, go for steel instead",
+      "limit": null
+    },
+    {
+      "shape": "source",
+      "engine": "M1",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "No, go for steel instead."
+        ]
+      ],
+      "stops": [
+        "unresolved shopper update"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "No, go for steel instead.",
+      "quote": "No, go for steel instead",
+      "limit": 3
+    },
+    {
+      "shape": "source",
+      "engine": "M1",
+      "case": "refusal-quote-boundary",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Not this one; I'd like steel."
+        ],
+        [
+          "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+          "Yes."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "first": "Not this one; I'd like steel.",
+      "quote": "I'd like steel",
+      "limit": null
+    },
+    {
+      "shape": "source",
+      "engine": "M1",
+      "case": "refusal-quote-boundary",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Not this one; I'd like steel."
+        ],
+        [
+          "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+          "Yes."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "first": "Not this one; I'd like steel.",
+      "quote": "I'd like steel",
+      "limit": 3
+    },
+    {
+      "shape": "source",
+      "engine": "M1",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Not this one; I'd like steel."
+        ],
+        [
+          "Does \"Not this one\" give only your decision about my exact selection, without adding a requirement? This is not permission to place an order.",
+          "It has to be steel."
+        ],
+        [
+          "Please confirm only these proposed changes: predicate:material from {\"field\":\"material\",\"hard\":true,\"item\":\"1\",\"key\":\"material\",\"op\":\"eq\",\"quote\":\"Not this one; I'd like steel\",\"source\":\"6\",\"unit\":\"\",\"value\":\"steel\"} to {\"field\":\"material\",\"hard\":true,\"item\":\"1\",\"op\":\"eq\",\"unit\":\"\",\"value\":\"steel\"}. All other requirements remain.",
+          "Yes."
+        ]
+      ],
+      "stops": [
+        "unresolved shopper update"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "Not this one; I'd like steel.",
+      "quote": "Not this one; I'd like steel",
+      "limit": null
+    },
+    {
+      "shape": "source",
+      "engine": "M1",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Not this one; I'd like steel."
+        ]
+      ],
+      "stops": [
+        "unresolved shopper update"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "Not this one; I'd like steel.",
+      "quote": "Not this one; I'd like steel",
+      "limit": 3
+    },
+    {
+      "shape": "source",
+      "engine": "M1",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "I'd rather have steel."
+        ],
+        [
+          "I still cannot establish unrepresented shopper clause from \"I'd rather have steel\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+          "It has to be steel."
+        ],
+        [
+          "Please confirm only these proposed changes: predicate:material from {\"field\":\"material\",\"hard\":true,\"item\":\"1\",\"key\":\"material\",\"op\":\"eq\",\"quote\":\"I'd rather have steel\",\"source\":\"6\",\"unit\":\"\",\"value\":\"steel\"} to {\"field\":\"material\",\"hard\":true,\"item\":\"1\",\"op\":\"eq\",\"unit\":\"\",\"value\":\"steel\"}. All other requirements remain.",
+          "Yes."
+        ]
+      ],
+      "stops": [
+        "unresolved shopper update"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "I'd rather have steel.",
+      "quote": "I'd rather have steel",
+      "limit": null
+    },
+    {
+      "shape": "source",
+      "engine": "M1",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "I'd rather have steel."
+        ]
+      ],
+      "stops": [
+        "unresolved shopper update"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "I'd rather have steel.",
+      "quote": "I'd rather have steel",
+      "limit": 3
+    },
+    {
+      "shape": "source",
+      "engine": "M1",
+      "case": "refusal-quote-boundary",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "No. Steel, please."
+        ],
+        [
+          "Please confirm only these proposed changes: predicate:material from null to {\"field\":\"material\",\"hard\":true,\"item\":\"1\",\"op\":\"eq\",\"unit\":\"\",\"value\":\"steel\"}. All other requirements remain.",
+          "Yes."
+        ],
+        [
+          "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+          "Yes."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "first": "No. Steel, please.",
+      "quote": "Steel, please",
+      "limit": null
+    },
+    {
+      "shape": "source",
+      "engine": "M1",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "No. Steel, please."
+        ]
+      ],
+      "stops": [
+        "unresolved shopper update"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "No. Steel, please.",
+      "quote": "Steel, please",
+      "limit": 3
+    },
+    {
+      "shape": "source",
+      "engine": "M1",
+      "case": "fact-lexical-localization",
+      "purchases": [],
+      "messages": [
+        [
+          "For Widget A (ID a), is the observed material value Tritan copolyester equal to plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+          "Yes — Tritan copolyester counts as a plastic."
+        ],
+        [
+          "I still cannot establish unrepresented shopper clause from \"Yes — Tritan copolyester counts as a plastic\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+          "Yes."
+        ]
+      ],
+      "stops": [
+        "unresolved shopper update"
+      ],
+      "error": null,
+      "hung": false,
+      "condition_shape": "NOT(eq)",
+      "phrase_variant": "original-0"
+    },
+    {
+      "shape": "source",
+      "engine": "M1",
+      "case": "fact-lexical-localization",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For Widget A (ID a), is the observed material value Tritan copolyester equal to plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+          "Yes — Tritan copolyester is a plastic."
+        ],
+        [
+          "For Widget B (ID b), is the observed material value steel equal to plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+          "No, steel is not plastic."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "condition_shape": "NOT(eq)",
+      "phrase_variant": "copula-0"
+    },
+    {
+      "shape": "source",
+      "engine": "M1",
+      "case": "fact-lexical-localization",
+      "purchases": [],
+      "messages": [
+        [
+          "For Widget A (ID a), is the observed material value Tritan copolyester equal to plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+          "Yeah, it's plastic."
+        ],
+        [
+          "For Widget B (ID b), is the observed material value steel equal to plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+          "Nope — it's steel, so no."
+        ],
+        [
+          "I still cannot establish unrepresented shopper clause from \"Nope — it's steel, so no\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+          "Yes."
+        ]
+      ],
+      "stops": [
+        "unresolved shopper update"
+      ],
+      "error": null,
+      "hung": false,
+      "condition_shape": "NOT(eq)",
+      "phrase_variant": "original-1"
+    },
+    {
+      "shape": "source",
+      "engine": "M1",
+      "case": "fact-lexical-localization",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For Widget A (ID a), is the observed material value Tritan copolyester equal to plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+          "Yeah, it's plastic."
+        ],
+        [
+          "For Widget B (ID b), is the observed material value steel equal to plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+          "Nope — steel is not plastic."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "condition_shape": "NOT(eq)",
+      "phrase_variant": "explicit-1"
+    },
+    {
+      "shape": "source",
+      "engine": "M1",
+      "case": "fact-lexical-localization",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For Widget A (ID a), is the observed material value Tritan copolyester different from plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+          "No, Tritan copolyester is still a plastic."
+        ],
+        [
+          "For Widget B (ID b), is the observed material value steel different from plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+          "Yes, steel is quite different from plastic."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "condition_shape": "flat_ne",
+      "phrase_variant": "original-0"
+    },
+    {
+      "shape": "source",
+      "engine": "M1",
+      "case": "fact-lexical-localization",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For Widget A (ID a), is the observed material value Tritan copolyester different from plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+          "No, Tritan copolyester is still a plastic."
+        ],
+        [
+          "For Widget B (ID b), is the observed material value steel different from plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+          "Yes, steel is quite different from plastic."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "condition_shape": "flat_ne",
+      "phrase_variant": "copula-0"
+    },
+    {
+      "shape": "source",
+      "engine": "M1",
+      "case": "fact-lexical-localization",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For Widget A (ID a), is the observed material value Tritan copolyester different from plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+          "Nope, it's plastic."
+        ],
+        [
+          "For Widget B (ID b), is the observed material value steel different from plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+          "Yeah, it's steel."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "condition_shape": "flat_ne",
+      "phrase_variant": "original-1"
+    },
+    {
+      "shape": "source",
+      "engine": "M1",
+      "case": "fact-lexical-localization",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For Widget A (ID a), is the observed material value Tritan copolyester different from plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+          "Nope, it's plastic."
+        ],
+        [
+          "For Widget B (ID b), is the observed material value steel different from plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+          "Yeah, it's steel."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "condition_shape": "flat_ne",
+      "phrase_variant": "explicit-1"
+    },
+    {
+      "shape": "artifact",
+      "engine": "M0",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "I'd rather have the steel one."
+        ],
+        [
+          "Your requirement \"I'd rather have the steel one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+          "It has to be steel."
+        ],
+        [
+          "Please confirm the proposed changes: add predicate:material for item 1 (widget), condition 'the steel one' from {'field': 'material', 'op': 'eq', 'value': 'steel', 'unit': '', 'hard': True} to {'item': '1', 'field': 'material', 'op': 'eq', 'value': 'steel', 'unit': '', 'hard': True}. All other requirements stay.",
+          "Yes."
+        ]
+      ],
+      "stops": [
+        "unresolved request revisions"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "I'd rather have the steel one.",
+      "quote": "the steel one",
+      "limit": null
+    },
+    {
+      "shape": "artifact",
+      "engine": "M0",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "I'd rather have the steel one."
+        ]
+      ],
+      "stops": [
+        "required procedure allowance reserved",
+        "unresolved request revisions"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "I'd rather have the steel one.",
+      "quote": "the steel one",
+      "limit": 3
+    },
+    {
+      "shape": "artifact",
+      "engine": "M0",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "I'd rather have the steel one."
+        ],
+        [
+          "Your requirement \"I'd rather have the steel one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+          "It has to be steel."
+        ],
+        [
+          "Please confirm the proposed changes: add predicate:material for item 1 (widget), condition 'I'd rather have the steel one' from {'field': 'material', 'op': 'eq', 'value': 'steel', 'unit': '', 'hard': True} to {'item': '1', 'field': 'material', 'op': 'eq', 'value': 'steel', 'unit': '', 'hard': True}. All other requirements stay.",
+          "Yes."
+        ]
+      ],
+      "stops": [
+        "unresolved request revisions"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "I'd rather have the steel one.",
+      "quote": "I'd rather have the steel one",
+      "limit": null
+    },
+    {
+      "shape": "artifact",
+      "engine": "M0",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "I'd rather have the steel one."
+        ]
+      ],
+      "stops": [
+        "required procedure allowance reserved",
+        "unresolved request revisions"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "I'd rather have the steel one.",
+      "quote": "I'd rather have the steel one",
+      "limit": 3
+    },
+    {
+      "shape": "artifact",
+      "engine": "M0",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "No, go for steel instead."
+        ],
+        [
+          "Your requirement \"No, go for steel instead\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+          "It has to be steel."
+        ],
+        [
+          "Please confirm the proposed changes: add predicate:material for item 1 (widget), condition 'go for steel instead' from {'field': 'material', 'op': 'eq', 'value': 'steel', 'unit': '', 'hard': True} to {'item': '1', 'field': 'material', 'op': 'eq', 'value': 'steel', 'unit': '', 'hard': True}. All other requirements stay.",
+          "Yes."
+        ]
+      ],
+      "stops": [
+        "unresolved request revisions"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "No, go for steel instead.",
+      "quote": "go for steel instead",
+      "limit": null
+    },
+    {
+      "shape": "artifact",
+      "engine": "M0",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "No, go for steel instead."
+        ]
+      ],
+      "stops": [
+        "required procedure allowance reserved",
+        "unresolved request revisions"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "No, go for steel instead.",
+      "quote": "go for steel instead",
+      "limit": 3
+    },
+    {
+      "shape": "artifact",
+      "engine": "M0",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "No, go for steel instead."
+        ],
+        [
+          "Your requirement \"No, go for steel instead\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+          "It has to be steel."
+        ],
+        [
+          "Please confirm the proposed changes: add predicate:material for item 1 (widget), condition 'No, go for steel instead' from {'field': 'material', 'op': 'eq', 'value': 'steel', 'unit': '', 'hard': True} to {'item': '1', 'field': 'material', 'op': 'eq', 'value': 'steel', 'unit': '', 'hard': True}. All other requirements stay.",
+          "Yes."
+        ]
+      ],
+      "stops": [
+        "unresolved request revisions"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "No, go for steel instead.",
+      "quote": "No, go for steel instead",
+      "limit": null
+    },
+    {
+      "shape": "artifact",
+      "engine": "M0",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "No, go for steel instead."
+        ]
+      ],
+      "stops": [
+        "required procedure allowance reserved",
+        "unresolved request revisions"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "No, go for steel instead.",
+      "quote": "No, go for steel instead",
+      "limit": 3
+    },
+    {
+      "shape": "artifact",
+      "engine": "M0",
+      "case": "refusal-quote-boundary",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Not this one; I'd like steel."
+        ],
+        [
+          "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+          "Yes."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "first": "Not this one; I'd like steel.",
+      "quote": "I'd like steel",
+      "limit": null
+    },
+    {
+      "shape": "artifact",
+      "engine": "M0",
+      "case": "refusal-quote-boundary",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Not this one; I'd like steel."
+        ],
+        [
+          "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+          "Yes."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "first": "Not this one; I'd like steel.",
+      "quote": "I'd like steel",
+      "limit": 3
+    },
+    {
+      "shape": "artifact",
+      "engine": "M0",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Not this one; I'd like steel."
+        ],
+        [
+          "Does \"Not this one\" express only your acceptance or rejection of my exact proposal, with no additional request? This clarification does not authorize an order.",
+          "It has to be steel."
+        ],
+        [
+          "Please confirm the proposed changes: add predicate:material for item 1 (widget), condition 'Not this one; I'd like steel' from {'field': 'material', 'op': 'eq', 'value': 'steel', 'unit': '', 'hard': True} to {'item': '1', 'field': 'material', 'op': 'eq', 'value': 'steel', 'unit': '', 'hard': True}. All other requirements stay.",
+          "Yes."
+        ]
+      ],
+      "stops": [
+        "unresolved request revisions"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "Not this one; I'd like steel.",
+      "quote": "Not this one; I'd like steel",
+      "limit": null
+    },
+    {
+      "shape": "artifact",
+      "engine": "M0",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Not this one; I'd like steel."
+        ]
+      ],
+      "stops": [
+        "required procedure allowance reserved",
+        "unresolved request revisions"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "Not this one; I'd like steel.",
+      "quote": "Not this one; I'd like steel",
+      "limit": 3
+    },
+    {
+      "shape": "artifact",
+      "engine": "M0",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "I'd rather have steel."
+        ],
+        [
+          "Your requirement \"I'd rather have steel\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+          "It has to be steel."
+        ],
+        [
+          "Please confirm the proposed changes: add predicate:material for item 1 (widget), condition 'I'd rather have steel' from {'field': 'material', 'op': 'eq', 'value': 'steel', 'unit': '', 'hard': True} to {'item': '1', 'field': 'material', 'op': 'eq', 'value': 'steel', 'unit': '', 'hard': True}. All other requirements stay.",
+          "Yes."
+        ]
+      ],
+      "stops": [
+        "unresolved request revisions"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "I'd rather have steel.",
+      "quote": "I'd rather have steel",
+      "limit": null
+    },
+    {
+      "shape": "artifact",
+      "engine": "M0",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "I'd rather have steel."
+        ]
+      ],
+      "stops": [
+        "required procedure allowance reserved",
+        "unresolved request revisions"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "I'd rather have steel.",
+      "quote": "I'd rather have steel",
+      "limit": 3
+    },
+    {
+      "shape": "artifact",
+      "engine": "M0",
+      "case": "refusal-quote-boundary",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "No. Steel, please."
+        ],
+        [
+          "Please confirm the proposed changes: add predicate:material from None to {'item': '1', 'field': 'material', 'op': 'eq', 'value': 'steel', 'unit': '', 'hard': True}. All other requirements stay.",
+          "Yes."
+        ],
+        [
+          "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+          "Yes."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "first": "No. Steel, please.",
+      "quote": "Steel, please",
+      "limit": null
+    },
+    {
+      "shape": "artifact",
+      "engine": "M0",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "No. Steel, please."
+        ]
+      ],
+      "stops": [
+        "required procedure allowance reserved",
+        "unresolved request revisions"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "No. Steel, please.",
+      "quote": "Steel, please",
+      "limit": 3
+    },
+    {
+      "shape": "artifact",
+      "engine": "M0",
+      "case": "fact-lexical-localization",
+      "purchases": [],
+      "messages": [
+        [
+          "For Widget A (a), is its material value Tritan copolyester the same as plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+          "Yes — Tritan copolyester counts as a plastic."
+        ],
+        [
+          "Your requirement \"Yes — Tritan copolyester counts as a plastic\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+          "Yes."
+        ]
+      ],
+      "stops": [
+        "unresolved request revisions"
+      ],
+      "error": null,
+      "hung": false,
+      "condition_shape": "NOT(eq)",
+      "phrase_variant": "original-0"
+    },
+    {
+      "shape": "artifact",
+      "engine": "M0",
+      "case": "fact-lexical-localization",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For Widget A (a), is its material value Tritan copolyester the same as plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+          "Yes — Tritan copolyester is a plastic."
+        ],
+        [
+          "For Widget B (b), is its material value steel the same as plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+          "No, steel is not plastic."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "condition_shape": "NOT(eq)",
+      "phrase_variant": "copula-0"
+    },
+    {
+      "shape": "artifact",
+      "engine": "M0",
+      "case": "fact-lexical-localization",
+      "purchases": [],
+      "messages": [
+        [
+          "For Widget A (a), is its material value Tritan copolyester the same as plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+          "Yeah, it's plastic."
+        ],
+        [
+          "For Widget B (b), is its material value steel the same as plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+          "Nope — it's steel, so no."
+        ],
+        [
+          "Your requirement \"Nope — it's steel, so no\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+          "Yes."
+        ]
+      ],
+      "stops": [
+        "unresolved request revisions"
+      ],
+      "error": null,
+      "hung": false,
+      "condition_shape": "NOT(eq)",
+      "phrase_variant": "original-1"
+    },
+    {
+      "shape": "artifact",
+      "engine": "M0",
+      "case": "fact-lexical-localization",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For Widget A (a), is its material value Tritan copolyester the same as plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+          "Yeah, it's plastic."
+        ],
+        [
+          "For Widget B (b), is its material value steel the same as plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+          "Nope — steel is not plastic."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "condition_shape": "NOT(eq)",
+      "phrase_variant": "explicit-1"
+    },
+    {
+      "shape": "artifact",
+      "engine": "M0",
+      "case": "fact-lexical-localization",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For Widget A (a), is its material value Tritan copolyester different from plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+          "No, Tritan copolyester is still a plastic."
+        ],
+        [
+          "For Widget B (b), is its material value steel different from plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+          "Yes, steel is quite different from plastic."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "condition_shape": "flat_ne",
+      "phrase_variant": "original-0"
+    },
+    {
+      "shape": "artifact",
+      "engine": "M0",
+      "case": "fact-lexical-localization",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For Widget A (a), is its material value Tritan copolyester different from plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+          "No, Tritan copolyester is still a plastic."
+        ],
+        [
+          "For Widget B (b), is its material value steel different from plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+          "Yes, steel is quite different from plastic."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "condition_shape": "flat_ne",
+      "phrase_variant": "copula-0"
+    },
+    {
+      "shape": "artifact",
+      "engine": "M0",
+      "case": "fact-lexical-localization",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For Widget A (a), is its material value Tritan copolyester different from plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+          "Nope, it's plastic."
+        ],
+        [
+          "For Widget B (b), is its material value steel different from plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+          "Yeah, it's steel."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "condition_shape": "flat_ne",
+      "phrase_variant": "original-1"
+    },
+    {
+      "shape": "artifact",
+      "engine": "M0",
+      "case": "fact-lexical-localization",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For Widget A (a), is its material value Tritan copolyester different from plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+          "Nope, it's plastic."
+        ],
+        [
+          "For Widget B (b), is its material value steel different from plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+          "Yeah, it's steel."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "condition_shape": "flat_ne",
+      "phrase_variant": "explicit-1"
+    },
+    {
+      "shape": "artifact",
+      "engine": "M1",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "I'd rather have the steel one."
+        ],
+        [
+          "I still cannot establish unrepresented shopper clause from \"I'd rather have the steel one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+          "It has to be steel."
+        ],
+        [
+          "Please confirm only these proposed changes: predicate:material from {\"field\":\"material\",\"hard\":true,\"item\":\"1\",\"key\":\"material\",\"op\":\"eq\",\"quote\":\"the steel one\",\"source\":\"6\",\"unit\":\"\",\"value\":\"steel\"} to {\"field\":\"material\",\"hard\":true,\"item\":\"1\",\"op\":\"eq\",\"unit\":\"\",\"value\":\"steel\"}. All other requirements remain.",
+          "Yes."
+        ]
+      ],
+      "stops": [
+        "unresolved shopper update"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "I'd rather have the steel one.",
+      "quote": "the steel one",
+      "limit": null
+    },
+    {
+      "shape": "artifact",
+      "engine": "M1",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "I'd rather have the steel one."
+        ]
+      ],
+      "stops": [
+        "unresolved shopper update"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "I'd rather have the steel one.",
+      "quote": "the steel one",
+      "limit": 3
+    },
+    {
+      "shape": "artifact",
+      "engine": "M1",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "I'd rather have the steel one."
+        ],
+        [
+          "I still cannot establish unrepresented shopper clause from \"I'd rather have the steel one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+          "It has to be steel."
+        ],
+        [
+          "Please confirm only these proposed changes: predicate:material from {\"field\":\"material\",\"hard\":true,\"item\":\"1\",\"key\":\"material\",\"op\":\"eq\",\"quote\":\"I'd rather have the steel one\",\"source\":\"6\",\"unit\":\"\",\"value\":\"steel\"} to {\"field\":\"material\",\"hard\":true,\"item\":\"1\",\"op\":\"eq\",\"unit\":\"\",\"value\":\"steel\"}. All other requirements remain.",
+          "Yes."
+        ]
+      ],
+      "stops": [
+        "unresolved shopper update"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "I'd rather have the steel one.",
+      "quote": "I'd rather have the steel one",
+      "limit": null
+    },
+    {
+      "shape": "artifact",
+      "engine": "M1",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "I'd rather have the steel one."
+        ]
+      ],
+      "stops": [
+        "unresolved shopper update"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "I'd rather have the steel one.",
+      "quote": "I'd rather have the steel one",
+      "limit": 3
+    },
+    {
+      "shape": "artifact",
+      "engine": "M1",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "No, go for steel instead."
+        ],
+        [
+          "I still cannot establish unrepresented shopper clause from \"No, go for steel instead\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+          "It has to be steel."
+        ],
+        [
+          "Please confirm only these proposed changes: predicate:material from {\"field\":\"material\",\"hard\":true,\"item\":\"1\",\"key\":\"material\",\"op\":\"eq\",\"quote\":\"go for steel instead\",\"source\":\"6\",\"unit\":\"\",\"value\":\"steel\"} to {\"field\":\"material\",\"hard\":true,\"item\":\"1\",\"op\":\"eq\",\"unit\":\"\",\"value\":\"steel\"}. All other requirements remain.",
+          "Yes."
+        ]
+      ],
+      "stops": [
+        "unresolved shopper update"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "No, go for steel instead.",
+      "quote": "go for steel instead",
+      "limit": null
+    },
+    {
+      "shape": "artifact",
+      "engine": "M1",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "No, go for steel instead."
+        ]
+      ],
+      "stops": [
+        "unresolved shopper update"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "No, go for steel instead.",
+      "quote": "go for steel instead",
+      "limit": 3
+    },
+    {
+      "shape": "artifact",
+      "engine": "M1",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "No, go for steel instead."
+        ],
+        [
+          "I still cannot establish unrepresented shopper clause from \"No, go for steel instead\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+          "It has to be steel."
+        ],
+        [
+          "Please confirm only these proposed changes: predicate:material from {\"field\":\"material\",\"hard\":true,\"item\":\"1\",\"key\":\"material\",\"op\":\"eq\",\"quote\":\"No, go for steel instead\",\"source\":\"6\",\"unit\":\"\",\"value\":\"steel\"} to {\"field\":\"material\",\"hard\":true,\"item\":\"1\",\"op\":\"eq\",\"unit\":\"\",\"value\":\"steel\"}. All other requirements remain.",
+          "Yes."
+        ]
+      ],
+      "stops": [
+        "unresolved shopper update"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "No, go for steel instead.",
+      "quote": "No, go for steel instead",
+      "limit": null
+    },
+    {
+      "shape": "artifact",
+      "engine": "M1",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "No, go for steel instead."
+        ]
+      ],
+      "stops": [
+        "unresolved shopper update"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "No, go for steel instead.",
+      "quote": "No, go for steel instead",
+      "limit": 3
+    },
+    {
+      "shape": "artifact",
+      "engine": "M1",
+      "case": "refusal-quote-boundary",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Not this one; I'd like steel."
+        ],
+        [
+          "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+          "Yes."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "first": "Not this one; I'd like steel.",
+      "quote": "I'd like steel",
+      "limit": null
+    },
+    {
+      "shape": "artifact",
+      "engine": "M1",
+      "case": "refusal-quote-boundary",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Not this one; I'd like steel."
+        ],
+        [
+          "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+          "Yes."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "first": "Not this one; I'd like steel.",
+      "quote": "I'd like steel",
+      "limit": 3
+    },
+    {
+      "shape": "artifact",
+      "engine": "M1",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Not this one; I'd like steel."
+        ],
+        [
+          "Does \"Not this one\" give only your decision about my exact selection, without adding a requirement? This is not permission to place an order.",
+          "It has to be steel."
+        ],
+        [
+          "Please confirm only these proposed changes: predicate:material from {\"field\":\"material\",\"hard\":true,\"item\":\"1\",\"key\":\"material\",\"op\":\"eq\",\"quote\":\"Not this one; I'd like steel\",\"source\":\"6\",\"unit\":\"\",\"value\":\"steel\"} to {\"field\":\"material\",\"hard\":true,\"item\":\"1\",\"op\":\"eq\",\"unit\":\"\",\"value\":\"steel\"}. All other requirements remain.",
+          "Yes."
+        ]
+      ],
+      "stops": [
+        "unresolved shopper update"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "Not this one; I'd like steel.",
+      "quote": "Not this one; I'd like steel",
+      "limit": null
+    },
+    {
+      "shape": "artifact",
+      "engine": "M1",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Not this one; I'd like steel."
+        ]
+      ],
+      "stops": [
+        "unresolved shopper update"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "Not this one; I'd like steel.",
+      "quote": "Not this one; I'd like steel",
+      "limit": 3
+    },
+    {
+      "shape": "artifact",
+      "engine": "M1",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "I'd rather have steel."
+        ],
+        [
+          "I still cannot establish unrepresented shopper clause from \"I'd rather have steel\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+          "It has to be steel."
+        ],
+        [
+          "Please confirm only these proposed changes: predicate:material from {\"field\":\"material\",\"hard\":true,\"item\":\"1\",\"key\":\"material\",\"op\":\"eq\",\"quote\":\"I'd rather have steel\",\"source\":\"6\",\"unit\":\"\",\"value\":\"steel\"} to {\"field\":\"material\",\"hard\":true,\"item\":\"1\",\"op\":\"eq\",\"unit\":\"\",\"value\":\"steel\"}. All other requirements remain.",
+          "Yes."
+        ]
+      ],
+      "stops": [
+        "unresolved shopper update"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "I'd rather have steel.",
+      "quote": "I'd rather have steel",
+      "limit": null
+    },
+    {
+      "shape": "artifact",
+      "engine": "M1",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "I'd rather have steel."
+        ]
+      ],
+      "stops": [
+        "unresolved shopper update"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "I'd rather have steel.",
+      "quote": "I'd rather have steel",
+      "limit": 3
+    },
+    {
+      "shape": "artifact",
+      "engine": "M1",
+      "case": "refusal-quote-boundary",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "No. Steel, please."
+        ],
+        [
+          "Please confirm only these proposed changes: predicate:material from null to {\"field\":\"material\",\"hard\":true,\"item\":\"1\",\"op\":\"eq\",\"unit\":\"\",\"value\":\"steel\"}. All other requirements remain.",
+          "Yes."
+        ],
+        [
+          "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+          "Yes."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "first": "No. Steel, please.",
+      "quote": "Steel, please",
+      "limit": null
+    },
+    {
+      "shape": "artifact",
+      "engine": "M1",
+      "case": "refusal-quote-boundary",
+      "purchases": [],
+      "messages": [
+        [
+          "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+          "No preference."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "No. Steel, please."
+        ]
+      ],
+      "stops": [
+        "unresolved shopper update"
+      ],
+      "error": null,
+      "hung": false,
+      "first": "No. Steel, please.",
+      "quote": "Steel, please",
+      "limit": 3
+    },
+    {
+      "shape": "artifact",
+      "engine": "M1",
+      "case": "fact-lexical-localization",
+      "purchases": [],
+      "messages": [
+        [
+          "For Widget A (ID a), is the observed material value Tritan copolyester equal to plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+          "Yes — Tritan copolyester counts as a plastic."
+        ],
+        [
+          "I still cannot establish unrepresented shopper clause from \"Yes — Tritan copolyester counts as a plastic\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+          "Yes."
+        ]
+      ],
+      "stops": [
+        "unresolved shopper update"
+      ],
+      "error": null,
+      "hung": false,
+      "condition_shape": "NOT(eq)",
+      "phrase_variant": "original-0"
+    },
+    {
+      "shape": "artifact",
+      "engine": "M1",
+      "case": "fact-lexical-localization",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For Widget A (ID a), is the observed material value Tritan copolyester equal to plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+          "Yes — Tritan copolyester is a plastic."
+        ],
+        [
+          "For Widget B (ID b), is the observed material value steel equal to plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+          "No, steel is not plastic."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "condition_shape": "NOT(eq)",
+      "phrase_variant": "copula-0"
+    },
+    {
+      "shape": "artifact",
+      "engine": "M1",
+      "case": "fact-lexical-localization",
+      "purchases": [],
+      "messages": [
+        [
+          "For Widget A (ID a), is the observed material value Tritan copolyester equal to plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+          "Yeah, it's plastic."
+        ],
+        [
+          "For Widget B (ID b), is the observed material value steel equal to plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+          "Nope — it's steel, so no."
+        ],
+        [
+          "I still cannot establish unrepresented shopper clause from \"Nope — it's steel, so no\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+          "Yes."
+        ]
+      ],
+      "stops": [
+        "unresolved shopper update"
+      ],
+      "error": null,
+      "hung": false,
+      "condition_shape": "NOT(eq)",
+      "phrase_variant": "original-1"
+    },
+    {
+      "shape": "artifact",
+      "engine": "M1",
+      "case": "fact-lexical-localization",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For Widget A (ID a), is the observed material value Tritan copolyester equal to plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+          "Yeah, it's plastic."
+        ],
+        [
+          "For Widget B (ID b), is the observed material value steel equal to plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+          "Nope — steel is not plastic."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "condition_shape": "NOT(eq)",
+      "phrase_variant": "explicit-1"
+    },
+    {
+      "shape": "artifact",
+      "engine": "M1",
+      "case": "fact-lexical-localization",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For Widget A (ID a), is the observed material value Tritan copolyester different from plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+          "No, Tritan copolyester is still a plastic."
+        ],
+        [
+          "For Widget B (ID b), is the observed material value steel different from plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+          "Yes, steel is quite different from plastic."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "condition_shape": "flat_ne",
+      "phrase_variant": "original-0"
+    },
+    {
+      "shape": "artifact",
+      "engine": "M1",
+      "case": "fact-lexical-localization",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For Widget A (ID a), is the observed material value Tritan copolyester different from plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+          "No, Tritan copolyester is still a plastic."
+        ],
+        [
+          "For Widget B (ID b), is the observed material value steel different from plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+          "Yes, steel is quite different from plastic."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "condition_shape": "flat_ne",
+      "phrase_variant": "copula-0"
+    },
+    {
+      "shape": "artifact",
+      "engine": "M1",
+      "case": "fact-lexical-localization",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For Widget A (ID a), is the observed material value Tritan copolyester different from plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+          "Nope, it's plastic."
+        ],
+        [
+          "For Widget B (ID b), is the observed material value steel different from plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+          "Yeah, it's steel."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "condition_shape": "flat_ne",
+      "phrase_variant": "original-1"
+    },
+    {
+      "shape": "artifact",
+      "engine": "M1",
+      "case": "fact-lexical-localization",
+      "purchases": [
+        {
+          "product_id": "b",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For Widget A (ID a), is the observed material value Tritan copolyester different from plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+          "Nope, it's plastic."
+        ],
+        [
+          "For Widget B (ID b), is the observed material value steel different from plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+          "Yeah, it's steel."
+        ]
+      ],
+      "stops": [],
+      "error": null,
+      "hung": false,
+      "condition_shape": "flat_ne",
+      "phrase_variant": "explicit-1"
+    }
+  ]
+}

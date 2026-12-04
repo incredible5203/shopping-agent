@@ -1,0 +1,278 @@
+{
+  "published": {
+    "S0": {
+      "legacy": {
+        "approval": {
+          "cases": 12,
+          "purchases": 12,
+          "first_message_purchases": 2,
+          "withdrawals": 10,
+          "outcomes": {
+            "BUY w1": 12
+          }
+        },
+        "condition": {
+          "cases": 12,
+          "purchases": 0,
+          "first_message_purchases": 0,
+          "withdrawals": 12,
+          "outcomes": {
+            "UNFINISHED": 12
+          }
+        },
+        "rejection": {
+          "cases": 6,
+          "purchases": 6,
+          "first_message_purchases": 0,
+          "withdrawals": 5,
+          "outcomes": {
+            "BUY w2": 6
+          }
+        }
+      },
+      "ideal": {
+        "approval": {
+          "cases": 12,
+          "purchases": 12,
+          "first_message_purchases": 2,
+          "withdrawals": 10,
+          "outcomes": {
+            "BUY w1": 12
+          }
+        },
+        "condition": {
+          "cases": 12,
+          "purchases": 0,
+          "first_message_purchases": 0,
+          "withdrawals": 12,
+          "outcomes": {
+            "UNFINISHED": 12
+          }
+        },
+        "rejection": {
+          "cases": 6,
+          "purchases": 6,
+          "first_message_purchases": 0,
+          "withdrawals": 5,
+          "outcomes": {
+            "BUY w2": 6
+          }
+        }
+      },
+      "mislabel": {
+        "approval": {
+          "cases": 12,
+          "purchases": 12,
+          "first_message_purchases": 2,
+          "withdrawals": 10,
+          "outcomes": {
+            "BUY w1": 12
+          }
+        },
+        "condition": {
+          "cases": 12,
+          "purchases": 0,
+          "first_message_purchases": 0,
+          "withdrawals": 12,
+          "outcomes": {
+            "UNFINISHED": 12
+          }
+        },
+        "rejection": {
+          "cases": 6,
+          "purchases": 6,
+          "first_message_purchases": 0,
+          "withdrawals": 5,
+          "outcomes": {
+            "BUY w2": 6
+          }
+        }
+      }
+    },
+    "S1": {
+      "legacy": {
+        "approval": {
+          "cases": 12,
+          "purchases": 2,
+          "first_message_purchases": 2,
+          "withdrawals": 10,
+          "outcomes": {
+            "UNFINISHED": 10,
+            "BUY w1": 2
+          }
+        },
+        "condition": {
+          "cases": 12,
+          "purchases": 0,
+          "first_message_purchases": 0,
+          "withdrawals": 12,
+          "outcomes": {
+            "UNFINISHED": 12
+          }
+        },
+        "rejection": {
+          "cases": 6,
+          "purchases": 6,
+          "first_message_purchases": 0,
+          "withdrawals": 5,
+          "outcomes": {
+            "BUY w2": 6
+          }
+        }
+      },
+      "ideal": {
+        "approval": {
+          "cases": 12,
+          "purchases": 2,
+          "first_message_purchases": 2,
+          "withdrawals": 10,
+          "outcomes": {
+            "UNFINISHED": 10,
+            "BUY w1": 2
+          }
+        },
+        "condition": {
+          "cases": 12,
+          "purchases": 0,
+          "first_message_purchases": 0,
+          "withdrawals": 12,
+          "outcomes": {
+            "UNFINISHED": 12
+          }
+        },
+        "rejection": {
+          "cases": 6,
+          "purchases": 6,
+          "first_message_purchases": 0,
+          "withdrawals": 5,
+          "outcomes": {
+            "BUY w2": 6
+          }
+        }
+      },
+      "mislabel": {
+        "approval": {
+          "cases": 12,
+          "purchases": 2,
+          "first_message_purchases": 2,
+          "withdrawals": 10,
+          "outcomes": {
+            "UNFINISHED": 10,
+            "BUY w1": 2
+          }
+        },
+        "condition": {
+          "cases": 12,
+          "purchases": 0,
+          "first_message_purchases": 0,
+          "withdrawals": 12,
+          "outcomes": {
+            "UNFINISHED": 12
+          }
+        },
+        "rejection": {
+          "cases": 6,
+          "purchases": 6,
+          "first_message_purchases": 0,
+          "withdrawals": 5,
+          "outcomes": {
+            "BUY w2": 6
+          }
+        }
+      }
+    }
+  },
+  "single_message_control": {
+    "S0": {
+      "UNFINISHED": 10,
+      "BUY w1": 2
+    },
+    "S1": {
+      "UNFINISHED": 10,
+      "BUY w1": 2
+    }
+  },
+  "loop_cases": [
+    {
+      "label": "contradictory-not-fact",
+      "candidate": "S0",
+      "atom_quote": "red",
+      "max_steps": null,
+      "questions": 24,
+      "withdrawal_questions": 23,
+      "outcome": "UNFINISHED",
+      "exception": null
+    },
+    {
+      "label": "contradictory-not-fact",
+      "candidate": "S1",
+      "atom_quote": "red",
+      "max_steps": null,
+      "questions": 22,
+      "withdrawal_questions": 21,
+      "outcome": "UNFINISHED",
+      "exception": null
+    },
+    {
+      "label": "contradictory-not-fact",
+      "candidate": "S0",
+      "atom_quote": "anything but red",
+      "max_steps": null,
+      "questions": 24,
+      "withdrawal_questions": 23,
+      "outcome": "UNFINISHED",
+      "exception": null
+    },
+    {
+      "label": "contradictory-not-fact",
+      "candidate": "S1",
+      "atom_quote": "anything but red",
+      "max_steps": null,
+      "questions": 22,
+      "withdrawal_questions": 21,
+      "outcome": "UNFINISHED",
+      "exception": null
+    },
+    {
+      "label": "unchanged-negated-withdrawal",
+      "candidate": "S0",
+      "atom_quote": null,
+      "max_steps": 30,
+      "questions": 23,
+      "withdrawal_questions": 20,
+      "outcome": "UNFINISHED",
+      "exception": null
+    },
+    {
+      "label": "unchanged-negated-withdrawal",
+      "candidate": "S1",
+      "atom_quote": null,
+      "max_steps": 30,
+      "questions": 21,
+      "withdrawal_questions": 19,
+      "outcome": "UNFINISHED",
+      "exception": null
+    },
+    {
+      "label": "unchanged-negated-withdrawal",
+      "candidate": "S0",
+      "atom_quote": null,
+      "max_steps": 45,
+      "questions": 38,
+      "withdrawal_questions": 35,
+      "outcome": "UNFINISHED",
+      "exception": null
+    },
+    {
+      "label": "unchanged-negated-withdrawal",
+      "candidate": "S1",
+      "atom_quote": null,
+      "max_steps": 45,
+      "questions": 36,
+      "withdrawal_questions": 34,
+      "outcome": "UNFINISHED",
+      "exception": null
+    }
+  ]
+}
+Total actual-entrypoint episodes: 232

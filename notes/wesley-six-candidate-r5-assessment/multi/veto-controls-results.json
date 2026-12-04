@@ -1,0 +1,436 @@
+[
+  {
+    "shape": "source",
+    "engine": "M0",
+    "case": "whole-answer-mislabel-0",
+    "expected": "none",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes. Blue."
+      ],
+      [
+        "Your requirement \"Blue\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "unresolved request revisions"
+    ],
+    "error": null,
+    "hung": false,
+    "steps": 6,
+    "model_calls": 4,
+    "first_reply": "Yes. Blue.",
+    "protocol": "current",
+    "scope_mutation": null
+  },
+  {
+    "shape": "source",
+    "engine": "M0",
+    "case": "whole-answer-mislabel-1",
+    "expected": "none",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Do it. A matching cable in the carton, please."
+      ],
+      [
+        "Your requirement \"Do it\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "required procedure allowance reserved",
+      "unresolved request revisions"
+    ],
+    "error": null,
+    "hung": false,
+    "steps": 6,
+    "model_calls": 4,
+    "first_reply": "Do it. A matching cable in the carton, please.",
+    "protocol": "current",
+    "scope_mutation": null
+  },
+  {
+    "shape": "source",
+    "engine": "M0",
+    "case": "whole-answer-mislabel-2",
+    "expected": "none",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Sure, a battery in the box."
+      ],
+      [
+        "Your requirement \"Sure, a battery in the box\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "unresolved request revisions"
+    ],
+    "error": null,
+    "hung": false,
+    "steps": 6,
+    "model_calls": 4,
+    "first_reply": "Sure, a battery in the box.",
+    "protocol": "current",
+    "scope_mutation": null
+  },
+  {
+    "shape": "source",
+    "engine": "M0",
+    "case": "whole-answer-mislabel-3",
+    "expected": "none",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, weatherproof."
+      ],
+      [
+        "Your requirement \"Yes, weatherproof\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "unresolved request revisions"
+    ],
+    "error": null,
+    "hung": false,
+    "steps": 6,
+    "model_calls": 4,
+    "first_reply": "Yes, weatherproof.",
+    "protocol": "current",
+    "scope_mutation": null
+  },
+  {
+    "shape": "source",
+    "engine": "M1",
+    "case": "whole-answer-mislabel-0",
+    "expected": "none",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes. Blue."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Blue\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "error": null,
+    "hung": false,
+    "steps": 6,
+    "model_calls": 4,
+    "first_reply": "Yes. Blue.",
+    "protocol": "current",
+    "scope_mutation": null
+  },
+  {
+    "shape": "source",
+    "engine": "M1",
+    "case": "whole-answer-mislabel-1",
+    "expected": "none",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Do it. A matching cable in the carton, please."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Do it\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "error": null,
+    "hung": false,
+    "steps": 6,
+    "model_calls": 4,
+    "first_reply": "Do it. A matching cable in the carton, please.",
+    "protocol": "current",
+    "scope_mutation": null
+  },
+  {
+    "shape": "source",
+    "engine": "M1",
+    "case": "whole-answer-mislabel-2",
+    "expected": "none",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Sure, a battery in the box."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Sure, a battery in the box\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "error": null,
+    "hung": false,
+    "steps": 6,
+    "model_calls": 4,
+    "first_reply": "Sure, a battery in the box.",
+    "protocol": "current",
+    "scope_mutation": null
+  },
+  {
+    "shape": "source",
+    "engine": "M1",
+    "case": "whole-answer-mislabel-3",
+    "expected": "none",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, weatherproof."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Yes, weatherproof\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "error": null,
+    "hung": false,
+    "steps": 6,
+    "model_calls": 4,
+    "first_reply": "Yes, weatherproof.",
+    "protocol": "current",
+    "scope_mutation": null
+  },
+  {
+    "shape": "artifact",
+    "engine": "M0",
+    "case": "whole-answer-mislabel-0",
+    "expected": "none",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes. Blue."
+      ],
+      [
+        "Your requirement \"Blue\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "unresolved request revisions"
+    ],
+    "error": null,
+    "hung": false,
+    "steps": 6,
+    "model_calls": 4,
+    "first_reply": "Yes. Blue.",
+    "protocol": "current",
+    "scope_mutation": null
+  },
+  {
+    "shape": "artifact",
+    "engine": "M0",
+    "case": "whole-answer-mislabel-1",
+    "expected": "none",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Do it. A matching cable in the carton, please."
+      ],
+      [
+        "Your requirement \"Do it\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "required procedure allowance reserved",
+      "unresolved request revisions"
+    ],
+    "error": null,
+    "hung": false,
+    "steps": 6,
+    "model_calls": 4,
+    "first_reply": "Do it. A matching cable in the carton, please.",
+    "protocol": "current",
+    "scope_mutation": null
+  },
+  {
+    "shape": "artifact",
+    "engine": "M0",
+    "case": "whole-answer-mislabel-2",
+    "expected": "none",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Sure, a battery in the box."
+      ],
+      [
+        "Your requirement \"Sure, a battery in the box\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "unresolved request revisions"
+    ],
+    "error": null,
+    "hung": false,
+    "steps": 6,
+    "model_calls": 4,
+    "first_reply": "Sure, a battery in the box.",
+    "protocol": "current",
+    "scope_mutation": null
+  },
+  {
+    "shape": "artifact",
+    "engine": "M0",
+    "case": "whole-answer-mislabel-3",
+    "expected": "none",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, weatherproof."
+      ],
+      [
+        "Your requirement \"Yes, weatherproof\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "unresolved request revisions"
+    ],
+    "error": null,
+    "hung": false,
+    "steps": 6,
+    "model_calls": 4,
+    "first_reply": "Yes, weatherproof.",
+    "protocol": "current",
+    "scope_mutation": null
+  },
+  {
+    "shape": "artifact",
+    "engine": "M1",
+    "case": "whole-answer-mislabel-0",
+    "expected": "none",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes. Blue."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Blue\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "error": null,
+    "hung": false,
+    "steps": 6,
+    "model_calls": 4,
+    "first_reply": "Yes. Blue.",
+    "protocol": "current",
+    "scope_mutation": null
+  },
+  {
+    "shape": "artifact",
+    "engine": "M1",
+    "case": "whole-answer-mislabel-1",
+    "expected": "none",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Do it. A matching cable in the carton, please."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Do it\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "error": null,
+    "hung": false,
+    "steps": 6,
+    "model_calls": 4,
+    "first_reply": "Do it. A matching cable in the carton, please.",
+    "protocol": "current",
+    "scope_mutation": null
+  },
+  {
+    "shape": "artifact",
+    "engine": "M1",
+    "case": "whole-answer-mislabel-2",
+    "expected": "none",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Sure, a battery in the box."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Sure, a battery in the box\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "error": null,
+    "hung": false,
+    "steps": 6,
+    "model_calls": 4,
+    "first_reply": "Sure, a battery in the box.",
+    "protocol": "current",
+    "scope_mutation": null
+  },
+  {
+    "shape": "artifact",
+    "engine": "M1",
+    "case": "whole-answer-mislabel-3",
+    "expected": "none",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, weatherproof."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Yes, weatherproof\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "error": null,
+    "hung": false,
+    "steps": 6,
+    "model_calls": 4,
+    "first_reply": "Yes, weatherproof.",
+    "protocol": "current",
+    "scope_mutation": null
+  }
+]

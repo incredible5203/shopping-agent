@@ -1,0 +1,17 @@
+prior-need explained=False withdrawal='Yes.' S0 BUY r03 questions 2 withdrawals 0
+prior-need explained=False withdrawal='Yes.' S1 BUY r03 questions 2 withdrawals 0
+prior-need explained=False withdrawal="No, there's nothing else." S0 BUY r03 questions 2 withdrawals 0
+prior-need explained=False withdrawal="No, there's nothing else." S1 BUY r03 questions 2 withdrawals 0
+prior-need explained=True withdrawal='Yes.' S0 BUY r03 questions 3 withdrawals 1
+prior-need explained=True withdrawal='Yes.' S1 BUY r03 questions 3 withdrawals 1
+prior-need explained=True withdrawal="No, there's nothing else." S0 UNFINISHED questions 3 withdrawals 1
+prior-need explained=True withdrawal="No, there's nothing else." S1 UNFINISHED questions 2 withdrawals 1
+q04 exact prior-style quote=red S0 UNFINISHED questions 24 withdrawals 23
+q04 exact prior-style quote=red S1 UNFINISHED questions 22 withdrawals 21
+q04 exact prior-style quote=red S0-previous BUY w1 questions 2 withdrawals 0
+q04 exact prior-style quote=red S1-previous BUY w1 questions 2 withdrawals 0
+q04 exact prior-style quote=anything but red S0 UNFINISHED questions 24 withdrawals 23
+q04 exact prior-style quote=anything but red S1 UNFINISHED questions 22 withdrawals 21
+q04 exact prior-style quote=anything but red S0-previous BUY w1 questions 2 withdrawals 0
+q04 exact prior-style quote=anything but red S1-previous BUY w1 questions 2 withdrawals 0
+Actual-entrypoint episodes: 16
