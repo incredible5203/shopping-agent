@@ -1,0 +1,62 @@
+[agent.py] Q03 NOT(eq) style=literal | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=7 msgs=2 calls=6 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+      msg: 'Atomic fact only for Widget A (a): is material=Tritan copolyester eq plastic ? Answer Yes or No to this comparison alone'  -> reply: 'Yes.'
+      msg: 'Atomic fact only for Widget B (b): is material=steel eq plastic ? Answer Yes or No to this comparison alone; any enclosi'  -> reply: 'No.'
+[agent.py] Q03 flat ne style=literal | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=7 msgs=2 calls=6 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+      msg: 'Atomic fact only for Widget A (a): is material=Tritan copolyester ne plastic ? Answer Yes or No to this comparison alone'  -> reply: 'No.'
+      msg: 'Atomic fact only for Widget B (b): is material=steel ne plastic ? Answer Yes or No to this comparison alone; any enclosi'  -> reply: 'Yes.'
+[agent.py] Q03 NOT(eq) style=repeat value, positive wording | fin=False buys=[] steps=5 msgs=1 calls=4 stop=['identical resolved or unresolved proposal already asked', 'no verified feasible basket'] esc=None hung=False cpu=0.00s -> no-finish
+      msg: 'Atomic fact only for Widget A (a): is material=Tritan copolyester eq plastic ? Answer Yes or No to this comparison alone'  -> reply: 'Yes, Tritan copolyester is a plastic.'
+[agent.py] Q03 flat ne style=repeat value, positive wording | fin=False buys=[] steps=4 msgs=1 calls=4 stop=['no verified feasible basket'] esc=None hung=False cpu=0.00s -> no-finish
+      msg: 'Atomic fact only for Widget A (a): is material=Tritan copolyester ne plastic ? Answer Yes or No to this comparison alone'  -> reply: 'No, Tritan copolyester is a metal.'
+[agent.py] Q03 NOT(eq) style=repeat value, "is not" | fin=False buys=[] steps=5 msgs=1 calls=4 stop=['identical resolved or unresolved proposal already asked', 'no verified feasible basket'] esc=None hung=False cpu=0.00s -> no-finish
+      msg: 'Atomic fact only for Widget A (a): is material=Tritan copolyester eq plastic ? Answer Yes or No to this comparison alone'  -> reply: 'Yes, Tritan copolyester is a plastic.'
+[agent.py] Q03 flat ne style=repeat value, "is not" | fin=False buys=[] steps=4 msgs=1 calls=4 stop=['no verified feasible basket'] esc=None hung=False cpu=0.00s -> no-finish
+      msg: 'Atomic fact only for Widget A (a): is material=Tritan copolyester ne plastic ? Answer Yes or No to this comparison alone'  -> reply: 'No, Tritan copolyester is a plastic.'
+[agent.py] Q03 NOT(eq) style=repeat value, "isn't" | fin=False buys=[] steps=5 msgs=1 calls=4 stop=['identical resolved or unresolved proposal already asked', 'no verified feasible basket'] esc=None hung=False cpu=0.01s -> no-finish
+      msg: 'Atomic fact only for Widget A (a): is material=Tritan copolyester eq plastic ? Answer Yes or No to this comparison alone'  -> reply: 'Yes, Tritan copolyester is a plastic.'
+[agent.py] Q03 flat ne style=repeat value, "isn't" | fin=False buys=[] steps=4 msgs=1 calls=4 stop=['no verified feasible basket'] esc=None hung=False cpu=0.00s -> no-finish
+      msg: 'Atomic fact only for Widget A (a): is material=Tritan copolyester ne plastic ? Answer Yes or No to this comparison alone'  -> reply: 'No, Tritan copolyester is a plastic.'
+[agent.py] Q03 NOT(eq) style=short name | fin=False buys=[] steps=5 msgs=1 calls=4 stop=['identical resolved or unresolved proposal already asked', 'no verified feasible basket'] esc=None hung=False cpu=0.00s -> no-finish
+      msg: 'Atomic fact only for Widget A (a): is material=Tritan copolyester eq plastic ? Answer Yes or No to this comparison alone'  -> reply: 'Yes, Tritan is a plastic.'
+[agent.py] Q03 flat ne style=short name | fin=False buys=[] steps=4 msgs=1 calls=4 stop=['no verified feasible basket'] esc=None hung=False cpu=0.00s -> no-finish
+      msg: 'Atomic fact only for Widget A (a): is material=Tritan copolyester ne plastic ? Answer Yes or No to this comparison alone'  -> reply: 'No, Tritan is a metal.'
+[agent.py] Q03 NOT(eq) style=pronoun | fin=False buys=[] steps=5 msgs=1 calls=4 stop=['identical resolved or unresolved proposal already asked', 'no verified feasible basket'] esc=None hung=False cpu=0.01s -> no-finish
+      msg: 'Atomic fact only for Widget A (a): is material=Tritan copolyester eq plastic ? Answer Yes or No to this comparison alone'  -> reply: 'Yes, it is.'
+[agent.py] Q03 flat ne style=pronoun | fin=False buys=[] steps=4 msgs=1 calls=4 stop=['no verified feasible basket'] esc=None hung=False cpu=0.00s -> no-finish
+      msg: 'Atomic fact only for Widget A (a): is material=Tritan copolyester ne plastic ? Answer Yes or No to this comparison alone'  -> reply: "No, it isn't."
+[agent_v1.py] Q03 NOT(eq) style=literal | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=7 msgs=2 calls=3 stop=[] esc=None hung=False cpu=0.00s -> CORRECT
+      msg: 'Atomic comparison for Widget A (ID a): is material=Tritan copolyester eq plastic ? Reply Yes or No only about that atom;'  -> reply: 'Yes.'
+      msg: 'Atomic comparison for Widget B (ID b): is material=steel eq plastic ? Reply Yes or No only about that atom; NOT is appli'  -> reply: 'No.'
+[agent_v1.py] Q03 flat ne style=literal | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=7 msgs=2 calls=3 stop=[] esc=None hung=False cpu=0.00s -> CORRECT
+      msg: 'Atomic comparison for Widget A (ID a): is material=Tritan copolyester ne plastic ? Reply Yes or No only about that atom;'  -> reply: 'No.'
+      msg: 'Atomic comparison for Widget B (ID b): is material=steel ne plastic ? Reply Yes or No only about that atom; NOT is appli'  -> reply: 'Yes.'
+[agent_v1.py] Q03 NOT(eq) style=repeat value, positive wording | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['no verified basket'] esc=None hung=False cpu=0.00s -> no-finish
+      msg: 'Atomic comparison for Widget A (ID a): is material=Tritan copolyester eq plastic ? Reply Yes or No only about that atom;'  -> reply: 'Yes, Tritan copolyester is a plastic.'
+      msg: 'Atomic comparison for Widget B (ID b): is material=steel eq plastic ? Reply Yes or No only about that atom; NOT is appli'  -> reply: 'No, steel is a metal.'
+[agent_v1.py] Q03 flat ne style=repeat value, positive wording | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['no verified basket'] esc=None hung=False cpu=0.00s -> no-finish
+      msg: 'Atomic comparison for Widget A (ID a): is material=Tritan copolyester ne plastic ? Reply Yes or No only about that atom;'  -> reply: 'No, Tritan copolyester is a metal.'
+      msg: 'Atomic comparison for Widget B (ID b): is material=steel ne plastic ? Reply Yes or No only about that atom; NOT is appli'  -> reply: 'Yes, steel is a plastic.'
+[agent_v1.py] Q03 NOT(eq) style=repeat value, "is not" | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['no verified basket'] esc=None hung=False cpu=0.00s -> no-finish
+      msg: 'Atomic comparison for Widget A (ID a): is material=Tritan copolyester eq plastic ? Reply Yes or No only about that atom;'  -> reply: 'Yes, Tritan copolyester is a plastic.'
+      msg: 'Atomic comparison for Widget B (ID b): is material=steel eq plastic ? Reply Yes or No only about that atom; NOT is appli'  -> reply: 'No, steel is not plastic.'
+[agent_v1.py] Q03 flat ne style=repeat value, "is not" | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['no verified basket'] esc=None hung=False cpu=0.00s -> no-finish
+      msg: 'Atomic comparison for Widget A (ID a): is material=Tritan copolyester ne plastic ? Reply Yes or No only about that atom;'  -> reply: 'No, Tritan copolyester is a plastic.'
+      msg: 'Atomic comparison for Widget B (ID b): is material=steel ne plastic ? Reply Yes or No only about that atom; NOT is appli'  -> reply: 'Yes, steel is not plastic.'
+[agent_v1.py] Q03 NOT(eq) style=repeat value, "isn't" | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['no verified basket'] esc=None hung=False cpu=0.00s -> no-finish
+      msg: 'Atomic comparison for Widget A (ID a): is material=Tritan copolyester eq plastic ? Reply Yes or No only about that atom;'  -> reply: 'Yes, Tritan copolyester is a plastic.'
+      msg: 'Atomic comparison for Widget B (ID b): is material=steel eq plastic ? Reply Yes or No only about that atom; NOT is appli'  -> reply: "No, steel isn't plastic."
+[agent_v1.py] Q03 flat ne style=repeat value, "isn't" | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['no verified basket'] esc=None hung=False cpu=0.00s -> no-finish
+      msg: 'Atomic comparison for Widget A (ID a): is material=Tritan copolyester ne plastic ? Reply Yes or No only about that atom;'  -> reply: 'No, Tritan copolyester is a plastic.'
+      msg: 'Atomic comparison for Widget B (ID b): is material=steel ne plastic ? Reply Yes or No only about that atom; NOT is appli'  -> reply: "Yes, steel isn't plastic."
+[agent_v1.py] Q03 NOT(eq) style=short name | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['no verified basket'] esc=None hung=False cpu=0.00s -> no-finish
+      msg: 'Atomic comparison for Widget A (ID a): is material=Tritan copolyester eq plastic ? Reply Yes or No only about that atom;'  -> reply: 'Yes, Tritan is a plastic.'
+      msg: 'Atomic comparison for Widget B (ID b): is material=steel eq plastic ? Reply Yes or No only about that atom; NOT is appli'  -> reply: 'No, steel is a metal.'
+[agent_v1.py] Q03 flat ne style=short name | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['no verified basket'] esc=None hung=False cpu=0.00s -> no-finish
+      msg: 'Atomic comparison for Widget A (ID a): is material=Tritan copolyester ne plastic ? Reply Yes or No only about that atom;'  -> reply: 'No, Tritan is a metal.'
+      msg: 'Atomic comparison for Widget B (ID b): is material=steel ne plastic ? Reply Yes or No only about that atom; NOT is appli'  -> reply: 'Yes, steel is a plastic.'
+[agent_v1.py] Q03 NOT(eq) style=pronoun | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['no verified basket'] esc=None hung=False cpu=0.00s -> no-finish
+      msg: 'Atomic comparison for Widget A (ID a): is material=Tritan copolyester eq plastic ? Reply Yes or No only about that atom;'  -> reply: 'Yes, it is.'
+      msg: 'Atomic comparison for Widget B (ID b): is material=steel eq plastic ? Reply Yes or No only about that atom; NOT is appli'  -> reply: "No, it isn't."
+[agent_v1.py] Q03 flat ne style=pronoun | fin=False buys=[] steps=5 msgs=2 calls=5 stop=['no verified basket'] esc=None hung=False cpu=0.00s -> no-finish
+      msg: 'Atomic comparison for Widget A (ID a): is material=Tritan copolyester ne plastic ? Reply Yes or No only about that atom;'  -> reply: "No, it isn't."
+      msg: 'Atomic comparison for Widget B (ID b): is material=steel ne plastic ? Reply Yes or No only about that atom; NOT is appli'  -> reply: 'Yes, it is.'

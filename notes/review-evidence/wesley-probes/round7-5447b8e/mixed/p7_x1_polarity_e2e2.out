@@ -1,0 +1,6 @@
+v1 reply="LED, please. And don't drop the black requirement." -> bought=- steps=5 msgs=1 calls=11 escape=None
+     actions: [('search_products', 'black desk lamp'), ('view_product', 'L01'), ('view_product', 'L02'), ('view_product', 'L04'), ('message_shopper', 'For item 1, what do you require for bulb type?')]
+     diags: ['negated or conditional revision stays pending', 'negated or conditional revision stays pending', 'negated or conditional revision stays pending']
+v2 reply="LED, please. And don't drop the black requirement." -> bought=['L03'] steps=7 msgs=1 calls=7 escape=None
+     actions: [('search_products', 'black desk lamp'), ('view_product', 'L01'), ('view_product', 'L02'), ('view_product', 'L04'), ('message_shopper', 'For item 1, what do you require for bulb type?'), ('view_product', 'L03'), ('buy', 'L03')]
+     diags: []

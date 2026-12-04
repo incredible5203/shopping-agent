@@ -1,6 +1,6 @@
 # Wesley review probes
 
-These are the offline probe scripts behind Wesley's four miner reviews (`miners/*/REVIEW_Wesley*.md`) and the two reply notes. They are evidence of behaviour **at the reviewed commit**, defects included. They are not regression specifications.
+These are the offline probe scripts behind Wesley's miner reviews (`miners/*/REVIEW_Wesley*.md`) and the two reply notes. They are evidence of behaviour **at the reviewed commit**, defects included. They are not regression specifications.
 
 **What they do and don't do:**
 
@@ -30,7 +30,7 @@ git -c safe.directory=$PWD archive 6280bf1 | tar -x -C /tmp/oro-6280bf1
 ORO_PRIVATE_ROOT=/tmp/oro-6280bf1 python3 notes/review-evidence/wesley-probes/round2-6280bf1/probe_new.py
 ```
 
-Round 4 runs against the current tree, whose three agents are byte-identical to `1211214`, or against an extracted `1211214`.
+Round 4 runs against an extracted `1211214`; the agents have changed since. Round 7 runs against the tree at `5447b8e`, whose six agents are the ones it reviewed.
 
 ## Layout
 
@@ -42,6 +42,10 @@ Round 4 runs against the current tree, whose three agents are byte-identical to 
 | `round4-1211214/single/` | `1211214` | `miners/01_single_precision/REVIEW_Wesley_round4.md` | `harness.py` plus `probe1`–`probe14`: S1–S13 |
 | `round4-1211214/multi/` | `1211214` | `miners/02_multi_optimizer/REVIEW_Wesley_round4.md` | `harness.py`, `summarize.py` plus `p01`–`p11`: O1–O15 |
 | `round4-1211214/independence/` | `1211214` | §2 of every round-4 review | `structure.py` (normalised-AST comparison, takes `label=path` arguments) and `winners_scan.py` |
+| `round7-5447b8e/single/` | `5447b8e` (sources `85eba17`) | `miners/01_single_precision/REVIEW_Wesley_six_candidates_r2.md` | `base7.py`, `e2e_src.py`; `q02`–`q12` (round-6 checks carried over), `r01`–`r10`, `e2e7`: S0-N1 to S0-N5, S1-N1 to S1-N5 |
+| `round7-5447b8e/multi/` | `5447b8e` (sources `85eba17`) | `miners/02_multi_optimizer/REVIEW_Wesley_six_candidates_r2.md` | `h7.py`; `q01`–`q13`: M0-N1 to M0-N6, M1-N1 to M1-N5 |
+| `round7-5447b8e/mixed/` | `5447b8e` (sources `85eba17`) | `miners/03_mixed_adaptive/REVIEW_Wesley_six_candidates_r2.md` | `common7.py`, `x0world.py`, `x1world.py`, `tf6world.py`; `p7_*`: X0-N1 to X0-N5, X1-N1 to X1-N5; `dbg_x0_price.py`: X0-N3 |
+| `round7-5447b8e/independence/` | `5447b8e` | §2.2 of every round-7 review | `fast.py` (round 4's `structure.py` without its quadratic step), `prompts.py` (7-word-shingle Jaccard), `winners_alt.py` (archive containment, `ast` only) |
 
 To recreate the pre-rebuild calibration file for `structure.py`:
 
@@ -61,6 +65,12 @@ python3 notes/review-evidence/wesley-probes/round4-1211214/independence/structur
   - 26 reproduce the saved outputs exactly.
   - `probe4b` and `probe5b` match apart from an extra leading block, printed by the sibling probe module each one imports.
   - `probe7`'s flat-record case changes outcome with `PYTHONHASHSEED`. This is the nondeterministic field order reported as finding S9.
+- **Round 7.** Scripts and outputs from the review of the repaired six candidates, run on 2026-12-04 against the current tree. The `.out` files are the original outputs, and multi's are shortened (`q01.out` belongs to `q01_condition_backstop.py`). `.rerun` files are independent re-runs of the key probes, and each reproduced its outcome lines. Specifically:
+  - **Reviewed versions.** The single and mixed probes also run the reviewed versions (S0 v3, S1 v1, X0 v3, X1 v1), which they read with `git show f85f1bc:…` into a temporary directory, so the repository must be a git checkout.
+  - **Multi pre-repair outputs.** The `pre_*.out` files come from `git show 8b3d444:implementations/multi_optimizer/{agent,alternate}.py`, run with `PROBE_AGENT=<path>`.
+  - **Dev dependencies.** The mixed probes `p7_x0_revision_replies`, `p7_x0_yes_value` and `p7_supersede` import `tests/test_mining_runtime.py`, so they need pytest (`requirements-dev.txt`).
+  - **Changed since the run.** Only path handling changed, and `fast.py` now sorts its list of shared function names, which was printed in hash order.
+  - **Not included.** The round-6 scripts that round 7 re-ran were never committed, and their reruns aren't included.
 
 ## Limits
 
