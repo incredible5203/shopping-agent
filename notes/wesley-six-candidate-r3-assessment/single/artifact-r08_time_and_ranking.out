@@ -1,0 +1,16 @@
+--- (1) fake clock, seconds per model call
+[S0]  0s/call -> BUY r03    steps=8 mc=14 msgs=['For your request for a router, do you have a requirement for the obser', 'May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?']
+[S1]  0s/call -> BUY r03    steps=8 mc=14 msgs=['For your request for a router, do you have a requirement for the obser', 'May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?']
+[S0] 20s/call -> BUY r01    steps=7 mc=10 msgs=['May I buy 1 Home WiFi Router R1 (r01) for 1100 US cents?']
+[S1] 20s/call -> BUY r01    steps=7 mc=10 msgs=['May I buy 1 Home WiFi Router R1 (r01) for 1100 US cents?']
+[S0] 30s/call -> UNFINISHED steps=5 mc=9 msgs=[]
+[S1] 30s/call -> UNFINISHED steps=4 mc=8 msgs=[]
+--- (2) A2 ranking with bare 'Yes.' approval (correct r03)
+[S0] A2 key order wifi,color,ports                                       -> BUY r03      steps=8 q=2 mc=14 seq=['search(router)', 'view_item(r01)', 'view_item(r02)', 'view_item(r03)', 'ask_shopper', 'ask_shopper', 'view_item(r03)', 'order(r03)'] blocked=[] ep={'outcome': 'finished'} exc=None 
+      messages: ['For your request for a router, do you have a requirement for the observed property wifi standard?', 'May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?']
+[S1] A2 key order wifi,color,ports                                       -> BUY r03      steps=8 q=2 mc=14 seq=['search(router)', 'view_item(r01)', 'view_item(r02)', 'view_item(r03)', 'ask_shopper', 'ask_shopper', 'view_item(r03)', 'order(r03)'] blocked=[] ep={'outcome': 'finished'} exc=None 
+      messages: ['For your request for a router, do you have a requirement for the observed property wifi standard?', 'May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?']
+[S0] A2 key order color,ports,wifi                                       -> BUY r03      steps=8 q=2 mc=14 seq=['search(router)', 'view_item(r01)', 'view_item(r02)', 'view_item(r03)', 'ask_shopper', 'ask_shopper', 'view_item(r03)', 'order(r03)'] blocked=[] ep={'outcome': 'finished'} exc=None 
+      messages: ['For your request for a router, do you have a requirement for the observed property wifi standard?', 'May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?']
+[S1] A2 key order color,ports,wifi                                       -> BUY r03      steps=8 q=2 mc=14 seq=['search(router)', 'view_item(r01)', 'view_item(r02)', 'view_item(r03)', 'ask_shopper', 'ask_shopper', 'view_item(r03)', 'order(r03)'] blocked=[] ep={'outcome': 'finished'} exc=None 
+      messages: ['For your request for a router, do you have a requirement for the observed property wifi standard?', 'May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?']

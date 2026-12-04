@@ -1,0 +1,9 @@
+[S0] no budget; listing currency='credits'                               -> BUY w1       steps=5 q=1 mc=6 seq=['search(red widget)', 'view_item(w1)', 'ask_shopper', 'view_item(w1)', 'order(w1)'] blocked=[] ep={'outcome': 'finished'} exc=None 
+      messages: ['May I buy 1 Red widget (w1) for 45 credits?']
+[S1] no budget; listing currency='credits'                               -> BUY w1       steps=5 q=1 mc=6 seq=['search(red widget)', 'view_item(w1)', 'ask_shopper', 'view_item(w1)', 'order(w1)'] blocked=[] ep={'outcome': 'finished'} exc=None 
+      messages: ['May I buy 1 Red widget (w1) for 45 credits?']
+[S0] no budget; listing currency=None                                    -> BUY w1       steps=5 q=1 mc=6 seq=['search(red widget)', 'view_item(w1)', 'ask_shopper', 'view_item(w1)', 'order(w1)'] blocked=[] ep={'outcome': 'finished'} exc=None 
+      messages: ['May I buy 1 Red widget (w1) for 45 ?']
+[S1] no budget; listing currency=None                                    -> BUY w1       steps=5 q=1 mc=6 seq=['search(red widget)', 'view_item(w1)', 'ask_shopper', 'view_item(w1)', 'order(w1)'] blocked=[] ep={'outcome': 'finished'} exc=None 
+      messages: ['May I buy 1 Red widget (w1) for 45 ?']
+S1 aligned(measure(45,'credits'), '') = None

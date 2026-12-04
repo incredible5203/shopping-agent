@@ -1,0 +1,17 @@
+--- 1. relation says member=null for w1 (cheaper); shopper answers the membership question 'No, that is not what I want.'
+[S0] membership unknown for w1, shopper says No                          -> BUY w2       steps=8 q=2 mc=10 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'search(widget)', 'ask_shopper', 'view_item(w2)', 'order(w2)'] blocked=[] ep={'outcome': 'finished'} exc=None 
+      messages: ['Does this satisfy your request for red widget, and may I buy 1 Red widget holder (w1) for 40 credits?', 'May I buy 1 Red widget (w2) for 45 credits?']
+[S1] membership unknown for w1, shopper says No                          -> BUY w2       steps=6 q=1 mc=8 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'view_item(w2)', 'order(w2)'] blocked=[] ep={'outcome': 'finished'} exc=None 
+      messages: ['May I buy 1 Red widget (w2) for 45 credits?']
+--- 2. NOT tree: 'anything but red'; listing colours 'crimson' (w1, 40) and 'navy' (w2, 45); relation model abstains (null) on both
+[S0] NOT(atom c-red), atom quote='red'                                   -> BUY w1       steps=7 q=2 mc=9 seq=['search(widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'ask_shopper', 'view_item(w1)', 'order(w1)'] blocked=[] ep={'outcome': 'finished'} exc=None 
+      messages: ['For Crimson widget (w1), would you say crimson counts as red?', 'May I buy 1 Crimson widget (w1) for 40 credits?']
+[S1] NOT(atom c-red), atom quote='red'                                   -> BUY w1       steps=7 q=2 mc=9 seq=['search(widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'ask_shopper', 'view_item(w1)', 'order(w1)'] blocked=[] ep={'outcome': 'finished'} exc=None 
+      messages: ['For item w1, would you say "crimson" counts as "red"?', 'May I buy 1 Crimson widget (w1) for 40 credits?']
+[S0] NOT(atom c-red), atom quote='anything but red'                      -> BUY w1       steps=7 q=2 mc=9 seq=['search(widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'ask_shopper', 'view_item(w1)', 'order(w1)'] blocked=[] ep={'outcome': 'finished'} exc=None 
+      messages: ['For Crimson widget (w1), would you say crimson counts as red?', 'May I buy 1 Crimson widget (w1) for 40 credits?']
+[S1] NOT(atom c-red), atom quote='anything but red'                      -> BUY w1       steps=7 q=2 mc=9 seq=['search(widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'ask_shopper', 'view_item(w1)', 'order(w1)'] blocked=[] ep={'outcome': 'finished'} exc=None 
+      messages: ['For item w1, would you say "crimson" counts as "red"?', 'May I buy 1 Crimson widget (w1) for 40 credits?']
+--- 3. parent record carries a top-level 'color' (display colour) that differs per variant; variants carry 'options'
+[S0] parent color=red; variants blue-1 (in stock) / red-1 (stock 0)      -> UNFINISHED   steps=2 q=0 mc=6 seq=['search(widget)', 'view_item(p1)'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+[S1] parent color=red; variants blue-1 (in stock) / red-1 (stock 0)      -> UNFINISHED   steps=2 q=0 mc=6 seq=['search(widget)', 'view_item(p1)'] blocked=[] ep={'outcome': 'unresolved'} exc=None 

@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "valid": true,
+  "starting_commit": "893637e914600cf1c35787242631e1c14b738951",
+  "starting_tree": "abe2698d097b9772f8247e570d6b351eb7494771",
+  "original_tracked_files": 3448,
+  "original_git_blob_witnesses_verified": 3448,
+  "unchanged_original_files": 3448,
+  "changed_original_files": [],
+  "removed_original_files": [],
+  "errors": [],
+  "all_original_notes_reviews_probes_outputs_baselines_controls_unchanged": true,
+  "preservation_index": {
+    "path": "notes/wesley-six-candidate-r3-assessment/before.json",
+    "bytes": 934204,
+    "sha256": "fbf5fafd2fe586a7ef6a5445213daffa54e16c69767fdef324b4cf7d85ad4a45"
+  },
+  "review_payload_unchanged": 157,
+  "reviewed_candidates_unchanged": [
+    {
+      "family": "single_precision",
+      "slot": "repaired_primary",
+      "implementation_id": "single_precision.verification_fsm.v5",
+      "source": {
+        "path": "implementations/single_precision/agent.py",
+        "bytes": 244514,
+        "sha256": "98a72407d0c2ca7557dfc2787183e03ccc639b3366c518a0ffc8cc60f23941c3"
+      },
+      "artifact": {
+        "path": "miners/01_single_precision/agent.py",
+        "bytes": 244514,
+        "sha256": "98a72407d0c2ca7557dfc2787183e03ccc639b3366c518a0ffc8cc60f23941c3"
+      },
+      "unchanged_development_baseline": {
+        "family": "single_precision",
+        "baseline_id": "single_precision.v1",
+        "artifact": "miners/01_single_precision/baselines/v1/agent.py",
+        "sha256": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a",
+        "bytes": 92884,
+        "original_artifact": "miners/01_single_precision/agent.py",
+        "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+      },
+      "frozen_file": {
+        "path": "miners/01_single_precision/baselines/v1/agent.py",
+        "bytes": 92884,
+        "sha256": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a"
+      },
+      "candidate_byte_delta_from_frozen_base": 151630,
+      "scope": "Identity and byte difference, not measured performance."
+    },
+    {
+      "family": "single_precision",
+      "slot": "independent_alternative",
+      "implementation_id": "single_precision.obligation_graph.v3",
+      "source": {
+        "path": "implementations/single_precision/alternate.py",
+        "bytes": 163154,
+        "sha256": "283a36dd564e11c316196e5457653a553efc0ccbce47d3edb903ecfb1a4160ec"
+      },
+      "artifact": {
+        "path": "miners/01_single_precision/agent_v1.py",
+        "bytes": 163154,
+        "sha256": "283a36dd564e11c316196e5457653a553efc0ccbce47d3edb903ecfb1a4160ec"
+      },
+      "unchanged_development_baseline": {
+        "family": "single_precision",
+        "baseline_id": "single_precision.v1",
+        "artifact": "miners/01_single_precision/baselines/v1/agent.py",
+        "sha256": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a",
+        "bytes": 92884,
+        "original_artifact": "miners/01_single_precision/agent.py",
+        "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+      },
+      "frozen_file": {
+        "path": "miners/01_single_precision/baselines/v1/agent.py",
+        "bytes": 92884,
+        "sha256": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a"
+      },
+      "candidate_byte_delta_from_frozen_base": 70270,
+      "scope": "Identity and byte difference, not measured performance."
+    },
+    {
+      "family": "multi_optimizer",
+      "slot": "repaired_primary",
+      "implementation_id": "multi_optimizer.constraint_table.v5",
+      "source": {
+        "path": "implementations/multi_optimizer/agent.py",
+        "bytes": 232703,
+        "sha256": "4d76ba5024354dadc827b275a930b6ed2550b6f927550f8994962ab6c7c47f88"
+      },
+      "artifact": {
+        "path": "miners/02_multi_optimizer/agent.py",
+        "bytes": 232703,
+        "sha256": "4d76ba5024354dadc827b275a930b6ed2550b6f927550f8994962ab6c7c47f88"
+      },
+      "unchanged_development_baseline": {
+        "family": "multi_optimizer",
+        "baseline_id": "multi_optimizer.v1",
+        "artifact": "miners/02_multi_optimizer/baselines/v1/agent.py",
+        "sha256": "346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9",
+        "bytes": 92883,
+        "original_artifact": "miners/02_multi_optimizer/agent.py",
+        "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+      },
+      "frozen_file": {
+        "path": "miners/02_multi_optimizer/baselines/v1/agent.py",
+        "bytes": 92883,
+        "sha256": "346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9"
+      },
+      "candidate_byte_delta_from_frozen_base": 139820,
+      "scope": "Identity and byte difference, not measured performance."
+    },
+    {
+      "family": "multi_optimizer",
+      "slot": "independent_alternative",
+      "implementation_id": "multi_optimizer.basket_frontier.v3",
+      "source": {
+        "path": "implementations/multi_optimizer/alternate.py",
+        "bytes": 149511,
+        "sha256": "92e5692841749d9549b4090a0a543b475982d70fff7ce6a9b45b2d626326aeda"
+      },
+      "artifact": {
+        "path": "miners/02_multi_optimizer/agent_v1.py",
+        "bytes": 149511,
+        "sha256": "92e5692841749d9549b4090a0a543b475982d70fff7ce6a9b45b2d626326aeda"
+      },
+      "unchanged_development_baseline": {
+        "family": "multi_optimizer",
+        "baseline_id": "multi_optimizer.v1",
+        "artifact": "miners/02_multi_optimizer/baselines/v1/agent.py",
+        "sha256": "346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9",
+        "bytes": 92883,
+        "original_artifact": "miners/02_multi_optimizer/agent.py",
+        "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+      },
+      "frozen_file": {
+        "path": "miners/02_multi_optimizer/baselines/v1/agent.py",
+        "bytes": 92883,
+        "sha256": "346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9"
+      },
+      "candidate_byte_delta_from_frozen_base": 56628,
+      "scope": "Identity and byte difference, not measured performance."
+    },
+    {
+      "family": "mixed_adaptive",
+      "slot": "repaired_primary",
+      "implementation_id": "mixed_adaptive.orchestrator.v5",
+      "source": {
+        "path": "implementations/mixed_adaptive/agent.py",
+        "bytes": 401810,
+        "sha256": "31e9d96795668b6c50624762eea9cdc36d2b6bfd96e97a296b56da9a60fb74ec"
+      },
+      "artifact": {
+        "path": "miners/03_mixed_adaptive/agent.py",
+        "bytes": 401810,
+        "sha256": "31e9d96795668b6c50624762eea9cdc36d2b6bfd96e97a296b56da9a60fb74ec"
+      },
+      "unchanged_development_baseline": {
+        "family": "mixed_adaptive",
+        "baseline_id": "mixed_adaptive.v1",
+        "artifact": "miners/03_mixed_adaptive/baselines/v1/agent.py",
+        "sha256": "2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73",
+        "bytes": 92882,
+        "original_artifact": "miners/03_mixed_adaptive/agent.py",
+        "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+      },
+      "frozen_file": {
+        "path": "miners/03_mixed_adaptive/baselines/v1/agent.py",
+        "bytes": 92882,
+        "sha256": "2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73"
+      },
+      "candidate_byte_delta_from_frozen_base": 308928,
+      "scope": "Identity and byte difference, not measured performance."
+    },
+    {
+      "family": "mixed_adaptive",
+      "slot": "independent_alternative",
+      "implementation_id": "mixed_adaptive.transaction_workflow.v3",
+      "source": {
+        "path": "implementations/mixed_adaptive/alternate.py",
+        "bytes": 125807,
+        "sha256": "551767a666568080294b075e87044500d8d6786c0b285b129b575aa2a2d5c59c"
+      },
+      "artifact": {
+        "path": "miners/03_mixed_adaptive/agent_v1.py",
+        "bytes": 125807,
+        "sha256": "551767a666568080294b075e87044500d8d6786c0b285b129b575aa2a2d5c59c"
+      },
+      "unchanged_development_baseline": {
+        "family": "mixed_adaptive",
+        "baseline_id": "mixed_adaptive.v1",
+        "artifact": "miners/03_mixed_adaptive/baselines/v1/agent.py",
+        "sha256": "2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73",
+        "bytes": 92882,
+        "original_artifact": "miners/03_mixed_adaptive/agent.py",
+        "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+      },
+      "frozen_file": {
+        "path": "miners/03_mixed_adaptive/baselines/v1/agent.py",
+        "bytes": 92882,
+        "sha256": "2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73"
+      },
+      "candidate_byte_delta_from_frozen_base": 32925,
+      "scope": "Identity and byte difference, not measured performance."
+    }
+  ],
+  "review_history": {
+    "preserved_files": 16,
+    "source_commit": "e66d4db3dd354f1db56e6cfc01be130d0de422b5",
+    "command": "python3 review_history.py --check",
+    "returncode": 0
+  },
+  "public_reference_commit": "cded183d1f67b74677a2e5600734a5b1064f9e90",
+  "public_reference_clean": true,
+  "scope": "New assessment and replay/control evidence only. All original tracked bytes, including prior evidence and submitted-source candidates, remain unchanged.",
+  "archived_winner_sources_imported_or_executed": false
+}

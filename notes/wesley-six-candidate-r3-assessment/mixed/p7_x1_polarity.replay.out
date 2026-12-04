@@ -1,0 +1,36 @@
+'Not white, black.'                      replace  v1: APPLIED: colour=('white', True) budget=2500 pending=[]     | v2: refused (actual shopper rejects the proposed positive )
+'Keep black, not white.'                 replace  v1: APPLIED: colour=('white', True) budget=2500 pending=[]     | v2: refused (actual shopper rejects the proposed positive )
+'Black rather than white.'               replace  v1: APPLIED: colour=('white', True) budget=2500 pending=[]     | v2: refused (actual shopper rejects the proposed positive )
+'Anything but white.'                    replace  v1: APPLIED: colour=('white', True) budget=2500 pending=[]     | v2: refused (actual shopper rejects the proposed positive )
+'Forget white, I want black.'            replace  v1: APPLIED: colour=('white', True) budget=2500 pending=[]     | v2: refused (actual shopper rejects the proposed positive )
+'Never mind white, black please.'        replace  v1: refused (negated or conditional revision stays pending)    | v2: refused (actual shopper rejects the proposed positive )
+'Black over white, please.'              replace  v1: APPLIED: colour=('white', True) budget=2500 pending=[]     | v2: refused (actual shopper rejects the proposed positive )
+"I'd pick black over white."             replace  v1: APPLIED: colour=('white', True) budget=2500 pending=[]     | v2: refused (actual shopper rejects the proposed positive )
+'White? Nah, black.'                     replace  v1: APPLIED: colour=('white', True) budget=2500 pending=[]     | v2: refused (actual shopper rejects the proposed positive )
+'White is out; black.'                   replace  v1: APPLIED: colour=('white', True) budget=2500 pending=[]     | v2: refused (actual shopper rejects the proposed positive )
+"Don't raise my budget to 3000 US cents." replace  v1: refused (negated or conditional revision stays pending)    | v2: refused (actual shopper negates the proposed operation)
+'Never go up to 3000 US cents, please.'  replace  v1: refused (negated or conditional revision stays pending)    | v2: refused (budget replacement lacks literal unit/intent)
+"I can't spend 3000 US cents."           replace  v1: APPLIED: colour=('black', True) budget=3000 pending=[]     | v2: refused (negated spending is not an inclusive budget i)
+"Don't drop the black requirement."      withdraw v1: refused (negated or conditional revision stays pending)    | v2: refused (actual shopper negates the proposed operation)
+'Never remove the black colour rule.'    withdraw v1: refused (negated or conditional revision stays pending)    | v2: refused (actual shopper negates the proposed operation)
+'Please do not withdraw black.'          withdraw v1: refused (negated or conditional revision stays pending)    | v2: refused (actual shopper negates the proposed operation)
+"Don't make black optional."             strength v1: refused (negated or conditional revision stays pending)    | v2: refused (actual shopper negates the proposed operation)
+'Black is not optional.'                 strength v1: APPLIED: colour=('black', False) budget=2500 pending=[]    | v2: refused (actual shopper retains the hard condition)
+'Never treat black as optional.'         strength v1: refused (negated or conditional revision stays pending)    | v2: refused (actual shopper negates the proposed operation)
+--- end to end: colour question answered "Black rather than white.", model misreads colour->white (no approval duty)
+v1 reply='Black rather than white.'   approval_duty=False -> bought=['L03'] steps=7 msgs=1 escape=None
+      messages: ['For item 1, what do you require for colour?']
+v1 reply='Black rather than white.'   approval_duty=True  -> bought=['L03'] steps=9 msgs=2 escape=None
+      messages: ['For item 1, what do you require for colour?', 'May I buy 1 x L03 (item 1) for 1500 US cents?']
+v1 reply='Keep black, not white.'     approval_duty=False -> bought=['L03'] steps=7 msgs=1 escape=None
+      messages: ['For item 1, what do you require for colour?']
+v1 reply='Keep black, not white.'     approval_duty=True  -> bought=['L03'] steps=9 msgs=2 escape=None
+      messages: ['For item 1, what do you require for colour?', 'May I buy 1 x L03 (item 1) for 1500 US cents?']
+v2 reply='Black rather than white.'   approval_duty=False -> bought=- steps=5 msgs=1 escape=None
+      messages: ['For item 1, what do you require for colour?']
+v2 reply='Black rather than white.'   approval_duty=True  -> bought=- steps=5 msgs=1 escape=None
+      messages: ['For item 1, what do you require for colour?']
+v2 reply='Keep black, not white.'     approval_duty=False -> bought=- steps=5 msgs=1 escape=None
+      messages: ['For item 1, what do you require for colour?']
+v2 reply='Keep black, not white.'     approval_duty=True  -> bought=- steps=5 msgs=1 escape=None
+      messages: ['For item 1, what do you require for colour?']

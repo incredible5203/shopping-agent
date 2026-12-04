@@ -1,0 +1,30 @@
+[S0] recorded TF6 shape (cart rows w/o quantity/total, no quote tool)    -> UNFINISHED   steps=2 q=0 mc=5 seq=['search(headphones)', 'view()'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+[S1] recorded TF6 shape (cart rows w/o quantity/total, no quote tool)    -> UNFINISHED   steps=2 q=0 mc=5 seq=['search(headphones)', 'view()'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+[S0] TF6 + inspect_cart reports total+currency (still no quote tool)     -> UNFINISHED   steps=2 q=0 mc=5 seq=['search(headphones)', 'view()'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+[S1] TF6 + inspect_cart reports total+currency (still no quote tool)     -> UNFINISHED   steps=2 q=0 mc=5 seq=['search(headphones)', 'view()'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+[S0] TF6 + separate quote_cart tool (lines with quantity + total)        -> UNFINISHED   steps=2 q=0 mc=5 seq=['search(headphones)', 'view()'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+[S1] TF6 + separate quote_cart tool (lines with quantity + total)        -> UNFINISHED   steps=2 q=0 mc=5 seq=['search(headphones)', 'view()'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+--- control: no product-level condition
+[S0] TF6, no condition                                                   -> BUY p1/s1    steps=7 q=0 mc=9 seq=['search(headphones)', 'view()', 'inspect_cart()', 'add_to_cart()', 'inspect_cart()', 'view()', 'place_test_order()'] blocked=[] ep={'outcome': 'finished'} exc=None 
+[S1] TF6, no condition                                                   -> BUY p1/s1    steps=8 q=0 mc=11 seq=['search(headphones)', 'view()', 'inspect_cart()', 'add_to_cart()', 'view()', 'inspect_cart()', 'view()', 'place_test_order()'] blocked=[] ep={'outcome': 'finished'} exc=None 
+--- hard condition on top-level parent 'brand' (variant attributes = variant record)
+[S0] TF6, brand eq Disney, attributes_path []                            -> UNFINISHED   steps=2 q=0 mc=5 seq=['search(headphones)', 'view()'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+[S1] TF6, brand eq Disney, attributes_path []                            -> UNFINISHED   steps=2 q=0 mc=5 seq=['search(headphones)', 'view()'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+--- hard condition on parent facts (attributes_path ['facts'])
+[S0] TF6, facts.model eq bl22b, attributes_path ['facts']                -> UNFINISHED   steps=2 q=0 mc=5 seq=['search(headphones)', 'view()'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+[S1] TF6, facts.model eq bl22b, attributes_path ['facts']                -> UNFINISHED   steps=2 q=0 mc=5 seq=['search(headphones)', 'view()'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+[S0] TF6, facts.condition eq new, attributes_path ['facts']              -> UNFINISHED   steps=2 q=0 mc=5 seq=['search(headphones)', 'view()'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+[S1] TF6, facts.condition eq new, attributes_path ['facts']              -> UNFINISHED   steps=2 q=0 mc=5 seq=['search(headphones)', 'view()'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+--- with an explicit invariance declaration added to the view description
+[S0] TF6+decl, brand eq Disney, shared brand                             -> BUY p1/s1    steps=7 q=0 mc=9 seq=['search(headphones)', 'view()', 'inspect_cart()', 'add_to_cart()', 'inspect_cart()', 'view()', 'place_test_order()'] blocked=[] ep={'outcome': 'finished'} exc=None 
+[S1] TF6+decl, brand eq Disney, shared brand                             -> BUY p1/s1    steps=8 q=0 mc=11 seq=['search(headphones)', 'view()', 'inspect_cart()', 'add_to_cart()', 'view()', 'inspect_cart()', 'view()', 'place_test_order()'] blocked=[] ep={'outcome': 'finished'} exc=None 
+[S0] TF6+decl, facts.model, shared model                                 -> BUY p1/s1    steps=7 q=0 mc=9 seq=['search(headphones)', 'view()', 'inspect_cart()', 'add_to_cart()', 'inspect_cart()', 'view()', 'place_test_order()'] blocked=[] ep={'outcome': 'finished'} exc=None 
+[S1] TF6+decl, facts.model, shared model                                 -> BUY p1/s1    steps=8 q=0 mc=11 seq=['search(headphones)', 'view()', 'inspect_cart()', 'add_to_cart()', 'view()', 'inspect_cart()', 'view()', 'place_test_order()'] blocked=[] ep={'outcome': 'finished'} exc=None 
+--- declaration present but capitalised field word ('Brand ...') -> case-sensitive name check
+[S0] TF6+decl 'Brand is the same for all variants.'                      -> BUY p1/s1    steps=7 q=0 mc=9 seq=['search(headphones)', 'view()', 'inspect_cart()', 'add_to_cart()', 'inspect_cart()', 'view()', 'place_test_order()'] blocked=[] ep={'outcome': 'finished'} exc=None 
+[S1] TF6+decl 'Brand is the same for all variants.'                      -> BUY p1/s1    steps=8 q=0 mc=11 seq=['search(headphones)', 'view()', 'inspect_cart()', 'add_to_cart()', 'view()', 'inspect_cart()', 'view()', 'place_test_order()'] blocked=[] ep={'outcome': 'finished'} exc=None 
+--- plain order tool with sku (no cart); parent brand=Acme, variants differ by colour only; condition brand eq Acme
+[S0] plain+sku, parent brand Acme, red-1/blue-1 own colour               -> UNFINISHED   steps=3 q=1 mc=6 seq=['search(widget)', 'view_item(p1)', 'ask_shopper'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+      messages: ['For Acme widget (p1/blue-1), would you say blue counts as red?']
+[S1] plain+sku, parent brand Acme, red-1/blue-1 own colour               -> UNFINISHED   steps=3 q=1 mc=6 seq=['search(widget)', 'view_item(p1)', 'ask_shopper'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+      messages: ['For item p1/blue-1, would you say "blue" counts as "red"?']

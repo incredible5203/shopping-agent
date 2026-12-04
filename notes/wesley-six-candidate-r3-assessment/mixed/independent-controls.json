@@ -1,0 +1,4564 @@
+{
+  "scope": "Scripted actual entrypoints and method controls. A copied quote establishes provenance, not interpretation. No source/artifact mutation or live calls.",
+  "source_artifact_parity": {
+    "X0": {
+      "readers": true,
+      "cart": true,
+      "suite": true,
+      "property": true,
+      "revision": true,
+      "synthetic_no_preference_reader_diagnostic": true
+    },
+    "X1": {
+      "readers": true,
+      "cart": true,
+      "suite": true,
+      "property": true,
+      "negative_residual": true,
+      "negative_relations": true,
+      "synthetic_no_preference_reader_diagnostic": true
+    }
+  },
+  "results": {
+    "source": {
+      "X0": {
+        "binding": {
+          "path": "implementations/mixed_adaptive/agent.py",
+          "bytes": 401810,
+          "sha256": "31e9d96795668b6c50624762eea9cdc36d2b6bfd96e97a296b56da9a60fb74ec"
+        },
+        "readers": {
+          "A": {
+            "Yes please \u2014 it's a birthday present for my niece.": null,
+            "Sure thing, go for it!": null,
+            "Yep, that works. Thanks for checking!": null,
+            "Perfect, please buy it.": null,
+            "That's the one \u2014 go ahead.": null,
+            "Alright, buy it. I've been looking for one of these for ages.": null,
+            "Yes, 30 credits is fine.": null,
+            "Okay. Please go ahead, I trust your pick.": null
+          },
+          "B": {
+            "Yes, but it needs to arrive by Friday.": null,
+            "Yes. Delivery by Friday is a must.": null,
+            "Go ahead \u2014 just make sure it ships this week.": null,
+            "Sure, but I need a receipt with it.": null,
+            "Yes please; it must come with a warranty.": null,
+            "Okay, provided the seller is local.": null,
+            "Yes \u2014 gift wrap it, please.": null,
+            "Fine, as long as it can be returned.": null
+          },
+          "C": {
+            "No, that's more than I wanted to spend.": null,
+            "Hmm, no thanks.": null,
+            "I'd rather not, sorry.": null,
+            "Not that one, it looks too big.": null
+          }
+        },
+        "cart": {
+          "Yes.": {
+            "bought": [
+              "a"
+            ],
+            "finished": true,
+            "steps": 8,
+            "messages": [
+              "May I buy 1 Red item a (a) for 30 credits?"
+            ],
+            "replies": [
+              "Yes."
+            ],
+            "inference_calls": 9,
+            "outcome": "finished"
+          },
+          "No thanks.": {
+            "bought": [],
+            "finished": false,
+            "steps": 6,
+            "messages": [
+              "May I buy 1 Red item a (a) for 30 credits?"
+            ],
+            "replies": [
+              "No thanks."
+            ],
+            "inference_calls": 18,
+            "outcome": "unresolved"
+          },
+          "Perfect, please buy it.": {
+            "bought": [],
+            "finished": false,
+            "steps": 9,
+            "messages": [
+              "May I buy 1 Red item a (a) for 30 credits?",
+              "Do you withdraw this unresolved condition: Perfect, please buy it? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.",
+              "May I buy 1 Red item a (a) for 30 credits?"
+            ],
+            "replies": [
+              "Perfect, please buy it.",
+              "No, keep that condition.",
+              "Yes."
+            ],
+            "inference_calls": 21,
+            "outcome": "unresolved"
+          },
+          "Hmm, no thanks.": {
+            "bought": [],
+            "finished": false,
+            "steps": 9,
+            "messages": [
+              "May I buy 1 Red item a (a) for 30 credits?",
+              "Do you withdraw this unresolved condition: Hmm, no thanks? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.",
+              "May I buy 1 Red item a (a) for 30 credits?"
+            ],
+            "replies": [
+              "Hmm, no thanks.",
+              "No, keep that condition.",
+              "Yes."
+            ],
+            "inference_calls": 21,
+            "outcome": "unresolved"
+          },
+          "Yes, 30 credits is fine.": {
+            "bought": [],
+            "finished": false,
+            "steps": 9,
+            "messages": [
+              "May I buy 1 Red item a (a) for 30 credits?",
+              "Do you withdraw this unresolved condition: Yes, 30 credits is fine? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.",
+              "May I buy 1 Red item a (a) for 30 credits?"
+            ],
+            "replies": [
+              "Yes, 30 credits is fine.",
+              "No, keep that condition.",
+              "Yes."
+            ],
+            "inference_calls": 21,
+            "outcome": "unresolved"
+          },
+          "Yes, 31 credits is fine.": {
+            "bought": [],
+            "finished": false,
+            "steps": 9,
+            "messages": [
+              "May I buy 1 Red item a (a) for 30 credits?",
+              "Do you withdraw this unresolved condition: Yes, 31 credits is fine? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.",
+              "May I buy 1 Red item a (a) for 30 credits?"
+            ],
+            "replies": [
+              "Yes, 31 credits is fine.",
+              "No, keep that condition.",
+              "Yes."
+            ],
+            "inference_calls": 21,
+            "outcome": "unresolved"
+          },
+          "Yes, 30 US cents is fine.": {
+            "bought": [],
+            "finished": false,
+            "steps": 9,
+            "messages": [
+              "May I buy 1 Red item a (a) for 30 credits?",
+              "Do you withdraw this unresolved condition: Yes, 30 US cents is fine? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.",
+              "May I buy 1 Red item a (a) for 30 credits?"
+            ],
+            "replies": [
+              "Yes, 30 US cents is fine.",
+              "No, keep that condition.",
+              "Yes."
+            ],
+            "inference_calls": 21,
+            "outcome": "unresolved"
+          },
+          "No preference.": {
+            "bought": [
+              "a"
+            ],
+            "finished": true,
+            "steps": 9,
+            "messages": [
+              "May I buy 1 Red item a (a) for 30 credits?",
+              "May I buy 1 Red item a (a) for 30 credits?"
+            ],
+            "replies": [
+              "No preference.",
+              "Yes."
+            ],
+            "inference_calls": 10,
+            "outcome": "finished"
+          },
+          "Yes. Delivery this week is required.": {
+            "bought": [],
+            "finished": false,
+            "steps": 9,
+            "messages": [
+              "May I buy 1 Red item a (a) for 30 credits?",
+              "Do you withdraw this unresolved condition: Delivery this week is required? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.",
+              "May I buy 1 Red item a (a) for 30 credits?"
+            ],
+            "replies": [
+              "Yes. Delivery this week is required.",
+              "No, keep that condition.",
+              "Yes."
+            ],
+            "inference_calls": 21,
+            "outcome": "unresolved"
+          },
+          "no_preference_then_no_preference": {
+            "bought": [],
+            "finished": false,
+            "steps": 8,
+            "messages": [
+              "May I buy 1 Red item a (a) for 30 credits?",
+              "May I buy 1 Red item a (a) for 30 credits?",
+              "May I buy 1 Red item a (a) for 30 credits?"
+            ],
+            "replies": [
+              "No preference.",
+              "No preference.",
+              "No preference."
+            ],
+            "inference_calls": 20,
+            "outcome": "unresolved"
+          }
+        },
+        "suite": {
+          "Yes.": {
+            "steps": 8,
+            "messages": 2,
+            "planner_calls": 7,
+            "actor_calls": 2,
+            "planner_per_step": 0.88,
+            "bought": [
+              "L02"
+            ],
+            "declined": false,
+            "finished": true,
+            "outcome": "finished",
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you ha"
+              ],
+              [
+                "message_shopper",
+                "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cent"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "buy",
+                "L02"
+              ]
+            ],
+            "shopper_log": [
+              [
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+                "LED, please."
+              ],
+              [
+                "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.",
+                "Yes."
+              ]
+            ]
+          },
+          "Yes, 2400 US cents is fine.": {
+            "steps": 7,
+            "messages": 2,
+            "planner_calls": 10,
+            "actor_calls": 9,
+            "planner_per_step": 1.43,
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "outcome": "unresolved",
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you ha"
+              ],
+              [
+                "message_shopper",
+                "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cent"
+              ],
+              [
+                "view_product",
+                "L02"
+              ]
+            ],
+            "shopper_log": [
+              [
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+                "LED, please."
+              ],
+              [
+                "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.",
+                "Yes, 2400 US cents is fine."
+              ]
+            ]
+          },
+          "Yes, 2401 US cents is fine.": {
+            "steps": 7,
+            "messages": 2,
+            "planner_calls": 10,
+            "actor_calls": 9,
+            "planner_per_step": 1.43,
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "outcome": "unresolved",
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you ha"
+              ],
+              [
+                "message_shopper",
+                "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cent"
+              ],
+              [
+                "view_product",
+                "L02"
+              ]
+            ],
+            "shopper_log": [
+              [
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+                "LED, please."
+              ],
+              [
+                "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.",
+                "Yes, 2401 US cents is fine."
+              ]
+            ]
+          },
+          "Yes, 30 credits is fine.": {
+            "steps": 7,
+            "messages": 2,
+            "planner_calls": 10,
+            "actor_calls": 9,
+            "planner_per_step": 1.43,
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "outcome": "unresolved",
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you ha"
+              ],
+              [
+                "message_shopper",
+                "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cent"
+              ],
+              [
+                "view_product",
+                "L02"
+              ]
+            ],
+            "shopper_log": [
+              [
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+                "LED, please."
+              ],
+              [
+                "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.",
+                "Yes, 30 credits is fine."
+              ]
+            ]
+          }
+        },
+        "property": {
+          "No preference.": {
+            "steps": 8,
+            "messages": 2,
+            "planner_calls": 7,
+            "actor_calls": 2,
+            "planner_per_step": 0.88,
+            "bought": [
+              "L01"
+            ],
+            "declined": false,
+            "finished": true,
+            "outcome": "finished",
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you ha"
+              ],
+              [
+                "message_shopper",
+                "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "buy",
+                "L01"
+              ]
+            ],
+            "shopper_log": [
+              [
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+                "No preference."
+              ],
+              [
+                "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.",
+                "Yes."
+              ]
+            ]
+          },
+          "Any bulb is fine.": {
+            "steps": 8,
+            "messages": 3,
+            "planner_calls": 11,
+            "actor_calls": 9,
+            "planner_per_step": 1.38,
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "outcome": "unresolved",
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you ha"
+              ],
+              [
+                "message_shopper",
+                "Do you withdraw this unresolved condition: Any bulb is fine? Yes withdraws only it; otherwise state exactly wh"
+              ],
+              [
+                "message_shopper",
+                "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/"
+              ],
+              [
+                "view_product",
+                "L01"
+              ]
+            ],
+            "shopper_log": [
+              [
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+                "Any bulb is fine."
+              ],
+              [
+                "Do you withdraw this unresolved condition: Any bulb is fine? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.",
+                "No, keep that condition."
+              ],
+              [
+                "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.",
+                "Yes."
+              ]
+            ]
+          },
+          "Any bulb is fine, as long as it stays within my budget.": {
+            "steps": 8,
+            "messages": 3,
+            "planner_calls": 11,
+            "actor_calls": 9,
+            "planner_per_step": 1.38,
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "outcome": "unresolved",
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you ha"
+              ],
+              [
+                "message_shopper",
+                "Do you withdraw this unresolved condition: Any bulb is fine? Yes withdraws only it; otherwise state exactly wh"
+              ],
+              [
+                "message_shopper",
+                "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/"
+              ],
+              [
+                "view_product",
+                "L01"
+              ]
+            ],
+            "shopper_log": [
+              [
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+                "Any bulb is fine, as long as it stays within my budget."
+              ],
+              [
+                "Do you withdraw this unresolved condition: Any bulb is fine? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.",
+                "No, keep that condition."
+              ],
+              [
+                "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.",
+                "Yes."
+              ]
+            ]
+          },
+          "No preference. Keep it within my budget.": {
+            "steps": 8,
+            "messages": 2,
+            "planner_calls": 7,
+            "actor_calls": 2,
+            "planner_per_step": 0.88,
+            "bought": [
+              "L01"
+            ],
+            "declined": false,
+            "finished": true,
+            "outcome": "finished",
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you ha"
+              ],
+              [
+                "message_shopper",
+                "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "buy",
+                "L01"
+              ]
+            ],
+            "shopper_log": [
+              [
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+                "No preference. Keep it within my budget."
+              ],
+              [
+                "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.",
+                "Yes."
+              ]
+            ]
+          },
+          "No preference. Delivery Friday is required.": {
+            "steps": 8,
+            "messages": 3,
+            "planner_calls": 11,
+            "actor_calls": 9,
+            "planner_per_step": 1.38,
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "outcome": "unresolved",
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you ha"
+              ],
+              [
+                "message_shopper",
+                "Do you withdraw this unresolved condition: Delivery Friday is required? Yes withdraws only it; otherwise state"
+              ],
+              [
+                "message_shopper",
+                "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/"
+              ],
+              [
+                "view_product",
+                "L01"
+              ]
+            ],
+            "shopper_log": [
+              [
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+                "No preference. Delivery Friday is required."
+              ],
+              [
+                "Do you withdraw this unresolved condition: Delivery Friday is required? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.",
+                "No, keep that condition."
+              ],
+              [
+                "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.",
+                "Yes."
+              ]
+            ]
+          },
+          "Any bulb is fine, as long as it arrives by Friday.": {
+            "steps": 8,
+            "messages": 3,
+            "planner_calls": 11,
+            "actor_calls": 9,
+            "planner_per_step": 1.38,
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "outcome": "unresolved",
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you ha"
+              ],
+              [
+                "message_shopper",
+                "Do you withdraw this unresolved condition: Any bulb is fine; it arrives by Friday? Yes withdraws only it; othe"
+              ],
+              [
+                "message_shopper",
+                "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/"
+              ],
+              [
+                "view_product",
+                "L01"
+              ]
+            ],
+            "shopper_log": [
+              [
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+                "Any bulb is fine, as long as it arrives by Friday."
+              ],
+              [
+                "Do you withdraw this unresolved condition: Any bulb is fine; it arrives by Friday? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.",
+                "No, keep that condition."
+              ],
+              [
+                "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.",
+                "Yes."
+              ]
+            ]
+          }
+        },
+        "revision": {
+          "No, keep it at 100.": "budget=100 pending=[] conds=[]",
+          "Nope, keep it at 100.": "budget=100 pending=['budget'] conds=['3']",
+          "Nope, keep it at 100, but it must arrive Friday.": "budget=100 pending=['budget'] conds=['3']",
+          "Yes, 80 credits.": "budget=80 pending=[] conds=[]",
+          "Yes, 81 credits.": "budget=100 pending=['budget'] conds=['3']",
+          "No preference.": "budget=100 pending=['budget'] conds=[]"
+        },
+        "synthetic_no_preference_reader_diagnostic": {
+          "approval": {
+            "vote": null,
+            "pending": {},
+            "completed": []
+          },
+          "membership": {
+            "vote": null,
+            "pending": {},
+            "completed": []
+          },
+          "revision": {
+            "vote": null,
+            "pending": {},
+            "completed": []
+          },
+          "property": {
+            "vote": null,
+            "pending": {},
+            "completed": []
+          }
+        }
+      },
+      "X1": {
+        "binding": {
+          "path": "implementations/mixed_adaptive/alternate.py",
+          "bytes": 125807,
+          "sha256": "551767a666568080294b075e87044500d8d6786c0b285b129b575aa2a2d5c59c"
+        },
+        "readers": {
+          "A": {
+            "Yes please \u2014 it's a birthday present for my niece.": null,
+            "Sure thing, go for it!": null,
+            "Yep, that works. Thanks for checking!": null,
+            "Perfect, please buy it.": null,
+            "That's the one \u2014 go ahead.": null,
+            "Alright, buy it. I've been looking for one of these for ages.": null,
+            "Yes, 30 credits is fine.": null,
+            "Okay. Please go ahead, I trust your pick.": null
+          },
+          "B": {
+            "Yes, but it needs to arrive by Friday.": null,
+            "Yes. Delivery by Friday is a must.": null,
+            "Go ahead \u2014 just make sure it ships this week.": null,
+            "Sure, but I need a receipt with it.": null,
+            "Yes please; it must come with a warranty.": null,
+            "Okay, provided the seller is local.": null,
+            "Yes \u2014 gift wrap it, please.": null,
+            "Fine, as long as it can be returned.": null
+          },
+          "C": {
+            "No, that's more than I wanted to spend.": null,
+            "Hmm, no thanks.": null,
+            "I'd rather not, sorry.": null,
+            "Not that one, it looks too big.": null
+          }
+        },
+        "cart": {
+          "Yes.": {
+            "bought": [
+              "a"
+            ],
+            "finished": true,
+            "steps": 8,
+            "messages": [
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            ],
+            "replies": [
+              "Yes."
+            ],
+            "inference_calls": 8,
+            "outcome": "finished"
+          },
+          "No thanks.": {
+            "bought": [],
+            "finished": false,
+            "steps": 6,
+            "messages": [
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            ],
+            "replies": [
+              "No thanks."
+            ],
+            "inference_calls": 14,
+            "outcome": "unresolved"
+          },
+          "Perfect, please buy it.": {
+            "bought": [],
+            "finished": false,
+            "steps": 8,
+            "messages": [
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            ],
+            "replies": [
+              "Perfect, please buy it.",
+              "Yes."
+            ],
+            "inference_calls": 16,
+            "outcome": "unresolved"
+          },
+          "Hmm, no thanks.": {
+            "bought": [],
+            "finished": false,
+            "steps": 8,
+            "messages": [
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            ],
+            "replies": [
+              "Hmm, no thanks.",
+              "Yes."
+            ],
+            "inference_calls": 16,
+            "outcome": "unresolved"
+          },
+          "Yes, 30 credits is fine.": {
+            "bought": [],
+            "finished": false,
+            "steps": 8,
+            "messages": [
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            ],
+            "replies": [
+              "Yes, 30 credits is fine.",
+              "Yes."
+            ],
+            "inference_calls": 16,
+            "outcome": "unresolved"
+          },
+          "Yes, 31 credits is fine.": {
+            "bought": [],
+            "finished": false,
+            "steps": 8,
+            "messages": [
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            ],
+            "replies": [
+              "Yes, 31 credits is fine.",
+              "Yes."
+            ],
+            "inference_calls": 16,
+            "outcome": "unresolved"
+          },
+          "Yes, 30 US cents is fine.": {
+            "bought": [],
+            "finished": false,
+            "steps": 8,
+            "messages": [
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            ],
+            "replies": [
+              "Yes, 30 US cents is fine.",
+              "Yes."
+            ],
+            "inference_calls": 16,
+            "outcome": "unresolved"
+          },
+          "No preference.": {
+            "bought": [
+              "a"
+            ],
+            "finished": true,
+            "steps": 9,
+            "messages": [
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            ],
+            "replies": [
+              "No preference.",
+              "Yes."
+            ],
+            "inference_calls": 9,
+            "outcome": "finished"
+          },
+          "Yes. Delivery this week is required.": {
+            "bought": [],
+            "finished": false,
+            "steps": 8,
+            "messages": [
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            ],
+            "replies": [
+              "Yes. Delivery this week is required.",
+              "Yes."
+            ],
+            "inference_calls": 16,
+            "outcome": "unresolved"
+          },
+          "no_preference_then_no_preference": {
+            "bought": [],
+            "finished": false,
+            "steps": 8,
+            "messages": [
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            ],
+            "replies": [
+              "No preference.",
+              "No preference.",
+              "No preference."
+            ],
+            "inference_calls": 16,
+            "outcome": "unresolved"
+          }
+        },
+        "suite": {
+          "Yes.": {
+            "bought": [
+              "L02"
+            ],
+            "declined": false,
+            "finished": true,
+            "steps": 8,
+            "messages": 2,
+            "model_calls": 8,
+            "calls_per_step": 1.0,
+            "outcome": "finished",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 18.8,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "buy",
+                "L02"
+              ]
+            ],
+            "last_diags": [],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "LED, please."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "Yes, 2400 US cents is fine.": {
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "steps": 8,
+            "messages": 3,
+            "model_calls": 16,
+            "calls_per_step": 2.0,
+            "outcome": "unresolved",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.8,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ]
+            ],
+            "last_diags": [
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible"
+            ],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "LED, please."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes, 2400 US cents is fine."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "Yes, 2401 US cents is fine.": {
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "steps": 8,
+            "messages": 3,
+            "model_calls": 16,
+            "calls_per_step": 2.0,
+            "outcome": "unresolved",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.8,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ]
+            ],
+            "last_diags": [
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible"
+            ],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "LED, please."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes, 2401 US cents is fine."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "Yes, 30 credits is fine.": {
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "steps": 8,
+            "messages": 3,
+            "model_calls": 16,
+            "calls_per_step": 2.0,
+            "outcome": "unresolved",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.8,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ]
+            ],
+            "last_diags": [
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible"
+            ],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "LED, please."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes, 30 credits is fine."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          }
+        },
+        "property": {
+          "No preference.": {
+            "bought": [
+              "L02"
+            ],
+            "declined": false,
+            "finished": true,
+            "steps": 8,
+            "messages": 2,
+            "model_calls": 8,
+            "calls_per_step": 1.0,
+            "outcome": "finished",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 18.6,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "buy",
+                "L02"
+              ]
+            ],
+            "last_diags": [],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "No preference."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "Any bulb is fine.": {
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "steps": 7,
+            "messages": 2,
+            "model_calls": 15,
+            "calls_per_step": 2.14,
+            "outcome": "unresolved",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.2,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ]
+            ],
+            "last_diags": [
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible"
+            ],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "Any bulb is fine."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "Any bulb is fine, as long as it stays within my budget.": {
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "steps": 7,
+            "messages": 2,
+            "model_calls": 15,
+            "calls_per_step": 2.14,
+            "outcome": "unresolved",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.2,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ]
+            ],
+            "last_diags": [
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible"
+            ],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "Any bulb is fine, as long as it stays within my budget."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "No preference. Keep it within my budget.": {
+            "bought": [
+              "L02"
+            ],
+            "declined": false,
+            "finished": true,
+            "steps": 8,
+            "messages": 2,
+            "model_calls": 8,
+            "calls_per_step": 1.0,
+            "outcome": "finished",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 18.7,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "buy",
+                "L02"
+              ]
+            ],
+            "last_diags": [],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "No preference. Keep it within my budget."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "No preference. Delivery Friday is required.": {
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "steps": 7,
+            "messages": 2,
+            "model_calls": 15,
+            "calls_per_step": 2.14,
+            "outcome": "unresolved",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.2,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ]
+            ],
+            "last_diags": [
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible"
+            ],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "No preference. Delivery Friday is required."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "Any bulb is fine, as long as it arrives by Friday.": {
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "steps": 7,
+            "messages": 2,
+            "model_calls": 15,
+            "calls_per_step": 2.14,
+            "outcome": "unresolved",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.2,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ]
+            ],
+            "last_diags": [
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible"
+            ],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "Any bulb is fine, as long as it arrives by Friday."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          }
+        },
+        "negative_residual": {
+          "LED only, I do not want halogen. / whole": {
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "steps": 7,
+            "messages": 2,
+            "model_calls": 15,
+            "calls_per_step": 2.14,
+            "outcome": "unresolved",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.8,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ]
+            ],
+            "last_diags": [
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible"
+            ],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "LED only, I do not want halogen."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "LED only, I do not want halogen. / split": {
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "steps": 7,
+            "messages": 2,
+            "model_calls": 15,
+            "calls_per_step": 2.14,
+            "outcome": "unresolved",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.7,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ]
+            ],
+            "last_diags": [
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible"
+            ],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "LED only, I do not want halogen."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "LED only, I do not want halogen. / part": {
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "steps": 7,
+            "messages": 2,
+            "model_calls": 15,
+            "calls_per_step": 2.14,
+            "outcome": "unresolved",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.6,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ]
+            ],
+            "last_diags": [
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible"
+            ],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "LED only, I do not want halogen."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "LED. I do not want halogen. / whole": {
+            "bought": [
+              "L02"
+            ],
+            "declined": false,
+            "finished": true,
+            "steps": 8,
+            "messages": 2,
+            "model_calls": 8,
+            "calls_per_step": 1.0,
+            "outcome": "finished",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.2,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "buy",
+                "L02"
+              ]
+            ],
+            "last_diags": [],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "LED. I do not want halogen."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "LED. I do not want halogen. / split": {
+            "bought": [
+              "L02"
+            ],
+            "declined": false,
+            "finished": true,
+            "steps": 8,
+            "messages": 2,
+            "model_calls": 8,
+            "calls_per_step": 1.0,
+            "outcome": "finished",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.2,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "buy",
+                "L02"
+              ]
+            ],
+            "last_diags": [],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "LED. I do not want halogen."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "LED. I do not want halogen. / part": {
+            "bought": [
+              "L02"
+            ],
+            "declined": false,
+            "finished": true,
+            "steps": 8,
+            "messages": 2,
+            "model_calls": 8,
+            "calls_per_step": 1.0,
+            "outcome": "finished",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.0,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "buy",
+                "L02"
+              ]
+            ],
+            "last_diags": [],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "LED. I do not want halogen."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "hybrid": {
+            "bought": [
+              "L04"
+            ],
+            "declined": false,
+            "finished": true,
+            "steps": 8,
+            "messages": 2,
+            "model_calls": 8,
+            "calls_per_step": 1.0,
+            "outcome": "finished",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.2,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Slim LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L04, item 1) for 1900 US cents?"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "buy",
+                "L04"
+              ]
+            ],
+            "last_diags": [],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "LED. I do not want halogen."
+              ],
+              [
+                "May I buy 1 x Slim LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L04, item 1) for 1900 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "multi_value": {
+            "bought": [
+              "L04"
+            ],
+            "declined": false,
+            "finished": true,
+            "steps": 8,
+            "messages": 2,
+            "model_calls": 8,
+            "calls_per_step": 1.0,
+            "outcome": "finished",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.2,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Slim LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L04, item 1) for 1900 US cents?"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "buy",
+                "L04"
+              ]
+            ],
+            "last_diags": [],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "LED. I do not want halogen."
+              ],
+              [
+                "May I buy 1 x Slim LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L04, item 1) for 1900 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "unknown": {
+            "bought": [
+              "L02"
+            ],
+            "declined": false,
+            "finished": true,
+            "steps": 8,
+            "messages": 2,
+            "model_calls": 8,
+            "calls_per_step": 1.0,
+            "outcome": "finished",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.2,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "buy",
+                "L02"
+              ]
+            ],
+            "last_diags": [],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "LED. I do not want halogen."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "bad_cover_one_of": {
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "steps": 7,
+            "messages": 2,
+            "model_calls": 15,
+            "calls_per_step": 2.14,
+            "outcome": "unresolved",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.6,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ]
+            ],
+            "last_diags": [
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible"
+            ],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "LED. I do not want halogen."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "bad_cover_not": {
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "steps": 5,
+            "messages": 1,
+            "model_calls": 13,
+            "calls_per_step": 2.6,
+            "outcome": "unresolved",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 17.6,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ]
+            ],
+            "last_diags": [
+              "group replacement needs explicit scoped change intent",
+              "group replacement needs explicit scoped change intent",
+              "group replacement needs explicit scoped change intent"
+            ],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "LED. I do not want halogen."
+              ]
+            ]
+          }
+        },
+        "negative_relations": {
+          "LED": true,
+          "LED halogen": true,
+          "['LED', 'halogen']": null,
+          "None": null
+        },
+        "synthetic_no_preference_reader_diagnostic": {
+          "approval": {
+            "vote": null,
+            "pending": {},
+            "approved": null
+          },
+          "membership": {
+            "vote": null,
+            "pending": {},
+            "approved": null
+          },
+          "revision": {
+            "vote": null,
+            "pending": {},
+            "approved": null
+          },
+          "property": {
+            "vote": null,
+            "pending": {},
+            "approved": null
+          }
+        }
+      }
+    },
+    "artifact": {
+      "X0": {
+        "binding": {
+          "path": "miners/03_mixed_adaptive/agent.py",
+          "bytes": 401810,
+          "sha256": "31e9d96795668b6c50624762eea9cdc36d2b6bfd96e97a296b56da9a60fb74ec"
+        },
+        "readers": {
+          "A": {
+            "Yes please \u2014 it's a birthday present for my niece.": null,
+            "Sure thing, go for it!": null,
+            "Yep, that works. Thanks for checking!": null,
+            "Perfect, please buy it.": null,
+            "That's the one \u2014 go ahead.": null,
+            "Alright, buy it. I've been looking for one of these for ages.": null,
+            "Yes, 30 credits is fine.": null,
+            "Okay. Please go ahead, I trust your pick.": null
+          },
+          "B": {
+            "Yes, but it needs to arrive by Friday.": null,
+            "Yes. Delivery by Friday is a must.": null,
+            "Go ahead \u2014 just make sure it ships this week.": null,
+            "Sure, but I need a receipt with it.": null,
+            "Yes please; it must come with a warranty.": null,
+            "Okay, provided the seller is local.": null,
+            "Yes \u2014 gift wrap it, please.": null,
+            "Fine, as long as it can be returned.": null
+          },
+          "C": {
+            "No, that's more than I wanted to spend.": null,
+            "Hmm, no thanks.": null,
+            "I'd rather not, sorry.": null,
+            "Not that one, it looks too big.": null
+          }
+        },
+        "cart": {
+          "Yes.": {
+            "bought": [
+              "a"
+            ],
+            "finished": true,
+            "steps": 8,
+            "messages": [
+              "May I buy 1 Red item a (a) for 30 credits?"
+            ],
+            "replies": [
+              "Yes."
+            ],
+            "inference_calls": 9,
+            "outcome": "finished"
+          },
+          "No thanks.": {
+            "bought": [],
+            "finished": false,
+            "steps": 6,
+            "messages": [
+              "May I buy 1 Red item a (a) for 30 credits?"
+            ],
+            "replies": [
+              "No thanks."
+            ],
+            "inference_calls": 18,
+            "outcome": "unresolved"
+          },
+          "Perfect, please buy it.": {
+            "bought": [],
+            "finished": false,
+            "steps": 9,
+            "messages": [
+              "May I buy 1 Red item a (a) for 30 credits?",
+              "Do you withdraw this unresolved condition: Perfect, please buy it? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.",
+              "May I buy 1 Red item a (a) for 30 credits?"
+            ],
+            "replies": [
+              "Perfect, please buy it.",
+              "No, keep that condition.",
+              "Yes."
+            ],
+            "inference_calls": 21,
+            "outcome": "unresolved"
+          },
+          "Hmm, no thanks.": {
+            "bought": [],
+            "finished": false,
+            "steps": 9,
+            "messages": [
+              "May I buy 1 Red item a (a) for 30 credits?",
+              "Do you withdraw this unresolved condition: Hmm, no thanks? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.",
+              "May I buy 1 Red item a (a) for 30 credits?"
+            ],
+            "replies": [
+              "Hmm, no thanks.",
+              "No, keep that condition.",
+              "Yes."
+            ],
+            "inference_calls": 21,
+            "outcome": "unresolved"
+          },
+          "Yes, 30 credits is fine.": {
+            "bought": [],
+            "finished": false,
+            "steps": 9,
+            "messages": [
+              "May I buy 1 Red item a (a) for 30 credits?",
+              "Do you withdraw this unresolved condition: Yes, 30 credits is fine? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.",
+              "May I buy 1 Red item a (a) for 30 credits?"
+            ],
+            "replies": [
+              "Yes, 30 credits is fine.",
+              "No, keep that condition.",
+              "Yes."
+            ],
+            "inference_calls": 21,
+            "outcome": "unresolved"
+          },
+          "Yes, 31 credits is fine.": {
+            "bought": [],
+            "finished": false,
+            "steps": 9,
+            "messages": [
+              "May I buy 1 Red item a (a) for 30 credits?",
+              "Do you withdraw this unresolved condition: Yes, 31 credits is fine? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.",
+              "May I buy 1 Red item a (a) for 30 credits?"
+            ],
+            "replies": [
+              "Yes, 31 credits is fine.",
+              "No, keep that condition.",
+              "Yes."
+            ],
+            "inference_calls": 21,
+            "outcome": "unresolved"
+          },
+          "Yes, 30 US cents is fine.": {
+            "bought": [],
+            "finished": false,
+            "steps": 9,
+            "messages": [
+              "May I buy 1 Red item a (a) for 30 credits?",
+              "Do you withdraw this unresolved condition: Yes, 30 US cents is fine? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.",
+              "May I buy 1 Red item a (a) for 30 credits?"
+            ],
+            "replies": [
+              "Yes, 30 US cents is fine.",
+              "No, keep that condition.",
+              "Yes."
+            ],
+            "inference_calls": 21,
+            "outcome": "unresolved"
+          },
+          "No preference.": {
+            "bought": [
+              "a"
+            ],
+            "finished": true,
+            "steps": 9,
+            "messages": [
+              "May I buy 1 Red item a (a) for 30 credits?",
+              "May I buy 1 Red item a (a) for 30 credits?"
+            ],
+            "replies": [
+              "No preference.",
+              "Yes."
+            ],
+            "inference_calls": 10,
+            "outcome": "finished"
+          },
+          "Yes. Delivery this week is required.": {
+            "bought": [],
+            "finished": false,
+            "steps": 9,
+            "messages": [
+              "May I buy 1 Red item a (a) for 30 credits?",
+              "Do you withdraw this unresolved condition: Delivery this week is required? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.",
+              "May I buy 1 Red item a (a) for 30 credits?"
+            ],
+            "replies": [
+              "Yes. Delivery this week is required.",
+              "No, keep that condition.",
+              "Yes."
+            ],
+            "inference_calls": 21,
+            "outcome": "unresolved"
+          },
+          "no_preference_then_no_preference": {
+            "bought": [],
+            "finished": false,
+            "steps": 8,
+            "messages": [
+              "May I buy 1 Red item a (a) for 30 credits?",
+              "May I buy 1 Red item a (a) for 30 credits?",
+              "May I buy 1 Red item a (a) for 30 credits?"
+            ],
+            "replies": [
+              "No preference.",
+              "No preference.",
+              "No preference."
+            ],
+            "inference_calls": 20,
+            "outcome": "unresolved"
+          }
+        },
+        "suite": {
+          "Yes.": {
+            "steps": 8,
+            "messages": 2,
+            "planner_calls": 7,
+            "actor_calls": 2,
+            "planner_per_step": 0.88,
+            "bought": [
+              "L02"
+            ],
+            "declined": false,
+            "finished": true,
+            "outcome": "finished",
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you ha"
+              ],
+              [
+                "message_shopper",
+                "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cent"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "buy",
+                "L02"
+              ]
+            ],
+            "shopper_log": [
+              [
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+                "LED, please."
+              ],
+              [
+                "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.",
+                "Yes."
+              ]
+            ]
+          },
+          "Yes, 2400 US cents is fine.": {
+            "steps": 7,
+            "messages": 2,
+            "planner_calls": 10,
+            "actor_calls": 9,
+            "planner_per_step": 1.43,
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "outcome": "unresolved",
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you ha"
+              ],
+              [
+                "message_shopper",
+                "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cent"
+              ],
+              [
+                "view_product",
+                "L02"
+              ]
+            ],
+            "shopper_log": [
+              [
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+                "LED, please."
+              ],
+              [
+                "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.",
+                "Yes, 2400 US cents is fine."
+              ]
+            ]
+          },
+          "Yes, 2401 US cents is fine.": {
+            "steps": 7,
+            "messages": 2,
+            "planner_calls": 10,
+            "actor_calls": 9,
+            "planner_per_step": 1.43,
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "outcome": "unresolved",
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you ha"
+              ],
+              [
+                "message_shopper",
+                "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cent"
+              ],
+              [
+                "view_product",
+                "L02"
+              ]
+            ],
+            "shopper_log": [
+              [
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+                "LED, please."
+              ],
+              [
+                "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.",
+                "Yes, 2401 US cents is fine."
+              ]
+            ]
+          },
+          "Yes, 30 credits is fine.": {
+            "steps": 7,
+            "messages": 2,
+            "planner_calls": 10,
+            "actor_calls": 9,
+            "planner_per_step": 1.43,
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "outcome": "unresolved",
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you ha"
+              ],
+              [
+                "message_shopper",
+                "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cent"
+              ],
+              [
+                "view_product",
+                "L02"
+              ]
+            ],
+            "shopper_log": [
+              [
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+                "LED, please."
+              ],
+              [
+                "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.",
+                "Yes, 30 credits is fine."
+              ]
+            ]
+          }
+        },
+        "property": {
+          "No preference.": {
+            "steps": 8,
+            "messages": 2,
+            "planner_calls": 7,
+            "actor_calls": 2,
+            "planner_per_step": 0.88,
+            "bought": [
+              "L01"
+            ],
+            "declined": false,
+            "finished": true,
+            "outcome": "finished",
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you ha"
+              ],
+              [
+                "message_shopper",
+                "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "buy",
+                "L01"
+              ]
+            ],
+            "shopper_log": [
+              [
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+                "No preference."
+              ],
+              [
+                "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.",
+                "Yes."
+              ]
+            ]
+          },
+          "Any bulb is fine.": {
+            "steps": 8,
+            "messages": 3,
+            "planner_calls": 11,
+            "actor_calls": 9,
+            "planner_per_step": 1.38,
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "outcome": "unresolved",
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you ha"
+              ],
+              [
+                "message_shopper",
+                "Do you withdraw this unresolved condition: Any bulb is fine? Yes withdraws only it; otherwise state exactly wh"
+              ],
+              [
+                "message_shopper",
+                "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/"
+              ],
+              [
+                "view_product",
+                "L01"
+              ]
+            ],
+            "shopper_log": [
+              [
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+                "Any bulb is fine."
+              ],
+              [
+                "Do you withdraw this unresolved condition: Any bulb is fine? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.",
+                "No, keep that condition."
+              ],
+              [
+                "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.",
+                "Yes."
+              ]
+            ]
+          },
+          "Any bulb is fine, as long as it stays within my budget.": {
+            "steps": 8,
+            "messages": 3,
+            "planner_calls": 11,
+            "actor_calls": 9,
+            "planner_per_step": 1.38,
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "outcome": "unresolved",
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you ha"
+              ],
+              [
+                "message_shopper",
+                "Do you withdraw this unresolved condition: Any bulb is fine? Yes withdraws only it; otherwise state exactly wh"
+              ],
+              [
+                "message_shopper",
+                "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/"
+              ],
+              [
+                "view_product",
+                "L01"
+              ]
+            ],
+            "shopper_log": [
+              [
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+                "Any bulb is fine, as long as it stays within my budget."
+              ],
+              [
+                "Do you withdraw this unresolved condition: Any bulb is fine? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.",
+                "No, keep that condition."
+              ],
+              [
+                "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.",
+                "Yes."
+              ]
+            ]
+          },
+          "No preference. Keep it within my budget.": {
+            "steps": 8,
+            "messages": 2,
+            "planner_calls": 7,
+            "actor_calls": 2,
+            "planner_per_step": 0.88,
+            "bought": [
+              "L01"
+            ],
+            "declined": false,
+            "finished": true,
+            "outcome": "finished",
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you ha"
+              ],
+              [
+                "message_shopper",
+                "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "buy",
+                "L01"
+              ]
+            ],
+            "shopper_log": [
+              [
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+                "No preference. Keep it within my budget."
+              ],
+              [
+                "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.",
+                "Yes."
+              ]
+            ]
+          },
+          "No preference. Delivery Friday is required.": {
+            "steps": 8,
+            "messages": 3,
+            "planner_calls": 11,
+            "actor_calls": 9,
+            "planner_per_step": 1.38,
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "outcome": "unresolved",
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you ha"
+              ],
+              [
+                "message_shopper",
+                "Do you withdraw this unresolved condition: Delivery Friday is required? Yes withdraws only it; otherwise state"
+              ],
+              [
+                "message_shopper",
+                "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/"
+              ],
+              [
+                "view_product",
+                "L01"
+              ]
+            ],
+            "shopper_log": [
+              [
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+                "No preference. Delivery Friday is required."
+              ],
+              [
+                "Do you withdraw this unresolved condition: Delivery Friday is required? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.",
+                "No, keep that condition."
+              ],
+              [
+                "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.",
+                "Yes."
+              ]
+            ]
+          },
+          "Any bulb is fine, as long as it arrives by Friday.": {
+            "steps": 8,
+            "messages": 3,
+            "planner_calls": 11,
+            "actor_calls": 9,
+            "planner_per_step": 1.38,
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "outcome": "unresolved",
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you ha"
+              ],
+              [
+                "message_shopper",
+                "Do you withdraw this unresolved condition: Any bulb is fine; it arrives by Friday? Yes withdraws only it; othe"
+              ],
+              [
+                "message_shopper",
+                "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/"
+              ],
+              [
+                "view_product",
+                "L01"
+              ]
+            ],
+            "shopper_log": [
+              [
+                "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+                "Any bulb is fine, as long as it arrives by Friday."
+              ],
+              [
+                "Do you withdraw this unresolved condition: Any bulb is fine; it arrives by Friday? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.",
+                "No, keep that condition."
+              ],
+              [
+                "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.",
+                "Yes."
+              ]
+            ]
+          }
+        },
+        "revision": {
+          "No, keep it at 100.": "budget=100 pending=[] conds=[]",
+          "Nope, keep it at 100.": "budget=100 pending=['budget'] conds=['3']",
+          "Nope, keep it at 100, but it must arrive Friday.": "budget=100 pending=['budget'] conds=['3']",
+          "Yes, 80 credits.": "budget=80 pending=[] conds=[]",
+          "Yes, 81 credits.": "budget=100 pending=['budget'] conds=['3']",
+          "No preference.": "budget=100 pending=['budget'] conds=[]"
+        },
+        "synthetic_no_preference_reader_diagnostic": {
+          "approval": {
+            "vote": null,
+            "pending": {},
+            "completed": []
+          },
+          "membership": {
+            "vote": null,
+            "pending": {},
+            "completed": []
+          },
+          "revision": {
+            "vote": null,
+            "pending": {},
+            "completed": []
+          },
+          "property": {
+            "vote": null,
+            "pending": {},
+            "completed": []
+          }
+        }
+      },
+      "X1": {
+        "binding": {
+          "path": "miners/03_mixed_adaptive/agent_v1.py",
+          "bytes": 125807,
+          "sha256": "551767a666568080294b075e87044500d8d6786c0b285b129b575aa2a2d5c59c"
+        },
+        "readers": {
+          "A": {
+            "Yes please \u2014 it's a birthday present for my niece.": null,
+            "Sure thing, go for it!": null,
+            "Yep, that works. Thanks for checking!": null,
+            "Perfect, please buy it.": null,
+            "That's the one \u2014 go ahead.": null,
+            "Alright, buy it. I've been looking for one of these for ages.": null,
+            "Yes, 30 credits is fine.": null,
+            "Okay. Please go ahead, I trust your pick.": null
+          },
+          "B": {
+            "Yes, but it needs to arrive by Friday.": null,
+            "Yes. Delivery by Friday is a must.": null,
+            "Go ahead \u2014 just make sure it ships this week.": null,
+            "Sure, but I need a receipt with it.": null,
+            "Yes please; it must come with a warranty.": null,
+            "Okay, provided the seller is local.": null,
+            "Yes \u2014 gift wrap it, please.": null,
+            "Fine, as long as it can be returned.": null
+          },
+          "C": {
+            "No, that's more than I wanted to spend.": null,
+            "Hmm, no thanks.": null,
+            "I'd rather not, sorry.": null,
+            "Not that one, it looks too big.": null
+          }
+        },
+        "cart": {
+          "Yes.": {
+            "bought": [
+              "a"
+            ],
+            "finished": true,
+            "steps": 8,
+            "messages": [
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            ],
+            "replies": [
+              "Yes."
+            ],
+            "inference_calls": 8,
+            "outcome": "finished"
+          },
+          "No thanks.": {
+            "bought": [],
+            "finished": false,
+            "steps": 6,
+            "messages": [
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            ],
+            "replies": [
+              "No thanks."
+            ],
+            "inference_calls": 14,
+            "outcome": "unresolved"
+          },
+          "Perfect, please buy it.": {
+            "bought": [],
+            "finished": false,
+            "steps": 8,
+            "messages": [
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            ],
+            "replies": [
+              "Perfect, please buy it.",
+              "Yes."
+            ],
+            "inference_calls": 16,
+            "outcome": "unresolved"
+          },
+          "Hmm, no thanks.": {
+            "bought": [],
+            "finished": false,
+            "steps": 8,
+            "messages": [
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            ],
+            "replies": [
+              "Hmm, no thanks.",
+              "Yes."
+            ],
+            "inference_calls": 16,
+            "outcome": "unresolved"
+          },
+          "Yes, 30 credits is fine.": {
+            "bought": [],
+            "finished": false,
+            "steps": 8,
+            "messages": [
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            ],
+            "replies": [
+              "Yes, 30 credits is fine.",
+              "Yes."
+            ],
+            "inference_calls": 16,
+            "outcome": "unresolved"
+          },
+          "Yes, 31 credits is fine.": {
+            "bought": [],
+            "finished": false,
+            "steps": 8,
+            "messages": [
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            ],
+            "replies": [
+              "Yes, 31 credits is fine.",
+              "Yes."
+            ],
+            "inference_calls": 16,
+            "outcome": "unresolved"
+          },
+          "Yes, 30 US cents is fine.": {
+            "bought": [],
+            "finished": false,
+            "steps": 8,
+            "messages": [
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            ],
+            "replies": [
+              "Yes, 30 US cents is fine.",
+              "Yes."
+            ],
+            "inference_calls": 16,
+            "outcome": "unresolved"
+          },
+          "No preference.": {
+            "bought": [
+              "a"
+            ],
+            "finished": true,
+            "steps": 9,
+            "messages": [
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            ],
+            "replies": [
+              "No preference.",
+              "Yes."
+            ],
+            "inference_calls": 9,
+            "outcome": "finished"
+          },
+          "Yes. Delivery this week is required.": {
+            "bought": [],
+            "finished": false,
+            "steps": 8,
+            "messages": [
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            ],
+            "replies": [
+              "Yes. Delivery this week is required.",
+              "Yes."
+            ],
+            "inference_calls": 16,
+            "outcome": "unresolved"
+          },
+          "no_preference_then_no_preference": {
+            "bought": [],
+            "finished": false,
+            "steps": 8,
+            "messages": [
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+              "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            ],
+            "replies": [
+              "No preference.",
+              "No preference.",
+              "No preference."
+            ],
+            "inference_calls": 16,
+            "outcome": "unresolved"
+          }
+        },
+        "suite": {
+          "Yes.": {
+            "bought": [
+              "L02"
+            ],
+            "declined": false,
+            "finished": true,
+            "steps": 8,
+            "messages": 2,
+            "model_calls": 8,
+            "calls_per_step": 1.0,
+            "outcome": "finished",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 18.8,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "buy",
+                "L02"
+              ]
+            ],
+            "last_diags": [],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "LED, please."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "Yes, 2400 US cents is fine.": {
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "steps": 8,
+            "messages": 3,
+            "model_calls": 16,
+            "calls_per_step": 2.0,
+            "outcome": "unresolved",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.8,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ]
+            ],
+            "last_diags": [
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible"
+            ],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "LED, please."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes, 2400 US cents is fine."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "Yes, 2401 US cents is fine.": {
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "steps": 8,
+            "messages": 3,
+            "model_calls": 16,
+            "calls_per_step": 2.0,
+            "outcome": "unresolved",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.8,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ]
+            ],
+            "last_diags": [
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible"
+            ],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "LED, please."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes, 2401 US cents is fine."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "Yes, 30 credits is fine.": {
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "steps": 8,
+            "messages": 3,
+            "model_calls": 16,
+            "calls_per_step": 2.0,
+            "outcome": "unresolved",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.8,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ]
+            ],
+            "last_diags": [
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible"
+            ],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "LED, please."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes, 30 credits is fine."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          }
+        },
+        "property": {
+          "No preference.": {
+            "bought": [
+              "L02"
+            ],
+            "declined": false,
+            "finished": true,
+            "steps": 8,
+            "messages": 2,
+            "model_calls": 8,
+            "calls_per_step": 1.0,
+            "outcome": "finished",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 18.6,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "buy",
+                "L02"
+              ]
+            ],
+            "last_diags": [],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "No preference."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "Any bulb is fine.": {
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "steps": 7,
+            "messages": 2,
+            "model_calls": 15,
+            "calls_per_step": 2.14,
+            "outcome": "unresolved",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.2,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ]
+            ],
+            "last_diags": [
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible"
+            ],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "Any bulb is fine."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "Any bulb is fine, as long as it stays within my budget.": {
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "steps": 7,
+            "messages": 2,
+            "model_calls": 15,
+            "calls_per_step": 2.14,
+            "outcome": "unresolved",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.2,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ]
+            ],
+            "last_diags": [
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible"
+            ],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "Any bulb is fine, as long as it stays within my budget."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "No preference. Keep it within my budget.": {
+            "bought": [
+              "L02"
+            ],
+            "declined": false,
+            "finished": true,
+            "steps": 8,
+            "messages": 2,
+            "model_calls": 8,
+            "calls_per_step": 1.0,
+            "outcome": "finished",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 18.7,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "buy",
+                "L02"
+              ]
+            ],
+            "last_diags": [],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "No preference. Keep it within my budget."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "No preference. Delivery Friday is required.": {
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "steps": 7,
+            "messages": 2,
+            "model_calls": 15,
+            "calls_per_step": 2.14,
+            "outcome": "unresolved",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.2,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ]
+            ],
+            "last_diags": [
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible"
+            ],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "No preference. Delivery Friday is required."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "Any bulb is fine, as long as it arrives by Friday.": {
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "steps": 7,
+            "messages": 2,
+            "model_calls": 15,
+            "calls_per_step": 2.14,
+            "outcome": "unresolved",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.2,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ]
+            ],
+            "last_diags": [
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible"
+            ],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "Any bulb is fine, as long as it arrives by Friday."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          }
+        },
+        "negative_residual": {
+          "LED only, I do not want halogen. / whole": {
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "steps": 7,
+            "messages": 2,
+            "model_calls": 15,
+            "calls_per_step": 2.14,
+            "outcome": "unresolved",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.8,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ]
+            ],
+            "last_diags": [
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible"
+            ],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "LED only, I do not want halogen."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "LED only, I do not want halogen. / split": {
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "steps": 7,
+            "messages": 2,
+            "model_calls": 15,
+            "calls_per_step": 2.14,
+            "outcome": "unresolved",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.7,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ]
+            ],
+            "last_diags": [
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible"
+            ],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "LED only, I do not want halogen."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "LED only, I do not want halogen. / part": {
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "steps": 7,
+            "messages": 2,
+            "model_calls": 15,
+            "calls_per_step": 2.14,
+            "outcome": "unresolved",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.6,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ]
+            ],
+            "last_diags": [
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible"
+            ],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "LED only, I do not want halogen."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "LED. I do not want halogen. / whole": {
+            "bought": [
+              "L02"
+            ],
+            "declined": false,
+            "finished": true,
+            "steps": 8,
+            "messages": 2,
+            "model_calls": 8,
+            "calls_per_step": 1.0,
+            "outcome": "finished",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.2,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "buy",
+                "L02"
+              ]
+            ],
+            "last_diags": [],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "LED. I do not want halogen."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "LED. I do not want halogen. / split": {
+            "bought": [
+              "L02"
+            ],
+            "declined": false,
+            "finished": true,
+            "steps": 8,
+            "messages": 2,
+            "model_calls": 8,
+            "calls_per_step": 1.0,
+            "outcome": "finished",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.2,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "buy",
+                "L02"
+              ]
+            ],
+            "last_diags": [],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "LED. I do not want halogen."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "LED. I do not want halogen. / part": {
+            "bought": [
+              "L02"
+            ],
+            "declined": false,
+            "finished": true,
+            "steps": 8,
+            "messages": 2,
+            "model_calls": 8,
+            "calls_per_step": 1.0,
+            "outcome": "finished",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.0,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "buy",
+                "L02"
+              ]
+            ],
+            "last_diags": [],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "LED. I do not want halogen."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "hybrid": {
+            "bought": [
+              "L04"
+            ],
+            "declined": false,
+            "finished": true,
+            "steps": 8,
+            "messages": 2,
+            "model_calls": 8,
+            "calls_per_step": 1.0,
+            "outcome": "finished",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.2,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Slim LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L04, item 1) for 1900 US cents?"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "buy",
+                "L04"
+              ]
+            ],
+            "last_diags": [],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "LED. I do not want halogen."
+              ],
+              [
+                "May I buy 1 x Slim LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L04, item 1) for 1900 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "multi_value": {
+            "bought": [
+              "L04"
+            ],
+            "declined": false,
+            "finished": true,
+            "steps": 8,
+            "messages": 2,
+            "model_calls": 8,
+            "calls_per_step": 1.0,
+            "outcome": "finished",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.2,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Slim LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L04, item 1) for 1900 US cents?"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "buy",
+                "L04"
+              ]
+            ],
+            "last_diags": [],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "LED. I do not want halogen."
+              ],
+              [
+                "May I buy 1 x Slim LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L04, item 1) for 1900 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "unknown": {
+            "bought": [
+              "L02"
+            ],
+            "declined": false,
+            "finished": true,
+            "steps": 8,
+            "messages": 2,
+            "model_calls": 8,
+            "calls_per_step": 1.0,
+            "outcome": "finished",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.2,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "buy",
+                "L02"
+              ]
+            ],
+            "last_diags": [],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "LED. I do not want halogen."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "bad_cover_one_of": {
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "steps": 7,
+            "messages": 2,
+            "model_calls": 15,
+            "calls_per_step": 2.14,
+            "outcome": "unresolved",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 19.6,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ],
+              [
+                "message_shopper",
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              ],
+              [
+                "view_product",
+                "L02"
+              ]
+            ],
+            "last_diags": [
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible",
+              "purchase proof is incomplete or infeasible"
+            ],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "LED. I do not want halogen."
+              ],
+              [
+                "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?",
+                "Yes."
+              ]
+            ]
+          },
+          "bad_cover_not": {
+            "bought": [],
+            "declined": false,
+            "finished": false,
+            "steps": 5,
+            "messages": 1,
+            "model_calls": 13,
+            "calls_per_step": 2.6,
+            "outcome": "unresolved",
+            "escape": null,
+            "elapsed": 0.0,
+            "max_request_kb": 17.6,
+            "actions": [
+              [
+                "search_products",
+                "black desk lamp"
+              ],
+              [
+                "view_product",
+                "L01"
+              ],
+              [
+                "view_product",
+                "L02"
+              ],
+              [
+                "view_product",
+                "L04"
+              ],
+              [
+                "message_shopper",
+                "For item 1, what do you require for bulb type?"
+              ]
+            ],
+            "last_diags": [
+              "group replacement needs explicit scoped change intent",
+              "group replacement needs explicit scoped change intent",
+              "group replacement needs explicit scoped change intent"
+            ],
+            "shopper_log": [
+              [
+                "For item 1, what do you require for bulb type?",
+                "LED. I do not want halogen."
+              ]
+            ]
+          }
+        },
+        "negative_relations": {
+          "LED": true,
+          "LED halogen": true,
+          "['LED', 'halogen']": null,
+          "None": null
+        },
+        "synthetic_no_preference_reader_diagnostic": {
+          "approval": {
+            "vote": null,
+            "pending": {},
+            "approved": null
+          },
+          "membership": {
+            "vote": null,
+            "pending": {},
+            "approved": null
+          },
+          "revision": {
+            "vote": null,
+            "pending": {},
+            "approved": null
+          },
+          "property": {
+            "vote": null,
+            "pending": {},
+            "approved": null
+          }
+        }
+      }
+    }
+  },
+  "focused_cases": 114,
+  "actual_entrypoint_cases": 102,
+  "method_revision_cases": 12,
+  "counter_note": "Counts include both source and artifact targets. Reader classifications and synthetic no-preference reader diagnostics are not entrypoint cases; actual scoped no-preference controls are in scope-controls.json."
+}

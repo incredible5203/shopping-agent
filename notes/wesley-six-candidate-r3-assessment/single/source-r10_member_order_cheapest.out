@@ -1,0 +1,4 @@
+[S0] cheapest global:false; cheaper w1 membership unknown; w2 known member -> BUY w1       steps=6 q=1 mc=8 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'view_item(w1)', 'order(w1)'] blocked=[] ep={'outcome': 'finished'} exc=None 
+      messages: ['Does this satisfy your request for red widget, and may I buy 1 Red widget (w1) for 40 credits?']
+[S1] cheapest global:false; cheaper w1 membership unknown; w2 known member -> BUY w1       steps=7 q=2 mc=8 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'ask_shopper', 'view_item(w1)', 'order(w1)'] blocked=[] ep={'outcome': 'finished'} exc=None 
+      messages: ['Does Red widget (w1) satisfy your request for red widget?', 'May I buy 1 Red widget (w1) for 40 credits?']

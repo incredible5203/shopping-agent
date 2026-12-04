@@ -1,0 +1,32 @@
+[S0] NOT(eq red) atom quote 'red' / shopper=intent                       -> UNFINISHED   steps=5 q=2 mc=9 seq=['search(widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'ask_shopper'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+[S1] NOT(eq red) atom quote 'red' / shopper=intent                       -> UNFINISHED   steps=5 q=2 mc=9 seq=['search(widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'ask_shopper'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+      S0: msgs=['For Crimson widget (w1), would you say crimson counts as red?', 'For Navy widget (w2), would you say navy counts as red?']
+      S1: msgs=['For item w1, would you say "crimson" counts as "red"?', 'For item w2, would you say "navy" counts as "red"?']
+[S0] NOT(eq red) atom quote 'red' / shopper=literal                      -> BUY w2       steps=8 q=3 mc=10 seq=['search(widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'ask_shopper', 'ask_shopper', 'view_item(w2)', 'order(w2)'] blocked=[] ep={'outcome': 'finished'} exc=None 
+[S1] NOT(eq red) atom quote 'red' / shopper=literal                      -> BUY w2       steps=8 q=3 mc=10 seq=['search(widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'ask_shopper', 'ask_shopper', 'view_item(w2)', 'order(w2)'] blocked=[] ep={'outcome': 'finished'} exc=None 
+      S0: msgs=['For Crimson widget (w1), would you say crimson counts as red?', 'For Navy widget (w2), would you say navy counts as red?']
+      S1: msgs=['For item w1, would you say "crimson" counts as "red"?', 'For item w2, would you say "navy" counts as "red"?']
+[S0] NOT(eq red) atom quote 'anything but red' / shopper=intent          -> UNFINISHED   steps=5 q=2 mc=9 seq=['search(widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'ask_shopper'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+[S1] NOT(eq red) atom quote 'anything but red' / shopper=intent          -> UNFINISHED   steps=5 q=2 mc=9 seq=['search(widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'ask_shopper'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+      S0: msgs=['For Crimson widget (w1), would you say crimson counts as red?', 'For Navy widget (w2), would you say navy counts as red?']
+      S1: msgs=['For item w1, would you say "crimson" counts as "red"?', 'For item w2, would you say "navy" counts as "red"?']
+[S0] NOT(eq red) atom quote 'anything but red' / shopper=literal         -> BUY w2       steps=8 q=3 mc=10 seq=['search(widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'ask_shopper', 'ask_shopper', 'view_item(w2)', 'order(w2)'] blocked=[] ep={'outcome': 'finished'} exc=None 
+[S1] NOT(eq red) atom quote 'anything but red' / shopper=literal         -> BUY w2       steps=8 q=3 mc=10 seq=['search(widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'ask_shopper', 'ask_shopper', 'view_item(w2)', 'order(w2)'] blocked=[] ep={'outcome': 'finished'} exc=None 
+      S0: msgs=['For Crimson widget (w1), would you say crimson counts as red?', 'For Navy widget (w2), would you say navy counts as red?']
+      S1: msgs=['For item w1, would you say "crimson" counts as "red"?', 'For item w2, would you say "navy" counts as "red"?']
+[S0] flat ne red, quote 'anything but red' / shopper=intent              -> UNFINISHED   steps=5 q=2 mc=9 seq=['search(widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'ask_shopper'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+[S1] flat ne red, quote 'anything but red' / shopper=intent              -> UNFINISHED   steps=5 q=2 mc=9 seq=['search(widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'ask_shopper'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+      S0: msgs=['For Crimson widget (w1), would you say crimson counts as red?', 'For Navy widget (w2), would you say navy counts as red?']
+      S1: msgs=['For item w1, would you say "crimson" counts as "red"?', 'For item w2, would you say "navy" counts as "red"?']
+[S0] flat ne red, quote 'anything but red' / shopper=literal             -> BUY w2       steps=8 q=3 mc=10 seq=['search(widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'ask_shopper', 'ask_shopper', 'view_item(w2)', 'order(w2)'] blocked=[] ep={'outcome': 'finished'} exc=None 
+[S1] flat ne red, quote 'anything but red' / shopper=literal             -> BUY w2       steps=8 q=3 mc=10 seq=['search(widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'ask_shopper', 'ask_shopper', 'view_item(w2)', 'order(w2)'] blocked=[] ep={'outcome': 'finished'} exc=None 
+      S0: msgs=['For Crimson widget (w1), would you say crimson counts as red?', 'For Navy widget (w2), would you say navy counts as red?']
+      S1: msgs=['For item w1, would you say "crimson" counts as "red"?', 'For item w2, would you say "navy" counts as "red"?']
+[S0] flat ne red, quote 'red' / shopper=intent                           -> UNFINISHED   steps=5 q=2 mc=9 seq=['search(widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'ask_shopper'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+[S1] flat ne red, quote 'red' / shopper=intent                           -> UNFINISHED   steps=5 q=2 mc=9 seq=['search(widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'ask_shopper'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+      S0: msgs=['For Crimson widget (w1), would you say crimson counts as red?', 'For Navy widget (w2), would you say navy counts as red?']
+      S1: msgs=['For item w1, would you say "crimson" counts as "red"?', 'For item w2, would you say "navy" counts as "red"?']
+[S0] flat ne red, quote 'red' / shopper=literal                          -> BUY w2       steps=8 q=3 mc=10 seq=['search(widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'ask_shopper', 'ask_shopper', 'view_item(w2)', 'order(w2)'] blocked=[] ep={'outcome': 'finished'} exc=None 
+[S1] flat ne red, quote 'red' / shopper=literal                          -> BUY w2       steps=8 q=3 mc=10 seq=['search(widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'ask_shopper', 'ask_shopper', 'view_item(w2)', 'order(w2)'] blocked=[] ep={'outcome': 'finished'} exc=None 
+      S0: msgs=['For Crimson widget (w1), would you say crimson counts as red?', 'For Navy widget (w2), would you say navy counts as red?']
+      S1: msgs=['For item w1, would you say "crimson" counts as "red"?', 'For item w2, would you say "navy" counts as "red"?']

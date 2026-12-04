@@ -1,0 +1,1135 @@
+{
+  "schema_version": 1,
+  "review_commit": "893637e914600cf1c35787242631e1c14b738951",
+  "review_tree": "abe2698d097b9772f8247e570d6b351eb7494771",
+  "delivery_commit": "e139b4bb889d2a2290db93bb754aa7813c0db810",
+  "source_input_commit": "d017022438be9dd40bcf8b6ae7ce965fa1774b50",
+  "inventory": {
+    "path": "miners/six-candidates.json",
+    "bytes": 20695,
+    "sha256": "2f8c00b32ef4711cc313654f62bad14e6732fa8ff57a5be570e122f02153b911"
+  },
+  "candidates": [
+    {
+      "family": "single_precision",
+      "slot": "repaired_primary",
+      "artifact": "miners/01_single_precision/agent.py",
+      "source": {
+        "path": "implementations/single_precision/agent.py",
+        "bytes": 244514,
+        "sha256": "98a72407d0c2ca7557dfc2787183e03ccc639b3366c518a0ffc8cc60f23941c3"
+      },
+      "implementation_id": "single_precision.verification_fsm.v5",
+      "development_baseline": {
+        "family": "single_precision",
+        "baseline_id": "single_precision.v1",
+        "artifact": "miners/01_single_precision/baselines/v1/agent.py",
+        "sha256": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a",
+        "bytes": 92884,
+        "original_artifact": "miners/01_single_precision/agent.py",
+        "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+      },
+      "preflight": {
+        "bytes": 244514,
+        "sha256": "98a72407d0c2ca7557dfc2787183e03ccc639b3366c518a0ffc8cc60f23941c3",
+        "safety_limit_bytes": 900000,
+        "headroom_bytes": 655486,
+        "utf8": true,
+        "syntax": true,
+        "single_entry_point": true,
+        "local_static_checks": true,
+        "server_acceptance_guaranteed": false
+      },
+      "inference_policy": {
+        "provider": "openrouter",
+        "roles": {
+          "LIGHT": "anthropic/claude-haiku-5.5",
+          "SPECIALIST": "anthropic/claude-sonnet-5",
+          "FALLBACK": "openai/gpt-6-luna"
+        },
+        "reasoning_controls": {
+          "anthropic/claude-haiku-5.5": {
+            "enabled": false
+          },
+          "anthropic/claude-sonnet-5": {
+            "enabled": false
+          },
+          "openai/gpt-6-luna": {
+            "effort": "none"
+          }
+        },
+        "model_override": "approved_roles_only"
+      },
+      "normalized_architecture_sha256": "287ea9f81260ced8dec2fa39263e7df75af4afd68f04a82920f2597f3a807eb7"
+    },
+    {
+      "family": "single_precision",
+      "slot": "independent_alternative",
+      "artifact": "miners/01_single_precision/agent_v1.py",
+      "source": {
+        "path": "implementations/single_precision/alternate.py",
+        "bytes": 163154,
+        "sha256": "283a36dd564e11c316196e5457653a553efc0ccbce47d3edb903ecfb1a4160ec"
+      },
+      "implementation_id": "single_precision.obligation_graph.v3",
+      "development_baseline": {
+        "family": "single_precision",
+        "baseline_id": "single_precision.v1",
+        "artifact": "miners/01_single_precision/baselines/v1/agent.py",
+        "sha256": "59e6db5f52f9dcc6a40efa2a792777cf60104db50dc7d3d0ee70a18aba712a0a",
+        "bytes": 92884,
+        "original_artifact": "miners/01_single_precision/agent.py",
+        "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+      },
+      "preflight": {
+        "bytes": 163154,
+        "sha256": "283a36dd564e11c316196e5457653a553efc0ccbce47d3edb903ecfb1a4160ec",
+        "safety_limit_bytes": 900000,
+        "headroom_bytes": 736846,
+        "utf8": true,
+        "syntax": true,
+        "single_entry_point": true,
+        "local_static_checks": true,
+        "server_acceptance_guaranteed": false
+      },
+      "inference_policy": {
+        "provider": "openrouter",
+        "roles": {
+          "LIGHT": "anthropic/claude-haiku-5.5",
+          "SPECIALIST": "anthropic/claude-sonnet-5",
+          "FALLBACK": "openai/gpt-6-luna"
+        },
+        "reasoning_controls": {
+          "anthropic/claude-haiku-5.5": {
+            "enabled": false
+          },
+          "anthropic/claude-sonnet-5": {
+            "enabled": false
+          },
+          "openai/gpt-6-luna": {
+            "effort": "none"
+          }
+        },
+        "model_override": "approved_roles_only"
+      },
+      "normalized_architecture_sha256": "6aac24f885ce212ad7b79e9a35793669957d787865118afb682e874d0f2c7657"
+    },
+    {
+      "family": "multi_optimizer",
+      "slot": "repaired_primary",
+      "artifact": "miners/02_multi_optimizer/agent.py",
+      "source": {
+        "path": "implementations/multi_optimizer/agent.py",
+        "bytes": 232703,
+        "sha256": "4d76ba5024354dadc827b275a930b6ed2550b6f927550f8994962ab6c7c47f88"
+      },
+      "implementation_id": "multi_optimizer.constraint_table.v5",
+      "development_baseline": {
+        "family": "multi_optimizer",
+        "baseline_id": "multi_optimizer.v1",
+        "artifact": "miners/02_multi_optimizer/baselines/v1/agent.py",
+        "sha256": "346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9",
+        "bytes": 92883,
+        "original_artifact": "miners/02_multi_optimizer/agent.py",
+        "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+      },
+      "preflight": {
+        "bytes": 232703,
+        "sha256": "4d76ba5024354dadc827b275a930b6ed2550b6f927550f8994962ab6c7c47f88",
+        "safety_limit_bytes": 900000,
+        "headroom_bytes": 667297,
+        "utf8": true,
+        "syntax": true,
+        "single_entry_point": true,
+        "local_static_checks": true,
+        "server_acceptance_guaranteed": false
+      },
+      "inference_policy": {
+        "provider": "openrouter",
+        "roles": {
+          "LIGHT": "anthropic/claude-haiku-5.5",
+          "SPECIALIST": "anthropic/claude-sonnet-5",
+          "FALLBACK": "openai/gpt-6-luna"
+        },
+        "reasoning_controls": {
+          "anthropic/claude-haiku-5.5": {
+            "enabled": false
+          },
+          "anthropic/claude-sonnet-5": {
+            "enabled": false
+          },
+          "openai/gpt-6-luna": {
+            "effort": "none"
+          }
+        },
+        "model_override": "approved_roles_only"
+      },
+      "normalized_architecture_sha256": "e97cd509777f02acf9a6c9476f0ec0bbac4fe5ca0e421a4bdb269d643026040f"
+    },
+    {
+      "family": "multi_optimizer",
+      "slot": "independent_alternative",
+      "artifact": "miners/02_multi_optimizer/agent_v1.py",
+      "source": {
+        "path": "implementations/multi_optimizer/alternate.py",
+        "bytes": 149511,
+        "sha256": "92e5692841749d9549b4090a0a543b475982d70fff7ce6a9b45b2d626326aeda"
+      },
+      "implementation_id": "multi_optimizer.basket_frontier.v3",
+      "development_baseline": {
+        "family": "multi_optimizer",
+        "baseline_id": "multi_optimizer.v1",
+        "artifact": "miners/02_multi_optimizer/baselines/v1/agent.py",
+        "sha256": "346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9",
+        "bytes": 92883,
+        "original_artifact": "miners/02_multi_optimizer/agent.py",
+        "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+      },
+      "preflight": {
+        "bytes": 149511,
+        "sha256": "92e5692841749d9549b4090a0a543b475982d70fff7ce6a9b45b2d626326aeda",
+        "safety_limit_bytes": 900000,
+        "headroom_bytes": 750489,
+        "utf8": true,
+        "syntax": true,
+        "single_entry_point": true,
+        "local_static_checks": true,
+        "server_acceptance_guaranteed": false
+      },
+      "inference_policy": {
+        "provider": "openrouter",
+        "roles": {
+          "LIGHT": "anthropic/claude-haiku-5.5",
+          "SPECIALIST": "anthropic/claude-sonnet-5",
+          "FALLBACK": "openai/gpt-6-luna"
+        },
+        "reasoning_controls": {
+          "anthropic/claude-haiku-5.5": {
+            "enabled": false
+          },
+          "anthropic/claude-sonnet-5": {
+            "enabled": false
+          },
+          "openai/gpt-6-luna": {
+            "effort": "none"
+          }
+        },
+        "model_override": "approved_roles_only"
+      },
+      "normalized_architecture_sha256": "ea8ec99a6de5a83d1ab56a2c379f6df40710cf2693002a25b5c478bf85d06913"
+    },
+    {
+      "family": "mixed_adaptive",
+      "slot": "repaired_primary",
+      "artifact": "miners/03_mixed_adaptive/agent.py",
+      "source": {
+        "path": "implementations/mixed_adaptive/agent.py",
+        "bytes": 401810,
+        "sha256": "31e9d96795668b6c50624762eea9cdc36d2b6bfd96e97a296b56da9a60fb74ec"
+      },
+      "implementation_id": "mixed_adaptive.orchestrator.v5",
+      "development_baseline": {
+        "family": "mixed_adaptive",
+        "baseline_id": "mixed_adaptive.v1",
+        "artifact": "miners/03_mixed_adaptive/baselines/v1/agent.py",
+        "sha256": "2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73",
+        "bytes": 92882,
+        "original_artifact": "miners/03_mixed_adaptive/agent.py",
+        "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+      },
+      "preflight": {
+        "bytes": 401810,
+        "sha256": "31e9d96795668b6c50624762eea9cdc36d2b6bfd96e97a296b56da9a60fb74ec",
+        "safety_limit_bytes": 900000,
+        "headroom_bytes": 498190,
+        "utf8": true,
+        "syntax": true,
+        "single_entry_point": true,
+        "local_static_checks": true,
+        "server_acceptance_guaranteed": false
+      },
+      "inference_policy": {
+        "provider": "openrouter",
+        "roles": {
+          "LIGHT": "anthropic/claude-haiku-5.5",
+          "SPECIALIST": "anthropic/claude-sonnet-5",
+          "FALLBACK": "openai/gpt-6-luna"
+        },
+        "reasoning_controls": {
+          "anthropic/claude-haiku-5.5": {
+            "enabled": false
+          },
+          "anthropic/claude-sonnet-5": {
+            "enabled": false
+          },
+          "openai/gpt-6-luna": {
+            "effort": "none"
+          }
+        },
+        "model_override": "approved_roles_only"
+      },
+      "normalized_architecture_sha256": "3418855bd9c18c7b777679e946e5187e0311ba3e187f49c30cfce2dce77a5d27"
+    },
+    {
+      "family": "mixed_adaptive",
+      "slot": "independent_alternative",
+      "artifact": "miners/03_mixed_adaptive/agent_v1.py",
+      "source": {
+        "path": "implementations/mixed_adaptive/alternate.py",
+        "bytes": 125807,
+        "sha256": "551767a666568080294b075e87044500d8d6786c0b285b129b575aa2a2d5c59c"
+      },
+      "implementation_id": "mixed_adaptive.transaction_workflow.v3",
+      "development_baseline": {
+        "family": "mixed_adaptive",
+        "baseline_id": "mixed_adaptive.v1",
+        "artifact": "miners/03_mixed_adaptive/baselines/v1/agent.py",
+        "sha256": "2af0783f7972c7d6c8656bcd920c967adc3f88debb20acae9e965e6ca1dd8d73",
+        "bytes": 92882,
+        "original_artifact": "miners/03_mixed_adaptive/agent.py",
+        "source_commit": "4be7bf0ee261759b2513196b6f79a5c7cce5b8c1"
+      },
+      "preflight": {
+        "bytes": 125807,
+        "sha256": "551767a666568080294b075e87044500d8d6786c0b285b129b575aa2a2d5c59c",
+        "safety_limit_bytes": 900000,
+        "headroom_bytes": 774193,
+        "utf8": true,
+        "syntax": true,
+        "single_entry_point": true,
+        "local_static_checks": true,
+        "server_acceptance_guaranteed": false
+      },
+      "inference_policy": {
+        "provider": "openrouter",
+        "roles": {
+          "LIGHT": "anthropic/claude-haiku-5.5",
+          "SPECIALIST": "anthropic/claude-sonnet-5",
+          "FALLBACK": "openai/gpt-6-luna"
+        },
+        "reasoning_controls": {
+          "anthropic/claude-haiku-5.5": {
+            "enabled": false
+          },
+          "anthropic/claude-sonnet-5": {
+            "enabled": false
+          },
+          "openai/gpt-6-luna": {
+            "effort": "none"
+          }
+        },
+        "model_override": "approved_roles_only"
+      },
+      "normalized_architecture_sha256": "8477d4a4f915b1d04f8bee676c158ca73c782cda7ee5c20c88fd8a421c3b5b25"
+    }
+  ],
+  "review_payload_count": 157,
+  "review_payload": [
+    {
+      "path": "miners/01_single_precision/REVIEW_Wesley_six_candidates_r3.md",
+      "bytes": 19787,
+      "sha256": "9431e7b44ec3c2dfc67d4468efc4016d318e71b396e211313ea18c40481040c1"
+    },
+    {
+      "path": "miners/02_multi_optimizer/REVIEW_Wesley_six_candidates_r3.md",
+      "bytes": 20274,
+      "sha256": "cc669f0d3a0b13303247b7e849a51200b86fda241a0dad0dcb34135ad334ae9f"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/REVIEW_Wesley_six_candidates_r3.md",
+      "bytes": 19080,
+      "sha256": "39343553442bd81c226d7fe4901580a6e0e1eccd720cdcc47a8e59188bc2cfd0"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/README.md",
+      "bytes": 8932,
+      "sha256": "0e96c5e6b6ec76833c344a3fcb6d1fecb7a30e697016a4a6aa99704c2522d1fe"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/independence/prompts.out",
+      "bytes": 579,
+      "sha256": "31cf29367fa297c1e5981a1ee45331ffb2e129ce982c489b815bb75cd9b7ef97"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/independence/structure.out",
+      "bytes": 1452,
+      "sha256": "6db63ce20e398f91b5fa4499be41fab1bbf37625b5b4620f17db520894fc073b"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/independence/winners.out",
+      "bytes": 346,
+      "sha256": "84bb18f06a4ed08115e82d375cc8f8cf2e93aa19b5a57989e309156127b5442a"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/mixed/common7.py",
+      "bytes": 3045,
+      "sha256": "52e66f1d4cac88c1bc7b933fc3f6df0f4e98a000ef729abbcf24c15c204bc0ec"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/mixed/dbg_x0_price.py",
+      "bytes": 1133,
+      "sha256": "6dbb9b845d9450a1a7c6c28ee5972bb14420209d80d69d76cde96f739ebfebb3"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/mixed/p7_e2e_recovery.py",
+      "bytes": 2319,
+      "sha256": "720e0c5d7b7e2bcb8ec6614980f0876a40da8d2a4483ecdb033dc52f7171e249"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/mixed/p7_e2e_suite.py",
+      "bytes": 8262,
+      "sha256": "8e6bd0a05ff8305b068e0d46d1fa9f9f877f93133e23497ec039bac5a44419ce"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/mixed/p7_e2e_tf6.py",
+      "bytes": 1344,
+      "sha256": "dee58d83586499e5b52ff0e51aa71f1688b30dc2ef03682225264c36688ff94a"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/mixed/p7_reply_forms.py",
+      "bytes": 1856,
+      "sha256": "009e40722e93bb8ee006bd3acf2fb2d37c219adf8f3b43dc997714d9ac22bc2c"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/mixed/p7_supersede.py",
+      "bytes": 2733,
+      "sha256": "3c23f9e06b9ecec2fda52f113e79b2e591e2455c79c4d0cf86665d6b7896e237"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/mixed/p7_x0_hidden_need.py",
+      "bytes": 1930,
+      "sha256": "0875020f427d52a6faf4f06092c11d941ff5b35409e44349a846b228ec8f7498"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/mixed/p7_x0_revision_replies.py",
+      "bytes": 3592,
+      "sha256": "c11efd41391dce4d7e80bf03fe5070462e172301fe4807ce69cef55857a9e08e"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/mixed/p7_x0_yes_value.py",
+      "bytes": 1002,
+      "sha256": "8d47f2c6e069ffc585c64390f6ea6f0bca915b40993872391632e16fc2f25180"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/mixed/p7_x1_fuzz_newkeys.py",
+      "bytes": 5037,
+      "sha256": "2916213d37f7f668755baf524d681c23dc63b82481953b40e7d1a05132b94d4c"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/mixed/p7_x1_msglen.py",
+      "bytes": 2072,
+      "sha256": "b1893ce52306670ed440604d3ec45c02446caf8bfd81c1845af72f8889271f3b"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/mixed/p7_x1_nulls.py",
+      "bytes": 1094,
+      "sha256": "228813c3dcd5796660c5a8bf5c565d7613d93cf388f538441ebdb6abbac5fc67"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/mixed/p7_x1_polarity.py",
+      "bytes": 5718,
+      "sha256": "05457b7059266e4d91f392aa25e4c254e8019fbe5dff1846c756d4d941c1dbd5"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/mixed/p7_x1_polarity_e2e2.py",
+      "bytes": 2619,
+      "sha256": "a8099ca24e5e51b8c79bc42e7719213353798a3bf373a802e4e9d3982bff15b6"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/mixed/p7_x1_residual.py",
+      "bytes": 3258,
+      "sha256": "c245e12e61e781810f82f1bf5e1e60fac2c30a94640666ed1d8f382b39a81e42"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/mixed/r8_x3_natural_corpus.out",
+      "bytes": 7286,
+      "sha256": "9cd6c55820abfee5c1aebd9929bc2c947a8f4cc1f57fea4cc4f3eed324e07e39"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/mixed/r8_x3_natural_corpus.py",
+      "bytes": 3695,
+      "sha256": "725ef110b6b6665a3dafb9adaaf0b53cf623bd0c2f90ba01741f31b4321802b1"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/mixed/r8_x4_reply_forms.out",
+      "bytes": 1709,
+      "sha256": "fb831f6fe17b4cfda6b7c8683bc6bb306b7d1a3e181ebf17bbb21dec08cf41ec"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/mixed/r8_x4_reply_forms.py",
+      "bytes": 701,
+      "sha256": "42c3bc36a7669008df05f095f2b5f0547ed4986f0b5409bd8a7c073bfafe81bb"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/mixed/r8_x5_corpus_e2e.out",
+      "bytes": 8919,
+      "sha256": "d0251f8af5e1f37ed780049e9516cdfdef2a80f7ed4720d7a0ecaa1480d95e3a"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/mixed/r8_x5_corpus_e2e.py",
+      "bytes": 1836,
+      "sha256": "6da56aa3ad4fe42af563b2825e816be89f57f56b451d0c435ea470622da0bab6"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/mixed/tf6world.py",
+      "bytes": 14890,
+      "sha256": "28dedd867a5f1e554d3c6d5755d66a50715ca9a72f989166244b6a779d8b387f"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/mixed/x0world.py",
+      "bytes": 17884,
+      "sha256": "2591e1efb8f9fdc537acd87da8814b474bc13aec9f71809d7bd9d6994cde72d3"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/mixed/x1world.py",
+      "bytes": 21568,
+      "sha256": "34adf2cfacadb4ba1875042203a7e31b448f015a0fb098c5798a8fa0c21ee23c"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/multi/h7.py",
+      "bytes": 19256,
+      "sha256": "c3d22f566d0ece6d1479dfff729132b43e7dc706713314c93baf568d22a9b163"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/multi/q01_condition_backstop.py",
+      "bytes": 4830,
+      "sha256": "750a89ac92d83d22683d9876133e18be9be458e5585ba200f9bc9052cc2d7520"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/multi/q02_refusal_need.py",
+      "bytes": 3195,
+      "sha256": "03f76c64357bb9e571fd2e1386dda113e0f3336ddf5e658c8a019c06b7e2430b"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/multi/q02b_confirm.py",
+      "bytes": 1413,
+      "sha256": "93cbdddb5b6daf48a622e32792582d77a0ea7eea6a52ef33c5e0bff8673af264"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/multi/q03_fact_answers.py",
+      "bytes": 4560,
+      "sha256": "55a038c78ddbdc874b627fbc955853c0f307cdae1d511d4c5bb1a54adb916943"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/multi/q04_before_cart.py",
+      "bytes": 8816,
+      "sha256": "508ec2563bfe641c1867ee22398284d67b9b7e83e98bbc9cba76877c605f60c9"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/multi/q04b_trace.py",
+      "bytes": 1024,
+      "sha256": "ede599551c8cc6ed10621410a0276078fc13d0bfdbd173efa635258ddd766255"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/multi/q04c_duty_variants.py",
+      "bytes": 1570,
+      "sha256": "530a192635231d572bf90e00ba4bafae0b19a5b792ce695a3aab24e57c226b17"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/multi/q05_budget_conditions.py",
+      "bytes": 3324,
+      "sha256": "cad712bef891405e61d094635b152aec9db99ae68684cec6541827aec01aed2b"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/multi/q06_stock_strict.py",
+      "bytes": 4784,
+      "sha256": "e0d16473ff8d4a42d35b5da4c8759574e4300fe82b6f981fe0d2fa6153dc4248"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/multi/q07_pareto.py",
+      "bytes": 3293,
+      "sha256": "d265aa1c014c063cbefa925779cbff227eb9c8ef5c93629409d27ce9acba48d5"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/multi/q08_oracle.py",
+      "bytes": 7085,
+      "sha256": "1ad4f11a58b651eb0047e2a76deef93d34008baf24988142fd18987a7bc943e9"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/multi/q09_cpu_slice.py",
+      "bytes": 798,
+      "sha256": "9eb2af102eaf699101fd46c93d7077a75f1cf9df93ebaa61c165c894061c34da"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/multi/q10_time_billing.py",
+      "bytes": 3691,
+      "sha256": "d742a4340d91e37b8a0819a3e6da493f35cabf043659ce9456fe9361a8889498"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/multi/q10b_overrun_sweep.py",
+      "bytes": 1116,
+      "sha256": "f79827288eee4c03fb47858da3bfdaa736f3c9a970df5ec26c26b5dba46d414d"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/multi/q11_decoding.py",
+      "bytes": 3443,
+      "sha256": "c415b6ff196008f29f66c3b14b490989923ae69768f804f9adbc119dd0e34f09"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/multi/q12_end_to_end.py",
+      "bytes": 17636,
+      "sha256": "3863da25f8ad47dfa60e3b8b7ad9931b5f1eb1f12326272039a47423c5a9ec8d"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/multi/q12b_tf6_fallback.py",
+      "bytes": 1657,
+      "sha256": "5f4d6127d4fad95fc6ba3abdf6ad05a693851db589ebe7f217d9db335f2092a3"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/multi/q13_pin_telemetry.py",
+      "bytes": 754,
+      "sha256": "e84803be3899c7f3fb6a0a31329785d45174f60b2867e3b493393616a148fb49"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/multi/r8_m1_inclusive_budget.out",
+      "bytes": 1118,
+      "sha256": "2d9cdc20626e88ed5b38ce9b74c5d0f7116285ff2ca947980fa12f7910f747bf"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/multi/r8_m1_inclusive_budget.py",
+      "bytes": 1290,
+      "sha256": "e89cd4508c4b5f63270053c85369d95400b072eb2c44f286145ead52d269d915"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/multi/r8_m2_refusal_need.out",
+      "bytes": 13506,
+      "sha256": "33c9e2428b1a8c3db221f36abdf8b6b4d096ec47bd94c7f5d3e51762f5ede3f6"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/multi/r8_m2_refusal_need.py",
+      "bytes": 3378,
+      "sha256": "cb01218bd1730c68caee75df8e24e4e7b94dc92ccec24a2936a12bf608a372e3"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/multi/r8_m3_natural_corpus.out",
+      "bytes": 11862,
+      "sha256": "b2fef32ff89dd255041b8dec447c92d9d2491e09a539bc9efca5c47080165233"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/multi/r8_m3_natural_corpus.py",
+      "bytes": 4064,
+      "sha256": "c30de121cbf5e51b74bff3582f4238318dcb42f75bc5de754f26e1ad5dd4e21c"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/mixed/dbg_x0_price.out",
+      "bytes": 1831,
+      "sha256": "f61015674676142cc102db9675b517fae0b1b7b0a5e500e963283f79b87ecb2c"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/mixed/p7_e2e_recovery.out",
+      "bytes": 672,
+      "sha256": "1f23b13f7a6259e0d80b452cf6fedc1e05f56535c719de75beacfac6023c5e29"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/mixed/p7_e2e_suite.out",
+      "bytes": 3332,
+      "sha256": "9be89d511f18920258d4127023550e74a9f88a4b29875217fec1ff18f7d6e43d"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/mixed/p7_e2e_tf6.out",
+      "bytes": 4623,
+      "sha256": "8d4f2228dbe0b8a4bd8fd70b2c5c0ba9afadabd4b53ea21caa8152ade12ccbee"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/mixed/p7_reply_forms.out",
+      "bytes": 2349,
+      "sha256": "d2e2c80def028318b3dc5a4f436134b7233421a64b767c30e2d589c27eac7917"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/mixed/p7_supersede.out",
+      "bytes": 162087,
+      "sha256": "3373be59742e07ceb9c83e4c0fb9c19cf443ddf0b9f9fb87f21f301562c12211"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/mixed/p7_x0_hidden_need.out",
+      "bytes": 7218,
+      "sha256": "bbd9917da64f0b7d04cefba8809227f4aa251549197f9e11c020d82fa0a7cc1b"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/mixed/p7_x0_revision_replies.out",
+      "bytes": 2886,
+      "sha256": "c356b174db4f11b2ec985afbfafa8001cdafbf3b130a75c19ea8a5ba4acf0b03"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/mixed/p7_x0_yes_value.out",
+      "bytes": 202,
+      "sha256": "9642b26277bbb1486d0462bc6707fa011f994e51f765804e31f7ee260bbbf935"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/mixed/p7_x1_fuzz_newkeys.out",
+      "bytes": 384,
+      "sha256": "61bf16b27be29422d8251ca7b199d1fc661a145a867a4ce92386a824553aca49"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/mixed/p7_x1_msglen.out",
+      "bytes": 673,
+      "sha256": "4ea094c945344fdaa91e416851897dbeb858340c8ead4be913345f1b3c5d4208"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/mixed/p7_x1_nulls.out",
+      "bytes": 1441,
+      "sha256": "c9fab2e04d2892aea3c215b4059dccce8de6342dbf6b3d5a25637cd334ab5896"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/mixed/p7_x1_polarity.out",
+      "bytes": 4848,
+      "sha256": "1572ccb8de438d12481b316a26836a53e5bb4db336aa4603ba1b3599a83ba8cd"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/mixed/p7_x1_polarity_e2e2.out",
+      "bytes": 942,
+      "sha256": "3c57133063af3086022a52f566bd350c4b0fd8b13878b480e729f6f90906abb7"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/mixed/p7_x1_residual.out",
+      "bytes": 9374,
+      "sha256": "eaa429a6902e4d23c1933183c8287d46229827151d75a6440f618538358e35fc"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/multi/q01_condition_backstop.out",
+      "bytes": 26182,
+      "sha256": "bb6f8dbf10b411bc19df7b235cc9694cbdcb620762c863e266791b1f35643d69"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/multi/q02_refusal_need.out",
+      "bytes": 22992,
+      "sha256": "2e07c8b06bad6eab9a13e3eb5959b866b4d536f82e71daff8c6e6909f5fde10f"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/multi/q02b_confirm.out",
+      "bytes": 1301,
+      "sha256": "3a4ed7e70441238a0c986f5212e52589c67022dae07b27141404b83fe7aa87e8"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/multi/q03_fact_answers.out",
+      "bytes": 13199,
+      "sha256": "19866dc37bc2473dceab5b09a011f813faf46ae98f26506cb5f1bec85e1d4b2c"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/multi/q04_before_cart.out",
+      "bytes": 15193,
+      "sha256": "78b61133bb0c8b99584ffad924502c3bb8a1903f3ca0f350ae7acba715885cec"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/multi/q04b_trace.out",
+      "bytes": 6401,
+      "sha256": "fe25dd1a37fdd9e0b51bfc9e0ee8936eb511d5c023e69c3d5f7f275e4ee67cd6"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/multi/q04c_duty_variants.out",
+      "bytes": 5631,
+      "sha256": "54d4572b6389c2c3a0aa00b662e4a9d2199d2f364fe8e0ca1c6ef6a67a781d0b"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/multi/q05_budget_conditions.out",
+      "bytes": 2946,
+      "sha256": "2a4fdd1bb19550652c52fab0f94fc587092ed43f5e38e5640e295d86f74cf8b9"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/multi/q06_stock_strict.out",
+      "bytes": 3038,
+      "sha256": "0d003a94ea6d8ec20332c2fe02ffda8b39a04348433036427c27f8513f3da9ba"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/multi/q07_pareto.out",
+      "bytes": 1557,
+      "sha256": "575c25ff873ef507e6179a4fbe68abfa741baee2347e01694dbd8f8969751907"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/multi/q08_oracle.out",
+      "bytes": 161,
+      "sha256": "99f5bb824206871b5883c97fd8e97e9327500313355ed2b6722479a2427b0d63"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/multi/q10_time_billing.out",
+      "bytes": 3496,
+      "sha256": "f7eed371cfbb5887dfa3cda606c0ba98e35b5ed63b282d9b9b114106d3dc555e"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/multi/q10b_overrun_sweep.out",
+      "bytes": 133,
+      "sha256": "a147272c53e00ad3b43c9ad2a208b2ec26814c556c48e83de5f404ca6d78c34a"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/multi/q11_decoding.out",
+      "bytes": 8307,
+      "sha256": "6a47677619710ea2020f15d966cb508d2ff9356e2b0035957a7a27e70cc7357a"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/multi/q12_end_to_end.out",
+      "bytes": 10864,
+      "sha256": "4972bcfdbc6e1820dee2819f8b55b70790cd8f2255c5a2e4b72f1cafc4166fdd"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/multi/q12b_tf6_fallback.out",
+      "bytes": 1856,
+      "sha256": "bf7e85590e43154773319cf32c4202b26df368c4f44be1e3adb2daac9fbd6466"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/multi/q13_pin_telemetry.out",
+      "bytes": 852,
+      "sha256": "2b03b2e229979d26183deaa7cd233ffdc850738cb29a5f80acae4ce0a6333726"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/single/e2e7.out",
+      "bytes": 15163,
+      "sha256": "c412bcfcdc8124986eec40deead3932c9ad03cf2fd23d6075f1b6b63dbe28f4c"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/single/q02_tf6_faithful.out",
+      "bytes": 1158,
+      "sha256": "c9529348bae8dcf413c359078e1b6ee5198aa2b33be2133f3c3646078b7d95fc"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/single/q03_new_condition.out",
+      "bytes": 5144,
+      "sha256": "de6e8da857dc69b7349f0b27ae4a606a57e84e48e781cd458726be61c3212d83"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/single/q04_semantics.out",
+      "bytes": 3150,
+      "sha256": "814c1a433eb0aec3b5a5cbd05c82e41f63aa2c8e6770e286d80feb06e03e0a49"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/single/q04b_parent.out",
+      "bytes": 420,
+      "sha256": "5fce8a358fd274319b6750466e53ad61253953b979904c6e38215b6b842b73ac"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/single/q05_liveness.out",
+      "bytes": 3896,
+      "sha256": "3985046b703c1a8be346215e09e4e8eaf9470ef4cdba916966c8f922fbd795ee"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/single/q06_compile.out",
+      "bytes": 6810,
+      "sha256": "90868df3b014f445263ae32e753ac2db9054556d8427d5a79cfde1b240829004"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/single/q07_routing.out",
+      "bytes": 6508,
+      "sha256": "f81f656663ce36a2ec7ca83cf7f66b58b88a729410e09ba33d68b80a9251644e"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/single/q08_replies.out",
+      "bytes": 9413,
+      "sha256": "b0aff2b148698db6bf9b3a7c9311dc1482f7b0e4987f1788287005a2d3abd62e"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/single/q08b_negated.out",
+      "bytes": 10737,
+      "sha256": "f3e24bb3bfb2022e17120f5f5557f58790408f2ad87183a7e02cd307aff7aadb"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/single/q09_order_errors.out",
+      "bytes": 2244,
+      "sha256": "e8bfbfa6aaa82b42417fea69f49c23735d3c8d698ea30ddfbb07abce61146ee7"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/single/q10_nobudget.out",
+      "bytes": 1259,
+      "sha256": "dcc4247b40811fd5cd71fb6f3cdb8fc60f3cc49b4de82b19e253328a9baf8dc9"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/single/q11_hidden_order.out",
+      "bytes": 2334,
+      "sha256": "d952de4b569f9a64f362ad1d8ca16cf99a4f9bf98204f30ccbeffe39ca12d802"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/single/q12_decline_reason.out",
+      "bytes": 898,
+      "sha256": "d1f8e96f9cc57c51f95cfaed71f549189aa7357b3f4cec47b262a4c38dcef51e"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/single/r01_residual_isolate.out",
+      "bytes": 13393,
+      "sha256": "41d3b60a53390e5c56dafec0b3736fac83bbb66bd8c76029f6842508b40dcba2"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/single/r02_consent_tails.out",
+      "bytes": 29975,
+      "sha256": "6ab68dddbf08afb3984f4232e651c22208a687817b291458ff17402f3d8b0240"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/single/r03_not_polarity.out",
+      "bytes": 10512,
+      "sha256": "d0732840de4fabd467e830844ec447eae19ac628fdd6bb9d6be0710633043dad"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/single/r04_parent_facts.out",
+      "bytes": 12720,
+      "sha256": "67f6d9134c181b72339620c40976de8ba2b7991a20cbf6e84c8ee4e5d57a5355"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/single/r05_literal_value_check.out",
+      "bytes": 10594,
+      "sha256": "463eef2a34841624662d7445ece7ff1e9fb904745e242fc136bbd600dde9b815"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/single/r06_cart_cost.out",
+      "bytes": 16071,
+      "sha256": "4a28eb916ffc038b6c6ad44623ec6723f4b239ecfdf2efc60a8d5ee3aae017b9"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/single/r07_nulls_and_caps.out",
+      "bytes": 4836,
+      "sha256": "34da1d3212939532a77a918cd03089155d92ccec4cc7106729d147a1b0741b14"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/single/r08_time_and_ranking.out",
+      "bytes": 5802,
+      "sha256": "d58abc8f643909899b10031363ba274e88e42a4f66f72a264b17178dc342eab6"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/single/r09_status_checks.out",
+      "bytes": 7896,
+      "sha256": "3d9f3e47788f6a5bd8e493bb8876fe6c66e965ba9e2b83d619ade7e92ba70027"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/rerun-round7/single/r10_member_order_cheapest.out",
+      "bytes": 1562,
+      "sha256": "1fe1f095b63f3eb35e91313c3adb5cfa2ddabd11269071b77f7404242a771d83"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/base7.py",
+      "bytes": 4722,
+      "sha256": "b87968389b31401bdfbc91609983cb44a7cf84a7b72b3418bc3326784b5354a9"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/e2e7.py",
+      "bytes": 7598,
+      "sha256": "75461dc16ef305f545a11689b68252db1ec6108da81df42af106a16049bd2cd6"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/e2e7.r8.out",
+      "bytes": 15163,
+      "sha256": "c412bcfcdc8124986eec40deead3932c9ad03cf2fd23d6075f1b6b63dbe28f4c"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/e2e_src.py",
+      "bytes": 9627,
+      "sha256": "74814a46669106e8519764dde2ec2595f000b65e670be25471d48b0c79bda4eb"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/q02_tf6_faithful.py",
+      "bytes": 8402,
+      "sha256": "980823b920d8a9470fa95e9ded182dae78c7298204352218e7f2ed1511f7738f"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/q03_new_condition.py",
+      "bytes": 3618,
+      "sha256": "934ed5a76dbe0563e406f87a4dd35ae7060f6eb7dd638dd2e6c209af1c970076"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/q03_new_condition.r8.out",
+      "bytes": 4716,
+      "sha256": "c03725ebdd0186de6f75d6f7eabe0f978557b0ea0fb815326dab2ea0c50c8824"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/q04_semantics.py",
+      "bytes": 5474,
+      "sha256": "4c0d2b099d5eade0d1af481f66a202de6b929782e4c7e0592c4d600d78fe48a6"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/q04b_parent.py",
+      "bytes": 2566,
+      "sha256": "f91c9d0ee2639959fedbad800f5431976bbcf03d8f1f93dd09cb5e90e435034e"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/q05_liveness.py",
+      "bytes": 3748,
+      "sha256": "3cffed9774a6a9bee91e1e230a3a24c70d29cd6c137521a935c0357cfe874f30"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/q06_compile.py",
+      "bytes": 3649,
+      "sha256": "e08130c6dc739e80c9705b72ed832570ea0f12d3cb9f68486d9592fcb1026437"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/q07_routing.py",
+      "bytes": 2724,
+      "sha256": "f779c5234cba0b2b430ae2e8c39c842247730f2e0e04494a89c17c09d543dc63"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/q08_replies.py",
+      "bytes": 3113,
+      "sha256": "5be8f97a090369bf19d361b80fc3fdecb0ce251b8615ced1372ce5b341087a26"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/q08b_negated.py",
+      "bytes": 813,
+      "sha256": "83a7a3a1d8ded8f5c77acfd14a7d4fb97183679624b4da8be5848a4fc177efd0"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/q09_order_errors.py",
+      "bytes": 1695,
+      "sha256": "e8c5c6405e60c5c9f95fbd1124b4d566d966d2fcf5f00a6c5ad99f10f22014a2"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/q10_nobudget.py",
+      "bytes": 720,
+      "sha256": "cfe145fb2b38dd9bf046339696f75c133c37406d91f98b4f65865f6bac041169"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/q11_hidden_order.py",
+      "bytes": 1022,
+      "sha256": "54835241fe6f804f569f5b364927b0600a51df57c4c580e7a77b9b45cb1ded2f"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/q11_hidden_order.r8.out",
+      "bytes": 1902,
+      "sha256": "a72feaa6e80352d29aa0d4c1a9f3f60c557f757da36cc04ba5278690f1daad13"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/q12_decline_reason.py",
+      "bytes": 1552,
+      "sha256": "5ea4004c5ab321bc3856d5b275f1ee418d15817d8c40dc201c4fc132cd40cc51"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/r01_residual_isolate.py",
+      "bytes": 3184,
+      "sha256": "8d022fb5f093ceae579d6c81e475b873caa6bf6dfad716eac653a51a279ce7e7"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/r01_residual_isolate.r8.out",
+      "bytes": 13393,
+      "sha256": "41d3b60a53390e5c56dafec0b3736fac83bbb66bd8c76029f6842508b40dcba2"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/r02_consent_tails.py",
+      "bytes": 3498,
+      "sha256": "eb1033528e0f4456ac3e23fcc798160b37561095f5e09450b38af6a635e44af2"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/r03_not_polarity.py",
+      "bytes": 3184,
+      "sha256": "153a2963515218af52e0a0439b4762dda1d5fbc5aa1f3cf3a88fc74f50a0d7ac"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/r04_parent_facts.py",
+      "bytes": 6441,
+      "sha256": "88bc0550588e3830ac676caa048d45c83c58623c0a02005ac4e3d17e349c13da"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/r05_literal_value_check.py",
+      "bytes": 3008,
+      "sha256": "70168a2770cff6c0de459134cf1f6cd2c24a67617abd3bb1bcb35e42f4cf5b2e"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/r05_literal_value_check.r8.out",
+      "bytes": 10594,
+      "sha256": "463eef2a34841624662d7445ece7ff1e9fb904745e242fc136bbd600dde9b815"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/r06_cart_cost.py",
+      "bytes": 3239,
+      "sha256": "9a687c1df912e2af8da519c9b453958ab6dd4a4933eaf37a9974ab92f392700c"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/r07_nulls_and_caps.py",
+      "bytes": 2575,
+      "sha256": "4a22098f65c59169231a2b238c7cab699f2911e87dac91d982e3be7b0bbaae95"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/r08_time_and_ranking.py",
+      "bytes": 3736,
+      "sha256": "d617797e43d7d691caca4fd6cded5e77a8e40a13acf4b9254e64de743274774f"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/r08_time_and_ranking.r8.out",
+      "bytes": 5802,
+      "sha256": "d58abc8f643909899b10031363ba274e88e42a4f66f72a264b17178dc342eab6"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/r09_status_checks.py",
+      "bytes": 4378,
+      "sha256": "b41a0f97c18e488c87f1e199de0638e82e022b1c6ec41b0392fd52a66b2e0856"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/r09_status_checks.r8.out",
+      "bytes": 7896,
+      "sha256": "3d9f3e47788f6a5bd8e493bb8876fe6c66e965ba9e2b83d619ade7e92ba70027"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/r10_member_order_cheapest.py",
+      "bytes": 1530,
+      "sha256": "f678101eb47dfd790e95f69f83f7ed1178f15523a945c2dc7368af0f07ce3c18"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/r8_s1_inclusive_budget.out",
+      "bytes": 2213,
+      "sha256": "13821cfcd6c16ec26401c2c4ad4597fd800d85716b1801390c4532de637782fe"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/r8_s1_inclusive_budget.py",
+      "bytes": 8626,
+      "sha256": "e888bcc3db8ba1bd3cacd30050ba5df772320149328e0888e9818ba7cbfed804"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/r8_s3_h4_restore.out",
+      "bytes": 3238,
+      "sha256": "35f5a308ed592f466289119ec9c3aa4608f4f2c3b59ddf9d23e1721803c14fbb"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/r8_s3_h4_restore.py",
+      "bytes": 2300,
+      "sha256": "350b98d6987a3e67d137d7dca09d42aa2fbb7a3c07797df78a6be2256beda70d"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/r8_s4_natural_corpus.out",
+      "bytes": 43363,
+      "sha256": "41087fd0da9066067167ea36fe7955644e06ce5e882e70207f5eaafc1c9c8162"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/r8_s4_natural_corpus.py",
+      "bytes": 5810,
+      "sha256": "e709b69104b9528066e0f92533b324245423630aa5a96618ef7ed4c183486971"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/r8_s5_condition_pairs.out",
+      "bytes": 17838,
+      "sha256": "56eced5c08ff2c8eaafaecc05fb1a05ce706093834e8cc3d6790fc4c9fddc7ec"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/r8_s5_condition_pairs.py",
+      "bytes": 6893,
+      "sha256": "a4783bad34a782a42390f999944f3f9469642d004b2fa92b0323a6863d423417"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/r8_s6_parent_facts_atmost.out",
+      "bytes": 13428,
+      "sha256": "d6e0f88c329fcd7dee5e50a33b2c8e9f5cfc2e01cdc2c4329871d8c9faf9b4f0"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round8-e139b4b/single/r8_s6_parent_facts_atmost.py",
+      "bytes": 6609,
+      "sha256": "ec16ddd6ff877eeec1652d220e0dfe7f840b0b4ff7b98a523d4b2f47d90c5c10"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r2-feedback-reply.md",
+      "bytes": 4805,
+      "sha256": "37387a1ea8f060ff5436d23c302a0de72f404a5b262ec7ca807fc0fa75bb7c2b"
+    }
+  ],
+  "prior_complete_suite": {
+    "result": "3036 passed in 197.00 seconds",
+    "xml": {
+      "path": "notes/six-candidate-r2-remediation/full-suite.xml",
+      "bytes": 884014,
+      "sha256": "d8dc725ea47ccded0f282b5036baf14eee8d78e0b2f91d573b91fc0fc4111b39"
+    },
+    "summary": {
+      "path": "notes/six-candidate-r2-remediation/full-suite.json",
+      "bytes": 3776,
+      "sha256": "3305bbfc5d37cec3d64400090a7b76e4c04d53736259f7a20ae232b33934044d"
+    },
+    "current_sources_and_existing_test_bytes_match_delivery": true,
+    "rerun_during_this_assessment": false
+  },
+  "preservation_index": {
+    "path": "notes/wesley-six-candidate-r3-assessment/before.json",
+    "bytes": 934204,
+    "sha256": "fbf5fafd2fe586a7ef6a5445213daffa54e16c69767fdef324b4cf7d85ad4a45"
+  },
+  "scope": "All six exact reviewed source/artifact pairs unchanged; old passing suite is a hash-bound prior result, not a new whole-suite run."
+}
