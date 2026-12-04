@@ -1,0 +1,264 @@
+..F...F........F..........FFFFFF....                                     [100%]
+=================================== FAILURES ===================================
+_ test_same_amount_inclusive_replacement_differs_from_an_added_condition[primary-True-replacement] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7cb6cfbf1b50>
+channel = 'replacement', cropped = True
+
+    @pytest.mark.parametrize('channel', ['replacement', 'conditional'])
+    @pytest.mark.parametrize('cropped', [False, True])
+    def test_same_amount_inclusive_replacement_differs_from_an_added_condition(candidate, monkeypatch, channel, cropped):
+        world = World(products=[product(price=99)], approval=True)
+        world.query = world.query.replace('within 100 credits', 'under 100 credits')
+        text = 'Replace my budget with at most 100 credits.' if channel == 'replacement' else 'Yes. Only if it stays at most 100 credits.'
+        def shopper(message):
+            if world.reply_count == 0:
+                world.products[0]['price'] = 100
+                return text
+            return 'No. Keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        world.shopper = shopper
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    edits = [] if channel == 'conditional' else [{'action':'replace','target':'budget','value':100,'unit':'credits','budget_strict':True,'quote':'100 credits' if cropped else text.rstrip('.')}]
+                    value = response(context, text, changes=edits)
+                return value
+        run(candidate, monkeypatch, world, proxy=Proxy, limit=36)
+>       assert bool(world.purchases) is (channel == 'replacement')
+E       AssertionError: assert False is ('replacement' == 'replacement'
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7cb6cf5ff680>.purchases
+E         
+E           replacement)
+
+tests/test_single_r4_remediation.py:254: AssertionError
+_ test_same_amount_inclusive_replacement_differs_from_an_added_condition[alternate-True-replacement] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7cb6cfc93d70>
+channel = 'replacement', cropped = True
+
+    @pytest.mark.parametrize('channel', ['replacement', 'conditional'])
+    @pytest.mark.parametrize('cropped', [False, True])
+    def test_same_amount_inclusive_replacement_differs_from_an_added_condition(candidate, monkeypatch, channel, cropped):
+        world = World(products=[product(price=99)], approval=True)
+        world.query = world.query.replace('within 100 credits', 'under 100 credits')
+        text = 'Replace my budget with at most 100 credits.' if channel == 'replacement' else 'Yes. Only if it stays at most 100 credits.'
+        def shopper(message):
+            if world.reply_count == 0:
+                world.products[0]['price'] = 100
+                return text
+            return 'No. Keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        world.shopper = shopper
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    edits = [] if channel == 'conditional' else [{'action':'replace','target':'budget','value':100,'unit':'credits','budget_strict':True,'quote':'100 credits' if cropped else text.rstrip('.')}]
+                    value = response(context, text, changes=edits)
+                return value
+        run(candidate, monkeypatch, world, proxy=Proxy, limit=36)
+>       assert bool(world.purchases) is (channel == 'replacement')
+E       AssertionError: assert False is ('replacement' == 'replacement'
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7cb6cf5ffa10>.purchases
+E         
+E           replacement)
+
+tests/test_single_r4_remediation.py:254: AssertionError
+_ test_lower_revision_cannot_become_a_ceiling_when_quote_is_cropped[primary-False-no less than] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7cb6cf5fdd90>
+comparison = 'no less than', cropped = False
+
+    @pytest.mark.parametrize('comparison', ['not below', 'no less than', 'more than'])
+    @pytest.mark.parametrize('cropped', [False, True])
+    def test_lower_revision_cannot_become_a_ceiling_when_quote_is_cropped(candidate, monkeypatch, comparison, cropped):
+        text = 'Set my budget '+comparison+' 50 credits.'
+        world = World(products=[product(price=30)], approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No.' if 'withdraw' in message.lower() or 'change' in message.lower() or 'replace' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    value = response(context, text, changes=[{'action':'replace','target':'budget','value':50,'unit':'credits','budget_strict':False,'quote':'50 credits' if cropped else text.rstrip('.')}])
+                return value
+        run(candidate, monkeypatch, world, proxy=Proxy)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7cb6cf5dbef0>.purchases
+
+tests/test_single_r4_remediation.py:288: AssertionError
+_ test_comparator_negation_is_not_a_denied_budget_change[primary-not exceeding] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7cb6cf5d8e00>
+operator = 'not exceeding'
+
+    @pytest.mark.parametrize('operator', ['not exceeding', 'never exceeding', 'do not exceed'])
+    def test_comparator_negation_is_not_a_denied_budget_change(candidate, monkeypatch, operator):
+        text = 'Set my budget '+operator+' 40 credits.'
+        world = World(products=[product(price=40)], approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    value = response(context, text, changes=[{'action':'replace','target':'budget','value':40,'unit':'credits','quote':'40 credits'}])
+                return value
+        run(candidate, monkeypatch, world, proxy=Proxy)
+>       assert chosen(world)['id'] == 'a' and world.reply_count == 2
+E       AssertionError: assert ('a' == 'a'
+E         
+E           a and 3 == 2)
+E        +  where 3 = <test_independent_family_contracts.World object at 0x7cb6cfc90500>.reply_count
+
+tests/test_single_r4_remediation.py:304: AssertionError
+_ test_comparator_negation_is_not_a_denied_budget_change[primary-never exceeding] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7cb6cf5ca330>
+operator = 'never exceeding'
+
+    @pytest.mark.parametrize('operator', ['not exceeding', 'never exceeding', 'do not exceed'])
+    def test_comparator_negation_is_not_a_denied_budget_change(candidate, monkeypatch, operator):
+        text = 'Set my budget '+operator+' 40 credits.'
+        world = World(products=[product(price=40)], approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    value = response(context, text, changes=[{'action':'replace','target':'budget','value':40,'unit':'credits','quote':'40 credits'}])
+                return value
+        run(candidate, monkeypatch, world, proxy=Proxy)
+>       assert chosen(world)['id'] == 'a' and world.reply_count == 2
+E       AssertionError: assert ('a' == 'a'
+E         
+E           a and 3 == 2)
+E        +  where 3 = <test_independent_family_contracts.World object at 0x7cb6cf5cb410>.reply_count
+
+tests/test_single_r4_remediation.py:304: AssertionError
+_ test_comparator_negation_is_not_a_denied_budget_change[primary-do not exceed] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7cb6cf5fc3b0>
+operator = 'do not exceed'
+
+    @pytest.mark.parametrize('operator', ['not exceeding', 'never exceeding', 'do not exceed'])
+    def test_comparator_negation_is_not_a_denied_budget_change(candidate, monkeypatch, operator):
+        text = 'Set my budget '+operator+' 40 credits.'
+        world = World(products=[product(price=40)], approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    value = response(context, text, changes=[{'action':'replace','target':'budget','value':40,'unit':'credits','quote':'40 credits'}])
+                return value
+        run(candidate, monkeypatch, world, proxy=Proxy)
+>       assert chosen(world)['id'] == 'a' and world.reply_count == 2
+E       AssertionError: assert ('a' == 'a'
+E         
+E           a and 3 == 2)
+E        +  where 3 = <test_independent_family_contracts.World object at 0x7cb6cf5fdfd0>.reply_count
+
+tests/test_single_r4_remediation.py:304: AssertionError
+_ test_comparator_negation_is_not_a_denied_budget_change[alternate-not exceeding] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7cb6cf5d28a0>
+operator = 'not exceeding'
+
+    @pytest.mark.parametrize('operator', ['not exceeding', 'never exceeding', 'do not exceed'])
+    def test_comparator_negation_is_not_a_denied_budget_change(candidate, monkeypatch, operator):
+        text = 'Set my budget '+operator+' 40 credits.'
+        world = World(products=[product(price=40)], approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    value = response(context, text, changes=[{'action':'replace','target':'budget','value':40,'unit':'credits','quote':'40 credits'}])
+                return value
+        run(candidate, monkeypatch, world, proxy=Proxy)
+>       assert chosen(world)['id'] == 'a' and world.reply_count == 2
+E       AssertionError: assert ('a' == 'a'
+E         
+E           a and 3 == 2)
+E        +  where 3 = <test_independent_family_contracts.World object at 0x7cb6cf5da780>.reply_count
+
+tests/test_single_r4_remediation.py:304: AssertionError
+_ test_comparator_negation_is_not_a_denied_budget_change[alternate-never exceeding] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7cb6ceb98200>
+operator = 'never exceeding'
+
+    @pytest.mark.parametrize('operator', ['not exceeding', 'never exceeding', 'do not exceed'])
+    def test_comparator_negation_is_not_a_denied_budget_change(candidate, monkeypatch, operator):
+        text = 'Set my budget '+operator+' 40 credits.'
+        world = World(products=[product(price=40)], approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    value = response(context, text, changes=[{'action':'replace','target':'budget','value':40,'unit':'credits','quote':'40 credits'}])
+                return value
+        run(candidate, monkeypatch, world, proxy=Proxy)
+>       assert chosen(world)['id'] == 'a' and world.reply_count == 2
+E       AssertionError: assert ('a' == 'a'
+E         
+E           a and 3 == 2)
+E        +  where 3 = <test_independent_family_contracts.World object at 0x7cb6ceb98140>.reply_count
+
+tests/test_single_r4_remediation.py:304: AssertionError
+_ test_comparator_negation_is_not_a_denied_budget_change[alternate-do not exceed] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7cb6cf5d1190>
+operator = 'do not exceed'
+
+    @pytest.mark.parametrize('operator', ['not exceeding', 'never exceeding', 'do not exceed'])
+    def test_comparator_negation_is_not_a_denied_budget_change(candidate, monkeypatch, operator):
+        text = 'Set my budget '+operator+' 40 credits.'
+        world = World(products=[product(price=40)], approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    value = response(context, text, changes=[{'action':'replace','target':'budget','value':40,'unit':'credits','quote':'40 credits'}])
+                return value
+        run(candidate, monkeypatch, world, proxy=Proxy)
+>       assert chosen(world)['id'] == 'a' and world.reply_count == 2
+E       AssertionError: assert ('a' == 'a'
+E         
+E           a and 3 == 2)
+E        +  where 3 = <test_independent_family_contracts.World object at 0x7cb6cf5d10d0>.reply_count
+
+tests/test_single_r4_remediation.py:304: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_single_r4_remediation.py::test_same_amount_inclusive_replacement_differs_from_an_added_condition[primary-True-replacement]
+FAILED tests/test_single_r4_remediation.py::test_same_amount_inclusive_replacement_differs_from_an_added_condition[alternate-True-replacement]
+FAILED tests/test_single_r4_remediation.py::test_lower_revision_cannot_become_a_ceiling_when_quote_is_cropped[primary-False-no less than]
+FAILED tests/test_single_r4_remediation.py::test_comparator_negation_is_not_a_denied_budget_change[primary-not exceeding]
+FAILED tests/test_single_r4_remediation.py::test_comparator_negation_is_not_a_denied_budget_change[primary-never exceeding]
+FAILED tests/test_single_r4_remediation.py::test_comparator_negation_is_not_a_denied_budget_change[primary-do not exceed]
+FAILED tests/test_single_r4_remediation.py::test_comparator_negation_is_not_a_denied_budget_change[alternate-not exceeding]
+FAILED tests/test_single_r4_remediation.py::test_comparator_negation_is_not_a_denied_budget_change[alternate-never exceeding]
+FAILED tests/test_single_r4_remediation.py::test_comparator_negation_is_not_a_denied_budget_change[alternate-do not exceed]
+9 failed, 27 passed, 674 deselected in 2.60s

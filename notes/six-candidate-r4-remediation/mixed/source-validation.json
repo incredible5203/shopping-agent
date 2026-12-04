@@ -1,0 +1,35 @@
+{
+  "diff_check_valid": true,
+  "test_report": {
+    "path": "notes/six-candidate-r4-remediation/mixed/final-source-gates.out",
+    "sha256": "9259f6d03fad8bee38666a7a51a0beb92ef82524e3aa8b4a94097de274d7f54d",
+    "summary": "861 passed, 12 deselected in 96.08s (0:01:36)"
+  },
+  "base_commit": "3eb15a75931a9a8c535152cc3806c599ab06a16e",
+  "target": "standalone MIXED sources",
+  "paid_inference": false,
+  "network": false,
+  "archived_execution": false,
+  "sources": {
+    "agent.py": {
+      "path": "implementations/mixed_adaptive/agent.py",
+      "identity": "mixed_adaptive.orchestrator.v7",
+      "utf8_bytes": 428667,
+      "sha256": "b5afcfe29be81cb1594e7dc27844810e428e9771853dbc0e67d5f718d92d2070",
+      "syntax_valid": true,
+      "agent_main_present": true,
+      "inference_model_policy_ast_unchanged": true,
+      "previous_sha256": "170dc4a55bab29683538a08abc0fdf24aa4c209c0076e959289cdceb3823376b"
+    },
+    "alternate.py": {
+      "path": "implementations/mixed_adaptive/alternate.py",
+      "identity": "mixed_adaptive.transaction_workflow.v5",
+      "utf8_bytes": 147691,
+      "sha256": "7105a017741626cfe50f345045d4c9d9c16e6d4e2d5c21ae4e3d8982549c25b9",
+      "syntax_valid": true,
+      "agent_main_present": true,
+      "inference_model_policy_ast_unchanged": true,
+      "previous_sha256": "ef8634108f95a9d77d5d1a526b47b759545a06d817ebf7061275ba122b2bbcde"
+    }
+  }
+}

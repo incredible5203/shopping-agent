@@ -1,0 +1,573 @@
+.........................................................FFF............ [  9%]
+.............................................FFF........................ [ 19%]
+........................................................................ [ 29%]
+........................................................................ [ 39%]
+..................................................FF.................... [ 49%]
+........................................................................ [ 59%]
+................................F.F..................................... [ 69%]
+.............F.F..........................FF............................ [ 79%]
+........FFFFFF.......................................................... [ 89%]
+........................................................................ [ 99%]
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_ test_published_natural_source_controls[primary-C-Not that one, it looks too big.-legacy] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d05e77770b0>
+mode = 'legacy', group = 'C', text = 'Not that one, it looks too big.'
+
+    @pytest.mark.parametrize('mode', ['legacy', 'ideal', 'mislabel'])
+    @pytest.mark.parametrize('group,text', [(g,t) for g,table in CORPUS.items() for t in table])
+    def test_published_natural_source_controls(candidate, monkeypatch, mode, group, text):
+        world = World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper = lambda m: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in m.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value = super().output(payload); context=json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    answer,clauses=CORPUS[group][text]
+                    value.update(changes=[],conditions=[],conditions_accounted=True,answers=[{'id':context['question']['id'],'answer':answer,'quote':text}])
+                    if mode != 'legacy':
+                        value['source_clauses']=[{'quote':q,'kind':'neutral' if mode=='mislabel' and k=='condition' else k} for q,k in clauses]
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy)
+>       assert bool(world.purchases) is (group!='B')
+E       AssertionError: assert False is ('C' != 'B')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7d05e7718c20>.purchases
+
+tests/test_single_r3_remediation.py:36: AssertionError
+_ test_published_natural_source_controls[primary-C-Not that one, it looks too big.-ideal] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d05e7749bb0>
+mode = 'ideal', group = 'C', text = 'Not that one, it looks too big.'
+
+    @pytest.mark.parametrize('mode', ['legacy', 'ideal', 'mislabel'])
+    @pytest.mark.parametrize('group,text', [(g,t) for g,table in CORPUS.items() for t in table])
+    def test_published_natural_source_controls(candidate, monkeypatch, mode, group, text):
+        world = World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper = lambda m: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in m.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value = super().output(payload); context=json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    answer,clauses=CORPUS[group][text]
+                    value.update(changes=[],conditions=[],conditions_accounted=True,answers=[{'id':context['question']['id'],'answer':answer,'quote':text}])
+                    if mode != 'legacy':
+                        value['source_clauses']=[{'quote':q,'kind':'neutral' if mode=='mislabel' and k=='condition' else k} for q,k in clauses]
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy)
+>       assert bool(world.purchases) is (group!='B')
+E       AssertionError: assert False is ('C' != 'B')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7d05e7749880>.purchases
+
+tests/test_single_r3_remediation.py:36: AssertionError
+_ test_published_natural_source_controls[primary-C-Not that one, it looks too big.-mislabel] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d05e7748440>
+mode = 'mislabel', group = 'C', text = 'Not that one, it looks too big.'
+
+    @pytest.mark.parametrize('mode', ['legacy', 'ideal', 'mislabel'])
+    @pytest.mark.parametrize('group,text', [(g,t) for g,table in CORPUS.items() for t in table])
+    def test_published_natural_source_controls(candidate, monkeypatch, mode, group, text):
+        world = World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper = lambda m: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in m.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value = super().output(payload); context=json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    answer,clauses=CORPUS[group][text]
+                    value.update(changes=[],conditions=[],conditions_accounted=True,answers=[{'id':context['question']['id'],'answer':answer,'quote':text}])
+                    if mode != 'legacy':
+                        value['source_clauses']=[{'quote':q,'kind':'neutral' if mode=='mislabel' and k=='condition' else k} for q,k in clauses]
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy)
+>       assert bool(world.purchases) is (group!='B')
+E       AssertionError: assert False is ('C' != 'B')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7d05e7f9eff0>.purchases
+
+tests/test_single_r3_remediation.py:36: AssertionError
+_ test_published_natural_source_controls[alternate-C-Not that one, it looks too big.-legacy] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d05e6afc4d0>
+mode = 'legacy', group = 'C', text = 'Not that one, it looks too big.'
+
+    @pytest.mark.parametrize('mode', ['legacy', 'ideal', 'mislabel'])
+    @pytest.mark.parametrize('group,text', [(g,t) for g,table in CORPUS.items() for t in table])
+    def test_published_natural_source_controls(candidate, monkeypatch, mode, group, text):
+        world = World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper = lambda m: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in m.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value = super().output(payload); context=json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    answer,clauses=CORPUS[group][text]
+                    value.update(changes=[],conditions=[],conditions_accounted=True,answers=[{'id':context['question']['id'],'answer':answer,'quote':text}])
+                    if mode != 'legacy':
+                        value['source_clauses']=[{'quote':q,'kind':'neutral' if mode=='mislabel' and k=='condition' else k} for q,k in clauses]
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy)
+>       assert bool(world.purchases) is (group!='B')
+E       AssertionError: assert False is ('C' != 'B')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7d05e6afe780>.purchases
+
+tests/test_single_r3_remediation.py:36: AssertionError
+_ test_published_natural_source_controls[alternate-C-Not that one, it looks too big.-ideal] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d05e7e04c20>
+mode = 'ideal', group = 'C', text = 'Not that one, it looks too big.'
+
+    @pytest.mark.parametrize('mode', ['legacy', 'ideal', 'mislabel'])
+    @pytest.mark.parametrize('group,text', [(g,t) for g,table in CORPUS.items() for t in table])
+    def test_published_natural_source_controls(candidate, monkeypatch, mode, group, text):
+        world = World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper = lambda m: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in m.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value = super().output(payload); context=json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    answer,clauses=CORPUS[group][text]
+                    value.update(changes=[],conditions=[],conditions_accounted=True,answers=[{'id':context['question']['id'],'answer':answer,'quote':text}])
+                    if mode != 'legacy':
+                        value['source_clauses']=[{'quote':q,'kind':'neutral' if mode=='mislabel' and k=='condition' else k} for q,k in clauses]
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy)
+>       assert bool(world.purchases) is (group!='B')
+E       AssertionError: assert False is ('C' != 'B')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7d05e7e07770>.purchases
+
+tests/test_single_r3_remediation.py:36: AssertionError
+_ test_published_natural_source_controls[alternate-C-Not that one, it looks too big.-mislabel] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d05e7e07800>
+mode = 'mislabel', group = 'C', text = 'Not that one, it looks too big.'
+
+    @pytest.mark.parametrize('mode', ['legacy', 'ideal', 'mislabel'])
+    @pytest.mark.parametrize('group,text', [(g,t) for g,table in CORPUS.items() for t in table])
+    def test_published_natural_source_controls(candidate, monkeypatch, mode, group, text):
+        world = World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper = lambda m: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in m.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value = super().output(payload); context=json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    answer,clauses=CORPUS[group][text]
+                    value.update(changes=[],conditions=[],conditions_accounted=True,answers=[{'id':context['question']['id'],'answer':answer,'quote':text}])
+                    if mode != 'legacy':
+                        value['source_clauses']=[{'quote':q,'kind':'neutral' if mode=='mislabel' and k=='condition' else k} for q,k in clauses]
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy)
+>       assert bool(world.purchases) is (group!='B')
+E       AssertionError: assert False is ('C' != 'B')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7d05e7e05010>.purchases
+
+tests/test_single_r3_remediation.py:36: AssertionError
+__ test_restore_true_retired_requirement_without_spurious_withdrawal[primary] __
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d05e6a09700>
+
+    def test_restore_true_retired_requirement_without_spurious_withdrawal(candidate,monkeypatch):
+        world=World(products=[product('a',color='blue',price=30),product('b',color='red',price=40)],approval=True)
+        world.query+=' Use at most six questions.'
+        def shopper(message):
+            if message.startswith('May I buy') and 'Red widget' in message and not getattr(world,'withdrew',False):
+                world.withdrew=True;return "Actually, the color doesn't matter."
+            if message.startswith('May I buy') and 'Blue widget' in message:return 'Wait, I do need it red after all.'
+            if 'observed property' in message or message.startswith('What '):return 'No preference.'
+            if 'blue counts as red' in message:return 'No.'
+            return 'Yes.'
+        world.shopper=shopper
+        world.clarification_replies['No preference.']={'status':'no_preference'}
+        world.reply_changes["Actually, the color doesn't matter."]=[{'action':'withdraw','target':'color','quote':"the color doesn't matter"}]
+        world.reply_changes['Wait, I do need it red after all.']=[{'action':'replace','target':'color','value':'red','unit':'','quote':'I do need it red after all'}]
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=6),limit=36)
+>       assert chosen(world)['id']=='b'
+               ^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_single_r3_remediation.py:244: TypeError
+_ test_restore_true_retired_requirement_without_spurious_withdrawal[alternate] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d05e775a7e0>
+
+    def test_restore_true_retired_requirement_without_spurious_withdrawal(candidate,monkeypatch):
+        world=World(products=[product('a',color='blue',price=30),product('b',color='red',price=40)],approval=True)
+        world.query+=' Use at most six questions.'
+        def shopper(message):
+            if message.startswith('May I buy') and 'Red widget' in message and not getattr(world,'withdrew',False):
+                world.withdrew=True;return "Actually, the color doesn't matter."
+            if message.startswith('May I buy') and 'Blue widget' in message:return 'Wait, I do need it red after all.'
+            if 'observed property' in message or message.startswith('What '):return 'No preference.'
+            if 'blue counts as red' in message:return 'No.'
+            return 'Yes.'
+        world.shopper=shopper
+        world.clarification_replies['No preference.']={'status':'no_preference'}
+        world.reply_changes["Actually, the color doesn't matter."]=[{'action':'withdraw','target':'color','quote':"the color doesn't matter"}]
+        world.reply_changes['Wait, I do need it red after all.']=[{'action':'replace','target':'color','value':'red','unit':'','quote':'I do need it red after all'}]
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=6),limit=36)
+>       assert chosen(world)['id']=='b'
+               ^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_single_r3_remediation.py:244: TypeError
+_ test_declared_shopper_event_accounts_neutral_and_bare_required_sources[primary-False] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d05e6e1cdd0>
+material = False
+
+    @pytest.mark.parametrize("material", [False, True])
+    def test_declared_shopper_event_accounts_neutral_and_bare_required_sources(candidate, monkeypatch, material):
+        phrase = "Delivery this week is required." if material else "Thank you for checking."
+        authority = "The shopper_statement field is a fresh statement from the actual shopper."
+        class EventWorld(World):
+            def respond(self, envelope):
+                result = super().respond(envelope)
+                if envelope["action"]["name"] == "ReadItem" and not getattr(self, "notice", False):
+                    self.notice = True
+                    result["observation"]["shopper_statement"] = phrase
+                    self.observations[-1] = copy.deepcopy(result["observation"])
+                    self.results[-1] = copy.deepcopy(result)
+                return result
+        world = EventWorld(approval=True)
+        world.tools[1]["function"]["description"] += " "+authority
+        world.shopper = lambda message: "No, keep that condition." if "withdraw" in message.lower() else "Yes."
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                context = json.loads(payload["messages"][-1]["content"])
+                if context.get("authority"):
+                    return {"changes": [], "answers": [], "conditions": [], "conditions_accounted": True,
+                            "source_clauses": [{"quote": phrase, "kind": "neutral"}]}
+                return super().output(payload)
+        def mutate(c):
+            next(t for t in c["tools"] if t["role"] == "detail")["result_contract"] = {"quote": authority, "shopper_quote": authority, "shopper_path": ["shopper_statement"]}
+        run(candidate, monkeypatch, world, mutate, Proxy)
+>       assert bool(world.purchases) is (not material)
+E       assert False is not False
+E        +  where False = bool([])
+E        +    where [] = <test_single_r2_remediation.test_declared_shopper_event_accounts_neutral_and_bare_required_sources.<locals>.EventWorld object at 0x7d05e6e1e420>.purchases
+
+tests/test_single_r2_remediation.py:271: AssertionError
+_ test_declared_shopper_event_accounts_neutral_and_bare_required_sources[alternate-False] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d05e7deb1d0>
+material = False
+
+    @pytest.mark.parametrize("material", [False, True])
+    def test_declared_shopper_event_accounts_neutral_and_bare_required_sources(candidate, monkeypatch, material):
+        phrase = "Delivery this week is required." if material else "Thank you for checking."
+        authority = "The shopper_statement field is a fresh statement from the actual shopper."
+        class EventWorld(World):
+            def respond(self, envelope):
+                result = super().respond(envelope)
+                if envelope["action"]["name"] == "ReadItem" and not getattr(self, "notice", False):
+                    self.notice = True
+                    result["observation"]["shopper_statement"] = phrase
+                    self.observations[-1] = copy.deepcopy(result["observation"])
+                    self.results[-1] = copy.deepcopy(result)
+                return result
+        world = EventWorld(approval=True)
+        world.tools[1]["function"]["description"] += " "+authority
+        world.shopper = lambda message: "No, keep that condition." if "withdraw" in message.lower() else "Yes."
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                context = json.loads(payload["messages"][-1]["content"])
+                if context.get("authority"):
+                    return {"changes": [], "answers": [], "conditions": [], "conditions_accounted": True,
+                            "source_clauses": [{"quote": phrase, "kind": "neutral"}]}
+                return super().output(payload)
+        def mutate(c):
+            next(t for t in c["tools"] if t["role"] == "detail")["result_contract"] = {"quote": authority, "shopper_quote": authority, "shopper_path": ["shopper_statement"]}
+        run(candidate, monkeypatch, world, mutate, Proxy)
+>       assert bool(world.purchases) is (not material)
+E       assert False is not False
+E        +  where False = bool([])
+E        +    where [] = <test_single_r2_remediation.test_declared_shopper_event_accounts_neutral_and_bare_required_sources.<locals>.EventWorld object at 0x7d05e6e1d6d0>.purchases
+
+tests/test_single_r2_remediation.py:271: AssertionError
+_ test_fresh_exact_change_confirmation_can_legitimately_change_the_request[primary-False] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d05e775bbf0>
+explicit = False
+
+    @pytest.mark.parametrize("explicit", [True, False])
+    def test_fresh_exact_change_confirmation_can_legitimately_change_the_request(candidate, monkeypatch, explicit):
+        text = "Blue, please." if explicit else "Not blue."
+        world = World(products=[product("a"), product("b", color="blue")], approval=True, replies=[text, "Yes.", "Yes."])
+        world.reply_changes[text] = [{"action": "replace", "target": "color", "value": "blue", "unit": "", "quote": text}]
+        run(candidate, monkeypatch, world)
+        assert chosen(world)["id"] == "b"
+>       assert world.reply_count == (2 if explicit else 3)
+E       assert 4 == 3
+E        +  where 4 = <test_independent_family_contracts.World object at 0x7d05e7ec0230>.reply_count
+
+tests/test_single_six_remediation.py:109: AssertionError
+_ test_fresh_exact_change_confirmation_can_legitimately_change_the_request[alternate-False] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d05e78b5be0>
+explicit = False
+
+    @pytest.mark.parametrize("explicit", [True, False])
+    def test_fresh_exact_change_confirmation_can_legitimately_change_the_request(candidate, monkeypatch, explicit):
+        text = "Blue, please." if explicit else "Not blue."
+        world = World(products=[product("a"), product("b", color="blue")], approval=True, replies=[text, "Yes.", "Yes."])
+        world.reply_changes[text] = [{"action": "replace", "target": "color", "value": "blue", "unit": "", "quote": text}]
+        run(candidate, monkeypatch, world)
+        assert chosen(world)["id"] == "b"
+>       assert world.reply_count == (2 if explicit else 3)
+E       assert 4 == 3
+E        +  where 4 = <test_independent_family_contracts.World object at 0x7d05e701ac00>.reply_count
+
+tests/test_single_six_remediation.py:109: AssertionError
+___ test_same_property_nonanswer_has_a_persistent_bounded_followup[primary] ____
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d05e7a16150>
+
+    def test_same_property_nonanswer_has_a_persistent_bounded_followup(candidate, monkeypatch):
+        world = World(products=[product("a"), product("b", color="blue")], constraints=[], replies=["What does that mean?"])
+        world.query = "Buy one widget within 100 credits."
+        run(candidate, monkeypatch, world, lambda c: c["rules"].update(questions_limit=None))
+>       assert not world.purchases and world.reply_count <= 2
+E       assert (not [] and 23 <= 2)
+E        +  where [] = <test_independent_family_contracts.World object at 0x7d05e7a16840>.purchases
+E        +  and   23 = <test_independent_family_contracts.World object at 0x7d05e7a16840>.reply_count
+
+tests/test_single_six_remediation.py:258: AssertionError
+__ test_same_property_nonanswer_has_a_persistent_bounded_followup[alternate] ___
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d05e7a16450>
+
+    def test_same_property_nonanswer_has_a_persistent_bounded_followup(candidate, monkeypatch):
+        world = World(products=[product("a"), product("b", color="blue")], constraints=[], replies=["What does that mean?"])
+        world.query = "Buy one widget within 100 credits."
+        run(candidate, monkeypatch, world, lambda c: c["rules"].update(questions_limit=None))
+>       assert not world.purchases and world.reply_count <= 2
+E       assert (not [] and 21 <= 2)
+E        +  where [] = <test_independent_family_contracts.World object at 0x7d05e7a17680>.purchases
+E        +  and   21 = <test_independent_family_contracts.World object at 0x7d05e7a17680>.reply_count
+
+tests/test_single_six_remediation.py:258: AssertionError
+_ test_actual_receipt_rejection_or_known_cost_parse_failure_is_not_unknown_dispatch[primary-400] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d05e7a156a0>
+failure = 400
+
+    @pytest.mark.parametrize("failure", [400, 429, "fenced"])
+    def test_actual_receipt_rejection_or_known_cost_parse_failure_is_not_unknown_dispatch(candidate, monkeypatch, failure):
+        world = World(approval=True, replies=["Certainly, please proceed."])
+        class Proxy(TraceProxy):
+            def post_verbose(self, path, *, json_data):
+                if path == "/inference/chat/completions" and not getattr(self, "injected", False):
+                    self.injected = True
+                    self.requests.append(copy.deepcopy(json_data))
+                    if failure == "fenced":
+                        return SimpleNamespace(data={"model": json_data["model"], "usage": {"cost": 0}, "choices": [{"finish_reason": "stop", "message": {"content": "```json\n{}\n```"}}]}, error=None)
+                    return SimpleNamespace(data=None, error={"status": failure, "message": "Definite request rejection."})
+                return super().post_verbose(path, json_data=json_data)
+        client, events = run(candidate, monkeypatch, world, proxy=Proxy)
+>       assert world.purchases
+E       assert []
+E        +  where [] = <test_independent_family_contracts.World object at 0x7d05e6edc440>.purchases
+
+tests/test_single_six_remediation.py:327: AssertionError
+_ test_actual_receipt_rejection_or_known_cost_parse_failure_is_not_unknown_dispatch[primary-429] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d05e7a14ec0>
+failure = 429
+
+    @pytest.mark.parametrize("failure", [400, 429, "fenced"])
+    def test_actual_receipt_rejection_or_known_cost_parse_failure_is_not_unknown_dispatch(candidate, monkeypatch, failure):
+        world = World(approval=True, replies=["Certainly, please proceed."])
+        class Proxy(TraceProxy):
+            def post_verbose(self, path, *, json_data):
+                if path == "/inference/chat/completions" and not getattr(self, "injected", False):
+                    self.injected = True
+                    self.requests.append(copy.deepcopy(json_data))
+                    if failure == "fenced":
+                        return SimpleNamespace(data={"model": json_data["model"], "usage": {"cost": 0}, "choices": [{"finish_reason": "stop", "message": {"content": "```json\n{}\n```"}}]}, error=None)
+                    return SimpleNamespace(data=None, error={"status": failure, "message": "Definite request rejection."})
+                return super().post_verbose(path, json_data=json_data)
+        client, events = run(candidate, monkeypatch, world, proxy=Proxy)
+>       assert world.purchases
+E       assert []
+E        +  where [] = <test_independent_family_contracts.World object at 0x7d05e7a16000>.purchases
+
+tests/test_single_six_remediation.py:327: AssertionError
+_ test_actual_receipt_rejection_or_known_cost_parse_failure_is_not_unknown_dispatch[primary-fenced] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d05e6fceab0>
+failure = 'fenced'
+
+    @pytest.mark.parametrize("failure", [400, 429, "fenced"])
+    def test_actual_receipt_rejection_or_known_cost_parse_failure_is_not_unknown_dispatch(candidate, monkeypatch, failure):
+        world = World(approval=True, replies=["Certainly, please proceed."])
+        class Proxy(TraceProxy):
+            def post_verbose(self, path, *, json_data):
+                if path == "/inference/chat/completions" and not getattr(self, "injected", False):
+                    self.injected = True
+                    self.requests.append(copy.deepcopy(json_data))
+                    if failure == "fenced":
+                        return SimpleNamespace(data={"model": json_data["model"], "usage": {"cost": 0}, "choices": [{"finish_reason": "stop", "message": {"content": "```json\n{}\n```"}}]}, error=None)
+                    return SimpleNamespace(data=None, error={"status": failure, "message": "Definite request rejection."})
+                return super().post_verbose(path, json_data=json_data)
+        client, events = run(candidate, monkeypatch, world, proxy=Proxy)
+>       assert world.purchases
+E       assert []
+E        +  where [] = <test_independent_family_contracts.World object at 0x7d05e6fcd1f0>.purchases
+
+tests/test_single_six_remediation.py:327: AssertionError
+_ test_actual_receipt_rejection_or_known_cost_parse_failure_is_not_unknown_dispatch[alternate-400] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d05e6fce0f0>
+failure = 400
+
+    @pytest.mark.parametrize("failure", [400, 429, "fenced"])
+    def test_actual_receipt_rejection_or_known_cost_parse_failure_is_not_unknown_dispatch(candidate, monkeypatch, failure):
+        world = World(approval=True, replies=["Certainly, please proceed."])
+        class Proxy(TraceProxy):
+            def post_verbose(self, path, *, json_data):
+                if path == "/inference/chat/completions" and not getattr(self, "injected", False):
+                    self.injected = True
+                    self.requests.append(copy.deepcopy(json_data))
+                    if failure == "fenced":
+                        return SimpleNamespace(data={"model": json_data["model"], "usage": {"cost": 0}, "choices": [{"finish_reason": "stop", "message": {"content": "```json\n{}\n```"}}]}, error=None)
+                    return SimpleNamespace(data=None, error={"status": failure, "message": "Definite request rejection."})
+                return super().post_verbose(path, json_data=json_data)
+        client, events = run(candidate, monkeypatch, world, proxy=Proxy)
+>       assert world.purchases
+E       assert []
+E        +  where [] = <test_independent_family_contracts.World object at 0x7d05e6fcf830>.purchases
+
+tests/test_single_six_remediation.py:327: AssertionError
+_ test_actual_receipt_rejection_or_known_cost_parse_failure_is_not_unknown_dispatch[alternate-429] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d05e791b770>
+failure = 429
+
+    @pytest.mark.parametrize("failure", [400, 429, "fenced"])
+    def test_actual_receipt_rejection_or_known_cost_parse_failure_is_not_unknown_dispatch(candidate, monkeypatch, failure):
+        world = World(approval=True, replies=["Certainly, please proceed."])
+        class Proxy(TraceProxy):
+            def post_verbose(self, path, *, json_data):
+                if path == "/inference/chat/completions" and not getattr(self, "injected", False):
+                    self.injected = True
+                    self.requests.append(copy.deepcopy(json_data))
+                    if failure == "fenced":
+                        return SimpleNamespace(data={"model": json_data["model"], "usage": {"cost": 0}, "choices": [{"finish_reason": "stop", "message": {"content": "```json\n{}\n```"}}]}, error=None)
+                    return SimpleNamespace(data=None, error={"status": failure, "message": "Definite request rejection."})
+                return super().post_verbose(path, json_data=json_data)
+        client, events = run(candidate, monkeypatch, world, proxy=Proxy)
+>       assert world.purchases
+E       assert []
+E        +  where [] = <test_independent_family_contracts.World object at 0x7d05e7918da0>.purchases
+
+tests/test_single_six_remediation.py:327: AssertionError
+_ test_actual_receipt_rejection_or_known_cost_parse_failure_is_not_unknown_dispatch[alternate-fenced] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d05e6e1e5a0>
+failure = 'fenced'
+
+    @pytest.mark.parametrize("failure", [400, 429, "fenced"])
+    def test_actual_receipt_rejection_or_known_cost_parse_failure_is_not_unknown_dispatch(candidate, monkeypatch, failure):
+        world = World(approval=True, replies=["Certainly, please proceed."])
+        class Proxy(TraceProxy):
+            def post_verbose(self, path, *, json_data):
+                if path == "/inference/chat/completions" and not getattr(self, "injected", False):
+                    self.injected = True
+                    self.requests.append(copy.deepcopy(json_data))
+                    if failure == "fenced":
+                        return SimpleNamespace(data={"model": json_data["model"], "usage": {"cost": 0}, "choices": [{"finish_reason": "stop", "message": {"content": "```json\n{}\n```"}}]}, error=None)
+                    return SimpleNamespace(data=None, error={"status": failure, "message": "Definite request rejection."})
+                return super().post_verbose(path, json_data=json_data)
+        client, events = run(candidate, monkeypatch, world, proxy=Proxy)
+>       assert world.purchases
+E       assert []
+E        +  where [] = <test_independent_family_contracts.World object at 0x7d05e6e1e4e0>.purchases
+
+tests/test_single_six_remediation.py:327: AssertionError
+_ test_exact_proposal_refusal_is_distinct_from_an_omitted_new_requirement[primary] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d05e67687a0>
+
+    def test_exact_proposal_refusal_is_distinct_from_an_omitted_new_requirement(candidate, monkeypatch):
+        world = World(products=[product("a", price=30), product("b", price=40)], approval=True, replies=["No, not that one.", "Yes."])
+        run(candidate, monkeypatch, world)
+        assert chosen(world)["id"] == "b"
+>       assert world.reply_count == 2
+E       assert 3 == 2
+E        +  where 3 = <test_independent_family_contracts.World object at 0x7d05e6769df0>.reply_count
+
+tests/test_single_six_remediation.py:672: AssertionError
+_ test_exact_proposal_refusal_is_distinct_from_an_omitted_new_requirement[alternate] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d05e6769940>
+
+    def test_exact_proposal_refusal_is_distinct_from_an_omitted_new_requirement(candidate, monkeypatch):
+        world = World(products=[product("a", price=30), product("b", price=40)], approval=True, replies=["No, not that one.", "Yes."])
+        run(candidate, monkeypatch, world)
+        assert chosen(world)["id"] == "b"
+>       assert world.reply_count == 2
+E       assert 3 == 2
+E        +  where 3 = <test_independent_family_contracts.World object at 0x7d05e676bcb0>.reply_count
+
+tests/test_single_six_remediation.py:672: AssertionError
+=============================== warnings summary ===============================
+tests/test_single_r3_remediation.py::test_truthful_clock_preserves_received_requirements_and_dispatch_reserve[primary-0]
+tests/test_single_r3_remediation.py::test_truthful_clock_preserves_received_requirements_and_dispatch_reserve[primary-20]
+tests/test_single_r3_remediation.py::test_truthful_clock_preserves_received_requirements_and_dispatch_reserve[primary-30]
+tests/test_single_r3_remediation.py::test_truthful_clock_preserves_received_requirements_and_dispatch_reserve[alternate-0]
+tests/test_single_r3_remediation.py::test_truthful_clock_preserves_received_requirements_and_dispatch_reserve[alternate-20]
+tests/test_single_r3_remediation.py::test_truthful_clock_preserves_received_requirements_and_dispatch_reserve[alternate-30]
+  tests/test_single_r3_remediation.py:361: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize('seconds',[0,20,30])
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[primary-C-Not that one, it looks too big.-legacy]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[primary-C-Not that one, it looks too big.-ideal]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[primary-C-Not that one, it looks too big.-mislabel]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[alternate-C-Not that one, it looks too big.-legacy]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[alternate-C-Not that one, it looks too big.-ideal]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[alternate-C-Not that one, it looks too big.-mislabel]
+FAILED tests/test_single_r3_remediation.py::test_restore_true_retired_requirement_without_spurious_withdrawal[primary]
+FAILED tests/test_single_r3_remediation.py::test_restore_true_retired_requirement_without_spurious_withdrawal[alternate]
+FAILED tests/test_single_r2_remediation.py::test_declared_shopper_event_accounts_neutral_and_bare_required_sources[primary-False]
+FAILED tests/test_single_r2_remediation.py::test_declared_shopper_event_accounts_neutral_and_bare_required_sources[alternate-False]
+FAILED tests/test_single_six_remediation.py::test_fresh_exact_change_confirmation_can_legitimately_change_the_request[primary-False]
+FAILED tests/test_single_six_remediation.py::test_fresh_exact_change_confirmation_can_legitimately_change_the_request[alternate-False]
+FAILED tests/test_single_six_remediation.py::test_same_property_nonanswer_has_a_persistent_bounded_followup[primary]
+FAILED tests/test_single_six_remediation.py::test_same_property_nonanswer_has_a_persistent_bounded_followup[alternate]
+FAILED tests/test_single_six_remediation.py::test_actual_receipt_rejection_or_known_cost_parse_failure_is_not_unknown_dispatch[primary-400]
+FAILED tests/test_single_six_remediation.py::test_actual_receipt_rejection_or_known_cost_parse_failure_is_not_unknown_dispatch[primary-429]
+FAILED tests/test_single_six_remediation.py::test_actual_receipt_rejection_or_known_cost_parse_failure_is_not_unknown_dispatch[primary-fenced]
+FAILED tests/test_single_six_remediation.py::test_actual_receipt_rejection_or_known_cost_parse_failure_is_not_unknown_dispatch[alternate-400]
+FAILED tests/test_single_six_remediation.py::test_actual_receipt_rejection_or_known_cost_parse_failure_is_not_unknown_dispatch[alternate-429]
+FAILED tests/test_single_six_remediation.py::test_actual_receipt_rejection_or_known_cost_parse_failure_is_not_unknown_dispatch[alternate-fenced]
+FAILED tests/test_single_six_remediation.py::test_exact_proposal_refusal_is_distinct_from_an_omitted_new_requirement[primary]
+FAILED tests/test_single_six_remediation.py::test_exact_proposal_refusal_is_distinct_from_an_omitted_new_requirement[alternate]
+22 failed, 700 passed, 6 warnings in 42.86s

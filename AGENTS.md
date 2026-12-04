@@ -143,7 +143,7 @@ Git paths and an original-manifest witness. The builder verifies these before
 any output changes; replacing expected snapshot hashes cannot bless edits.
 Never rebuild or alter the snapshot or frozen mixed_adaptive.v1. The repaired
 active mixed source is `implementations/mixed_adaptive/agent.py`, identified as
-`mixed_adaptive.orchestrator.v6`. It retains its own broad orchestration design;
+`mixed_adaptive.orchestrator.v7`. It retains its own broad orchestration design;
 do not copy substantial specialist engines or prompts into it. Legacy
 common modules `profile_support.py`, `strategy_engine.py`, `clarification.py`,
 `decision_support.py` and `mining_runtime.py` remain regression inputs for the
@@ -290,7 +290,7 @@ reports separately; the final complete rebuilt-artifact run is authoritative.
 The settled scope is in `notes/wesley-six-candidate-r3-assessment.md`, refined by
 `notes/wesley-six-candidate-r3-reply-assessment.md`. Record implementation and
 new validation in `notes/six-candidate-r3-remediation.md` and its evidence
-directory. Current primaries are v6 and independent alternatives v4; retain the
+directory. That repair used primaries v6 and independent alternatives v4; retain the
 six requested filenames and each separate algorithm.
 
 Resolve the complete source monetary operator, not a strict substring of an
@@ -317,3 +317,33 @@ reviewer-held-out corpus until all repaired source bytes are frozen. Preserve
 every old review, note, probe, saved output, frozen base and control; new repair
 records supplement that history. Source-focused gates must precede committed
 builds, and a new whole generated-artifact suite must substantiate delivery.
+
+
+## Fourth six-candidate repair
+
+The settled scope is in `notes/wesley-six-candidate-r4-assessment.md`; prepared
+feedback is in `notes/wesley-six-candidate-r4-feedback.md`. Implementation and
+new validation belong in `notes/six-candidate-r4-remediation.md` and its evidence
+directory. Current source revisions are primary v7 and independent alternate v5.
+Keep all six filenames, separate algorithms and original development bases.
+
+Account for each independent shopper clause in its actual question/proposal
+scope across consent, facts, optional properties and committed changes. A
+source-aligned neutral label and absence of known veto words are not proof that
+a sibling obligation is harmless. Preserve polarity, NOT/OR, independent tails,
+wrong-scope guards and required permission while avoiding unnecessary withdrawal
+of harmless discourse. Property no-preference is separate from purchase consent.
+
+Recover complete monetary comparisons, including strict and inclusive forms
+with negation in scope; validate supplied strictness flags as actual booleans.
+Retain literal money units, exact quantities, current charges, approval epochs
+and ordered objectives. A decoded objective omission is not proof of an
+optimizer defect; new fixtures must reflect the actual shopper request.
+
+All earlier review, assessment, probe, saved output, validation manifest, frozen
+base and control bytes remain protected. Save new evidence separately. The
+source gates precede committed-input builds and a complete generated-artifact
+suite. Published review corpora are development evidence; do not inspect a
+future unseen corpus until the repaired source bytes are frozen. Approved model
+roles, non-thinking controls, actual dispatch caps, budgets, deadlines, stock,
+cost and procedure gates remain unchanged.

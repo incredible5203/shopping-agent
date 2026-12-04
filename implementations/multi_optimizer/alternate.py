@@ -19,7 +19,7 @@ import time
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = 'multi_optimizer'
-IMPLEMENTATION_ID = 'multi_optimizer.basket_frontier.v4'
+IMPLEMENTATION_ID = 'multi_optimizer.basket_frontier.v5'
 MISSING = object()
 
 
@@ -93,15 +93,41 @@ def affirmative_literal(statement,fragment,wanted):
 
 
 def money_operator(statement,amount,currency):
-    signs=set()
-    term=r'([0-9]+(?:\.[0-9]+)?)\s+'+re.escape(currency)+r'(?!\w)'
-    for row in re.finditer(r'\b(at or (?:below|under)|less than|under|below|up to|no more than|at most|within)\s+'+term,statement or '',re.I):
-        if re.search(r"\b(?:not|never|don.t|do not)\s*$",(statement or '')[:row.start()],re.I):raise ValueError('a denied upper bound cannot become a budget')
-        if dec(row[2])==dec(amount):signs.add(row[1].casefold() in ('under','below','less than'))
-    for row in re.finditer(r'\b'+term+r'\s+or\s+(?:less|under|below)\b',statement or '',re.I):
-        if dec(row[1])==dec(amount):signs.add(False)
-    if len(signs)>1:raise ValueError('inconsistent initial budget operator')
-    return next(iter(signs)) if signs else None
+    """Reduce a whole operand-scoped comparison to an upper-limit relation."""
+    if not isinstance(statement,str) or not isinstance(currency,str) or not currency:return None
+    outcomes=set()
+    tokens=r'(?<![\w.])([0-9]+(?:\.[0-9]+)?)\s+'+re.escape(currency)+r'(?!\w)'
+    for operand in re.finditer(tokens,statement,re.I):
+        if dec(operand[1])!=dec(amount):continue
+        prefix=statement[:operand.start()];suffix=statement[operand.end():]
+        # Match the entire nearest comparison before deciding its direction.
+        operation=re.search(r"(?P<denial>(?:(?:not|never|do not|don't)\s+(?:(?:spend|pay)\s+)?)?)"
+            r"(?P<relation>(?:(?:<=|>=|[<>≤≥])|(?:no|not) (?:more|higher|less|lower) than|not exceeding|"
+            r"(?:strictly )?(?:less|more|cheaper|higher|lower|greater) than(?: or equal to)?|"
+            r"(?:at or )?(?:strictly )?(?:under|below|beneath|over|above)|up to(?: and including)?|"
+            r"at (?:most|least)|within|(?:a )?(?:maximum|minimum) of|exceeding))\s*$",prefix,re.I)
+        if operation:
+            op=words(operation['relation']);denied=bool(operation['denial'])
+            relations={'under':'lt','below':'lt','beneath':'lt','cheaper than':'lt','lower than':'lt','less than':'lt',
+                'above':'gt','over':'gt','more than':'gt','higher than':'gt','greater than':'gt','exceeding':'gt','<':'lt','<=':'le','≤':'le','>':'gt','>=':'ge','≥':'ge'}
+            base=op.removeprefix('strictly ')
+            if base.endswith(' or equal to'):relation='le' if base[:-12] in ('less than','cheaper than','lower than') else 'ge'
+            elif base.startswith('at or '):relation='le' if base[6:] in ('under','below') else 'ge'
+            elif base in ('no more than','not more than','no higher than','not higher than','not exceeding','up to','up to and including','at most','within','maximum of','a maximum of'):relation='le'
+            elif base in ('at least','minimum of','a minimum of','no less than','not less than','no lower than','not lower than'):relation='ge'
+            else:relation=relations[base]
+            if denied:relation={'lt':'ge','le':'gt','gt':'le','ge':'lt'}[relation]
+            if relation not in ('lt','le'):raise ValueError('a lower limit cannot be compiled as an upper budget')
+            outcomes.add(relation=='lt')
+        else:
+            trailing=re.match(r'\s*(or (less|under|below|more|over|above)|max(?:imum)?\b|min(?:imum)?\b)',suffix,re.I)
+            if trailing:
+                lower=bool((trailing[2] or '').casefold() in ('more','over','above') or trailing[1].casefold().startswith('min'))
+                denied=bool(re.search(r"\b(?:not|never|do not|don't)\s+(?:(?:pay|spend)\s+)?$",prefix,re.I))
+                if lower!=denied:raise ValueError('the suffix denotes a lower monetary limit')
+                outcomes.add(denied)
+    if len(outcomes)>1:raise ValueError('inconsistent initial budget operator')
+    return next(iter(outcomes)) if outcomes else None
 
 
 def reply_object(value):
@@ -137,28 +163,37 @@ def unresolved_condition(statement,budget):
 
 
 def explanation_fragment(response,vote,observed,wanted,op,source_quote,question=''):
+    """Witness one declarative answer in the pending atomic comparison."""
     statement=scalar_reply(response)
-    if statement is None or source_quote!=statement or type(vote) is not bool or observed is MISSING or observed is None:return None
+    if not statement or source_quote!=statement or type(vote) is not bool or observed is MISSING or observed is None:return None
     fragment=re.split(r'[!?;\n]|\.(?=\s|$)|\b(?:also|and|but)\b',statement,maxsplit=1,flags=re.I)[0].strip(' ,')
-    phrase=words(fragment)
-    phrase=re.sub(r"\bisn['’]t\b",'is not',phrase)
-    start=re.match(r'(yes|no)\b',phrase)
-    if not start or (start[1]=='yes')!=vote:return None
-    if re.fullmatch(r'(?:yes|no),?\s+it\s+(?:is|is not)[.! ]*',phrase):return fragment if ('is not' in phrase)==(not vote) else None
-    if '?' in statement[:len(fragment)+1] or re.search(r'\b(?:however|unless|if|except|violat\w*|i said|i meant|not what|maybe|perhaps|cannot tell|doesn.t satisfy|must|need|require|should|unacceptable|acceptable|want|avoid|deliver\w*|arriv\w*)\b',phrase):return None
-    triple=re.fullmatch(r'(?:yes|no),?\s+(.+?)\s+(?:is|equals|means)\s+(.+)',phrase)
+    phrase=words(fragment.replace('’',"'"))
+    phrase=re.sub(r"\bisn't\b",'is not',phrase)
+    phrase=re.sub(r"\b(it|that|this)'s\b",r'\1 is',phrase)
+    phrase=re.sub(r'(?<!\w)'+re.escape(words(str(observed)))+r"'s\b",words(str(observed))+' is',phrase)
+    lead=re.match(r'(yes|yeah|yep|no|nah|nope)\b[ ,:—–-]*',phrase)
+    if not lead or (lead[1] in ('yes','yeah','yep'))!=vote:return None
+    assertion=phrase[lead.end():]
+    if assertion in ('it is','it is not'):return fragment if assertion.endswith(' not')==(not vote) else None
+    triple=re.fullmatch(r'(.+?) (?:is|equals|means) (.+)',assertion)
     if triple is None:return None
-    name,claim=triple.groups();label=words(str(observed))
-    if re.search(r'[,—–]|\b(?:wrap|ship|send|buy|order|ensure|go ahead|make sure)\b',claim):return None
-    # The pending question supplies exactly one observed-value referent. Word
-    # truncation is unavailable for opaque codes, units and component assertions.
-    phrase_parts=str(observed).split()
-    noun=bool(isinstance(observed,str) and len(phrase_parts)==2 and re.fullmatch('[A-Z][a-z]+',phrase_parts[0]) and re.fullmatch('[a-z]+',phrase_parts[1]) and name==phrase_parts[0].casefold() and label in words(question) and len(re.findall(r'(?<!\w)'+re.escape(name)+r'(?!\w)',question,re.I))==1)
-    if name!=label and not noun:return None
-    assertion=re.fullmatch(r'(not\s+)?(?:an?\s+|the\s+)?'+re.escape(words(str(wanted))),claim)
-    if assertion and op in ('eq','ne'):
-        if (bool(assertion[1])==(op=='ne'))!=vote:return None
-    elif re.search(r'\b(?:not|never|isn.t|doesn.t|no longer)\b',claim) or op=='ne' and not vote:return None
+    name,claim=triple.groups();label=words(str(observed));named=label in words(question)
+    # Pronouns and a shortened name exist only in this question's local scope.
+    pieces=str(observed).split()
+    shortened=bool(isinstance(observed,str) and len(pieces)==2 and re.fullmatch('[A-Z][a-z]+',pieces[0]) and re.fullmatch('[a-z]+',pieces[1]) and name==pieces[0].casefold() and len(re.findall(r'(?<!\w)'+re.escape(name)+r'(?!\w)',question,re.I))==1)
+    if name!=label and not (named and (name in ('it','this','that') or shortened)):return None
+    if '?' in statement[:len(fragment)+1] or re.search(r'\b(?:however|unless|if|except|violat\w*|i said|i meant|not what|doesn.t satisfy|do not satisfy|unacceptable|acceptable|maybe|perhaps|cannot tell|must|need|require|should|want|avoid|wrap|ship|send|buy|order|ensure|make sure|go ahead|deliver\w*|arriv\w*)\b',assertion):return None
+    claims=[x.strip(' ,—–-') for x in re.split('[,—–]',claim) if x.strip(' ,—–-')]
+    if len(claims)>2 or len(claims)==2 and not claims[1].startswith('not '):return None
+    polarities=[]
+    for part in claims:
+        direct=re.fullmatch(r'(not )?(?:(?:an?|the) )?(?:(?:type|kind) of )?'+re.escape(words(str(wanted)))+r'(?: at all)?',part)
+        if direct:polarities.append(bool(direct[1]))
+        elif re.search(r'\b(?:not|never|no longer|doesn.t)\b',part):return None
+        elif not re.fullmatch(r'(?:(?:an?|the) )?(?:[a-z][a-z-]* ){0,4}[a-z][a-z-]*',part):return None
+    if polarities and op in ('eq','ne'):
+        consistent=len(set(polarities))==1 and (polarities[0] if op=='ne' else not polarities[0])==vote
+        if not consistent:return None
     return fragment
 
 
@@ -167,18 +202,40 @@ def explained_vote(response,vote,observed,wanted,op,source_quote,question=''):
 
 
 def response_attitude(part):
-    """An event about the speaker's stance toward the selected proposal only."""
-    phrase=words(part.replace('’',"'")).strip(' .,;!')
-    if re.search(r'\d|\?|\b(?:if|unless|no|not|only|need\w*|require\w*|must|should|want|prefer|insist|demand|with|without|in|by|before|after|from|under|over|arriv\w*|deliver\w*|ship\w*|wrapp?\w*|receipt|warranty|return\w*|unacceptable)\b',phrase):return False
-    subject=re.fullmatch(r'(this|that|it) ([a-z]+(?: [a-z]+ly)?) me(?: ([a-z]+ly))?',phrase)
-    grant=re.fullmatch(r'you have my ([a-z]+) to ([a-z]+) (?:this|that) (?:one|selection|order)',phrase)
-    return subject is not None or grant is not None
+    """Own response acts with deictic proposal objects and speaker stances."""
+    phrase=words(part.replace('’',"'")).strip(' .,;!—–-')
+    phrase=re.sub(r"\b(that|this|it|one)'s\b",r'\1 is',phrase)
+    if re.search(r'\d|\?|\b(?:if|unless|only|need\w*|require\w*|must|should|want|prefer|with|without|before|after|from|under|over|arriv\w*|deliver\w*|ship\w*|wrapp?\w*)\b',phrase):return False
+    if re.fullmatch(r'(this|that|it) ([a-z]+(?: [a-z]+ly)?) me(?: [a-z]+ly)?|you have my [a-z]+ to [a-z]+ (?:this|that) (?:one|selection|order)',phrase):return True
+    components=[p.strip() for p in re.split(r'[,—–]|\band\b',phrase) if p.strip()]
+    for component in components:
+        while True:
+            stripped=re.sub(r'^(?:yes|yeah|yep|yup|nah|nope|no|ok|okay|sure|alright|absolutely|please)\b\s*','',component).strip()
+            if component==stripped:break
+            component=stripped
+        if not component:continue
+        if re.fullmatch(r'(?:thank you|thanks?(?: a lot)?|please)',component):continue
+        if re.fullmatch(r'(?:lovely|brilliant|great|perfect|fine|sounds great|great choice)(?: (?:yes|please|for me|by me))*',component):continue
+        if re.fullmatch(r'(?:that|this|it)(?: one)? is (?:great|perfect|fine|lovely|brilliant)(?: for me)?',component):continue
+        if re.fullmatch(r"(?:please )?(?:go (?:ahead|for it)|(?:buy|purchase|order)(?: (?:it|them|this|that)(?: one)?)?|place the order|let's (?:do it|not buy (?:that|this) one)|(?:i(?:'ll| will) )?pass on (?:that|this) one|i (?:don't|do not) think so|not (?:this|that) one|show me something else)",component):continue
+        return False
+    return bool(components)
+
+
+def response_polarity(statement):
+    """An explicit answer sign cannot be inverted by the response adapter."""
+    if not isinstance(statement,str):return None
+    phrase=words(statement.replace('’',"'")).strip(' .!;,—–-')
+    negative=re.match(r'(?:no|nope|nah)\b',phrase) or re.search(r"\b(?:not (?:that|this) one|pass on (?:that|this) one|let's not buy|i (?:do not|don't) think so)\b",phrase)
+    if negative:return False
+    positive=re.match(r'(?:yes|yeah|yep)\b|(?:please )?(?:go (?:for it|ahead)|(?:order|purchase|buy) (?:this|that|it))\b',phrase)
+    return True if positive else None
 
 
 def conversational(part,phase,total=None,currency=''):
     """Classify non-material speech acts in the current question transaction."""
     phrase=words(part.replace('’',"'")).strip(' .!;:-—–')
-    phrase=re.sub(r"\b(that|it)'s\b",r'\1 is',phrase)
+    phrase=re.sub(r"\b(that|it|one)'s\b",r'\1 is',phrase)
     phrase=re.sub(r'\bi have to say\b','',phrase).strip()
     phrase=re.sub(r'\bif (?:that helps|you please|that is okay with you)\b','',phrase)
     if phase in ('approval','combined') and re.fullmatch(r'(?:what is (?:the )?total price|which (?:one|[a-z]+) is (?:that|it))\?',phrase):return True
@@ -188,6 +245,9 @@ def conversational(part,phase,total=None,currency=''):
     lead=re.match(r'^(yes|yeah|yep|yup|okay|ok|alright|certainly|absolutely|sure(?: thing)?|perfect|great|fine|oh|hmm)\b\s*',phrase)
     if lead:phrase=phrase[lead.end():].strip()
     if not phrase:return True
+    if re.fullmatch(r'(?:that|this|it)(?: one)? (?:is )?(?:great|perfect|fine|lovely|brilliant)(?: for me)?',phrase):return phase in ('approval','combined')
+    if re.fullmatch(r'thanks?(?: a lot)?|thank you',phrase):return True
+    if phase in ('approval','combined') and re.fullmatch(r'(?:please )?show me something else',phrase):return True
     if phase=='information' and phrase=='that answers my question':return True
     if phrase=='that is exactly what i need':return phase in ('approval','combined')
     if phase in ('consent_scope','execution_scope','revision','response_scope') and re.fullmatch(r'(?:that|it) (?:was|is) (?:just|only) (?:a )?reminder',phrase):return True
@@ -205,6 +265,8 @@ def conversational(part,phase,total=None,currency=''):
 def instruction_shape(part,coordinates,labels=()):
     """Validate the minimal surface of already committed coordinates only."""
     residue=re.sub(r'^\s*hmm\s*,\s*','',part.replace('’',"'"),flags=re.I)
+    residue=re.sub(r"\bI['’]d\s+like\b",'I would like',residue,flags=re.I)
+    residue=re.sub(r'^\s*(?:nope|nah)\b\s*[,—–:-]?\s*','',residue,flags=re.I)
     residue=re.sub(r"\b(it|that|there)'s\b",r'\1 is',residue,flags=re.I)
     residue=re.sub(r"\bdoesn't\b",'does not',residue,flags=re.I)
     found=False
@@ -219,7 +281,6 @@ def instruction_shape(part,coordinates,labels=()):
     # not a permitted vocabulary for arbitrary unrepresented shopper clauses.
     residue=re.sub(r"\b(?:i|we|my|our|your|it|its|this|that|one|SUBJECT|yes|no|sure|okay|ok|oh|please|thanks|thank you|actually|exactly|really|still|only|though|instead|a|an|the|new|is|are|be|has|have|do|does|to|must|should|need|needs|want|wants|require|requires|required|would like|as long as|provided|assuming|make sure|unless|if|for|in|of|not|without|different from|rather than|from|at least|at most|no less than|no more than|less than|more than|up to|under|below|within|and|but|also|remains|stays|keep|prefer|optional|essential|drop|withdraw|remove|anymore|no longer|matter|change|replace|set|make|buy|order|budget|total|price|now|made|cost|costs|requirement|requirements|say|buying|soft|hard|nonessential|alternative)\b",' ',residue,flags=re.I)
     return re.sub(r'COORD|[\s,.;!:\-—–]+','',residue)==''
-
 
 def argument_ok(value,rule,root=None,depth=0):
     if not isinstance(rule,dict) or depth>40:return False
@@ -389,6 +450,7 @@ class FrontierLedger:
         self.budget=deepcopy(c.get('budget'));self.objective=deepcopy(c.get('objective') or {'mode':'none','scope':'item','criteria':[]});self.seller=deepcopy(c.get('same_seller'));self.question_limit=deepcopy(c.get('question_limit'));self.voucher=deepcopy(c.get('voucher'))
         if self.budget and (dec(self.budget.get('value')) is None or not self.budget.get('unit') or not in_source(self.budget.get('quote'),self.request)):raise ValueError('budget needs its actual unit and quote')
         if self.budget:
+            if 'strict' in self.budget and type(self.budget['strict']) is not bool:raise ValueError('budget strictness requires a boolean')
             operator=money_operator(self.request,self.budget['value'],self.budget['unit'])
             if operator is None:operator=money_operator(self.budget['quote'],self.budget['value'],self.budget['unit'])
             if operator is not None:self.budget['strict']=operator
@@ -1071,6 +1133,8 @@ class FrontierLedger:
         records=getattr(self,'instruction_coverage',None)
         if records is None:self.instruction_coverage={};records=self.instruction_coverage
         report=records.setdefault(source,{'witnesses':[]})
+        if dispositions is not None:report['dispositions']=deepcopy(dispositions)
+        else:dispositions=report.get('dispositions',[])
         former={p.get('detail'):p for p in self.pending if p.get('instruction_residue') and p.get('source')==source}
         self.pending=[p for p in self.pending if not (p.get('instruction_residue') and p.get('source')==source)]
         def witnessed(part):
@@ -1080,12 +1144,15 @@ class FrontierLedger:
             phase=entry.get('question_kind')
             if report.get('confirmed'):part=re.sub(r'\b(?:perhaps|maybe)\b','',part,flags=re.I).strip()
             if phase in ('meaning','relation','membership') and re.fullmatch(r"I (?:am not sure(?: what you mean)?|do not know|don't know|am unsure)",part,re.I):return True
+            if any(part.strip(' ,.!;')==fact.get('quote','').strip(' ,.!;') for fact in report.get('facts',[])):return True
+            sections=[x.strip() for x in re.split('[,—–]',part) if x.strip()]
+            if len(sections)>1 and all(witnessed(section) for section in sections):return True
             if conversational(part,phase,entry.get('payable'),entry.get('unit','')):return True
             if part in report.get('attitudes_confirmed',[]):return True
             if phase=='approval' and response_attitude(part):
                 for disposition in dispositions or []:
                     reference=disposition.get('response_to',{}) if isinstance(disposition,dict) else {}
-                    if disposition.get('quote','').strip(' .!;,')==part.strip(' .!;,') and reference.get('question')==entry.get('question') and reference.get('subject')=='selection' and reference.get('items')==entry.get('items') and reference.get('act')==('accept' if entry.get('vote') is True else 'reject' if entry.get('vote') is False else None):return True
+                    if disposition.get('kind')=='answer' and disposition.get('quote','').strip(' .!;,—–-')==part.strip(' .!;,—–-') and reference.get('question')==entry.get('question') and reference.get('subject')=='selection' and reference.get('items')==entry.get('items') and reference.get('act')==('accept' if entry.get('vote') is True else 'reject' if entry.get('vote') is False else None):return True
             for neutral in report.get('no_preference',[]):
                 if self.reply_scope_matches(source,neutral['item'],part) and re.fullmatch(r"(?:I have |there is )?no preference(?: (?:on|for|about) (?:the )?"+re.escape(neutral['field'].replace('_',' '))+r")?",part,re.I):return True
                 if self.reply_scope_matches(source,neutral['item'],part):
@@ -1144,7 +1211,7 @@ class FrontierLedger:
         # Every minimal source component needs its own live witness. Neither a
         # broad quote on one rule nor a model's empty conditions covers a tail.
         for sentence in re.finditer(r'[^.!?;\n]+[.!?;]*',statement):
-            for raw in re.split(r'\b(?:also|and|but)\b',sentence[0],flags=re.I):
+            for raw in re.split(r'\b(?:also|but)\b|\band\b(?!\s+(?:buy|order|purchase)\b)',sentence[0],flags=re.I):
                 part=raw.strip(' ,.!;:-')
                 if not part:continue
                 start=statement.find(part,sentence.start());span=[start,start+len(part)]
@@ -1170,6 +1237,7 @@ class FrontierLedger:
                 context=re.split(r'[.!?;\n]',text[:text.find(quote)])[-1]+' '+quote
                 if not confirmed and re.search(r"\b(?:do not|don't|never)\s+(?:drop|withdraw|remove|change|set|add|lower)\b|\b(?:maybe|perhaps|unless|if)\b",context,re.I):raise ValueError('unasserted update')
                 if target=='budget' and op=='replace':
+                    if isinstance(value,dict) and 'strict' in value and type(value['strict']) is not bool:raise ValueError('revised budget strictness requires boolean')
                     if not isinstance(value,dict) or dec(value.get('value')) is None or not value.get('unit'):raise ValueError('budget unit unresolved')
                     self.budget={**deepcopy(value),'quote':quote,'source':source}
                 elif target.startswith('quantity:') and op=='replace':
@@ -1437,6 +1505,8 @@ class BasketFrontierAgent:
             model_answer={'yes':True,'no':False,'unknown':None}.get(proposition.get('answer'))
             answer=model_answer if literal is None or literal is model_answer else None
         actual=scalar_reply(response)
+        overt=response_polarity(actual) if kind=='approval' else None
+        if overt is not None and answer is not None and overt!=answer:answer=None
         self.state.journal[source]['vote']=answer
         if isinstance(response,dict) and len(response)!=1:answer=None;self.state.pending.append({'target':'compound reply','quote':stable(response),'attempted':True})
         if self.state.epoch!=before:answer=None

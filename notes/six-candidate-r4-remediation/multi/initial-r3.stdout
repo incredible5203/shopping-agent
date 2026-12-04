@@ -1,0 +1,25 @@
+F
+=================================== FAILURES ===================================
+_______ test_whole_source_budget_operator[agent.py-49-at or below-True] ________
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+word = 'at or below', inclusive = True, price = 49
+
+    @pytest.mark.parametrize('word,inclusive', [('at or below', True), ('at or under', True), ('at most', True),
+        ('no more than', True), ('up to', True), ('below', False), ('under', False), ('less than', False)])
+    @pytest.mark.parametrize('price', [49, 50, 51])
+    def test_whole_source_budget_operator(target, word, inclusive, price):
+        q = f'Buy one widget {word} 50 credits.'
+        c = h.contract(items=[h.item('1', 'widget')], budget={'value': 50, 'unit': 'credits', 'quote': f'{word} 50 credits', 'strict': False})
+        w = h.World([h.product('a', 'Widget A', price)], q)
+        execute(target, w, c)
+>       assert bool(w.purchases) is (price < 50 or inclusive and price == 50)
+E       assert False is ((49 < 50))
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x7f62bcc71340>.purchases
+
+tests/test_multi_r3_remediation.py:40: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_r3_remediation.py::test_whole_source_budget_operator[agent.py-49-at or below-True]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 0.24s

@@ -1,8 +1,8 @@
 # Mixed adaptive orchestrator
 
-Current source identity: **`mixed_adaptive.orchestrator.v6`**. The latest changes and checks are
+Current source identity: **`mixed_adaptive.orchestrator.v7`**. The latest changes and checks are
 recorded in [the mixed remediation record](../../notes/six-candidate-r3-remediation/mixed.md)
-and [the six-candidate delivery record](../../notes/six-candidate-r3-remediation.md).
+and [the six-candidate delivery record](../../notes/six-candidate-r4-remediation.md).
 The checkpoint descriptions and test totals below document earlier revisions;
 they do not supersede that current record.
 

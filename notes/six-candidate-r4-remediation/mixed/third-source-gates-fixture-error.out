@@ -1,0 +1,549 @@
+........................................................................ [  8%]
+........................................................................ [ 16%]
+........................................................................ [ 25%]
+..FFFFFFFFFFFF.......................................................... [ 33%]
+........................................................................ [ 41%]
+........................................................................ [ 50%]
+........................................................................ [ 58%]
+........................................................................ [ 67%]
+........................................................................ [ 75%]
+........................................................................ [ 83%]
+........................................................................ [ 92%]
+...................................................................      [100%]
+=================================== FAILURES ===================================
+_ test_new_assent_cannot_bypass_runtime_proposal_dependencies[quantity-agent.py] _
+
+filename = 'agent.py', change = 'quantity'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f3295896b10>
+
+    @pytest.mark.parametrize('filename',['agent.py','alternate.py'])
+    @pytest.mark.parametrize('change',['quantity','amount','unit','revision','phase','binding'])
+    def test_new_assent_cannot_bypass_runtime_proposal_dependencies(filename,change,monkeypatch):
+        def mutate(proposal,filename):
+            for record in proposal.get('reply_interpretations' if filename=='agent.py' else 'responses',[]):
+                scope=record.get('proposition')
+                if not scope:continue
+                if change=='quantity':scope['lines'][0]['quantity']=2
+                elif change=='amount':scope['payable']['amount']='31'
+                elif change=='unit':scope['payable']['unit']='US cents'
+                elif change=='revision':scope['revision']=-1
+                elif change=='phase':
+                    if filename=='agent.py':scope['kind']='membership'
+                    else:scope['question']['kind']='property'
+                elif filename=='agent.py':scope['binding']='unrelated binding'
+                else:scope['stamp']='unrelated basket'
+>       assert not recovery_cart(filename,monkeypatch,'Lovely, yes please.',mutate=mutate).bought
+E       AssertionError: assert not ['a']
+E        +  where ['a'] = <test_mixed_r3_remediation.cart.<locals>.World object at 0x7f3295721f70>.bought
+E        +    where <test_mixed_r3_remediation.cart.<locals>.World object at 0x7f3295721f70> = recovery_cart('agent.py', <_pytest.monkeypatch.MonkeyPatch object at 0x7f3295896b10>, 'Lovely, yes please.', mutate=<function test_new_assent_cannot_bypass_runtime_proposal_dependencies.<locals>.mutate at 0x7f32925a9c60>)
+
+tests/test_mixed_r4_remediation.py:170: AssertionError
+----------------------------- Captured stderr call -----------------------------
+{"oro_telemetry": {"event": "inference_policy", "family": "mixed_adaptive", "provider": "openrouter", "override": null, "light_model": "anthropic/claude-haiku-5.5", "specialist_model": "anthropic/claude-sonnet-5", "fallback_model": "openai/gpt-6-luna", "specialist_limit": 2, "thinking_requested": false}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 0, "phase": "develop", "bytes": 4866, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 0, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 35903, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00033563561737537384, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 1, "attempt": 1, "elapsed_seconds": 2.973899245262146e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 1, "phase": "develop", "bytes": 7481, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 1, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 9602, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00033017341047525406, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 2, "attempt": 1, "elapsed_seconds": 3.52049246430397e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 2, "phase": "develop", "bytes": 8213, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 2, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 39830, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0003775293007493019, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 3, "attempt": 1, "elapsed_seconds": 3.3340416848659515e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 3, "phase": "develop", "bytes": 9098, "required_sources": 2, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 3, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 11535, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0002818908542394638, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 4, "attempt": 1, "elapsed_seconds": 2.688821405172348e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 4, "phase": "develop", "bytes": 9443, "required_sources": 3, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 4, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 41300, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00040898192673921585, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 5, "attempt": 1, "elapsed_seconds": 3.623589873313904e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 5, "phase": "develop", "bytes": 10068, "required_sources": 4, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 5, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 42035, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0004243506118655205, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 6, "attempt": 1, "elapsed_seconds": 2.0314007997512817e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 6, "phase": "develop", "bytes": 11470, "required_sources": 4, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 6, "phase": "develop", "purpose": "planner", "model_role": "interpretation", "model": "anthropic/claude-sonnet-5", "thinking_requested": false, "payload_bytes": 43836, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0005049910396337509, "outcome": "success", "status": null, "served_model": "anthropic/claude-sonnet-5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 1, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 7, "attempt": 1, "elapsed_seconds": 6.112363189458847e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "queue_invalidated", "family": "mixed_adaptive", "step": 7, "remaining": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 7, "phase": "develop", "bytes": 13407, "required_sources": 5, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 7, "phase": "develop", "purpose": "planner", "model_role": "interpretation", "model": "anthropic/claude-sonnet-5", "thinking_requested": false, "payload_bytes": 46429, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0005197096616029739, "outcome": "success", "status": null, "served_model": "anthropic/claude-sonnet-5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 8, "attempt": 1, "elapsed_seconds": 3.424100577831268e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 8, "phase": "develop", "bytes": 14644, "required_sources": 5, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 8, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 18701, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.000474308617413044, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 8, "phase": "develop", "bytes": 14644, "required_sources": 5, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 8, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 48055, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0006072847172617912, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 9, "attempt": 1, "elapsed_seconds": 2.8570182621479034e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "episode", "family": "mixed_adaptive", "step": 9, "inference_calls": 10, "outcome": "finished", "omitted_telemetry_events": 0}}
+_ test_new_assent_cannot_bypass_runtime_proposal_dependencies[quantity-alternate.py] _
+
+filename = 'alternate.py', change = 'quantity'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f32957213d0>
+
+    @pytest.mark.parametrize('filename',['agent.py','alternate.py'])
+    @pytest.mark.parametrize('change',['quantity','amount','unit','revision','phase','binding'])
+    def test_new_assent_cannot_bypass_runtime_proposal_dependencies(filename,change,monkeypatch):
+        def mutate(proposal,filename):
+            for record in proposal.get('reply_interpretations' if filename=='agent.py' else 'responses',[]):
+                scope=record.get('proposition')
+                if not scope:continue
+                if change=='quantity':scope['lines'][0]['quantity']=2
+                elif change=='amount':scope['payable']['amount']='31'
+                elif change=='unit':scope['payable']['unit']='US cents'
+                elif change=='revision':scope['revision']=-1
+                elif change=='phase':
+                    if filename=='agent.py':scope['kind']='membership'
+                    else:scope['question']['kind']='property'
+                elif filename=='agent.py':scope['binding']='unrelated binding'
+                else:scope['stamp']='unrelated basket'
+>       assert not recovery_cart(filename,monkeypatch,'Lovely, yes please.',mutate=mutate).bought
+E       AssertionError: assert not ['a']
+E        +  where ['a'] = <test_mixed_r3_remediation.cart.<locals>.World object at 0x7f32955ccad0>.bought
+E        +    where <test_mixed_r3_remediation.cart.<locals>.World object at 0x7f32955ccad0> = recovery_cart('alternate.py', <_pytest.monkeypatch.MonkeyPatch object at 0x7f32957213d0>, 'Lovely, yes please.', mutate=<function test_new_assent_cannot_bypass_runtime_proposal_dependencies.<locals>.mutate at 0x7f3292271bc0>)
+
+tests/test_mixed_r4_remediation.py:170: AssertionError
+_ test_new_assent_cannot_bypass_runtime_proposal_dependencies[amount-agent.py] _
+
+filename = 'agent.py', change = 'amount'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f32955ccb60>
+
+    @pytest.mark.parametrize('filename',['agent.py','alternate.py'])
+    @pytest.mark.parametrize('change',['quantity','amount','unit','revision','phase','binding'])
+    def test_new_assent_cannot_bypass_runtime_proposal_dependencies(filename,change,monkeypatch):
+        def mutate(proposal,filename):
+            for record in proposal.get('reply_interpretations' if filename=='agent.py' else 'responses',[]):
+                scope=record.get('proposition')
+                if not scope:continue
+                if change=='quantity':scope['lines'][0]['quantity']=2
+                elif change=='amount':scope['payable']['amount']='31'
+                elif change=='unit':scope['payable']['unit']='US cents'
+                elif change=='revision':scope['revision']=-1
+                elif change=='phase':
+                    if filename=='agent.py':scope['kind']='membership'
+                    else:scope['question']['kind']='property'
+                elif filename=='agent.py':scope['binding']='unrelated binding'
+                else:scope['stamp']='unrelated basket'
+>       assert not recovery_cart(filename,monkeypatch,'Lovely, yes please.',mutate=mutate).bought
+E       AssertionError: assert not ['a']
+E        +  where ['a'] = <test_mixed_r3_remediation.cart.<locals>.World object at 0x7f32955cdd60>.bought
+E        +    where <test_mixed_r3_remediation.cart.<locals>.World object at 0x7f32955cdd60> = recovery_cart('agent.py', <_pytest.monkeypatch.MonkeyPatch object at 0x7f32955ccb60>, 'Lovely, yes please.', mutate=<function test_new_assent_cannot_bypass_runtime_proposal_dependencies.<locals>.mutate at 0x7f3292270e00>)
+
+tests/test_mixed_r4_remediation.py:170: AssertionError
+----------------------------- Captured stderr call -----------------------------
+{"oro_telemetry": {"event": "inference_policy", "family": "mixed_adaptive", "provider": "openrouter", "override": null, "light_model": "anthropic/claude-haiku-5.5", "specialist_model": "anthropic/claude-sonnet-5", "fallback_model": "openai/gpt-6-luna", "specialist_limit": 2, "thinking_requested": false}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 0, "phase": "develop", "bytes": 4868, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 0, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 35905, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0003249766305088997, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 1, "attempt": 1, "elapsed_seconds": 3.0226074159145355e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 1, "phase": "develop", "bytes": 7480, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 1, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 9601, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0002548499032855034, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 2, "attempt": 1, "elapsed_seconds": 4.8941001296043396e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 2, "phase": "develop", "bytes": 8213, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 2, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 39830, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00037398561835289, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 3, "attempt": 1, "elapsed_seconds": 3.325846046209335e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 3, "phase": "develop", "bytes": 9097, "required_sources": 2, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 3, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 11534, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0002847369760274887, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 4, "attempt": 1, "elapsed_seconds": 2.8320588171482086e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 4, "phase": "develop", "bytes": 9444, "required_sources": 3, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 4, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 41301, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0004512779414653778, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 5, "attempt": 1, "elapsed_seconds": 3.668852150440216e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 5, "phase": "develop", "bytes": 10069, "required_sources": 4, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 5, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 42036, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0004952140152454376, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 6, "attempt": 1, "elapsed_seconds": 2.1348707377910614e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 6, "phase": "develop", "bytes": 11470, "required_sources": 4, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 6, "phase": "develop", "purpose": "planner", "model_role": "interpretation", "model": "anthropic/claude-sonnet-5", "thinking_requested": false, "payload_bytes": 43836, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00048195570707321167, "outcome": "success", "status": null, "served_model": "anthropic/claude-sonnet-5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 1, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 7, "attempt": 1, "elapsed_seconds": 2.267584204673767e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "queue_invalidated", "family": "mixed_adaptive", "step": 7, "remaining": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 7, "phase": "develop", "bytes": 13407, "required_sources": 5, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 7, "phase": "develop", "purpose": "planner", "model_role": "interpretation", "model": "anthropic/claude-sonnet-5", "thinking_requested": false, "payload_bytes": 46429, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0005276892334222794, "outcome": "success", "status": null, "served_model": "anthropic/claude-sonnet-5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 8, "attempt": 1, "elapsed_seconds": 3.41515988111496e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 8, "phase": "develop", "bytes": 14643, "required_sources": 5, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 8, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 18700, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0003609415143728256, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 8, "phase": "develop", "bytes": 14644, "required_sources": 5, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 8, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 48055, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0006354432553052902, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 9, "attempt": 1, "elapsed_seconds": 2.4808570742607117e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "episode", "family": "mixed_adaptive", "step": 9, "inference_calls": 10, "outcome": "finished", "omitted_telemetry_events": 0}}
+_ test_new_assent_cannot_bypass_runtime_proposal_dependencies[amount-alternate.py] _
+
+filename = 'alternate.py', change = 'amount'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f3295054620>
+
+    @pytest.mark.parametrize('filename',['agent.py','alternate.py'])
+    @pytest.mark.parametrize('change',['quantity','amount','unit','revision','phase','binding'])
+    def test_new_assent_cannot_bypass_runtime_proposal_dependencies(filename,change,monkeypatch):
+        def mutate(proposal,filename):
+            for record in proposal.get('reply_interpretations' if filename=='agent.py' else 'responses',[]):
+                scope=record.get('proposition')
+                if not scope:continue
+                if change=='quantity':scope['lines'][0]['quantity']=2
+                elif change=='amount':scope['payable']['amount']='31'
+                elif change=='unit':scope['payable']['unit']='US cents'
+                elif change=='revision':scope['revision']=-1
+                elif change=='phase':
+                    if filename=='agent.py':scope['kind']='membership'
+                    else:scope['question']['kind']='property'
+                elif filename=='agent.py':scope['binding']='unrelated binding'
+                else:scope['stamp']='unrelated basket'
+>       assert not recovery_cart(filename,monkeypatch,'Lovely, yes please.',mutate=mutate).bought
+E       AssertionError: assert not ['a']
+E        +  where ['a'] = <test_mixed_r3_remediation.cart.<locals>.World object at 0x7f3295054e30>.bought
+E        +    where <test_mixed_r3_remediation.cart.<locals>.World object at 0x7f3295054e30> = recovery_cart('alternate.py', <_pytest.monkeypatch.MonkeyPatch object at 0x7f3295054620>, 'Lovely, yes please.', mutate=<function test_new_assent_cannot_bypass_runtime_proposal_dependencies.<locals>.mutate at 0x7f32923189a0>)
+
+tests/test_mixed_r4_remediation.py:170: AssertionError
+__ test_new_assent_cannot_bypass_runtime_proposal_dependencies[unit-agent.py] __
+
+filename = 'agent.py', change = 'unit'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f32955ccb30>
+
+    @pytest.mark.parametrize('filename',['agent.py','alternate.py'])
+    @pytest.mark.parametrize('change',['quantity','amount','unit','revision','phase','binding'])
+    def test_new_assent_cannot_bypass_runtime_proposal_dependencies(filename,change,monkeypatch):
+        def mutate(proposal,filename):
+            for record in proposal.get('reply_interpretations' if filename=='agent.py' else 'responses',[]):
+                scope=record.get('proposition')
+                if not scope:continue
+                if change=='quantity':scope['lines'][0]['quantity']=2
+                elif change=='amount':scope['payable']['amount']='31'
+                elif change=='unit':scope['payable']['unit']='US cents'
+                elif change=='revision':scope['revision']=-1
+                elif change=='phase':
+                    if filename=='agent.py':scope['kind']='membership'
+                    else:scope['question']['kind']='property'
+                elif filename=='agent.py':scope['binding']='unrelated binding'
+                else:scope['stamp']='unrelated basket'
+>       assert not recovery_cart(filename,monkeypatch,'Lovely, yes please.',mutate=mutate).bought
+E       AssertionError: assert not ['a']
+E        +  where ['a'] = <test_mixed_r3_remediation.cart.<locals>.World object at 0x7f3295426090>.bought
+E        +    where <test_mixed_r3_remediation.cart.<locals>.World object at 0x7f3295426090> = recovery_cart('agent.py', <_pytest.monkeypatch.MonkeyPatch object at 0x7f32955ccb30>, 'Lovely, yes please.', mutate=<function test_new_assent_cannot_bypass_runtime_proposal_dependencies.<locals>.mutate at 0x7f329217fce0>)
+
+tests/test_mixed_r4_remediation.py:170: AssertionError
+----------------------------- Captured stderr call -----------------------------
+{"oro_telemetry": {"event": "inference_policy", "family": "mixed_adaptive", "provider": "openrouter", "override": null, "light_model": "anthropic/claude-haiku-5.5", "specialist_model": "anthropic/claude-sonnet-5", "fallback_model": "openai/gpt-6-luna", "specialist_limit": 2, "thinking_requested": false}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 0, "phase": "develop", "bytes": 4868, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 0, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 35905, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00039559323340654373, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 1, "attempt": 1, "elapsed_seconds": 2.8789043426513672e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 1, "phase": "develop", "bytes": 7481, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 1, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 9602, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00040230434387922287, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 2, "attempt": 1, "elapsed_seconds": 6.448943167924881e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 2, "phase": "develop", "bytes": 8214, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 2, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 39831, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0004467274993658066, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 3, "attempt": 1, "elapsed_seconds": 6.433669477701187e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 3, "phase": "develop", "bytes": 9097, "required_sources": 2, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 3, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 11534, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00032027531415224075, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 4, "attempt": 1, "elapsed_seconds": 2.750381827354431e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 4, "phase": "develop", "bytes": 9443, "required_sources": 3, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 4, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 41300, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00044937897473573685, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 5, "attempt": 1, "elapsed_seconds": 6.309710443019867e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 5, "phase": "develop", "bytes": 10069, "required_sources": 4, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 5, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 42036, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00042899325489997864, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 6, "attempt": 1, "elapsed_seconds": 2.2032298147678375e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 6, "phase": "develop", "bytes": 11471, "required_sources": 4, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 6, "phase": "develop", "purpose": "planner", "model_role": "interpretation", "model": "anthropic/claude-sonnet-5", "thinking_requested": false, "payload_bytes": 43837, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0005672406405210495, "outcome": "success", "status": null, "served_model": "anthropic/claude-sonnet-5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 1, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 7, "attempt": 1, "elapsed_seconds": 2.4767592549324036e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "queue_invalidated", "family": "mixed_adaptive", "step": 7, "remaining": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 7, "phase": "develop", "bytes": 13408, "required_sources": 5, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 7, "phase": "develop", "purpose": "planner", "model_role": "interpretation", "model": "anthropic/claude-sonnet-5", "thinking_requested": false, "payload_bytes": 46430, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.000523468479514122, "outcome": "success", "status": null, "served_model": "anthropic/claude-sonnet-5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 8, "attempt": 1, "elapsed_seconds": 3.358069807291031e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 8, "phase": "develop", "bytes": 14645, "required_sources": 5, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 8, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 18702, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00040398072451353073, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 8, "phase": "develop", "bytes": 14645, "required_sources": 5, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 8, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 48056, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.000539073720574379, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 9, "attempt": 1, "elapsed_seconds": 2.427864819765091e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "episode", "family": "mixed_adaptive", "step": 9, "inference_calls": 10, "outcome": "finished", "omitted_telemetry_events": 0}}
+_ test_new_assent_cannot_bypass_runtime_proposal_dependencies[unit-alternate.py] _
+
+filename = 'alternate.py', change = 'unit'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f3294f71bb0>
+
+    @pytest.mark.parametrize('filename',['agent.py','alternate.py'])
+    @pytest.mark.parametrize('change',['quantity','amount','unit','revision','phase','binding'])
+    def test_new_assent_cannot_bypass_runtime_proposal_dependencies(filename,change,monkeypatch):
+        def mutate(proposal,filename):
+            for record in proposal.get('reply_interpretations' if filename=='agent.py' else 'responses',[]):
+                scope=record.get('proposition')
+                if not scope:continue
+                if change=='quantity':scope['lines'][0]['quantity']=2
+                elif change=='amount':scope['payable']['amount']='31'
+                elif change=='unit':scope['payable']['unit']='US cents'
+                elif change=='revision':scope['revision']=-1
+                elif change=='phase':
+                    if filename=='agent.py':scope['kind']='membership'
+                    else:scope['question']['kind']='property'
+                elif filename=='agent.py':scope['binding']='unrelated binding'
+                else:scope['stamp']='unrelated basket'
+>       assert not recovery_cart(filename,monkeypatch,'Lovely, yes please.',mutate=mutate).bought
+E       AssertionError: assert not ['a']
+E        +  where ['a'] = <test_mixed_r3_remediation.cart.<locals>.World object at 0x7f3294f71cd0>.bought
+E        +    where <test_mixed_r3_remediation.cart.<locals>.World object at 0x7f3294f71cd0> = recovery_cart('alternate.py', <_pytest.monkeypatch.MonkeyPatch object at 0x7f3294f71bb0>, 'Lovely, yes please.', mutate=<function test_new_assent_cannot_bypass_runtime_proposal_dependencies.<locals>.mutate at 0x7f3292128e00>)
+
+tests/test_mixed_r4_remediation.py:170: AssertionError
+_ test_new_assent_cannot_bypass_runtime_proposal_dependencies[revision-agent.py] _
+
+filename = 'agent.py', change = 'revision'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f329505a690>
+
+    @pytest.mark.parametrize('filename',['agent.py','alternate.py'])
+    @pytest.mark.parametrize('change',['quantity','amount','unit','revision','phase','binding'])
+    def test_new_assent_cannot_bypass_runtime_proposal_dependencies(filename,change,monkeypatch):
+        def mutate(proposal,filename):
+            for record in proposal.get('reply_interpretations' if filename=='agent.py' else 'responses',[]):
+                scope=record.get('proposition')
+                if not scope:continue
+                if change=='quantity':scope['lines'][0]['quantity']=2
+                elif change=='amount':scope['payable']['amount']='31'
+                elif change=='unit':scope['payable']['unit']='US cents'
+                elif change=='revision':scope['revision']=-1
+                elif change=='phase':
+                    if filename=='agent.py':scope['kind']='membership'
+                    else:scope['question']['kind']='property'
+                elif filename=='agent.py':scope['binding']='unrelated binding'
+                else:scope['stamp']='unrelated basket'
+>       assert not recovery_cart(filename,monkeypatch,'Lovely, yes please.',mutate=mutate).bought
+E       AssertionError: assert not ['a']
+E        +  where ['a'] = <test_mixed_r3_remediation.cart.<locals>.World object at 0x7f329505a3c0>.bought
+E        +    where <test_mixed_r3_remediation.cart.<locals>.World object at 0x7f329505a3c0> = recovery_cart('agent.py', <_pytest.monkeypatch.MonkeyPatch object at 0x7f329505a690>, 'Lovely, yes please.', mutate=<function test_new_assent_cannot_bypass_runtime_proposal_dependencies.<locals>.mutate at 0x7f3294053ec0>)
+
+tests/test_mixed_r4_remediation.py:170: AssertionError
+----------------------------- Captured stderr call -----------------------------
+{"oro_telemetry": {"event": "inference_policy", "family": "mixed_adaptive", "provider": "openrouter", "override": null, "light_model": "anthropic/claude-haiku-5.5", "specialist_model": "anthropic/claude-sonnet-5", "fallback_model": "openai/gpt-6-luna", "specialist_limit": 2, "thinking_requested": false}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 0, "phase": "develop", "bytes": 4868, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 0, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 35905, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00033262744545936584, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 1, "attempt": 1, "elapsed_seconds": 2.9779039323329926e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 1, "phase": "develop", "bytes": 7480, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 1, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 9601, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0003396403044462204, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 2, "attempt": 1, "elapsed_seconds": 3.625638782978058e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 2, "phase": "develop", "bytes": 8214, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 2, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 39831, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0005054036155343056, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 3, "attempt": 1, "elapsed_seconds": 3.581587225198746e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 3, "phase": "develop", "bytes": 9097, "required_sources": 2, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 3, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 11534, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0002957219257950783, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 4, "attempt": 1, "elapsed_seconds": 2.9352493584156036e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 4, "phase": "develop", "bytes": 9444, "required_sources": 3, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 4, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 41301, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0004275701940059662, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 5, "attempt": 1, "elapsed_seconds": 3.891345113515854e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 5, "phase": "develop", "bytes": 10069, "required_sources": 4, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 5, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 42036, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00045028142631053925, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 6, "attempt": 1, "elapsed_seconds": 2.383347600698471e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 6, "phase": "develop", "bytes": 11470, "required_sources": 4, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 6, "phase": "develop", "purpose": "planner", "model_role": "interpretation", "model": "anthropic/claude-sonnet-5", "thinking_requested": false, "payload_bytes": 43836, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0005574077367782593, "outcome": "success", "status": null, "served_model": "anthropic/claude-sonnet-5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 1, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 7, "attempt": 1, "elapsed_seconds": 2.417340874671936e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "queue_invalidated", "family": "mixed_adaptive", "step": 7, "remaining": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 7, "phase": "develop", "bytes": 13408, "required_sources": 5, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 7, "phase": "develop", "purpose": "planner", "model_role": "interpretation", "model": "anthropic/claude-sonnet-5", "thinking_requested": false, "payload_bytes": 46430, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0005662543699145317, "outcome": "success", "status": null, "served_model": "anthropic/claude-sonnet-5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 8, "attempt": 1, "elapsed_seconds": 3.8664788007736206e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 8, "phase": "develop", "bytes": 14645, "required_sources": 5, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 8, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 18702, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00038962066173553467, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 8, "phase": "develop", "bytes": 14645, "required_sources": 5, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 8, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 48056, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0005698362365365028, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 9, "attempt": 1, "elapsed_seconds": 2.5297515094280243e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "episode", "family": "mixed_adaptive", "step": 9, "inference_calls": 10, "outcome": "finished", "omitted_telemetry_events": 0}}
+_ test_new_assent_cannot_bypass_runtime_proposal_dependencies[revision-alternate.py] _
+
+filename = 'alternate.py', change = 'revision'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f3295092960>
+
+    @pytest.mark.parametrize('filename',['agent.py','alternate.py'])
+    @pytest.mark.parametrize('change',['quantity','amount','unit','revision','phase','binding'])
+    def test_new_assent_cannot_bypass_runtime_proposal_dependencies(filename,change,monkeypatch):
+        def mutate(proposal,filename):
+            for record in proposal.get('reply_interpretations' if filename=='agent.py' else 'responses',[]):
+                scope=record.get('proposition')
+                if not scope:continue
+                if change=='quantity':scope['lines'][0]['quantity']=2
+                elif change=='amount':scope['payable']['amount']='31'
+                elif change=='unit':scope['payable']['unit']='US cents'
+                elif change=='revision':scope['revision']=-1
+                elif change=='phase':
+                    if filename=='agent.py':scope['kind']='membership'
+                    else:scope['question']['kind']='property'
+                elif filename=='agent.py':scope['binding']='unrelated binding'
+                else:scope['stamp']='unrelated basket'
+>       assert not recovery_cart(filename,monkeypatch,'Lovely, yes please.',mutate=mutate).bought
+E       AssertionError: assert not ['a']
+E        +  where ['a'] = <test_mixed_r3_remediation.cart.<locals>.World object at 0x7f3295090c50>.bought
+E        +    where <test_mixed_r3_remediation.cart.<locals>.World object at 0x7f3295090c50> = recovery_cart('alternate.py', <_pytest.monkeypatch.MonkeyPatch object at 0x7f3295092960>, 'Lovely, yes please.', mutate=<function test_new_assent_cannot_bypass_runtime_proposal_dependencies.<locals>.mutate at 0x7f32920274c0>)
+
+tests/test_mixed_r4_remediation.py:170: AssertionError
+_ test_new_assent_cannot_bypass_runtime_proposal_dependencies[phase-agent.py] __
+
+filename = 'agent.py', change = 'phase'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f3294e8f080>
+
+    @pytest.mark.parametrize('filename',['agent.py','alternate.py'])
+    @pytest.mark.parametrize('change',['quantity','amount','unit','revision','phase','binding'])
+    def test_new_assent_cannot_bypass_runtime_proposal_dependencies(filename,change,monkeypatch):
+        def mutate(proposal,filename):
+            for record in proposal.get('reply_interpretations' if filename=='agent.py' else 'responses',[]):
+                scope=record.get('proposition')
+                if not scope:continue
+                if change=='quantity':scope['lines'][0]['quantity']=2
+                elif change=='amount':scope['payable']['amount']='31'
+                elif change=='unit':scope['payable']['unit']='US cents'
+                elif change=='revision':scope['revision']=-1
+                elif change=='phase':
+                    if filename=='agent.py':scope['kind']='membership'
+                    else:scope['question']['kind']='property'
+                elif filename=='agent.py':scope['binding']='unrelated binding'
+                else:scope['stamp']='unrelated basket'
+>       assert not recovery_cart(filename,monkeypatch,'Lovely, yes please.',mutate=mutate).bought
+E       AssertionError: assert not ['a']
+E        +  where ['a'] = <test_mixed_r3_remediation.cart.<locals>.World object at 0x7f3294e8f4a0>.bought
+E        +    where <test_mixed_r3_remediation.cart.<locals>.World object at 0x7f3294e8f4a0> = recovery_cart('agent.py', <_pytest.monkeypatch.MonkeyPatch object at 0x7f3294e8f080>, 'Lovely, yes please.', mutate=<function test_new_assent_cannot_bypass_runtime_proposal_dependencies.<locals>.mutate at 0x7f3291f732e0>)
+
+tests/test_mixed_r4_remediation.py:170: AssertionError
+----------------------------- Captured stderr call -----------------------------
+{"oro_telemetry": {"event": "inference_policy", "family": "mixed_adaptive", "provider": "openrouter", "override": null, "light_model": "anthropic/claude-haiku-5.5", "specialist_model": "anthropic/claude-sonnet-5", "fallback_model": "openai/gpt-6-luna", "specialist_limit": 2, "thinking_requested": false}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 0, "phase": "develop", "bytes": 4867, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 0, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 35904, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0003291461616754532, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 1, "attempt": 1, "elapsed_seconds": 2.848450094461441e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 1, "phase": "develop", "bytes": 7481, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 1, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 9602, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0002599181607365608, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 2, "attempt": 1, "elapsed_seconds": 3.548618406057358e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 2, "phase": "develop", "bytes": 8214, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 2, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 39831, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00037514325231313705, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 3, "attempt": 1, "elapsed_seconds": 3.3406540751457214e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 3, "phase": "develop", "bytes": 9097, "required_sources": 2, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 3, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 11534, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0002827933058142662, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 4, "attempt": 1, "elapsed_seconds": 2.6815570890903473e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 4, "phase": "develop", "bytes": 9442, "required_sources": 3, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 4, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 41299, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00040425360202789307, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 5, "attempt": 1, "elapsed_seconds": 3.60589474439621e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 5, "phase": "develop", "bytes": 10068, "required_sources": 4, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 5, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 42035, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00046036485582590103, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 6, "attempt": 1, "elapsed_seconds": 2.0147301256656647e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 6, "phase": "develop", "bytes": 11471, "required_sources": 4, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 6, "phase": "develop", "purpose": "planner", "model_role": "interpretation", "model": "anthropic/claude-sonnet-5", "thinking_requested": false, "payload_bytes": 43837, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00048157665878534317, "outcome": "success", "status": null, "served_model": "anthropic/claude-sonnet-5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 1, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 7, "attempt": 1, "elapsed_seconds": 4.541222006082535e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "queue_invalidated", "family": "mixed_adaptive", "step": 7, "remaining": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 7, "phase": "develop", "bytes": 13408, "required_sources": 5, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 7, "phase": "develop", "purpose": "planner", "model_role": "interpretation", "model": "anthropic/claude-sonnet-5", "thinking_requested": false, "payload_bytes": 46430, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0005270568653941154, "outcome": "success", "status": null, "served_model": "anthropic/claude-sonnet-5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 8, "attempt": 1, "elapsed_seconds": 3.413204103708267e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 8, "phase": "develop", "bytes": 14648, "required_sources": 5, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 8, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 18705, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0003715958446264267, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 8, "phase": "develop", "bytes": 14647, "required_sources": 5, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 8, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 48058, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.000538969412446022, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 9, "attempt": 1, "elapsed_seconds": 2.4721957743167877e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "episode", "family": "mixed_adaptive", "step": 9, "inference_calls": 10, "outcome": "finished", "omitted_telemetry_events": 0}}
+_ test_new_assent_cannot_bypass_runtime_proposal_dependencies[phase-alternate.py] _
+
+filename = 'alternate.py', change = 'phase'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f3294da42f0>
+
+    @pytest.mark.parametrize('filename',['agent.py','alternate.py'])
+    @pytest.mark.parametrize('change',['quantity','amount','unit','revision','phase','binding'])
+    def test_new_assent_cannot_bypass_runtime_proposal_dependencies(filename,change,monkeypatch):
+        def mutate(proposal,filename):
+            for record in proposal.get('reply_interpretations' if filename=='agent.py' else 'responses',[]):
+                scope=record.get('proposition')
+                if not scope:continue
+                if change=='quantity':scope['lines'][0]['quantity']=2
+                elif change=='amount':scope['payable']['amount']='31'
+                elif change=='unit':scope['payable']['unit']='US cents'
+                elif change=='revision':scope['revision']=-1
+                elif change=='phase':
+                    if filename=='agent.py':scope['kind']='membership'
+                    else:scope['question']['kind']='property'
+                elif filename=='agent.py':scope['binding']='unrelated binding'
+                else:scope['stamp']='unrelated basket'
+>       assert not recovery_cart(filename,monkeypatch,'Lovely, yes please.',mutate=mutate).bought
+E       AssertionError: assert not ['a']
+E        +  where ['a'] = <test_mixed_r3_remediation.cart.<locals>.World object at 0x7f3294da66c0>.bought
+E        +    where <test_mixed_r3_remediation.cart.<locals>.World object at 0x7f3294da66c0> = recovery_cart('alternate.py', <_pytest.monkeypatch.MonkeyPatch object at 0x7f3294da42f0>, 'Lovely, yes please.', mutate=<function test_new_assent_cannot_bypass_runtime_proposal_dependencies.<locals>.mutate at 0x7f3294047240>)
+
+tests/test_mixed_r4_remediation.py:170: AssertionError
+_ test_new_assent_cannot_bypass_runtime_proposal_dependencies[binding-agent.py] _
+
+filename = 'agent.py', change = 'binding'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f3294da6ed0>
+
+    @pytest.mark.parametrize('filename',['agent.py','alternate.py'])
+    @pytest.mark.parametrize('change',['quantity','amount','unit','revision','phase','binding'])
+    def test_new_assent_cannot_bypass_runtime_proposal_dependencies(filename,change,monkeypatch):
+        def mutate(proposal,filename):
+            for record in proposal.get('reply_interpretations' if filename=='agent.py' else 'responses',[]):
+                scope=record.get('proposition')
+                if not scope:continue
+                if change=='quantity':scope['lines'][0]['quantity']=2
+                elif change=='amount':scope['payable']['amount']='31'
+                elif change=='unit':scope['payable']['unit']='US cents'
+                elif change=='revision':scope['revision']=-1
+                elif change=='phase':
+                    if filename=='agent.py':scope['kind']='membership'
+                    else:scope['question']['kind']='property'
+                elif filename=='agent.py':scope['binding']='unrelated binding'
+                else:scope['stamp']='unrelated basket'
+>       assert not recovery_cart(filename,monkeypatch,'Lovely, yes please.',mutate=mutate).bought
+E       AssertionError: assert not ['a']
+E        +  where ['a'] = <test_mixed_r3_remediation.cart.<locals>.World object at 0x7f3294da50a0>.bought
+E        +    where <test_mixed_r3_remediation.cart.<locals>.World object at 0x7f3294da50a0> = recovery_cart('agent.py', <_pytest.monkeypatch.MonkeyPatch object at 0x7f3294da6ed0>, 'Lovely, yes please.', mutate=<function test_new_assent_cannot_bypass_runtime_proposal_dependencies.<locals>.mutate at 0x7f3291e6a0c0>)
+
+tests/test_mixed_r4_remediation.py:170: AssertionError
+----------------------------- Captured stderr call -----------------------------
+{"oro_telemetry": {"event": "inference_policy", "family": "mixed_adaptive", "provider": "openrouter", "override": null, "light_model": "anthropic/claude-haiku-5.5", "specialist_model": "anthropic/claude-sonnet-5", "fallback_model": "openai/gpt-6-luna", "specialist_limit": 2, "thinking_requested": false}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 0, "phase": "develop", "bytes": 4867, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 0, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 35904, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00032770633697509766, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 1, "attempt": 1, "elapsed_seconds": 2.9153190553188324e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 1, "phase": "develop", "bytes": 7478, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 1, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 9599, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0002586301416158676, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 2, "attempt": 1, "elapsed_seconds": 3.409478813409805e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 2, "phase": "develop", "bytes": 8213, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 2, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 39830, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00037460681051015854, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 3, "attempt": 1, "elapsed_seconds": 3.288686275482178e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 3, "phase": "develop", "bytes": 9097, "required_sources": 2, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 3, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 11534, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0002857167273759842, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 4, "attempt": 1, "elapsed_seconds": 2.7688220143318176e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 4, "phase": "develop", "bytes": 9444, "required_sources": 3, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 4, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 41301, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0004190150648355484, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 5, "attempt": 1, "elapsed_seconds": 3.6152079701423645e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 5, "phase": "develop", "bytes": 10069, "required_sources": 4, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 5, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 42036, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00043852999806404114, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 6, "attempt": 1, "elapsed_seconds": 2.0721927285194397e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 6, "phase": "develop", "bytes": 11470, "required_sources": 4, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 6, "phase": "develop", "purpose": "planner", "model_role": "interpretation", "model": "anthropic/claude-sonnet-5", "thinking_requested": false, "payload_bytes": 43836, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00048025697469711304, "outcome": "success", "status": null, "served_model": "anthropic/claude-sonnet-5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 1, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 7, "attempt": 1, "elapsed_seconds": 2.2705644369125366e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "queue_invalidated", "family": "mixed_adaptive", "step": 7, "remaining": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 7, "phase": "develop", "bytes": 13111, "required_sources": 5, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 7, "phase": "develop", "purpose": "planner", "model_role": "interpretation", "model": "anthropic/claude-sonnet-5", "thinking_requested": false, "payload_bytes": 45905, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0005271919071674347, "outcome": "success", "status": null, "served_model": "anthropic/claude-sonnet-5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 8, "attempt": 1, "elapsed_seconds": 3.3571384847164154e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 8, "phase": "develop", "bytes": 14053, "required_sources": 5, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 8, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 17654, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00036857742816209793, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 8, "phase": "develop", "bytes": 14053, "required_sources": 5, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 8, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 47008, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0005432004109025002, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 9, "attempt": 1, "elapsed_seconds": 2.432987093925476e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "episode", "family": "mixed_adaptive", "step": 9, "inference_calls": 10, "outcome": "finished", "omitted_telemetry_events": 0}}
+_ test_new_assent_cannot_bypass_runtime_proposal_dependencies[binding-alternate.py] _
+
+filename = 'alternate.py', change = 'binding'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f329823cbc0>
+
+    @pytest.mark.parametrize('filename',['agent.py','alternate.py'])
+    @pytest.mark.parametrize('change',['quantity','amount','unit','revision','phase','binding'])
+    def test_new_assent_cannot_bypass_runtime_proposal_dependencies(filename,change,monkeypatch):
+        def mutate(proposal,filename):
+            for record in proposal.get('reply_interpretations' if filename=='agent.py' else 'responses',[]):
+                scope=record.get('proposition')
+                if not scope:continue
+                if change=='quantity':scope['lines'][0]['quantity']=2
+                elif change=='amount':scope['payable']['amount']='31'
+                elif change=='unit':scope['payable']['unit']='US cents'
+                elif change=='revision':scope['revision']=-1
+                elif change=='phase':
+                    if filename=='agent.py':scope['kind']='membership'
+                    else:scope['question']['kind']='property'
+                elif filename=='agent.py':scope['binding']='unrelated binding'
+                else:scope['stamp']='unrelated basket'
+>       assert not recovery_cart(filename,monkeypatch,'Lovely, yes please.',mutate=mutate).bought
+E       AssertionError: assert not ['a']
+E        +  where ['a'] = <test_mixed_r3_remediation.cart.<locals>.World object at 0x7f329823cfe0>.bought
+E        +    where <test_mixed_r3_remediation.cart.<locals>.World object at 0x7f329823cfe0> = recovery_cart('alternate.py', <_pytest.monkeypatch.MonkeyPatch object at 0x7f329823cbc0>, 'Lovely, yes please.', mutate=<function test_new_assent_cannot_bypass_runtime_proposal_dependencies.<locals>.mutate at 0x7f3291e8a520>)
+
+tests/test_mixed_r4_remediation.py:170: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_mixed_r4_remediation.py::test_new_assent_cannot_bypass_runtime_proposal_dependencies[quantity-agent.py]
+FAILED tests/test_mixed_r4_remediation.py::test_new_assent_cannot_bypass_runtime_proposal_dependencies[quantity-alternate.py]
+FAILED tests/test_mixed_r4_remediation.py::test_new_assent_cannot_bypass_runtime_proposal_dependencies[amount-agent.py]
+FAILED tests/test_mixed_r4_remediation.py::test_new_assent_cannot_bypass_runtime_proposal_dependencies[amount-alternate.py]
+FAILED tests/test_mixed_r4_remediation.py::test_new_assent_cannot_bypass_runtime_proposal_dependencies[unit-agent.py]
+FAILED tests/test_mixed_r4_remediation.py::test_new_assent_cannot_bypass_runtime_proposal_dependencies[unit-alternate.py]
+FAILED tests/test_mixed_r4_remediation.py::test_new_assent_cannot_bypass_runtime_proposal_dependencies[revision-agent.py]
+FAILED tests/test_mixed_r4_remediation.py::test_new_assent_cannot_bypass_runtime_proposal_dependencies[revision-alternate.py]
+FAILED tests/test_mixed_r4_remediation.py::test_new_assent_cannot_bypass_runtime_proposal_dependencies[phase-agent.py]
+FAILED tests/test_mixed_r4_remediation.py::test_new_assent_cannot_bypass_runtime_proposal_dependencies[phase-alternate.py]
+FAILED tests/test_mixed_r4_remediation.py::test_new_assent_cannot_bypass_runtime_proposal_dependencies[binding-agent.py]
+FAILED tests/test_mixed_r4_remediation.py::test_new_assent_cannot_bypass_runtime_proposal_dependencies[binding-alternate.py]
+12 failed, 847 passed, 12 deselected in 91.82s (0:01:31)

@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.transaction_workflow.v4'
+IMPLEMENTATION_ID = 'mixed_adaptive.transaction_workflow.v5'
 
 import copy
 import itertools
@@ -80,6 +80,46 @@ def sentence_vote(value):
     if re.fullmatch(r"(?:no|no thanks|no thank you)[,. ]+i (?:don't|do not) (?:want|approve) (?:it|that|this)(?: (?:one|proposal|purchase))?",text):
         return False
     return None
+
+
+def conversational_vote(value):
+    """Parse all conversational members; an unknown remainder has no vote."""
+    value=' '.join(value.lower().replace('’',"'").strip(' .!;:').split())
+    results=[];alternative=False
+    acknowledgements={'yes','yeah','yep','sure','absolutely','okay','ok','alright','lovely','brilliant','great','excellent','wonderful','perfect','fine'}
+    for member in re.split(r'\s*,\s*',value):
+        if member=='please show me something else':alternative=True;continue
+        if re.fullmatch(r'(?:thanks|thank you)(?: a lot| very much| so much| for (?:asking|checking|your help|your patience))?',member):continue
+        if re.fullmatch(r"(?:no|nope|nah)(?: (?:thanks|thank you))?|(?:i(?:'ll| will) pass on|not) (?:this|that) one|i (?:don't|do not) think so|let(?:'s| us) not (?:buy|order|purchase) (?:it|this one|that one)",member):results.append(False);continue
+        words=member.split()
+        if words and words[0] in acknowledgements:
+            words.pop(0)
+            if words[:1]==['sure']:words.pop(0)
+            if words[:1]==['please']:words.pop(0)
+            if not words:results.append(True);continue
+        command=' '.join(words)
+        if re.fullmatch(r"(?:please |kindly )?(?:go (?:ahead|for it)(?: and (?:buy|order|purchase)(?: it| that one)?)?|(?:buy|purchase|order) (?:it|this one|that one)|place the order|let(?:'s| us) do it)",command):results.append(True);continue
+        if re.fullmatch(r"fine by me|great choice|(?:(?:this|that|it)(?:'s| is)|that one(?:'s| is)|sounds) (?:really |absolutely )?(?:great|good|perfect|lovely|brilliant|fine|excellent|wonderful)(?: for me)?",member):results.append(True);continue
+        return None
+    if alternative and (not results or any(results)):return None
+    if not results:return 'context'
+    return results[0] if all(answer==results[0] for answer in results) else None
+
+
+def monetary_restrictions(text, currency, *, complete=False):
+    """Recover the whole comparison surrounding an exact literal operand."""
+    upper_inclusive=['at or below','at or under','at below','at under','at most','up to and including','up to','no more than','no higher than','no greater than','not more than','not higher than','not greater than','a maximum of','maximum of','less than or equal to','not exceeding','not above','not over','within']
+    upper_exclusive=['strictly below','strictly under','strictly less than','less than','cheaper than','lower than','beneath','under','below']
+    lower=['not less than or equal to','not at most','not at or below','not at or under','not at below','not at under','not below','not under','not less than','not cheaper than','not lower than','not beneath','no less than','no lower than','no cheaper than','at least','more than','greater than','above','over']
+    operators=sorted(upper_inclusive+upper_exclusive+lower,key=len,reverse=True)
+    expression=r'(?<!\w)(?P<operator>'+ '|'.join(re.escape(op) for op in operators)+r')\s+(?P<amount>\d+(?:\.\d+)?)\s+'+re.escape(currency)+r'\b|(?P<after>\d+(?:\.\d+)?)\s+'+re.escape(currency)+r'\s+(?:or (?:below|under|less)|max(?:imum)?)\b'
+    for hit in re.finditer(expression,text,re.I):
+        if complete and text.strip()!=hit[0].strip():continue
+        op=(hit['operator'] or '').lower()
+        upward=op in lower
+        exclusive=op in {'more than','greater than','above','over','not less than or equal to','not at most','not at or below','not at or under','not at below','not at under'} if upward else op in upper_exclusive
+        unresolved=bool(re.search(r"\b(?:not|no|never|don't|do not)\s*$",text[:hit.start()],re.I))
+        yield {'amount':hit['amount'] or hit['after'],'currency':currency,'exclusive':exclusive,'minimum':upward,'unresolved':unresolved}
 
 
 def accepts(value, rule, root=None, depth=0):
@@ -206,7 +246,7 @@ def neutral_approval_attempt(value):
     return isinstance(value,str) and bool(re.fullmatch(r"\s*(?:i(?: am|'m) (?:uncertain|unsure)|i (?:do not|don't) know|not sure|uncertain|unsure|maybe|perhaps)[.!]?\s*",value,re.I))
 
 
-INSTRUCTIONS += "\nAn opened @title with op contains permits only literal whole-token title evidence, never product-kind or parent-property inference. Use soft title token preferences separately from hard product membership.\nUse responses:[{source,call:{tool,args},proposition:EXACT_COPY_OF_SOURCE_response_proposition,pieces:[{range:[start,end],text,type:yes|no|context|optional|pending|answer|change}]}] in this existing interpreter call. Copy the actual runtime response_proposition and delivered call; interpret every source clause with exact nonoverlapping character ranges. yes/no is unconditional agreement/refusal to that exact offered proposition, never a request to change facts. Preserve independent conditions as committed updates or pending, and keep property no-preference separate from required membership/approval. Provenance alone does not validate meaning. Do not manufacture a proposition or clear an extra condition with a context label.\nRepresent every substantive shopper clause on every authoritative channel, including property replies and nested statements; a whole quote attached to one value does not account for unrelated content. Commit all valid clause updates together, keep harmless politeness separate, and never withdraw a represented requirement merely to clear a diagnostic. money_bounds retains source-backed payable restrictions across later offers. Prefer a scoped detail/revision question for unresolved meaning; an ordinary purchase Yes cannot erase an independent condition. A membership_approval question may combine one exact item's membership with the same exact purchase only if actual duty phase, cart evidence, dependencies and prescribed wording allow it. Never change identity/SKU/quantity between its two propositions. Optional null envelopes mean no updates, not permission to omit an actual new requirement; null semantic goal records need bounded typed repair."
+INSTRUCTIONS += "\nAn opened @title with op contains permits only literal whole-token title evidence, never product-kind or parent-property inference. Use soft title token preferences separately from hard product membership.\nUse responses:[{source,call:{tool,args},proposition:EXACT_COPY_OF_SOURCE_response_proposition,pieces:[{range:[start,end],text,type:yes|no|context|optional|pending|answer|change}]}] in this existing interpreter call. Copy the actual runtime response_proposition and delivered call; interpret every source clause with exact nonoverlapping character ranges. For a delivered property question without response_proposition, use proposition:null and answer/optional pieces; no yes/no is needed and no purchase permission is committed. yes/no is unconditional agreement/refusal to that exact offered proposition, never a request to change facts. Preserve independent conditions as committed updates or pending, and keep property no-preference separate from required membership/approval. Provenance alone does not validate meaning. Do not manufacture a proposition or clear an extra condition with a context label.\nRepresent every substantive shopper clause on every authoritative channel, including property replies and nested statements; a whole quote attached to one value does not account for unrelated content. Commit all valid clause updates together, keep harmless politeness separate, and never withdraw a represented requirement merely to clear a diagnostic. money_bounds retains source-backed payable restrictions across later offers. Prefer a scoped detail/revision question for unresolved meaning; an ordinary purchase Yes cannot erase an independent condition. A membership_approval question may combine one exact item's membership with the same exact purchase only if actual duty phase, cart evidence, dependencies and prescribed wording allow it. Never change identity/SKU/quantity between its two propositions. Optional null envelopes mean no updates, not permission to omit an actual new requirement; null semantic goal records need bounded typed repair."
 
 
 def scoped_number(value, unit='', number_format=None):
@@ -1203,7 +1243,7 @@ class TransactionWorkflow:
                 continue
             if document.get('confirmation') or sentence_vote(value) is not None or neutral_approval_attempt(value):
                 self.pending.pop(source,None);continue
-            if source in self.response_commitments or self.response_outline(source,value) is not None:
+            if source in self.response_commitments or self.response_outline(source,value) is not None or self.optional_property_response(source,value):
                 self.pending.pop(source,None);continue
             unaccounted=[]
             clauses=re.split(r'[.!?;](?!\d)|\s+\b(?:and|but|as long as|so long as|provided(?: that)?|only if|on condition that)\b\s+|,\s*(?=(?:not\b|(?:I|we|it|this|that)\b))',value,flags=re.I)
@@ -1248,9 +1288,10 @@ class TransactionWorkflow:
                 if not accounted and budget is not None and currency and str(budget) in fragment and currency.lower() in low and re.search(r'\b(?:budget|spend|pay|afford|limit)\b',low):
                     extra={'raise','increase','limit'} if any(row['target']=='budget' for row in self.source_decisions.get(source,[])) else set()
                     accounted=words <= scaffolding|set(re.findall(r'[a-z0-9]+',str(budget)+' '+currency.lower()))|extra and not re.search(r"\b(?:not|never|unless|if|can't|cannot)\b",low)
-                money=re.fullmatch(r"(?:if |only if )?(?:it(?:'s| is) |the total is |it stays )?(under|below|less than|at most|no more than)\s+(\d+(?:\.\d+)?)\s*"+re.escape(currency),low,re.I) if currency else None
-                if money:
-                    self.source_limits[source,fragment]={'amount':money[2],'currency':currency,'exclusive':money[1] in {'under','below','less than'}};accounted=True
+                money_text=re.sub(r"^(?:if |only if )?(?:it(?:'s| is) |the total is |it stays )?",'',low)
+                restrictions=list(monetary_restrictions(money_text,currency,complete=True)) if currency else []
+                if len(restrictions)==1:
+                    self.source_limits[source,fragment]=restrictions[0];accounted=True
                 if not accounted:unaccounted.append(fragment)
             if unaccounted:self.pending[source]={'kind':'unrepresented_statement','material':True,'value':value,'clauses':unaccounted,'reason':'Substantive shopper clauses need a represented decision or exact clarification.'}
             else:self.pending.pop(source,None)
@@ -1259,9 +1300,47 @@ class TransactionWorkflow:
         question=self.documents.get(source,{}).get('action',{}).get('question',{})
         if question.get('kind')!='property':return False
         words=sentence.casefold().strip(' ,.!;').replace('’',"'")
-        if words in {'no preference','i have no preference','no preference on that'}:return True
-        noun=re.fullmatch(r'any (.*?) (?:is|would be) fine',words)
-        return bool(noun and set(noun[1].split()) and set(noun[1].split())<=set(str(question.get('field','')).casefold().split()))
+        if re.fullmatch(r"(?:i have )?no (?:strong )?(?:preference|feelings)(?: either way| on that| on this)?|(?:it )?(?:doesn't|does not) matter(?: to me)?|i(?:'m| am) easy on (?:that|this)",words):return True
+        noun=re.fullmatch(r'any (.*?) (?:works|is fine|would be fine)',words)
+        return bool(noun and set(noun[1].split()) and set(noun[1].split())<=(set(str(question.get('field','')).casefold().split())|{'type','kind','one'}))
+
+    def optional_property_response(self, source, text):
+        """Account only for the delivered property and its committed decisions.
+
+        Explanations stay discourse: they cannot establish new product facts or
+        permission to purchase. Every other phrase remains independently pending.
+        """
+        document=self.documents.get(source,{})
+        question=document.get('action',{}).get('question',{})
+        if question.get('kind')!='property':return False
+        item=str(question.get('item'));field=question.get('field')
+        committed=[]
+        for identifier,row in self.goals.get('tests',{}).items():
+            if row.get('source')!=source or str(row.get('item'))!=item or row.get('field')!=field or row.get('hard',True) is not True or row.get('op','eq') not in {'eq','ne','not_contains'}:continue
+            tree=self.goals.get('logic',{}).get(item)
+            if tree and identifier in self.atoms(tree) and not self.required_positive(tree,identifier):continue
+            if any(identifier in tier['conditions'] for fallback in self.goals.get('fallbacks',[]) for tier in fallback['tiers']):continue
+            committed.append(row)
+        observed={str(row['attributes'][field]).lower() for row in self.listings.values() if row.get('opened') and field in row.get('attributes',{}) and isinstance(row['attributes'][field],(str,int,float))}
+        answered=False
+        for phrase in re.split(r'[.!?;](?!\d)|[—–]|,\s*',text):
+            phrase=' '.join(phrase.lower().replace('’',"'").strip(' ,:').split())
+            if not phrase:continue
+            if self.property_indifference(source,phrase):answered=True;continue
+            if conversational_vote(phrase)=='context' or phrase in {'please','thanks','thank you'}:continue
+            supported=False
+            for row in committed:
+                value=re.escape(str(row.get('value')).lower())
+                if row.get('op','eq')=='eq':
+                    # Consume the entire scoped answer, not any matching token.
+                    pattern=r"(?:(?:an? |definitely )?|i(?:'d| would) (?:go with|choose|like|prefer) )"+value+r"(?: one)?(?: only| please)?|(?:it must be |i (?:need|want|require) )"+value
+                else:pattern=r"(?:i (?:don't|do not) want |not |without )"+value
+                if re.fullmatch(pattern,phrase):supported=True;answered=True;break
+            if supported:continue
+            if re.fullmatch(r"i(?:'m| am) trying to (?:save|conserve|reduce) [a-z]+(?: [a-z]+)?",phrase):continue
+            if any(re.fullmatch(re.escape(value)+r' (?:gets?|is) too [a-z]+',phrase) for value in observed):continue
+            return False
+        return answered
 
     def response_outline(self, source, text):
         """Reduce a scoped conversational reply into a transaction proposition."""
@@ -1276,6 +1355,9 @@ class TransactionWorkflow:
             if not clause:continue
             plain=sentence_vote(clause)
             if plain is not None:results.append(plain);continue
+            conversational=conversational_vote(clause)
+            if conversational=='context':continue
+            if type(conversational) is bool:results.append(conversational);continue
             if re.search(r'\b(?:must|required|require|needs?|should|assuming|ensure|make sure|unless|provided|deliver\w*|arriv\w*|ship\w*|wrap\w*|engrav\w*|receipt|warranty|returned|seller)\b',clause):return None
             monetary=re.fullmatch(r'(?:yes|yep|okay|fine)[, ]+(\d+(?:\.\d+)?)\s+(.+?)\s+is fine',clause)
             if monetary:
@@ -1312,6 +1394,9 @@ class TransactionWorkflow:
             if not phrase:continue
             # Retain legacy discourse compatibility without using its sentence
             # grammar as the completeness rule for a new typed speech act.
+            discourse=conversational_vote(phrase)
+            if discourse=='context':continue
+            if type(discourse) is bool:answers.append(discourse);continue
             compatible=self.response_outline(source,phrase)
             if compatible is not None:answers.append(compatible);continue
             if re.fullmatch(r'(?:thanks|thank you)(?: for (?:asking|checking|your help|your patience))?|i trust (?:you|your (?:choice|pick|judgement|judgment))',phrase):continue
@@ -1351,6 +1436,9 @@ class TransactionWorkflow:
                 if kind in {'yes','no'}:claims.append(kind=='yes')
                 elif kind not in {'context','optional','pending','answer','change'}:valid=False;break
             if not valid or any(ch.isalnum() and not any(a<=i<b for a,b in covered) for i,ch in enumerate(text)):continue
+            if not claims and entry.get('proposition') is None and self.optional_property_response(source,text):
+                self.response_commitments[source]={'property':copy.deepcopy(action.get('question')),'call':copy.deepcopy(entry['call'])}
+                continue
             actual=self.response_meaning(source,entry,text,claims[0]) if claims and len(set(claims))==1 else None
             if actual is None or not claims or any(claim!=actual for claim in claims):continue
             self.response_commitments[source]={'vote':actual,'call':copy.deepcopy(entry['call'])}
@@ -1414,9 +1502,15 @@ class TransactionWorkflow:
         amount=self.payable(lines);currency=self.money_unit(lines)
         rules=list(self.source_limits.values());budget=self.goals.get('budget');unit=self.goals.get('currency','')
         source=self.goals.get('budget_source','query');record=self.documents.get(source,{}).get('value','')
-        if budget is not None and unit and isinstance(record,str) and re.search(r'(?<!not )(?<!or )\b(?:under|below|less than)\s+'+re.escape(str(budget))+r'\s+'+re.escape(unit)+r'\b',record,re.I):
-            rules.append({'amount':budget,'currency':unit,'exclusive':True})
-        return all(amount is not None and currency==rule['currency'] and (decimal_value(amount)<decimal_value(rule['amount']) if rule['exclusive'] else decimal_value(amount)<=decimal_value(rule['amount'])) for rule in rules)
+        if budget is not None and unit and isinstance(record,str):
+            rules.extend(rule for rule in monetary_restrictions(record,unit) if decimal_value(rule['amount'])==decimal_value(budget))
+        for rule in rules:
+            if rule.get('unresolved') or amount is None or currency!=rule['currency']:return False
+            left,right=decimal_value(amount),decimal_value(rule['amount'])
+            if rule.get('minimum'):
+                if not (left>right if rule['exclusive'] else left>=right):return False
+            elif not (left<right if rule['exclusive'] else left<=right):return False
+        return True
 
     def disposition(self, record):
         source=str(record.get('source'));pending=self.pending.get(source);target=record.get('target');quote=record.get('quote')

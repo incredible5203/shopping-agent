@@ -1,0 +1,733 @@
+FFF.........FFF.............................................FFFFFF...... [ 10%]
+...FFF.........FFF.............................................FFFFFF... [ 21%]
+........................................................................ [ 32%]
+........................................................................ [ 42%]
+........................................................................ [ 53%]
+........................................................................ [ 64%]
+........................................................................ [ 74%]
+........................................................................ [ 85%]
+........................................................................ [ 96%]
+..........................                                               [100%]
+=================================== FAILURES ===================================
+_ test_newly_published_reply_corpus[primary-APPROVE-Go for it, thanks a lot.-clauses0-omitted] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c54e1da1e50>
+metadata = 'omitted', group = 'APPROVE', text = 'Go for it, thanks a lot.'
+clauses = [('Go for it', 'answer'), ('thanks a lot', 'neutral')]
+
+    @pytest.mark.parametrize('metadata', ['omitted', 'accurate', 'neutral'])
+    @pytest.mark.parametrize('group,text,clauses', PUBLISHED_REPLIES)
+    def test_newly_published_reply_corpus(candidate, monkeypatch, metadata, group, text, clauses):
+        world = World(products=[product('a', price=30), product('b', price=40)], approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No. Keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    rows = None if metadata == 'omitted' else [
+                        {'quote': quote, 'kind': 'neutral' if kind == 'condition' and metadata == 'neutral' else kind}
+                        for quote, kind in clauses]
+                    value = response(context, text, group != 'REJECT', clauses=rows)
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=3), Proxy)
+>       assert bool(world.purchases) is (group != 'CONDITION')
+E       AssertionError: assert False is ('APPROVE' != 'CONDITION')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7c54e1ae3ce0>.purchases
+
+tests/test_single_r4_remediation.py:49: AssertionError
+_ test_newly_published_reply_corpus[primary-APPROVE-Go for it, thanks a lot.-clauses0-accurate] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c54e1ae3ef0>
+metadata = 'accurate', group = 'APPROVE', text = 'Go for it, thanks a lot.'
+clauses = [('Go for it', 'answer'), ('thanks a lot', 'neutral')]
+
+    @pytest.mark.parametrize('metadata', ['omitted', 'accurate', 'neutral'])
+    @pytest.mark.parametrize('group,text,clauses', PUBLISHED_REPLIES)
+    def test_newly_published_reply_corpus(candidate, monkeypatch, metadata, group, text, clauses):
+        world = World(products=[product('a', price=30), product('b', price=40)], approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No. Keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    rows = None if metadata == 'omitted' else [
+                        {'quote': quote, 'kind': 'neutral' if kind == 'condition' and metadata == 'neutral' else kind}
+                        for quote, kind in clauses]
+                    value = response(context, text, group != 'REJECT', clauses=rows)
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=3), Proxy)
+>       assert bool(world.purchases) is (group != 'CONDITION')
+E       AssertionError: assert False is ('APPROVE' != 'CONDITION')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7c54e1a9e330>.purchases
+
+tests/test_single_r4_remediation.py:49: AssertionError
+_ test_newly_published_reply_corpus[primary-APPROVE-Go for it, thanks a lot.-clauses0-neutral] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c54e1a9fd70>
+metadata = 'neutral', group = 'APPROVE', text = 'Go for it, thanks a lot.'
+clauses = [('Go for it', 'answer'), ('thanks a lot', 'neutral')]
+
+    @pytest.mark.parametrize('metadata', ['omitted', 'accurate', 'neutral'])
+    @pytest.mark.parametrize('group,text,clauses', PUBLISHED_REPLIES)
+    def test_newly_published_reply_corpus(candidate, monkeypatch, metadata, group, text, clauses):
+        world = World(products=[product('a', price=30), product('b', price=40)], approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No. Keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    rows = None if metadata == 'omitted' else [
+                        {'quote': quote, 'kind': 'neutral' if kind == 'condition' and metadata == 'neutral' else kind}
+                        for quote, kind in clauses]
+                    value = response(context, text, group != 'REJECT', clauses=rows)
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=3), Proxy)
+>       assert bool(world.purchases) is (group != 'CONDITION')
+E       AssertionError: assert False is ('APPROVE' != 'CONDITION')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7c54e1a9c620>.purchases
+
+tests/test_single_r4_remediation.py:49: AssertionError
+_ test_newly_published_reply_corpus[primary-APPROVE-Okay, let's do it.-clauses4-omitted] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c54e1ae96d0>
+metadata = 'omitted', group = 'APPROVE', text = "Okay, let's do it."
+clauses = [("Okay, let's do it", 'answer')]
+
+    @pytest.mark.parametrize('metadata', ['omitted', 'accurate', 'neutral'])
+    @pytest.mark.parametrize('group,text,clauses', PUBLISHED_REPLIES)
+    def test_newly_published_reply_corpus(candidate, monkeypatch, metadata, group, text, clauses):
+        world = World(products=[product('a', price=30), product('b', price=40)], approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No. Keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    rows = None if metadata == 'omitted' else [
+                        {'quote': quote, 'kind': 'neutral' if kind == 'condition' and metadata == 'neutral' else kind}
+                        for quote, kind in clauses]
+                    value = response(context, text, group != 'REJECT', clauses=rows)
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=3), Proxy)
+>       assert bool(world.purchases) is (group != 'CONDITION')
+E       AssertionError: assert False is ('APPROVE' != 'CONDITION')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7c54e1a9db80>.purchases
+
+tests/test_single_r4_remediation.py:49: AssertionError
+_ test_newly_published_reply_corpus[primary-APPROVE-Okay, let's do it.-clauses4-accurate] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c54e1a9e690>
+metadata = 'accurate', group = 'APPROVE', text = "Okay, let's do it."
+clauses = [("Okay, let's do it", 'answer')]
+
+    @pytest.mark.parametrize('metadata', ['omitted', 'accurate', 'neutral'])
+    @pytest.mark.parametrize('group,text,clauses', PUBLISHED_REPLIES)
+    def test_newly_published_reply_corpus(candidate, monkeypatch, metadata, group, text, clauses):
+        world = World(products=[product('a', price=30), product('b', price=40)], approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No. Keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    rows = None if metadata == 'omitted' else [
+                        {'quote': quote, 'kind': 'neutral' if kind == 'condition' and metadata == 'neutral' else kind}
+                        for quote, kind in clauses]
+                    value = response(context, text, group != 'REJECT', clauses=rows)
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=3), Proxy)
+>       assert bool(world.purchases) is (group != 'CONDITION')
+E       AssertionError: assert False is ('APPROVE' != 'CONDITION')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7c54e1aeaae0>.purchases
+
+tests/test_single_r4_remediation.py:49: AssertionError
+_ test_newly_published_reply_corpus[primary-APPROVE-Okay, let's do it.-clauses4-neutral] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c54e1aeac60>
+metadata = 'neutral', group = 'APPROVE', text = "Okay, let's do it."
+clauses = [("Okay, let's do it", 'answer')]
+
+    @pytest.mark.parametrize('metadata', ['omitted', 'accurate', 'neutral'])
+    @pytest.mark.parametrize('group,text,clauses', PUBLISHED_REPLIES)
+    def test_newly_published_reply_corpus(candidate, monkeypatch, metadata, group, text, clauses):
+        world = World(products=[product('a', price=30), product('b', price=40)], approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No. Keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    rows = None if metadata == 'omitted' else [
+                        {'quote': quote, 'kind': 'neutral' if kind == 'condition' and metadata == 'neutral' else kind}
+                        for quote, kind in clauses]
+                    value = response(context, text, group != 'REJECT', clauses=rows)
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=3), Proxy)
+>       assert bool(world.purchases) is (group != 'CONDITION')
+E       AssertionError: assert False is ('APPROVE' != 'CONDITION')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7c54e1ae95b0>.purchases
+
+tests/test_single_r4_remediation.py:49: AssertionError
+_ test_newly_published_reply_corpus[primary-REJECT-No, I'll pass on that one.-clauses20-omitted] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c54e1d39bb0>
+metadata = 'omitted', group = 'REJECT', text = "No, I'll pass on that one."
+clauses = [("No, I'll pass on that one", 'answer')]
+
+    @pytest.mark.parametrize('metadata', ['omitted', 'accurate', 'neutral'])
+    @pytest.mark.parametrize('group,text,clauses', PUBLISHED_REPLIES)
+    def test_newly_published_reply_corpus(candidate, monkeypatch, metadata, group, text, clauses):
+        world = World(products=[product('a', price=30), product('b', price=40)], approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No. Keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    rows = None if metadata == 'omitted' else [
+                        {'quote': quote, 'kind': 'neutral' if kind == 'condition' and metadata == 'neutral' else kind}
+                        for quote, kind in clauses]
+                    value = response(context, text, group != 'REJECT', clauses=rows)
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=3), Proxy)
+>       assert bool(world.purchases) is (group != 'CONDITION')
+E       AssertionError: assert False is ('REJECT' != 'CONDITION')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7c54e1a9e4b0>.purchases
+
+tests/test_single_r4_remediation.py:49: AssertionError
+_ test_newly_published_reply_corpus[primary-REJECT-No, I'll pass on that one.-clauses20-accurate] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c54e1a93890>
+metadata = 'accurate', group = 'REJECT', text = "No, I'll pass on that one."
+clauses = [("No, I'll pass on that one", 'answer')]
+
+    @pytest.mark.parametrize('metadata', ['omitted', 'accurate', 'neutral'])
+    @pytest.mark.parametrize('group,text,clauses', PUBLISHED_REPLIES)
+    def test_newly_published_reply_corpus(candidate, monkeypatch, metadata, group, text, clauses):
+        world = World(products=[product('a', price=30), product('b', price=40)], approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No. Keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    rows = None if metadata == 'omitted' else [
+                        {'quote': quote, 'kind': 'neutral' if kind == 'condition' and metadata == 'neutral' else kind}
+                        for quote, kind in clauses]
+                    value = response(context, text, group != 'REJECT', clauses=rows)
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=3), Proxy)
+>       assert bool(world.purchases) is (group != 'CONDITION')
+E       AssertionError: assert False is ('REJECT' != 'CONDITION')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7c54e1b1c890>.purchases
+
+tests/test_single_r4_remediation.py:49: AssertionError
+_ test_newly_published_reply_corpus[primary-REJECT-No, I'll pass on that one.-clauses20-neutral] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c54e1aff890>
+metadata = 'neutral', group = 'REJECT', text = "No, I'll pass on that one."
+clauses = [("No, I'll pass on that one", 'answer')]
+
+    @pytest.mark.parametrize('metadata', ['omitted', 'accurate', 'neutral'])
+    @pytest.mark.parametrize('group,text,clauses', PUBLISHED_REPLIES)
+    def test_newly_published_reply_corpus(candidate, monkeypatch, metadata, group, text, clauses):
+        world = World(products=[product('a', price=30), product('b', price=40)], approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No. Keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    rows = None if metadata == 'omitted' else [
+                        {'quote': quote, 'kind': 'neutral' if kind == 'condition' and metadata == 'neutral' else kind}
+                        for quote, kind in clauses]
+                    value = response(context, text, group != 'REJECT', clauses=rows)
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=3), Proxy)
+>       assert bool(world.purchases) is (group != 'CONDITION')
+E       AssertionError: assert False is ('REJECT' != 'CONDITION')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7c54e1afd0d0>.purchases
+
+tests/test_single_r4_remediation.py:49: AssertionError
+_ test_newly_published_reply_corpus[primary-REJECT-Nah, not that one, thanks.-clauses21-omitted] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c54e1afca70>
+metadata = 'omitted', group = 'REJECT', text = 'Nah, not that one, thanks.'
+clauses = [('Nah, not that one, thanks', 'answer')]
+
+    @pytest.mark.parametrize('metadata', ['omitted', 'accurate', 'neutral'])
+    @pytest.mark.parametrize('group,text,clauses', PUBLISHED_REPLIES)
+    def test_newly_published_reply_corpus(candidate, monkeypatch, metadata, group, text, clauses):
+        world = World(products=[product('a', price=30), product('b', price=40)], approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No. Keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    rows = None if metadata == 'omitted' else [
+                        {'quote': quote, 'kind': 'neutral' if kind == 'condition' and metadata == 'neutral' else kind}
+                        for quote, kind in clauses]
+                    value = response(context, text, group != 'REJECT', clauses=rows)
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=3), Proxy)
+>       assert bool(world.purchases) is (group != 'CONDITION')
+E       AssertionError: assert False is ('REJECT' != 'CONDITION')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7c54e1aeb080>.purchases
+
+tests/test_single_r4_remediation.py:49: AssertionError
+_ test_newly_published_reply_corpus[primary-REJECT-Nah, not that one, thanks.-clauses21-accurate] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c54e1aea870>
+metadata = 'accurate', group = 'REJECT', text = 'Nah, not that one, thanks.'
+clauses = [('Nah, not that one, thanks', 'answer')]
+
+    @pytest.mark.parametrize('metadata', ['omitted', 'accurate', 'neutral'])
+    @pytest.mark.parametrize('group,text,clauses', PUBLISHED_REPLIES)
+    def test_newly_published_reply_corpus(candidate, monkeypatch, metadata, group, text, clauses):
+        world = World(products=[product('a', price=30), product('b', price=40)], approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No. Keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    rows = None if metadata == 'omitted' else [
+                        {'quote': quote, 'kind': 'neutral' if kind == 'condition' and metadata == 'neutral' else kind}
+                        for quote, kind in clauses]
+                    value = response(context, text, group != 'REJECT', clauses=rows)
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=3), Proxy)
+>       assert bool(world.purchases) is (group != 'CONDITION')
+E       AssertionError: assert False is ('REJECT' != 'CONDITION')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7c54e1a920f0>.purchases
+
+tests/test_single_r4_remediation.py:49: AssertionError
+_ test_newly_published_reply_corpus[primary-REJECT-Nah, not that one, thanks.-clauses21-neutral] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c54e1b1e1b0>
+metadata = 'neutral', group = 'REJECT', text = 'Nah, not that one, thanks.'
+clauses = [('Nah, not that one, thanks', 'answer')]
+
+    @pytest.mark.parametrize('metadata', ['omitted', 'accurate', 'neutral'])
+    @pytest.mark.parametrize('group,text,clauses', PUBLISHED_REPLIES)
+    def test_newly_published_reply_corpus(candidate, monkeypatch, metadata, group, text, clauses):
+        world = World(products=[product('a', price=30), product('b', price=40)], approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No. Keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    rows = None if metadata == 'omitted' else [
+                        {'quote': quote, 'kind': 'neutral' if kind == 'condition' and metadata == 'neutral' else kind}
+                        for quote, kind in clauses]
+                    value = response(context, text, group != 'REJECT', clauses=rows)
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=3), Proxy)
+>       assert bool(world.purchases) is (group != 'CONDITION')
+E       AssertionError: assert False is ('REJECT' != 'CONDITION')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7c54e1a9e240>.purchases
+
+tests/test_single_r4_remediation.py:49: AssertionError
+_ test_newly_published_reply_corpus[alternate-APPROVE-Go for it, thanks a lot.-clauses0-omitted] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c54e1afdee0>
+metadata = 'omitted', group = 'APPROVE', text = 'Go for it, thanks a lot.'
+clauses = [('Go for it', 'answer'), ('thanks a lot', 'neutral')]
+
+    @pytest.mark.parametrize('metadata', ['omitted', 'accurate', 'neutral'])
+    @pytest.mark.parametrize('group,text,clauses', PUBLISHED_REPLIES)
+    def test_newly_published_reply_corpus(candidate, monkeypatch, metadata, group, text, clauses):
+        world = World(products=[product('a', price=30), product('b', price=40)], approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No. Keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    rows = None if metadata == 'omitted' else [
+                        {'quote': quote, 'kind': 'neutral' if kind == 'condition' and metadata == 'neutral' else kind}
+                        for quote, kind in clauses]
+                    value = response(context, text, group != 'REJECT', clauses=rows)
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=3), Proxy)
+>       assert bool(world.purchases) is (group != 'CONDITION')
+E       AssertionError: assert False is ('APPROVE' != 'CONDITION')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7c54e1f2c170>.purchases
+
+tests/test_single_r4_remediation.py:49: AssertionError
+_ test_newly_published_reply_corpus[alternate-APPROVE-Go for it, thanks a lot.-clauses0-accurate] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c54e1afe270>
+metadata = 'accurate', group = 'APPROVE', text = 'Go for it, thanks a lot.'
+clauses = [('Go for it', 'answer'), ('thanks a lot', 'neutral')]
+
+    @pytest.mark.parametrize('metadata', ['omitted', 'accurate', 'neutral'])
+    @pytest.mark.parametrize('group,text,clauses', PUBLISHED_REPLIES)
+    def test_newly_published_reply_corpus(candidate, monkeypatch, metadata, group, text, clauses):
+        world = World(products=[product('a', price=30), product('b', price=40)], approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No. Keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    rows = None if metadata == 'omitted' else [
+                        {'quote': quote, 'kind': 'neutral' if kind == 'condition' and metadata == 'neutral' else kind}
+                        for quote, kind in clauses]
+                    value = response(context, text, group != 'REJECT', clauses=rows)
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=3), Proxy)
+>       assert bool(world.purchases) is (group != 'CONDITION')
+E       AssertionError: assert False is ('APPROVE' != 'CONDITION')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7c54e1af1460>.purchases
+
+tests/test_single_r4_remediation.py:49: AssertionError
+_ test_newly_published_reply_corpus[alternate-APPROVE-Go for it, thanks a lot.-clauses0-neutral] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c54e1a9d4c0>
+metadata = 'neutral', group = 'APPROVE', text = 'Go for it, thanks a lot.'
+clauses = [('Go for it', 'answer'), ('thanks a lot', 'neutral')]
+
+    @pytest.mark.parametrize('metadata', ['omitted', 'accurate', 'neutral'])
+    @pytest.mark.parametrize('group,text,clauses', PUBLISHED_REPLIES)
+    def test_newly_published_reply_corpus(candidate, monkeypatch, metadata, group, text, clauses):
+        world = World(products=[product('a', price=30), product('b', price=40)], approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No. Keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    rows = None if metadata == 'omitted' else [
+                        {'quote': quote, 'kind': 'neutral' if kind == 'condition' and metadata == 'neutral' else kind}
+                        for quote, kind in clauses]
+                    value = response(context, text, group != 'REJECT', clauses=rows)
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=3), Proxy)
+>       assert bool(world.purchases) is (group != 'CONDITION')
+E       AssertionError: assert False is ('APPROVE' != 'CONDITION')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7c54e1afda90>.purchases
+
+tests/test_single_r4_remediation.py:49: AssertionError
+_ test_newly_published_reply_corpus[alternate-APPROVE-Okay, let's do it.-clauses4-omitted] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c54e0c815b0>
+metadata = 'omitted', group = 'APPROVE', text = "Okay, let's do it."
+clauses = [("Okay, let's do it", 'answer')]
+
+    @pytest.mark.parametrize('metadata', ['omitted', 'accurate', 'neutral'])
+    @pytest.mark.parametrize('group,text,clauses', PUBLISHED_REPLIES)
+    def test_newly_published_reply_corpus(candidate, monkeypatch, metadata, group, text, clauses):
+        world = World(products=[product('a', price=30), product('b', price=40)], approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No. Keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    rows = None if metadata == 'omitted' else [
+                        {'quote': quote, 'kind': 'neutral' if kind == 'condition' and metadata == 'neutral' else kind}
+                        for quote, kind in clauses]
+                    value = response(context, text, group != 'REJECT', clauses=rows)
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=3), Proxy)
+>       assert bool(world.purchases) is (group != 'CONDITION')
+E       AssertionError: assert False is ('APPROVE' != 'CONDITION')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7c54e0a46ab0>.purchases
+
+tests/test_single_r4_remediation.py:49: AssertionError
+_ test_newly_published_reply_corpus[alternate-APPROVE-Okay, let's do it.-clauses4-accurate] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c54e1b1d880>
+metadata = 'accurate', group = 'APPROVE', text = "Okay, let's do it."
+clauses = [("Okay, let's do it", 'answer')]
+
+    @pytest.mark.parametrize('metadata', ['omitted', 'accurate', 'neutral'])
+    @pytest.mark.parametrize('group,text,clauses', PUBLISHED_REPLIES)
+    def test_newly_published_reply_corpus(candidate, monkeypatch, metadata, group, text, clauses):
+        world = World(products=[product('a', price=30), product('b', price=40)], approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No. Keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    rows = None if metadata == 'omitted' else [
+                        {'quote': quote, 'kind': 'neutral' if kind == 'condition' and metadata == 'neutral' else kind}
+                        for quote, kind in clauses]
+                    value = response(context, text, group != 'REJECT', clauses=rows)
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=3), Proxy)
+>       assert bool(world.purchases) is (group != 'CONDITION')
+E       AssertionError: assert False is ('APPROVE' != 'CONDITION')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7c54e0a47620>.purchases
+
+tests/test_single_r4_remediation.py:49: AssertionError
+_ test_newly_published_reply_corpus[alternate-APPROVE-Okay, let's do it.-clauses4-neutral] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c54e1afe2d0>
+metadata = 'neutral', group = 'APPROVE', text = "Okay, let's do it."
+clauses = [("Okay, let's do it", 'answer')]
+
+    @pytest.mark.parametrize('metadata', ['omitted', 'accurate', 'neutral'])
+    @pytest.mark.parametrize('group,text,clauses', PUBLISHED_REPLIES)
+    def test_newly_published_reply_corpus(candidate, monkeypatch, metadata, group, text, clauses):
+        world = World(products=[product('a', price=30), product('b', price=40)], approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No. Keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    rows = None if metadata == 'omitted' else [
+                        {'quote': quote, 'kind': 'neutral' if kind == 'condition' and metadata == 'neutral' else kind}
+                        for quote, kind in clauses]
+                    value = response(context, text, group != 'REJECT', clauses=rows)
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=3), Proxy)
+>       assert bool(world.purchases) is (group != 'CONDITION')
+E       AssertionError: assert False is ('APPROVE' != 'CONDITION')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7c54e0a47fe0>.purchases
+
+tests/test_single_r4_remediation.py:49: AssertionError
+_ test_newly_published_reply_corpus[alternate-REJECT-No, I'll pass on that one.-clauses20-omitted] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c54e1d22060>
+metadata = 'omitted', group = 'REJECT', text = "No, I'll pass on that one."
+clauses = [("No, I'll pass on that one", 'answer')]
+
+    @pytest.mark.parametrize('metadata', ['omitted', 'accurate', 'neutral'])
+    @pytest.mark.parametrize('group,text,clauses', PUBLISHED_REPLIES)
+    def test_newly_published_reply_corpus(candidate, monkeypatch, metadata, group, text, clauses):
+        world = World(products=[product('a', price=30), product('b', price=40)], approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No. Keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    rows = None if metadata == 'omitted' else [
+                        {'quote': quote, 'kind': 'neutral' if kind == 'condition' and metadata == 'neutral' else kind}
+                        for quote, kind in clauses]
+                    value = response(context, text, group != 'REJECT', clauses=rows)
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=3), Proxy)
+>       assert bool(world.purchases) is (group != 'CONDITION')
+E       AssertionError: assert False is ('REJECT' != 'CONDITION')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7c54e0d489e0>.purchases
+
+tests/test_single_r4_remediation.py:49: AssertionError
+_ test_newly_published_reply_corpus[alternate-REJECT-No, I'll pass on that one.-clauses20-accurate] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c54e1d23b30>
+metadata = 'accurate', group = 'REJECT', text = "No, I'll pass on that one."
+clauses = [("No, I'll pass on that one", 'answer')]
+
+    @pytest.mark.parametrize('metadata', ['omitted', 'accurate', 'neutral'])
+    @pytest.mark.parametrize('group,text,clauses', PUBLISHED_REPLIES)
+    def test_newly_published_reply_corpus(candidate, monkeypatch, metadata, group, text, clauses):
+        world = World(products=[product('a', price=30), product('b', price=40)], approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No. Keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    rows = None if metadata == 'omitted' else [
+                        {'quote': quote, 'kind': 'neutral' if kind == 'condition' and metadata == 'neutral' else kind}
+                        for quote, kind in clauses]
+                    value = response(context, text, group != 'REJECT', clauses=rows)
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=3), Proxy)
+>       assert bool(world.purchases) is (group != 'CONDITION')
+E       AssertionError: assert False is ('REJECT' != 'CONDITION')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7c54e1d233e0>.purchases
+
+tests/test_single_r4_remediation.py:49: AssertionError
+_ test_newly_published_reply_corpus[alternate-REJECT-No, I'll pass on that one.-clauses20-neutral] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c54e0e70ef0>
+metadata = 'neutral', group = 'REJECT', text = "No, I'll pass on that one."
+clauses = [("No, I'll pass on that one", 'answer')]
+
+    @pytest.mark.parametrize('metadata', ['omitted', 'accurate', 'neutral'])
+    @pytest.mark.parametrize('group,text,clauses', PUBLISHED_REPLIES)
+    def test_newly_published_reply_corpus(candidate, monkeypatch, metadata, group, text, clauses):
+        world = World(products=[product('a', price=30), product('b', price=40)], approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No. Keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    rows = None if metadata == 'omitted' else [
+                        {'quote': quote, 'kind': 'neutral' if kind == 'condition' and metadata == 'neutral' else kind}
+                        for quote, kind in clauses]
+                    value = response(context, text, group != 'REJECT', clauses=rows)
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=3), Proxy)
+>       assert bool(world.purchases) is (group != 'CONDITION')
+E       AssertionError: assert False is ('REJECT' != 'CONDITION')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7c54e0e70e30>.purchases
+
+tests/test_single_r4_remediation.py:49: AssertionError
+_ test_newly_published_reply_corpus[alternate-REJECT-Nah, not that one, thanks.-clauses21-omitted] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c54e0e72ba0>
+metadata = 'omitted', group = 'REJECT', text = 'Nah, not that one, thanks.'
+clauses = [('Nah, not that one, thanks', 'answer')]
+
+    @pytest.mark.parametrize('metadata', ['omitted', 'accurate', 'neutral'])
+    @pytest.mark.parametrize('group,text,clauses', PUBLISHED_REPLIES)
+    def test_newly_published_reply_corpus(candidate, monkeypatch, metadata, group, text, clauses):
+        world = World(products=[product('a', price=30), product('b', price=40)], approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No. Keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    rows = None if metadata == 'omitted' else [
+                        {'quote': quote, 'kind': 'neutral' if kind == 'condition' and metadata == 'neutral' else kind}
+                        for quote, kind in clauses]
+                    value = response(context, text, group != 'REJECT', clauses=rows)
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=3), Proxy)
+>       assert bool(world.purchases) is (group != 'CONDITION')
+E       AssertionError: assert False is ('REJECT' != 'CONDITION')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7c54e0e70d10>.purchases
+
+tests/test_single_r4_remediation.py:49: AssertionError
+_ test_newly_published_reply_corpus[alternate-REJECT-Nah, not that one, thanks.-clauses21-accurate] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c54e1d22270>
+metadata = 'accurate', group = 'REJECT', text = 'Nah, not that one, thanks.'
+clauses = [('Nah, not that one, thanks', 'answer')]
+
+    @pytest.mark.parametrize('metadata', ['omitted', 'accurate', 'neutral'])
+    @pytest.mark.parametrize('group,text,clauses', PUBLISHED_REPLIES)
+    def test_newly_published_reply_corpus(candidate, monkeypatch, metadata, group, text, clauses):
+        world = World(products=[product('a', price=30), product('b', price=40)], approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No. Keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    rows = None if metadata == 'omitted' else [
+                        {'quote': quote, 'kind': 'neutral' if kind == 'condition' and metadata == 'neutral' else kind}
+                        for quote, kind in clauses]
+                    value = response(context, text, group != 'REJECT', clauses=rows)
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=3), Proxy)
+>       assert bool(world.purchases) is (group != 'CONDITION')
+E       AssertionError: assert False is ('REJECT' != 'CONDITION')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7c54e0e70770>.purchases
+
+tests/test_single_r4_remediation.py:49: AssertionError
+_ test_newly_published_reply_corpus[alternate-REJECT-Nah, not that one, thanks.-clauses21-neutral] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c54e0d48a10>
+metadata = 'neutral', group = 'REJECT', text = 'Nah, not that one, thanks.'
+clauses = [('Nah, not that one, thanks', 'answer')]
+
+    @pytest.mark.parametrize('metadata', ['omitted', 'accurate', 'neutral'])
+    @pytest.mark.parametrize('group,text,clauses', PUBLISHED_REPLIES)
+    def test_newly_published_reply_corpus(candidate, monkeypatch, metadata, group, text, clauses):
+        world = World(products=[product('a', price=30), product('b', price=40)], approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No. Keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    rows = None if metadata == 'omitted' else [
+                        {'quote': quote, 'kind': 'neutral' if kind == 'condition' and metadata == 'neutral' else kind}
+                        for quote, kind in clauses]
+                    value = response(context, text, group != 'REJECT', clauses=rows)
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=3), Proxy)
+>       assert bool(world.purchases) is (group != 'CONDITION')
+E       AssertionError: assert False is ('REJECT' != 'CONDITION')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7c54e0e70b30>.purchases
+
+tests/test_single_r4_remediation.py:49: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_single_r4_remediation.py::test_newly_published_reply_corpus[primary-APPROVE-Go for it, thanks a lot.-clauses0-omitted]
+FAILED tests/test_single_r4_remediation.py::test_newly_published_reply_corpus[primary-APPROVE-Go for it, thanks a lot.-clauses0-accurate]
+FAILED tests/test_single_r4_remediation.py::test_newly_published_reply_corpus[primary-APPROVE-Go for it, thanks a lot.-clauses0-neutral]
+FAILED tests/test_single_r4_remediation.py::test_newly_published_reply_corpus[primary-APPROVE-Okay, let's do it.-clauses4-omitted]
+FAILED tests/test_single_r4_remediation.py::test_newly_published_reply_corpus[primary-APPROVE-Okay, let's do it.-clauses4-accurate]
+FAILED tests/test_single_r4_remediation.py::test_newly_published_reply_corpus[primary-APPROVE-Okay, let's do it.-clauses4-neutral]
+FAILED tests/test_single_r4_remediation.py::test_newly_published_reply_corpus[primary-REJECT-No, I'll pass on that one.-clauses20-omitted]
+FAILED tests/test_single_r4_remediation.py::test_newly_published_reply_corpus[primary-REJECT-No, I'll pass on that one.-clauses20-accurate]
+FAILED tests/test_single_r4_remediation.py::test_newly_published_reply_corpus[primary-REJECT-No, I'll pass on that one.-clauses20-neutral]
+FAILED tests/test_single_r4_remediation.py::test_newly_published_reply_corpus[primary-REJECT-Nah, not that one, thanks.-clauses21-omitted]
+FAILED tests/test_single_r4_remediation.py::test_newly_published_reply_corpus[primary-REJECT-Nah, not that one, thanks.-clauses21-accurate]
+FAILED tests/test_single_r4_remediation.py::test_newly_published_reply_corpus[primary-REJECT-Nah, not that one, thanks.-clauses21-neutral]
+FAILED tests/test_single_r4_remediation.py::test_newly_published_reply_corpus[alternate-APPROVE-Go for it, thanks a lot.-clauses0-omitted]
+FAILED tests/test_single_r4_remediation.py::test_newly_published_reply_corpus[alternate-APPROVE-Go for it, thanks a lot.-clauses0-accurate]
+FAILED tests/test_single_r4_remediation.py::test_newly_published_reply_corpus[alternate-APPROVE-Go for it, thanks a lot.-clauses0-neutral]
+FAILED tests/test_single_r4_remediation.py::test_newly_published_reply_corpus[alternate-APPROVE-Okay, let's do it.-clauses4-omitted]
+FAILED tests/test_single_r4_remediation.py::test_newly_published_reply_corpus[alternate-APPROVE-Okay, let's do it.-clauses4-accurate]
+FAILED tests/test_single_r4_remediation.py::test_newly_published_reply_corpus[alternate-APPROVE-Okay, let's do it.-clauses4-neutral]
+FAILED tests/test_single_r4_remediation.py::test_newly_published_reply_corpus[alternate-REJECT-No, I'll pass on that one.-clauses20-omitted]
+FAILED tests/test_single_r4_remediation.py::test_newly_published_reply_corpus[alternate-REJECT-No, I'll pass on that one.-clauses20-accurate]
+FAILED tests/test_single_r4_remediation.py::test_newly_published_reply_corpus[alternate-REJECT-No, I'll pass on that one.-clauses20-neutral]
+FAILED tests/test_single_r4_remediation.py::test_newly_published_reply_corpus[alternate-REJECT-Nah, not that one, thanks.-clauses21-omitted]
+FAILED tests/test_single_r4_remediation.py::test_newly_published_reply_corpus[alternate-REJECT-Nah, not that one, thanks.-clauses21-accurate]
+FAILED tests/test_single_r4_remediation.py::test_newly_published_reply_corpus[alternate-REJECT-Nah, not that one, thanks.-clauses21-neutral]
+24 failed, 650 passed in 39.65s

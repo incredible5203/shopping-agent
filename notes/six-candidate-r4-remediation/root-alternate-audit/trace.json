@@ -1,0 +1,711 @@
+{
+  "source": "implementations/single_precision/alternate.py",
+  "source_sha256_before": "1a3dc877c1d7f33ac750a6838f4fa1811fdb32c531896fd2a6681857d3a31ee7",
+  "source_sha256_after": "1a3dc877c1d7f33ac750a6838f4fa1811fdb32c531896fd2a6681857d3a31ee7",
+  "test": "test_negative_tuple_cannot_own_an_actual_positive_clause[alternate-False-approval]",
+  "test_passed": true,
+  "purchases": [],
+  "calls": [
+    {
+      "name": "FindItems",
+      "args": {
+        "query": "widget"
+      }
+    },
+    {
+      "name": "ReadItem",
+      "args": {
+        "id": "a"
+      }
+    },
+    {
+      "name": "ReadItem",
+      "args": {
+        "id": "b"
+      }
+    },
+    {
+      "name": "AskShopper",
+      "args": {
+        "message": "For your request for widget, do you have a requirement for the observed property color?"
+      }
+    },
+    {
+      "name": "AskShopper",
+      "args": {
+        "message": "May I buy 1 Blue widget (a) for 20 credits?"
+      }
+    },
+    {
+      "name": "AskShopper",
+      "args": {
+        "message": "Should I add new:1:color to \"red\"? Every other requirement stays."
+      }
+    }
+  ],
+  "trace": [
+    {
+      "method": "omitted_conditions",
+      "args": "('No preference.', [])",
+      "kwargs": "{'consent': False, 'reading': {'answers': [{'id': 'property:1:color', 'answer': False, 'quote': 'No preference.'}], 'changes': [], 'conditions': [], 'no_preference': True}, 'question': {'propositions': ['observed_property'], 'item': '1', 'field': 'color', 'target': 'new:1:color', 'id': 'property:1:color', 'message': 'For your request for widget, do you have a requirement for the observed property color?'}}",
+      "before": {
+        "step": 4,
+        "pending": {},
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "widget",
+            "quote": "widget",
+            "quantity": 1,
+            "generic": false,
+            "constraints": []
+          }
+        }
+      },
+      "result": [],
+      "after": {
+        "step": 4,
+        "pending": {},
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "widget",
+            "quote": "widget",
+            "quantity": 1,
+            "generic": false,
+            "constraints": []
+          }
+        }
+      }
+    },
+    {
+      "method": "ask",
+      "args": "('property:1:color', 'For your request for widget, do you have a requirement for the observed property color?', {'propositions': ['observed_property'], 'item': '1', 'field': 'color', 'target': 'new:1:color'})",
+      "kwargs": "{}",
+      "before": {
+        "step": 3,
+        "pending": {},
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "widget",
+            "quote": "widget",
+            "quantity": 1,
+            "generic": false,
+            "constraints": []
+          }
+        }
+      },
+      "result": true,
+      "after": {
+        "step": 4,
+        "pending": {},
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "widget",
+            "quote": "widget",
+            "quantity": 1,
+            "generic": false,
+            "constraints": []
+          }
+        }
+      }
+    },
+    {
+      "method": "transaction",
+      "args": "([{'action': 'add', 'target': 'new:1:color', 'field': 'color', 'op': 'ne', 'value': 'red', 'unit': '', 'hard': True, 'quote': 'It must be red'}], 'Yes. It must be red.')",
+      "kwargs": "{}",
+      "before": {
+        "step": 5,
+        "pending": {},
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "widget",
+            "quote": "widget",
+            "quantity": 1,
+            "generic": false,
+            "constraints": []
+          }
+        }
+      },
+      "result": false,
+      "after": {
+        "step": 5,
+        "pending": {},
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "widget",
+            "quote": "widget",
+            "quantity": 1,
+            "generic": false,
+            "constraints": []
+          }
+        }
+      }
+    },
+    {
+      "method": "omitted_conditions",
+      "args": "('Yes. It must be red.', [])",
+      "kwargs": "{'consent': True, 'reading': {'answers': [{'id': 'duty:approval:f42087132de4d77cb082b858ec57e52865b0df4e4096577a0c80760d78693c89', 'answer': True, 'quote': 'Yes. It must be red.'}], 'changes': [{'action': 'add', 'target': 'new:1:color', 'field': 'color', 'op': 'ne', 'value': 'red', 'unit': '', 'hard': True, 'quote': 'It must be red'}], 'conditions': [], 'no_preference': False, 'conditions_accounted': True}, 'question': {'propositions': ['approval'], 'lines': [('1', ['a', ''], 1)], 'id': 'duty:approval:f42087132de4d77cb082b858ec57e52865b0df4e4096577a0c80760d78693c89', 'message': 'May I buy 1 Blue widget (a) for 20 credits?'}}",
+      "before": {
+        "step": 5,
+        "pending": {},
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "widget",
+            "quote": "widget",
+            "quantity": 1,
+            "generic": false,
+            "constraints": []
+          }
+        }
+      },
+      "result": [
+        "It must be red"
+      ],
+      "after": {
+        "step": 5,
+        "pending": {},
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "widget",
+            "quote": "widget",
+            "quantity": 1,
+            "generic": false,
+            "constraints": []
+          }
+        }
+      }
+    },
+    {
+      "method": "scalar_confirmation_edge",
+      "args": "('It must be red', [{'action': 'add', 'target': 'new:1:color', 'field': 'color', 'op': 'ne', 'value': 'red', 'unit': '', 'hard': True, 'quote': 'It must be red'}])",
+      "kwargs": "{}",
+      "before": {
+        "step": 5,
+        "pending": {},
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "widget",
+            "quote": "widget",
+            "quantity": 1,
+            "generic": false,
+            "constraints": []
+          }
+        }
+      },
+      "result": true,
+      "after": {
+        "step": 5,
+        "pending": {},
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "widget",
+            "quote": "widget",
+            "quantity": 1,
+            "generic": false,
+            "constraints": []
+          }
+        }
+      }
+    },
+    {
+      "method": "ask",
+      "args": "('duty:approval:f42087132de4d77cb082b858ec57e52865b0df4e4096577a0c80760d78693c89', 'May I buy 1 Blue widget (a) for 20 credits?', {'propositions': ['approval'], 'lines': [('1', ['a', ''], 1)]}, <function PrecisionProofs.perform_duty.<locals>.<lambda> at 0x72476ec865c0>)",
+      "kwargs": "{}",
+      "before": {
+        "step": 4,
+        "pending": {},
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "widget",
+            "quote": "widget",
+            "quantity": 1,
+            "generic": false,
+            "constraints": []
+          }
+        }
+      },
+      "result": true,
+      "after": {
+        "step": 5,
+        "pending": {
+          "duty:approval:f42087132de4d77cb082b858ec57e52865b0df4e4096577a0c80760d78693c89": {
+            "kind": "revision",
+            "changes": [
+              {
+                "action": "add",
+                "target": "new:1:color",
+                "field": "color",
+                "op": "ne",
+                "value": "red",
+                "unit": "",
+                "hard": true,
+                "quote": "It must be red"
+              }
+            ],
+            "text": "Yes. It must be red.",
+            "question": {
+              "propositions": [
+                "approval"
+              ],
+              "lines": [
+                [
+                  "1",
+                  [
+                    "a",
+                    ""
+                  ],
+                  1
+                ]
+              ],
+              "id": "duty:approval:f42087132de4d77cb082b858ec57e52865b0df4e4096577a0c80760d78693c89",
+              "message": "May I buy 1 Blue widget (a) for 20 credits?"
+            },
+            "deferred_conditions": [
+              "It must be red"
+            ],
+            "source": 5
+          }
+        },
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "widget",
+            "quote": "widget",
+            "quantity": 1,
+            "generic": false,
+            "constraints": []
+          }
+        }
+      }
+    },
+    {
+      "method": "ask",
+      "args": "('confirm:duty:approval:f42087132de4d77cb082b858ec57e52865b0df4e4096577a0c80760d78693c89', 'Should I add new:1:color to \"red\"? Every other requirement stays.', {'propositions': ['revision_confirmation']}, <function PrecisionProofs.recover.<locals>.confirmed at 0x72476ec86f20>, <function PrecisionProofs.recover.<locals>.rejected at 0x72476ec86fc0>)",
+      "kwargs": "{}",
+      "before": {
+        "step": 5,
+        "pending": {
+          "duty:approval:f42087132de4d77cb082b858ec57e52865b0df4e4096577a0c80760d78693c89": {
+            "kind": "revision",
+            "changes": [
+              {
+                "action": "add",
+                "target": "new:1:color",
+                "field": "color",
+                "op": "ne",
+                "value": "red",
+                "unit": "",
+                "hard": true,
+                "quote": "It must be red"
+              }
+            ],
+            "text": "Yes. It must be red.",
+            "question": {
+              "propositions": [
+                "approval"
+              ],
+              "lines": [
+                [
+                  "1",
+                  [
+                    "a",
+                    ""
+                  ],
+                  1
+                ]
+              ],
+              "id": "duty:approval:f42087132de4d77cb082b858ec57e52865b0df4e4096577a0c80760d78693c89",
+              "message": "May I buy 1 Blue widget (a) for 20 credits?"
+            },
+            "deferred_conditions": [
+              "It must be red"
+            ],
+            "source": 5,
+            "retried": true
+          }
+        },
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "widget",
+            "quote": "widget",
+            "quantity": 1,
+            "generic": false,
+            "constraints": []
+          }
+        }
+      },
+      "result": true,
+      "after": {
+        "step": 6,
+        "pending": {
+          "duty:approval:f42087132de4d77cb082b858ec57e52865b0df4e4096577a0c80760d78693c89": {
+            "kind": "revision",
+            "changes": [
+              {
+                "action": "add",
+                "target": "new:1:color",
+                "field": "color",
+                "op": "ne",
+                "value": "red",
+                "unit": "",
+                "hard": true,
+                "quote": "It must be red"
+              }
+            ],
+            "text": "Yes. It must be red.",
+            "question": {
+              "propositions": [
+                "approval"
+              ],
+              "lines": [
+                [
+                  "1",
+                  [
+                    "a",
+                    ""
+                  ],
+                  1
+                ]
+              ],
+              "id": "duty:approval:f42087132de4d77cb082b858ec57e52865b0df4e4096577a0c80760d78693c89",
+              "message": "May I buy 1 Blue widget (a) for 20 credits?"
+            },
+            "deferred_conditions": [
+              "It must be red"
+            ],
+            "source": 5,
+            "retried": true
+          },
+          "condition:5": {
+            "kind": "condition",
+            "text": "It must be red",
+            "question": {
+              "propositions": [
+                "approval"
+              ],
+              "lines": [
+                [
+                  "1",
+                  [
+                    "a",
+                    ""
+                  ],
+                  1
+                ]
+              ],
+              "id": "duty:approval:f42087132de4d77cb082b858ec57e52865b0df4e4096577a0c80760d78693c89",
+              "message": "May I buy 1 Blue widget (a) for 20 credits?"
+            }
+          }
+        },
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "widget",
+            "quote": "widget",
+            "quantity": 1,
+            "generic": false,
+            "constraints": []
+          }
+        }
+      }
+    },
+    {
+      "method": "recover",
+      "args": "('duty:approval:f42087132de4d77cb082b858ec57e52865b0df4e4096577a0c80760d78693c89',)",
+      "kwargs": "{}",
+      "before": {
+        "step": 5,
+        "pending": {
+          "duty:approval:f42087132de4d77cb082b858ec57e52865b0df4e4096577a0c80760d78693c89": {
+            "kind": "revision",
+            "changes": [
+              {
+                "action": "add",
+                "target": "new:1:color",
+                "field": "color",
+                "op": "ne",
+                "value": "red",
+                "unit": "",
+                "hard": true,
+                "quote": "It must be red"
+              }
+            ],
+            "text": "Yes. It must be red.",
+            "question": {
+              "propositions": [
+                "approval"
+              ],
+              "lines": [
+                [
+                  "1",
+                  [
+                    "a",
+                    ""
+                  ],
+                  1
+                ]
+              ],
+              "id": "duty:approval:f42087132de4d77cb082b858ec57e52865b0df4e4096577a0c80760d78693c89",
+              "message": "May I buy 1 Blue widget (a) for 20 credits?"
+            },
+            "deferred_conditions": [
+              "It must be red"
+            ],
+            "source": 5
+          }
+        },
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "widget",
+            "quote": "widget",
+            "quantity": 1,
+            "generic": false,
+            "constraints": []
+          }
+        }
+      },
+      "result": true,
+      "after": {
+        "step": 6,
+        "pending": {
+          "duty:approval:f42087132de4d77cb082b858ec57e52865b0df4e4096577a0c80760d78693c89": {
+            "kind": "revision",
+            "changes": [
+              {
+                "action": "add",
+                "target": "new:1:color",
+                "field": "color",
+                "op": "ne",
+                "value": "red",
+                "unit": "",
+                "hard": true,
+                "quote": "It must be red"
+              }
+            ],
+            "text": "Yes. It must be red.",
+            "question": {
+              "propositions": [
+                "approval"
+              ],
+              "lines": [
+                [
+                  "1",
+                  [
+                    "a",
+                    ""
+                  ],
+                  1
+                ]
+              ],
+              "id": "duty:approval:f42087132de4d77cb082b858ec57e52865b0df4e4096577a0c80760d78693c89",
+              "message": "May I buy 1 Blue widget (a) for 20 credits?"
+            },
+            "deferred_conditions": [
+              "It must be red"
+            ],
+            "source": 5,
+            "retried": true
+          },
+          "condition:5": {
+            "kind": "condition",
+            "text": "It must be red",
+            "question": {
+              "propositions": [
+                "approval"
+              ],
+              "lines": [
+                [
+                  "1",
+                  [
+                    "a",
+                    ""
+                  ],
+                  1
+                ]
+              ],
+              "id": "duty:approval:f42087132de4d77cb082b858ec57e52865b0df4e4096577a0c80760d78693c89",
+              "message": "May I buy 1 Blue widget (a) for 20 credits?"
+            }
+          }
+        },
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "widget",
+            "quote": "widget",
+            "quantity": 1,
+            "generic": false,
+            "constraints": []
+          }
+        }
+      }
+    },
+    {
+      "method": "recover",
+      "args": "('condition:5',)",
+      "kwargs": "{}",
+      "before": {
+        "step": 6,
+        "pending": {
+          "duty:approval:f42087132de4d77cb082b858ec57e52865b0df4e4096577a0c80760d78693c89": {
+            "kind": "revision",
+            "changes": [
+              {
+                "action": "add",
+                "target": "new:1:color",
+                "field": "color",
+                "op": "ne",
+                "value": "red",
+                "unit": "",
+                "hard": true,
+                "quote": "It must be red"
+              }
+            ],
+            "text": "Yes. It must be red.",
+            "question": {
+              "propositions": [
+                "approval"
+              ],
+              "lines": [
+                [
+                  "1",
+                  [
+                    "a",
+                    ""
+                  ],
+                  1
+                ]
+              ],
+              "id": "duty:approval:f42087132de4d77cb082b858ec57e52865b0df4e4096577a0c80760d78693c89",
+              "message": "May I buy 1 Blue widget (a) for 20 credits?"
+            },
+            "deferred_conditions": [
+              "It must be red"
+            ],
+            "source": 5,
+            "retried": true
+          },
+          "condition:5": {
+            "kind": "condition",
+            "text": "It must be red",
+            "question": {
+              "propositions": [
+                "approval"
+              ],
+              "lines": [
+                [
+                  "1",
+                  [
+                    "a",
+                    ""
+                  ],
+                  1
+                ]
+              ],
+              "id": "duty:approval:f42087132de4d77cb082b858ec57e52865b0df4e4096577a0c80760d78693c89",
+              "message": "May I buy 1 Blue widget (a) for 20 credits?"
+            }
+          }
+        },
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "widget",
+            "quote": "widget",
+            "quantity": 1,
+            "generic": false,
+            "constraints": []
+          }
+        }
+      },
+      "result": false,
+      "after": {
+        "step": 6,
+        "pending": {
+          "duty:approval:f42087132de4d77cb082b858ec57e52865b0df4e4096577a0c80760d78693c89": {
+            "kind": "revision",
+            "changes": [
+              {
+                "action": "add",
+                "target": "new:1:color",
+                "field": "color",
+                "op": "ne",
+                "value": "red",
+                "unit": "",
+                "hard": true,
+                "quote": "It must be red"
+              }
+            ],
+            "text": "Yes. It must be red.",
+            "question": {
+              "propositions": [
+                "approval"
+              ],
+              "lines": [
+                [
+                  "1",
+                  [
+                    "a",
+                    ""
+                  ],
+                  1
+                ]
+              ],
+              "id": "duty:approval:f42087132de4d77cb082b858ec57e52865b0df4e4096577a0c80760d78693c89",
+              "message": "May I buy 1 Blue widget (a) for 20 credits?"
+            },
+            "deferred_conditions": [
+              "It must be red"
+            ],
+            "source": 5,
+            "retried": true
+          },
+          "condition:5": {
+            "kind": "condition",
+            "text": "It must be red",
+            "question": {
+              "propositions": [
+                "approval"
+              ],
+              "lines": [
+                [
+                  "1",
+                  [
+                    "a",
+                    ""
+                  ],
+                  1
+                ]
+              ],
+              "id": "duty:approval:f42087132de4d77cb082b858ec57e52865b0df4e4096577a0c80760d78693c89",
+              "message": "May I buy 1 Blue widget (a) for 20 credits?"
+            }
+          }
+        },
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "widget",
+            "quote": "widget",
+            "quantity": 1,
+            "generic": false,
+            "constraints": []
+          }
+        }
+      }
+    }
+  ]
+}

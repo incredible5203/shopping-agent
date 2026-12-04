@@ -1,0 +1,24 @@
+........................F
+=================================== FAILURES ===================================
+_ test_r10_refusal_excludes_old_selection_and_needs_new_approval[agent.py-No thank you, please show me something else.-pieces4] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'No thank you, please show me something else.'
+pieces = [('No thank you', 'answer'), ('please show me something else', 'neutral')]
+
+    @pytest.mark.parametrize('first,pieces',corpus.REJECT)
+    def test_r10_refusal_excludes_old_selection_and_needs_new_approval(target,first,pieces):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,
+            shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,w,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,'no' if h.reply_text(v)==first else 'yes',pieces if h.reply_text(v)==first else None))
+>       assert w.purchases==[{'product_id':'b','quantity':1}]
+E       AssertionError: assert [{'product_id...quantity': 1}] == [{'product_id...quantity': 1}]
+E         
+E         At index 0 diff: {'product_id': 'a', 'quantity': 1} != {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r4_remediation.py:76: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_r4_remediation.py::test_r10_refusal_excludes_old_selection_and_needs_new_approval[agent.py-No thank you, please show me something else.-pieces4]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 24 passed in 1.71s

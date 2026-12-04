@@ -1,0 +1,24 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___ test_unitless_budget_change_gets_explicit_current_currency_confirmation ____
+
+agent = <module 'single_round4_remediation' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7428dcc4ac60>
+
+    def test_unitless_budget_change_gets_explicit_current_currency_confirmation(agent, monkeypatch):
+        world = World(products=[product("a", price=90), product("b", price=80)], approval=True, replies=["My budget should now be 80.", "Yes.", "Yes."])
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                context = json.loads(payload["messages"][-1]["content"])
+                if context.get("reply") == "My budget should now be 80.":
+                    return {"answers": [], "changes": [{"target": "budget", "action": "replace", "value": 80, "unit": "", "quote": context["reply"]}], "conditions": []}
+                return super().output(payload)
+        execute(agent, monkeypatch, world, proxy_type=Proxy)
+>       assert world.purchases[0]["lines"][0]["id"] == "b"
+               ^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+tests/test_single_round4_remediation.py:174: IndexError
+=========================== short test summary info ============================
+FAILED tests/test_single_round4_remediation.py::test_unitless_budget_change_gets_explicit_current_currency_confirmation
+1 failed, 45 deselected in 0.30s

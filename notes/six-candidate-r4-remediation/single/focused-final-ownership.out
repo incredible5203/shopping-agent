@@ -1,0 +1,16 @@
+...............                                                          [100%]
+=============================== warnings summary ===============================
+tests/test_specialist_candidate_parity.py::test_fresh_ordinary_approval_reply_allows_exact_proposal[single_precision.agent.py-Yes.]
+tests/test_specialist_candidate_parity.py::test_fresh_ordinary_approval_reply_allows_exact_proposal[single_precision.agent.py-Yes, go ahead and buy it.]
+tests/test_specialist_candidate_parity.py::test_fresh_ordinary_approval_reply_allows_exact_proposal[single_precision.agent.py-Not a problem, go ahead.]
+tests/test_specialist_candidate_parity.py::test_fresh_ordinary_approval_reply_allows_exact_proposal[single_precision.alternate.py-Yes.]
+tests/test_specialist_candidate_parity.py::test_fresh_ordinary_approval_reply_allows_exact_proposal[single_precision.alternate.py-Yes, go ahead and buy it.]
+tests/test_specialist_candidate_parity.py::test_fresh_ordinary_approval_reply_allows_exact_proposal[single_precision.alternate.py-Not a problem, go ahead.]
+tests/test_independent_family_contracts.py::test_fresh_ordinary_approval_reply_allows_exact_proposal[single_precision-Yes.]
+tests/test_independent_family_contracts.py::test_fresh_ordinary_approval_reply_allows_exact_proposal[single_precision-Yes, go ahead and buy it.]
+tests/test_independent_family_contracts.py::test_fresh_ordinary_approval_reply_allows_exact_proposal[single_precision-Not a problem, go ahead.]
+  tests/test_independent_family_contracts.py:525: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("reply", ["Yes.", "Yes, go ahead and buy it.", "Not a problem, go ahead."])
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+15 passed, 1658 deselected, 9 warnings in 1.43s
