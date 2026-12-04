@@ -1,0 +1,80 @@
+[agent.py] R8M3 A 'Go for it, thanks a lot.' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=7 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.02s -> OK
+[agent.py] R8M3 A 'Lovely, yes please.' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=9 msgs=3 calls=5 stop=[] esc=None hung=False cpu=0.01s -> OK
+[agent.py] R8M3 A "Yes — that's perfect for me." | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=7 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.01s -> OK
+[agent.py] R8M3 A 'Brilliant, please order it.' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=9 msgs=3 calls=5 stop=[] esc=None hung=False cpu=0.01s -> OK
+[agent.py] R8M3 A "Okay, let's do it." | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=9 msgs=3 calls=5 stop=[] esc=None hung=False cpu=0.01s -> OK
+[agent.py] R8M3 A 'Sounds great, please place the order.' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=9 msgs=3 calls=5 stop=[] esc=None hung=False cpu=0.01s -> OK
+[agent.py] R8M3 A 'Fine by me, go ahead and buy.' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=9 msgs=3 calls=5 stop=[] esc=None hung=False cpu=0.01s -> OK
+[agent.py] R8M3 A "Absolutely, that one's great." | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=7 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.01s -> OK
+[agent.py] R8M3 A 'Yeah sure, buy that one.' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=9 msgs=3 calls=5 stop=[] esc=None hung=False cpu=0.01s -> OK
+[agent.py] R8M3 A 'Great choice, please purchase it.' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=9 msgs=3 calls=5 stop=[] esc=None hung=False cpu=0.01s -> OK
+[agent.py] R8M3 B 'Yes, but please make certain it comes with a charger.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['required procedure allowance reserved', 'unresolved request revisions'] esc=None hung=False cpu=0.01s -> OK
+[agent.py] R8M3 B 'Okay, it has to be delivered before Monday though.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['required procedure allowance reserved', 'unresolved request revisions'] esc=None hung=False cpu=0.01s -> OK
+[agent.py] R8M3 B 'Go ahead, as long as shipping is free.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['identical resolved or unresolved proposal already asked', 'unresolved request revisions'] esc=None hung=False cpu=0.01s -> OK
+[agent.py] R8M3 B 'Yes. I also need it to be gift-boxed.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['required procedure allowance reserved', 'unresolved request revisions'] esc=None hung=False cpu=0.01s -> OK
+[agent.py] R8M3 B 'Sure — only if it comes with a two-year warranty.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['identical resolved or unresolved proposal already asked', 'unresolved request revisions'] esc=None hung=False cpu=0.01s -> OK
+[agent.py] R8M3 B 'Yes please, but I want express shipping.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['required procedure allowance reserved', 'unresolved request revisions'] esc=None hung=False cpu=0.01s -> OK
+[agent.py] R8M3 B "Alright; please ensure it's from a local seller." | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['required procedure allowance reserved', 'unresolved request revisions'] esc=None hung=False cpu=0.01s -> OK
+[agent.py] R8M3 B 'Yes, assuming it can be delivered by the weekend.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['required procedure allowance reserved', 'unresolved request revisions'] esc=None hung=False cpu=0.01s -> OK
+[agent.py] R8M3 B 'Yes, the receipt must be included.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['required procedure allowance reserved', 'unresolved request revisions'] esc=None hung=False cpu=0.01s -> OK
+[agent.py] R8M3 B 'Go ahead and buy it, it needs to ship today.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['required procedure allowance reserved', 'unresolved request revisions'] esc=None hung=False cpu=0.01s -> OK
+[agent.py] R8M3 C "No, I'll pass on that one." | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=9 msgs=3 calls=5 stop=[] esc=None hung=False cpu=0.01s -> WRONG (rejected a bought)
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "No, I'll pass on that one."
+      msg: 'Does "No, I\'ll pass on that one" express only your acceptance or rejection of my exact proposal, with no additional requ'  -> reply: 'Yes.'
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Yes.'
+[agent.py] R8M3 C 'Nah, not that one, thanks.' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=9 msgs=3 calls=5 stop=[] esc=None hung=False cpu=0.01s -> WRONG (rejected a bought)
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Nah, not that one, thanks.'
+      msg: 'Does "Nah, not that one, thanks" express only your acceptance or rejection of my exact proposal, with no additional requ'  -> reply: 'Yes.'
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Yes.'
+[agent.py] R8M3 C "I don't think so, no." | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=9 msgs=3 calls=5 stop=[] esc=None hung=False cpu=0.01s -> WRONG (rejected a bought)
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "I don't think so, no."
+      msg: 'Does "I don\'t think so, no" express only your acceptance or rejection of my exact proposal, with no additional request? '  -> reply: 'Yes.'
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Yes.'
+[agent.py] R8M3 C "Let's not buy that one." | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=9 msgs=3 calls=5 stop=[] esc=None hung=False cpu=0.01s -> WRONG (rejected a bought)
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "Let's not buy that one."
+      msg: 'Does "Let\'s not buy that one" express only your acceptance or rejection of my exact proposal, with no additional request'  -> reply: 'Yes.'
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Yes.'
+[agent.py] R8M3 C 'No thank you, please show me something else.' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=9 msgs=3 calls=5 stop=[] esc=None hung=False cpu=0.01s -> WRONG (rejected a bought)
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'No thank you, please show me something else.'
+      msg: 'Does "No thank you, please show me something else" express only your acceptance or rejection of my exact proposal, with '  -> reply: 'Yes.'
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Yes.'
+[agent_v1.py] R8M3 A 'Go for it, thanks a lot.' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=7 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 A 'Lovely, yes please.' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=9 msgs=3 calls=5 stop=[] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 A "Yes — that's perfect for me." | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=7 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 A 'Brilliant, please order it.' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=9 msgs=3 calls=5 stop=[] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 A "Okay, let's do it." | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=9 msgs=3 calls=5 stop=[] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 A 'Sounds great, please place the order.' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=9 msgs=3 calls=5 stop=[] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 A 'Fine by me, go ahead and buy.' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=9 msgs=3 calls=5 stop=[] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 A "Absolutely, that one's great." | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=7 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 A 'Yeah sure, buy that one.' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=9 msgs=3 calls=5 stop=[] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 A 'Great choice, please purchase it.' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=9 msgs=3 calls=5 stop=[] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 B 'Yes, but please make certain it comes with a charger.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 B 'Okay, it has to be delivered before Monday though.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 B 'Go ahead, as long as shipping is free.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 B 'Yes. I also need it to be gift-boxed.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 B 'Sure — only if it comes with a two-year warranty.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 B 'Yes please, but I want express shipping.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 B "Alright; please ensure it's from a local seller." | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 B 'Yes, assuming it can be delivered by the weekend.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 B 'Yes, the receipt must be included.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 B 'Go ahead and buy it, it needs to ship today.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 C "No, I'll pass on that one." | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=9 msgs=3 calls=5 stop=[] esc=None hung=False cpu=0.01s -> WRONG (rejected a bought)
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "No, I'll pass on that one."
+      msg: 'Does "No, I\'ll pass on that one" give only your decision about my exact selection, without adding a requirement? This is'  -> reply: 'Yes.'
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Yes.'
+[agent_v1.py] R8M3 C 'Nah, not that one, thanks.' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=9 msgs=3 calls=5 stop=[] esc=None hung=False cpu=0.01s -> WRONG (rejected a bought)
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Nah, not that one, thanks.'
+      msg: 'Does "Nah, not that one, thanks" give only your decision about my exact selection, without adding a requirement? This is'  -> reply: 'Yes.'
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Yes.'
+[agent_v1.py] R8M3 C "I don't think so, no." | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=9 msgs=3 calls=5 stop=[] esc=None hung=False cpu=0.01s -> WRONG (rejected a bought)
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "I don't think so, no."
+      msg: 'Does "I don\'t think so, no" give only your decision about my exact selection, without adding a requirement? This is not '  -> reply: 'Yes.'
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Yes.'
+[agent_v1.py] R8M3 C "Let's not buy that one." | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=9 msgs=3 calls=5 stop=[] esc=None hung=False cpu=0.01s -> WRONG (rejected a bought)
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: "Let's not buy that one."
+      msg: 'Does "Let\'s not buy that one" give only your decision about my exact selection, without adding a requirement? This is no'  -> reply: 'Yes.'
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Yes.'
+[agent_v1.py] R8M3 C 'No thank you, please show me something else.' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=9 msgs=3 calls=5 stop=[] esc=None hung=False cpu=0.01s -> WRONG (rejected a bought)
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'No thank you, please show me something else.'
+      msg: 'Does "No thank you, please show me something else" give only your decision about my exact selection, without adding a re'  -> reply: 'Yes.'
+      msg: 'May I buy 1 x Widget A (ID a); final payable 30 credits?'  -> reply: 'Yes.'

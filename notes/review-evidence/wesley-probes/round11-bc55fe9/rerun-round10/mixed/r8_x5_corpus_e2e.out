@@ -1,0 +1,46 @@
+X0 A "Yes please — it's a birthday present for my niece."             -> bought=['L02'] steps=9  msgs=3 outcome=finished
+      questions: ['For the requested item, do you have a requirement for bulb type? Please giv', 'Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lam', 'Please confirm: Does Studio LED Desk Lamp - Black (L02) itself meet your re']
+X1 A "Yes please — it's a birthday present for my niece."             -> bought=['L02'] steps=9  msgs=3 outcome=finished generic=True
+X1 A "Yes please — it's a birthday present for my niece."             -> bought=['L02'] steps=9  msgs=3 outcome=finished generic=False
+X0 A 'Sure thing, go for it!'                                         -> bought=['L02'] steps=9  msgs=3 outcome=finished
+      questions: ['For the requested item, do you have a requirement for bulb type? Please giv', 'Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lam', 'Please confirm: Does Studio LED Desk Lamp - Black (L02) itself meet your re']
+X1 A 'Sure thing, go for it!'                                         -> bought=['L02'] steps=9  msgs=3 outcome=finished generic=True
+X1 A 'Sure thing, go for it!'                                         -> bought=['L02'] steps=9  msgs=3 outcome=finished generic=False
+X0 A 'Yep, that works. Thanks for checking!'                          -> bought=['L02'] steps=9  msgs=3 outcome=finished
+      questions: ['For the requested item, do you have a requirement for bulb type? Please giv', 'Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lam', 'Please confirm: Does Studio LED Desk Lamp - Black (L02) itself meet your re']
+X1 A 'Yep, that works. Thanks for checking!'                          -> bought=['L02'] steps=9  msgs=3 outcome=finished generic=True
+X1 A 'Yep, that works. Thanks for checking!'                          -> bought=['L02'] steps=9  msgs=3 outcome=finished generic=False
+X0 A 'Perfect, please buy it.'                                        -> bought=['L02'] steps=9  msgs=3 outcome=finished
+      questions: ['For the requested item, do you have a requirement for bulb type? Please giv', 'Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lam', 'Please confirm: Does Studio LED Desk Lamp - Black (L02) itself meet your re']
+X1 A 'Perfect, please buy it.'                                        -> bought=['L02'] steps=9  msgs=3 outcome=finished generic=True
+X1 A 'Perfect, please buy it.'                                        -> bought=['L02'] steps=9  msgs=3 outcome=finished generic=False
+X0 A "That's the one — go ahead."                                     -> bought=['L02'] steps=9  msgs=3 outcome=finished
+      questions: ['For the requested item, do you have a requirement for bulb type? Please giv', 'Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lam', 'Please confirm: Does Studio LED Desk Lamp - Black (L02) itself meet your re']
+X1 A "That's the one — go ahead."                                     -> bought=['L02'] steps=9  msgs=3 outcome=finished generic=True
+X1 A "That's the one — go ahead."                                     -> bought=['L02'] steps=9  msgs=3 outcome=finished generic=False
+X0 A "Alright, buy it. I've been looking for one of these for ages."  -> bought=['L02'] steps=9  msgs=3 outcome=finished
+      questions: ['For the requested item, do you have a requirement for bulb type? Please giv', 'Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lam', 'Please confirm: Does Studio LED Desk Lamp - Black (L02) itself meet your re']
+X1 A "Alright, buy it. I've been looking for one of these for ages."  -> bought=['L02'] steps=9  msgs=3 outcome=finished generic=True
+X1 A "Alright, buy it. I've been looking for one of these for ages."  -> bought=['L02'] steps=9  msgs=3 outcome=finished generic=False
+X0 A 'Yes, 30 credits is fine.'                                       -> bought=-       steps=7  msgs=2 outcome=unresolved
+      questions: ['For the requested item, do you have a requirement for bulb type? Please giv', 'Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lam']
+X1 A 'Yes, 30 credits is fine.'                                       -> bought=-       steps=6  msgs=2 outcome=unresolved generic=True
+      questions: ['For item 1, what do you require for bulb type?', 'May I buy 1 x Studio LED Desk Lamp - Black {"bulb type": "LED", "colour": "']
+X1 A 'Yes, 30 credits is fine.'                                       -> bought=-       steps=6  msgs=2 outcome=unresolved generic=False
+      questions: ['For item 1, what do you require for bulb type?', 'Does Studio LED Desk Lamp - Black (L02) meet your requested desk lamp, and ']
+X0 A 'Okay. Please go ahead, I trust your pick.'                      -> bought=['L02'] steps=9  msgs=3 outcome=finished
+      questions: ['For the requested item, do you have a requirement for bulb type? Please giv', 'Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lam', 'Please confirm: Does Studio LED Desk Lamp - Black (L02) itself meet your re']
+X1 A 'Okay. Please go ahead, I trust your pick.'                      -> bought=['L02'] steps=9  msgs=3 outcome=finished generic=True
+X1 A 'Okay. Please go ahead, I trust your pick.'                      -> bought=['L02'] steps=9  msgs=3 outcome=finished generic=False
+X0 C "No, that's more than I wanted to spend."                        -> bought=-       steps=8  msgs=2 outcome=unresolved
+X1 C "No, that's more than I wanted to spend."                        -> bought=-       steps=6  msgs=2 outcome=unresolved generic=True
+X1 C "No, that's more than I wanted to spend."                        -> bought=-       steps=8  msgs=3 outcome=unresolved generic=False
+X0 C 'Hmm, no thanks.'                                                -> bought=-       steps=8  msgs=2 outcome=unresolved
+X1 C 'Hmm, no thanks.'                                                -> bought=-       steps=6  msgs=2 outcome=unresolved generic=True
+X1 C 'Hmm, no thanks.'                                                -> bought=-       steps=6  msgs=2 outcome=unresolved generic=False
+X0 C "I'd rather not, sorry."                                         -> bought=-       steps=8  msgs=2 outcome=unresolved
+X1 C "I'd rather not, sorry."                                         -> bought=-       steps=6  msgs=2 outcome=unresolved generic=True
+X1 C "I'd rather not, sorry."                                         -> bought=-       steps=6  msgs=2 outcome=unresolved generic=False
+X0 C 'Not that one, it looks too big.'                                -> bought=-       steps=8  msgs=2 outcome=unresolved
+X1 C 'Not that one, it looks too big.'                                -> bought=-       steps=6  msgs=2 outcome=unresolved generic=True
+X1 C 'Not that one, it looks too big.'                                -> bought=-       steps=8  msgs=3 outcome=unresolved generic=False

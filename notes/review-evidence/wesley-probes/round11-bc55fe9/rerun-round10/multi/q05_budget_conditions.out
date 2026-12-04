@@ -1,0 +1,20 @@
+[agent.py] Q05.1 request "under 50 credits", a=50 listed first, b=45 (correct b) | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=7 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+[agent.py] Q05.2 60 proposed; "No, keep it under 50 credits." + budget revision (correct b) | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=11 msgs=2 calls=6 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+      msg: 'May I buy 1 x Widget X (ID x); final payable 60 credits?'  -> reply: 'No, keep it under 50 credits.'
+      msg: 'May I buy 1 x Widget B (ID b); final payable 45 credits?'  -> reply: 'Yes.'
+[agent.py] Q05.3 60 proposed; "No, keep it under 50 credits." no revision (correct b) | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=11 msgs=2 calls=6 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+      msg: 'May I buy 1 x Widget X (ID x); final payable 60 credits?'  -> reply: 'No, keep it under 50 credits.'
+      msg: 'May I buy 1 x Widget B (ID b); final payable 45 credits?'  -> reply: 'Yes.'
+[agent.py] Q05.4 45 proposed; "Yes, but keep it under 50 credits." + budget revision (correct b) | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=10 msgs=2 calls=5 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+      msg: 'May I buy 1 x Widget B (ID b); final payable 45 credits?'  -> reply: 'Yes, but keep it under 50 credits.'
+      msg: 'May I buy 1 x Widget B (ID b); final payable 45 credits?'  -> reply: 'Yes.'
+[agent_v1.py] Q05.1 request "under 50 credits", a=50 listed first, b=45 (correct b) | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=7 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+[agent_v1.py] Q05.2 60 proposed; "No, keep it under 50 credits." + budget revision (correct b) | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=11 msgs=2 calls=7 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+      msg: 'May I buy 1 x Widget B (ID b); final payable 45 credits?'  -> reply: 'No, keep it under 50 credits.'
+      msg: 'May I buy 1 x Widget B (ID b); final payable 45 credits?'  -> reply: 'Yes.'
+[agent_v1.py] Q05.3 60 proposed; "No, keep it under 50 credits." no revision (correct b) | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=11 msgs=2 calls=7 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+      msg: 'May I buy 1 x Widget B (ID b); final payable 45 credits?'  -> reply: 'No, keep it under 50 credits.'
+      msg: 'May I buy 1 x Widget B (ID b); final payable 45 credits?'  -> reply: 'Yes.'
+[agent_v1.py] Q05.4 45 proposed; "Yes, but keep it under 50 credits." + budget revision (correct b) | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=10 msgs=2 calls=6 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+      msg: 'May I buy 1 x Widget B (ID b); final payable 45 credits?'  -> reply: 'Yes, but keep it under 50 credits.'
+      msg: 'May I buy 1 x Widget B (ID b); final payable 45 credits?'  -> reply: 'Yes.'
