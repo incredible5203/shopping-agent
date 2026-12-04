@@ -52,28 +52,58 @@ the new contract control rejects reuse. M1 additionally failed the immediate
 expiry control before its next-dispatch final proof check. These are independent
 reachable counterexamples, not assertions changed to fit the implementation.
 
+## Corrections found by the first complete artifact run
+
+The first full artifact suite exposed 14 valid MULTI failures, preserved by the
+root in [first-artifact-suite.xml](first-artifact-suite.xml). The earlier
+644-test selection omitted `test_specialist_candidate_parity.py`, and its
+shared `load_candidate` fixture selected the previous built primary rather than
+the modified source. Therefore that count was not wholly current-source
+evidence. The final gate below explicitly selects source mode and includes the
+complete MULTI specialist parity contracts; the old assertions are unchanged.
+
+Both implementations now credit the already supported literal reply
+"Not a problem, go ahead" without turning an independent following condition
+into neutral language. A committed numerical preference is accounted for using
+its actual field, operand and comparison phrase; `at least 16` cannot be covered
+by the opposite comparison. A property-specific no-preference answer has a
+source/item/field witness and requires actual no-preference wording. That
+witness cannot cover an omitted delivery clause or erase an existing hard
+condition merely because a model labels the answer no-preference.
+
+M1 also retains the successful authority result for a freshly confirmed opening
+claim. Committing that claim changes the requirement epoch; that change no
+longer erases the opening confirmation itself. Ordinary approval still becomes
+stale on requirement changes, opening text still needs fresh shopper authority,
+and additional unresolved conditions remain blocking. A refused opening claim
+still creates no requirement. These repairs preserve both confirmed/refused
+opening tests and all three existing capacity preference variants.
+
 ## Validation
 
 The final source family gate, the new paired regression file and the independent
-small optimization oracle were run on the exact final source hashes below,
-with offline scripted tools and inference.
+small optimization oracle were run on the final source hashes below, with
+offline scripted tools and inference. Explicit `ORO_PARITY_ARTIFACTS=0` now
+forces the shared primary loader to source as well as selecting specialist
+parity source files; mode 1 retains the generated-artifact paths.
 
 | Check | Final result |
 | --- | --- |
-| Selected source family gate, exact command below | **644 passed, 108 deselected in 47.68 s** |
-| New paired actual-entrypoint regression file | **98 passed in 5.85 s** |
+| Expanded current-source family gate, exact command below | **868 passed, 318 deselected in 59.35 s** |
+| New paired actual-entrypoint regression file | **112 passed in 6.57 s** |
 | Unchanged Q08 brute-force oracle, 120 seeds per final source | Each: **103 OPT, 17 OK-NONE**; zero infeasible/nonoptimal purchases or unfinished feasible worlds |
 | Read-only source preflight and model contract | Both passed |
 | Authored source/test/note whitespace check | Passed |
 
 ```bash
-env PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1 \
+env ORO_PARITY_ARTIFACTS=0 PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1 \
 python3 -m pytest -q \
   tests/test_multi_r2_remediation.py tests/test_multi_six_remediation.py \
   tests/test_multi_v2_remediation.py tests/test_multi_alternate_contracts.py \
   tests/test_multi_round4_remediation.py tests/test_multi_optimizer_v2.py \
   tests/test_multi_semantic_update.py tests/test_independent_family_contracts.py \
-  -k 'not single and not mixed' --tb=short
+  tests/test_specialist_candidate_parity.py \
+  -k 'not single and not mixed' --tb=short --show-capture=no
 
 env PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1 \
 python3 -m pytest -q tests/test_multi_r2_remediation.py --tb=short
@@ -98,8 +128,8 @@ Sonnet 5 for bounded specialist work and GPT-6 Luna for fallback roles.
 
 | Source / identity | UTF-8 bytes | Headroom below 900000 | SHA-256 |
 | --- | ---: | ---: | --- |
-| `implementations/multi_optimizer/agent.py`, table v5 | 231695 | 668305 | `37d7ba1eec87c5c9d7c170a106fa5e0c09222ca1e8dd7f8a7c591bdc32ee204c` |
-| `implementations/multi_optimizer/alternate.py`, frontier v3 | 148532 | 751468 | `58ad0b7a6045598bddcd6df4fe024011050210cbf312506a992ed7227d13cdbe` |
+| `implementations/multi_optimizer/agent.py`, table v5 | 232703 | 667297 | `4d76ba5024354dadc827b275a930b6ed2550b6f927550f8994962ab6c7c47f88` |
+| `implementations/multi_optimizer/alternate.py`, frontier v3 | 149511 | 750489 | `92e5692841749d9549b4090a0a543b475982d70fff7ce6a9b45b2d626326aeda` |
 
 The paired loader supports `ORO_PARITY_ARTIFACTS=1`, targeting exactly
 `miners/02_multi_optimizer/agent.py` and `agent_v1.py`. Generated-file parity,

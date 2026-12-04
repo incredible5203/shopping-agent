@@ -1,8 +1,9 @@
 # Second six-candidate remediation and validation
 
-Status: all six source implementations are updated and their final source-family
-gates have passed. Committed-input packaging and the complete delivery gates
-are pending; this record will be finalized after those gates finish.
+Status: all six final sources are frozen after the multi-family follow-up
+repairs. The source-bound multi gate passes 868 cases, including the shared
+contracts omitted by the first selected gate. The second committed-input build
+and complete rebuilt-artifact delivery gates are pending.
 
 ## Scope and provenance
 
@@ -18,6 +19,14 @@ The designated frozen v1 bases and preserved controls retain their original
 identities. Original reviews, published probes, prior assessments and old
 validation reports remain historical bytes rather than being rewritten as
 evidence of this repair.
+
+The first committed input checkpoint is `6583078`; its initial rebuilt-artifact
+suite exposed 14 multi-family completion regressions (3008 passing cases).
+[The unchanged initial XML](six-candidate-r2-remediation/first-artifact-suite.xml),
+[failure index](six-candidate-r2-remediation/first-artifact-suite.json) and
+[first build inventory](six-candidate-r2-remediation/first-build-inventory.json)
+preserve that run rather than overwriting it as a pass. The follow-up repairs
+retain the original behavioral assertions. Final delivery remains pending.
 
 | Family | Primary revision | Independent alternative revision | Implementation record |
 | --- | --- | --- | --- |
@@ -101,6 +110,13 @@ unknown interpretation of `Yes, if it is still in stock.` retain their exact
 three-message expectations. Every successful variant additionally requires a
 fresh item read after the last shopper message. Original bytes remain Git-bound.
 
+The shared primary loader in `tests/test_independent_family_contracts.py` now
+honors explicit `ORO_PARITY_ARTIFACTS=0` source mode. Previously it selected the
+last generated primary whenever the registry called it independent, including
+during a prebuild family command. No behavioral assertion changes. The
+specialist parity module must also be included in source gates so both versions
+receive every shared external contract before rebuilding.
+
 Any further necessary existing-fixture change will be documented here with its
 contractual reason. New behavioral tests must include successful completion and
 adversarial controls; safe noncompletion alone does not demonstrate that normal
@@ -113,14 +129,21 @@ same worlds and assertions to run at the final six delivery paths. Source-focuse
 gates precede committed-input packaging. The final complete artifact suite,
 source-size/model checks, preservation and 15-pair structural evidence are pending.
 
-| Source-family gate | Passed | New round-two cases |
+| Initial prepackaging selected gate | Passed | New round-two cases |
 | --- | ---: | ---: |
 | Single precision | 748 | 136 |
 | Multi optimizer | 644 | 98 |
 | Mixed adaptive | 403 | 119 |
 
 These are separate selected gates with overlapping shared fixtures, not a sum of
-independent worlds. The 353 new parametrized cases will also run with artifact
+independent worlds. Source-specific fixtures used the new sources; some shared
+primary fixtures still selected older generated artifacts. These counts therefore
+do not establish complete parity for the then-unbuilt sources. The final complete
+rebuilt-artifact suite below is the delivery gate. The first run contained 353
+new cases. Fourteen additional multi safety cases bring the final new corpus to
+367 cases: 136 single, 112 multi and 119 mixed. The corrected final-source multi
+gate passes 868 cases with 318 unrelated cases deselected; the dedicated new
+multi corpus passes all 112 cases. All 367 new cases will also run with artifact
 parity enabled. The final-source multi oracle checks seeds 0 through 119 per
 implementation: each gives 103 optimal purchases and 17 infeasible `OK-NONE`
 worlds, with no invalid/nonoptimal/unfinished feasible outcome. See its

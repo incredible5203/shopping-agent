@@ -1795,12 +1795,15 @@ class CandidateTable:
         def content_covered(clause):
             detail=ledger.get('withdrawn_detail')
             if detail and explicit_detail_withdrawal(clause,detail):return True
+            if OptimizerEpisode.simple_answer(clause) is not None:return True
             if ledger.get('question_kind') in {'meaning','relation','membership'} and re.fullmatch(r"I (?:am not sure(?: what you mean)?|do not know|don't know|am unsure)",clause,re.I):return True
             normalized_clause=re.sub(r"\b(it|that|there)'s\b",r'\1 is',clause,flags=re.I)
             lexical=tokens(normalized_clause)
             # Speech acts with no product proposition are neutral. This is a
             # grammatical role check, not a list of complete shopper replies.
             if not set(lexical)-grammar:return True
+            for preference in ledger.get('no_preference',[]):
+                if self.source_item_scope(source,preference['item'],clause) and re.search(r'\bno\s+preference\b',clause,re.I) and not set(lexical)-(grammar|set(tokens(preference['field']))):return True
             denied=re.fullmatch(r"(?:do not|don't|never)\s+(?:lower|change|replace)\s+(?:my|the)?\s*budget\s+to\s+\d+(?:\.\d+)?(?:\s+"+re.escape(self.budget['unit'])+r")?",clause,re.I) if self.budget else None
             if denied:return True
             for change in ledger.get('updates',[]):
@@ -1845,6 +1848,11 @@ class CandidateTable:
                 negative=bool(re.search(r'\b(?:not|without|different from)\s+(?:be\s+)?'+re.escape(literal)+r'(?!\w)',clause,re.I))
                 if operator in {'eq','ne'} and negative!=(operator=='ne'):continue
                 known=grammar|set(tokens(rule.get('field','')))|set(tokens(literal))
+                if operator in {'lt','le','gt','ge'}:
+                    comparison={'lt':r'less than|under|below','le':r'at most|no more than|up to','gt':r'more than|greater than|over|above','ge':r'at least|no less than'}[operator]
+                    bound=re.search(r'\b(?:'+comparison+r')\s+'+re.escape(literal)+r'(?!\w)',clause,re.I)
+                    if not bound:continue
+                    known|=set(tokens(bound[0]))|set(tokens(rule.get('unit','')))
                 # A committed semantic alias may add adjectives before its
                 # value; it cannot account for another predicate after it.
                 remainder=set(tokens(clause))-known
@@ -2440,6 +2448,7 @@ class OptimizerEpisode:
                 ledger['attempts']+=1
                 if status=='no_preference' and quoted(result.get('quote'),response):
                     ledger.update(status='no_preference',source=source,answer_quote=result['quote'])
+                    self.table.source_accounting.setdefault(source,{'covered':[],'clauses':[]}).setdefault('no_preference',[]).append({'item':str(clarification['item']),'field':clarification['field']})
                 elif status=='answered' and quoted(result.get('quote'),response) and result.get('op') in {'eq','ne','lt','le','gt','ge','one_of'} and 'value' in result and type(result.get('hard',True)) is bool:
                     identifier='clarified:'+clarification['key']
                     self.table.predicates[identifier]={'key':identifier,'item':str(clarification['item']),'field':clarification['field'],'op':result['op'],'value':deepcopy(result['value']),'unit':result.get('unit',''),'hard':result.get('hard',True),'quote':result['quote'],'source':source,'tier':'interpreted'}

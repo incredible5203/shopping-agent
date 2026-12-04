@@ -333,3 +333,35 @@ def test_explicit_sonnet_pin_reports_the_preserved_attempt_cap(target):
     assert len(result.proxy.requests) == 2
     assert all(request['model'] == h.SONNET for request in result.proxy.requests)
     assert any(event.get('reason_code') == 'explicit_sonnet_pin_attempt_cap' for event in result.events)
+
+
+@pytest.mark.parametrize('actual,status,allowed', [
+    ('Capacity must be at least 16.', 'answered', True),
+    ('Capacity must be at most 16.', 'answered', False),
+    ('Capacity must be at least 16. Delivery Friday is required.', 'answered', False),
+    ('I have no preference for capacity.', 'no_preference', True),
+    ('I have no preference for capacity. Delivery Friday is required.', 'no_preference', False),
+    ('Capacity must be at least 16.', 'no_preference', False),
+])
+def test_scoped_preference_accounts_for_the_actual_field_operator_and_tail(target, actual, status, allowed):
+    world = h.World([h.product('a', 'Widget A', 30, capacity=12),
+        h.product('b', 'Widget B', 40, capacity=20)], QUERY,
+        shopper=lambda t, w: 'Yes.' if t.lower().startswith('may i buy') else actual)
+    def interpret(q, kind, reply):
+        if kind != 'preference':
+            return h.interpreter()(q, kind, reply)
+        return {'reply': {'answer': 'unknown', 'quote': actual}, 'revisions': [], 'unresolved': [],
+            'clarification': {'status': status, 'op': 'ge', 'value': 16, 'unit': '', 'hard': True, 'quote': actual}}
+    execute(target, world, contract(), interpret=interpret)
+    assert bool(world.purchases) is allowed
+    if allowed and status == 'answered':
+        assert world.purchases[0]['product_id'] == 'b'
+
+
+def test_not_a_problem_cannot_cover_an_independent_delivery_condition(target):
+    actual = 'Not a problem, go ahead. Delivery Friday is required.'
+    answers = iter([actual, 'Yes.', 'Yes.'])
+    world = h.World([h.product('a', 'Widget A', 30)], QUERY,
+        shopper=lambda t, w: next(answers, 'Yes.'))
+    execute(target, world, contract(), interpret=h.interpreter({actual: ('yes', [])}))
+    assert not world.purchases

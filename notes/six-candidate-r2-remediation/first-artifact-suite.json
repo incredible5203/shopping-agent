@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "source_input_commit": "6583078e9cc2ee7b15576785090cf6716d15312a",
+  "status": "failed",
+  "passed": 3008,
+  "failed": 14,
+  "total": 3022,
+  "duration_seconds": 195.16,
+  "artifact_parity_enabled": true,
+  "inventory": "first-build-inventory.json",
+  "xml": "first-artifact-suite.xml",
+  "failures": [
+    {
+      "file": "tests/test_independent_family_contracts.py",
+      "classname": "tests.test_independent_family_contracts",
+      "name": "test_fresh_ordinary_approval_reply_allows_exact_proposal[multi_optimizer-Not a problem, go ahead.]",
+      "message": "AssertionError: Expected one purchase, got actions: [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper', 'args': {'message': 'May I buy 1 x Red widget (ID a); final payable 30 credits?'}}, {'name': 'FindItems', 'args': {'query': 'red'}}]\nassert 0 == 1\n +  where 0 = len([])\n +    where [] = <test_independent_family_contracts.World object at 0x7726b0336990>.purchases"
+    },
+    {
+      "file": "tests/test_independent_family_contracts.py",
+      "classname": "tests.test_independent_family_contracts",
+      "name": "test_observed_hidden_need_is_asked_before_approval_and_never_weakens_explicit_condition[multi_optimizer-True-False]",
+      "message": "AssertionError: Expected one purchase, got actions: [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'b'}}, {'name': 'ReadItem', 'args': {'id': 'c'}}, {'name': 'AskShopper', 'args': {'message': 'For your requested widget, any preference for capacity? Observed values: 12, 20.'}}, {'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'AskShopper', 'args': {'message': 'Your requirement \"Capacity must be at lea...\n[+3 more lines; full report in element text]"
+    },
+    {
+      "file": "tests/test_independent_family_contracts.py",
+      "classname": "tests.test_independent_family_contracts",
+      "name": "test_observed_hidden_need_is_asked_before_approval_and_never_weakens_explicit_condition[multi_optimizer-False-False]",
+      "message": "AssertionError: Expected one purchase, got actions: [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'b'}}, {'name': 'ReadItem', 'args': {'id': 'c'}}, {'name': 'AskShopper', 'args': {'message': 'For your requested widget, any preference for capacity? Observed values: 12, 20.'}}, {'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'AskShopper', 'args': {'message': 'Your requirement \"Capacity must be at lea...\n[+3 more lines; full report in element text]"
+    },
+    {
+      "file": "tests/test_independent_family_contracts.py",
+      "classname": "tests.test_independent_family_contracts",
+      "name": "test_observed_hidden_need_is_asked_before_approval_and_never_weakens_explicit_condition[multi_optimizer-True-True]",
+      "message": "AssertionError: Expected one purchase, got actions: [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'b'}}, {'name': 'ReadItem', 'args': {'id': 'c'}}, {'name': 'AskShopper', 'args': {'message': 'For your requested widget, any preference for capacity? Observed values: 12, 20.'}}, {'name': 'AskShopper', 'args': {'message': 'Your requirement \"I have no preference for capacity\" is still unresolved. Please state the ex...\n[+3 more lines; full report in element text]"
+    },
+    {
+      "file": "tests/test_independent_family_contracts.py",
+      "classname": "tests.test_specialist_candidate_parity",
+      "name": "test_fresh_ordinary_approval_reply_allows_exact_proposal[multi_optimizer.agent.py-Not a problem, go ahead.]",
+      "message": "AssertionError: Expected one purchase, got actions: [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper', 'args': {'message': 'May I buy 1 x Red widget (ID a); final payable 30 credits?'}}, {'name': 'FindItems', 'args': {'query': 'red'}}]\nassert 0 == 1\n +  where 0 = len([])\n +    where [] = <test_independent_family_contracts.World object at 0x7726ad671190>.purchases"
+    },
+    {
+      "file": "tests/test_independent_family_contracts.py",
+      "classname": "tests.test_specialist_candidate_parity",
+      "name": "test_fresh_ordinary_approval_reply_allows_exact_proposal[multi_optimizer.alternate.py-Not a problem, go ahead.]",
+      "message": "AssertionError: Expected one purchase, got actions: [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper', 'args': {'message': 'May I buy 1 x Red widget (ID a); final payable 30 credits?'}}, {'name': 'FindItems', 'args': {'query': 'red'}}]\nassert 0 == 1\n +  where 0 = len([])\n +    where [] = <test_independent_family_contracts.World object at 0x7726ad947b60>.purchases"
+    },
+    {
+      "file": "tests/test_independent_family_contracts.py",
+      "classname": "tests.test_specialist_candidate_parity",
+      "name": "test_observed_hidden_need_is_asked_before_approval_and_never_weakens_explicit_condition[multi_optimizer.agent.py-True-False]",
+      "message": "AssertionError: Expected one purchase, got actions: [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'b'}}, {'name': 'ReadItem', 'args': {'id': 'c'}}, {'name': 'AskShopper', 'args': {'message': 'For your requested widget, any preference for capacity? Observed values: 12, 20.'}}, {'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'AskShopper', 'args': {'message': 'Your requirement \"Capacity must be at lea...\n[+3 more lines; full report in element text]"
+    },
+    {
+      "file": "tests/test_independent_family_contracts.py",
+      "classname": "tests.test_specialist_candidate_parity",
+      "name": "test_observed_hidden_need_is_asked_before_approval_and_never_weakens_explicit_condition[multi_optimizer.agent.py-False-False]",
+      "message": "AssertionError: Expected one purchase, got actions: [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'b'}}, {'name': 'ReadItem', 'args': {'id': 'c'}}, {'name': 'AskShopper', 'args': {'message': 'For your requested widget, any preference for capacity? Observed values: 12, 20.'}}, {'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'AskShopper', 'args': {'message': 'Your requirement \"Capacity must be at lea...\n[+3 more lines; full report in element text]"
+    },
+    {
+      "file": "tests/test_independent_family_contracts.py",
+      "classname": "tests.test_specialist_candidate_parity",
+      "name": "test_observed_hidden_need_is_asked_before_approval_and_never_weakens_explicit_condition[multi_optimizer.agent.py-True-True]",
+      "message": "AssertionError: Expected one purchase, got actions: [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'b'}}, {'name': 'ReadItem', 'args': {'id': 'c'}}, {'name': 'AskShopper', 'args': {'message': 'For your requested widget, any preference for capacity? Observed values: 12, 20.'}}, {'name': 'AskShopper', 'args': {'message': 'Your requirement \"I have no preference for capacity\" is still unresolved. Please state the ex...\n[+3 more lines; full report in element text]"
+    },
+    {
+      "file": "tests/test_independent_family_contracts.py",
+      "classname": "tests.test_specialist_candidate_parity",
+      "name": "test_observed_hidden_need_is_asked_before_approval_and_never_weakens_explicit_condition[multi_optimizer.alternate.py-True-False]",
+      "message": "AssertionError: Expected one purchase, got actions: [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'b'}}, {'name': 'ReadItem', 'args': {'id': 'c'}}, {'name': 'AskShopper', 'args': {'message': 'For your requested widget, any preference for observed property capacity? Observed values: 12, 20.'}}, {'name': 'AskShopper', 'args': {'message': 'I still cannot establish unrepresented shopper clause from \"Capacity must b...\n[+3 more lines; full report in element text]"
+    },
+    {
+      "file": "tests/test_independent_family_contracts.py",
+      "classname": "tests.test_specialist_candidate_parity",
+      "name": "test_observed_hidden_need_is_asked_before_approval_and_never_weakens_explicit_condition[multi_optimizer.alternate.py-False-False]",
+      "message": "AssertionError: Expected one purchase, got actions: [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'b'}}, {'name': 'ReadItem', 'args': {'id': 'c'}}, {'name': 'AskShopper', 'args': {'message': 'For your requested widget, any preference for observed property capacity? Observed values: 12, 20.'}}, {'name': 'AskShopper', 'args': {'message': 'I still cannot establish unrepresented shopper clause from \"Capacity must b...\n[+3 more lines; full report in element text]"
+    },
+    {
+      "file": "tests/test_independent_family_contracts.py",
+      "classname": "tests.test_specialist_candidate_parity",
+      "name": "test_observed_hidden_need_is_asked_before_approval_and_never_weakens_explicit_condition[multi_optimizer.alternate.py-True-True]",
+      "message": "AssertionError: Expected one purchase, got actions: [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'b'}}, {'name': 'ReadItem', 'args': {'id': 'c'}}, {'name': 'AskShopper', 'args': {'message': 'For your requested widget, any preference for observed property capacity? Observed values: 12, 20.'}}, {'name': 'AskShopper', 'args': {'message': 'I still cannot establish unrepresented shopper clause from \"I have no prefe...\n[+3 more lines; full report in element text]"
+    },
+    {
+      "file": "tests/test_independent_family_contracts.py",
+      "classname": "tests.test_specialist_candidate_parity",
+      "name": "test_material_opening_claim_needs_fresh_shopper_authority[multi_optimizer.alternate.py-True]",
+      "message": "AssertionError: Expected one purchase, got actions: [{'name': 'AskShopper', 'args': {'message': 'Does this opening statement express your own requirement: \"The requested finish must be matte.\"?'}}]\nassert 0 == 1\n +  where 0 = len([])\n +    where [] = <test_independent_family_contracts.World object at 0x7726ac747b90>.purchases"
+    },
+    {
+      "file": "tests/test_independent_family_contracts.py",
+      "classname": "tests.test_specialist_candidate_parity",
+      "name": "test_material_opening_claim_needs_fresh_shopper_authority[multi_optimizer.alternate.py-False]",
+      "message": "AssertionError: Expected one purchase, got actions: [{'name': 'AskShopper', 'args': {'message': 'Does this opening statement express your own requirement: \"The requested finish must be matte.\"?'}}, {'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'b'}}, {'name': 'ReadItem', 'args': {'id': 'c'}}, {'name': 'AskShopper', 'args': {'message': 'For your requested widget, any preference for observed property finish? Obser...\n[+3 more lines; full report in element text]"
+    }
+  ],
+  "gate_scope_correction": "Prebuild selected family runs included shared fixtures that load older generated primaries. The complete rebuilt-artifact run exposed these regressions. Final delivery requires the complete suite to pass after repair.",
+  "followup_required": true,
+  "final_delivery_gate_is_separate": true
+}

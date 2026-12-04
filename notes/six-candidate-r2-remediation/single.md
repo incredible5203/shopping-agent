@@ -115,6 +115,16 @@ quoted source remain unchanged. No old test was weakened by this family owner.
 
 ## Practical limits
 
+Gate-scope clarification after the first complete build: the selected command
+above includes shared primary fixtures whose former loader chose the previous
+generated primary, not necessarily the new source. Its 748 passes remain the
+actual prepackaging result; they are not 748 exclusively new-source assertions.
+The 136 new cases do use the explicit source/artifact loader. The first complete
+rebuilt-artifact suite passed every single-family case; its 14 failures were all
+multi-family regressions. The root record preserves that failed run and requires
+the final entire suite to pass. Future source gates explicitly select source
+mode and include the shared specialist parity module.
+
 Natural-language extraction is still model-dependent. Clause-local semantic
 dispositions and independent source guards reduce the demonstrated errors;
 they do not certify every paraphrase, implicit requirement or contradictory

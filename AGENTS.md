@@ -277,3 +277,10 @@ formatting. Only justified current behavioral fixtures may change; document the
 contractual reason and retain their prior Git witnesses. Approved model roles,
 non-thinking inference, the two-dispatch Sonnet cap, fixed-pin behavior and
 unknown-billing suppression remain unchanged.
+
+For source-only family gates, explicitly set `ORO_PARITY_ARTIFACTS=0` and include
+the corresponding `test_specialist_candidate_parity.py` or mixed source fixtures.
+The shared primary loader must honor that mode rather than silently reading a
+previous generated artifact. After committed-input builds, run the entire suite
+with `ORO_PARITY_ARTIFACTS=1`. Keep failed intermediate build inventories and
+reports separately; the final complete rebuilt-artifact run is authoritative.

@@ -13,6 +13,7 @@ import ast
 import hashlib
 import importlib.util
 import json
+import os
 import sys
 import subprocess
 from collections import Counter
@@ -34,13 +35,15 @@ APPROVED = {HAIKU, SONNET, LUNA}
 
 
 def load_candidate(family, *, preserved_control=False):
-    """Use a built independent artifact when available, otherwise its source."""
+    """Honor explicit source mode; otherwise use the built independent primary."""
     registry = json.loads((PRIVATE / "miners" / "registry.json").read_text())
     entries = registry.get("entries", [])
     entry = next((row for row in entries if row.get("family") == family), {})
     if preserved_control:
         assert family == "mixed_adaptive"
         path = PRIVATE / "miners/03_mixed_adaptive/controls/preserved_round3/agent.py"
+    elif os.environ.get("ORO_PARITY_ARTIFACTS") == "0":
+        path = PRIVATE / "implementations" / family / "agent.py"
     elif family == "mixed_adaptive" or entry.get("implementation", {}).get("kind") == "independent":
         path = PRIVATE / entry["artifact"]
     else:

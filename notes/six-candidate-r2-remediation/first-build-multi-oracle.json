@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "scope": "Offline scripted final-source Q08 comparison; no live performance claim.",
+  "script": {
+    "path": "notes/review-evidence/wesley-probes/round7-5447b8e/multi/q08_oracle.py",
+    "bytes": 7085,
+    "sha256": "1ad4f11a58b651eb0047e2a76deef93d34008baf24988142fd18987a7bc943e9"
+  },
+  "seed_start": 0,
+  "seed_count_per_source": 120,
+  "sources": [
+    {
+      "path": "implementations/multi_optimizer/agent.py",
+      "bytes": 231695,
+      "sha256": "37d7ba1eec87c5c9d7c170a106fa5e0c09222ca1e8dd7f8a7c591bdc32ee204c"
+    },
+    {
+      "path": "implementations/multi_optimizer/alternate.py",
+      "bytes": 148532,
+      "sha256": "58ad0b7a6045598bddcd6df4fe024011050210cbf312506a992ed7227d13cdbe"
+    }
+  ],
+  "results_per_source": {
+    "OPT": 103,
+    "OK-NONE": 17,
+    "invalid": 0,
+    "nonoptimal": 0,
+    "unfinished_feasible": 0
+  },
+  "ok_none_meaning": "No feasible basket exists, not a successful purchase.",
+  "stdout": {
+    "path": "notes/six-candidate-r2-remediation/multi-oracle.out",
+    "bytes": 162,
+    "sha256": "d76655a5059e4a67de7dacd04909048869989f92a86a92cb799cf0f4d732888f"
+  },
+  "archived_winner_code_executed": false
+}
