@@ -1,0 +1,18 @@
+===== single_precision
+R1 local default SANDBOX_MODEL=deepseek-ai/DeepSeek-V3.2-TEE: {'env_calls': 0, 'model_requests': [], 'episode_events': [{'outcome': 'inference_configuration_unresolved', 'reason': 'model override has no verified non-thinking contract for this provider'}]}
+R2 INFERENCE_PROVIDER=chutes: {'env_calls': 0, 'model_requests': [], 'episode_events': [{'outcome': 'inference_configuration_unresolved', 'reason': 'OpenRouter is the only supported inference provider'}]}
+R3 pinned Haiku (the only way to run locally), first call 503: {'models_used': ['anthropic/claude-haiku-5.5'], 'env_calls': 3}
+R3b default chain, first call 503: {'models_used': ['anthropic/claude-haiku-5.5', 'openai/gpt-6-luna'], 'env_calls': 3}
+R4 actor 400 on Haiku -> later planner requests use: ['anthropic/claude-haiku-5.5'] | actor: ['anthropic/claude-haiku-5.5', 'openai/gpt-6-luna', 'openai/gpt-6-luna', 'openai/gpt-6-luna']
+===== multi_optimizer
+R1 local default SANDBOX_MODEL=deepseek-ai/DeepSeek-V3.2-TEE: {'env_calls': 0, 'model_requests': [], 'episode_events': [{'outcome': 'inference_configuration_unresolved', 'reason': 'model override has no verified non-thinking contract for this provider'}]}
+R2 INFERENCE_PROVIDER=chutes: {'env_calls': 0, 'model_requests': [], 'episode_events': [{'outcome': 'inference_configuration_unresolved', 'reason': 'OpenRouter is the only supported inference provider'}]}
+R3 pinned Haiku (the only way to run locally), first call 503: {'models_used': ['anthropic/claude-haiku-5.5'], 'env_calls': 3}
+R3b default chain, first call 503: {'models_used': ['anthropic/claude-haiku-5.5', 'openai/gpt-6-luna'], 'env_calls': 3}
+R4 actor 400 on Haiku -> later planner requests use: ['anthropic/claude-haiku-5.5'] | actor: ['anthropic/claude-haiku-5.5', 'openai/gpt-6-luna', 'openai/gpt-6-luna', 'openai/gpt-6-luna']
+===== mixed_adaptive
+R1 local default SANDBOX_MODEL=deepseek-ai/DeepSeek-V3.2-TEE: {'env_calls': 0, 'model_requests': [], 'episode_events': [{'outcome': 'inference_configuration_unresolved', 'reason': 'model override has no verified non-thinking contract for this provider'}]}
+R2 INFERENCE_PROVIDER=chutes: {'env_calls': 0, 'model_requests': [], 'episode_events': [{'outcome': 'inference_configuration_unresolved', 'reason': 'OpenRouter is the only supported inference provider'}]}
+R3 pinned Haiku (the only way to run locally), first call 503: {'models_used': ['anthropic/claude-haiku-5.5'], 'env_calls': 3}
+R3b default chain, first call 503: {'models_used': ['anthropic/claude-haiku-5.5', 'openai/gpt-6-luna'], 'env_calls': 3}
+R4 actor 400 on Haiku -> later planner requests use: ['anthropic/claude-haiku-5.5', 'openai/gpt-6-luna'] | actor: ['anthropic/claude-haiku-5.5', 'openai/gpt-6-luna', 'openai/gpt-6-luna', 'openai/gpt-6-luna']

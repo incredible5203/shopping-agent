@@ -1,0 +1,60 @@
+===== single_precision
+V1_buy_named_kind_no_membership: (False, 'selected item membership or semantic constraints are unresolved')
+V1_reply "yes": {'question_allowed': True, 'membership': 'member', 'buy': (True, 'typed final invariants passed')}
+V1_reply "Yes.": {'question_allowed': True, 'membership': 'unresolved', 'buy': (False, 'selected item membership or semantic constraints are unresolved')}
+V1_reply "Yes, that's the one I want.": {'question_allowed': True, 'membership': 'unresolved', 'buy': (False, 'selected item membership or semantic constraints are unresolved')}
+V1_reply "YES": {'question_allowed': True, 'membership': 'member', 'buy': (True, 'typed final invariants passed')}
+V1_reply {"value": "Yes"}: {'question_allowed': True, 'membership': 'member', 'buy': (True, 'typed final invariants passed')}
+V1_reply {"reply": "yes"}: {'question_allowed': True, 'membership': 'unresolved', 'buy': (False, 'selected item membership or semantic constraints are unresolved')}
+V1_reply {"message": "Yes, it is."}: {'question_allowed': True, 'membership': 'unresolved', 'buy': (False, 'selected item membership or semantic constraints are unresolved')}
+V1_question_text_chars: 231
+V1_question_text: For your requested widget with qualifiers {}, does the listing Red widget (a) with observed attributes {"color":"red"} itself satisfy the requested product kind, including the requested component or bundle? Please answer yes or no.
+V2_membership_question_with_maxLength_200: False
+V2b_membership_question_with_1_question_and_approval: (False, 'questions reserved for required process')
+V3_decline_complete_inspection_all_fail: (False, 'decline requires observed infeasibility evidence')
+V4_cheapest_complete_inspection_both_members: (False, 'an optimum needs scoped observed inventory coverage')
+V5_budget_change_free_text: {'after_update': {'diagnostics': ['request rule cannot be silently rewritten: budget'], 'pending': ['budget'], 'budget_in_force': 100}, 'after_revert': {'diagnostics': ['request rule cannot be silently rewritten: budget'], 'pending': ['budget']}, 'after_omit_buy': (False, 'an observed revision or store change remains unresolved')}
+V6 revision reply "blue": {'value': 'blue', 'diagnostics': []}
+V6 revision reply "Blue, please.": {'value': 'red', 'diagnostics': ['ungrounded requirement was not installed']}
+V6 revision reply "I'd like it in blue instead.": {'value': 'red', 'diagnostics': ['requirement revision lacks evidence for its original field']}
+V7_eq_black_vs_Jet_Black_assessment: Assessment(status='unknown', failures=(), unknown=('color', 'requested product membership is unresolved'), satisfied=('basket within budget',))
+===== multi_optimizer
+V1_buy_named_kind_no_membership: (False, 'selected item membership or semantic constraints are unresolved')
+V1_reply "yes": {'question_allowed': True, 'membership': 'member', 'buy': (True, 'typed final invariants passed')}
+V1_reply "Yes.": {'question_allowed': True, 'membership': 'unresolved', 'buy': (False, 'selected item membership or semantic constraints are unresolved')}
+V1_reply "Yes, that's the one I want.": {'question_allowed': True, 'membership': 'unresolved', 'buy': (False, 'selected item membership or semantic constraints are unresolved')}
+V1_reply "YES": {'question_allowed': True, 'membership': 'member', 'buy': (True, 'typed final invariants passed')}
+V1_reply {"value": "Yes"}: {'question_allowed': True, 'membership': 'member', 'buy': (True, 'typed final invariants passed')}
+V1_reply {"reply": "yes"}: {'question_allowed': True, 'membership': 'unresolved', 'buy': (False, 'selected item membership or semantic constraints are unresolved')}
+V1_reply {"message": "Yes, it is."}: {'question_allowed': True, 'membership': 'unresolved', 'buy': (False, 'selected item membership or semantic constraints are unresolved')}
+V1_question_text_chars: 231
+V1_question_text: For your requested widget with qualifiers {}, does the listing Red widget (a) with observed attributes {"color":"red"} itself satisfy the requested product kind, including the requested component or bundle? Please answer yes or no.
+V2_membership_question_with_maxLength_200: False
+V2b_membership_question_with_1_question_and_approval: (False, 'questions reserved for required process')
+V3_decline_complete_inspection_all_fail: (False, 'decline requires observed infeasibility evidence')
+V4_cheapest_complete_inspection_both_members: (False, 'an optimum needs scoped observed inventory coverage')
+V5_budget_change_free_text: {'after_update': {'diagnostics': ['request rule cannot be silently rewritten: budget'], 'pending': ['budget'], 'budget_in_force': 100}, 'after_revert': {'diagnostics': ['request rule cannot be silently rewritten: budget'], 'pending': ['budget']}, 'after_omit_buy': (False, 'an observed revision or store change remains unresolved')}
+V6 revision reply "blue": {'value': 'blue', 'diagnostics': []}
+V6 revision reply "Blue, please.": {'value': 'red', 'diagnostics': ['ungrounded requirement was not installed']}
+V6 revision reply "I'd like it in blue instead.": {'value': 'red', 'diagnostics': ['requirement revision lacks evidence for its original field']}
+V7_eq_black_vs_Jet_Black_assessment: Assessment(status='unknown', failures=(), unknown=('color', 'requested product membership is unresolved'), satisfied=('basket within budget',))
+===== mixed_adaptive
+V1_buy_named_kind_no_membership: (False, 'selected item membership or semantic constraints are unresolved')
+V1_reply "yes": {'question_allowed': True, 'membership': 'member', 'buy': (True, 'typed final invariants passed')}
+V1_reply "Yes.": {'question_allowed': True, 'membership': 'unresolved', 'buy': (False, 'selected item membership or semantic constraints are unresolved')}
+V1_reply "Yes, that's the one I want.": {'question_allowed': True, 'membership': 'unresolved', 'buy': (False, 'selected item membership or semantic constraints are unresolved')}
+V1_reply "YES": {'question_allowed': True, 'membership': 'member', 'buy': (True, 'typed final invariants passed')}
+V1_reply {"value": "Yes"}: {'question_allowed': True, 'membership': 'member', 'buy': (True, 'typed final invariants passed')}
+V1_reply {"reply": "yes"}: {'question_allowed': True, 'membership': 'unresolved', 'buy': (False, 'selected item membership or semantic constraints are unresolved')}
+V1_reply {"message": "Yes, it is."}: {'question_allowed': True, 'membership': 'unresolved', 'buy': (False, 'selected item membership or semantic constraints are unresolved')}
+V1_question_text_chars: 231
+V1_question_text: For your requested widget with qualifiers {}, does the listing Red widget (a) with observed attributes {"color":"red"} itself satisfy the requested product kind, including the requested component or bundle? Please answer yes or no.
+V2_membership_question_with_maxLength_200: False
+V2b_membership_question_with_1_question_and_approval: (False, 'questions reserved for required process')
+V3_decline_complete_inspection_all_fail: (False, 'decline requires observed infeasibility evidence')
+V4_cheapest_complete_inspection_both_members: (False, 'an optimum needs scoped observed inventory coverage')
+V5_budget_change_free_text: {'after_update': {'diagnostics': ['request rule cannot be silently rewritten: budget'], 'pending': ['budget'], 'budget_in_force': 100}, 'after_revert': {'diagnostics': ['request rule cannot be silently rewritten: budget'], 'pending': ['budget']}, 'after_omit_buy': (False, 'an observed revision or store change remains unresolved')}
+V6 revision reply "blue": {'value': 'blue', 'diagnostics': []}
+V6 revision reply "Blue, please.": {'value': 'red', 'diagnostics': ['ungrounded requirement was not installed']}
+V6 revision reply "I'd like it in blue instead.": {'value': 'red', 'diagnostics': ['requirement revision lacks evidence for its original field']}
+V7_eq_black_vs_Jet_Black_assessment: Assessment(status='unknown', failures=(), unknown=('color', 'requested product membership is unresolved'), satisfied=('basket within budget',))

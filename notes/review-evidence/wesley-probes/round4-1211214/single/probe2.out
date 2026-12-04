@@ -1,0 +1,206 @@
+== A revision 'Actually my budget is now 80 credits.' then Yes.
+{
+ "outcome": "BUY w2",
+ "steps": 8,
+ "questions": 2,
+ "model_calls": 11,
+ "models": {
+  "anthropic/claude-haiku-5.5": 10,
+  "anthropic/claude-sonnet-5": 1
+ },
+ "tasks": {
+  "single.request": 1,
+  "single.observe": 5,
+  "single.relation": 4,
+  "single.reply": 1
+ },
+ "calls": [
+  "search(red widget)",
+  "view_item(w1)",
+  "view_item(w2)",
+  "view_item(w1)",
+  "ask_shopper",
+  "view_item(w2)",
+  "ask_shopper",
+  "order(w2)"
+ ],
+ "messages": [
+  "May I place the order for this item?",
+  "May I place the order for this item?"
+ ],
+ "blocked": [],
+ "episode": {
+  "outcome": "finished"
+ },
+ "exception": null
+}
+== A2 same, questions_limit=2
+{
+ "outcome": "BUY w2",
+ "steps": 8,
+ "questions": 2,
+ "model_calls": 11,
+ "models": {
+  "anthropic/claude-haiku-5.5": 10,
+  "anthropic/claude-sonnet-5": 1
+ },
+ "tasks": {
+  "single.request": 1,
+  "single.observe": 5,
+  "single.relation": 4,
+  "single.reply": 1
+ },
+ "calls": [
+  "search(red widget)",
+  "view_item(w1)",
+  "view_item(w2)",
+  "view_item(w1)",
+  "ask_shopper",
+  "view_item(w2)",
+  "ask_shopper",
+  "order(w2)"
+ ],
+ "messages": [
+  "May I place the order for this item?",
+  "May I place the order for this item?"
+ ],
+ "blocked": [],
+ "episode": {
+  "outcome": "finished"
+ },
+ "exception": null
+}
+== A3 only 90-credit item; revision to 80
+{
+ "outcome": "UNFINISHED",
+ "steps": 4,
+ "questions": 1,
+ "model_calls": 7,
+ "models": {
+  "anthropic/claude-haiku-5.5": 6,
+  "anthropic/claude-sonnet-5": 1
+ },
+ "tasks": {
+  "single.request": 1,
+  "single.observe": 3,
+  "single.relation": 2,
+  "single.reply": 1
+ },
+ "calls": [
+  "search(red widget)",
+  "view_item(w1)",
+  "view_item(w1)",
+  "ask_shopper"
+ ],
+ "messages": [
+  "May I place the order for this item?"
+ ],
+ "blocked": [],
+ "episode": {
+  "outcome": "unresolved"
+ },
+ "exception": null
+}
+== B ideal model: 'Yes, go ahead. Do not lower my budget to 80.'
+{
+ "outcome": "BUY w1",
+ "steps": 6,
+ "questions": 1,
+ "model_calls": 9,
+ "models": {
+  "anthropic/claude-haiku-5.5": 8,
+  "anthropic/claude-sonnet-5": 1
+ },
+ "tasks": {
+  "single.request": 1,
+  "single.observe": 4,
+  "single.relation": 3,
+  "single.reply": 1
+ },
+ "calls": [
+  "search(red widget)",
+  "view_item(w1)",
+  "view_item(w2)",
+  "view_item(w1)",
+  "ask_shopper",
+  "order(w1)"
+ ],
+ "messages": [
+  "May I place the order for this item?"
+ ],
+ "blocked": [],
+ "episode": {
+  "outcome": "finished"
+ },
+ "exception": null
+}
+== C sloppy change on negated text; recovery answered 'No, keep it at 100.' 
+{
+ "outcome": "UNFINISHED",
+ "steps": 6,
+ "questions": 2,
+ "model_calls": 10,
+ "models": {
+  "anthropic/claude-haiku-5.5": 8,
+  "anthropic/claude-sonnet-5": 2
+ },
+ "tasks": {
+  "single.request": 1,
+  "single.observe": 4,
+  "single.relation": 3,
+  "single.reply": 2
+ },
+ "calls": [
+  "search(red widget)",
+  "view_item(w1)",
+  "view_item(w2)",
+  "view_item(w1)",
+  "ask_shopper",
+  "ask_shopper"
+ ],
+ "messages": [
+  "May I place the order for this item?",
+  "You said Yes, go ahead. Do not lower my budget to 80.. Should I replace budget from 100 to 80 credits? Other conditions stay."
+ ],
+ "blocked": [],
+ "episode": {
+  "outcome": "unresolved"
+ },
+ "exception": null
+}
+== D unit-less revision 'Actually my budget is now 80.' then Yes to recovery, Yes to approval
+{
+ "outcome": "UNFINISHED",
+ "steps": 7,
+ "questions": 3,
+ "model_calls": 9,
+ "models": {
+  "anthropic/claude-haiku-5.5": 8,
+  "anthropic/claude-sonnet-5": 1
+ },
+ "tasks": {
+  "single.request": 1,
+  "single.observe": 4,
+  "single.relation": 3,
+  "single.reply": 1
+ },
+ "calls": [
+  "search(red widget)",
+  "view_item(w1)",
+  "view_item(w2)",
+  "view_item(w1)",
+  "ask_shopper",
+  "ask_shopper",
+  "ask_shopper"
+ ],
+ "messages": [
+  "May I place the order for this item?",
+  "You said Actually my budget is now 80.. Should I replace budget from 100 to 80 ? Other conditions stay.",
+  "May I place the order for this item?"
+ ],
+ "blocked": [],
+ "episode": {
+  "outcome": "unresolved"
+ },
+ "exception": null
+}

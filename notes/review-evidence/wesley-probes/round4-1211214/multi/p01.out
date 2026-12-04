@@ -1,0 +1,195 @@
+====================================================================================================
+P1.0 control: named-kind red widget, no objective, plain BM25 tools
+{
+ "finished": true,
+ "purchases": [
+  {
+   "product_id": "a",
+   "quantity": 1
+  }
+ ],
+ "declines": [],
+ "env_steps": 6,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "view({\"product_id\": \"c\"})",
+  "view({\"product_id\": \"a\"})",
+  "buy({\"product_id\": \"a\", \"quantity\": 1})"
+ ],
+ "messages": [],
+ "model_calls": 5,
+ "purposes": {
+  "compile": 1,
+  "relate": 4
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 5
+ },
+ "stop_events": [],
+ "escaped_exception": null
+}
+====================================================================================================
+P1.1 cheapest, BM25 search, no scope
+{
+ "finished": false,
+ "purchases": [],
+ "declines": [],
+ "env_steps": 4,
+ "actions": [
+  "search({\"query\": \"red widget\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "view({\"product_id\": \"c\"})"
+ ],
+ "messages": [],
+ "model_calls": 4,
+ "purposes": {
+  "compile": 1,
+  "relate": 3
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 4
+ },
+ "stop_events": [
+  {
+   "event": "blocked",
+   "family": "multi_optimizer",
+   "implementation": "multi_optimizer.constraint_table.v2",
+   "reason": "complete relevant inventory is not established"
+  }
+ ],
+ "escaped_exception": null
+}
+====================================================================================================
+P1.2 cheapest, BM25 search, scope quoting real description
+{
+ "finished": false,
+ "purchases": [],
+ "declines": [],
+ "env_steps": 4,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "view({\"product_id\": \"c\"})"
+ ],
+ "messages": [],
+ "model_calls": 4,
+ "purposes": {
+  "compile": 1,
+  "relate": 3
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 4
+ },
+ "stop_events": [
+  {
+   "event": "blocked",
+   "family": "multi_optimizer",
+   "implementation": "multi_optimizer.constraint_table.v2",
+   "reason": "complete relevant inventory is not established"
+  }
+ ],
+ "escaped_exception": null,
+ "scopes": {}
+}
+====================================================================================================
+P1.3 cheapest, three BM25 query variants
+{
+ "finished": false,
+ "purchases": [],
+ "declines": [],
+ "env_steps": 6,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "search({\"query\": \"red widget\"})",
+  "search({\"query\": \"cheap widget\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "view({\"product_id\": \"c\"})"
+ ],
+ "messages": [],
+ "model_calls": 4,
+ "purposes": {
+  "compile": 1,
+  "relate": 3
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 4
+ },
+ "stop_events": [
+  {
+   "event": "blocked",
+   "family": "multi_optimizer",
+   "implementation": "multi_optimizer.constraint_table.v2",
+   "reason": "complete relevant inventory is not established"
+  }
+ ],
+ "escaped_exception": null
+}
+====================================================================================================
+P1.4 cheapest, hypothetical full-catalog enumeration tool with total/has_more (not an ordinary ORO tool)
+{
+ "finished": true,
+ "purchases": [
+  {
+   "product_id": "b",
+   "quantity": 1
+  }
+ ],
+ "declines": [],
+ "env_steps": 6,
+ "actions": [
+  "search({\"query\": \"\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "view({\"product_id\": \"c\"})",
+  "view({\"product_id\": \"b\"})",
+  "buy({\"product_id\": \"b\", \"quantity\": 1})"
+ ],
+ "messages": [],
+ "model_calls": 5,
+ "purposes": {
+  "compile": 1,
+  "relate": 4
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 5
+ },
+ "stop_events": [],
+ "escaped_exception": null
+}
+====================================================================================================
+P1.5 full enumeration tool whose description mentions "at most 50 per page"
+{
+ "finished": false,
+ "purchases": [],
+ "declines": [],
+ "env_steps": 4,
+ "actions": [
+  "search({\"query\": \"\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "view({\"product_id\": \"c\"})"
+ ],
+ "messages": [],
+ "model_calls": 4,
+ "purposes": {
+  "compile": 1,
+  "relate": 3
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 4
+ },
+ "stop_events": [
+  {
+   "event": "blocked",
+   "family": "multi_optimizer",
+   "implementation": "multi_optimizer.constraint_table.v2",
+   "reason": "complete relevant inventory is not established"
+  }
+ ],
+ "escaped_exception": null
+}

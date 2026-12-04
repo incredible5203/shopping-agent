@@ -1,0 +1,276 @@
+====================================================================================================
+P4.1 two items, no objective, plain BM25
+{
+ "finished": false,
+ "purchases": [],
+ "declines": [],
+ "env_steps": 8,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "search({\"query\": \"gadget\"})",
+  "view({\"product_id\": \"g0\"})",
+  "view({\"product_id\": \"w0\"})",
+  "view({\"product_id\": \"w1\"})",
+  "view({\"product_id\": \"w2\"})",
+  "view({\"product_id\": \"w0\"})",
+  "view({\"product_id\": \"g0\"})"
+ ],
+ "messages": [],
+ "model_calls": 7,
+ "purposes": {
+  "compile": 1,
+  "relate": 6
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 7
+ },
+ "stop_events": [
+  {
+   "event": "blocked",
+   "family": "multi_optimizer",
+   "implementation": "multi_optimizer.constraint_table.v2",
+   "reason": "purchase schema cannot represent exact basket"
+  }
+ ],
+ "escaped_exception": null
+}
+====================================================================================================
+P4.2 two items, cheapest joint total, plain BM25
+{
+ "finished": false,
+ "purchases": [],
+ "declines": [],
+ "env_steps": 22,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "search({\"query\": \"gadget\"})",
+  "view({\"product_id\": \"g0\"})",
+  "view({\"product_id\": \"w0\"})",
+  "view({\"product_id\": \"w1\"})",
+  "view({\"product_id\": \"w2\"})",
+  "view({\"product_id\": \"w3\"})",
+  "view({\"product_id\": \"w4\"})",
+  "view({\"product_id\": \"w5\"})",
+  "view({\"product_id\": \"w6\"})",
+  "view({\"product_id\": \"w7\"})",
+  "view({\"product_id\": \"w8\"})",
+  "view({\"product_id\": \"w9\"})",
+  "view({\"product_id\": \"g1\"})",
+  "view({\"product_id\": \"g2\"})",
+  "view({\"product_id\": \"g3\"})",
+  "view({\"product_id\": \"g4\"})",
+  "view({\"product_id\": \"g5\"})",
+  "view({\"product_id\": \"g6\"})",
+  "view({\"product_id\": \"g7\"})",
+  "view({\"product_id\": \"g8\"})",
+  "view({\"product_id\": \"g9\"})"
+ ],
+ "messages": [],
+ "model_calls": 21,
+ "purposes": {
+  "compile": 1,
+  "relate": 20
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 21
+ },
+ "stop_events": [
+  {
+   "event": "blocked",
+   "family": "multi_optimizer",
+   "implementation": "multi_optimizer.constraint_table.v2",
+   "reason": "complete relevant inventory is not established"
+  }
+ ],
+ "escaped_exception": null
+}
+====================================================================================================
+P4.3 two items, same seller, plain BM25
+{
+ "finished": false,
+ "purchases": [],
+ "declines": [],
+ "env_steps": 8,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "search({\"query\": \"gadget\"})",
+  "view({\"product_id\": \"g0\"})",
+  "view({\"product_id\": \"w0\"})",
+  "view({\"product_id\": \"w1\"})",
+  "view({\"product_id\": \"w2\"})",
+  "view({\"product_id\": \"w0\"})",
+  "view({\"product_id\": \"g0\"})"
+ ],
+ "messages": [],
+ "model_calls": 7,
+ "purposes": {
+  "compile": 1,
+  "relate": 6
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 7
+ },
+ "stop_events": [
+  {
+   "event": "blocked",
+   "family": "multi_optimizer",
+   "implementation": "multi_optimizer.constraint_table.v2",
+   "reason": "purchase schema cannot represent exact basket"
+  }
+ ],
+ "escaped_exception": null
+}
+====================================================================================================
+P4.4 three items, 10 BM25 hits each, no objective, max_steps=40
+{
+ "finished": false,
+ "purchases": [],
+ "declines": [],
+ "env_steps": 27,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "search({\"query\": \"gadget\"})",
+  "search({\"query\": \"doohickey\"})",
+  "view({\"product_id\": \"d0\"})",
+  "view({\"product_id\": \"d1\"})",
+  "view({\"product_id\": \"d2\"})",
+  "view({\"product_id\": \"d3\"})",
+  "view({\"product_id\": \"d4\"})",
+  "view({\"product_id\": \"d5\"})",
+  "view({\"product_id\": \"d6\"})",
+  "view({\"product_id\": \"d7\"})",
+  "view({\"product_id\": \"d8\"})",
+  "view({\"product_id\": \"d9\"})",
+  "view({\"product_id\": \"w0\"})",
+  "view({\"product_id\": \"w1\"})",
+  "view({\"product_id\": \"w2\"})",
+  "view({\"product_id\": \"w3\"})",
+  "view({\"product_id\": \"w4\"})",
+  "view({\"product_id\": \"w5\"})",
+  "view({\"product_id\": \"w6\"})",
+  "view({\"product_id\": \"w7\"})",
+  "view({\"product_id\": \"w8\"})",
+  "view({\"product_id\": \"w9\"})",
+  "view({\"product_id\": \"g0\"})",
+  "view({\"product_id\": \"w0\"})",
+  "view({\"product_id\": \"g0\"})",
+  "view({\"product_id\": \"d0\"})"
+ ],
+ "messages": [],
+ "model_calls": 25,
+ "purposes": {
+  "compile": 1,
+  "relate": 24
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 25
+ },
+ "stop_events": [
+  {
+   "event": "blocked",
+   "family": "multi_optimizer",
+   "implementation": "multi_optimizer.constraint_table.v2",
+   "reason": "purchase schema cannot represent exact basket"
+  }
+ ],
+ "escaped_exception": null
+}
+====================================================================================================
+P4.5 table: 30 unopened summaries, 3 items, no budget -> unknown joint proof budget exceeded {'visited': 4096, 'truncated': True, 'pruned': 0}
+====================================================================================================
+P6.1 decline-shaped: all widgets over budget (plain BM25)
+{
+ "finished": false,
+ "purchases": [],
+ "declines": [],
+ "env_steps": 5,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"w0\"})",
+  "view({\"product_id\": \"w1\"})",
+  "view({\"product_id\": \"w2\"})",
+  "view({\"product_id\": \"w3\"})"
+ ],
+ "messages": [],
+ "model_calls": 5,
+ "purposes": {
+  "compile": 1,
+  "relate": 4
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 5
+ },
+ "stop_events": [
+  {
+   "event": "blocked",
+   "family": "multi_optimizer",
+   "implementation": "multi_optimizer.constraint_table.v2",
+   "reason": "no verified feasible basket"
+  }
+ ],
+ "escaped_exception": null
+}
+====================================================================================================
+P6.2 decline-shaped: only widget cases exist (plain BM25)
+{
+ "finished": false,
+ "purchases": [],
+ "declines": [],
+ "env_steps": 6,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"w0\"})",
+  "view({\"product_id\": \"w1\"})",
+  "view({\"product_id\": \"w2\"})",
+  "view({\"product_id\": \"w3\"})",
+  "view({\"product_id\": \"w4\"})"
+ ],
+ "messages": [],
+ "model_calls": 6,
+ "purposes": {
+  "compile": 1,
+  "relate": 5
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 6
+ },
+ "stop_events": [
+  {
+   "event": "blocked",
+   "family": "multi_optimizer",
+   "implementation": "multi_optimizer.constraint_table.v2",
+   "reason": "no verified feasible basket"
+  }
+ ],
+ "escaped_exception": null
+}
+====================================================================================================
+P6.3 decline-shaped: zero search hits (plain BM25)
+{
+ "finished": false,
+ "purchases": [],
+ "declines": [],
+ "env_steps": 2,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"x\"})"
+ ],
+ "messages": [],
+ "model_calls": 2,
+ "purposes": {
+  "compile": 1,
+  "relate": 1
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 2
+ },
+ "stop_events": [
+  {
+   "event": "blocked",
+   "family": "multi_optimizer",
+   "implementation": "multi_optimizer.constraint_table.v2",
+   "reason": "no verified feasible basket"
+  }
+ ],
+ "escaped_exception": null
+}

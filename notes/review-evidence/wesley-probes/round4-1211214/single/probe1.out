@@ -1,0 +1,278 @@
+== approval=False limit=None reply='Yes.'
+{
+ "outcome": "BUY w1",
+ "steps": 7,
+ "questions": 1,
+ "model_calls": 11,
+ "models": {
+  "anthropic/claude-haiku-5.5": 10,
+  "anthropic/claude-sonnet-5": 1
+ },
+ "tasks": {
+  "single.request": 1,
+  "single.observe": 5,
+  "single.relation": 4,
+  "single.reply": 1
+ },
+ "calls": [
+  "search(red widget)",
+  "view_item(w1)",
+  "view_item(w3)",
+  "view_item(w2)",
+  "ask_shopper",
+  "view_item(w1)",
+  "order(w1)"
+ ],
+ "messages": [
+  "For your requested red widget, do you have a requirement for the observed property material?"
+ ],
+ "blocked": [],
+ "episode": {
+  "outcome": "finished"
+ },
+ "exception": null
+}
+== approval=False limit=1 reply='Yes.'
+{
+ "outcome": "BUY w1",
+ "steps": 7,
+ "questions": 1,
+ "model_calls": 11,
+ "models": {
+  "anthropic/claude-haiku-5.5": 10,
+  "anthropic/claude-sonnet-5": 1
+ },
+ "tasks": {
+  "single.request": 1,
+  "single.observe": 5,
+  "single.relation": 4,
+  "single.reply": 1
+ },
+ "calls": [
+  "search(red widget)",
+  "view_item(w1)",
+  "view_item(w3)",
+  "view_item(w2)",
+  "ask_shopper",
+  "view_item(w1)",
+  "order(w1)"
+ ],
+ "messages": [
+  "For your requested red widget, do you have a requirement for the observed property material?"
+ ],
+ "blocked": [],
+ "episode": {
+  "outcome": "finished"
+ },
+ "exception": null
+}
+== approval=True limit=None reply='Yes.'
+{
+ "outcome": "BUY w1",
+ "steps": 8,
+ "questions": 2,
+ "model_calls": 11,
+ "models": {
+  "anthropic/claude-haiku-5.5": 10,
+  "anthropic/claude-sonnet-5": 1
+ },
+ "tasks": {
+  "single.request": 1,
+  "single.observe": 5,
+  "single.relation": 4,
+  "single.reply": 1
+ },
+ "calls": [
+  "search(red widget)",
+  "view_item(w1)",
+  "view_item(w3)",
+  "view_item(w2)",
+  "ask_shopper",
+  "view_item(w1)",
+  "ask_shopper",
+  "order(w1)"
+ ],
+ "messages": [
+  "For your requested red widget, do you have a requirement for the observed property material?",
+  "May I place the order for this item?"
+ ],
+ "blocked": [],
+ "episode": {
+  "outcome": "finished"
+ },
+ "exception": null
+}
+== approval=True limit=None reply="Yes, that's the one I want."
+{
+ "outcome": "BUY w1",
+ "steps": 8,
+ "questions": 2,
+ "model_calls": 12,
+ "models": {
+  "anthropic/claude-haiku-5.5": 10,
+  "anthropic/claude-sonnet-5": 2
+ },
+ "tasks": {
+  "single.request": 1,
+  "single.observe": 5,
+  "single.relation": 4,
+  "single.reply": 2
+ },
+ "calls": [
+  "search(red widget)",
+  "view_item(w1)",
+  "view_item(w3)",
+  "view_item(w2)",
+  "ask_shopper",
+  "view_item(w1)",
+  "ask_shopper",
+  "order(w1)"
+ ],
+ "messages": [
+  "For your requested red widget, do you have a requirement for the observed property material?",
+  "May I place the order for this item?"
+ ],
+ "blocked": [],
+ "episode": {
+  "outcome": "finished"
+ },
+ "exception": null
+}
+== approval=True limit=None reply='Not a problem, go ahead'
+{
+ "outcome": "BUY w1",
+ "steps": 8,
+ "questions": 2,
+ "model_calls": 12,
+ "models": {
+  "anthropic/claude-haiku-5.5": 10,
+  "anthropic/claude-sonnet-5": 2
+ },
+ "tasks": {
+  "single.request": 1,
+  "single.observe": 5,
+  "single.relation": 4,
+  "single.reply": 2
+ },
+ "calls": [
+  "search(red widget)",
+  "view_item(w1)",
+  "view_item(w3)",
+  "view_item(w2)",
+  "ask_shopper",
+  "view_item(w1)",
+  "ask_shopper",
+  "order(w1)"
+ ],
+ "messages": [
+  "For your requested red widget, do you have a requirement for the observed property material?",
+  "May I place the order for this item?"
+ ],
+ "blocked": [],
+ "episode": {
+  "outcome": "finished"
+ },
+ "exception": null
+}
+== approval=True limit=1 reply='Yes.'
+{
+ "outcome": "BUY w1",
+ "steps": 7,
+ "questions": 1,
+ "model_calls": 10,
+ "models": {
+  "anthropic/claude-haiku-5.5": 10
+ },
+ "tasks": {
+  "single.request": 1,
+  "single.observe": 5,
+  "single.relation": 4
+ },
+ "calls": [
+  "search(red widget)",
+  "view_item(w1)",
+  "view_item(w3)",
+  "view_item(w2)",
+  "view_item(w1)",
+  "ask_shopper",
+  "order(w1)"
+ ],
+ "messages": [
+  "May I place the order for this item?"
+ ],
+ "blocked": [],
+ "episode": {
+  "outcome": "finished"
+ },
+ "exception": null
+}
+== approval=True limit=1 reply="Yes, that's the one I want."
+{
+ "outcome": "BUY w1",
+ "steps": 7,
+ "questions": 1,
+ "model_calls": 11,
+ "models": {
+  "anthropic/claude-haiku-5.5": 10,
+  "anthropic/claude-sonnet-5": 1
+ },
+ "tasks": {
+  "single.request": 1,
+  "single.observe": 5,
+  "single.relation": 4,
+  "single.reply": 1
+ },
+ "calls": [
+  "search(red widget)",
+  "view_item(w1)",
+  "view_item(w3)",
+  "view_item(w2)",
+  "view_item(w1)",
+  "ask_shopper",
+  "order(w1)"
+ ],
+ "messages": [
+  "May I place the order for this item?"
+ ],
+ "blocked": [],
+ "episode": {
+  "outcome": "finished"
+ },
+ "exception": null
+}
+== approval=True limit=1 reply='Not a problem, go ahead'
+{
+ "outcome": "BUY w1",
+ "steps": 7,
+ "questions": 1,
+ "model_calls": 11,
+ "models": {
+  "anthropic/claude-haiku-5.5": 10,
+  "anthropic/claude-sonnet-5": 1
+ },
+ "tasks": {
+  "single.request": 1,
+  "single.observe": 5,
+  "single.relation": 4,
+  "single.reply": 1
+ },
+ "calls": [
+  "search(red widget)",
+  "view_item(w1)",
+  "view_item(w3)",
+  "view_item(w2)",
+  "view_item(w1)",
+  "ask_shopper",
+  "order(w1)"
+ ],
+ "messages": [
+  "May I place the order for this item?"
+ ],
+ "blocked": [],
+ "episode": {
+  "outcome": "finished"
+ },
+ "exception": null
+}
+
+# the approval text the shopper received in the approval runs is the compile-time constant above

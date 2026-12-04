@@ -1,0 +1,83 @@
+answer='Blue, please.'                               quote=sentence -> BUY w2     msgs=['For your requested widget, do you have a requirement for the observed property color?']
+answer='Blue, please.'                               quote=word     -> BUY w2     msgs=['For your requested widget, do you have a requirement for the observed property color?']
+answer="I'd prefer blue if possible."                quote=sentence -> BUY w1     msgs=['For your requested widget, do you have a requirement for the observed property color?']
+answer="I'd prefer blue if possible."                quote=word     -> BUY w2     msgs=['For your requested widget, do you have a requirement for the observed property color?']
+answer='Blue please, but keep it under budget.'      quote=sentence -> BUY w1     msgs=['For your requested widget, do you have a requirement for the observed property color?']
+answer='Blue please, but keep it under budget.'      quote=word     -> BUY w2     msgs=['For your requested widget, do you have a requirement for the observed property color?']
+answer='Blue would be great, thanks.'                quote=sentence -> BUY w2     msgs=['For your requested widget, do you have a requirement for the observed property color?']
+answer='Blue would be great, thanks.'                quote=word     -> BUY w2     msgs=['For your requested widget, do you have a requirement for the observed property color?']
+== negative: 'Yes, but keep red, not blue.' then recovery 'No, keep red.'
+{
+ "outcome": "UNFINISHED",
+ "steps": 8,
+ "questions": 4,
+ "model_calls": 10,
+ "models": {
+  "anthropic/claude-haiku-5.5": 8,
+  "anthropic/claude-sonnet-5": 2
+ },
+ "tasks": {
+  "single.request": 1,
+  "single.observe": 4,
+  "single.relation": 3,
+  "single.reply": 2
+ },
+ "calls": [
+  "search(red widget)",
+  "view_item(w1)",
+  "view_item(w2)",
+  "view_item(w1)",
+  "ask_shopper",
+  "ask_shopper",
+  "ask_shopper",
+  "ask_shopper"
+ ],
+ "messages": [
+  "May I place the order for this item?",
+  "You said Yes, but keep red, not blue.. Should I replace c-color from {\"exact\": false, \"field\": \"color\", \"hard\": true, \"id\": \"c-color\", \"item\": \"1\", \"op\": \"eq\", \"quote\": \"red\", \"unit\": \"\", \"value\": \"red\"} to \"blue\" ? Other conditions stay.",
+  "You said Yes, but keep red, not blue.. Do you withdraw that additional condition and keep the prior requirements [{\"conditions\": [{\"exact\": false, \"field\": \"color\", \"hard\": true, \"id\": \"c-color\", \"item\": \"1\", \"op\": \"eq\", \"quote\": \"red\", \"unit\": \"\", \"value\": \"red\"}], \"item\": \"1\"}]?",
+  "May I place the order for this item?"
+ ],
+ "blocked": [],
+ "episode": {
+  "outcome": "unresolved"
+ },
+ "exception": null
+}
+== negative, ideal model (no change emitted)
+{
+ "outcome": "BUY w1",
+ "steps": 8,
+ "questions": 3,
+ "model_calls": 9,
+ "models": {
+  "anthropic/claude-haiku-5.5": 8,
+  "anthropic/claude-sonnet-5": 1
+ },
+ "tasks": {
+  "single.request": 1,
+  "single.observe": 4,
+  "single.relation": 3,
+  "single.reply": 1
+ },
+ "calls": [
+  "search(red widget)",
+  "view_item(w1)",
+  "view_item(w2)",
+  "view_item(w1)",
+  "ask_shopper",
+  "ask_shopper",
+  "ask_shopper",
+  "order(w1)"
+ ],
+ "messages": [
+  "May I place the order for this item?",
+  "You said Yes, but keep red, not blue.. Do you withdraw that additional condition and keep the prior requirements [{\"conditions\": [{\"exact\": false, \"field\": \"color\", \"hard\": true, \"id\": \"c-color\", \"item\": \"1\", \"op\": \"eq\", \"quote\": \"red\", \"unit\": \"\", \"value\": \"red\"}], \"item\": \"1\"}]?",
+  "May I place the order for this item?"
+ ],
+ "blocked": [],
+ "episode": {
+  "outcome": "finished"
+ },
+ "exception": null
+}

@@ -1,0 +1,8 @@
+limit=3 reply='Yes, go ahead and order it. Let me know if anything comes up!'        -> UNFINISHED q=3 msgs=['May I place the order for this item?', 'You said Yes, go ahead and order it. Let me know if anything comes up!', 'May I place the order for this item?']
+limit=1 reply='Yes, go ahead and order it. Let me know if anything comes up!'        -> UNFINISHED q=1 msgs=['May I place the order for this item?']
+limit=3 reply='Sounds good, but please make sure it ships soon. Go ahead.'           -> UNFINISHED q=3 msgs=['May I place the order for this item?', 'You said Sounds good, but please make sure it ships soon. Go ahead.. D', 'May I place the order for this item?']
+limit=1 reply='Sounds good, but please make sure it ships soon. Go ahead.'           -> UNFINISHED q=1 msgs=['May I place the order for this item?']
+limit=3 reply="Yes, please order it. I'd be happy if it arrives this week."          -> UNFINISHED q=3 msgs=['May I place the order for this item?', "You said Yes, please order it. I'd be happy if it arrives this week.. ", 'May I place the order for this item?']
+limit=1 reply="Yes, please order it. I'd be happy if it arrives this week."          -> UNFINISHED q=1 msgs=['May I place the order for this item?']
+limit=3 reply='Yes please, go ahead and buy it.'                                     -> BUY w1     q=1 msgs=['May I place the order for this item?']
+limit=1 reply='Yes please, go ahead and buy it.'                                     -> BUY w1     q=1 msgs=['May I place the order for this item?']

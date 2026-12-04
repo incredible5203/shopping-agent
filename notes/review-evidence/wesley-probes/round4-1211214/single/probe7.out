@@ -1,0 +1,5 @@
+nested attributes, answer 'It needs a 5V input.'        -> BUY r2     CORRECT    msgs=['For your requested red router, do you have a requirement for the observed property input_voltage?', 'May I place the order for this item?']
+nested attributes, answer 'Yes, I do.'                  -> BUY r1     WRONG/NONE msgs=['For your requested red router, do you have a requirement for the observed property input_voltage?', 'May I place the order for this item?']
+nested attributes, value formatted '5 V' in catalog     -> UNFINISHED WRONG/NONE msgs=['For your requested red router, do you have a requirement for the observed property input_voltage?']
+flat record, attributes_path=[] (whole record)          -> BUY r2     CORRECT    msgs=['For your requested red router, do you have a requirement for the observed property input_voltage?', 'For your requested red router, do you have a requirement for the observed property price?', 'May I place the order for this item?']
+flat record, attributes_path omitted                    -> BUY r1     WRONG/NONE msgs=['May I place the order for this item?']

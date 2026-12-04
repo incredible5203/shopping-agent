@@ -1,0 +1,305 @@
+====================================================================================================
+P8.1 hidden need material=steel, approval, question_limit=None
+{
+ "finished": true,
+ "purchases": [
+  {
+   "product_id": "a",
+   "quantity": 1
+  }
+ ],
+ "declines": [],
+ "env_steps": 9,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "view({\"product_id\": \"c\"})",
+  "message({\"content\": \"For your requested widget, any preference for brand? Observed values: \\\"Acme\\)",
+  "view({\"product_id\": \"a\"})",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+  "view({\"product_id\": \"a\"})",
+  "buy({\"product_id\": \"a\", \"quantity\": 1})"
+ ],
+ "messages": [
+  "For your requested widget, any preference for brand? Observed values: \"Acme\", \"Bolt\", \"Core\".",
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+ ],
+ "model_calls": 8,
+ "purposes": {
+  "compile": 1,
+  "relate": 5,
+  "interpret": 2
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 6,
+  "anthropic/claude-sonnet-5": 2
+ },
+ "stop_events": [],
+ "escaped_exception": null,
+ "bought_material": "plastic"
+}
+====================================================================================================
+P8.1 hidden need material=steel, approval, question_limit=2
+{
+ "finished": true,
+ "purchases": [
+  {
+   "product_id": "a",
+   "quantity": 1
+  }
+ ],
+ "declines": [],
+ "env_steps": 8,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "view({\"product_id\": \"c\"})",
+  "view({\"product_id\": \"a\"})",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+  "view({\"product_id\": \"a\"})",
+  "buy({\"product_id\": \"a\", \"quantity\": 1})"
+ ],
+ "messages": [
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+ ],
+ "model_calls": 7,
+ "purposes": {
+  "compile": 1,
+  "relate": 5,
+  "interpret": 1
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 6,
+  "anthropic/claude-sonnet-5": 1
+ },
+ "stop_events": [],
+ "escaped_exception": null,
+ "bought_material": "plastic"
+}
+====================================================================================================
+P8.1 hidden need material=steel, approval, question_limit=3
+{
+ "finished": true,
+ "purchases": [
+  {
+   "product_id": "a",
+   "quantity": 1
+  }
+ ],
+ "declines": [],
+ "env_steps": 9,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "view({\"product_id\": \"c\"})",
+  "message({\"content\": \"For your requested widget, any preference for brand? Observed values: \\\"Acme\\)",
+  "view({\"product_id\": \"a\"})",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 30 )",
+  "view({\"product_id\": \"a\"})",
+  "buy({\"product_id\": \"a\", \"quantity\": 1})"
+ ],
+ "messages": [
+  "For your requested widget, any preference for brand? Observed values: \"Acme\", \"Bolt\", \"Core\".",
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 30 credits?"
+ ],
+ "model_calls": 8,
+ "purposes": {
+  "compile": 1,
+  "relate": 5,
+  "interpret": 2
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 6,
+  "anthropic/claude-sonnet-5": 2
+ },
+ "stop_events": [],
+ "escaped_exception": null,
+ "bought_material": "plastic"
+}
+====================================================================================================
+P8.2 approval reply adds a new (unrepresentable) requirement
+{
+ "finished": false,
+ "purchases": [],
+ "declines": [],
+ "env_steps": 6,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "view({\"product_id\": \"c\"})",
+  "message({\"content\": \"For your requested widget, any preference for brand? Observed values: \\\"Acme\\)",
+  "message({\"content\": \"Please confirm the change to new requirement: material: null. Other condition)"
+ ],
+ "messages": [
+  "For your requested widget, any preference for brand? Observed values: \"Acme\", \"Bolt\", \"Core\".",
+  "Please confirm the change to new requirement: material: null. Other conditions stay unchanged."
+ ],
+ "model_calls": 6,
+ "purposes": {
+  "compile": 1,
+  "relate": 3,
+  "interpret": 2
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 4,
+  "anthropic/claude-sonnet-5": 2
+ },
+ "stop_events": [
+  {
+   "event": "blocked",
+   "family": "multi_optimizer",
+   "implementation": "multi_optimizer.constraint_table.v2",
+   "reason": "unresolved request revisions"
+  }
+ ],
+ "escaped_exception": null
+}
+====================================================================================================
+P8.3 approval reply adds new requirement, model emits predicate:material revision
+{
+ "finished": false,
+ "purchases": [],
+ "declines": [],
+ "env_steps": 6,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "view({\"product_id\": \"c\"})",
+  "message({\"content\": \"For your requested widget, any preference for brand? Observed values: \\\"Acme\\)",
+  "message({\"content\": \"Please confirm the change to predicate:material: \\\"steel\\\". Other conditions )"
+ ],
+ "messages": [
+  "For your requested widget, any preference for brand? Observed values: \"Acme\", \"Bolt\", \"Core\".",
+  "Please confirm the change to predicate:material: \"steel\". Other conditions stay unchanged."
+ ],
+ "model_calls": 6,
+ "purposes": {
+  "compile": 1,
+  "relate": 3,
+  "interpret": 2
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 4,
+  "anthropic/claude-sonnet-5": 2
+ },
+ "stop_events": [
+  {
+   "event": "blocked",
+   "family": "multi_optimizer",
+   "implementation": "multi_optimizer.constraint_table.v2",
+   "reason": "unresolved request revisions"
+  }
+ ],
+ "escaped_exception": null
+}
+====================================================================================================
+P8.4a conditional approval inside {"reply": ...}; regex guard applies?
+{
+ "finished": true,
+ "purchases": [
+  {
+   "product_id": "a",
+   "quantity": 1
+  }
+ ],
+ "declines": [],
+ "env_steps": 6,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"a\"})",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 60 )",
+  "view({\"product_id\": \"a\"})",
+  "buy({\"product_id\": \"a\", \"quantity\": 1})"
+ ],
+ "messages": [
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 60 credits?"
+ ],
+ "model_calls": 5,
+ "purposes": {
+  "compile": 1,
+  "relate": 3,
+  "interpret": 1
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 4,
+  "anthropic/claude-sonnet-5": 1
+ },
+ "stop_events": [],
+ "escaped_exception": null
+}
+====================================================================================================
+P8.4b same reply as a bare string observation
+{
+ "finished": false,
+ "purchases": [],
+ "declines": [],
+ "env_steps": 4,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"a\"})",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 60 )"
+ ],
+ "messages": [
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 60 credits?"
+ ],
+ "model_calls": 4,
+ "purposes": {
+  "compile": 1,
+  "relate": 2,
+  "interpret": 1
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 3,
+  "anthropic/claude-sonnet-5": 1
+ },
+ "stop_events": [],
+ "escaped_exception": null
+}
+====================================================================================================
+P8.5 product-dependent message duty
+{
+ "finished": true,
+ "purchases": [
+  {
+   "product_id": "a",
+   "quantity": 1
+  }
+ ],
+ "declines": [],
+ "env_steps": 9,
+ "actions": [
+  "message({\"content\": \"I picked a widget.\"})",
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "view({\"product_id\": \"c\"})",
+  "message({\"content\": \"For your requested widget, any preference for brand? Observed values: \\\"Acme\\)",
+  "message({\"content\": \"For your requested widget, any preference for brand? Observed values: \\\"Acme\\)",
+  "view({\"product_id\": \"a\"})",
+  "buy({\"product_id\": \"a\", \"quantity\": 1})"
+ ],
+ "messages": [
+  "I picked a widget.",
+  "For your requested widget, any preference for brand? Observed values: \"Acme\", \"Bolt\", \"Core\".",
+  "For your requested widget, any preference for brand? Observed values: \"Acme\", \"Bolt\", \"Core\"."
+ ],
+ "model_calls": 7,
+ "purposes": {
+  "compile": 1,
+  "relate": 4,
+  "interpret": 2
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 5,
+  "anthropic/claude-sonnet-5": 2
+ },
+ "stop_events": [],
+ "escaped_exception": null
+}

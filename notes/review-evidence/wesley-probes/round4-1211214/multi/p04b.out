@@ -1,0 +1,251 @@
+====================================================================================================
+P4b.1 two items, lines-capable buy tool, no objective
+{
+ "finished": true,
+ "purchases": [
+  {
+   "lines": [
+    {
+     "product_id": "w0",
+     "quantity": 1
+    },
+    {
+     "product_id": "g0",
+     "quantity": 1
+    }
+   ]
+  }
+ ],
+ "declines": [],
+ "env_steps": 9,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "search({\"query\": \"gadget\"})",
+  "view({\"product_id\": \"g0\"})",
+  "view({\"product_id\": \"w0\"})",
+  "view({\"product_id\": \"w1\"})",
+  "view({\"product_id\": \"w2\"})",
+  "view({\"product_id\": \"w0\"})",
+  "view({\"product_id\": \"g0\"})",
+  "buy({\"lines\": [{\"product_id\": \"w0\", \"quantity\": 1}, {\"product_id\": \"g0\", \"quantity\": 1}]})"
+ ],
+ "messages": [],
+ "model_calls": 7,
+ "purposes": {
+  "compile": 1,
+  "relate": 6
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 7
+ },
+ "stop_events": [],
+ "escaped_exception": null
+}
+====================================================================================================
+P4b.1b two items, lines buy, same seller
+{
+ "finished": true,
+ "purchases": [
+  {
+   "lines": [
+    {
+     "product_id": "w0",
+     "quantity": 1
+    },
+    {
+     "product_id": "g0",
+     "quantity": 1
+    }
+   ]
+  }
+ ],
+ "declines": [],
+ "env_steps": 9,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "search({\"query\": \"gadget\"})",
+  "view({\"product_id\": \"g0\"})",
+  "view({\"product_id\": \"w0\"})",
+  "view({\"product_id\": \"w1\"})",
+  "view({\"product_id\": \"w2\"})",
+  "view({\"product_id\": \"w0\"})",
+  "view({\"product_id\": \"g0\"})",
+  "buy({\"lines\": [{\"product_id\": \"w0\", \"quantity\": 1}, {\"product_id\": \"g0\", \"quantity\": 1}]})"
+ ],
+ "messages": [],
+ "model_calls": 7,
+ "purposes": {
+  "compile": 1,
+  "relate": 6
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 7
+ },
+ "stop_events": [],
+ "escaped_exception": null
+}
+====================================================================================================
+P4b.2 cart world, one item
+{
+ "finished": true,
+ "purchases": [],
+ "declines": [],
+ "env_steps": 10,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"w0\"})",
+  "view({\"product_id\": \"w1\"})",
+  "view({\"product_id\": \"w2\"})",
+  "view({\"product_id\": \"w3\"})",
+  "view_cart({})",
+  "add_to_cart({\"product_id\": \"w0\", \"quantity\": 1})",
+  "view_cart({})",
+  "view({\"product_id\": \"w0\"})",
+  "checkout({})"
+ ],
+ "messages": [],
+ "model_calls": 6,
+ "purposes": {
+  "compile": 1,
+  "relate": 5
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 6
+ },
+ "stop_events": [],
+ "escaped_exception": null,
+ "checkout": [
+  {
+   "product_id": "w0",
+   "quantity": 1
+  }
+ ]
+}
+====================================================================================================
+P4b.3 cart world, two items (checkout takes no args)
+{
+ "finished": false,
+ "purchases": [],
+ "declines": [],
+ "env_steps": 13,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "search({\"query\": \"gadget\"})",
+  "view({\"product_id\": \"g0\"})",
+  "view({\"product_id\": \"w0\"})",
+  "view({\"product_id\": \"w1\"})",
+  "view({\"product_id\": \"w2\"})",
+  "view_cart({})",
+  "add_to_cart({\"product_id\": \"w0\", \"quantity\": 1})",
+  "view_cart({})",
+  "add_to_cart({\"product_id\": \"g0\", \"quantity\": 1})",
+  "view_cart({})",
+  "view({\"product_id\": \"w0\"})",
+  "view({\"product_id\": \"g0\"})"
+ ],
+ "messages": [],
+ "model_calls": 7,
+ "purposes": {
+  "compile": 1,
+  "relate": 6
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 7
+ },
+ "stop_events": [
+  {
+   "event": "blocked",
+   "family": "multi_optimizer",
+   "implementation": "multi_optimizer.constraint_table.v2",
+   "reason": "purchase schema cannot represent exact basket"
+  }
+ ],
+ "escaped_exception": null,
+ "checkout": null
+}
+====================================================================================================
+P4b.4 cart world, view_cart rows carry no quantity field
+{
+ "finished": false,
+ "purchases": [],
+ "declines": [],
+ "env_steps": 30,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"w0\"})",
+  "view({\"product_id\": \"w1\"})",
+  "view({\"product_id\": \"w2\"})",
+  "view({\"product_id\": \"w3\"})",
+  "view_cart({})",
+  "add_to_cart({\"product_id\": \"w0\", \"quantity\": 1})",
+  "view_cart({})",
+  "view_cart({})",
+  "view_cart({})",
+  "view_cart({})",
+  "view_cart({})",
+  "view_cart({})",
+  "view_cart({})",
+  "view_cart({})",
+  "view_cart({})",
+  "view_cart({})",
+  "view_cart({})",
+  "view_cart({})",
+  "view_cart({})",
+  "view_cart({})",
+  "view_cart({})",
+  "view_cart({})",
+  "view_cart({})",
+  "view_cart({})",
+  "view_cart({})",
+  "view_cart({})",
+  "view_cart({})",
+  "view_cart({})",
+  "view_cart({})"
+ ],
+ "messages": [],
+ "model_calls": 5,
+ "purposes": {
+  "compile": 1,
+  "relate": 4
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 5
+ },
+ "stop_events": [],
+ "escaped_exception": null,
+ "checkout": null
+}
+====================================================================================================
+P4b.5 cart world, approval required before cart (when=before_cart)
+{
+ "finished": false,
+ "purchases": [],
+ "declines": [],
+ "env_steps": 5,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"w0\"})",
+  "view({\"product_id\": \"w1\"})",
+  "view({\"product_id\": \"w2\"})",
+  "view({\"product_id\": \"w3\"})"
+ ],
+ "messages": [],
+ "model_calls": 5,
+ "purposes": {
+  "compile": 1,
+  "relate": 4
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 5
+ },
+ "stop_events": [
+  {
+   "event": "blocked",
+   "family": "multi_optimizer",
+   "implementation": "multi_optimizer.constraint_table.v2",
+   "reason": "required actual cart cannot be established"
+  }
+ ],
+ "escaped_exception": null,
+ "checkout": null
+}

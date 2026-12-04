@@ -1,0 +1,349 @@
+====================================================================================================
+P2.a) worse rivals b=30,c=40 unknown membership
+{
+ "finished": true,
+ "purchases": [
+  {
+   "product_id": "a",
+   "quantity": 1
+  }
+ ],
+ "declines": [],
+ "env_steps": 6,
+ "actions": [
+  "search({\"query\": \"\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "view({\"product_id\": \"c\"})",
+  "view({\"product_id\": \"a\"})",
+  "buy({\"product_id\": \"a\", \"quantity\": 1})"
+ ],
+ "messages": [],
+ "model_calls": 5,
+ "purposes": {
+  "compile": 1,
+  "relate": 4
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 5
+ },
+ "stop_events": [],
+ "escaped_exception": null
+}
+====================================================================================================
+P2.b) better rival b=10 unknown membership
+{
+ "finished": true,
+ "purchases": [
+  {
+   "product_id": "b",
+   "quantity": 1
+  }
+ ],
+ "declines": [],
+ "env_steps": 6,
+ "actions": [
+  "search({\"query\": \"\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "message({\"content\": \"Is Gizmo B (b) the requested widget?\"})",
+  "view({\"product_id\": \"b\"})",
+  "buy({\"product_id\": \"b\", \"quantity\": 1})"
+ ],
+ "messages": [
+  "Is Gizmo B (b) the requested widget?"
+ ],
+ "model_calls": 4,
+ "purposes": {
+  "compile": 1,
+  "relate": 3
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 4
+ },
+ "stop_events": [],
+ "escaped_exception": null
+}
+====================================================================================================
+P2.c) exact tie b=20 unknown membership
+{
+ "finished": true,
+ "purchases": [
+  {
+   "product_id": "a",
+   "quantity": 1
+  }
+ ],
+ "declines": [],
+ "env_steps": 5,
+ "actions": [
+  "search({\"query\": \"\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "view({\"product_id\": \"a\"})",
+  "buy({\"product_id\": \"a\", \"quantity\": 1})"
+ ],
+ "messages": [],
+ "model_calls": 4,
+ "purposes": {
+  "compile": 1,
+  "relate": 3
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 4
+ },
+ "stop_events": [],
+ "escaped_exception": null
+}
+====================================================================================================
+P2.e) unknown-price rival
+{
+ "finished": false,
+ "purchases": [],
+ "declines": [],
+ "env_steps": 4,
+ "actions": [
+  "search({\"query\": \"\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "message({\"content\": \"Is Gizmo B (b) the requested widget?\"})"
+ ],
+ "messages": [
+  "Is Gizmo B (b) the requested widget?"
+ ],
+ "model_calls": 3,
+ "purposes": {
+  "compile": 1,
+  "relate": 2
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 3
+ },
+ "stop_events": [
+  {
+   "event": "blocked",
+   "family": "multi_optimizer",
+   "implementation": "multi_optimizer.constraint_table.v2",
+   "reason": "potentially competitive unknown basket"
+  }
+ ],
+ "escaped_exception": null
+}
+====================================================================================================
+P2.d) tie on price, better rating tie-breaker, unknown membership
+{
+ "finished": true,
+ "purchases": [
+  {
+   "product_id": "b",
+   "quantity": 1
+  }
+ ],
+ "declines": [],
+ "env_steps": 6,
+ "actions": [
+  "search({\"query\": \"\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "message({\"content\": \"Is Gizmo B (b) the requested widget?\"})",
+  "view({\"product_id\": \"b\"})",
+  "buy({\"product_id\": \"b\", \"quantity\": 1})"
+ ],
+ "messages": [
+  "Is Gizmo B (b) the requested widget?"
+ ],
+ "model_calls": 4,
+ "purposes": {
+  "compile": 1,
+  "relate": 3
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 4
+ },
+ "stop_events": [],
+ "escaped_exception": null
+}
+====================================================================================================
+P2.f) @payable_total objective: a 20+40 ship vs b 30+0
+{
+ "finished": true,
+ "purchases": [
+  {
+   "product_id": "b",
+   "quantity": 1
+  }
+ ],
+ "declines": [],
+ "env_steps": 7,
+ "actions": [
+  "search({\"query\": \"\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"b\"})",
+  "quote({\"lines\": [{\"id\": \"a\", \"quantity\": 1}]})",
+  "quote({\"lines\": [{\"id\": \"b\", \"quantity\": 1}]})",
+  "view({\"product_id\": \"b\"})",
+  "buy({\"product_id\": \"b\", \"quantity\": 1})"
+ ],
+ "messages": [],
+ "model_calls": 4,
+ "purposes": {
+  "compile": 1,
+  "relate": 3
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 4
+ },
+ "stop_events": [],
+ "escaped_exception": null
+}
+====================================================================================================
+P11.1 enumeration world: same seller + cheapest joint total (expect w1+g0=55)
+{
+ "finished": true,
+ "purchases": [
+  {
+   "lines": [
+    {
+     "product_id": "w1",
+     "quantity": 1
+    },
+    {
+     "product_id": "g0",
+     "quantity": 1
+    }
+   ]
+  }
+ ],
+ "declines": [],
+ "env_steps": 8,
+ "actions": [
+  "search({\"query\": \"\"})",
+  "view({\"product_id\": \"g0\"})",
+  "view({\"product_id\": \"w0\"})",
+  "view({\"product_id\": \"w1\"})",
+  "view({\"product_id\": \"g1\"})",
+  "view({\"product_id\": \"w1\"})",
+  "view({\"product_id\": \"g0\"})",
+  "buy({\"lines\": [{\"product_id\": \"w1\", \"quantity\": 1}, {\"product_id\": \"g0\", \"quantity\": 1}]})"
+ ],
+ "messages": [],
+ "model_calls": 7,
+ "purposes": {
+  "compile": 1,
+  "relate": 6
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 7
+ },
+ "stop_events": [],
+ "escaped_exception": null
+}
+====================================================================================================
+P11.2 unresolved approval replies after a budget revision
+{
+ "finished": false,
+ "purchases": [],
+ "declines": [],
+ "env_steps": 29,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"a\"})",
+  "view({\"product_id\": \"a\"})",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+  "view({\"product_id\": \"a\"})",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )",
+  "message({\"content\": \"May I buy [{\\\"id\\\":\\\"a\\\",\\\"item\\\":\\\"1\\\",\\\"quantity\\\":1,\\\"sku\\\":\\\"\\\"}] for 70 )"
+ ],
+ "messages": [
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?",
+  "May I buy [{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}] for 70 credits?"
+ ],
+ "model_calls": 29,
+ "purposes": {
+  "compile": 1,
+  "relate": 3,
+  "interpret": 25
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 27,
+  "anthropic/claude-sonnet-5": 2
+ },
+ "stop_events": [],
+ "escaped_exception": null
+}{"oro_telemetry": {"event": "inference_policy", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v2", "thinking_requested": false, "reference_model_ignored": false, "pin": false}}
+{"oro_telemetry": {"event": "compiled_object", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v2", "purpose": "compile", "hash": "4af6f8205713a64eb2ddbfd9f343463dfcbc491c9a0624de2b451e30a38b0e0d"}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v2", "purpose": "compile", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3", "status": null, "outcome": "successful", "payload_bytes": 6633, "output_budget": 5000, "elapsed_seconds": 0.00018886756151914597, "specialist_attempts": 0, "estimated_prompt_tokens": 8735, "output_reserve_tokens": 5000, "context_margin_tokens": 32768, "model_context_tokens": 1000000, "estimated_context_fits": true, "cost_usd": "0.001", "reported_cost_usd": "0.001", "successful_cost_unknown": 0, "transport_cost_unknown": 0, "prompt_tokens": 10, "completion_tokens": 5, "cached_tokens": null, "reasoning_tokens": null}}
+{"oro_telemetry": {"event": "compiled_object", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v2", "purpose": "relate", "hash": "432988283268955d9d169af8ee3f4cc25fa362a12e9f78d46fced13aed705a1e"}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v2", "purpose": "relate", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd", "status": null, "outcome": "successful", "payload_bytes": 2139, "output_budget": 1800, "elapsed_seconds": 7.968675345182419e-05, "specialist_attempts": 0, "estimated_prompt_tokens": 4241, "output_reserve_tokens": 1800, "context_margin_tokens": 32768, "model_context_tokens": 1000000, "estimated_context_fits": true, "cost_usd": "0.001", "reported_cost_usd": "0.002", "successful_cost_unknown": 0, "transport_cost_unknown": 0, "prompt_tokens": 10, "completion_tokens": 5, "cached_tokens": null, "reasoning_tokens": null}}
+{"oro_telemetry": {"event": "store_profile", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v2", "mode": "focused_bounds", "confidence": 0.25, "profile_revision": 1, "sample_count": 1, "category_count": 1}}
+{"oro_telemetry": {"event": "acquisition_mode", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v2", "item_hash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b", "profile_revision": 1, "mode": "focused_bounds", "competitive_count": 1}}
+{"oro_telemetry": {"event": "blocked", "family": "multi_optimizer", "implementation": "multi_optimizer.constraint_table.v2", "reason": "no verified feasible basket"}}
+
+====================================================================================================
+P11.3 listing price 9e999999, quantity 2 (agent_main entrypoint)
+{
+ "finished": false,
+ "purchases": [],
+ "declines": [],
+ "env_steps": 2,
+ "actions": [
+  "search({\"query\": \"widget\"})",
+  "view({\"product_id\": \"a\"})"
+ ],
+ "messages": [],
+ "model_calls": 2,
+ "purposes": {
+  "compile": 1,
+  "relate": 1
+ },
+ "models": {
+  "anthropic/claude-haiku-5.5": 2
+ },
+ "stop_events": [],
+ "escaped_exception": null
+}

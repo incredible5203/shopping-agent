@@ -1,0 +1,3 @@
+before any call, plan_repair candidates: ['anthropic/claude-sonnet-5', 'anthropic/claude-haiku-5.5', 'openai/gpt-6-luna']
+after one failed light call (no body): cost_unknown_calls = 1 | plan_repair candidates: ['anthropic/claude-haiku-5.5', 'openai/gpt-6-luna']
+after one 429 error envelope: cost_unknown_calls = 1 | interpretation candidates: ['anthropic/claude-haiku-5.5', 'openai/gpt-6-luna']
