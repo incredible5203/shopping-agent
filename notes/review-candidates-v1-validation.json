@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "status": "passed_offline_packaging_validation",
+  "branch": "master",
+  "source_commit": "f7ef2c8a4fa2147b23903d3aa3bd474a69adab65",
+  "test_command": "env PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q tests/test_review_candidate_build.py tests/test_independent_build.py tests/test_submission_artifacts.py --basetemp /tmp/oro-review-candidate-tests --junitxml /tmp/oro-review-candidate-suite.xml -o junit_family=legacy",
+  "test_summary": {
+    "tests": 50,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "direct_review_filename_entrypoint_tests": 3,
+  "delivery_verifier": {
+    "command": "verify_strategy_delivery.verify()",
+    "valid": true,
+    "active_families": 3,
+    "existing_report_rewritten": false
+  },
+  "preservation": {
+    "previously_tracked_files_changed": [],
+    "completed_checkpoint_bindings_unchanged": 56,
+    "manifest": "notes/semantic-recovery-update/manifest.json"
+  },
+  "reproducibility": {
+    "repeated_build_identical": true,
+    "check_without_writes_passed": true,
+    "each_review_file_equals_current_source_and_active_artifact": true
+  },
+  "review_file_count": 3,
+  "new_functional_variants": 0,
+  "wesley_review_completed": false,
+  "scope": "Readable-source packaging, offline entrypoints, byte/hash/model checks and preservation only. Scripted inference; no live race, network, paid inference, wallet operation, registration, submission or remote push.",
+  "files": [
+    {
+      "path": "prepare_review_miners.py",
+      "bytes": 5904,
+      "sha256": "73b98248ee99bff1238a711ba8ed08d148474e7a87d64d7a08ca73419c71796a"
+    },
+    {
+      "path": "tests/test_review_candidate_build.py",
+      "bytes": 6446,
+      "sha256": "eceb2a3cecc9af856d05754b63b3e0767e5f2bb61a1edd332a81c0849d2ff520"
+    },
+    {
+      "path": "miners/review-candidates-v1.json",
+      "bytes": 10220,
+      "sha256": "3a27409045eea942edf0584bc8b1fdcd5bc0d2b1e8c581c59aba83ffe9da7115"
+    },
+    {
+      "path": "notes/review-candidates-v1.md",
+      "bytes": 4757,
+      "sha256": "a62ab349c5e1a2912ef8e01b271eb55f5705cbbcc3b968e659746ff11de78e85"
+    },
+    {
+      "path": "notes/review-candidates-v1-suite.xml",
+      "bytes": 10764,
+      "sha256": "c5a1f50272b9e92057ac796acf509613fe12ecefb0c2f9ffc1a56f4bbd243ddf"
+    },
+    {
+      "path": "miners/01_single_precision/agent_v1.py",
+      "bytes": 197752,
+      "sha256": "4cfa75d88b2cea95643ab422e504ca1837ab8e45bd1c60af9d6427f5126a7b9b"
+    },
+    {
+      "path": "miners/02_multi_optimizer/agent_v1.py",
+      "bytes": 180792,
+      "sha256": "012e17c8fa5d22ce8f978a4a2e7525d41c40156d316868a804aeb4771bd93044"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/agent_v1.py",
+      "bytes": 371771,
+      "sha256": "1c6ca9c726a69693eb8665c37b52e8194709dcdbdf49566669e42144b2fa4e3b"
+    }
+  ]
+}
