@@ -22,7 +22,7 @@ from typing import Any
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = 'multi_optimizer'
-IMPLEMENTATION_ID = 'multi_optimizer.constraint_table.v12'
+IMPLEMENTATION_ID = 'multi_optimizer.constraint_table.v13'
 ABSENT = object()
 
 
@@ -3640,7 +3640,11 @@ class OptimizerEpisode:
                 explicit={p['field'] for p in self.table.predicates.values()}|{c['field'] for c in self.table.objective.get('criteria',[])}|{h['field'] for h in self.table.clarifications.values()}
                 for item in self.table.items:
                     offers=[o for o in self.table.offers.values() if o.opened and not o.parent and self.table.assess(item,o.key,include_membership=False)['status']!='fail' and self.table.member(item,o.key)!='fail']
-                    if self.table.objective['mode']!='none':
+                    # Ordered proof can eliminate a price rival without
+                    # eliminating its value as evidence for a hidden need.
+                    # Retain viable observed differences when ample reserve
+                    # permits discovery after the explicit proof.
+                    if self.table.objective['mode']!='none' and not self.ordered_proof_priority():
                         contenders=set(self.table.competitive(item))
                         offers=[o for o in offers if o.key in contenders]
                     fields=set().union(*(set(o.values) for o in offers)) if offers else set()
@@ -3676,6 +3680,23 @@ class OptimizerEpisode:
                 text=f"Please clarify only {hint['field']} for {self.table.items[str(hint['item'])]['kind']}: is one observed value required, or do you have no preference?"
             return self.ask(text,'preference',item=str(hint['item']),clarification=hint)
         return False
+
+    def ordered_proof_priority(self):
+        """Resolve explicit ordered coordinates before unrelated discovery.
+
+        This changes work order, not the set of shopper requirements. A real
+        source hint keeps its question priority; ample finishing allowance
+        still permits observed-field discovery once the explicit proof exists.
+        """
+        objective=self.table.objective
+        if objective.get('mode')!='lexicographic' or len(objective.get('criteria',[]))<2 or self.table.pending:return False
+        hints=list(self.table.clarifications.values())
+        if any(h.get('quote') and h['status'] not in {'answered','no_preference'} and h['attempts']<2 for h in hints):return False
+        explicit={p['field'] for p in self.table.predicates.values()}|{c['field'] for c in objective['criteria']}
+        observed={field for offer in self.table.offers.values() if offer.opened for field in offer.values}
+        for field in observed-explicit:
+            if re.search(r'(?<!\w)'+re.escape(field.replace('_',' '))+r'(?!\w)',self.query,re.I) and not any(h['field']==field and h['status'] in {'answered','no_preference'} for h in hints):return False
+        return True
 
     def refine_search(self):
         if self.refinement_count>=3 or self.maximum-self.step<=5 or self.finishing():
@@ -3882,8 +3903,18 @@ class OptimizerEpisode:
                     profile=self.table.profile()
                     self.emit('store_profile',mode=profile['strategy_mode'],confidence=profile['confidence'],profile_revision=profile['revision'],sample_count=sum(len(rows) for rows in profile['categories'].values()),category_count=len(profile['categories']))
                     continue
+            # An ordered choice needs its competitive coordinates and actual
+            # payable proof before an unrelated optional property question.
+            # The normal reserve remains authoritative after that acquisition.
+            if self.ordered_proof_priority():
+                ordered=self.table.best_basket()
+                if ordered['status']!='ready' and self.choose_acquisition():
+                    self.emit('ordered_proof_progress',reason=ordered['reason'])
+                    continue
+            optional_step=self.step
             if self.clarify_hints():
                 continue
+            if self.step!=optional_step and self.ordered_proof_priority():continue
             decision=self.table.best_basket()
             if decision['status']=='ready':
                 lines=decision['lines']

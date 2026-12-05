@@ -1,7 +1,7 @@
 # Multi-attribute optimization
 
-Current implementation: **`multi_optimizer.constraint_table.v12`**, an independent candidate-table constraint and optimization engine.
-The standalone submission candidate is [agent.py](agent.py): **305,102
+Current implementation: **`multi_optimizer.constraint_table.v13`**, an independent candidate-table constraint and optimization engine.
+The standalone submission candidate is [agent.py](agent.py): **307,255
 UTF-8 bytes**, strictly below 900,000. Status: `development_candidate`.
 
 The designated development base remains **`multi_optimizer.v1`**;

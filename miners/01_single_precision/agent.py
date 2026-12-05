@@ -22,7 +22,7 @@ from typing import Any
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = "single_precision"
-IMPLEMENTATION_ID = "single_precision.verification_fsm.v12"
+IMPLEMENTATION_ID = "single_precision.verification_fsm.v13"
 MISSING = object()
 
 
@@ -1674,6 +1674,14 @@ class VerificationFSM:
         return {"status": "fail" if "fail" in checks.values() else "unknown" if "unknown" in checks.values() else "pass", "conditions": checks}
 
     def interpret_listing(self, listing):
+        # An independently failed hard proof already excludes this offer for
+        # every requested item. Retain the observation/profile, but do not pay
+        # for a relation that cannot make it eligible. Nothing is memoized as
+        # false membership: changed requirements/facts re-enter this boundary.
+        failed = {item["id"]: self.check(item, listing, membership=False) for item in self.items.values()}
+        if failed and all(result["status"] == "fail" for result in failed.values()):
+            self.emit("decisive_relation_saved", source=listing.source, item=listing.identifier, sku=listing.sku, proofs={identifier: [key for key, value in result["conditions"].items() if value == "fail"] for identifier, result in failed.items()})
+            return
         semantic_context = fingerprint((listing.key, listing.raw, listing.attributes, self.items, self.unit_edges))
         if semantic_context in self.semantic_witness_cache:
             self.emit("semantic_reused", source=self.step, item=listing.identifier, sku=listing.sku)
