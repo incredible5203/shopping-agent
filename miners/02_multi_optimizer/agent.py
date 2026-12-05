@@ -258,6 +258,28 @@ def unresolved_budget_record(query,budget,contract):
         'single_operand':len(operands)==1 and len(list(re.finditer(r'(?<![\w.])(\d+(?:\.\d+)?)\s+'+re.escape(unit)+r'(?!\w)',query)))==1}
 
 
+def sourced_upper_direction(text,value,unit,contract):
+    """Prove upper direction before accepting an ordinary upper readback.
+
+    A rejected lower/contradictory comparison is never rescued by a weaker
+    substring. Unknown direction, equality, range and approximation require
+    exact explicit correction rather than a guessed ceiling.
+    """
+    try:known=bound_strictness(text,value,unit,contract)
+    except ValueError:return False
+    if known is not None:return True
+    operands=list(re.finditer(r'(?<![\w.])(\d+(?:\.\d+)?)\s+'+re.escape(unit)+r'(?!\w)',text))
+    if len(operands)!=1 or number(operands[0][1])!=number(value):return False
+    operand=operands[0];before=text[:operand.start()];after=text[operand.end():]
+    upper=re.search(r'(?:capped\s+at|not\s+to\s+exceed|at\s+the\s+very\s+most|nothing\s+beyond|(?:a\s+)?budget\s+topping\s+out\s+at)\s*$',before,re.I)
+    if upper:
+        return not bool(re.search(r"\b(?:not|never|no|do not|don't)\s*$",before[:upper.start()],re.I))
+    within=re.search(r'\bwithin\s+(?:a\s+)?$',before,re.I)
+    if within and re.match(r'\s+limit\b',after,re.I):return not bool(re.search(r'\b(?:not|never|no)\s*$',before[:within.start()],re.I))
+    if re.match(r'\s+as\s+(?:my|the|an?)\s+upper\s+bound\b',after,re.I):return not bool(re.search(r'\b(?:not|never|no)\s*$',before,re.I))
+    return False
+
+
 def source_obligation(clause,ledger,claims,offers=()):
     """Independent material evidence survives a later generic meaning Yes.
 
@@ -561,6 +583,7 @@ def registered_meaning_answer(value,text,question,scope):
     Binding alone is not semantic proof: independent original material and new
     substantive tails remain protected by separate source obligations.
     """
+    if speech_vote(text) is False:return False
     witness=value.get('meaning_answer') if isinstance(value,dict) else None
     if not isinstance(witness,dict) or witness.get('question')!=question or witness.get('source')!=scope.get('source') or witness.get('clause')!=scope.get('clause') or witness.get('decision')!=('approve' if scope.get('answer') is True else 'refuse') or witness.get('answer')!='only_act' or witness.get('quote')!=text or witness.get('residual')!=[]:return False
     residual=(text or '').replace(canonical(scope.get('clause')),'').replace(canonical(question),'')
@@ -2725,7 +2748,7 @@ class OptimizerEpisode:
         limit=self.table.question_limit
         if self.maximum-self.step<=steps+1 or limit and self.table.questions>=limit['value']-messages:return False
         action=self.table.action('message')
-        text='For the exact monetary source '+canonical(debt['quote'])+', state your exact upper spending limit, its literal unit, and whether equality is allowed. If correcting a lower, exact, range or approximate requirement, say Replace '+canonical(debt['quote'])+' with the complete new monetary requirement. Preserve every other requirement. This clarification does not authorize a purchase.'
+        text='For the exact monetary source '+canonical(debt['quote'])+', state the complete required monetary relation, amounts and literal units: upper limit, lower limit, exact amount, range or approximate target. An approximate target is not a hard cap. If correcting the quoted requirement, say Replace '+canonical(debt['quote'])+' with the complete new monetary requirement. Preserve every other requirement. This clarification does not authorize a purchase.'
         concrete=self.table.instantiate(action,text=text)
         if concrete is None:return False
         debt['registered']={'question':text,'source':debt['source'],'budget':deepcopy(self.table.budget),'revision':self.table.request_revision}
@@ -2736,8 +2759,8 @@ class OptimizerEpisode:
         statement=actual.strip();corrected=False
         correction=re.fullmatch(r'\s*Replace\s+["\']'+re.escape(debt['quote'])+r'["\']\s+with\s+(.+)',statement,re.I|re.S)
         if correction:statement=correction[1].strip();corrected=True
-        protected=bool(re.search(r'\b(?:around|near|approximately|about|between|exactly|at least|above|over|minimum|floor|not below|not under)\b',debt['source_text'],re.I))
-        if (protected or not debt['single_operand']) and not corrected:return False
+        upper=sourced_upper_direction(debt['source_text'],debt['budget']['value'],debt['budget']['unit'],self.table.contract)
+        if (not upper or not debt['single_operand']) and not corrected:return False
         unit=debt['budget']['unit'];operands=list(re.finditer(r'(?<![\w.])(\d+(?:\.\d+)?)\s+'+re.escape(unit)+r'(?!\w)',statement))
         if len(operands)!=1:return False
         value=number(operands[0][1])
