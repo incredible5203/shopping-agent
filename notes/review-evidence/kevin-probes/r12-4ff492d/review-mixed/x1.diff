@@ -1,0 +1,478 @@
+diff --git a/implementations/mixed_adaptive/alternate.py b/implementations/mixed_adaptive/alternate.py
+index 4b42c24..0bc58b4 100644
+--- a/implementations/mixed_adaptive/alternate.py
++++ b/implementations/mixed_adaptive/alternate.py
+@@ -2,7 +2,7 @@
+ from __future__ import annotations
+ 
+ BUILD_FAMILY = 'mixed_adaptive'
+-IMPLEMENTATION_ID = 'mixed_adaptive.transaction_workflow.v12'
++IMPLEMENTATION_ID = 'mixed_adaptive.transaction_workflow.v13'
+ 
+ import copy
+ import itertools
+@@ -235,8 +235,12 @@ def accepts(value, rule, root=None, depth=0):
+             return False
+         if 'items' in rule and not all(accepts(part,rule['items'],root,depth+1) for part in value):
+             return False
+-    if isinstance(value,str) and (len(value) < rule.get('minLength',0) or len(value) > rule.get('maxLength',10000000) or 'pattern' in rule and re.search(rule['pattern'],value) is None):
+-        return False
++    if isinstance(value,str):
++        if len(value)<rule.get('minLength',0) or len(value)>rule.get('maxLength',10000000):return False
++        if 'pattern' in rule:
++            try:matched=re.search(rule['pattern'],value)
++            except (re.error,TypeError):return False
++            if matched is None:return False
+     if type(value) in {int,float}:
+         if 'minimum' in rule and value < rule['minimum'] or 'maximum' in rule and value > rule['maximum'] or 'exclusiveMinimum' in rule and value <= rule['exclusiveMinimum'] or 'exclusiveMaximum' in rule and value >= rule['exclusiveMaximum']:
+             return False
+@@ -369,6 +373,41 @@ INSTRUCTIONS += "\nThe workflow journals source obligations separately from yes/
+ 
+ INSTRUCTIONS += "\nKeep the ordinary next action. When several real actions are useful, you may also emit next_candidates:[action,...], at most four alternatives in this same response, with the same tool/args/question/lines/duty/optional schema as next. Supply only actual tool arguments grounded in delivered observations or the request. The runtime validates each alternative independently and chooses demonstrated transaction progress; ordering, a model priority claim, or optional:false does not prove a required duty. Include available initial product reads, actual unfinished prerequisites, cart/quote reconciliation, fresh exact consent and postapproval refresh as appropriate. These are alternatives, never an action batch. Missing or unusable alternatives retain ordinary next. No extra inference call or thinking is requested."
+ 
++def reply_envelope(data):
++    """A delivery result is shopper authority only when actual reply text exists."""
++    if not isinstance(data,dict):return data
++    if data.get('error') not in (None,False,'',[]) or data.get('sent') is False:return None
++    fields=[key for key in ('reply','answer','response','text','content','message','shopper','value') if key in data]
++    if len(fields)!=1:return None if set(data)<= {'sent','questions_remaining','from'} else data
++    others=set(data)-{fields[0]}
++    metadata=others<= {'sent','questions_remaining','from'} and ('sent' not in data or type(data['sent']) is bool) and ('questions_remaining' not in data or type(data['questions_remaining']) is int and data['questions_remaining']>=0) and ('from' not in data or data['from']=='shopper')
++    return data[fields[0]] if metadata else data
++
++
++def same_goal_value(left,right):
++    """Lossless numeric echo, never a new goal or boolean/number coercion."""
++    if type(left) is bool or type(right) is bool:return type(left) is type(right) and left==right
++    if type(left) in {int,float} and type(right) in {int,float}:return decimal_value(left)==decimal_value(right) and decimal_value(left) is not None
++    if type(left) is not type(right):return False
++    if isinstance(left,dict):return left.keys()==right.keys() and all(same_goal_value(left[key],right[key]) for key in left)
++    if isinstance(left,list):return len(left)==len(right) and all(same_goal_value(a,b) for a,b in zip(left,right))
++    return left==right
++
++
++def inference_json_envelope(body):
++    """Normalize one complete JSON fence outside the unchanged model policy."""
++    if not isinstance(body,dict):return body
++    body=copy.deepcopy(body)
++    for choice in body.get('choices',[]):
++        message=choice.get('message',{}) if isinstance(choice,dict) else {}
++        text=message.get('content')
++        if isinstance(text,str):
++            match=re.fullmatch(r'\s*```(?:json)?\s*\n(.*?)\n```\s*',text,re.S)
++            if match:message['content']=match[1].strip()
++    return body
++
++INSTRUCTIONS += '\nCurrent envelope: omitted goals are retained; re-emitting numerically identical finite goals is an echo, but actual changed goals need sourced updates. interfaces is a complete replacement array. read.category may bind the actual product category for exact requested-kind membership with all qualifiers preserved; profile labels/title substrings are not identity proof. Cart read paths may bind cart_price, cart_stock and cart_currency only to actually returned CURRENT fields, never price_at_add. Every cart mutation requires current exact SKU/quantity stock and payable proof before purchase even without an approval duty; include the real supported read if unresolved. A current exact-cart payable quote can support conditional permission while pending stock is proved by the mandatory postapproval exact read; known failed stock or affordability still blocks permission. Delivery acknowledgement/error metadata is not shopper consent or a condition. For argument uncertainty, preserve exact units until an informative source decision or registered exact withdrawal, independently of any meaning-only vote. A precise same-operand/unit financial relation answers its registered question; existing lower/equality conditions and conservative plan caps remain. Use answer pieces for the actual observed property, including value selection tied to that item; own every extra clause separately.'
++
+ class TransactionWorkflow:
+     """A transaction reducer over source documents, rather than a planner engine."""
+     def __init__(self, policy):
+@@ -416,6 +455,7 @@ class TransactionWorkflow:
+         self.financial_unknown, self.financial_dispatches, self.financial_answers = {}, {}, {}
+         self.financial_asked = set()
+         self.profile_resample = 0
++        self.cart_offer_floors = {}
+         if policy.get('opening') is not None:self.documents['opening']={'role':'store','value':copy.deepcopy(policy['opening']),'step':0}
+ 
+ 
+@@ -442,6 +482,7 @@ class TransactionWorkflow:
+         staged._installing_batch = False
+         staged.commit_responses(proposal.get('responses', []))
+         staged.reconcile_sources()
++        staged.reconcile_interpretation_debts()
+         self.__dict__.update(staged.__dict__)
+ 
+     def protocol_shape(self, proposal):
+@@ -466,7 +507,7 @@ class TransactionWorkflow:
+             goals = copy.deepcopy(proposal.get('goals'))
+             self.validate_goals(goals)
+             self.goals = goals
+-        elif 'goals' in proposal and encoded(proposal['goals']) != encoded(self.goals):
++        elif 'goals' in proposal and not same_goal_value(proposal['goals'],self.goals):
+             raise ContractError('refresh cannot rewrite established goals; use a sourced transaction')
+         if 'interfaces' in proposal:
+             for interface in proposal['interfaces']:
+@@ -652,11 +693,11 @@ class TransactionWorkflow:
+ 
+     def listing_stamp(self, key):
+         row = self.listings.get(tuple(key),{})
+-        return encoded({name:row.get(name) for name in ('attributes','title','price','stock','currency','seller','opened')})
++        return encoded({name:row.get(name) for name in ('attributes','title','price','stock','currency','seller','opened','category')})
+ 
+     def membership_stamp(self, key):
+         record=self.listings.get(tuple(key),{})
+-        return encoded({'identity':tuple(key),'title':record.get('title'),'attributes':record.get('attributes')})
++        return encoded({'identity':tuple(key),'title':record.get('title'),'attributes':record.get('attributes'),'category':record.get('category')})
+ 
+     def membership_current(self, item, key):
+         answer=self.membership.get((str(item),tuple(key)))
+@@ -782,7 +823,10 @@ class TransactionWorkflow:
+             answers.append(self.expression(expression,key))
+         if membership and not self.goals['items'][item].get('generic'):
+             confirmation = self.membership.get((item,tuple(key)))
+-            answers.append(confirmation[1] if confirmation and confirmation[0] in {self.membership_stamp(key),self.listing_stamp(key)} else None)
++            category=product.get('category');intent=self.goals['items'][item]
++            qualifiers=intent.get('qualifiers',{})
++            category_match=isinstance(category,str) and category.casefold().strip()==intent['kind'].casefold().strip() and isinstance(qualifiers,dict) and all(product.get('attributes',{}).get(field)==value for field,value in qualifiers.items())
++            answers.append(confirmation[1] if confirmation and confirmation[0] in {self.membership_stamp(key),self.listing_stamp(key)} else True if category_match else None)
+         return False if False in answers else None if None in answers else True
+ 
+     def money_unit(self, lines):
+@@ -1063,6 +1107,9 @@ class TransactionWorkflow:
+         if kind=='condition_withdrawal':
+             source=str(question.get('source'));record=self.documents.get(source,{});pending=self.pending.get(source)
+             if not pending or not pending.get('material') or not self.own(source) or not isinstance(record.get('value'),str):raise ContractError('condition withdrawal needs one exact pending shopper source')
++            if question.get('argument_units'):
++                if question['argument_units']!=self.selection_arguments.get(source,{}).get('units') or question.get('argument_stamp')!=self.semantic_stamp(source):raise ContractError('argument withdrawal lost exact source scope')
++                return 'Do you withdraw exactly these unresolved arguments '+encoded([unit['text'].strip() for unit in question['argument_units']])+' from your reply '+encoded(record['value'])+'? Yes withdraws only those arguments; No keeps them, or state the intended property/value. All other requirements stay. This is not purchase approval.'
+             content='; '.join(pending.get('clauses',[])) or record['value']
+             return 'Do you withdraw this unresolved condition: '+content+'? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.'
+         if kind=='revision':
+@@ -1154,6 +1201,29 @@ class TransactionWorkflow:
+             if any(row.get('required',True) and row['id'] not in self.duties_done for row in self.goals.get('duties',[])):raise ContractError('postorder duty remains incomplete')
+             if not self.accepted_order or self.unknown_order or not re.fullmatch(r'\s*(?:end|finish|close) (?:the )?(?:session|episode)[.!]?\s*',self.tools[name].get('description',''),re.I):
+                 raise ContractError('session-only finish lacks a completed business effect')
++        remaining=self.limit-self.step
++        if effect in {'discover','inspect','offer'} and remaining<=self.reserve()['steps'] and not action.get('optional'):
++            actual_duty=self.duty_binding(action,interface)
++            identifier=locate(args,interface.get('slots',{}).get('id'))
++            sku=locate(args,interface.get('slots',{}).get('sku'),'')
++            key=(str(identifier),str(sku or '')) if identifier is not None else None
++            current=self.actual_cart or []
++            if self.actual_cart is None and not self.goals.get('requires_cart') and self.approved is not None:
++                document=self.documents.get('s'+str(self.approved['step']),{})
++                dispatched=document.get('action',{})
++                approved_lines=dispatched.get('lines',[])
++                if dispatched.get('question',{}).get('kind') in {'approval','membership_approval'} and approved_lines and self.basket_stamp(approved_lines)==self.approved['stamp']:
++                    current=approved_lines
++            scope=[line for line in current if key is not None and (line['id'],line.get('sku',''))==key]
++            # Existing inspect bindings may encode only result paths. Their
++            # actually delivered same-call read remains exact evidence of ID.
++            if key is None:
++                for line in current:
++                    row=self.listings.get((line['id'],line.get('sku','')),{})
++                    if self.documents.get(row.get('source'),{}).get('action',{}).get('args')==args:scope.append(line)
++            required_offer=scope and (not self.cart_offer_current(scope) or self.approved is not None and any(self.listings[(line['id'],line.get('sku',''))]['step']<=self.approved['step'] for line in scope))
++            required_offer=required_offer or scope and self.goals.get('requires_quote') and self.payable(current) is None
++            if not (actual_duty and actual_duty.get('required',True) or required_offer):raise ContractError('unbound exploration consumes actual finishing reserve')
+         if effect in {'discover','inspect','offer'} and action.get('optional') and self.limit-self.step <= self.reserve()['steps']:
+             raise ContractError('optional evidence consumes finish/process reserve')
+         if effect == 'ask':
+@@ -1189,6 +1259,7 @@ class TransactionWorkflow:
+                     raise ContractError('implicit single-unit insertion cannot accumulate')
+         if effect == 'purchase':
+             lines = self.action_lines(action,interface)
++            if not self.cart_offer_current(lines):raise ContractError('selected exact SKU needs current stock and price after cart mutation')
+             if not self.payable_bounds(lines):raise ContractError('exact payable violates a retained strict or conditional money bound')
+             if self.pending or not lines or self.feasible(lines,require_cart=self.goals.get('requires_cart',False)) is not True or self.optimal(lines) is not True:
+                 raise ContractError('purchase proof is incomplete or infeasible')
+@@ -1615,6 +1686,7 @@ class TransactionWorkflow:
+                     if before[:1] and before[0] in {'definitely','preferably','ideally'}:before=before[1:]
+                     if before[-1:] in (['a'],['an']):before=before[:-1]
+                     if before[:1] in (["i'd"],["i'll"]):before=['i','will' if before[0]=="i'll" else 'would']+before[1:]
++                    if before==['go','for'] and after in (['on','that','one'],['on','this','one'],['for','that','one'],['for','this','one']):supported=True;answered=True;break
+                     allowed_prefix=before in ([],['make','it'],['make','this'],['make','that'],['it','must','be'],['choose'],['pick'],['go','with'])
+                     if before[:1]==['i']:
+                         stance=before[1:]
+@@ -1708,6 +1780,10 @@ class TransactionWorkflow:
+                 if transaction_act(' '.join(words[3:-1])) is True:return 'plan_evaluation' if decision else None
+             if len(words)==3 and words[0] in {'glad','happy','pleased'} and words[1]=='to' and words[2] in {'proceed','buy','order','purchase'}:return 'willingness' if decision else None
+             if words in (['sure','thing'],['right']):return 'transaction' if decision else None
++            if words[-1:] == ['then']:return reduce(words[:-1],' '.join(words[:-1]),level+1)
++            agreement=words[1:] if words[:1] in (['i'],['we']) else words
++            if agreement[:1] and agreement[0] in {'agree','agreed'} and (len(agreement)==1 or len(agreement)==4 and agreement[1]=='with' and agreement[2] in {'this','that','the'} and agreement[3] in {'proposal','selection','choice','transaction','order','purchase'}):return 'agreement' if decision else None
++            if len(words)>1 and words[-1] in {'choice','selection'} and transaction_act(' '.join(words[:-1])) is True:return 'selection_result' if decision else None
+             if any(character.isdigit() for character in original):
+                 currency=self.goals.get('currency','')
+                 operand=re.sub(r"^(?:if |only if )?(?:it(?:'s| is) |the total is |it stays )?",'',original.strip(' ,.!;:'),flags=re.I)
+@@ -2110,7 +2186,8 @@ class TransactionWorkflow:
+             connected={'i','me','my','we','us','you','your','it','this','that','they','those','these','is','are','be','was','were','will','would','can','may','do','go','buy','order','purchase','proceed','approve','authorize','consent','permission','refuse','reject','decline','looks','sounds','look','sound'}
+             detached=bool(words and not words&connected and re.fullmatch(r"[\w\s'’/&()+:-]+",remainder))
+             subsequent=any(re.search(r'\b(?:buy|order|purchase|get|go|let|looks?|sounds?)\b.*\b(?:it|this|that|one)\b',part[0],re.I) for part in fragments[position+1:])
+-            if detached and subsequent and not previous_act and not words&observed:continue
++            if detached and subsequent and not previous_act and not words&observed:
++                units.append({'range':list(fragment.span()),'text':fragment[0],'role':'introductory_argument','direction':None});continue
+             if detached:
+                 units.append({'range':list(fragment.span()),'text':fragment[0],'role':'unmapped_selection','direction':None})
+         if units:self.selection_arguments[source]={'text':text,'units':units}
+@@ -2150,8 +2227,147 @@ class TransactionWorkflow:
+         self.role_transitions.setdefault(source,{'source':source,'text':text,'ranges':[copy.deepcopy(piece['range']) for piece in pieces],
+             'direction':interpretation,'question':copy.deepcopy(question),'stamp':self.semantic_stamp(source,interpretation=='optional')})
+ 
++    def cart_offer_current(self, lines):
++        return all(self.listings.get((line['id'],line.get('sku','')),{}).get('step',-1)>=self.cart_offer_floors.get((line['id'],line.get('sku','')),0) for line in lines)
++
++    def recover_current_offer(self, proposed):
++        """Mandatory exact offer debt, including worlds without an approval duty."""
++        if self.accepted_order or self.unknown_order:return proposed
++        lines=self.actual_cart or []
++        consent=any(duty.get('approval') and duty.get('required',True) for duty in self.goals.get('duties',[]))
++        if self.approved is None and consent:
++            try:effect=self.interface(proposed.get('tool'),proposed.get('args',{}))['effect']
++            except (ContractError,AttributeError):effect=None
++            # A declared current cart quote can own payable before conditional
++            # permission. Stock still remains a mandatory purchase debt and
++            # the existing postapproval exact read pays both freshness floors.
++            quote=self.offer_quotes.get(self.line_scope(lines))
++            current=quote and quote['revision']==self.revision and quote['cart_epoch']==self.cart_epoch and quote['facts']==encoded([(key,self.listing_stamp(key)) for key in sorted({(line['id'],line.get('sku','')) for line in lines})]) and (quote['valid'] is None or self.step+1<=quote['valid'])
++            if effect=='cart_read' or current and self.payable(lines) is not None:return proposed
++        for line in lines:
++            key=(line['id'],line.get('sku',''));row=self.listings.get(key,{})
++            if row.get('step',-1)>=self.cart_offer_floors.get(key,0):continue
++            stock=row.get('stock');needed=sum(part['quantity'] for part in lines if (part['id'],part.get('sku',''))==key)
++            if stock is False or type(stock) is int and stock<needed:continue
++            source=self.documents.get(row.get('source'),{});prior=source.get('action')
++            if isinstance(prior,dict):
++                try:
++                    interface=self.interface(prior['tool'],prior['args'])
++                    if interface['effect'] in {'inspect','offer'}:
++                        action=copy.deepcopy(prior);action.pop('question',None);action['optional']=False
++                        self.safety(action);return action
++                except (ContractError,ValueError,TypeError,KeyError,IndexError):pass
++            for interface in self.interfaces:
++                slots=interface.get('slots',{})
++                if interface['effect'] not in {'inspect','offer'} or not slots.get('id'):continue
++                action={'tool':interface['tool'],'args':copy.deepcopy(interface.get('when',{})),'optional':False}
++                try:
++                    self.assign(action['args'],slots['id'],key[0])
++                    if slots.get('sku'):self.assign(action['args'],slots['sku'],key[1])
++                    self.safety(action);return action
++                except (ContractError,ValueError,TypeError,KeyError,IndexError):continue
++        return proposed
++
++    def observation_key(self, action, interface):
++        slots=interface.get('slots',{});read=interface.get('read',{})
++        identifier=locate(action.get('args',{}),slots.get('id',read.get('id')))
++        sku=locate(action.get('args',{}),slots.get('sku',read.get('sku')),'')
++        return (str(identifier),'*' if not sku and read.get('variants') is not None else str(sku or '')) if identifier is not None else ()
++
++    def retain_interpretation_debt(self, action, interface, source):
++        self.pending['interpretation:'+str(self.step)]={'kind':'interpretation','material':True,'key':self.observation_key(action,interface),'step':self.step,'source':source,'effect':interface['effect']}
++        context=encoded((action['tool'],action['args'],self.revision,self.cart_epoch,self.approved,[(key,self.listing_stamp(key)) for key in sorted(self.listings)]))
++        if interface['effect'] in {'discover','inspect','offer','cart_read'}:self.read_counts[context]=self.read_counts.get(context,0)+1
++
++    def reconcile_interpretation_debts(self):
++        for source,debt in list(self.pending.items()):
++            if debt.get('kind')!='interpretation':continue
++            key=tuple(debt.get('key',[]))
++            rows=[row for candidate,row in self.listings.items() if len(key)==2 and candidate[0]==key[0] and (key[1]=='*' or candidate[1]==key[1])]
++            if rows and any(row.get('opened') and row.get('step',-1)>debt.get('step',self.step) for row in rows):self.pending.pop(source,None)
++
++    def cart_result_offers(self, action, interface, data, source):
++        """Use actually observed current row fields or retain an offer read debt.
++
++        Field paths come from real observation bindings. Historical price_at_add
++        never refreshes current payable. Unknown target/event scope invalidates
++        conservatively and cannot assert a price or stock fact.
++        """
++        if not isinstance(data,dict):return
++        effect=interface['effect'];read=interface.get('read',{})
++        if effect in {'cart_insert','cart_remove'}:
++            for line in self.actual_cart or []:self.cart_offer_floors[(line['id'],line.get('sku',''))]=self.step
++        if effect in {'cart_insert','cart_remove','cart_read'}:
++            rows=locate(data,read.get('cart_lines'))
++            for actual in rows if isinstance(rows,list) else []:
++                if not isinstance(actual,dict):continue
++                identifier=locate(actual,read.get('id'));sku=locate(actual,read.get('sku'),'')
++                if identifier is None:continue
++                key=(str(identifier),str(sku or ''));listing=self.listings.get(key)
++                if listing is None:continue
++                prior=self.documents.get(listing.get('source'),{}).get('action',{})
++                try:binding=self.interface(prior.get('tool'),prior.get('args',{})).get('read',{})
++                except ContractError:binding={}
++                bound_stock=read.get('cart_stock') or binding.get('variant_stock',binding.get('stock'))
++                bound_currency=read.get('cart_currency') or binding.get('variant_currency',binding.get('currency'))
++                stock=stock_amount(locate(actual,bound_stock))
++                currency=locate(actual,bound_currency)
++                price_path=read.get('cart_price')
++                if price_path is None:
++                    old_path=binding.get('variant_price',binding.get('price'))
++                    if isinstance(old_path,list) and len(old_path)==1 and isinstance(old_path[0],str):price_path=['current_'+old_path[0]]
++                price=scoped_number(locate(actual,price_path),str(currency or ''))
++                if stock is not None:listing['stock']=stock
++                if price is not None and price>=0 and isinstance(currency,str) and currency:
++                    listing['price']=price;listing['currency']=currency
++                if stock is not None and price is not None and price>=0 and currency:
++                    listing['step']=self.step
++        event=data.get('market_event',data.get('event'))
++        if isinstance(event,dict) and any(field in event for field in ('new_price','in_stock_after')):
++            target=event.get('target',{})
++            identifier=target.get('product_id',target.get('id')) if isinstance(target,dict) else None
++            sku=target.get('sku') if isinstance(target,dict) else None
++            if 'target' not in event:
++                identifier=event.get('product_id',event.get('id',locate(action['args'],interface.get('slots',{}).get('id'))))
++                sku=event.get('sku',locate(action['args'],interface.get('slots',{}).get('sku')))
++            for key,listing in self.listings.items():
++                if identifier is not None and key[0]!=str(identifier) or sku is not None and key[1]!=str(sku):continue
++                self.cart_offer_floors[key]=self.step
++                exact=identifier is not None and (sku is not None or len([candidate for candidate in self.listings if candidate[0]==str(identifier)])==1)
++                if not exact:continue
++                stock=stock_amount(event.get('in_stock_after'));price=scoped_number(event.get('new_price'),str(event.get('currency','')))
++                if stock is not None:listing['stock']=stock
++                if price is not None and price>=0 and event.get('currency'):
++                    listing['price']=price;listing['currency']=event['currency']
++                # A partial event changes known facts but does not refresh the
++                # unreported coordinates. Re-read before any next commitment.
++                if stock is not None and price is not None and event.get('currency'):listing['step']=self.step
++            self.approved=None;self.offer_quotes.clear()
++
+     def response_recovery(self, proposed):
++        refreshed=self.recover_current_offer(proposed)
++        if encoded(refreshed)!=encoded(proposed):return refreshed
++        for source,obligation in self.selection_arguments.items():
++            membership=self.documents.get(source,{}).get('action',{}).get('question',{}).get('kind') in {'membership','membership_batch'}
++            if not (membership or any(unit['role']=='introductory_argument' for unit in obligation['units'])) or source in self.semantic_reasks:continue
++            interface=next((row for row in self.interfaces if row['effect']=='ask'),None)
++            if interface is None:continue
++            action={'tool':interface['tool'],'args':copy.deepcopy(interface.get('when',{})),'question':{'kind':'condition_withdrawal','source':source,'argument_units':copy.deepcopy(obligation['units']),'argument_stamp':self.semantic_stamp(source)}}
++            try:self.assign(action['args'],interface.get('slots',{}).get('message'),self.scoped_message(action,interface))
++            except (KeyError,TypeError,ContractError):continue
++            self.semantic_reasks.add(source)
++            self.role_dispatches[encoded((action['tool'],action['args']))]={'action':copy.deepcopy(action),'step':self.step}
++            return action
+         if self.approved is not None:return proposed
++        for source,document in list(self.documents.items()):
++            action=document.get('action',{});question=action.get('question',{})
++            if source not in self.resolved_sources or question.get('kind')!='membership':continue
++            item=str(question.get('item'));key=tuple(question.get('key',[]))
++            if len(key)!=2 or self.membership_current(item,key):continue
++            signature=encoded(('membership-reask',source,self.membership_stamp(key),self.revision))
++            if signature in self.response_reasks:continue
++            self.response_reasks.add(signature)
++            return copy.deepcopy(action)
+         for source,text in self.response_unknown.items():
+             if source not in self.pending or source in self.semantic_reasks:continue
+             interface=next((row for row in self.interfaces if row.get('effect')=='ask'),None)
+@@ -2364,11 +2580,18 @@ class TransactionWorkflow:
+                 if not isinstance(relation,str) or suffix[len(' with ')+stop:].strip():return False
+             except (ValueError,TypeError):return False
+             data=relation;replacement=True
+-        if not replacement and not debt.get('approximate_target') and not debt.get('original_rules'):return False
+         rules=[]
+-        for part in re.split(r'[;.!?](?!\d)|\s+and\s+',data):
++        for part in re.split(r'[—–]|[;.!?](?!\d)|\s+and\s+',data):
+             part=part.strip()
+             if not part:continue
++            witness=re.fullmatch(r'(?:exactly )?(\d+(?:\.\d+)?)(?: itself)? is (fine|too much)',part,re.I)
++            if witness and rules and decimal_value(witness[1])==decimal_value(debt['amount']):
++                answer_point=decimal_value(witness[1]);valid=True
++                for constraint in rules:
++                    boundary=decimal_value(constraint['amount'])
++                    valid=valid and ((answer_point>boundary if constraint['exclusive'] else answer_point>=boundary) if constraint['minimum'] else (answer_point<boundary if constraint['exclusive'] else answer_point<=boundary))
++                if valid!=(witness[2].casefold()=='fine'):return False
++                continue
+             same=re.fullmatch(r'exactly\s+(\d+(?:\.\d+)?)\s+'+re.escape(debt['currency']),part,re.I)
+             if same:
+                 if not part.endswith(debt['currency']):return False
+@@ -2378,6 +2601,10 @@ class TransactionWorkflow:
+             if len(parsed)!=1 or parsed[0].get('unresolved'):return False
+             rules.extend(parsed)
+         if not rules or len(rules)>2:return False
++        interval=(len(rules)==2 and {rule['minimum'] for rule in rules}=={False,True}
++            and any(decimal_value(rule['amount'])==decimal_value(debt['amount']) for rule in rules)
++            and decimal_value(next(rule['amount'] for rule in rules if rule['minimum']))<=decimal_value(next(rule['amount'] for rule in rules if not rule['minimum'])))
++        if not replacement and (any(rule['currency']!=debt['currency'] for rule in rules) or not interval and any(decimal_value(rule['amount'])!=decimal_value(debt['amount']) for rule in rules)):return False
+         if not replacement:rules=copy.deepcopy(debt.get('original_rules',[]))+rules
+         self.approved=None;self.offer_quotes.clear()
+         for duty in self.goals.get('duties',[]):
+@@ -2434,6 +2661,15 @@ class TransactionWorkflow:
+         literal=isinstance(error,str) and re.match(r'\s*(?:no order (?:was |has been )?(?:placed|created|accepted)|no purchase (?:was |has been )?(?:made|completed)|nothing was ordered)\b',error,re.I) and not re.search(r'\b(?:unknown|uncertain|may|might|could|does not mean|false|not true)\b',error,re.I)
+         refused=refused or bool(literal) or isinstance(data,dict) and data.get('recoverable') is True and isinstance(error,dict) and error.get('code') in {'stockout','out_of_stock','unavailable','price_changed','rejected'}
+         effect='accepted' if accepted else 'refused' if refused else 'unknown'
++        if interface['effect']=='ask':
++            payload=reply_envelope(data)
++            if payload is None:
++                self.step+=1;self.questions+=1
++                source='s'+str(self.step)
++                self.documents[source]={'role':'store','value':copy.deepcopy(data),'step':self.step,'action':copy.deepcopy(action),'effect':'message_delivery'}
++                self.diagnostics.append('Message returned delivery/error metadata without an actual shopper reply.')
++                return source
++            data=payload
+         interpretable=bounded_tree(data)
+         retained=copy.deepcopy(data) if interpretable else {'diagnostic':'Delivered observation exceeded the structural interpretation bound.'}
+         self.deliveries.append({'step':self.step+1,'action':copy.deepcopy(action),'effect':effect,'finished':finished,'observation':retained})
+@@ -2445,7 +2681,8 @@ class TransactionWorkflow:
+             if interface['effect']=='ask':self.questions+=1
+             self.documents[source]={'role':'shopper' if interface['effect']=='ask' else 'store','value':retained,'step':self.step,'effect':interface['effect']}
+             self.diagnostics.append(retained['diagnostic'])
+-            if not finished:self.pending['interpretation:'+str(self.step)]={'kind':'interpretation','material':True}
++            if not finished:
++                self.retain_interpretation_debt(action,interface,source)
+             return source
+         before=self.step
+         try:return self._observe(action,interface,data,finished)
+@@ -2453,7 +2690,7 @@ class TransactionWorkflow:
+             if self.step==before:self.step+=1
+             self.documents.setdefault('s'+str(self.step),{'role':'store','value':copy.deepcopy(data),'step':self.step})
+             self.diagnostics.append('Delivered observation could not be fully interpreted: '+str(error)[:200])
+-            if interface['effect'] not in {'purchase','decline'}:self.pending['interpretation:'+str(self.step)]={'kind':'interpretation','material':True}
++            if interface['effect'] not in {'purchase','decline'}:self.retain_interpretation_debt(action,interface,'s'+str(self.step))
+             return 's'+str(self.step)
+ 
+     def _observe(self, action, interface, data, finished):
+@@ -2493,13 +2730,13 @@ class TransactionWorkflow:
+                 parent_attrs=locate(parent,read.get('attributes'),{}) if parent is not None else {}
+                 attrs={**(parent_attrs if isinstance(parent_attrs,dict) else {}),**(attrs if isinstance(attrs,dict) else {})}
+                 def observed_field(field,default=None):
+-                    if parent is not None and field in {'title','seller','currency'}:
++                    if parent is not None and field in {'title','seller','currency','category'}:
+                         value=locate(raw,read.get('variant_'+field)) if read.get('variant_'+field) is not None else None
+                         return locate(parent,read.get(field),default) if value is None else value
+                     return locate(raw,read.get('variant_'+field,read.get(field)) if parent is not None else read.get(field),default)
+                 currency=observed_field('currency','') or read.get('price_unit',{}).get('value','')
+                 price=scoped_number(observed_field('price'),str(currency),read.get('number_format'))
+-                row={'attributes':copy.deepcopy(attrs) if isinstance(attrs,dict) else {},'title':str(observed_field('title','') or ''),'price':price,'currency':str(currency),'stock':stock_amount(observed_field('stock')),'seller':observed_field('seller'),'opened':effect!='discover','step':self.step,'source':source,'raw':copy.deepcopy(raw)}
++                row={'attributes':copy.deepcopy(attrs) if isinstance(attrs,dict) else {},'title':str(observed_field('title','') or ''),'price':price,'currency':str(currency),'stock':stock_amount(observed_field('stock')),'seller':observed_field('seller'),'opened':effect!='discover','step':self.step,'source':source,'raw':copy.deepcopy(raw),'category':observed_field('category')}
+                 units=locate(raw,read.get('attribute_units'),{})
+                 row['units']=copy.deepcopy(units) if isinstance(units,dict) else {}
+                 if effect=='offer':row={**before,**{name:row[name] for name in ('price','currency','stock','step','source')}}
+@@ -2542,6 +2779,8 @@ class TransactionWorkflow:
+                 self.actual_cart=actual;self.cart_stale=False
+                 if changed:self.cart_epoch+=1;self.approved=None;self.offer_quotes.clear()
+             else:self.cart_stale=True
++        self.cart_result_offers(action,interface,data,source)
++        self.reconcile_interpretation_debts()
+         new_facts=encoded([(key,self.listing_stamp(key)) for key in sorted(self.listings)])
+         if old_facts!=new_facts:
+             self.approved=None;self.offer_quotes.clear()
+@@ -2596,7 +2835,9 @@ class TransactionWorkflow:
+                         lines=self.documents[original].get('action',{}).get('lines',[])
+                         self.refused_baskets.add(self.basket_stamp(lines));self.approved=None
+                 if registered and answer is not None:self.resolved_sources.add(source)
+-            if question.get('kind')=='condition_withdrawal' and answer is True:
++            registration=self.role_dispatches.get(encoded((action['tool'],action['args'])))
++            exact_argument=not question.get('argument_units') or registration and registration['action']==action and self.step>registration['step'] and question.get('argument_stamp')==self.semantic_stamp(str(question['source'])) and question['argument_units']==self.selection_arguments.get(str(question['source']),{}).get('units')
++            if question.get('kind')=='condition_withdrawal' and answer is True and exact_argument:
+                 self.selection_arguments.pop(str(question['source']),None)
+                 self.pending.pop(str(question['source']),None)
+                 self.transaction_debts.pop(str(question['source']),None)
+@@ -2637,10 +2878,16 @@ class TransactionWorkflow:
+                 self.pending[source+':shopper']={'kind':'delivered_revision','value':shopper}
+         event=data.get('market_event',data.get('event')) if isinstance(data,dict) else None
+         if isinstance(event,dict) and event.get('kind',event.get('type')) in {'stockout','out_of_stock'}:
+-            identifier=event.get('id',locate(action['args'],interface.get('slots',{}).get('id')))
+-            sku=event.get('sku',locate(action['args'],interface.get('slots',{}).get('sku'),''))
++            target=event.get('target',{})
++            identifier=target.get('product_id',target.get('id')) if isinstance(target,dict) else None
++            sku=target.get('sku') if isinstance(target,dict) else None
++            if 'target' not in event:
++                identifier=event.get('product_id',event.get('id',locate(action['args'],interface.get('slots',{}).get('id'))))
++                sku=event.get('sku',locate(action['args'],interface.get('slots',{}).get('sku')))
+             for key,row in self.listings.items():
+-                if key[0]==str(identifier) and (not sku or key[1]==str(sku)):
++                if identifier is not None and key[0]!=str(identifier) or sku is not None and key[1]!=str(sku):continue
++                self.cart_offer_floors[key]=self.step
++                if identifier is not None and (sku is not None or len([candidate for candidate in self.listings if candidate[0]==str(identifier)])==1):
+                     row['stock']=stock_amount(event.get('in_stock_after',False))
+             self.approved=None;self.offer_quotes.clear()
+         if action.get('duty') and effect in {'discover','inspect','offer','cart_read'} and data is not None and not (isinstance(data,dict) and data.get('error')):
+@@ -2705,7 +2952,7 @@ def run_episode(problem_data, family=BUILD_FAMILY, *, telemetry=None):
+                 if len(encoded(request).encode())>450000:raise ContractError('bounded inference context exceeded')
+                 body,error=fetch('/inference/chat/completions',request)
+                 if isinstance(error,dict) and error.get('status')==401:return history
+-                proposal=models.receive(model,body,definite_rejection=bool(error and isinstance(error,dict) and error.get('status') in {400,401,403,404,429}))
++                proposal=models.receive(model,inference_json_envelope(body),definite_rejection=bool(error and isinstance(error,dict) and error.get('status') in {400,401,403,404,429}))
+                 workflow.install(proposal)
+                 action,decision=workflow.choose_action(proposal)
+                 # Preview validation owns no effects. Recheck the selected

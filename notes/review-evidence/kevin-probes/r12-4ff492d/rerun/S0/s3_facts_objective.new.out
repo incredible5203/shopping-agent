@@ -1,0 +1,19 @@
+[F1 hard condition on parent fact 'model'] outcome=UNFINISHED (no order/decline) env_steps=4 inference_calls=9
+    calls: ['search', 'view', 'view', 'view']
+    blocked: []
+[F2 same condition bound to @title] outcome=BUY h1-r env_steps=10 inference_calls=13
+    calls: ['search', 'view', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+    messages: ['For BL22B headphones red (h1/h1-r), would you say BL22B headphones red counts as BL22B?']
+    blocked: []
+[G1 cheapest, objective.global=True] outcome=UNFINISHED (no order/decline) env_steps=13 inference_calls=16
+    calls: ['search', 'view', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'message', 'remove_from_cart', 'add_to_cart', 'inspect_cart']
+    messages: ['For BL22B headphones red (h1/h1-r), would you say BL22B headphones red counts as BL22B?', 'For BL22B headphones beige (h2/h2-b), would you say BL22B headphones beige counts as BL22B?', 'For QX9 headphones red (h3/h3-r), would you say QX9 headphones red counts as BL22B?']
+    blocked: []
+[G2 cheapest, objective.global omitted] outcome=UNFINISHED (no order/decline) env_steps=13 inference_calls=16
+    calls: ['search', 'view', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'message', 'remove_from_cart', 'add_to_cart', 'inspect_cart']
+    messages: ['For BL22B headphones red (h1/h1-r), would you say BL22B headphones red counts as BL22B?', 'For BL22B headphones beige (h2/h2-b), would you say BL22B headphones beige counts as BL22B?', 'For QX9 headphones red (h3/h3-r), would you say QX9 headphones red counts as BL22B?']
+    blocked: []
+[G3 cheapest, objective.global=False] outcome=BUY h3-r env_steps=15 inference_calls=16
+    calls: ['search', 'view', 'view', 'view', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message', 'message', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+    messages: ['For BL22B headphones red (h1/h1-r), would you say BL22B headphones red counts as BL22B?', 'For BL22B headphones beige (h2/h2-b), would you say BL22B headphones beige counts as BL22B?', 'For QX9 headphones red (h3/h3-r), would you say QX9 headphones red counts as BL22B?']
+    blocked: []

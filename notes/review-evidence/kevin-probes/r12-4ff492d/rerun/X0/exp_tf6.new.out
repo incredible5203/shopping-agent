@@ -1,0 +1,6 @@
+mode=normal          real_search=0 sent_only=0 -> BUY h1-r; env_steps=9 planner_calls=7 actor_calls=2 max_planner_request_bytes=58076 episode=[('finished', 9)]
+mode=normal          real_search=1 sent_only=0 -> BUY h1-r; env_steps=9 planner_calls=7 actor_calls=2 max_planner_request_bytes=58023 episode=[('finished', 9)]
+mode=normal          real_search=0 sent_only=1 -> UNFINISHED; env_steps=10 planner_calls=9 actor_calls=14 max_planner_request_bytes=54922 episode=[('unresolved', 10)]
+mode=stockout        real_search=0 sent_only=0 -> BUY h2-b; env_steps=11 planner_calls=9 actor_calls=2 max_planner_request_bytes=58825 episode=[('finished', 11)]
+mode=stockout        real_search=1 sent_only=0 -> UNFINISHED; env_steps=12 planner_calls=14 actor_calls=10 max_planner_request_bytes=59131 episode=[('unresolved', 12)]
+mode=stockout        real_search=0 sent_only=1 -> UNFINISHED; env_steps=10 planner_calls=9 actor_calls=14 max_planner_request_bytes=54922 episode=[('unresolved', 10)]

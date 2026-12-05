@@ -52,3 +52,30 @@ scratch-directory path to the script's own directory. Nothing else was edited.
 | `r11-7a65782/X1/` | `miners/03_mixed_adaptive/agent_v1.py` (`transaction_workflow.v12`) | `s1`–`s11` `.out`; `worlds.py`, `model.py`, `common.py` |
 
 Reviewed delivery: `7a65782` (sources `4ad7cb3`, primary build `04dc3f3`).
+
+## Round 12: `r12-4ff492d/`
+
+These probes back `miners/*/REVIEW_Kevin_six_candidates_r12.md`. The reviewed
+delivery is `4ff492d`: sources `03a58df` plus `492f637`, primary build `78db435`.
+
+- **`rerun/`**
+  - Every round-11 script was run unchanged against the `4ff492d` files: 96 scripts, outputs in `rerun/<slot>/*.new.out` and `.new.err`.
+  - `rerun_all.py` reproduces the run and `compare.py` lists which outputs changed.
+  - The rerun scripts point at the round-11 folder. Two need their own folder as working directory: `M0/p05b_trace.py` and `X1/s4b_cpu.py`.
+  - Some round-11 shoppers answer "Yes." to everything. Read each changed output against its actual dialogue; the reviews do this.
+- **`review-single/`, `review-multi/`, `review-mixed/`:** the new probes for each family.
+  - Scripts sit next to their `.out`. In `review-single`, scripts are under `probes/` and outputs one level up.
+  - Run each script from its own folder.
+- **`restore_old_agents.sh`**
+  - Some probes compare the current files with earlier ones: v14/v12 at `7a65782`, and the intermediate X1 source at `03a58df`.
+  - Those copies are not committed, because Git holds their exact bytes.
+  - Run `sh restore_old_agents.sh` first to recreate them at the paths the scripts expect.
+
+Before the review was written, the restored copies were checked byte for byte against the files the probes used. These six probes were rerun from the repository copies, and each reproduced its saved output:
+
+- `review-single/probes/p_public_tf6.py`
+- `review-multi/own/e2_message_desc_e2e.py`
+- `review-multi/own/w1_withdrawal_length.py`
+- `review-multi/fork_a/c4_lower_e2e.py`
+- `review-mixed/both/money_around.py`
+- `review-mixed/x1new/f_fresh2.py`

@@ -1,0 +1,24 @@
+===== S0
+  (a) plain, real shape                    BUY 4547174329-4 (red, in_stock=True, cart=['4547174329-4'])
+      steps=9 infer=12 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      blocked=[] msgs=[]
+  (b) stockout, real shape                 UNFINISHED (no order/decline)
+      steps=19 infer=31 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'search']
+      blocked=[] msgs=[]
+  (b') stockout + complete/total control   BUY 4547174329-3 (beige, in_stock=True, cart=['4547174329-3'])
+      steps=21 infer=31 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'search', 'view', 'place_test_order']
+      blocked=[] msgs=[]
+  step sweep (a): 5:- 6:B 7:B 8:B 9:B 10:B 11:B 12:B 13:B 14:B 15:B
+  step sweep (b'): 10:- 12:- 14:- 16:- 18:- 20:- 22:B 24:B 26:B 28:B 30:B
+===== S1
+  (a) plain, real shape                    BUY 4547174329-4 (red, in_stock=True, cart=['4547174329-4'])
+      steps=14 infer=22 calls=['search', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      blocked=[] msgs=[]
+  (b) stockout, real shape                 UNFINISHED (no order/decline)
+      steps=16 infer=29 calls=['search', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'search', 'view', 'view']
+      blocked=[] msgs=[]
+  (b') stockout + complete/total control   BUY 4547174329-3 (beige, in_stock=True, cart=['4547174329-3'])
+      steps=21 infer=32 calls=['search', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'search', 'view', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+      blocked=[] msgs=[]
+  step sweep (a): 5:- 6:- 7:- 8:- 9:- 10:- 11:- 12:- 13:- 14:B 15:B
+  step sweep (b'): 10:- 12:- 14:- 16:- 18:- 20:- 22:B 24:B 26:B 28:B 30:B

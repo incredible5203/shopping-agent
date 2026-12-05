@@ -1,0 +1,40 @@
+[M0] 'Okay, the green model, buy it.' buys=[] stop=['unresolved request revisions']
+   Q: May I buy 1 x Widget A (ID a); final payable 30 credits?
+   A: Okay, the green model, buy it.
+   Q: Do you withdraw only these unresolved additional selection arguments ["the green model"] from your reply "Okay, the green model, buy it.", retaining all prior requirements {"budget":{"quote":"100 credits","strict":false,"unit":"credits","value":100},"items":{"1":{"generic":false,"key":"1","kind":"wi
+   A: Colour must be green.
+   events: ['inference_policy', 'action_outcome', 'action_outcome', 'store_profile', 'action_outcome', 'interpretation_reused', 'action_outcome', 'shopper_reply', 'action_outcome', 'blocked']
+[M0] 'Order the green.' buys=[{'product_id': 'b', 'quantity': 1}] stop=[]
+   Q: May I buy 1 x Widget A (ID a); final payable 30 credits?
+   A: Order the green.
+   Q: Do you withdraw only these unresolved additional selection arguments ["Order the green"] from your reply "Order the green.", retaining all prior requirements {"budget":{"quote":"100 credits","strict":false,"unit":"credits","value":100},"items":{"1":{"generic":false,"key":"1","kind":"widget","quantit
+   A: Colour must be green.
+   Q: May I buy 1 x Widget B (ID b); final payable 40 credits?
+   A: Yes.
+   events: ['action_outcome', 'source_arguments_bound', 'action_outcome', 'action_outcome', 'store_profile', 'action_outcome', 'interpretation_reused', 'action_outcome', 'shopper_reply', 'action_outcome', 'interpretation_reused', 'action_outcome']
+[M0] 'Yes, but in green.' buys=[] stop=['unresolved request revisions']
+   Q: May I buy 1 x Widget A (ID a); final payable 30 credits?
+   A: Yes, but in green.
+   Q: Your requirement "in green" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.
+   A: Colour must be green.
+   events: ['store_profile', 'action_outcome', 'interpretation_reused', 'action_outcome', 'shopper_reply', 'action_outcome', 'shopper_reply', 'action_outcome', 'action_outcome', 'store_profile', 'acquisition_mode', 'blocked']
+[M1] 'Okay, the green model, buy it.' buys=[] stop=['unresolved shopper update']
+   Q: May I buy 1 x Widget A (ID a); final payable 30 credits?
+   A: Okay, the green model, buy it.
+   Q: Do you withdraw these exact unresolved selection cells ["the green model"] from "Okay, the green model, buy it.", preserving all earlier requirements {"budget":{"quote":"100 credits","strict":false,"unit":"credits","value":100},"items":{"1":{"generic":false,"key":"1","kind":"widget","quantity":1,"qu
+   A: Colour must be green.
+   events: ['inference_policy', 'action_outcome', 'action_outcome', 'store_profile', 'action_outcome', 'action_outcome', 'action_outcome', 'blocked']
+[M1] 'Order the green.' buys=[{'product_id': 'b', 'quantity': 1}] stop=[]
+   Q: May I buy 1 x Widget A (ID a); final payable 30 credits?
+   A: Order the green.
+   Q: Do you withdraw these exact unresolved selection cells ["Order the green"] from "Order the green.", preserving all earlier requirements {"budget":{"quote":"100 credits","strict":false,"unit":"credits","value":100},"items":{"1":{"generic":false,"key":"1","kind":"widget","quantity":1,"quote":"widget"}
+   A: Colour must be green.
+   Q: May I buy 1 x Widget B (ID b); final payable 40 credits?
+   A: Yes.
+   events: ['store_profile', 'action_outcome', 'action_outcome', 'action_outcome', 'selection_cells_bound', 'action_outcome', 'action_outcome', 'store_profile', 'action_outcome', 'action_outcome', 'action_outcome', 'action_outcome']
+[M1] 'Yes, but in green.' buys=[] stop=['unresolved shopper update']
+   Q: May I buy 1 x Widget A (ID a); final payable 30 credits?
+   A: Yes, but in green.
+   Q: I still cannot establish unrepresented shopper clause from "in green". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.
+   A: Colour must be green.
+   events: ['inference_policy', 'action_outcome', 'action_outcome', 'store_profile', 'action_outcome', 'action_outcome', 'action_outcome', 'action_outcome', 'action_outcome', 'store_profile', 'blocked']

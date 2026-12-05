@@ -1,0 +1,38 @@
+[M0] plain "Yes."                                               fin=True  buy=True  env= 6 msgs=1 err=None stop=[]
+[M0] {"reply"}                                                  fin=True  buy=True  env= 6 msgs=1 err=None stop=[]
+[M0] {"reply","sent","timestamp"}                               fin=False buy=False env= 5 msgs=2 err=None stop=['unresolved request revisions']
+      2nd msg: 'Your requirement "{\\"reply\\":\\"Yes.\\",\\"sent\\":true,\\"timestamp\\":\\"2026-12-05T10:00:00Z\\"}" is still unresolved. Please state the exact required property and value for compound_re'
+[M0] {"message":{"role","content"}}                             fin=True  buy=True  env= 6 msgs=1 err=None stop=[]
+[M0] {"content"}                                                fin=True  buy=True  env= 6 msgs=1 err=None stop=[]
+[M0] {"sent","reply","questions_remaining":"2"}                 fin=False buy=False env= 5 msgs=2 err=None stop=['unresolved request revisions']
+      2nd msg: 'Your requirement "{\\"questions_remaining\\":\\"2\\",\\"reply\\":\\"Yes.\\",\\"sent\\":true}" is still unresolved. Please state the exact required property and value for compound_reply, or e'
+[M0] {"reply","from":"user"}                                    fin=False buy=False env= 5 msgs=2 err=None stop=['unresolved request revisions']
+      2nd msg: 'Your requirement "{\\"from\\":\\"user\\",\\"reply\\":\\"Yes.\\"}" is still unresolved. Please state the exact required property and value for compound_reply, or explicitly withdraw that qu'
+[M0] {"reply","from":"customer"}                                fin=False buy=False env= 5 msgs=2 err=None stop=['unresolved request revisions']
+      2nd msg: 'Your requirement "{\\"from\\":\\"customer\\",\\"reply\\":\\"Yes.\\"}" is still unresolved. Please state the exact required property and value for compound_reply, or explicitly withdraw tha'
+[M0] {"status":"delivered","reply"}                             fin=False buy=False env= 5 msgs=2 err=None stop=['unresolved request revisions']
+      2nd msg: 'Your requirement "{\\"reply\\":\\"Yes.\\",\\"status\\":\\"delivered\\"}" is still unresolved. Please state the exact required property and value for compound_reply, or explicitly withdraw '
+[M0] {"sent":true} alone                                        fin=False buy=False env= 4 msgs=1 err=None stop=['required purchase consent remains unresolved or refused']
+[M0] {"response","sent"}                                        fin=True  buy=True  env= 6 msgs=1 err=None stop=[]
+[M0] {"reply","questions_remaining":0}                          fin=True  buy=True  env= 6 msgs=1 err=None stop=[]
+[M0] {"ok":true,"reply"}                                        fin=False buy=False env= 5 msgs=2 err=None stop=['unresolved request revisions']
+      2nd msg: 'Your requirement "{\\"ok\\":true,\\"reply\\":\\"Yes.\\"}" is still unresolved. Please state the exact required property and value for compound_reply, or explicitly withdraw that quoted r'
+[M0] {"reply","sent","from":"shopper","questions_remaining":1}  fin=True  buy=True  env= 6 msgs=1 err=None stop=[]
+[M0] {"shopper_reply"}                                          fin=True  buy=True  env= 6 msgs=1 err=None stop=[]
+[M0] {"replies":["Yes."]}                                       fin=True  buy=True  env= 6 msgs=1 err=None stop=[]
+[M1] plain "Yes."                                               fin=True  buy=True  env= 6 msgs=1 err=None stop=[]
+[M1] {"reply"}                                                  fin=True  buy=True  env= 6 msgs=1 err=None stop=[]
+[M1] {"reply","sent","timestamp"}                               fin=False buy=False env= 4 msgs=1 err=None stop=['required consent or procedure unresolved']
+[M1] {"message":{"role","content"}}                             fin=True  buy=True  env= 6 msgs=1 err=None stop=[]
+[M1] {"content"}                                                fin=True  buy=True  env= 6 msgs=1 err=None stop=[]
+[M1] {"sent","reply","questions_remaining":"2"}                 fin=False buy=False env= 4 msgs=1 err=None stop=['required consent or procedure unresolved']
+[M1] {"reply","from":"user"}                                    fin=False buy=False env= 4 msgs=1 err=None stop=['required consent or procedure unresolved']
+[M1] {"reply","from":"customer"}                                fin=False buy=False env= 4 msgs=1 err=None stop=['required consent or procedure unresolved']
+[M1] {"status":"delivered","reply"}                             fin=False buy=False env= 4 msgs=1 err=None stop=['required consent or procedure unresolved']
+[M1] {"sent":true} alone                                        fin=False buy=False env= 4 msgs=1 err=None stop=['required consent or procedure unresolved']
+[M1] {"response","sent"}                                        fin=True  buy=True  env= 6 msgs=1 err=None stop=[]
+[M1] {"reply","questions_remaining":0}                          fin=True  buy=True  env= 6 msgs=1 err=None stop=[]
+[M1] {"ok":true,"reply"}                                        fin=False buy=False env= 4 msgs=1 err=None stop=['required consent or procedure unresolved']
+[M1] {"reply","sent","from":"shopper","questions_remaining":1}  fin=True  buy=True  env= 6 msgs=1 err=None stop=[]
+[M1] {"shopper_reply"}                                          fin=True  buy=True  env= 6 msgs=1 err=None stop=[]
+[M1] {"replies":["Yes."]}                                       fin=True  buy=True  env= 6 msgs=1 err=None stop=[]

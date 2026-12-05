@@ -1,0 +1,28 @@
+agent.py     exact paths                                      fin=True buys=1 steps=4/30 infer=2 acts=['search', 'view', 'view', 'buy'] rebind_events=[] stop=[] esc=None
+agent_v1.py  exact paths                                      fin=True buys=1 steps=4/30 infer=2 acts=['search', 'view', 'view', 'buy'] rebind_events=[] stop=[] esc=None
+      relate saw record_binding_request missing= [['stock']] source= 2
+agent.py     detail stock ['stock'] (actual in_stock)         fin=True buys=1 steps=4/30 infer=2 acts=['search', 'view', 'view', 'buy'] rebind_events=['record_binding_repaired'] stop=[] esc=None
+      relate saw record_binding_request missing= [['stock']] source= 2
+agent_v1.py  detail stock ['stock'] (actual in_stock)         fin=True buys=1 steps=4/30 infer=2 acts=['search', 'view', 'view', 'buy'] rebind_events=['record_routes_repaired'] stop=[] esc=None
+      relate saw record_binding_request missing= [['unit']] source= 2
+agent.py     detail unit ['currency_code'] (actual currency)  fin=True buys=1 steps=4/30 infer=2 acts=['search', 'view', 'view', 'buy'] rebind_events=['record_binding_repaired'] stop=[] esc=None
+      relate saw record_binding_request missing= [['unit']] source= 2
+agent_v1.py  detail unit ['currency_code'] (actual currency)  fin=True buys=1 steps=4/30 infer=2 acts=['search', 'view', 'view', 'buy'] rebind_events=['record_routes_repaired'] stop=[] esc=None
+      relate saw record_binding_request missing= [['rows']] source= 1
+agent.py     search rows ['products'] (actual results)        fin=True buys=1 steps=4/30 infer=3 acts=['search', 'view', 'view', 'buy'] rebind_events=['record_binding_repaired'] stop=[] esc=None
+      relate saw record_binding_request missing= [['rows']] source= 1
+agent_v1.py  search rows ['products'] (actual results)        fin=True buys=1 steps=4/30 infer=3 acts=['search', 'view', 'view', 'buy'] rebind_events=['record_routes_repaired'] stop=[] esc=None
+      relate saw record_binding_request missing= [['price']] source= 1
+agent.py     search price ['current_price'] (actual price)    fin=True buys=1 steps=4/30 infer=3 acts=['search', 'view', 'view', 'buy'] rebind_events=['record_binding_repaired'] stop=[] esc=None
+      relate saw record_binding_request missing= [['price']] source= 1
+agent_v1.py  search price ['current_price'] (actual price)    fin=True buys=1 steps=4/30 infer=3 acts=['search', 'view', 'view', 'buy'] rebind_events=['record_routes_repaired'] stop=[] esc=None
+      relate saw record_binding_request missing= [['price']] source= 2
+agent.py     detail price ['current_price'] (actual price)    fin=True buys=1 steps=4/30 infer=2 acts=['search', 'view', 'view', 'buy'] rebind_events=['record_binding_repaired'] stop=[] esc=None
+      relate saw record_binding_request missing= [['price']] source= 2
+agent_v1.py  detail price ['current_price'] (actual price)    fin=True buys=1 steps=4/30 infer=2 acts=['search', 'view', 'view', 'buy'] rebind_events=['record_routes_repaired'] stop=[] esc=None
+      relate saw record_binding_request missing= [['stock']] source= 1
+      relate saw record_binding_request missing= [['stock']] source= 2
+agent.py     search stock ['stock'] + detail stock ['stock']  fin=True buys=1 steps=4/30 infer=3 acts=['search', 'view', 'view', 'buy'] rebind_events=['record_binding_repaired', 'record_binding_repaired'] stop=[] esc=None
+      relate saw record_binding_request missing= [['stock']] source= 1
+      relate saw record_binding_request missing= [['stock']] source= 2
+agent_v1.py  search stock ['stock'] + detail stock ['stock']  fin=True buys=1 steps=4/30 infer=3 acts=['search', 'view', 'view', 'buy'] rebind_events=['record_routes_repaired', 'record_routes_repaired'] stop=[] esc=None

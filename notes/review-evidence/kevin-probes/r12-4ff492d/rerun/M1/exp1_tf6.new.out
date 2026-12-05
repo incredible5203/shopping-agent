@@ -1,0 +1,114 @@
+== normal/non-exhaustive search
+{
+ "calls": [
+  "search:{\"query\": \"BL22B headphones\"}",
+  "view:{\"product_id\": \"p_other\"}",
+  "view:{\"product_id\": \"p_beige\"}",
+  "view:{\"product_id\": \"p_red\"}",
+  "message:{\"content\": \"For your requested headphones, any preference for observed property brand? Ob",
+  "inspect_cart:{}",
+  "add_to_cart:{\"product_id\": \"p_red\", \"sku\": \"s-red\"}",
+  "inspect_cart:{}",
+  "view:{\"product_id\": \"p_red\"}",
+  "place_test_order:{\"product_id\": \"p_red\", \"sku\": \"s-red\"}"
+ ],
+ "orders": [
+  {
+   "product_id": "p_red",
+   "sku": "s-red",
+   "price": 459.0,
+   "in_stock": true,
+   "in_cart": true
+  }
+ ],
+ "finished": true,
+ "inferences": 5,
+ "blocked": [],
+ "messages": [
+  "For your requested headphones, any preference for observed property brand? Observed values: \"Disney\", \"Other\"."
+ ]
+}
+== stockout-on-add red/non-exhaustive
+{
+ "calls": [
+  "search:{\"query\": \"BL22B headphones\"}",
+  "view:{\"product_id\": \"p_other\"}",
+  "view:{\"product_id\": \"p_beige\"}",
+  "view:{\"product_id\": \"p_red\"}",
+  "message:{\"content\": \"For your requested headphones, any preference for observed property brand? Ob",
+  "inspect_cart:{}",
+  "add_to_cart:{\"product_id\": \"p_red\", \"sku\": \"s-red\"}",
+  "inspect_cart:{}",
+  "view:{\"product_id\": \"p_red\"}",
+  "search:{\"query\": \"headphones\"}",
+  "search:{\"query\": \"BL22B\"}",
+  "search:{\"query\": \"red\"}"
+ ],
+ "orders": [],
+ "finished": false,
+ "inferences": 6,
+ "blocked": [
+  "preferred tiers lack complete coverage"
+ ],
+ "messages": [
+  "For your requested headphones, any preference for observed property brand? Observed values: \"Disney\", \"Other\"."
+ ]
+}
+== stockout-on-add red/EXHAUSTIVE (test-suite style)
+{
+ "calls": [
+  "search:{\"query\": \"BL22B headphones\"}",
+  "view:{\"product_id\": \"p_other\"}",
+  "view:{\"product_id\": \"p_beige\"}",
+  "view:{\"product_id\": \"p_red\"}",
+  "message:{\"content\": \"For your requested headphones, any preference for observed property brand? Ob",
+  "inspect_cart:{}",
+  "add_to_cart:{\"product_id\": \"p_red\", \"sku\": \"s-red\"}",
+  "inspect_cart:{}",
+  "view:{\"product_id\": \"p_red\"}",
+  "search:{\"query\": \"headphones\"}",
+  "remove_from_cart:{\"product_id\": \"p_red\", \"sku\": \"s-red\"}",
+  "inspect_cart:{}",
+  "add_to_cart:{\"product_id\": \"p_beige\", \"sku\": \"s-beige\"}",
+  "inspect_cart:{}",
+  "view:{\"product_id\": \"p_beige\"}",
+  "place_test_order:{\"product_id\": \"p_beige\", \"sku\": \"s-beige\"}"
+ ],
+ "orders": [
+  {
+   "product_id": "p_beige",
+   "sku": "s-beige",
+   "price": 459.0,
+   "in_stock": true,
+   "in_cart": true
+  }
+ ],
+ "finished": true,
+ "inferences": 6,
+ "blocked": [],
+ "messages": [
+  "For your requested headphones, any preference for observed property brand? Observed values: \"Disney\", \"Other\"."
+ ]
+}
+== red sold out from start/non-exhaustive
+{
+ "calls": [
+  "search:{\"query\": \"BL22B headphones\"}",
+  "view:{\"product_id\": \"p_other\"}",
+  "view:{\"product_id\": \"p_beige\"}",
+  "view:{\"product_id\": \"p_red\"}",
+  "message:{\"content\": \"For your requested headphones, any preference for observed property brand? Ob",
+  "search:{\"query\": \"headphones\"}",
+  "search:{\"query\": \"BL22B\"}",
+  "search:{\"query\": \"red\"}"
+ ],
+ "orders": [],
+ "finished": false,
+ "inferences": 5,
+ "blocked": [
+  "preferred tiers lack complete coverage"
+ ],
+ "messages": [
+  "For your requested headphones, any preference for observed property brand? Observed values: \"Disney\", \"Other\"."
+ ]
+}

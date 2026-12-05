@@ -1,0 +1,14 @@
+S0old  (a) limit30: BUY 4547174329-4 (red, in_stock=True, ca steps=9 infer=12
+S0old  (a) sweep: 5:- 6:- 7:- 8:B 9:B 10:B 11:B 12:B 13:B 14:B 15:B
+S0old  (b) stockout real shape: UNFINISHED (no order/decline) steps=19 infer=31
+S0     (a) limit30: BUY 4547174329-4 (red, in_stock=True, ca steps=9 infer=12
+S0     (a) sweep: 5:- 6:B 7:B 8:B 9:B 10:B 11:B 12:B 13:B 14:B 15:B
+S0     (b) stockout real shape: UNFINISHED (no order/decline) steps=19 infer=31
+S1old  (a) limit30: UNFINISHED (no order/decline) steps=30 infer=34
+S1old  (a) sweep: 5:- 6:- 7:- 8:- 9:- 10:- 11:- 12:- 13:- 14:- 15:-
+S1old  (b) stockout real shape: UNFINISHED (no order/decline) steps=30 infer=34
+S1     (a) limit30: BUY 4547174329-4 (red, in_stock=True, ca steps=14 infer=22
+S1     (a) sweep: 5:- 6:- 7:- 8:- 9:- 10:- 11:- 12:- 13:- 14:B 15:B
+S1     (b) stockout real shape: UNFINISHED (no order/decline) steps=16 infer=29
+S1 limit 9: UNFINISHED (no order/decline) calls=['search', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'view'] last_events=[('obligation', 'remaining:5385691996415878697'), ('obligation', 'remaining:55300546541138597'), ('obligation', 'remaining:6173424777279193468'), ('obligation', 'remaining:6654650946622172303'), ('episode', 'unresolved')]
+S1 limit 13: UNFINISHED (no order/decline) calls=['search', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view'] last_events=[('obligation', 'cart_view'), ('obligation', 'cart_add:6654650946622172303:4547174329-4'), ('obligation', 'staged_cart'), ('obligation', 'staged_refresh'), ('episode', 'unresolved')]

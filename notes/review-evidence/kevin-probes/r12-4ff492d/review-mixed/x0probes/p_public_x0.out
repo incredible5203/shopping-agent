@@ -1,0 +1,28 @@
+mode=normal          real_search=1 sent_only=0 -> BUY h1-r; env_steps=9 planner_calls=7 actor_calls=2 max_planner_request_bytes=58023 episode=[('finished', 9)]
+  calls: [('search', ''), ('view', 'h1'), ('view', 'h2'), ('view', 'h3'), ('message', 'For your requested headphones with quali'), ('message', 'For your requested headphones with quali'), ('message', 'For your requested headphones with quali'), ('add_to_cart', 'h1'), ('place_test_order', 'h1')]
+     last guard feedback: []
+    msg> For your requested headphones with qualifiers {}, does the listing BL22B headphones red (h1, SKU h1-r) with observed attributes {"@title":"BL22B headphones red"
+    msg> For your requested headphones with qualifiers {}, does the listing BL22B headphones beige (h2, SKU h2-b) with observed attributes {"@title":"BL22B headphones be
+    msg> For your requested headphones with qualifiers {}, does the listing QX9 headphones red (h3, SKU h3-r) with observed attributes {"@title":"QX9 headphones red","co
+mode=stockout        real_search=1 sent_only=0 -> UNFINISHED; env_steps=12 planner_calls=14 actor_calls=10 max_planner_request_bytes=59130 episode=[('unresolved', 12)]
+  calls: [('search', ''), ('view', 'h1'), ('view', 'h2'), ('view', 'h3'), ('message', 'For your requested headphones with quali'), ('message', 'For your requested headphones with quali'), ('message', 'For your requested headphones with quali'), ('add_to_cart', 'h1'), ('remove_from_cart', 'h1'), ('add_to_cart', 'h2'), ('message', 'For the requested item, do you have a re'), ('message', 'For the requested item, do you have a re')]
+     last guard feedback: ['Action withheld locally without a step: {"failed":[],"unknown":["earlier fallback inventory: 1"]}', 'Action withheld locally without a step: {"failed":[],"unknown":["earlier fallback inventory: 1"]}', 'Action withheld locally without a step: {"failed":[],"unknown":["earlier fallback inventory: 1"]}']
+    msg> For your requested headphones with qualifiers {}, does the listing BL22B headphones red (h1, SKU h1-r) with observed attributes {"@title":"BL22B headphones red"
+    msg> For your requested headphones with qualifiers {}, does the listing BL22B headphones beige (h2, SKU h2-b) with observed attributes {"@title":"BL22B headphones be
+    msg> For your requested headphones with qualifiers {}, does the listing QX9 headphones red (h3, SKU h3-r) with observed attributes {"@title":"QX9 headphones red","co
+    msg> For the requested item, do you have a requirement for model? Please give the value or limit, or say you have no preference.
+    msg> For the requested item, do you have a requirement for condition? Please give the value or limit, or say you have no preference.
+mode=normal          real_search=0 sent_only=1 -> UNFINISHED; env_steps=10 planner_calls=9 actor_calls=14 max_planner_request_bytes=54922 episode=[('unresolved', 10)]
+  calls: [('search', ''), ('view', 'h1'), ('view', 'h2'), ('view', 'h3'), ('message', 'For your requested headphones with quali'), ('search', ''), ('message', 'For your requested headphones with quali'), ('search', ''), ('message', 'For your requested headphones with quali'), ('message', 'For the requested item, do you have a re')]
+     last guard feedback: ['Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart']
+    msg> For your requested headphones with qualifiers {}, does the listing BL22B headphones red (h1, SKU h1-r) with observed attributes {"@title":"BL22B headphones red"
+    msg> For your requested headphones with qualifiers {}, does the listing BL22B headphones beige (h2, SKU h2-b) with observed attributes {"@title":"BL22B headphones be
+    msg> For your requested headphones with qualifiers {}, does the listing QX9 headphones red (h3, SKU h3-r) with observed attributes {"@title":"QX9 headphones red","co
+    msg> For the requested item, do you have a requirement for model? Please give the value or limit, or say you have no preference.
+mode=stockout        real_search=1 sent_only=1 -> UNFINISHED; env_steps=10 planner_calls=9 actor_calls=14 max_planner_request_bytes=54768 episode=[('unresolved', 10)]
+  calls: [('search', ''), ('view', 'h1'), ('view', 'h2'), ('view', 'h3'), ('message', 'For your requested headphones with quali'), ('search', ''), ('message', 'For your requested headphones with quali'), ('search', ''), ('message', 'For your requested headphones with quali'), ('message', 'For the requested item, do you have a re')]
+     last guard feedback: ['Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart', 'Action withheld locally without a step: an unverified or currently unaffordable item cannot enter the cart']
+    msg> For your requested headphones with qualifiers {}, does the listing BL22B headphones red (h1, SKU h1-r) with observed attributes {"@title":"BL22B headphones red"
+    msg> For your requested headphones with qualifiers {}, does the listing BL22B headphones beige (h2, SKU h2-b) with observed attributes {"@title":"BL22B headphones be
+    msg> For your requested headphones with qualifiers {}, does the listing QX9 headphones red (h3, SKU h3-r) with observed attributes {"@title":"QX9 headphones red","co
+    msg> For the requested item, do you have a requirement for model? Please give the value or limit, or say you have no preference.

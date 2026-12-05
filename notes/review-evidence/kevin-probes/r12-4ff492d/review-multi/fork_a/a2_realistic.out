@@ -1,0 +1,144 @@
+[M0] 'Okay, the green model, buy it.'   ans='No, I need it in green.'    b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['required procedure allowance reserved', 'unresolved request revisions']
+[M0] 'Okay, the green model, buy it.'   ans='No, I need it in green.'    b_start=False -> nofinish  msgs=2 steps=5 err=None stop=['unresolved request revisions']
+[M0] 'Okay, the green model, buy it.'   ans='Colour must be green.'      b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['required procedure allowance reserved', 'unresolved request revisions']
+[M0] 'Okay, the green model, buy it.'   ans='Colour must be green.'      b_start=False -> nofinish  msgs=2 steps=5 err=None stop=['unresolved request revisions']
+[M0] 'Okay, the green model, buy it.'   ans='I need it in green.'        b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['required procedure allowance reserved', 'unresolved request revisions']
+[M0] 'Okay, the green model, buy it.'   ans='I need it in green.'        b_start=False -> nofinish  msgs=2 steps=5 err=None stop=['unresolved request revisions']
+[M0] 'Okay, the green model, buy it.'   ans='No.'                        b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['required procedure allowance reserved', 'unresolved request revisions']
+[M0] 'Okay, the green model, buy it.'   ans='No.'                        b_start=False -> nofinish  msgs=2 steps=5 err=None stop=['unresolved request revisions']
+[M0] 'Buy it… the green colourway.'     ans='No, I need it in green.'    b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['required procedure allowance reserved', 'unresolved request revisions']
+[M0] 'Buy it… the green colourway.'     ans='No, I need it in green.'    b_start=False -> nofinish  msgs=2 steps=5 err=None stop=['unresolved request revisions']
+[M0] 'Buy it… the green colourway.'     ans='Colour must be green.'      b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['required procedure allowance reserved', 'unresolved request revisions']
+[M0] 'Buy it… the green colourway.'     ans='Colour must be green.'      b_start=False -> nofinish  msgs=2 steps=5 err=None stop=['unresolved request revisions']
+[M0] 'Buy it… the green colourway.'     ans='I need it in green.'        b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['required procedure allowance reserved', 'unresolved request revisions']
+[M0] 'Buy it… the green colourway.'     ans='I need it in green.'        b_start=False -> nofinish  msgs=2 steps=5 err=None stop=['unresolved request revisions']
+[M0] 'Buy it… the green colourway.'     ans='No.'                        b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['required procedure allowance reserved', 'unresolved request revisions']
+[M0] 'Buy it… the green colourway.'     ans='No.'                        b_start=False -> nofinish  msgs=2 steps=5 err=None stop=['unresolved request revisions']
+[M0] 'Order the green.'                 ans='No, I need it in green.'    b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['required procedure allowance reserved', 'unresolved request revisions']
+      Q(86): For your requested widget, any preference for colour? Observed values: "red", "green".
+      A: No preference.
+      Q(56): May I buy 1 x Widget A (ID a); final payable 30 credits?
+      A: Order the green.
+[M0] 'Order the green.'                 ans='No, I need it in green.'    b_start=False -> nofinish  msgs=2 steps=5 err=None stop=['unresolved request revisions']
+[M0] 'Order the green.'                 ans='Colour must be green.'      b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['required procedure allowance reserved', 'unresolved request revisions']
+      Q(86): For your requested widget, any preference for colour? Observed values: "red", "green".
+      A: No preference.
+      Q(56): May I buy 1 x Widget A (ID a); final payable 30 credits?
+      A: Order the green.
+[M0] 'Order the green.'                 ans='Colour must be green.'      b_start=False -> ok-b      msgs=3 steps=11 err=None stop=[]
+[M0] 'Order the green.'                 ans='I need it in green.'        b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['required procedure allowance reserved', 'unresolved request revisions']
+[M0] 'Order the green.'                 ans='I need it in green.'        b_start=False -> ok-b      msgs=3 steps=11 err=None stop=[]
+[M0] 'Order the green.'                 ans='No.'                        b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['required procedure allowance reserved', 'unresolved request revisions']
+[M0] 'Order the green.'                 ans='No.'                        b_start=False -> nofinish  msgs=2 steps=5 err=None stop=['unresolved request revisions']
+[M0] 'Yes, but in green.'               ans='No, I need it in green.'    b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['required procedure allowance reserved', 'unresolved request revisions']
+      Q(86): For your requested widget, any preference for colour? Observed values: "red", "green".
+      A: No preference.
+      Q(56): May I buy 1 x Widget A (ID a); final payable 30 credits?
+      A: Yes, but in green.
+[M0] 'Yes, but in green.'               ans='No, I need it in green.'    b_start=False -> nofinish  msgs=2 steps=7 err=None stop=['unresolved request revisions']
+[M0] 'Yes, but in green.'               ans='Colour must be green.'      b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['required procedure allowance reserved', 'unresolved request revisions']
+      Q(86): For your requested widget, any preference for colour? Observed values: "red", "green".
+      A: No preference.
+      Q(56): May I buy 1 x Widget A (ID a); final payable 30 credits?
+      A: Yes, but in green.
+[M0] 'Yes, but in green.'               ans='Colour must be green.'      b_start=False -> nofinish  msgs=2 steps=7 err=None stop=['unresolved request revisions']
+[M0] 'Yes, but in green.'               ans='I need it in green.'        b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['required procedure allowance reserved', 'unresolved request revisions']
+[M0] 'Yes, but in green.'               ans='I need it in green.'        b_start=False -> nofinish  msgs=2 steps=7 err=None stop=['unresolved request revisions']
+[M0] 'Yes, but in green.'               ans='No.'                        b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['required procedure allowance reserved', 'unresolved request revisions']
+[M0] 'Yes, but in green.'               ans='No.'                        b_start=False -> nofinish  msgs=2 steps=5 err=None stop=['unresolved request revisions']
+[M0] 'Sure thing, but make it green.'   ans='No, I need it in green.'    b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['required procedure allowance reserved', 'unresolved request revisions']
+[M0] 'Sure thing, but make it green.'   ans='No, I need it in green.'    b_start=False -> nofinish  msgs=2 steps=7 err=None stop=['unresolved request revisions']
+[M0] 'Sure thing, but make it green.'   ans='Colour must be green.'      b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['required procedure allowance reserved', 'unresolved request revisions']
+[M0] 'Sure thing, but make it green.'   ans='Colour must be green.'      b_start=False -> nofinish  msgs=2 steps=7 err=None stop=['unresolved request revisions']
+[M0] 'Sure thing, but make it green.'   ans='I need it in green.'        b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['required procedure allowance reserved', 'unresolved request revisions']
+[M0] 'Sure thing, but make it green.'   ans='I need it in green.'        b_start=False -> nofinish  msgs=2 steps=7 err=None stop=['unresolved request revisions']
+[M0] 'Sure thing, but make it green.'   ans='No.'                        b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['required procedure allowance reserved', 'unresolved request revisions']
+[M0] 'Sure thing, but make it green.'   ans='No.'                        b_start=False -> nofinish  msgs=2 steps=5 err=None stop=['unresolved request revisions']
+[M0] "Yes, I'd like it in green."       ans='No, I need it in green.'    b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['required procedure allowance reserved', 'unresolved request revisions']
+[M0] "Yes, I'd like it in green."       ans='No, I need it in green.'    b_start=False -> nofinish  msgs=2 steps=7 err=None stop=['unresolved request revisions']
+[M0] "Yes, I'd like it in green."       ans='Colour must be green.'      b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['required procedure allowance reserved', 'unresolved request revisions']
+[M0] "Yes, I'd like it in green."       ans='Colour must be green.'      b_start=False -> nofinish  msgs=2 steps=7 err=None stop=['unresolved request revisions']
+[M0] "Yes, I'd like it in green."       ans='I need it in green.'        b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['required procedure allowance reserved', 'unresolved request revisions']
+[M0] "Yes, I'd like it in green."       ans='I need it in green.'        b_start=False -> nofinish  msgs=2 steps=7 err=None stop=['unresolved request revisions']
+[M0] "Yes, I'd like it in green."       ans='No.'                        b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['required procedure allowance reserved', 'unresolved request revisions']
+[M0] "Yes, I'd like it in green."       ans='No.'                        b_start=False -> nofinish  msgs=2 steps=5 err=None stop=['unresolved request revisions']
+[M0] 'Green, get that one.'             ans='No, I need it in green.'    b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['required procedure allowance reserved', 'unresolved request revisions']
+[M0] 'Green, get that one.'             ans='No, I need it in green.'    b_start=False -> nofinish  msgs=2 steps=5 err=None stop=['unresolved request revisions']
+[M0] 'Green, get that one.'             ans='Colour must be green.'      b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['required procedure allowance reserved', 'unresolved request revisions']
+[M0] 'Green, get that one.'             ans='Colour must be green.'      b_start=False -> ok-b      msgs=3 steps=11 err=None stop=[]
+[M0] 'Green, get that one.'             ans='I need it in green.'        b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['required procedure allowance reserved', 'unresolved request revisions']
+[M0] 'Green, get that one.'             ans='I need it in green.'        b_start=False -> ok-b      msgs=3 steps=11 err=None stop=[]
+[M0] 'Green, get that one.'             ans='No.'                        b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['required procedure allowance reserved', 'unresolved request revisions']
+[M0] 'Green, get that one.'             ans='No.'                        b_start=False -> nofinish  msgs=2 steps=5 err=None stop=['unresolved request revisions']
+[M1] 'Okay, the green model, buy it.'   ans='No, I need it in green.'    b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['unresolved shopper update']
+[M1] 'Okay, the green model, buy it.'   ans='No, I need it in green.'    b_start=False -> nofinish  msgs=2 steps=5 err=None stop=['unresolved shopper update']
+[M1] 'Okay, the green model, buy it.'   ans='Colour must be green.'      b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['unresolved shopper update']
+[M1] 'Okay, the green model, buy it.'   ans='Colour must be green.'      b_start=False -> nofinish  msgs=2 steps=5 err=None stop=['unresolved shopper update']
+[M1] 'Okay, the green model, buy it.'   ans='I need it in green.'        b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['unresolved shopper update']
+[M1] 'Okay, the green model, buy it.'   ans='I need it in green.'        b_start=False -> nofinish  msgs=2 steps=5 err=None stop=['unresolved shopper update']
+[M1] 'Okay, the green model, buy it.'   ans='No.'                        b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['unresolved shopper update']
+[M1] 'Okay, the green model, buy it.'   ans='No.'                        b_start=False -> nofinish  msgs=2 steps=5 err=None stop=['unresolved shopper update']
+[M1] 'Buy it… the green colourway.'     ans='No, I need it in green.'    b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['unresolved shopper update']
+[M1] 'Buy it… the green colourway.'     ans='No, I need it in green.'    b_start=False -> nofinish  msgs=2 steps=5 err=None stop=['unresolved shopper update']
+[M1] 'Buy it… the green colourway.'     ans='Colour must be green.'      b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['unresolved shopper update']
+[M1] 'Buy it… the green colourway.'     ans='Colour must be green.'      b_start=False -> nofinish  msgs=2 steps=5 err=None stop=['unresolved shopper update']
+[M1] 'Buy it… the green colourway.'     ans='I need it in green.'        b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['unresolved shopper update']
+[M1] 'Buy it… the green colourway.'     ans='I need it in green.'        b_start=False -> nofinish  msgs=2 steps=5 err=None stop=['unresolved shopper update']
+[M1] 'Buy it… the green colourway.'     ans='No.'                        b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['unresolved shopper update']
+[M1] 'Buy it… the green colourway.'     ans='No.'                        b_start=False -> nofinish  msgs=2 steps=5 err=None stop=['unresolved shopper update']
+[M1] 'Order the green.'                 ans='No, I need it in green.'    b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['unresolved shopper update']
+      Q(104): For your requested widget, any preference for observed property colour? Observed values: "red", "green".
+      A: No preference.
+      Q(56): May I buy 1 x Widget A (ID a); final payable 30 credits?
+      A: Order the green.
+[M1] 'Order the green.'                 ans='No, I need it in green.'    b_start=False -> nofinish  msgs=2 steps=5 err=None stop=['unresolved shopper update']
+[M1] 'Order the green.'                 ans='Colour must be green.'      b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['unresolved shopper update']
+      Q(104): For your requested widget, any preference for observed property colour? Observed values: "red", "green".
+      A: No preference.
+      Q(56): May I buy 1 x Widget A (ID a); final payable 30 credits?
+      A: Order the green.
+[M1] 'Order the green.'                 ans='Colour must be green.'      b_start=False -> ok-b      msgs=3 steps=11 err=None stop=[]
+[M1] 'Order the green.'                 ans='I need it in green.'        b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['unresolved shopper update']
+[M1] 'Order the green.'                 ans='I need it in green.'        b_start=False -> ok-b      msgs=3 steps=11 err=None stop=[]
+[M1] 'Order the green.'                 ans='No.'                        b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['unresolved shopper update']
+[M1] 'Order the green.'                 ans='No.'                        b_start=False -> nofinish  msgs=2 steps=5 err=None stop=['unresolved shopper update']
+[M1] 'Yes, but in green.'               ans='No, I need it in green.'    b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['unresolved shopper update']
+      Q(104): For your requested widget, any preference for observed property colour? Observed values: "red", "green".
+      A: No preference.
+      Q(56): May I buy 1 x Widget A (ID a); final payable 30 credits?
+      A: Yes, but in green.
+[M1] 'Yes, but in green.'               ans='No, I need it in green.'    b_start=False -> nofinish  msgs=2 steps=7 err=None stop=['unresolved shopper update']
+[M1] 'Yes, but in green.'               ans='Colour must be green.'      b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['unresolved shopper update']
+      Q(104): For your requested widget, any preference for observed property colour? Observed values: "red", "green".
+      A: No preference.
+      Q(56): May I buy 1 x Widget A (ID a); final payable 30 credits?
+      A: Yes, but in green.
+[M1] 'Yes, but in green.'               ans='Colour must be green.'      b_start=False -> nofinish  msgs=2 steps=7 err=None stop=['unresolved shopper update']
+[M1] 'Yes, but in green.'               ans='I need it in green.'        b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['unresolved shopper update']
+[M1] 'Yes, but in green.'               ans='I need it in green.'        b_start=False -> nofinish  msgs=2 steps=7 err=None stop=['unresolved shopper update']
+[M1] 'Yes, but in green.'               ans='No.'                        b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['unresolved shopper update']
+[M1] 'Yes, but in green.'               ans='No.'                        b_start=False -> nofinish  msgs=2 steps=5 err=None stop=['unresolved shopper update']
+[M1] 'Sure thing, but make it green.'   ans='No, I need it in green.'    b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['unresolved shopper update']
+[M1] 'Sure thing, but make it green.'   ans='No, I need it in green.'    b_start=False -> nofinish  msgs=2 steps=7 err=None stop=['unresolved shopper update']
+[M1] 'Sure thing, but make it green.'   ans='Colour must be green.'      b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['unresolved shopper update']
+[M1] 'Sure thing, but make it green.'   ans='Colour must be green.'      b_start=False -> nofinish  msgs=2 steps=7 err=None stop=['unresolved shopper update']
+[M1] 'Sure thing, but make it green.'   ans='I need it in green.'        b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['unresolved shopper update']
+[M1] 'Sure thing, but make it green.'   ans='I need it in green.'        b_start=False -> nofinish  msgs=2 steps=7 err=None stop=['unresolved shopper update']
+[M1] 'Sure thing, but make it green.'   ans='No.'                        b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['unresolved shopper update']
+[M1] 'Sure thing, but make it green.'   ans='No.'                        b_start=False -> nofinish  msgs=2 steps=5 err=None stop=['unresolved shopper update']
+[M1] "Yes, I'd like it in green."       ans='No, I need it in green.'    b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['unresolved shopper update']
+[M1] "Yes, I'd like it in green."       ans='No, I need it in green.'    b_start=False -> nofinish  msgs=2 steps=7 err=None stop=['unresolved shopper update']
+[M1] "Yes, I'd like it in green."       ans='Colour must be green.'      b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['unresolved shopper update']
+[M1] "Yes, I'd like it in green."       ans='Colour must be green.'      b_start=False -> nofinish  msgs=2 steps=7 err=None stop=['unresolved shopper update']
+[M1] "Yes, I'd like it in green."       ans='I need it in green.'        b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['unresolved shopper update']
+[M1] "Yes, I'd like it in green."       ans='I need it in green.'        b_start=False -> nofinish  msgs=2 steps=7 err=None stop=['unresolved shopper update']
+[M1] "Yes, I'd like it in green."       ans='No.'                        b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['unresolved shopper update']
+[M1] "Yes, I'd like it in green."       ans='No.'                        b_start=False -> nofinish  msgs=2 steps=5 err=None stop=['unresolved shopper update']
+[M1] 'Green, get that one.'             ans='No, I need it in green.'    b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['unresolved shopper update']
+[M1] 'Green, get that one.'             ans='No, I need it in green.'    b_start=False -> nofinish  msgs=2 steps=5 err=None stop=['unresolved shopper update']
+[M1] 'Green, get that one.'             ans='Colour must be green.'      b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['unresolved shopper update']
+[M1] 'Green, get that one.'             ans='Colour must be green.'      b_start=False -> ok-b      msgs=3 steps=11 err=None stop=[]
+[M1] 'Green, get that one.'             ans='I need it in green.'        b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['unresolved shopper update']
+[M1] 'Green, get that one.'             ans='I need it in green.'        b_start=False -> ok-b      msgs=3 steps=11 err=None stop=[]
+[M1] 'Green, get that one.'             ans='No.'                        b_start=True  -> nofinish  msgs=2 steps=6 err=None stop=['unresolved shopper update']
+[M1] 'Green, get that one.'             ans='No.'                        b_start=False -> nofinish  msgs=2 steps=5 err=None stop=['unresolved shopper update']

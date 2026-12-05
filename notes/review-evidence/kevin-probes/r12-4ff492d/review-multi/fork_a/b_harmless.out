@@ -1,0 +1,55 @@
+[M0] limit=3 whole 'Awesome, place the order.'          buy=True msgs=3 steps=10 withdrawal_q=True err=None stop=[]
+      Q(484): Do you withdraw only these unresolved additional selection arguments ["Awesome"] from your reply "Awesome, place the order.", retaining all prior requirements {
+      Q(56): May I buy 1 x Widget A (ID a); final payable 30 credits?
+[M0] limit=3 whole 'Cool, grab it.'                     buy=True msgs=3 steps=8 withdrawal_q=False err=None stop=[]
+      Q(215): Does "Cool, grab it" mean only your acceptance of the exact proposal in "May I buy 1 x Widget A (ID a); final payable 30 credits?", with no additional request? 
+      Q(56): May I buy 1 x Widget A (ID a); final payable 30 credits?
+[M0] limit=3 labels=whole: bought 17/17, needed extra message 2
+[M0] limit=3 split 'Awesome, place the order.'          buy=True msgs=3 steps=10 withdrawal_q=True err=None stop=[]
+      Q(484): Do you withdraw only these unresolved additional selection arguments ["Awesome"] from your reply "Awesome, place the order.", retaining all prior requirements {
+      Q(56): May I buy 1 x Widget A (ID a); final payable 30 credits?
+[M0] limit=3 split 'Cool, grab it.'                     buy=True msgs=3 steps=8 withdrawal_q=False err=None stop=[]
+      Q(215): Does "Cool, grab it" mean only your acceptance of the exact proposal in "May I buy 1 x Widget A (ID a); final payable 30 credits?", with no additional request? 
+      Q(56): May I buy 1 x Widget A (ID a); final payable 30 credits?
+[M0] limit=3 labels=split: bought 17/17, needed extra message 2
+[M0] limit=2 whole 'Awesome, place the order.'          buy=False msgs=2 steps=7 withdrawal_q=True err=None stop=['required procedure allowance reserved', 'required purchase consent remains unresolved or refused']
+      Q(484): Do you withdraw only these unresolved additional selection arguments ["Awesome"] from your reply "Awesome, place the order.", retaining all prior requirements {
+[M0] limit=2 whole 'Cool, grab it.'                     buy=False msgs=1 steps=4 withdrawal_q=False err=None stop=['required procedure allowance reserved', 'unresolved request revisions']
+[M0] limit=2 labels=whole: bought 15/17, needed extra message 1
+[M0] limit=2 split 'Awesome, place the order.'          buy=False msgs=2 steps=7 withdrawal_q=True err=None stop=['required procedure allowance reserved', 'required purchase consent remains unresolved or refused']
+      Q(484): Do you withdraw only these unresolved additional selection arguments ["Awesome"] from your reply "Awesome, place the order.", retaining all prior requirements {
+[M0] limit=2 split 'Cool, grab it.'                     buy=False msgs=1 steps=4 withdrawal_q=False err=None stop=['required procedure allowance reserved', 'unresolved request revisions']
+[M0] limit=2 labels=split: bought 15/17, needed extra message 1
+[M0] limit=1 whole 'Awesome, place the order.'          buy=False msgs=1 steps=4 withdrawal_q=False err=None stop=['unresolved']
+[M0] limit=1 whole 'Cool, grab it.'                     buy=False msgs=1 steps=4 withdrawal_q=False err=None stop=['required procedure allowance reserved', 'unresolved request revisions']
+[M0] limit=1 labels=whole: bought 15/17, needed extra message 0
+[M0] limit=1 split 'Awesome, place the order.'          buy=False msgs=1 steps=4 withdrawal_q=False err=None stop=['unresolved']
+[M0] limit=1 split 'Cool, grab it.'                     buy=False msgs=1 steps=4 withdrawal_q=False err=None stop=['required procedure allowance reserved', 'unresolved request revisions']
+[M0] limit=1 labels=split: bought 15/17, needed extra message 0
+[M1] limit=3 whole 'Awesome, place the order.'          buy=True msgs=3 steps=10 withdrawal_q=True err=None stop=[]
+      Q(470): Do you withdraw these exact unresolved selection cells ["Awesome"] from "Awesome, place the order.", preserving all earlier requirements {"budget":{"quote":"100
+      Q(56): May I buy 1 x Widget A (ID a); final payable 30 credits?
+[M1] limit=3 whole 'Cool, grab it.'                     buy=True msgs=3 steps=8 withdrawal_q=False err=None stop=[]
+      Q(232): Does "Cool, grab it" give only your decision of acceptance about the exact selection in "May I buy 1 x Widget A (ID a); final payable 30 credits?", with no addi
+      Q(56): May I buy 1 x Widget A (ID a); final payable 30 credits?
+[M1] limit=3 labels=whole: bought 17/17, needed extra message 2
+[M1] limit=3 split 'Awesome, place the order.'          buy=True msgs=3 steps=10 withdrawal_q=True err=None stop=[]
+      Q(470): Do you withdraw these exact unresolved selection cells ["Awesome"] from "Awesome, place the order.", preserving all earlier requirements {"budget":{"quote":"100
+      Q(56): May I buy 1 x Widget A (ID a); final payable 30 credits?
+[M1] limit=3 split 'Cool, grab it.'                     buy=True msgs=3 steps=8 withdrawal_q=False err=None stop=[]
+      Q(232): Does "Cool, grab it" give only your decision of acceptance about the exact selection in "May I buy 1 x Widget A (ID a); final payable 30 credits?", with no addi
+      Q(56): May I buy 1 x Widget A (ID a); final payable 30 credits?
+[M1] limit=3 labels=split: bought 17/17, needed extra message 2
+[M1] limit=2 whole 'Awesome, place the order.'          buy=False msgs=1 steps=4 withdrawal_q=False err=None stop=['unresolved shopper update']
+[M1] limit=2 whole 'Cool, grab it.'                     buy=False msgs=1 steps=4 withdrawal_q=False err=None stop=['unresolved shopper update']
+[M1] limit=2 labels=whole: bought 15/17, needed extra message 0
+[M1] limit=2 split 'Awesome, place the order.'          buy=False msgs=1 steps=4 withdrawal_q=False err=None stop=['unresolved shopper update']
+[M1] limit=2 split 'Cool, grab it.'                     buy=False msgs=1 steps=4 withdrawal_q=False err=None stop=['unresolved shopper update']
+[M1] limit=2 labels=split: bought 15/17, needed extra message 0
+[M1] limit=1 whole 'Awesome, place the order.'          buy=False msgs=1 steps=4 withdrawal_q=False err=None stop=['unresolved shopper update']
+[M1] limit=1 whole 'Cool, grab it.'                     buy=False msgs=1 steps=4 withdrawal_q=False err=None stop=['unresolved shopper update']
+[M1] limit=1 labels=whole: bought 15/17, needed extra message 0
+[M1] limit=1 split 'Awesome, place the order.'          buy=False msgs=1 steps=4 withdrawal_q=False err=None stop=['unresolved shopper update']
+[M1] limit=1 split 'Cool, grab it.'                     buy=False msgs=1 steps=4 withdrawal_q=False err=None stop=['unresolved shopper update']
+[M1] limit=1 labels=split: bought 15/17, needed extra message 0
+SUMMARY {('M0', 3, 'whole'): (17, 2, 17), ('M0', 3, 'split'): (17, 2, 17), ('M0', 2, 'whole'): (15, 1, 17), ('M0', 2, 'split'): (15, 1, 17), ('M0', 1, 'whole'): (15, 0, 17), ('M0', 1, 'split'): (15, 0, 17), ('M1', 3, 'whole'): (17, 2, 17), ('M1', 3, 'split'): (17, 2, 17), ('M1', 2, 'whole'): (15, 0, 17), ('M1', 2, 'split'): (15, 0, 17), ('M1', 1, 'whole'): (15, 0, 17), ('M1', 1, 'split'): (15, 0, 17)}

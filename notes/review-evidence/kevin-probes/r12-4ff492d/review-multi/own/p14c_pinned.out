@@ -1,0 +1,8 @@
+agent.py     pin=-                            detail stock ['stock']                     fin=False buys=[] steps=3 infer=5 ev=['record_binding_unresolved'] episode=[] stop=['no verified feasible basket'] esc=None
+agent.py     pin=-                            exact paths, one search row lacks in_stock fin=True buys=[{'product_id': 'a', 'quantity': 1}] steps=5 infer=5 ev=['record_binding_unresolved'] episode=[] stop=[] esc=None
+agent.py     pin=anthropic/claude-haiku-5.5   detail stock ['stock']                     fin=False buys=[] steps=2 infer=3 ev=[] episode=[('unresolved', 'ValueError')] stop=['unresolved'] esc=None
+agent.py     pin=anthropic/claude-haiku-5.5   exact paths, one search row lacks in_stock fin=False buys=[] steps=1 infer=3 ev=[] episode=[('unresolved', 'ValueError')] stop=['unresolved'] esc=None
+agent_v1.py  pin=-                            detail stock ['stock']                     fin=False buys=[] steps=3 infer=5 ev=['record_routes_unresolved'] episode=[] stop=['no verified basket'] esc=None
+agent_v1.py  pin=-                            exact paths, one search row lacks in_stock fin=True buys=[{'product_id': 'a', 'quantity': 1}] steps=5 infer=5 ev=['record_routes_unresolved'] episode=[] stop=[] esc=None
+agent_v1.py  pin=anthropic/claude-haiku-5.5   detail stock ['stock']                     fin=False buys=[] steps=2 infer=3 ev=[] episode=[] stop=['bounded inference unresolved: unbound observed record proposal'] esc=None
+agent_v1.py  pin=anthropic/claude-haiku-5.5   exact paths, one search row lacks in_stock fin=False buys=[] steps=1 infer=3 ev=[] episode=[] stop=['bounded inference unresolved: unbound observed record proposal'] esc=None

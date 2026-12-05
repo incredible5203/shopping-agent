@@ -1,0 +1,6 @@
+with message tool: outcome=BUY h1-r steps=11 inference_requests=14 calls=['search', 'view', 'view', 'view', 'message', 'message', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+   tail: [('obligation', 'staged_cart'), ('inference', 'success'), ('obligation', 'staged_refresh'), ('inference', 'success'), ('obligation', 'goal'), ('episode', 'finished')]
+no message tool: outcome=BUY h1-r steps=9 inference_requests=12 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+   tail: [('obligation', 'staged_cart'), ('inference', 'success'), ('obligation', 'staged_refresh'), ('inference', 'success'), ('obligation', 'goal'), ('episode', 'finished')]
+message maxLength 60: outcome=BUY h1-r steps=9 inference_requests=12 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+   tail: [('obligation', 'staged_cart'), ('inference', 'success'), ('obligation', 'staged_refresh'), ('inference', 'success'), ('obligation', 'goal'), ('episode', 'finished')]

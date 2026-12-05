@@ -1,0 +1,12 @@
+enc=fallback mode=normal   shopper=Yes.               -> orders=['h1-r'] steps=7 msgs=1 diag=[]
+enc=fallback mode=normal   shopper=empty reply ""     -> orders=[] steps=5 msgs=1 diag=['insertion cannot guess a condition or membership', 'no approved non-thinking inference path']
+enc=fallback mode=normal   shopper=ack {"sent":true}  -> orders=[] steps=5 msgs=1 diag=['insertion cannot guess a condition or membership', 'no approved non-thinking inference path']
+enc=fallback mode=stockout shopper=Yes.               -> orders=[] steps=9 msgs=2 diag=['purchase proof is incomplete or infeasible', 'no approved non-thinking inference path'] feasible(h2-b)=None inventory_complete=False
+enc=fallback mode=stockout shopper=empty reply ""     -> orders=[] steps=5 msgs=1 diag=['insertion cannot guess a condition or membership', 'no approved non-thinking inference path'] feasible(h2-b)=None inventory_complete=False
+enc=fallback mode=stockout shopper=ack {"sent":true}  -> orders=[] steps=5 msgs=1 diag=['insertion cannot guess a condition or membership', 'no approved non-thinking inference path'] feasible(h2-b)=None inventory_complete=False
+enc=plain    mode=normal   shopper=Yes.               -> orders=['h1-r'] steps=7 msgs=1 diag=[]
+enc=plain    mode=normal   shopper=empty reply ""     -> orders=[] steps=5 msgs=1 diag=['insertion cannot guess a condition or membership', 'no approved non-thinking inference path']
+enc=plain    mode=normal   shopper=ack {"sent":true}  -> orders=[] steps=5 msgs=1 diag=['insertion cannot guess a condition or membership', 'no approved non-thinking inference path']
+enc=plain    mode=stockout shopper=Yes.               -> orders=['h2-b'] steps=10 msgs=2 diag=[]
+enc=plain    mode=stockout shopper=empty reply ""     -> orders=[] steps=5 msgs=1 diag=['insertion cannot guess a condition or membership', 'no approved non-thinking inference path'] feasible(h2-b)=None inventory_complete=False
+enc=plain    mode=stockout shopper=ack {"sent":true}  -> orders=[] steps=5 msgs=1 diag=['insertion cannot guess a condition or membership', 'no approved non-thinking inference path'] feasible(h2-b)=None inventory_complete=False
