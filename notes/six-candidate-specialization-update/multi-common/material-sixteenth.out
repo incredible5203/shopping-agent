@@ -1,0 +1,53 @@
+........FF....FF......................FF....FF.......................... [ 81%]
+................                                                         [100%]
+=================================== FAILURES ===================================
+_ test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[agent.py-Count me out.-False] _
+tests/test_multi_r6_remediation.py:135: in test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x79ce997c6150>.purchases
+_ test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[agent.py-Count me out.-True] _
+tests/test_multi_r6_remediation.py:135: in test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x79ce996da3f0>.purchases
+_ test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[agent.py-I am not happy with that.-False] _
+tests/test_multi_r6_remediation.py:135: in test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x79ce996f46b0>.purchases
+_ test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[agent.py-I am not happy with that.-True] _
+tests/test_multi_r6_remediation.py:135: in test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x79ce996fa900>.purchases
+_ test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[alternate.py-Count me out.-False] _
+tests/test_multi_r6_remediation.py:135: in test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x79ce993686e0>.purchases
+_ test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[alternate.py-Count me out.-True] _
+tests/test_multi_r6_remediation.py:135: in test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x79ce9936dd00>.purchases
+_ test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[alternate.py-I am not happy with that.-False] _
+tests/test_multi_r6_remediation.py:135: in test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x79ce99a5f230>.purchases
+_ test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[alternate.py-I am not happy with that.-True] _
+tests/test_multi_r6_remediation.py:135: in test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x79ce9936e150>.purchases
+=========================== short test summary info ============================
+FAILED tests/test_multi_r6_remediation.py::test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[agent.py-Count me out.-False]
+FAILED tests/test_multi_r6_remediation.py::test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[agent.py-Count me out.-True]
+FAILED tests/test_multi_r6_remediation.py::test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[agent.py-I am not happy with that.-False]
+FAILED tests/test_multi_r6_remediation.py::test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[agent.py-I am not happy with that.-True]
+FAILED tests/test_multi_r6_remediation.py::test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[alternate.py-Count me out.-False]
+FAILED tests/test_multi_r6_remediation.py::test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[alternate.py-Count me out.-True]
+FAILED tests/test_multi_r6_remediation.py::test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[alternate.py-I am not happy with that.-False]
+FAILED tests/test_multi_r6_remediation.py::test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[alternate.py-I am not happy with that.-True]
+8 failed, 80 passed, 370 deselected in 6.77s

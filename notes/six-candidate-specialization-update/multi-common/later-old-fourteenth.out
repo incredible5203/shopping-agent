@@ -1,0 +1,14 @@
+........................................................................ [  4%]
+........................................................................ [  9%]
+........................................................................ [ 13%]
+F
+=================================== FAILURES ===================================
+_ test_unknown_stance_or_wrong_action_cannot_inherit_purchase_permission[agent.py-This florpens me intensely.] _
+tests/test_multi_r5_remediation.py:166: in test_unknown_stance_or_wrong_action_cannot_inherit_purchase_permission
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7991f141bec0>.purchases
+=========================== short test summary info ============================
+FAILED tests/test_multi_r5_remediation.py::test_unknown_stance_or_wrong_action_cannot_inherit_purchase_permission[agent.py-This florpens me intensely.]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 216 passed in 16.44s

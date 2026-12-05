@@ -22,7 +22,7 @@ from decimal import Decimal, InvalidOperation
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = "single_precision"
-IMPLEMENTATION_ID = "single_precision.obligation_graph.v9"
+IMPLEMENTATION_ID = "single_precision.obligation_graph.v10"
 ABSENT = object()
 
 
@@ -270,6 +270,7 @@ BOUNDARY["single.reply"] += " Return source_clauses:[{quote,kind:answer|neutral|
 BOUNDARY["single.reply"] += " A clause may carry owner:{question_id,role:response|explanation|change,target}. Its proof edge must identify the supplied question, with target only for a change actually in that reply. Split the source answer, its reason and independent requested objects into separate nodes. The answer's Boolean must agree with the source stance. Explaining a prior item is not a new item fact, and an explanation edge is not permission or authority to discard an unowned duty."
 
 BOUNDARY["single.reply"] += " Within the existing interpretation call, a minimal source node may additionally carry speech:{question_id,role:decision|indifference|context,value:boolean|null,referent:proposal|asked_field|previous_item,residual:[]}. Bind a decision to this exact purchase proposal and Boolean; bind indifference only to the actual optional field; context explains a committed update but grants no permission. Preserve every new or uncertain requested object/action/property/qualifier as its own conditions node. Unknown speech roles remain unknown, never fake-complete. The current source_clauses/owner adapter expresses these same roles and is not restricted to known courtesy sentences. A present-tense assertion about the prior item can explain an update without becoming a fact about the proposed product."
+BOUNDARY["single.request"] += " A request with only monetary-relation uncertainty may use complete:false, coverage_complete:true, partial_reason:monetary_relation and money_debts:[{quote:exact complete sentence excluding terminal punctuation,amount,unit:literal source unit}]. Represent every other source duty and every distinct money operand. Such unresolved ledger nodes target only budget; product/procedure/unit uncertainty is not this partial protocol. Keep unknown strictness unknown rather than supplying a fabricated inclusive cap."
 
 
 class DemandGraph:
@@ -334,6 +335,10 @@ class PrecisionProofs:
         self.search_repairs = 0
         self.semantic_jobs = set()
         self.meaning_memo = set()
+        self.monetary_nodes = []
+        self.monetary_registrations = {}
+        self.monetary_attempts = set()
+        self.monetary_requirements = []
         self.read_attempts = Counter()
         self.followups = Counter()
         self.failed_queries = Counter()
@@ -381,7 +386,8 @@ class PrecisionProofs:
         return raw
 
     def configure(self, raw):
-        if not isinstance(raw, dict) or raw.get("complete") is not True or raw.get("coverage_complete") is False:
+        money_partial = isinstance(raw, dict) and raw.get("complete") is False and raw.get("coverage_complete") is True and raw.get("partial_reason") == "monetary_relation" and isinstance(raw.get("money_debts"), list) and bool(raw["money_debts"]) and isinstance(raw.get("clauses"), list) and bool(raw["clauses"])
+        if not isinstance(raw, dict) or raw.get("complete") is not True and not money_partial or raw.get("coverage_complete") is False:
             raise ValueError("request_incomplete")
         items = raw.get("items")
         if not isinstance(items, list) or not items or len(items) > 8:
@@ -491,7 +497,8 @@ class PrecisionProofs:
                 quote = clause.get("quote", "")
                 spans = [m.start() for m in re.finditer(re.escape(quote), self.query)] if quote else []
                 span = [spans[0], spans[0]+len(quote)] if len(spans) == 1 else clause.get("span")
-                if not isinstance(span, list) or len(span) != 2 or any(type(v) is not int for v in span) or self.query[span[0]:span[1]] != quote or clause.get("kind") not in {"hard", "soft", "objective", "procedure", "context"} or not isinstance(clause.get("targets", []), list) or not set(clause.get("targets", [])) <= known or clause.get("kind") != "context" and not clause.get("targets"):
+                monetary_clause = money_partial and clause.get("kind") == "unresolved" and clause.get("targets") == ["budget"] and any(isinstance(n, dict) and n.get("quote") == quote for n in raw.get("money_debts", []))
+                if not isinstance(span, list) or len(span) != 2 or any(type(v) is not int for v in span) or self.query[span[0]:span[1]] != quote or clause.get("kind") not in {"hard", "soft", "objective", "procedure", "context"} and not monetary_clause or not isinstance(clause.get("targets", []), list) or not set(clause.get("targets", [])) <= known or clause.get("kind") != "context" and not clause.get("targets"):
                     self.compile_diagnostic = {"reason": "invalid_clause", "row": index, "clause": copy.deepcopy(clause), "known_targets": sorted(known), "allowed_kinds": ["hard", "soft", "objective", "procedure", "context"], "instruction": "Preserve the actual obligation and use exact source spans and valid stable targets."}
                     raise ValueError("invalid_clause")
                 covered.update(range(*span))
@@ -501,10 +508,19 @@ class PrecisionProofs:
         self.contract, self.items, self.roles = copy.deepcopy(raw), selected, roles
         ceiling, currency = decimal(rules.get("budget")), str(rules.get("money_unit", ""))
         operators = [row[1] for row in self.monetary_comparisons(self.query) if row[0] == ceiling]
-        if self.unproved_money_relation(self.query) or self.monetary_comparisons(self.query) and (not operators or any(value < ceiling for value,_,_ in self.monetary_comparisons(self.query))):
+        debts = self.unattached_money_nodes()
+        supplied = raw.get("money_debts")
+        self.monetary_nodes = debts if money_partial and isinstance(supplied, list) and bool(supplied) and len(supplied) == len(debts) and all(isinstance(row, dict) and row.get("quote") == node["source"] and decimal(row.get("amount")) == node["number"] and row.get("unit") == node["currency"] for row, node in zip(supplied, debts)) else []
+        self.monetary_requirements = [copy.deepcopy(node["prior_edge"]) for node in self.monetary_nodes if node.get("prior_edge")]
+        if self.foreign_financial_operand(self.query) or self.unproved_money_relation(self.query) and not self.monetary_nodes or money_partial and not self.monetary_nodes:
             raise ValueError("unrepresented_money_relation")
-        if operators:
-            self.contract["rules"]["budget_strict"] = any(operators)
+        source_edges = self.monetary_comparisons(self.query)
+        if source_edges:
+            tightest = min(n for n, _, _ in source_edges)
+            self.contract["rules"]["budget"] = tightest
+            self.contract["rules"]["budget_strict"] = any(strict for n, strict, _ in source_edges if n == tightest)
+        elif self.monetary_nodes:
+            self.contract["rules"]["budget"], self.contract["rules"]["budget_strict"] = None, False
         self.opening_claims = {str(c["id"]): copy.deepcopy(c) for c in raw.get("opening_claims", []) if isinstance(c, dict) and c.get("id") and str(c.get("item")) in selected and isinstance(c.get("condition"), dict) and c.get("quote") and c["quote"] in str(lookup(self.opening, c.get("path"), ""))}
         self.numeric_evidence(self.opening, raw)
         self.emit("compiled_request", items=len(selected), conditions=len(known), content_hash=digest(raw))
@@ -1497,7 +1513,13 @@ class PrecisionProofs:
     def over_budget(self, amount):
         policy = self.contract.get("rules", {})
         ceiling = decimal(policy.get("budget"))
-        return ceiling is not None and (amount > ceiling or policy.get("budget_strict") is True and amount == ceiling)
+        if ceiling is not None and (amount > ceiling or policy.get("budget_strict") is True and amount == ceiling):
+            return True
+        for node in getattr(self, "monetary_requirements", []):
+            operation, value = node["relation"], node["number"]
+            if operation == "ge" and amount < value or operation == "gt" and amount <= value or operation == "eq" and amount != value:
+                return True
+        return False
 
     def text_identity(self, value):
         return re.sub(r"\s+|(?<=[a-z])[-_](?=[a-z])", "", str(value).casefold())
@@ -1510,7 +1532,8 @@ class PrecisionProofs:
         # longest suffix wins, so inclusive or negated operators cannot donate
         # an inner strict word to another predicate.
         inclusive = ["less than or equal to", "lower than or equal to", "cheaper than or equal to", "at or below", "at or under", "at most", "no more than", "not more than", "never more than", "no pricier than", "not pricier than", "no dearer than", "not dearer than", "no higher than", "not higher than", "no greater than", "not greater than", "not exceeding", "never exceeding", "does not exceed", "do not exceed", "not above", "not over", "not going above", "not going over", "up to and including", "up to", "a maximum of", "maximum of", "maximum", "an upper limit of", "with a hard limit of", "a hard limit of", "hard limit of", "upper limit of", "a ceiling of", "ceiling of", "within a", "within"]
-        exclusive = ["strictly below", "strictly under", "less than", "lower than", "cheaper than", "under", "below", "beneath", "under the", "below the", "beneath the", "strictly under the", "strictly below the", "short of", "not at least"]
+        inclusive += ["at the very most", "nothing beyond", "a budget topping out at", "budget topping out at"]
+        exclusive = ["strictly below", "strictly under", "less than", "lower than", "lower in price than", "cheaper than", "under", "below", "beneath", "under the", "below the", "beneath the", "strictly under the", "strictly below the", "short of", "not at least", "not reaching"]
         relations = [(phrase.split(), relation) for relation, phrases in ((False, inclusive), (True, exclusive)) for phrase in phrases]
         relations.sort(key=lambda row: len(row[0]), reverse=True)
         output = []
@@ -1519,7 +1542,7 @@ class PrecisionProofs:
             tokens = list(re.finditer(r"[a-z]+", before.casefold()))
             words = [token.group() for token in tokens]
             found = next(((operator, relation) for operator, relation in relations if words[-len(operator):] == operator), None)
-            tail = re.match(r"\s+(?:being\s+the\s+most\s+I(?:\x27ll|\s+will)\s+pay|cap|mark|or\s+(?:less|lower|cheaper|below|under)|at\s+most|max(?:imum)?|tops|inclusive|limit)(?!\w)", statement[operand.end():], re.I)
+            tail = re.match(r"\s+(?:being\s+the\s+most\s+I(?:\x27ll|\s+will)\s+pay|as\s+(?:my|our|the)\s+upper\s+bound|cap|mark|line|or\s+(?:less|lower|cheaper|below|under)|at\s+most|max(?:imum)?|tops|inclusive|limit)(?!\w)", statement[operand.end():], re.I)
             if re.match(r"\s+(?:or\s+(?:more|higher|greater)|at\s+least|min(?:imum)?)(?!\w)", statement[operand.end():], re.I):
                 continue
             inclusion = tail is not None and tail.group().strip().casefold() == "inclusive"
@@ -1532,10 +1555,49 @@ class PrecisionProofs:
             beginning = operand.start()-len(before)+tokens[-width].start() if width else operand.start()
             ending = operand.end()+(tail.end() if tail else 0)
             tail_word = tail.group().strip().lower() if tail else ""
-            if tail_word == "mark" and (not found or not found[1]):
+            if tail_word in {"mark", "line"} and (not found or not found[1]):
                 continue
             output.append((decimal(operand.group(1)), bool(found and found[1]), (beginning,ending)))
+        for operand in re.finditer(r"(?<![\w.+-])([0-9]+(?:\.[0-9]+)?)\s+"+"(?-i:"+re.escape(currency)+")"+r"(?!\w)", statement, re.I):
+            if any(start <= operand.start() and end >= operand.end() for _, _, (start, end) in output):
+                continue
+            cuts = [m.end() for m in re.finditer(r"[;!?\n]|\.(?!\d)", statement[:operand.start()])]
+            start = cuts[-1] if cuts else 0
+            ending = re.search(r"[;!?\n]|\.(?!\d)", statement[operand.end():])
+            end = operand.end()+ending.start() if ending else len(statement)
+            leading = statement[start:operand.start()]
+            tail = statement[operand.end():end]
+            words = re.findall(r"[a-z]+", leading.lower())
+            spending = len(words) >= 3 and words[-3:] in [["i", "can", "spend"], ["we", "can", "spend"], ["i", "may", "spend"], ["we", "may", "spend"]]
+            funds = re.search(r"\b(?:i(?:'ve| have)|we(?:'ve| have))\s+got\s*$", leading, re.I) is not None and re.match(r"\s+to\s+spend\b", tail, re.I) is not None
+            cap = re.search(r"\bnot\s+(?:a(?:\s+single)?|one)\s+\w+\s+(?:over|above)(?:\s+that)?\b|\b(?:that(?:'s| is)|my|our|the)\s+(?:my\s+|our\s+)?ceiling\b", tail, re.I) is not None
+            ambiguous = re.search(r"\d|\b(?:at least|minimum|around|roughly|approximately|or more)\b", tail, re.I) is not None
+            if (spending or funds) and cap and not ambiguous:
+                output.append((decimal(operand.group(1)), False, (start, end)))
         return output
+
+    def resource_count_edge(self, statement, token):
+        """A literal count needs an edge to a validated request owner."""
+        amount = decimal(token.group(1))
+        prefix = re.split(r"[;.!?\n]", statement[:token.start()])[-1]
+        remainder = statement[token.end(1):].split('.')[0]
+        rules = self.contract.get("rules", {})
+        if type(rules.get("questions_limit")) is int and amount == rules["questions_limit"]:
+            dimension = re.match(r"\s+(?:messages?|questions?)\b", remainder, re.I)
+            owner = re.search(r"\bfrom\s+your\s+side\b|\byou\s+(?:may|can|must|shall)\s+(?:send|ask)\b", prefix+remainder, re.I)
+            if dimension and owner:
+                return True
+        if hasattr(self, "limit") and amount == self.limit and re.match(r"\s+steps?\b", remainder, re.I) and re.search(r"\b(?:you|your|agent|maximum|limit|total)\b", prefix+remainder, re.I):
+            return True
+        head = re.findall(r"[a-z]+", prefix.lower())
+        if head[-2:] != ["total", "of"] or not any(word in {"buy", "purchase", "order", "get"} for word in head):
+            return False
+        for item in self.items.values():
+            noun = str(item.get("kind", ""))
+            match = re.search(r"(?<!\w)"+re.escape(noun)+r"s?(?!\w)", remainder, re.I) if noun else None
+            if item.get("quantity") == amount and match and not set(re.findall(r"[a-z]+", remainder[:match.start()].lower())) & {"cost", "price", "pay", "spend", "budget", "fee", "charge"}:
+                return True
+        return False
 
     def foreign_financial_operand(self, statement):
         # A graph money edge must own its literal unit as well as its number.
@@ -1551,6 +1613,8 @@ class PrecisionProofs:
             role_index = role_nodes[-1]
             if role_index==len(tokens)-1 or tokens[role_index]=="total" and tokens[role_index+1] in {"quantity","count","number"}:
                 continue
+            if self.resource_count_edge(statement, edge):
+                continue
             suffix = statement[edge.start(2):]
             if declared and edge.group(1)[:1] not in {"+","-"} and re.match(re.escape(declared)+r"(?!\w)",suffix):
                 continue
@@ -1564,6 +1628,74 @@ class PrecisionProofs:
             if not measurement:
                 return True
         return False
+
+    def unattached_money_nodes(self):
+        currency = str(self.contract.get("rules", {}).get("money_unit", ""))
+        if not currency:
+            return []
+        linked = self.monetary_comparisons(self.query)
+        nodes = []
+        for token in re.finditer(r"(?<![\w.+-])([0-9]+(?:\.[0-9]+)?)\s+"+"(?-i:"+re.escape(currency)+")"+r"(?!\w)", self.query, re.I):
+            if any(start <= token.start() and end >= token.end() for _, _, (start,end) in linked):
+                continue
+            boundaries = [m.end() for m in re.finditer(r"[;!?\n]|\.(?!\d)", self.query[:token.start()])]
+            start = boundaries[-1] if boundaries else 0
+            ending = re.search(r"[;!?\n]|\.(?!\d)", self.query[token.end():])
+            end = token.end()+ending.start() if ending else len(self.query)
+            fragment = self.query[start:end].strip()
+            if self.unproved_money_relation(fragment):
+                count = len(re.findall(r"(?<![\w.+-])[0-9]+(?:\.[0-9]+)?", fragment))
+                leading = self.query[start:token.start()]
+                words = re.findall(r"[a-z]+", leading.lower())
+                prior = None
+                for endings, relation in (([["at", "least"], ["not", "under"], ["not", "below"], ["minimum"], ["minimum", "of"]], "ge"), ([["more", "than"], ["over"], ["above"]], "gt"), ([["exactly"], ["equal", "to"]], "eq")):
+                    suffix = next((ending for ending in endings if words[-len(ending):] == ending), None)
+                    if suffix and (len(words) == len(suffix) or words[-len(suffix)-1] not in {"not", "no", "never"}):
+                        prior = {"relation": relation, "number": decimal(token.group(1)), "currency": currency, "source": fragment}
+                        break
+                nodes.append({"source": fragment, "span": [token.start(), token.end()], "number": decimal(token.group(1)), "currency": currency, "isolated": count == 1, "proved": False, "prior_edge": prior})
+        return nodes
+
+    def resolve_money_node(self, node):
+        """One native graph proof, scoped to this source monetary operand."""
+        stamp = self.request_stamp()
+        identity = digest((node, stamp, self.revision))
+        if identity in self.monetary_attempts or not node["isolated"] or not self.can_probe():
+            return False
+        descriptor = self.action("message")
+        if descriptor is None:
+            return False
+        message = "Budget meaning only. Please restate the complete permitted spending comparison for '"+node["source"]+"' using its exact amount and literal unit. A bare Yes cannot resolve this. Retain every other bound and duty. This is not permission to buy."
+        try:
+            args = self.arguments(descriptor, message=message)
+        except ValueError:
+            return False
+        registration = {"tool": descriptor["name"], "args": copy.deepcopy(args), "source": self.step+1, "request": stamp, "revision": self.revision, "node": copy.deepcopy(node)}
+        self.monetary_registrations[identity] = registration
+        self.monetary_attempts.add(identity)
+        observed = self.call(descriptor, args)
+        actual = self.journal.get(self.step, {})
+        text = self.reply_text(observed, descriptor)
+        if registration["source"] != self.step or actual.get("tool") != registration["tool"] or actual.get("args") != registration["args"] or self.revision != registration["revision"] or self.request_stamp() != stamp or not isinstance(text, str):
+            return False
+        edges = self.monetary_comparisons(text)
+        if len(edges) != 1 or edges[0][0] != node["number"] or self.unproved_money_relation(text) or not self.monetary_assertion_edge(text):
+            self.emit("blocked", reason="monetary_clarification_unresolved", source=node["source"], reply=text)
+            return False
+        number, strict, _ = edges[0]
+        current = decimal(self.contract["rules"].get("budget"))
+        self.contract["rules"]["budget"] = min(current, number) if current is not None else number
+        if current is None or number < current:
+            self.contract["rules"]["budget_strict"] = strict
+        elif number == current:
+            self.contract["rules"]["budget_strict"] = self.contract["rules"].get("budget_strict") is True or strict
+        node["proved"] = True
+        self.revision += 1
+        self.quotes.clear()
+        self.refresh_proofs.clear()
+        self.duties = {k:v for k,v in self.duties.items() if not next((d.get("approval") or d.get("repeat_on_change") for d in self.contract.get("procedures", []) if d["id"] == k), False)}
+        self.emit("money_meaning_resolved", source=node["source"], reply=text, amount=str(number), strict=strict, unit=node["currency"])
+        return True
 
     def unproved_money_relation(self, statement):
         if self.foreign_financial_operand(statement):
@@ -1760,7 +1892,7 @@ class PrecisionProofs:
                   r"(?:that|this) (?:is|s) not what i (?:am|m) after",
                   r"(?:reject|decline|skip|leave) "+item,
                   item+r" (?:isn t|is not) for (?:me|us)", r"i (?:ll|will) pass",
-                  r"let s not", r"i (?:would|d) rather not (?:buy|order|purchase) "+item,
+                  r"let s not", r"i (?:would|d) rather not(?: (?:buy|order|purchase) "+item+r")?",
                   r"not (?:quite )?what (?:i (?:m|am)|we (?:re|are)) looking for", r"so no",
                   r"(?:nah )?(?:that|this) (?:s|is) not the one",
                   r"i (?:d|would) rather you (?:didn t|did not) (?:buy|order|purchase) "+item,
@@ -2417,8 +2549,12 @@ class PrecisionProofs:
                 tied_action = any(self.proposed_action_owner(part, proposition) for part in self.source_parts(source))
                 local_scope = any(isinstance(row,dict) and row.get("kind")=="answer" and isinstance(row.get("quote"),str) and words.lower() in row["quote"].lower() and len(re.findall(r"[a-z]+",row["quote"],re.I))<=2 for row in rows)
                 terminal_particle = len(tokens)==2 and tokens[-1]=="then" and any(isinstance(row,dict) and row.get("kind")=="answer" and words.lower() in str(row.get("quote","")).lower() for row in rows)
-                discourse = (local_scope or terminal_particle) and len(tokens)<=2 and not re.search(r"[-\d]",words) and tied_action
+                refusal_scope = decisions == {False} and any(self.rejection_edge(part, proposition, interpretation) for part in self.source_parts(source))
+                scoped_context = refusal_scope and any(isinstance(row, dict) and row.get("kind") == "neutral" and str(row.get("quote", "")).strip().casefold() == words.casefold() for row in rows)
+                scoped_context |= refusal_scope and len(tokens) == 3 and tokens[:2] == ["to", "be"]
+                discourse = ((local_scope or terminal_particle) and len(tokens)<=2 and tied_action or scoped_context) and not re.search(r"[-\d]",words)
                 observed_values = [str(v) for offer in self.offers.values() for value in offer["fields"].values() for v in (value if isinstance(value,list) else [value]) if isinstance(v,(str,int,float))]
+                observed_values += [str(name) for offer in self.offers.values() for name in offer["fields"]]
                 if not discourse or any(value and self.text_identity(value) in self.text_identity(words) for value in observed_values):
                     return None
             if context:
@@ -3046,6 +3182,11 @@ class PrecisionProofs:
     def plan(self):
         graph = DemandGraph()
         prerequisites = []
+        unresolved_money = next((node for node in self.monetary_nodes if not node["proved"]), None)
+        if unresolved_money is not None:
+            parents = self.add_duties(graph, "before_search")
+            graph.add("goal", [graph.add("money:"+digest(unresolved_money), parents, lambda: self.resolve_money_node(unresolved_money), -110)])
+            return graph
         for identifier, claim in self.opening_claims.items():
             key = "opening:"+identifier
             def confirm(identifier=identifier, claim=claim, key=key):

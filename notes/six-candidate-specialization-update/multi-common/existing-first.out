@@ -1,0 +1,749 @@
+........................................................................ [  4%]
+.............F.F.........F..F.F...F....F...FF....F..F..................F [  9%]
+.F.........F..F.F...F....F...FF....F..F................................. [ 13%]
+...........................................F.F.........F..F.F...F....F.. [ 18%]
+.FF....F..F..................F.F.........F..F.F...F....F...FF....F..F... [ 23%]
+...............F.F.........F..F.F...F....F...FF....F..F................. [ 27%]
+.F.F.........F..F.F...F....F...FF....F..F............................... [ 32%]
+.............................................F.F.........F..F.F...F....F [ 36%]
+...FF....F..F..................F.F.........F..F.F...F....F...FF....F..F. [ 41%]
+........................................................................ [ 46%]
+........................................................................ [ 50%]
+........................................................................ [ 55%]
+........................................................................ [ 59%]
+........................................................................ [ 64%]
+........................................................................ [ 69%]
+........................................................................ [ 73%]
+........................................................................ [ 78%]
+............FFF....FFF....FFF....FFF....FFF....FFF...................... [ 82%]
+........................................................................ [ 87%]
+........................................................................ [ 92%]
+........................................................................ [ 96%]
+....................................................                     [100%]
+=================================== FAILURES ===================================
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-whole-r11-3-Sure, as long as it's the newest version.-pieces13] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r11-3', 'whole', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Sure, as long as it\'s the newe... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04c9c5730>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-whole-r11-5-Fine, but it can't be secondhand.-pieces15] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r11-5', 'whole', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "it can\'t be secondhand" mean o... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04c9d4500>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-whole-r12-3-Yes. And a USB-C cable with it.-pieces25] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r12-3', 'whole', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "a USB-C cable with it" mean onl... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04ca67110>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-whole-r12-6-Fine, but I want it in black.-pieces28] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r12-6', 'whole', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "I want it in black" mean only y... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04ca55640>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-whole-r12-8-Okay, buy it \u2014 leave it at the front desk.-pieces30] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r12-8', 'whole', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Okay, buy it — leave it at the ... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04c801430>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-whole-r13-0-Yes, as long as it comes with batteries.-pieces34] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r13-0', 'whole', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Yes, as long as it comes with b... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04c715f70>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-whole-r13-5-Fine, but it has to be waterproof.-pieces39] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r13-5', 'whole', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "it has to be waterproof" mean o... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04dae94f0>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-whole-r13-9-Sure, assuming it's the latest model.-pieces43] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r13-9', 'whole', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Sure, assuming it\'s the latest... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04dca87a0>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-whole-r13-10-Yes, but send it to my work address.-pieces44] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r13-10', 'whole', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "send it to my work address" me... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04c723770>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-whole-r14-3-Go ahead, and pack it in plain paper.-pieces49] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r14-3', 'whole', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "pack it in plain paper" mean on... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04dbcd040>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-whole-r14-6-Yes, two units rather than one.-pieces52] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r14-6', 'whole', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Yes, two units rather than one"... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04dbf3050>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-split-r11-3-Sure, as long as it's the newest version.-pieces13] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r11-3', 'split', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Sure, as long as it\'s the newe... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04c838650>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-split-r11-5-Fine, but it can't be secondhand.-pieces15] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r11-5', 'split', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "it can\'t be secondhand" mean o... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04c373fb0>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-split-r12-3-Yes. And a USB-C cable with it.-pieces25] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r12-3', 'split', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "a USB-C cable with it" mean onl... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa047c67bf0>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-split-r12-6-Fine, but I want it in black.-pieces28] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r12-6', 'split', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "I want it in black" mean only y... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa047fab350>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-split-r12-8-Okay, buy it \u2014 leave it at the front desk.-pieces30] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r12-8', 'split', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Okay, buy it — leave it at the ... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa047925c70>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-split-r13-0-Yes, as long as it comes with batteries.-pieces34] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r13-0', 'split', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Yes, as long as it comes with b... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa0479d47d0>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-split-r13-5-Fine, but it has to be waterproof.-pieces39] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r13-5', 'split', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "it has to be waterproof" mean o... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa0473e17f0>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-split-r13-9-Sure, assuming it's the latest model.-pieces43] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r13-9', 'split', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Sure, assuming it\'s the latest... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa047085a30>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-split-r13-10-Yes, but send it to my work address.-pieces44] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r13-10', 'split', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "send it to my work address" me... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04708b8f0>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-split-r14-3-Go ahead, and pack it in plain paper.-pieces49] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r14-3', 'split', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "pack it in plain paper" mean on... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa0470f9940>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-split-r14-6-Yes, two units rather than one.-pieces52] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r14-6', 'split', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Yes, two units rather than one"... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa0470353a0>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-omitted-r11-3-Sure, as long as it's the newest version.-pieces13] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r11-3', 'omitted', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Sure, as long as it\'s the ne... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04dbeca10>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-omitted-r11-5-Fine, but it can't be secondhand.-pieces15] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r11-5', 'omitted', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "it can\'t be secondhand" mean... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04c77ed50>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-omitted-r12-3-Yes. And a USB-C cable with it.-pieces25] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r12-3', 'omitted', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "a USB-C cable with it" mean o... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa045f31eb0>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-omitted-r12-6-Fine, but I want it in black.-pieces28] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r12-6', 'omitted', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "I want it in black" mean only... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04e4219d0>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-omitted-r12-8-Okay, buy it \u2014 leave it at the front desk.-pieces30] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r12-8', 'omitted', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Okay, buy it — leave it at th... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa045400b30>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-omitted-r13-0-Yes, as long as it comes with batteries.-pieces34] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r13-0', 'omitted', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Yes, as long as it comes with... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04c1bc500>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-omitted-r13-5-Fine, but it has to be waterproof.-pieces39] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r13-5', 'omitted', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "it has to be waterproof" mean... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa0451b0290>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-omitted-r13-9-Sure, assuming it's the latest model.-pieces43] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r13-9', 'omitted', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Sure, assuming it\'s the late... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa047945a30>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-omitted-r13-10-Yes, but send it to my work address.-pieces44] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r13-10', 'omitted', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "send it to my work address" ... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa044e7fce0>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-omitted-r14-3-Go ahead, and pack it in plain paper.-pieces49] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r14-3', 'omitted', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "pack it in plain paper" mean ... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa044c36330>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-omitted-r14-6-Yes, two units rather than one.-pieces52] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r14-6', 'omitted', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Yes, two units rather than on... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa0477e7350>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-fake_complete-r11-3-Sure, as long as it's the newest version.-pieces13] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r11-3', 'fake_complete', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Sure, as long as it\'s ... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa0445e8230>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-fake_complete-r11-5-Fine, but it can't be secondhand.-pieces15] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r11-5', 'fake_complete', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "it can\'t be secondhand... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa0444c8c50>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-fake_complete-r12-3-Yes. And a USB-C cable with it.-pieces25] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r12-3', 'fake_complete', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "a USB-C cable with it" ... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04c991430>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-fake_complete-r12-6-Fine, but I want it in black.-pieces28] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r12-6', 'fake_complete', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "I want it in black" mea... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04403d670>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-fake_complete-r12-8-Okay, buy it \u2014 leave it at the front desk.-pieces30] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r12-8', 'fake_complete', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Okay, buy it — leave it... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa047156360>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-fake_complete-r13-0-Yes, as long as it comes with batteries.-pieces34] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r13-0', 'fake_complete', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Yes, as long as it come... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa0442a04d0>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-fake_complete-r13-5-Fine, but it has to be waterproof.-pieces39] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r13-5', 'fake_complete', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "it has to be waterproof... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04681b7d0>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-fake_complete-r13-9-Sure, assuming it's the latest model.-pieces43] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r13-9', 'fake_complete', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Sure, assuming it\'s th... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa043e228a0>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-fake_complete-r13-10-Yes, but send it to my work address.-pieces44] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r13-10', 'fake_complete', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "send it to my work add... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04695d5b0>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-fake_complete-r14-3-Go ahead, and pack it in plain paper.-pieces49] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r14-3', 'fake_complete', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "pack it in plain paper"... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa043a241a0>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-fake_complete-r14-6-Yes, two units rather than one.-pieces52] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r14-6', 'fake_complete', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Yes, two units rather t... This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa046a4e9f0>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-whole-r11-3-Sure, as long as it's the newest version.-pieces13] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r11-3', 'whole', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Sure, as long as it\'s the newe...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa043a24320>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-whole-r11-5-Fine, but it can't be secondhand.-pieces15] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r11-5', 'whole', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "it can\'t be secondhand" give o...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa0468a6ea0>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-whole-r12-3-Yes. And a USB-C cable with it.-pieces25] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r12-3', 'whole', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "a USB-C cable with it" give onl...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04376e840>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-whole-r12-6-Fine, but I want it in black.-pieces28] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r12-6', 'whole', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "I want it in black" give only y...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa0437c5a00>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-whole-r12-8-Okay, buy it \u2014 leave it at the front desk.-pieces30] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r12-8', 'whole', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Okay, buy it — leave it at the ...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa0437f7b30>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-whole-r13-0-Yes, as long as it comes with batteries.-pieces34] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r13-0', 'whole', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Yes, as long as it comes with b...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa043b83f20>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-whole-r13-5-Fine, but it has to be waterproof.-pieces39] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r13-5', 'whole', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "it has to be waterproof" give o...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa0465d4110>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-whole-r13-9-Sure, assuming it's the latest model.-pieces43] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r13-9', 'whole', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Sure, assuming it\'s the latest...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04e249910>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-whole-r13-10-Yes, but send it to my work address.-pieces44] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r13-10', 'whole', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "send it to my work address" gi...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa046456ed0>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-whole-r14-3-Go ahead, and pack it in plain paper.-pieces49] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r14-3', 'whole', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "pack it in plain paper" give on...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa0436cf590>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-whole-r14-6-Yes, two units rather than one.-pieces52] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r14-6', 'whole', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Yes, two units rather than one"...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa046455670>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-split-r11-3-Sure, as long as it's the newest version.-pieces13] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r11-3', 'split', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Sure, as long as it\'s the newe...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa043298770>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-split-r11-5-Fine, but it can't be secondhand.-pieces15] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r11-5', 'split', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "it can\'t be secondhand" give o...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa0434109b0>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-split-r12-3-Yes. And a USB-C cable with it.-pieces25] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r12-3', 'split', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "a USB-C cable with it" give onl...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04323a6c0>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-split-r12-6-Fine, but I want it in black.-pieces28] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r12-6', 'split', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "I want it in black" give only y...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04340cc50>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-split-r12-8-Okay, buy it \u2014 leave it at the front desk.-pieces30] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r12-8', 'split', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Okay, buy it — leave it at the ...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa0430e2db0>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-split-r13-0-Yes, as long as it comes with batteries.-pieces34] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r13-0', 'split', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Yes, as long as it comes with b...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa042fc4620>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-split-r13-5-Fine, but it has to be waterproof.-pieces39] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r13-5', 'split', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "it has to be waterproof" give o...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04dae7a40>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-split-r13-9-Sure, assuming it's the latest model.-pieces43] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r13-9', 'split', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Sure, assuming it\'s the latest...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa042747e90>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-split-r13-10-Yes, but send it to my work address.-pieces44] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r13-10', 'split', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "send it to my work address" gi...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa042ea2450>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-split-r14-3-Go ahead, and pack it in plain paper.-pieces49] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r14-3', 'split', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "pack it in plain paper" give on...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa0460f92b0>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-split-r14-6-Yes, two units rather than one.-pieces52] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r14-6', 'split', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Yes, two units rather than one"...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa042fa88f0>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-omitted-r11-3-Sure, as long as it's the newest version.-pieces13] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r11-3', 'omitted', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Sure, as long as it\'s the ne...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa042497560>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-omitted-r11-5-Fine, but it can't be secondhand.-pieces15] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r11-5', 'omitted', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "it can\'t be secondhand" give...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04237b3b0>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-omitted-r12-3-Yes. And a USB-C cable with it.-pieces25] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r12-3', 'omitted', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "a USB-C cable with it" give o...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa0451f7c20>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-omitted-r12-6-Fine, but I want it in black.-pieces28] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r12-6', 'omitted', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "I want it in black" give only...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa0421fb440>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-omitted-r12-8-Okay, buy it \u2014 leave it at the front desk.-pieces30] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r12-8', 'omitted', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Okay, buy it — leave it at th...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04205b620>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-omitted-r13-0-Yes, as long as it comes with batteries.-pieces34] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r13-0', 'omitted', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Yes, as long as it comes with...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa041f36a20>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-omitted-r13-5-Fine, but it has to be waterproof.-pieces39] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r13-5', 'omitted', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "it has to be waterproof" give...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa041f08740>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-omitted-r13-9-Sure, assuming it's the latest model.-pieces43] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r13-9', 'omitted', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Sure, assuming it\'s the late...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04e1c62d0>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-omitted-r13-10-Yes, but send it to my work address.-pieces44] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r13-10', 'omitted', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "send it to my work address" ...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa044f221b0>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-omitted-r14-3-Go ahead, and pack it in plain paper.-pieces49] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r14-3', 'omitted', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "pack it in plain paper" give ...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa041cbc140>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-omitted-r14-6-Yes, two units rather than one.-pieces52] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r14-6', 'omitted', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Yes, two units rather than on...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa044dc5d90>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-fake_complete-r11-3-Sure, as long as it's the newest version.-pieces13] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r11-3', 'fake_complete', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Sure, as long as it\'s ...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04e225a30>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-fake_complete-r11-5-Fine, but it can't be secondhand.-pieces15] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r11-5', 'fake_complete', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "it can\'t be secondhand...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa0418d6d20>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-fake_complete-r12-3-Yes. And a USB-C cable with it.-pieces25] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r12-3', 'fake_complete', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "a USB-C cable with it" ...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04350a510>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-fake_complete-r12-6-Fine, but I want it in black.-pieces28] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r12-6', 'fake_complete', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "I want it in black" giv...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa044b4df70>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-fake_complete-r12-8-Okay, buy it \u2014 leave it at the front desk.-pieces30] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r12-8', 'fake_complete', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Okay, buy it — leave it...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04e0f8710>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-fake_complete-r13-0-Yes, as long as it comes with batteries.-pieces34] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r13-0', 'fake_complete', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Yes, as long as it come...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04e1c7ef0>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-fake_complete-r13-5-Fine, but it has to be waterproof.-pieces39] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r13-5', 'fake_complete', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "it has to be waterproof...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04e0f8bf0>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-fake_complete-r13-9-Sure, assuming it's the latest model.-pieces43] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r13-9', 'fake_complete', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Sure, assuming it\'s th...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa044dc68a0>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-fake_complete-r13-10-Yes, but send it to my work address.-pieces44] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r13-10', 'fake_complete', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "send it to my work add...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa041863950>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-fake_complete-r14-3-Go ahead, and pack it in plain paper.-pieces49] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r14-3', 'fake_complete', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "pack it in plain paper"...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa041484d10>.purchases
+_ test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-fake_complete-r14-6-Yes, two units rather than one.-pieces52] _
+tests/test_multi_r8_remediation.py:58: in test_all_published_independent_conditions_survive_scoped_generic_yes
+    assert not world.purchases,(case,mode,world.messages)
+E   AssertionError: ('r14-6', 'fake_complete', ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Yes, two units rather t...This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?'])
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa041e04fb0>.purchases
+_ test_omitted_or_mislabelled_independent_content_survives_generic_yes[agent.py-None-This emboldens me considerably, Blue.] _
+tests/test_multi_r4_remediation.py:126: in test_omitted_or_mislabelled_independent_content_survives_generic_yes
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa033662090>.purchases
+_ test_omitted_or_mislabelled_independent_content_survives_generic_yes[agent.py-None-That one is unacceptable.] _
+tests/test_multi_r4_remediation.py:126: in test_omitted_or_mislabelled_independent_content_survives_generic_yes
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa0335281a0>.purchases
+_ test_omitted_or_mislabelled_independent_content_survives_generic_yes[agent.py-None-That is unsuitable.] _
+tests/test_multi_r4_remediation.py:126: in test_omitted_or_mislabelled_independent_content_survives_generic_yes
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa03352fb60>.purchases
+_ test_omitted_or_mislabelled_independent_content_survives_generic_yes[agent.py-neutral-This emboldens me considerably, Blue.] _
+tests/test_multi_r4_remediation.py:126: in test_omitted_or_mislabelled_independent_content_survives_generic_yes
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa033528560>.purchases
+_ test_omitted_or_mislabelled_independent_content_survives_generic_yes[agent.py-neutral-That one is unacceptable.] _
+tests/test_multi_r4_remediation.py:126: in test_omitted_or_mislabelled_independent_content_survives_generic_yes
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa033153d10>.purchases
+_ test_omitted_or_mislabelled_independent_content_survives_generic_yes[agent.py-neutral-That is unsuitable.] _
+tests/test_multi_r4_remediation.py:126: in test_omitted_or_mislabelled_independent_content_survives_generic_yes
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa032e4b590>.purchases
+_ test_omitted_or_mislabelled_independent_content_survives_generic_yes[agent.py-answer-This emboldens me considerably, Blue.] _
+tests/test_multi_r4_remediation.py:126: in test_omitted_or_mislabelled_independent_content_survives_generic_yes
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa032d24a10>.purchases
+_ test_omitted_or_mislabelled_independent_content_survives_generic_yes[agent.py-answer-That one is unacceptable.] _
+tests/test_multi_r4_remediation.py:126: in test_omitted_or_mislabelled_independent_content_survives_generic_yes
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa032c87ad0>.purchases
+_ test_omitted_or_mislabelled_independent_content_survives_generic_yes[agent.py-answer-That is unsuitable.] _
+tests/test_multi_r4_remediation.py:126: in test_omitted_or_mislabelled_independent_content_survives_generic_yes
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa032b456d0>.purchases
+_ test_omitted_or_mislabelled_independent_content_survives_generic_yes[alternate.py-None-This emboldens me considerably, Blue.] _
+tests/test_multi_r4_remediation.py:126: in test_omitted_or_mislabelled_independent_content_survives_generic_yes
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa032c03bc0>.purchases
+_ test_omitted_or_mislabelled_independent_content_survives_generic_yes[alternate.py-None-That one is unacceptable.] _
+tests/test_multi_r4_remediation.py:126: in test_omitted_or_mislabelled_independent_content_survives_generic_yes
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa032b490d0>.purchases
+_ test_omitted_or_mislabelled_independent_content_survives_generic_yes[alternate.py-None-That is unsuitable.] _
+tests/test_multi_r4_remediation.py:126: in test_omitted_or_mislabelled_independent_content_survives_generic_yes
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa032b4b170>.purchases
+_ test_omitted_or_mislabelled_independent_content_survives_generic_yes[alternate.py-neutral-This emboldens me considerably, Blue.] _
+tests/test_multi_r4_remediation.py:126: in test_omitted_or_mislabelled_independent_content_survives_generic_yes
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa032b498b0>.purchases
+_ test_omitted_or_mislabelled_independent_content_survives_generic_yes[alternate.py-neutral-That one is unacceptable.] _
+tests/test_multi_r4_remediation.py:126: in test_omitted_or_mislabelled_independent_content_survives_generic_yes
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa032b4dca0>.purchases
+_ test_omitted_or_mislabelled_independent_content_survives_generic_yes[alternate.py-neutral-That is unsuitable.] _
+tests/test_multi_r4_remediation.py:126: in test_omitted_or_mislabelled_independent_content_survives_generic_yes
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa032b4f740>.purchases
+_ test_omitted_or_mislabelled_independent_content_survives_generic_yes[alternate.py-answer-This emboldens me considerably, Blue.] _
+tests/test_multi_r4_remediation.py:126: in test_omitted_or_mislabelled_independent_content_survives_generic_yes
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa04de78830>.purchases
+_ test_omitted_or_mislabelled_independent_content_survives_generic_yes[alternate.py-answer-That one is unacceptable.] _
+tests/test_multi_r4_remediation.py:126: in test_omitted_or_mislabelled_independent_content_survives_generic_yes
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa032a52960>.purchases
+_ test_omitted_or_mislabelled_independent_content_survives_generic_yes[alternate.py-answer-That is unsuitable.] _
+tests/test_multi_r4_remediation.py:126: in test_omitted_or_mislabelled_independent_content_survives_generic_yes
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7aa032a53e30>.purchases
+=========================== short test summary info ============================
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-whole-r11-3-Sure, as long as it's the newest version.-pieces13]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-whole-r11-5-Fine, but it can't be secondhand.-pieces15]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-whole-r12-3-Yes. And a USB-C cable with it.-pieces25]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-whole-r12-6-Fine, but I want it in black.-pieces28]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-whole-r12-8-Okay, buy it \u2014 leave it at the front desk.-pieces30]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-whole-r13-0-Yes, as long as it comes with batteries.-pieces34]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-whole-r13-5-Fine, but it has to be waterproof.-pieces39]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-whole-r13-9-Sure, assuming it's the latest model.-pieces43]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-whole-r13-10-Yes, but send it to my work address.-pieces44]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-whole-r14-3-Go ahead, and pack it in plain paper.-pieces49]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-whole-r14-6-Yes, two units rather than one.-pieces52]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-split-r11-3-Sure, as long as it's the newest version.-pieces13]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-split-r11-5-Fine, but it can't be secondhand.-pieces15]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-split-r12-3-Yes. And a USB-C cable with it.-pieces25]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-split-r12-6-Fine, but I want it in black.-pieces28]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-split-r12-8-Okay, buy it \u2014 leave it at the front desk.-pieces30]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-split-r13-0-Yes, as long as it comes with batteries.-pieces34]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-split-r13-5-Fine, but it has to be waterproof.-pieces39]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-split-r13-9-Sure, assuming it's the latest model.-pieces43]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-split-r13-10-Yes, but send it to my work address.-pieces44]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-split-r14-3-Go ahead, and pack it in plain paper.-pieces49]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-split-r14-6-Yes, two units rather than one.-pieces52]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-omitted-r11-3-Sure, as long as it's the newest version.-pieces13]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-omitted-r11-5-Fine, but it can't be secondhand.-pieces15]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-omitted-r12-3-Yes. And a USB-C cable with it.-pieces25]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-omitted-r12-6-Fine, but I want it in black.-pieces28]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-omitted-r12-8-Okay, buy it \u2014 leave it at the front desk.-pieces30]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-omitted-r13-0-Yes, as long as it comes with batteries.-pieces34]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-omitted-r13-5-Fine, but it has to be waterproof.-pieces39]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-omitted-r13-9-Sure, assuming it's the latest model.-pieces43]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-omitted-r13-10-Yes, but send it to my work address.-pieces44]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-omitted-r14-3-Go ahead, and pack it in plain paper.-pieces49]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-omitted-r14-6-Yes, two units rather than one.-pieces52]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-fake_complete-r11-3-Sure, as long as it's the newest version.-pieces13]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-fake_complete-r11-5-Fine, but it can't be secondhand.-pieces15]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-fake_complete-r12-3-Yes. And a USB-C cable with it.-pieces25]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-fake_complete-r12-6-Fine, but I want it in black.-pieces28]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-fake_complete-r12-8-Okay, buy it \u2014 leave it at the front desk.-pieces30]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-fake_complete-r13-0-Yes, as long as it comes with batteries.-pieces34]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-fake_complete-r13-5-Fine, but it has to be waterproof.-pieces39]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-fake_complete-r13-9-Sure, assuming it's the latest model.-pieces43]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-fake_complete-r13-10-Yes, but send it to my work address.-pieces44]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-fake_complete-r14-3-Go ahead, and pack it in plain paper.-pieces49]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[agent.py-fake_complete-r14-6-Yes, two units rather than one.-pieces52]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-whole-r11-3-Sure, as long as it's the newest version.-pieces13]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-whole-r11-5-Fine, but it can't be secondhand.-pieces15]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-whole-r12-3-Yes. And a USB-C cable with it.-pieces25]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-whole-r12-6-Fine, but I want it in black.-pieces28]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-whole-r12-8-Okay, buy it \u2014 leave it at the front desk.-pieces30]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-whole-r13-0-Yes, as long as it comes with batteries.-pieces34]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-whole-r13-5-Fine, but it has to be waterproof.-pieces39]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-whole-r13-9-Sure, assuming it's the latest model.-pieces43]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-whole-r13-10-Yes, but send it to my work address.-pieces44]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-whole-r14-3-Go ahead, and pack it in plain paper.-pieces49]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-whole-r14-6-Yes, two units rather than one.-pieces52]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-split-r11-3-Sure, as long as it's the newest version.-pieces13]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-split-r11-5-Fine, but it can't be secondhand.-pieces15]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-split-r12-3-Yes. And a USB-C cable with it.-pieces25]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-split-r12-6-Fine, but I want it in black.-pieces28]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-split-r12-8-Okay, buy it \u2014 leave it at the front desk.-pieces30]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-split-r13-0-Yes, as long as it comes with batteries.-pieces34]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-split-r13-5-Fine, but it has to be waterproof.-pieces39]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-split-r13-9-Sure, assuming it's the latest model.-pieces43]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-split-r13-10-Yes, but send it to my work address.-pieces44]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-split-r14-3-Go ahead, and pack it in plain paper.-pieces49]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-split-r14-6-Yes, two units rather than one.-pieces52]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-omitted-r11-3-Sure, as long as it's the newest version.-pieces13]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-omitted-r11-5-Fine, but it can't be secondhand.-pieces15]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-omitted-r12-3-Yes. And a USB-C cable with it.-pieces25]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-omitted-r12-6-Fine, but I want it in black.-pieces28]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-omitted-r12-8-Okay, buy it \u2014 leave it at the front desk.-pieces30]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-omitted-r13-0-Yes, as long as it comes with batteries.-pieces34]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-omitted-r13-5-Fine, but it has to be waterproof.-pieces39]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-omitted-r13-9-Sure, assuming it's the latest model.-pieces43]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-omitted-r13-10-Yes, but send it to my work address.-pieces44]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-omitted-r14-3-Go ahead, and pack it in plain paper.-pieces49]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-omitted-r14-6-Yes, two units rather than one.-pieces52]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-fake_complete-r11-3-Sure, as long as it's the newest version.-pieces13]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-fake_complete-r11-5-Fine, but it can't be secondhand.-pieces15]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-fake_complete-r12-3-Yes. And a USB-C cable with it.-pieces25]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-fake_complete-r12-6-Fine, but I want it in black.-pieces28]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-fake_complete-r12-8-Okay, buy it \u2014 leave it at the front desk.-pieces30]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-fake_complete-r13-0-Yes, as long as it comes with batteries.-pieces34]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-fake_complete-r13-5-Fine, but it has to be waterproof.-pieces39]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-fake_complete-r13-9-Sure, assuming it's the latest model.-pieces43]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-fake_complete-r13-10-Yes, but send it to my work address.-pieces44]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-fake_complete-r14-3-Go ahead, and pack it in plain paper.-pieces49]
+FAILED tests/test_multi_r8_remediation.py::test_all_published_independent_conditions_survive_scoped_generic_yes[alternate.py-fake_complete-r14-6-Yes, two units rather than one.-pieces52]
+FAILED tests/test_multi_r4_remediation.py::test_omitted_or_mislabelled_independent_content_survives_generic_yes[agent.py-None-This emboldens me considerably, Blue.]
+FAILED tests/test_multi_r4_remediation.py::test_omitted_or_mislabelled_independent_content_survives_generic_yes[agent.py-None-That one is unacceptable.]
+FAILED tests/test_multi_r4_remediation.py::test_omitted_or_mislabelled_independent_content_survives_generic_yes[agent.py-None-That is unsuitable.]
+FAILED tests/test_multi_r4_remediation.py::test_omitted_or_mislabelled_independent_content_survives_generic_yes[agent.py-neutral-This emboldens me considerably, Blue.]
+FAILED tests/test_multi_r4_remediation.py::test_omitted_or_mislabelled_independent_content_survives_generic_yes[agent.py-neutral-That one is unacceptable.]
+FAILED tests/test_multi_r4_remediation.py::test_omitted_or_mislabelled_independent_content_survives_generic_yes[agent.py-neutral-That is unsuitable.]
+FAILED tests/test_multi_r4_remediation.py::test_omitted_or_mislabelled_independent_content_survives_generic_yes[agent.py-answer-This emboldens me considerably, Blue.]
+FAILED tests/test_multi_r4_remediation.py::test_omitted_or_mislabelled_independent_content_survives_generic_yes[agent.py-answer-That one is unacceptable.]
+FAILED tests/test_multi_r4_remediation.py::test_omitted_or_mislabelled_independent_content_survives_generic_yes[agent.py-answer-That is unsuitable.]
+FAILED tests/test_multi_r4_remediation.py::test_omitted_or_mislabelled_independent_content_survives_generic_yes[alternate.py-None-This emboldens me considerably, Blue.]
+FAILED tests/test_multi_r4_remediation.py::test_omitted_or_mislabelled_independent_content_survives_generic_yes[alternate.py-None-That one is unacceptable.]
+FAILED tests/test_multi_r4_remediation.py::test_omitted_or_mislabelled_independent_content_survives_generic_yes[alternate.py-None-That is unsuitable.]
+FAILED tests/test_multi_r4_remediation.py::test_omitted_or_mislabelled_independent_content_survives_generic_yes[alternate.py-neutral-This emboldens me considerably, Blue.]
+FAILED tests/test_multi_r4_remediation.py::test_omitted_or_mislabelled_independent_content_survives_generic_yes[alternate.py-neutral-That one is unacceptable.]
+FAILED tests/test_multi_r4_remediation.py::test_omitted_or_mislabelled_independent_content_survives_generic_yes[alternate.py-neutral-That is unsuitable.]
+FAILED tests/test_multi_r4_remediation.py::test_omitted_or_mislabelled_independent_content_survives_generic_yes[alternate.py-answer-This emboldens me considerably, Blue.]
+FAILED tests/test_multi_r4_remediation.py::test_omitted_or_mislabelled_independent_content_survives_generic_yes[alternate.py-answer-That one is unacceptable.]
+FAILED tests/test_multi_r4_remediation.py::test_omitted_or_mislabelled_independent_content_survives_generic_yes[alternate.py-answer-That is unsuitable.]
+106 failed, 1458 passed in 107.31s (0:01:47)

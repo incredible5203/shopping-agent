@@ -1,0 +1,78 @@
+......................................................F......F......F... [ 39%]
+...F......F......F......F......F........................................ [ 79%]
+...................................FF.                                   [100%]
+=================================== FAILURES ===================================
+_ test_material_source_survives_false_roles_and_bare_meaning_yes[agent.py-whole-Sure, as long as it is the blue one.] _
+tests/test_multi_specialization_common.py:53: in test_material_source_survives_false_roles_and_bare_meaning_yes
+    assert not world.purchases,world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Sure, as long as it is the blue one" mean only you...? This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7dad4efc07d0>.purchases
+_ test_material_source_survives_false_roles_and_bare_meaning_yes[agent.py-split-Sure, as long as it is the blue one.] _
+tests/test_multi_specialization_common.py:53: in test_material_source_survives_false_roles_and_bare_meaning_yes
+    assert not world.purchases,world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Sure, as long as it is the blue one" mean only you...? This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7dad4edcfe00>.purchases
+_ test_material_source_survives_false_roles_and_bare_meaning_yes[agent.py-omitted-Sure, as long as it is the blue one.] _
+tests/test_multi_specialization_common.py:53: in test_material_source_survives_false_roles_and_bare_meaning_yes
+    assert not world.purchases,world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Sure, as long as it is the blue one" mean only you...? This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7dad4f5bf110>.purchases
+_ test_material_source_survives_false_roles_and_bare_meaning_yes[agent.py-forged_complete-Sure, as long as it is the blue one.] _
+tests/test_multi_specialization_common.py:53: in test_material_source_survives_false_roles_and_bare_meaning_yes
+    assert not world.purchases,world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Sure, as long as it is the blue one" mean only you...? This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7dad4df0c380>.purchases
+_ test_material_source_survives_false_roles_and_bare_meaning_yes[alternate.py-whole-Sure, as long as it is the blue one.] _
+tests/test_multi_specialization_common.py:53: in test_material_source_survives_false_roles_and_bare_meaning_yes
+    assert not world.purchases,world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Sure, as long as it is the blue one" give only you... This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7dad4df362d0>.purchases
+_ test_material_source_survives_false_roles_and_bare_meaning_yes[alternate.py-split-Sure, as long as it is the blue one.] _
+tests/test_multi_specialization_common.py:53: in test_material_source_survives_false_roles_and_bare_meaning_yes
+    assert not world.purchases,world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Sure, as long as it is the blue one" give only you... This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7dad4df36d80>.purchases
+_ test_material_source_survives_false_roles_and_bare_meaning_yes[alternate.py-omitted-Sure, as long as it is the blue one.] _
+tests/test_multi_specialization_common.py:53: in test_material_source_survives_false_roles_and_bare_meaning_yes
+    assert not world.purchases,world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Sure, as long as it is the blue one" give only you... This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7dad4df44290>.purchases
+_ test_material_source_survives_false_roles_and_bare_meaning_yes[alternate.py-forged_complete-Sure, as long as it is the blue one.] _
+tests/test_multi_specialization_common.py:53: in test_material_source_survives_false_roles_and_bare_meaning_yes
+    assert not world.purchases,world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Sure, as long as it is the blue one" give only you... This meaning answer is not permission to place an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E   assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7dad4df47ad0>.purchases
+_ test_exact_punctuation_spanning_withdrawal_does_not_consume_sibling[agent.py-. Include a cable.] _
+tests/test_multi_specialization_common.py:126: in test_exact_punctuation_spanning_withdrawal_does_not_consume_sibling
+    assert bool(world.purchases) is (not tail),world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "That one, yes" mean only your acceptance of the ex...? This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E   assert True is not '. Include a cable.'
+E    +  where True = bool([{'product_id': 'a', 'quantity': 1}])
+E    +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7dad4de35790>.purchases
+_ test_exact_punctuation_spanning_withdrawal_does_not_consume_sibling[alternate.py-] _
+tests/test_multi_specialization_common.py:126: in test_exact_punctuation_spanning_withdrawal_does_not_consume_sibling
+    assert bool(world.purchases) is (not tail),world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "That one, yes" give only your decision of acceptan... a); final payable 30 credits?", with no additional request? This meaning answer is not permission to place an order.']
+E   assert False is not ''
+E    +  where False = bool([])
+E    +    where [] = <h7.World object at 0x7dad4e0e3200>.purchases
+=========================== short test summary info ============================
+FAILED tests/test_multi_specialization_common.py::test_material_source_survives_false_roles_and_bare_meaning_yes[agent.py-whole-Sure, as long as it is the blue one.]
+FAILED tests/test_multi_specialization_common.py::test_material_source_survives_false_roles_and_bare_meaning_yes[agent.py-split-Sure, as long as it is the blue one.]
+FAILED tests/test_multi_specialization_common.py::test_material_source_survives_false_roles_and_bare_meaning_yes[agent.py-omitted-Sure, as long as it is the blue one.]
+FAILED tests/test_multi_specialization_common.py::test_material_source_survives_false_roles_and_bare_meaning_yes[agent.py-forged_complete-Sure, as long as it is the blue one.]
+FAILED tests/test_multi_specialization_common.py::test_material_source_survives_false_roles_and_bare_meaning_yes[alternate.py-whole-Sure, as long as it is the blue one.]
+FAILED tests/test_multi_specialization_common.py::test_material_source_survives_false_roles_and_bare_meaning_yes[alternate.py-split-Sure, as long as it is the blue one.]
+FAILED tests/test_multi_specialization_common.py::test_material_source_survives_false_roles_and_bare_meaning_yes[alternate.py-omitted-Sure, as long as it is the blue one.]
+FAILED tests/test_multi_specialization_common.py::test_material_source_survives_false_roles_and_bare_meaning_yes[alternate.py-forged_complete-Sure, as long as it is the blue one.]
+FAILED tests/test_multi_specialization_common.py::test_exact_punctuation_spanning_withdrawal_does_not_consume_sibling[agent.py-. Include a cable.]
+FAILED tests/test_multi_specialization_common.py::test_exact_punctuation_spanning_withdrawal_does_not_consume_sibling[alternate.py-]
+10 failed, 172 passed in 13.32s

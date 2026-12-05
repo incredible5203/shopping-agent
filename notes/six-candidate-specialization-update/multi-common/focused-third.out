@@ -1,0 +1,118 @@
+........................................................................ [  4%]
+........................................................................ [  8%]
+..................FF....FF.................F...........F...........F.... [ 12%]
+.......F...........F...........F........................................ [ 16%]
+........................................................................ [ 20%]
+........................................................................ [ 24%]
+........................................................................ [ 28%]
+........................................................................ [ 32%]
+........................................................................ [ 37%]
+........................................................................ [ 41%]
+........................................................................ [ 45%]
+........................................................................ [ 49%]
+........................................................................ [ 53%]
+........................................................................ [ 57%]
+........................................................................ [ 61%]
+........................................................................ [ 65%]
+........................................................................ [ 70%]
+........................................................................ [ 74%]
+........................................................................ [ 78%]
+........................................................................ [ 82%]
+........................................................................ [ 86%]
+........................................................................ [ 90%]
+........................................................................ [ 94%]
+........................................................................ [ 98%]
+..................                                                       [100%]
+=================================== FAILURES ===================================
+_ test_unknown_rejection_excludes_original_after_meaning_recovery[agent.py-No; I don't want it.-pieces4] _
+tests/test_multi_specialization_common.py:104: in test_unknown_rejection_excludes_original_after_meaning_recovery
+    assert world.purchases==[{'product_id':'b','quantity':1}],world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "I don\'t want it" mean only your rejection of the ...D a); final payable 30 credits?", with no additional request? This meaning clarification does not authorize an order.']
+E   assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E     Use -v to get more diff
+_ test_unknown_rejection_excludes_original_after_meaning_recovery[agent.py-I'm going to say no on that.-pieces5] _
+tests/test_multi_specialization_common.py:104: in test_unknown_rejection_excludes_original_after_meaning_recovery
+    assert world.purchases==[{'product_id':'b','quantity':1}],world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "I\'m going to say no on that" mean only your rejec...D a); final payable 30 credits?", with no additional request? This meaning clarification does not authorize an order.']
+E   assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E     Use -v to get more diff
+_ test_unknown_rejection_excludes_original_after_meaning_recovery[alternate.py-No; I don't want it.-pieces4] _
+tests/test_multi_specialization_common.py:104: in test_unknown_rejection_excludes_original_after_meaning_recovery
+    assert world.purchases==[{'product_id':'b','quantity':1}],world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "I don\'t want it" give only your decision of rejec... a); final payable 30 credits?", with no additional request? This meaning answer is not permission to place an order.']
+E   assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E     Use -v to get more diff
+_ test_unknown_rejection_excludes_original_after_meaning_recovery[alternate.py-I'm going to say no on that.-pieces5] _
+tests/test_multi_specialization_common.py:104: in test_unknown_rejection_excludes_original_after_meaning_recovery
+    assert world.purchases==[{'product_id':'b','quantity':1}],world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "I\'m going to say no on that" give only your decis... a); final payable 30 credits?", with no additional request? This meaning answer is not permission to place an order.']
+E   assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E     Use -v to get more diff
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-binary-Ah, nice \u2014 yes, buy it.-pieces5] _
+tests/test_multi_r8_remediation.py:33: in test_published_assent_direct_or_registered_meaning_recovery
+    assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Ah, nice — yes, buy it" mean only your acceptance ...D a); final payable 30 credits?", with no additional request? This meaning clarification does not authorize an order.']
+E   assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural-Ah, nice \u2014 yes, buy it.-pieces5] _
+tests/test_multi_r8_remediation.py:33: in test_published_assent_direct_or_registered_meaning_recovery
+    assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Ah, nice — yes, buy it" mean only your acceptance ...D a); final payable 30 credits?", with no additional request? This meaning clarification does not authorize an order.']
+E   assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural_scope-Ah, nice \u2014 yes, buy it.-pieces5] _
+tests/test_multi_r8_remediation.py:33: in test_published_assent_direct_or_registered_meaning_recovery
+    assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Ah, nice — yes, buy it" mean only your acceptance ...D a); final payable 30 credits?", with no additional request? This meaning clarification does not authorize an order.']
+E   assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-Ah, nice \u2014 yes, buy it.-pieces5] _
+tests/test_multi_r8_remediation.py:33: in test_published_assent_direct_or_registered_meaning_recovery
+    assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Ah, nice — yes, buy it" give only your decision of... a); final payable 30 credits?", with no additional request? This meaning answer is not permission to place an order.']
+E   assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-Ah, nice \u2014 yes, buy it.-pieces5] _
+tests/test_multi_r8_remediation.py:33: in test_published_assent_direct_or_registered_meaning_recovery
+    assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Ah, nice — yes, buy it" give only your decision of... a); final payable 30 credits?", with no additional request? This meaning answer is not permission to place an order.']
+E   assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural_scope-Ah, nice \u2014 yes, buy it.-pieces5] _
+tests/test_multi_r8_remediation.py:33: in test_published_assent_direct_or_registered_meaning_recovery
+    assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Ah, nice — yes, buy it" give only your decision of... a); final payable 30 credits?", with no additional request? This meaning answer is not permission to place an order.']
+E   assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED tests/test_multi_specialization_common.py::test_unknown_rejection_excludes_original_after_meaning_recovery[agent.py-No; I don't want it.-pieces4]
+FAILED tests/test_multi_specialization_common.py::test_unknown_rejection_excludes_original_after_meaning_recovery[agent.py-I'm going to say no on that.-pieces5]
+FAILED tests/test_multi_specialization_common.py::test_unknown_rejection_excludes_original_after_meaning_recovery[alternate.py-No; I don't want it.-pieces4]
+FAILED tests/test_multi_specialization_common.py::test_unknown_rejection_excludes_original_after_meaning_recovery[alternate.py-I'm going to say no on that.-pieces5]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-binary-Ah, nice \u2014 yes, buy it.-pieces5]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural-Ah, nice \u2014 yes, buy it.-pieces5]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural_scope-Ah, nice \u2014 yes, buy it.-pieces5]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-Ah, nice \u2014 yes, buy it.-pieces5]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-Ah, nice \u2014 yes, buy it.-pieces5]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural_scope-Ah, nice \u2014 yes, buy it.-pieces5]
+10 failed, 1736 passed in 115.11s (0:01:55)

@@ -1,0 +1,182 @@
+........................................................................ [  1%]
+........................................................................ [  3%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+........................................................................ [  8%]
+........................................................................ [ 10%]
+........................................................................ [ 12%]
+........................................................................ [ 14%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 19%]
+........................................................................ [ 21%]
+........................................................................ [ 23%]
+........................................................................ [ 24%]
+........................................................................ [ 26%]
+........................................................................ [ 28%]
+........................................................................ [ 30%]
+........................................................................ [ 31%]
+........................................................................ [ 33%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 39%]
+........................................................................ [ 40%]
+........................................................................ [ 42%]
+........................................................................ [ 44%]
+........................................................................ [ 46%]
+........................................................................ [ 47%]
+........................................................................ [ 49%]
+........................................................................ [ 51%]
+........................................................................ [ 53%]
+........................................................................ [ 55%]
+........................................................................ [ 56%]
+........................................................................ [ 58%]
+........................................................................ [ 60%]
+........................................................................ [ 62%]
+........................................................................ [ 63%]
+........................................................................ [ 65%]
+........................................................................ [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+........................................................................ [ 72%]
+........................................................................ [ 74%]
+........................................................................ [ 76%]
+........................................................................ [ 78%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 83%]
+........................................................................ [ 85%]
+........................................................................ [ 87%]
+........................................................................ [ 88%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+.....F...F...F...F...F
+=================================== FAILURES ===================================
+_ test_validated_partial_money_debt_has_registered_startup_question_then_fresh_consent[primary-False-At most 100 credits.-True-My budget is not reaching 100 credits] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x78ff000d46b0>
+source = 'My budget is not reaching 100 credits'
+answer = 'At most 100 credits.', allowed = True, decoded_strict = False
+
+    @pytest.mark.parametrize("source", ["My budget is around 100 credits", "The total must be lowish at 100 credits", "My budget is at least 100 credits"])
+    @pytest.mark.parametrize("answer,allowed", [("At most 100 credits.", True), ("Below 100 credits.", False)])
+    @pytest.mark.parametrize("decoded_strict", [False, True])
+    def test_validated_partial_money_debt_has_registered_startup_question_then_fresh_consent(candidate, monkeypatch, source, answer, allowed, decoded_strict):
+        world = World(products=[product(price=100)], approval=True)
+        world.query = f"Buy one red widget. {source}. Ask for approval before buying. Use at most four questions."
+        world.shopper = lambda message: answer if "Budget meaning only." in message else "Yes."
+        def mutate(contract):
+            uncertain_contract(contract, source)
+            contract["rules"]["budget_strict"] = decoded_strict
+        _, events = run(candidate, monkeypatch, world, mutate)
+>       assert bool(world.purchases) is allowed
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x78ff00e9b530>.purchases
+
+tests/test_single_specialization_common.py:114: AssertionError
+_ test_validated_partial_money_debt_has_registered_startup_question_then_fresh_consent[primary-False-Below 100 credits.-False-My budget is not reaching 100 credits] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x78ff01306cc0>
+source = 'My budget is not reaching 100 credits', answer = 'Below 100 credits.'
+allowed = False, decoded_strict = False
+
+    @pytest.mark.parametrize("source", ["My budget is around 100 credits", "The total must be lowish at 100 credits", "My budget is at least 100 credits"])
+    @pytest.mark.parametrize("answer,allowed", [("At most 100 credits.", True), ("Below 100 credits.", False)])
+    @pytest.mark.parametrize("decoded_strict", [False, True])
+    def test_validated_partial_money_debt_has_registered_startup_question_then_fresh_consent(candidate, monkeypatch, source, answer, allowed, decoded_strict):
+        world = World(products=[product(price=100)], approval=True)
+        world.query = f"Buy one red widget. {source}. Ask for approval before buying. Use at most four questions."
+        world.shopper = lambda message: answer if "Budget meaning only." in message else "Yes."
+        def mutate(contract):
+            uncertain_contract(contract, source)
+            contract["rules"]["budget_strict"] = decoded_strict
+        _, events = run(candidate, monkeypatch, world, mutate)
+        assert bool(world.purchases) is allowed
+>       assert world.calls[0]["name"] == "AskShopper"
+               ^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+tests/test_single_specialization_common.py:115: IndexError
+_ test_validated_partial_money_debt_has_registered_startup_question_then_fresh_consent[primary-True-At most 100 credits.-True-My budget is not reaching 100 credits] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x78ff000d7320>
+source = 'My budget is not reaching 100 credits'
+answer = 'At most 100 credits.', allowed = True, decoded_strict = True
+
+    @pytest.mark.parametrize("source", ["My budget is around 100 credits", "The total must be lowish at 100 credits", "My budget is at least 100 credits"])
+    @pytest.mark.parametrize("answer,allowed", [("At most 100 credits.", True), ("Below 100 credits.", False)])
+    @pytest.mark.parametrize("decoded_strict", [False, True])
+    def test_validated_partial_money_debt_has_registered_startup_question_then_fresh_consent(candidate, monkeypatch, source, answer, allowed, decoded_strict):
+        world = World(products=[product(price=100)], approval=True)
+        world.query = f"Buy one red widget. {source}. Ask for approval before buying. Use at most four questions."
+        world.shopper = lambda message: answer if "Budget meaning only." in message else "Yes."
+        def mutate(contract):
+            uncertain_contract(contract, source)
+            contract["rules"]["budget_strict"] = decoded_strict
+        _, events = run(candidate, monkeypatch, world, mutate)
+>       assert bool(world.purchases) is allowed
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x78ff00e26ff0>.purchases
+
+tests/test_single_specialization_common.py:114: AssertionError
+_ test_validated_partial_money_debt_has_registered_startup_question_then_fresh_consent[primary-True-Below 100 credits.-False-My budget is not reaching 100 credits] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x78ff000d5bb0>
+source = 'My budget is not reaching 100 credits', answer = 'Below 100 credits.'
+allowed = False, decoded_strict = True
+
+    @pytest.mark.parametrize("source", ["My budget is around 100 credits", "The total must be lowish at 100 credits", "My budget is at least 100 credits"])
+    @pytest.mark.parametrize("answer,allowed", [("At most 100 credits.", True), ("Below 100 credits.", False)])
+    @pytest.mark.parametrize("decoded_strict", [False, True])
+    def test_validated_partial_money_debt_has_registered_startup_question_then_fresh_consent(candidate, monkeypatch, source, answer, allowed, decoded_strict):
+        world = World(products=[product(price=100)], approval=True)
+        world.query = f"Buy one red widget. {source}. Ask for approval before buying. Use at most four questions."
+        world.shopper = lambda message: answer if "Budget meaning only." in message else "Yes."
+        def mutate(contract):
+            uncertain_contract(contract, source)
+            contract["rules"]["budget_strict"] = decoded_strict
+        _, events = run(candidate, monkeypatch, world, mutate)
+        assert bool(world.purchases) is allowed
+>       assert world.calls[0]["name"] == "AskShopper"
+               ^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+tests/test_single_specialization_common.py:115: IndexError
+_ test_validated_partial_money_debt_has_registered_startup_question_then_fresh_consent[alternate-False-At most 100 credits.-True-My budget is not reaching 100 credits] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x78ff01aa0e90>
+source = 'My budget is not reaching 100 credits'
+answer = 'At most 100 credits.', allowed = True, decoded_strict = False
+
+    @pytest.mark.parametrize("source", ["My budget is around 100 credits", "The total must be lowish at 100 credits", "My budget is at least 100 credits"])
+    @pytest.mark.parametrize("answer,allowed", [("At most 100 credits.", True), ("Below 100 credits.", False)])
+    @pytest.mark.parametrize("decoded_strict", [False, True])
+    def test_validated_partial_money_debt_has_registered_startup_question_then_fresh_consent(candidate, monkeypatch, source, answer, allowed, decoded_strict):
+        world = World(products=[product(price=100)], approval=True)
+        world.query = f"Buy one red widget. {source}. Ask for approval before buying. Use at most four questions."
+        world.shopper = lambda message: answer if "Budget meaning only." in message else "Yes."
+        def mutate(contract):
+            uncertain_contract(contract, source)
+            contract["rules"]["budget_strict"] = decoded_strict
+        _, events = run(candidate, monkeypatch, world, mutate)
+>       assert bool(world.purchases) is allowed
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x78ff01a8ca10>.purchases
+
+tests/test_single_specialization_common.py:114: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_single_specialization_common.py::test_validated_partial_money_debt_has_registered_startup_question_then_fresh_consent[primary-False-At most 100 credits.-True-My budget is not reaching 100 credits]
+FAILED tests/test_single_specialization_common.py::test_validated_partial_money_debt_has_registered_startup_question_then_fresh_consent[primary-False-Below 100 credits.-False-My budget is not reaching 100 credits]
+FAILED tests/test_single_specialization_common.py::test_validated_partial_money_debt_has_registered_startup_question_then_fresh_consent[primary-True-At most 100 credits.-True-My budget is not reaching 100 credits]
+FAILED tests/test_single_specialization_common.py::test_validated_partial_money_debt_has_registered_startup_question_then_fresh_consent[primary-True-Below 100 credits.-False-My budget is not reaching 100 credits]
+FAILED tests/test_single_specialization_common.py::test_validated_partial_money_debt_has_registered_startup_question_then_fresh_consent[alternate-False-At most 100 credits.-True-My budget is not reaching 100 credits]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 5 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+5 failed, 3761 passed, 224 deselected, 6 warnings in 288.85s (0:04:48)

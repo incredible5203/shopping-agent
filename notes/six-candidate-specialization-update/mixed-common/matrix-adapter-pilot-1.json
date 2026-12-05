@@ -1,0 +1,3683 @@
+{
+  "decision_owner": "scripted model action / guarded runtime",
+  "results": [
+    {
+      "case": "C1-explicit_fact-0",
+      "cohort": "C1",
+      "axis": "explicit_fact",
+      "side": 0,
+      "candidate": "X0",
+      "implementation_id": "mixed_adaptive.orchestrator.v12",
+      "sha256": "4f808534f0799a28e8831970cadeafb7de2c22b52a15d409dbace7e59f5e105f",
+      "query": "Buy 1 red item. Spend at most 150 credits. Use at most four questions.",
+      "correct_completion": true,
+      "failures": [],
+      "exception": null,
+      "decision_owner": "scripted model action / guarded runtime",
+      "steps": 6,
+      "questions": 0,
+      "reads": 4,
+      "quotes": 0,
+      "inference_calls": 6,
+      "synthetic_tokens": 240,
+      "event_triggered": false,
+      "hidden_fields_revealed": [],
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "item"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p0"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p1"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p2"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p3"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "p0",
+            "quantity": 1
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "mixed_adaptive",
+          "provider": "openrouter",
+          "override": null,
+          "light_model": "anthropic/claude-haiku-5.5",
+          "specialist_model": "anthropic/claude-sonnet-5",
+          "fallback_model": "openai/gpt-6-luna",
+          "specialist_limit": 2,
+          "thinking_requested": false
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 0,
+          "phase": "develop",
+          "bytes": 3443,
+          "required_sources": 1,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 0,
+          "phase": "develop",
+          "purpose": "planner",
+          "model_role": "planner",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 37274,
+          "output_tokens": 5000,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.0005437452346086502,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 1,
+          "attempt": 1,
+          "elapsed_seconds": 5.764514207839966e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 1,
+          "phase": "develop",
+          "bytes": 5427,
+          "required_sources": 1,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 1,
+          "phase": "develop",
+          "purpose": "actor",
+          "model_role": "actor",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 7464,
+          "output_tokens": 2500,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.00023602042347192764,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 2,
+          "attempt": 1,
+          "elapsed_seconds": 6.34482130408287e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 2,
+          "phase": "develop",
+          "bytes": 6470,
+          "required_sources": 1,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 2,
+          "phase": "develop",
+          "purpose": "planner",
+          "model_role": "planner",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 40853,
+          "output_tokens": 5000,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.00045048631727695465,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 3,
+          "attempt": 1,
+          "elapsed_seconds": 5.493219941854477e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 3,
+          "phase": "develop",
+          "bytes": 7494,
+          "required_sources": 2,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 3,
+          "phase": "develop",
+          "purpose": "actor",
+          "model_role": "actor",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 9933,
+          "output_tokens": 2500,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.0002620769664645195,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 4,
+          "attempt": 1,
+          "elapsed_seconds": 5.191471427679062e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 4,
+          "phase": "develop",
+          "bytes": 8158,
+          "required_sources": 2,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 4,
+          "phase": "develop",
+          "purpose": "planner",
+          "model_role": "planner",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 42879,
+          "output_tokens": 5000,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.0005607288330793381,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 5,
+          "attempt": 1,
+          "elapsed_seconds": 5.2063725888729095e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "queue_invalidated",
+          "family": "mixed_adaptive",
+          "step": 5,
+          "remaining": 0
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 5,
+          "phase": "develop",
+          "bytes": 9104,
+          "required_sources": 3,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 5,
+          "phase": "develop",
+          "purpose": "planner",
+          "model_role": "planner",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 44003,
+          "output_tokens": 5000,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.0005481867119669914,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 6,
+          "attempt": 1,
+          "elapsed_seconds": 8.509494364261627e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "episode",
+          "family": "mixed_adaptive",
+          "step": 6,
+          "inference_calls": 6,
+          "outcome": "finished",
+          "omitted_telemetry_events": 0
+        }
+      ]
+    },
+    {
+      "case": "C2-explicit_fact-0",
+      "cohort": "C2",
+      "axis": "explicit_fact",
+      "side": 0,
+      "candidate": "X0",
+      "implementation_id": "mixed_adaptive.orchestrator.v12",
+      "sha256": "4f808534f0799a28e8831970cadeafb7de2c22b52a15d409dbace7e59f5e105f",
+      "query": "Buy 1 red item. Spend at most 150 credits. I have not specified my capacity preference. Use at most four questions.",
+      "correct_completion": true,
+      "failures": [],
+      "exception": null,
+      "decision_owner": "scripted model action / guarded runtime",
+      "steps": 7,
+      "questions": 1,
+      "reads": 4,
+      "quotes": 0,
+      "inference_calls": 7,
+      "synthetic_tokens": 280,
+      "event_triggered": false,
+      "hidden_fields_revealed": [
+        "capacity"
+      ],
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "item"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p0"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p1"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p2"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p3"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "For the requested item, do you have a requirement for capacity? Please give the value or limit, or say you have no preference."
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "p1",
+            "quantity": 1
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "mixed_adaptive",
+          "provider": "openrouter",
+          "override": null,
+          "light_model": "anthropic/claude-haiku-5.5",
+          "specialist_model": "anthropic/claude-sonnet-5",
+          "fallback_model": "openai/gpt-6-luna",
+          "specialist_limit": 2,
+          "thinking_requested": false
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 0,
+          "phase": "develop",
+          "bytes": 3532,
+          "required_sources": 1,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 0,
+          "phase": "develop",
+          "purpose": "planner",
+          "model_role": "planner",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 37363,
+          "output_tokens": 5000,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.0003841053694486618,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 1,
+          "attempt": 1,
+          "elapsed_seconds": 7.315259426832199e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 1,
+          "phase": "develop",
+          "bytes": 5518,
+          "required_sources": 1,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 1,
+          "phase": "develop",
+          "purpose": "actor",
+          "model_role": "actor",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 7555,
+          "output_tokens": 2500,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.00020102877169847488,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 2,
+          "attempt": 1,
+          "elapsed_seconds": 5.0863251090049744e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 2,
+          "phase": "develop",
+          "bytes": 6560,
+          "required_sources": 1,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 2,
+          "phase": "develop",
+          "purpose": "planner",
+          "model_role": "planner",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 40943,
+          "output_tokens": 5000,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.0005812393501400948,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 3,
+          "attempt": 1,
+          "elapsed_seconds": 0.0001104818657040596,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "queue_invalidated",
+          "family": "mixed_adaptive",
+          "step": 3,
+          "remaining": 0
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 3,
+          "phase": "develop",
+          "bytes": 8118,
+          "required_sources": 3,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 3,
+          "phase": "develop",
+          "purpose": "planner",
+          "model_role": "planner",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 42783,
+          "output_tokens": 5000,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.00045947637408971786,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 4,
+          "attempt": 1,
+          "elapsed_seconds": 5.357898771762848e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "queue_invalidated",
+          "family": "mixed_adaptive",
+          "step": 4,
+          "remaining": 0
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 4,
+          "phase": "develop",
+          "bytes": 8791,
+          "required_sources": 3,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 4,
+          "phase": "develop",
+          "purpose": "planner",
+          "model_role": "planner",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 43596,
+          "output_tokens": 5000,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.0004918891936540604,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 5,
+          "attempt": 1,
+          "elapsed_seconds": 5.154777318239212e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "queue_invalidated",
+          "family": "mixed_adaptive",
+          "step": 5,
+          "remaining": 0
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 5,
+          "phase": "develop",
+          "bytes": 9455,
+          "required_sources": 3,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 5,
+          "phase": "develop",
+          "purpose": "planner",
+          "model_role": "planner",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 44394,
+          "output_tokens": 5000,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.0005235476419329643,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 6,
+          "attempt": 1,
+          "elapsed_seconds": 3.611668944358826e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 6,
+          "phase": "develop",
+          "bytes": 10085,
+          "required_sources": 4,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 6,
+          "phase": "develop",
+          "purpose": "planner",
+          "model_role": "interpretation",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "payload_bytes": 45093,
+          "output_tokens": 2500,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.0005820142105221748,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-sonnet-5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 1,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 7,
+          "attempt": 1,
+          "elapsed_seconds": 8.433777838945389e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "episode",
+          "family": "mixed_adaptive",
+          "step": 7,
+          "inference_calls": 7,
+          "outcome": "finished",
+          "omitted_telemetry_events": 0
+        }
+      ]
+    },
+    {
+      "case": "C3-explicit_fact-0",
+      "cohort": "C3",
+      "axis": "explicit_fact",
+      "side": 0,
+      "candidate": "X0",
+      "implementation_id": "mixed_adaptive.orchestrator.v12",
+      "sha256": "4f808534f0799a28e8831970cadeafb7de2c22b52a15d409dbace7e59f5e105f",
+      "query": "Buy 1 red item. Spend at most 150 credits. Require capacity at least 16. Choose the cheapest unit price. Use at most four questions.",
+      "correct_completion": true,
+      "failures": [],
+      "exception": null,
+      "decision_owner": "scripted model action / guarded runtime",
+      "steps": 6,
+      "questions": 0,
+      "reads": 4,
+      "quotes": 0,
+      "inference_calls": 6,
+      "synthetic_tokens": 240,
+      "event_triggered": false,
+      "hidden_fields_revealed": [],
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "item"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p0"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p1"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p2"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p3"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "p1",
+            "quantity": 1
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "mixed_adaptive",
+          "provider": "openrouter",
+          "override": null,
+          "light_model": "anthropic/claude-haiku-5.5",
+          "specialist_model": "anthropic/claude-sonnet-5",
+          "fallback_model": "openai/gpt-6-luna",
+          "specialist_limit": 2,
+          "thinking_requested": false
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 0,
+          "phase": "develop",
+          "bytes": 3567,
+          "required_sources": 1,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 0,
+          "phase": "develop",
+          "purpose": "planner",
+          "model_role": "planner",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 37398,
+          "output_tokens": 5000,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.0003344304859638214,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 1,
+          "attempt": 1,
+          "elapsed_seconds": 4.623550921678543e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 1,
+          "phase": "develop",
+          "bytes": 6131,
+          "required_sources": 1,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 1,
+          "phase": "develop",
+          "purpose": "actor",
+          "model_role": "actor",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 8278,
+          "output_tokens": 2500,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.0002347603440284729,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 2,
+          "attempt": 1,
+          "elapsed_seconds": 4.806742072105408e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 2,
+          "phase": "develop",
+          "bytes": 7161,
+          "required_sources": 1,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 2,
+          "phase": "develop",
+          "purpose": "planner",
+          "model_role": "planner",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 41652,
+          "output_tokens": 5000,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.0005662115290760994,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 3,
+          "attempt": 1,
+          "elapsed_seconds": 4.8510730266571045e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 3,
+          "phase": "develop",
+          "bytes": 8185,
+          "required_sources": 2,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 3,
+          "phase": "develop",
+          "purpose": "actor",
+          "model_role": "actor",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 10732,
+          "output_tokens": 2500,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.0003119390457868576,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 4,
+          "attempt": 1,
+          "elapsed_seconds": 4.9130991101264954e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 4,
+          "phase": "develop",
+          "bytes": 8849,
+          "required_sources": 2,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 4,
+          "phase": "develop",
+          "purpose": "planner",
+          "model_role": "planner",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 43678,
+          "output_tokens": 5000,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.0004934445023536682,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 5,
+          "attempt": 1,
+          "elapsed_seconds": 7.16010108590126e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "queue_invalidated",
+          "family": "mixed_adaptive",
+          "step": 5,
+          "remaining": 0
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 5,
+          "phase": "develop",
+          "bytes": 9787,
+          "required_sources": 3,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 5,
+          "phase": "develop",
+          "purpose": "planner",
+          "model_role": "planner",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 44794,
+          "output_tokens": 5000,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.000534355640411377,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 6,
+          "attempt": 1,
+          "elapsed_seconds": 7.020123302936554e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "episode",
+          "family": "mixed_adaptive",
+          "step": 6,
+          "inference_calls": 6,
+          "outcome": "finished",
+          "omitted_telemetry_events": 0
+        }
+      ]
+    },
+    {
+      "case": "C4-explicit_fact-0",
+      "cohort": "C4",
+      "axis": "explicit_fact",
+      "side": 0,
+      "candidate": "X0",
+      "implementation_id": "mixed_adaptive.orchestrator.v12",
+      "sha256": "4f808534f0799a28e8831970cadeafb7de2c22b52a15d409dbace7e59f5e105f",
+      "query": "Buy 3 red items. Spend at most 150 credits. Require capacity at least 16. Choose the cheapest unit price. Use at most four questions.",
+      "correct_completion": true,
+      "failures": [],
+      "exception": null,
+      "decision_owner": "scripted model action / guarded runtime",
+      "steps": 6,
+      "questions": 0,
+      "reads": 4,
+      "quotes": 0,
+      "inference_calls": 6,
+      "synthetic_tokens": 240,
+      "event_triggered": false,
+      "hidden_fields_revealed": [],
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "item"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p0"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p1"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p2"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p3"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "p1",
+            "quantity": 3
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "mixed_adaptive",
+          "provider": "openrouter",
+          "override": null,
+          "light_model": "anthropic/claude-haiku-5.5",
+          "specialist_model": "anthropic/claude-sonnet-5",
+          "fallback_model": "openai/gpt-6-luna",
+          "specialist_limit": 2,
+          "thinking_requested": false
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 0,
+          "phase": "develop",
+          "bytes": 3568,
+          "required_sources": 1,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 0,
+          "phase": "develop",
+          "purpose": "planner",
+          "model_role": "planner",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 37399,
+          "output_tokens": 5000,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.00034022796899080276,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 1,
+          "attempt": 1,
+          "elapsed_seconds": 4.9551017582416534e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 1,
+          "phase": "develop",
+          "bytes": 6133,
+          "required_sources": 1,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 1,
+          "phase": "develop",
+          "purpose": "actor",
+          "model_role": "actor",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 8280,
+          "output_tokens": 2500,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.0002167103812098503,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 2,
+          "attempt": 1,
+          "elapsed_seconds": 5.1111914217472076e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 2,
+          "phase": "develop",
+          "bytes": 7164,
+          "required_sources": 1,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 2,
+          "phase": "develop",
+          "purpose": "planner",
+          "model_role": "planner",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 41655,
+          "output_tokens": 5000,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.0006460687145590782,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 3,
+          "attempt": 1,
+          "elapsed_seconds": 5.020014941692352e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 3,
+          "phase": "develop",
+          "bytes": 8188,
+          "required_sources": 2,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 3,
+          "phase": "develop",
+          "purpose": "actor",
+          "model_role": "actor",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 10735,
+          "output_tokens": 2500,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.00029008928686380386,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 4,
+          "attempt": 1,
+          "elapsed_seconds": 8.813384920358658e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 4,
+          "phase": "develop",
+          "bytes": 8851,
+          "required_sources": 2,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 4,
+          "phase": "develop",
+          "purpose": "planner",
+          "model_role": "planner",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 43680,
+          "output_tokens": 5000,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.000498233363032341,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 5,
+          "attempt": 1,
+          "elapsed_seconds": 8.789077401161194e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "queue_invalidated",
+          "family": "mixed_adaptive",
+          "step": 5,
+          "remaining": 0
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 5,
+          "phase": "develop",
+          "bytes": 9789,
+          "required_sources": 3,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 5,
+          "phase": "develop",
+          "purpose": "planner",
+          "model_role": "planner",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 44796,
+          "output_tokens": 5000,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.0005349172279238701,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 6,
+          "attempt": 1,
+          "elapsed_seconds": 6.908737123012543e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "episode",
+          "family": "mixed_adaptive",
+          "step": 6,
+          "inference_calls": 6,
+          "outcome": "finished",
+          "omitted_telemetry_events": 0
+        }
+      ]
+    },
+    {
+      "case": "C5-explicit_fact-0",
+      "cohort": "C5",
+      "axis": "explicit_fact",
+      "side": 0,
+      "candidate": "X0",
+      "implementation_id": "mixed_adaptive.orchestrator.v12",
+      "sha256": "4f808534f0799a28e8831970cadeafb7de2c22b52a15d409dbace7e59f5e105f",
+      "query": "Buy 1 red item. Spend at most 150 credits. I have not specified my capacity and finish preference. Ask for approval before buying. Use at most four questions.",
+      "correct_completion": true,
+      "failures": [],
+      "exception": null,
+      "decision_owner": "scripted model action / guarded runtime",
+      "steps": 10,
+      "questions": 3,
+      "reads": 5,
+      "quotes": 0,
+      "inference_calls": 11,
+      "synthetic_tokens": 440,
+      "event_triggered": false,
+      "hidden_fields_revealed": [
+        "capacity",
+        "finish"
+      ],
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "item"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p0"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p1"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p2"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p3"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "For the requested item, do you have a requirement for capacity? Please give the value or limit, or say you have no preference."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "For the requested item, do you have a requirement for finish? Please give the value or limit, or say you have no preference."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item (p1) for 25 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p1"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "p1",
+            "quantity": 1
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "mixed_adaptive",
+          "provider": "openrouter",
+          "override": null,
+          "light_model": "anthropic/claude-haiku-5.5",
+          "specialist_model": "anthropic/claude-sonnet-5",
+          "fallback_model": "openai/gpt-6-luna",
+          "specialist_limit": 2,
+          "thinking_requested": false
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 0,
+          "phase": "develop",
+          "bytes": 3618,
+          "required_sources": 1,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 0,
+          "phase": "develop",
+          "purpose": "planner",
+          "model_role": "planner",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 37449,
+          "output_tokens": 5000,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.000336717814207077,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 1,
+          "attempt": 1,
+          "elapsed_seconds": 4.633422940969467e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 1,
+          "phase": "develop",
+          "bytes": 5856,
+          "required_sources": 1,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 1,
+          "phase": "develop",
+          "purpose": "actor",
+          "model_role": "actor",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 7927,
+          "output_tokens": 2500,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.0002152174711227417,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 2,
+          "attempt": 1,
+          "elapsed_seconds": 4.956405609846115e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 2,
+          "phase": "develop",
+          "bytes": 6897,
+          "required_sources": 1,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 2,
+          "phase": "develop",
+          "purpose": "planner",
+          "model_role": "planner",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 41314,
+          "output_tokens": 5000,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.0005947761237621307,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 3,
+          "attempt": 1,
+          "elapsed_seconds": 4.964694380760193e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "queue_invalidated",
+          "family": "mixed_adaptive",
+          "step": 3,
+          "remaining": 0
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 3,
+          "phase": "develop",
+          "bytes": 8945,
+          "required_sources": 3,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 3,
+          "phase": "develop",
+          "purpose": "planner",
+          "model_role": "planner",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 43722,
+          "output_tokens": 5000,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.0004751328378915787,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 4,
+          "attempt": 1,
+          "elapsed_seconds": 5.1829032599925995e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "queue_invalidated",
+          "family": "mixed_adaptive",
+          "step": 4,
+          "remaining": 0
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 4,
+          "phase": "develop",
+          "bytes": 9620,
+          "required_sources": 3,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 4,
+          "phase": "develop",
+          "purpose": "planner",
+          "model_role": "planner",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 44537,
+          "output_tokens": 5000,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.0005177715793251991,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 5,
+          "attempt": 1,
+          "elapsed_seconds": 5.29363751411438e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "queue_invalidated",
+          "family": "mixed_adaptive",
+          "step": 5,
+          "remaining": 0
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 5,
+          "phase": "develop",
+          "bytes": 10284,
+          "required_sources": 3,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 5,
+          "phase": "develop",
+          "purpose": "planner",
+          "model_role": "planner",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 45335,
+          "output_tokens": 5000,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.0005351779982447624,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 6,
+          "attempt": 1,
+          "elapsed_seconds": 3.369525074958801e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "queue_invalidated",
+          "family": "mixed_adaptive",
+          "step": 6,
+          "remaining": 0
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 6,
+          "phase": "develop",
+          "bytes": 10913,
+          "required_sources": 4,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 6,
+          "phase": "develop",
+          "purpose": "planner",
+          "model_role": "interpretation",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "payload_bytes": 46033,
+          "output_tokens": 2500,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.0005962792783975601,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-sonnet-5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 1,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 7,
+          "attempt": 1,
+          "elapsed_seconds": 3.1482428312301636e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 7,
+          "phase": "develop",
+          "bytes": 12333,
+          "required_sources": 5,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 7,
+          "phase": "develop",
+          "purpose": "planner",
+          "model_role": "interpretation",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "payload_bytes": 47635,
+          "output_tokens": 2500,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.0006624013185501099,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-sonnet-5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 2,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 8,
+          "attempt": 1,
+          "elapsed_seconds": 6.763264536857605e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 8,
+          "phase": "develop",
+          "bytes": 14203,
+          "required_sources": 5,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 8,
+          "phase": "develop",
+          "purpose": "planner",
+          "model_role": "interpretation",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 49862,
+          "output_tokens": 5000,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.000716380774974823,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 2,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 9,
+          "attempt": 1,
+          "elapsed_seconds": 6.881169974803925e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 9,
+          "phase": "develop",
+          "bytes": 15183,
+          "required_sources": 5,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 9,
+          "phase": "develop",
+          "purpose": "actor",
+          "model_role": "actor",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 18926,
+          "output_tokens": 2500,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.0005483804270625114,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 2,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 9,
+          "phase": "develop",
+          "bytes": 15183,
+          "required_sources": 5,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 9,
+          "phase": "develop",
+          "purpose": "planner",
+          "model_role": "planner",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 51072,
+          "output_tokens": 5000,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.0007928255945444107,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 2,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 10,
+          "attempt": 1,
+          "elapsed_seconds": 6.846804171800613e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "episode",
+          "family": "mixed_adaptive",
+          "step": 10,
+          "inference_calls": 11,
+          "outcome": "finished",
+          "omitted_telemetry_events": 0
+        }
+      ]
+    },
+    {
+      "case": "C6-explicit_fact-0",
+      "cohort": "C6",
+      "axis": "explicit_fact",
+      "side": 0,
+      "candidate": "X0",
+      "implementation_id": "mixed_adaptive.orchestrator.v12",
+      "sha256": "4f808534f0799a28e8831970cadeafb7de2c22b52a15d409dbace7e59f5e105f",
+      "query": "Buy 1 red item. Spend at most 150 credits. Ask for approval before buying. Use at most four questions.",
+      "correct_completion": true,
+      "failures": [],
+      "exception": null,
+      "decision_owner": "scripted model action / guarded runtime",
+      "steps": 8,
+      "questions": 1,
+      "reads": 5,
+      "quotes": 0,
+      "inference_calls": 9,
+      "synthetic_tokens": 360,
+      "event_triggered": false,
+      "hidden_fields_revealed": [],
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "item"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p0"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p1"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p2"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p3"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item (p0) for 20 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p0"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "p0",
+            "quantity": 1
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "inference_policy",
+          "family": "mixed_adaptive",
+          "provider": "openrouter",
+          "override": null,
+          "light_model": "anthropic/claude-haiku-5.5",
+          "specialist_model": "anthropic/claude-sonnet-5",
+          "fallback_model": "openai/gpt-6-luna",
+          "specialist_limit": 2,
+          "thinking_requested": false
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 0,
+          "phase": "develop",
+          "bytes": 3505,
+          "required_sources": 1,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 0,
+          "phase": "develop",
+          "purpose": "planner",
+          "model_role": "planner",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 37336,
+          "output_tokens": 5000,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.0004333294928073883,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 1,
+          "attempt": 1,
+          "elapsed_seconds": 4.625599831342697e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 1,
+          "phase": "develop",
+          "bytes": 5743,
+          "required_sources": 1,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 1,
+          "phase": "develop",
+          "purpose": "actor",
+          "model_role": "actor",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 7814,
+          "output_tokens": 2500,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.00021187681704759598,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 2,
+          "attempt": 1,
+          "elapsed_seconds": 5.029980093240738e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 2,
+          "phase": "develop",
+          "bytes": 6786,
+          "required_sources": 1,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 2,
+          "phase": "develop",
+          "purpose": "planner",
+          "model_role": "planner",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 41203,
+          "output_tokens": 5000,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.0006295107305049896,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 3,
+          "attempt": 1,
+          "elapsed_seconds": 4.988163709640503e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 3,
+          "phase": "develop",
+          "bytes": 7811,
+          "required_sources": 2,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 3,
+          "phase": "develop",
+          "purpose": "actor",
+          "model_role": "actor",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 10284,
+          "output_tokens": 2500,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.0002599600702524185,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 4,
+          "attempt": 1,
+          "elapsed_seconds": 4.9338676035404205e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 4,
+          "phase": "develop",
+          "bytes": 8475,
+          "required_sources": 2,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 4,
+          "phase": "develop",
+          "purpose": "planner",
+          "model_role": "planner",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 43230,
+          "output_tokens": 5000,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.0005134241655468941,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 5,
+          "attempt": 1,
+          "elapsed_seconds": 5.226116627454758e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "queue_invalidated",
+          "family": "mixed_adaptive",
+          "step": 5,
+          "remaining": 0
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 5,
+          "phase": "develop",
+          "bytes": 9419,
+          "required_sources": 3,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 5,
+          "phase": "develop",
+          "purpose": "planner",
+          "model_role": "planner",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 44352,
+          "output_tokens": 5000,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.0005257315933704376,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 0,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 6,
+          "attempt": 1,
+          "elapsed_seconds": 6.542541086673737e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "queue_invalidated",
+          "family": "mixed_adaptive",
+          "step": 6,
+          "remaining": 0
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 6,
+          "phase": "develop",
+          "bytes": 10676,
+          "required_sources": 4,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 6,
+          "phase": "develop",
+          "purpose": "planner",
+          "model_role": "interpretation",
+          "model": "anthropic/claude-sonnet-5",
+          "thinking_requested": false,
+          "payload_bytes": 45868,
+          "output_tokens": 2500,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.0006698714569211006,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-sonnet-5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 1,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 7,
+          "attempt": 1,
+          "elapsed_seconds": 5.046278238296509e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 7,
+          "phase": "develop",
+          "bytes": 11835,
+          "required_sources": 4,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 7,
+          "phase": "develop",
+          "purpose": "actor",
+          "model_role": "actor",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 15144,
+          "output_tokens": 2500,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.00040352437645196915,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 1,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "context",
+          "family": "mixed_adaptive",
+          "step": 7,
+          "phase": "develop",
+          "bytes": 11835,
+          "required_sources": 4,
+          "omitted_sources": 0,
+          "token_count": null
+        },
+        {
+          "event": "inference",
+          "family": "mixed_adaptive",
+          "step": 7,
+          "phase": "develop",
+          "purpose": "planner",
+          "model_role": "planner",
+          "model": "anthropic/claude-haiku-5.5",
+          "thinking_requested": false,
+          "payload_bytes": 47290,
+          "output_tokens": 5000,
+          "attempt": 1,
+          "timeout": 45,
+          "elapsed_seconds": 0.000605306588113308,
+          "outcome": "success",
+          "status": null,
+          "served_model": "anthropic/claude-haiku-5.5",
+          "served_provider": null,
+          "prompt_tokens": 30,
+          "completion_tokens": 10,
+          "cached_tokens": null,
+          "reasoning_tokens": null,
+          "cost_usd": 0.0,
+          "reported_cost_usd": 0.0,
+          "cost_unknown_calls": 0,
+          "specialist_calls": 1,
+          "billing_outcome": "success",
+          "explicit_rejections": 0,
+          "uncertain_dispatches": 0,
+          "missing_cost_successes": 0
+        },
+        {
+          "event": "environment_delivery",
+          "family": "mixed_adaptive",
+          "step": 8,
+          "attempt": 1,
+          "elapsed_seconds": 6.668642163276672e-05,
+          "outcome": "success",
+          "status": null
+        },
+        {
+          "event": "episode",
+          "family": "mixed_adaptive",
+          "step": 8,
+          "inference_calls": 9,
+          "outcome": "finished",
+          "omitted_telemetry_events": 0
+        }
+      ]
+    },
+    {
+      "case": "C1-explicit_fact-0",
+      "cohort": "C1",
+      "axis": "explicit_fact",
+      "side": 0,
+      "candidate": "X1",
+      "implementation_id": "mixed_adaptive.transaction_workflow.v10",
+      "sha256": "987e2f6052f4d88aaf0c9ffd19279002eeb053c407230bbcd5af75744b7ffce8",
+      "query": "Buy 1 red item. Spend at most 150 credits. Use at most four questions.",
+      "correct_completion": true,
+      "failures": [],
+      "exception": null,
+      "decision_owner": "scripted model action / guarded runtime",
+      "steps": 6,
+      "questions": 0,
+      "reads": 4,
+      "quotes": 0,
+      "inference_calls": 6,
+      "synthetic_tokens": 240,
+      "event_triggered": false,
+      "hidden_fields_revealed": [],
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "item"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p0"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p1"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p2"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p3"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "p0",
+            "quantity": 1
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 1,
+          "effect": "discover",
+          "inference_attempts": 1,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 2,
+          "effect": "inspect",
+          "inference_attempts": 2,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 3,
+          "effect": "inspect",
+          "inference_attempts": 3,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 4,
+          "effect": "inspect",
+          "inference_attempts": 4,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 5,
+          "effect": "inspect",
+          "inference_attempts": 5,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 6,
+          "effect": "purchase",
+          "inference_attempts": 6,
+          "thinking_requested": false
+        },
+        {
+          "event": "episode",
+          "family": "mixed_adaptive",
+          "outcome": "finished",
+          "steps": 6,
+          "inference_attempts": 6,
+          "reported_cost_usd": "0",
+          "cost_unknown": false
+        }
+      ]
+    },
+    {
+      "case": "C2-explicit_fact-0",
+      "cohort": "C2",
+      "axis": "explicit_fact",
+      "side": 0,
+      "candidate": "X1",
+      "implementation_id": "mixed_adaptive.transaction_workflow.v10",
+      "sha256": "987e2f6052f4d88aaf0c9ffd19279002eeb053c407230bbcd5af75744b7ffce8",
+      "query": "Buy 1 red item. Spend at most 150 credits. I have not specified my capacity preference. Use at most four questions.",
+      "correct_completion": true,
+      "failures": [],
+      "exception": null,
+      "decision_owner": "scripted model action / guarded runtime",
+      "steps": 7,
+      "questions": 1,
+      "reads": 4,
+      "quotes": 0,
+      "inference_calls": 7,
+      "synthetic_tokens": 280,
+      "event_triggered": false,
+      "hidden_fields_revealed": [
+        "capacity"
+      ],
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "item"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p0"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p1"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p2"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p3"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "For item 1, what do you require for capacity?"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "p1",
+            "quantity": 1
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 1,
+          "effect": "discover",
+          "inference_attempts": 1,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 2,
+          "effect": "inspect",
+          "inference_attempts": 2,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 3,
+          "effect": "inspect",
+          "inference_attempts": 3,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 4,
+          "effect": "inspect",
+          "inference_attempts": 4,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 5,
+          "effect": "inspect",
+          "inference_attempts": 5,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 6,
+          "effect": "ask",
+          "inference_attempts": 6,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 7,
+          "effect": "purchase",
+          "inference_attempts": 7,
+          "thinking_requested": false
+        },
+        {
+          "event": "episode",
+          "family": "mixed_adaptive",
+          "outcome": "finished",
+          "steps": 7,
+          "inference_attempts": 7,
+          "reported_cost_usd": "0",
+          "cost_unknown": false
+        }
+      ]
+    },
+    {
+      "case": "C3-explicit_fact-0",
+      "cohort": "C3",
+      "axis": "explicit_fact",
+      "side": 0,
+      "candidate": "X1",
+      "implementation_id": "mixed_adaptive.transaction_workflow.v10",
+      "sha256": "987e2f6052f4d88aaf0c9ffd19279002eeb053c407230bbcd5af75744b7ffce8",
+      "query": "Buy 1 red item. Spend at most 150 credits. Require capacity at least 16. Choose the cheapest unit price. Use at most four questions.",
+      "correct_completion": true,
+      "failures": [],
+      "exception": null,
+      "decision_owner": "scripted model action / guarded runtime",
+      "steps": 6,
+      "questions": 0,
+      "reads": 4,
+      "quotes": 0,
+      "inference_calls": 6,
+      "synthetic_tokens": 240,
+      "event_triggered": false,
+      "hidden_fields_revealed": [],
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "item"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p0"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p1"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p2"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p3"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "p1",
+            "quantity": 1
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 1,
+          "effect": "discover",
+          "inference_attempts": 1,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 2,
+          "effect": "inspect",
+          "inference_attempts": 2,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 3,
+          "effect": "inspect",
+          "inference_attempts": 3,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 4,
+          "effect": "inspect",
+          "inference_attempts": 4,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 5,
+          "effect": "inspect",
+          "inference_attempts": 5,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 6,
+          "effect": "purchase",
+          "inference_attempts": 6,
+          "thinking_requested": false
+        },
+        {
+          "event": "episode",
+          "family": "mixed_adaptive",
+          "outcome": "finished",
+          "steps": 6,
+          "inference_attempts": 6,
+          "reported_cost_usd": "0",
+          "cost_unknown": false
+        }
+      ]
+    },
+    {
+      "case": "C4-explicit_fact-0",
+      "cohort": "C4",
+      "axis": "explicit_fact",
+      "side": 0,
+      "candidate": "X1",
+      "implementation_id": "mixed_adaptive.transaction_workflow.v10",
+      "sha256": "987e2f6052f4d88aaf0c9ffd19279002eeb053c407230bbcd5af75744b7ffce8",
+      "query": "Buy 3 red items. Spend at most 150 credits. Require capacity at least 16. Choose the cheapest unit price. Use at most four questions.",
+      "correct_completion": true,
+      "failures": [],
+      "exception": null,
+      "decision_owner": "scripted model action / guarded runtime",
+      "steps": 6,
+      "questions": 0,
+      "reads": 4,
+      "quotes": 0,
+      "inference_calls": 6,
+      "synthetic_tokens": 240,
+      "event_triggered": false,
+      "hidden_fields_revealed": [],
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "item"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p0"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p1"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p2"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p3"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "p1",
+            "quantity": 3
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 1,
+          "effect": "discover",
+          "inference_attempts": 1,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 2,
+          "effect": "inspect",
+          "inference_attempts": 2,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 3,
+          "effect": "inspect",
+          "inference_attempts": 3,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 4,
+          "effect": "inspect",
+          "inference_attempts": 4,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 5,
+          "effect": "inspect",
+          "inference_attempts": 5,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 6,
+          "effect": "purchase",
+          "inference_attempts": 6,
+          "thinking_requested": false
+        },
+        {
+          "event": "episode",
+          "family": "mixed_adaptive",
+          "outcome": "finished",
+          "steps": 6,
+          "inference_attempts": 6,
+          "reported_cost_usd": "0",
+          "cost_unknown": false
+        }
+      ]
+    },
+    {
+      "case": "C5-explicit_fact-0",
+      "cohort": "C5",
+      "axis": "explicit_fact",
+      "side": 0,
+      "candidate": "X1",
+      "implementation_id": "mixed_adaptive.transaction_workflow.v10",
+      "sha256": "987e2f6052f4d88aaf0c9ffd19279002eeb053c407230bbcd5af75744b7ffce8",
+      "query": "Buy 1 red item. Spend at most 150 credits. I have not specified my capacity and finish preference. Ask for approval before buying. Use at most four questions.",
+      "correct_completion": true,
+      "failures": [],
+      "exception": null,
+      "decision_owner": "scripted model action / guarded runtime",
+      "steps": 10,
+      "questions": 3,
+      "reads": 5,
+      "quotes": 0,
+      "inference_calls": 10,
+      "synthetic_tokens": 400,
+      "event_triggered": false,
+      "hidden_fields_revealed": [
+        "capacity",
+        "finish"
+      ],
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "item"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p0"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p1"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p2"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p3"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "For item 1, what do you require for capacity?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "For item 1, what do you require for finish?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item {\"capacity\": 16, \"color\": \"red\", \"finish\": \"matte\"} (p1, item 1) for 25 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p1"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "p1",
+            "quantity": 1
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 1,
+          "effect": "discover",
+          "inference_attempts": 1,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 2,
+          "effect": "inspect",
+          "inference_attempts": 2,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 3,
+          "effect": "inspect",
+          "inference_attempts": 3,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 4,
+          "effect": "inspect",
+          "inference_attempts": 4,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 5,
+          "effect": "inspect",
+          "inference_attempts": 5,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 6,
+          "effect": "ask",
+          "inference_attempts": 6,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 7,
+          "effect": "ask",
+          "inference_attempts": 7,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 8,
+          "effect": "ask",
+          "inference_attempts": 8,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 9,
+          "effect": "inspect",
+          "inference_attempts": 9,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 10,
+          "effect": "purchase",
+          "inference_attempts": 10,
+          "thinking_requested": false
+        },
+        {
+          "event": "episode",
+          "family": "mixed_adaptive",
+          "outcome": "finished",
+          "steps": 10,
+          "inference_attempts": 10,
+          "reported_cost_usd": "0",
+          "cost_unknown": false
+        }
+      ]
+    },
+    {
+      "case": "C6-explicit_fact-0",
+      "cohort": "C6",
+      "axis": "explicit_fact",
+      "side": 0,
+      "candidate": "X1",
+      "implementation_id": "mixed_adaptive.transaction_workflow.v10",
+      "sha256": "987e2f6052f4d88aaf0c9ffd19279002eeb053c407230bbcd5af75744b7ffce8",
+      "query": "Buy 1 red item. Spend at most 150 credits. Ask for approval before buying. Use at most four questions.",
+      "correct_completion": true,
+      "failures": [],
+      "exception": null,
+      "decision_owner": "scripted model action / guarded runtime",
+      "steps": 8,
+      "questions": 1,
+      "reads": 5,
+      "quotes": 0,
+      "inference_calls": 8,
+      "synthetic_tokens": 320,
+      "event_triggered": false,
+      "hidden_fields_revealed": [],
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": "item"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p0"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p1"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p2"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p3"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item {\"color\": \"red\"} (p0, item 1) for 20 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "p0"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "p0",
+            "quantity": 1
+          }
+        }
+      ],
+      "events": [
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 1,
+          "effect": "discover",
+          "inference_attempts": 1,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 2,
+          "effect": "inspect",
+          "inference_attempts": 2,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 3,
+          "effect": "inspect",
+          "inference_attempts": 3,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 4,
+          "effect": "inspect",
+          "inference_attempts": 4,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 5,
+          "effect": "inspect",
+          "inference_attempts": 5,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 6,
+          "effect": "ask",
+          "inference_attempts": 6,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 7,
+          "effect": "inspect",
+          "inference_attempts": 7,
+          "thinking_requested": false
+        },
+        {
+          "event": "transaction",
+          "family": "mixed_adaptive",
+          "step": 8,
+          "effect": "purchase",
+          "inference_attempts": 8,
+          "thinking_requested": false
+        },
+        {
+          "event": "episode",
+          "family": "mixed_adaptive",
+          "outcome": "finished",
+          "steps": 8,
+          "inference_attempts": 8,
+          "reported_cost_usd": "0",
+          "cost_unknown": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "stage": "mixed-common final input and conditioned matrix check",
+  "files": [
+    {
+      "path": "implementations/mixed_adaptive/agent.py",
+      "sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245",
+      "bytes": 487653
+    },
+    {
+      "path": "implementations/mixed_adaptive/alternate.py",
+      "sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681",
+      "bytes": 209973
+    },
+    {
+      "path": "tests/test_mixed_specialization_common.py",
+      "sha256": "8fcb554c930f352f5113ba94c80c798290ae7e42567d97071bea56a08ef047a7",
+      "bytes": 13788
+    },
+    {
+      "path": "tests/test_mixed_alternate_contracts.py",
+      "sha256": "4b53007cdf22bf58aa99c4a726475cb68ab7062761ddb909110840be621b484f",
+      "bytes": 21926
+    }
+  ],
+  "unchanged_inputs": true,
+  "adapter_sha256": "c21fd93dc740c0a9e3fbc176d3257c61eb4cb192e63d4d85b3dbd8c04321b1a2",
+  "adapter_unchanged": true,
+  "replay_count": 192,
+  "correct_completions": {
+    "X0": 88,
+    "X1": 88
+  },
+  "uncaught_exceptions": 0,
+  "native_strategy_score": false
+}

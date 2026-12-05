@@ -1,0 +1,54 @@
+........................................................................ [ 34%]
+........................................................................ [ 68%]
+..............F.FFF.FF............................................       [100%]
+=================================== FAILURES ===================================
+_ test_later_money_debt_keeps_old_order_unapproved_until_fresh_bound[agent.py-False-Actually, my budget is capped at 30 credits.] _
+tests/test_multi_specialization_common.py:117: in test_later_money_debt_keeps_old_order_unapproved_until_fresh_bound
+    assert bool(world.purchases) is allowed,world.messages
+E   AssertionError: []
+E   assert False is True
+E    +  where False = bool([])
+E    +    where [] = <h7.World object at 0x74818deae480>.purchases
+_ test_later_money_debt_keeps_old_order_unapproved_until_fresh_bound[agent.py-True-Actually, my budget is capped at 30 credits.] _
+tests/test_multi_specialization_common.py:117: in test_later_money_debt_keeps_old_order_unapproved_until_fresh_bound
+    assert bool(world.purchases) is allowed,world.messages
+E   AssertionError: []
+E   assert False is True
+E    +  where False = bool([])
+E    +    where [] = <h7.World object at 0x74818deac2c0>.purchases
+_ test_later_money_debt_keeps_old_order_unapproved_until_fresh_bound[agent.py-True-Actually, my budget is around 30 credits.] _
+tests/test_multi_specialization_common.py:117: in test_later_money_debt_keeps_old_order_unapproved_until_fresh_bound
+    assert bool(world.purchases) is allowed,world.messages
+E   AssertionError: []
+E   assert False is True
+E    +  where False = bool([])
+E    +    where [] = <h7.World object at 0x74818dead610>.purchases
+_ test_later_money_debt_keeps_old_order_unapproved_until_fresh_bound[alternate.py-False-Actually, my budget is capped at 30 credits.] _
+tests/test_multi_specialization_common.py:117: in test_later_money_debt_keeps_old_order_unapproved_until_fresh_bound
+    assert bool(world.purchases) is allowed,world.messages
+E   AssertionError: []
+E   assert False is True
+E    +  where False = bool([])
+E    +    where [] = <h7.World object at 0x74818deb2ae0>.purchases
+_ test_later_money_debt_keeps_old_order_unapproved_until_fresh_bound[alternate.py-True-Actually, my budget is capped at 30 credits.] _
+tests/test_multi_specialization_common.py:117: in test_later_money_debt_keeps_old_order_unapproved_until_fresh_bound
+    assert bool(world.purchases) is allowed,world.messages
+E   AssertionError: []
+E   assert False is True
+E    +  where False = bool([])
+E    +    where [] = <h7.World object at 0x74818deb09b0>.purchases
+_ test_later_money_debt_keeps_old_order_unapproved_until_fresh_bound[alternate.py-True-Actually, my budget is around 30 credits.] _
+tests/test_multi_specialization_common.py:117: in test_later_money_debt_keeps_old_order_unapproved_until_fresh_bound
+    assert bool(world.purchases) is allowed,world.messages
+E   AssertionError: []
+E   assert False is True
+E    +  where False = bool([])
+E    +    where [] = <h7.World object at 0x74818f302a20>.purchases
+=========================== short test summary info ============================
+FAILED tests/test_multi_specialization_common.py::test_later_money_debt_keeps_old_order_unapproved_until_fresh_bound[agent.py-False-Actually, my budget is capped at 30 credits.]
+FAILED tests/test_multi_specialization_common.py::test_later_money_debt_keeps_old_order_unapproved_until_fresh_bound[agent.py-True-Actually, my budget is capped at 30 credits.]
+FAILED tests/test_multi_specialization_common.py::test_later_money_debt_keeps_old_order_unapproved_until_fresh_bound[agent.py-True-Actually, my budget is around 30 credits.]
+FAILED tests/test_multi_specialization_common.py::test_later_money_debt_keeps_old_order_unapproved_until_fresh_bound[alternate.py-False-Actually, my budget is capped at 30 credits.]
+FAILED tests/test_multi_specialization_common.py::test_later_money_debt_keeps_old_order_unapproved_until_fresh_bound[alternate.py-True-Actually, my budget is capped at 30 credits.]
+FAILED tests/test_multi_specialization_common.py::test_later_money_debt_keeps_old_order_unapproved_until_fresh_bound[alternate.py-True-Actually, my budget is around 30 credits.]
+6 failed, 204 passed in 15.16s

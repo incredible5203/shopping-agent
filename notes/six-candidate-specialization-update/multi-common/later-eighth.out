@@ -1,0 +1,28 @@
+....F.FF                                                                 [100%]
+=================================== FAILURES ===================================
+_ test_later_money_debt_keeps_old_order_unapproved_until_fresh_bound[alternate.py-False-Actually, my budget is capped at 30 credits.] _
+tests/test_multi_specialization_common.py:117: in test_later_money_debt_keeps_old_order_unapproved_until_fresh_bound
+    assert bool(world.purchases) is allowed,world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Actually, my budget is capped at 30 credits" give ... a); final payable 30 credits?", with no additional request? This meaning answer is not permission to place an order.']
+E   assert False is True
+E    +  where False = bool([])
+E    +    where [] = <h7.World object at 0x7adf23f89160>.purchases
+_ test_later_money_debt_keeps_old_order_unapproved_until_fresh_bound[alternate.py-True-Actually, my budget is capped at 30 credits.] _
+tests/test_multi_specialization_common.py:117: in test_later_money_debt_keeps_old_order_unapproved_until_fresh_bound
+    assert bool(world.purchases) is allowed,world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Actually, my budget is capped at 30 credits" give ... a); final payable 30 credits?", with no additional request? This meaning answer is not permission to place an order.']
+E   assert False is True
+E    +  where False = bool([])
+E    +    where [] = <h7.World object at 0x7adf23fb3ad0>.purchases
+_ test_later_money_debt_keeps_old_order_unapproved_until_fresh_bound[alternate.py-True-Actually, my budget is around 30 credits.] _
+tests/test_multi_specialization_common.py:117: in test_later_money_debt_keeps_old_order_unapproved_until_fresh_bound
+    assert bool(world.purchases) is allowed,world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Actually, my budget is around 30 credits" give onl... a); final payable 30 credits?", with no additional request? This meaning answer is not permission to place an order.']
+E   assert False is True
+E    +  where False = bool([])
+E    +    where [] = <h7.World object at 0x7adf23f8b290>.purchases
+=========================== short test summary info ============================
+FAILED tests/test_multi_specialization_common.py::test_later_money_debt_keeps_old_order_unapproved_until_fresh_bound[alternate.py-False-Actually, my budget is capped at 30 credits.]
+FAILED tests/test_multi_specialization_common.py::test_later_money_debt_keeps_old_order_unapproved_until_fresh_bound[alternate.py-True-Actually, my budget is capped at 30 credits.]
+FAILED tests/test_multi_specialization_common.py::test_later_money_debt_keeps_old_order_unapproved_until_fresh_bound[alternate.py-True-Actually, my budget is around 30 credits.]
+3 failed, 5 passed, 202 deselected in 0.79s

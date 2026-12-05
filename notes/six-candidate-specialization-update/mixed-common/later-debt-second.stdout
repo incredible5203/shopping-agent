@@ -1,0 +1,20 @@
+.F...F..                                                                 [100%]
+=================================== FAILURES ===================================
+_ test_later_source_money_relation_recovers_without_reusing_old_consent[at most 30 credits-30-True-alternate.py-X1] _
+tests/test_mixed_specialization_common.py:140: in test_later_source_money_relation_recovers_without_reusing_old_consent
+    assert bool(world.bought) is expected,(world.calls,questions,state.diagnostics if name=='X1' else state.advisory_diagnostics)
+E   AssertionError: ([{'name': 'FindItems', 'args': {'query': ''}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args'..., 'approval requires a verified exact feasible proposal', 'approval requires a verified exact feasible proposal', ...])
+E   assert False is True
+E    +  where False = bool([])
+E    +    where [] = <test_mixed_specialization_common.money_episode.<locals>.World object at 0x7a2501bf2cc0>.bought
+_ test_later_source_money_relation_recovers_without_reusing_old_consent[under 30 credits-29-True-alternate.py-X1] _
+tests/test_mixed_specialization_common.py:140: in test_later_source_money_relation_recovers_without_reusing_old_consent
+    assert bool(world.bought) is expected,(world.calls,questions,state.diagnostics if name=='X1' else state.advisory_diagnostics)
+E   AssertionError: ([{'name': 'FindItems', 'args': {'query': ''}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args'..., 'approval requires a verified exact feasible proposal', 'approval requires a verified exact feasible proposal', ...])
+E   assert False is True
+E    +  where False = bool([])
+E    +    where [] = <test_mixed_specialization_common.money_episode.<locals>.World object at 0x7a25012e2c30>.bought
+=========================== short test summary info ============================
+FAILED tests/test_mixed_specialization_common.py::test_later_source_money_relation_recovers_without_reusing_old_consent[at most 30 credits-30-True-alternate.py-X1]
+FAILED tests/test_mixed_specialization_common.py::test_later_source_money_relation_recovers_without_reusing_old_consent[under 30 credits-29-True-alternate.py-X1]
+2 failed, 6 passed, 126 deselected in 2.02s

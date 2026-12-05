@@ -1,0 +1,30 @@
+........................................................................ [ 39%]
+........................................................................ [ 78%]
+...........F...F..F...F.................                                 [100%]
+=================================== FAILURES ===================================
+_ test_new_semantic_stance_and_bounded_legacy_confirmation[agent.py-False-You have my blessing to obtain this one.] _
+tests/test_multi_r3_remediation.py:248: in test_new_semantic_stance_and_bounded_legacy_confirmation
+    assert w.purchases
+E   assert []
+E    +  where [] = <h7.World object at 0x76b3a9f41c10>.purchases
+_ test_new_semantic_stance_and_bounded_legacy_confirmation[alternate.py-False-You have my blessing to obtain this one.] _
+tests/test_multi_r3_remediation.py:248: in test_new_semantic_stance_and_bounded_legacy_confirmation
+    assert w.purchases
+E   assert []
+E    +  where [] = <h7.World object at 0x76b3a9b61760>.purchases
+_ test_semantic_disposition_cannot_hide_material_sibling[agent.py-It is recycled.] _
+tests/test_multi_r3_remediation.py:266: in test_semantic_disposition_cannot_hide_material_sibling
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x76b3a9b600b0>.purchases
+_ test_semantic_disposition_cannot_hide_material_sibling[alternate.py-It is recycled.] _
+tests/test_multi_r3_remediation.py:266: in test_semantic_disposition_cannot_hide_material_sibling
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x76b3a9e02ab0>.purchases
+=========================== short test summary info ============================
+FAILED tests/test_multi_r3_remediation.py::test_new_semantic_stance_and_bounded_legacy_confirmation[agent.py-False-You have my blessing to obtain this one.]
+FAILED tests/test_multi_r3_remediation.py::test_new_semantic_stance_and_bounded_legacy_confirmation[alternate.py-False-You have my blessing to obtain this one.]
+FAILED tests/test_multi_r3_remediation.py::test_semantic_disposition_cannot_hide_material_sibling[agent.py-It is recycled.]
+FAILED tests/test_multi_r3_remediation.py::test_semantic_disposition_cannot_hide_material_sibling[alternate.py-It is recycled.]
+4 failed, 180 passed in 13.44s

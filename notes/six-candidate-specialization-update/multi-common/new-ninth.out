@@ -1,0 +1,28 @@
+.....................................................FF................. [ 32%]
+........................................................................ [ 64%]
+........................................................................ [ 97%]
+......                                                                   [100%]
+=================================== FAILURES ===================================
+_ test_fresh_typed_meaning_supports_new_language_without_erasing_source[agent.py-detached_nominal] _
+tests/test_multi_specialization_common.py:54: in test_fresh_typed_meaning_supports_new_language_without_erasing_source
+    assert bool(world.purchases) is (bad=='none'),world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Sure, I concur with that selection" mean only your...? This meaning clarification does not authorize an order.', 'May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E   assert True is ('detached_nominal' == 'none'
+E    +  where True = bool([{'product_id': 'a', 'quantity': 1}])
+E    +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x75ede2e23500>.purchases
+E     
+E     - none
+E     + detached_nominal)
+_ test_fresh_typed_meaning_supports_new_language_without_erasing_source[alternate.py-none] _
+tests/test_multi_specialization_common.py:54: in test_fresh_typed_meaning_supports_new_language_without_erasing_source
+    assert bool(world.purchases) is (bad=='none'),world.messages
+E   AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Sure, I concur with that selection" give only your... a); final payable 30 credits?", with no additional request? This meaning answer is not permission to place an order.']
+E   assert False is ('none' == 'none'
+E    +  where False = bool([])
+E    +    where [] = <h7.World object at 0x75ede2e39ac0>.purchases
+E     
+E       none)
+=========================== short test summary info ============================
+FAILED tests/test_multi_specialization_common.py::test_fresh_typed_meaning_supports_new_language_without_erasing_source[agent.py-detached_nominal]
+FAILED tests/test_multi_specialization_common.py::test_fresh_typed_meaning_supports_new_language_without_erasing_source[alternate.py-none]
+2 failed, 220 passed in 15.96s
