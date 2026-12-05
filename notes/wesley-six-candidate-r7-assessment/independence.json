@@ -1,0 +1,38 @@
+{
+  "pairs": [
+    {
+      "family": "01_single_precision",
+      "current_shared_constants": 18,
+      "previous_6a2e845_shared_constants": 18,
+      "new_shared_constants": [],
+      "scope": "AST string constants >=60 characters; own historical miner source parsed only, no execution. Review signal, not server integrity determination."
+    },
+    {
+      "family": "02_multi_optimizer",
+      "current_shared_constants": 12,
+      "previous_6a2e845_shared_constants": 12,
+      "new_shared_constants": [],
+      "scope": "AST string constants >=60 characters; own historical miner source parsed only, no execution. Review signal, not server integrity determination."
+    },
+    {
+      "family": "03_mixed_adaptive",
+      "current_shared_constants": 20,
+      "previous_6a2e845_shared_constants": 10,
+      "new_shared_constants": [
+        "(?:^|[.!?;]\\s*)(?:please|kindly)\\s+(?!(?:go|do|get|buy|order|purchase|proceed|place|submit|approve|authorize|accept|refuse|reject|decline|take)\\b)\\w+",
+        "(?:it|this|that)(?:'s| is| has| supports| offers| includes)\\b",
+        "? Yes confirms that meaning, with no added request in that reply. All other requirements stay.",
+        "\\b(?:i have|i've got) (?:a|some|an explicit|a strong) preference\\b",
+        "\\b(?:it must be|i (?:need|want|require)|make (?:it|this|that))\\b",
+        "\\b(?:i|we)(?:(?:'d| would)|(?:'m| am| are))?\\s+(?:(?:really|also|still)\\s+)?(?:want|need|require|like|prefer|expect|request|insist|after)\\b",
+        "\\b(?:no|not|never|cannot|unhappy|dissatisfied|uncomfortable|displeased|refuse|reject|decline|skip|deny|denied|withhold|withheld|withdrawn|rescinded|disallowed|unwilling|refused|rejected|declined)\\b|n't\\b",
+        "\\b(?:something else|elsewhere|give (?:it|that|this) a miss)\\b",
+        "^(?:(?:and|but) )?(?:an? |only (?!it\\b|that\\b|this\\b)|with |without |the (?!order\\b|purchase\\b|transaction\\b))",
+        "this that it one purchase order transaction selection selected proposed fine good"
+      ],
+      "scope": "AST string constants >=60 characters; own historical miner source parsed only, no execution. Review signal, not server integrity determination."
+    }
+  ],
+  "server_threshold_known": false,
+  "qualification": "Correlated observed boundary failures warrant functional diversity. Shared helper constants alone do not prove full-engine copying, live underperformance, or server rejection."
+}

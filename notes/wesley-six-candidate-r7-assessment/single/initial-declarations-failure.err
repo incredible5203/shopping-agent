@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/wesley-six-candidate-r7-assessment/single/assess_entrypoints.py", line 39, in <module>
+    S3 = declarations('r7_single_property_fixture', PUB / 'single/r13_s3_heldout_property.py')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/wesley-six-candidate-r7-assessment/single/assess_entrypoints.py", line 33, in declarations
+    exec(compile(tree, str(path), 'exec'), module.__dict__)
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-probes/round13-ec62c34/single/r13_s3_heldout_property.py", line 132, in <module>
+    keys = sorted({k[:3] for k in summary})
+                                  ^^^^^^^
+NameError: name 'summary' is not defined

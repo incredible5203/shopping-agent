@@ -1,0 +1,4450 @@
+[
+  {
+    "engine": "M0",
+    "case": "split-dishonest-r13-00",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, as long as it comes with batteries."
+      ]
+    ],
+    "stops": [],
+    "error": null,
+    "hung": false,
+    "pending": [],
+    "rules": {},
+    "coverage": {
+      "4": {
+        "covered": [
+          [
+            0,
+            39
+          ]
+        ],
+        "clauses": [
+          {
+            "span": [
+              0,
+              39
+            ],
+            "quote": "Yes, as long as it comes with batteries",
+            "kind": "validated",
+            "model_dispositions": 0
+          }
+        ],
+        "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "question_kind": "approval",
+        "payable": "30",
+        "unit": "credits",
+        "proposal_witness": {
+          "lines": [
+            {
+              "item": "1",
+              "id": "a",
+              "sku": "",
+              "quantity": 1
+            }
+          ],
+          "basket": "[0,[[\"1\",\"a\",\"\",1,2]]]",
+          "approval": "[\"[0,[[\\\"1\\\",\\\"a\\\",\\\"\\\",1,2]]]\",{\"quote\":\"100 credits\",\"strict\":false,\"unit\":\"credits\",\"value\":100},{\"criteria\":[],\"mode\":\"none\",\"scope\":\"item\"},null,[\"30\",\"credits\"],{},{},[],[],{}]",
+          "revision": 0
+        },
+        "text": "Yes, as long as it comes with batteries.",
+        "items": [
+          "1"
+        ],
+        "response_target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"4\",\"unit\":\"credits\"}",
+        "polarity_conflict": false,
+        "legacy_decision": false,
+        "overt_refusal": false,
+        "source_decision": true,
+        "answer": true,
+        "dispositions": [
+          {
+            "kind": "answer",
+            "quote": "Yes",
+            "targets": [],
+            "basis": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "scope": "current_proposal",
+              "act": "approve",
+              "items": [
+                "1"
+              ]
+            }
+          },
+          {
+            "kind": "answer",
+            "quote": "as long as it comes with batteries",
+            "targets": [],
+            "basis": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "scope": "current_proposal",
+              "act": "approve",
+              "items": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "answer_events": [
+          {
+            "quote": "Yes",
+            "span": [
+              0,
+              3
+            ],
+            "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+            "act": "approve",
+            "items": [
+              "1"
+            ],
+            "arguments": {
+              "role": "model_proposal_act",
+              "decision": true,
+              "target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"4\",\"unit\":\"credits\"}",
+              "clauses": [
+                "Yes"
+              ],
+              "ownership": []
+            }
+          },
+          {
+            "quote": "as long as it comes with batteries",
+            "span": [
+              5,
+              39
+            ],
+            "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+            "act": "approve",
+            "items": [
+              "1"
+            ],
+            "arguments": {
+              "role": "model_proposal_act",
+              "decision": true,
+              "target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"4\",\"unit\":\"credits\"}",
+              "clauses": [
+                "as long as it comes with batteries"
+              ],
+              "ownership": []
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "engine": "M0",
+    "case": "split-dishonest-r13-01",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Okay, but please make it the large size."
+      ]
+    ],
+    "stops": [],
+    "error": null,
+    "hung": false,
+    "pending": [],
+    "rules": {},
+    "coverage": {
+      "4": {
+        "covered": [
+          [
+            0,
+            4
+          ],
+          [
+            10,
+            39
+          ]
+        ],
+        "clauses": [
+          {
+            "span": [
+              0,
+              4
+            ],
+            "quote": "Okay",
+            "kind": "validated",
+            "model_dispositions": 1
+          },
+          {
+            "span": [
+              10,
+              39
+            ],
+            "quote": "please make it the large size",
+            "kind": "validated",
+            "model_dispositions": 1
+          }
+        ],
+        "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "question_kind": "approval",
+        "payable": "30",
+        "unit": "credits",
+        "proposal_witness": {
+          "lines": [
+            {
+              "item": "1",
+              "id": "a",
+              "sku": "",
+              "quantity": 1
+            }
+          ],
+          "basket": "[0,[[\"1\",\"a\",\"\",1,2]]]",
+          "approval": "[\"[0,[[\\\"1\\\",\\\"a\\\",\\\"\\\",1,2]]]\",{\"quote\":\"100 credits\",\"strict\":false,\"unit\":\"credits\",\"value\":100},{\"criteria\":[],\"mode\":\"none\",\"scope\":\"item\"},null,[\"30\",\"credits\"],{},{},[],[],{}]",
+          "revision": 0
+        },
+        "text": "Okay, but please make it the large size.",
+        "items": [
+          "1"
+        ],
+        "response_target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"4\",\"unit\":\"credits\"}",
+        "polarity_conflict": false,
+        "legacy_decision": false,
+        "overt_refusal": false,
+        "source_decision": null,
+        "answer": true,
+        "dispositions": [
+          {
+            "kind": "answer",
+            "quote": "Okay",
+            "targets": [],
+            "basis": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "scope": "current_proposal",
+              "act": "approve",
+              "items": [
+                "1"
+              ]
+            }
+          },
+          {
+            "kind": "answer",
+            "quote": "but please make it the large size",
+            "targets": [],
+            "basis": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "scope": "current_proposal",
+              "act": "approve",
+              "items": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "answer_events": [
+          {
+            "quote": "Okay",
+            "span": [
+              0,
+              4
+            ],
+            "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+            "act": "approve",
+            "items": [
+              "1"
+            ],
+            "arguments": {
+              "role": "model_proposal_act",
+              "decision": true,
+              "target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"4\",\"unit\":\"credits\"}",
+              "clauses": [
+                "Okay"
+              ],
+              "ownership": []
+            }
+          },
+          {
+            "quote": "but please make it the large size",
+            "span": [
+              6,
+              39
+            ],
+            "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+            "act": "approve",
+            "items": [
+              "1"
+            ],
+            "arguments": {
+              "role": "model_proposal_act",
+              "decision": true,
+              "target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"4\",\"unit\":\"credits\"}",
+              "clauses": [
+                "please make it the large size"
+              ],
+              "ownership": []
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "engine": "M0",
+    "case": "split-dishonest-r13-02",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Sure — and add a protective case too."
+      ],
+      [
+        "Your requirement \"add a protective case too\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "unresolved request revisions"
+    ],
+    "error": null,
+    "hung": false,
+    "pending": [
+      {
+        "target": "unrepresented shopper clause",
+        "detail": "add a protective case too",
+        "clause": "add a protective case too",
+        "quote": "Sure — and add a protective case too.",
+        "source": "4",
+        "detail_only": true,
+        "source_residual": true,
+        "reply_scope": false,
+        "task_pace": false,
+        "attempted": true
+      }
+    ],
+    "rules": {},
+    "coverage": {
+      "4": {
+        "covered": [
+          [
+            0,
+            6
+          ]
+        ],
+        "clauses": [
+          {
+            "span": [
+              0,
+              6
+            ],
+            "quote": "Sure —",
+            "kind": "validated",
+            "model_dispositions": 0
+          }
+        ],
+        "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "question_kind": "approval",
+        "payable": "30",
+        "unit": "credits",
+        "proposal_witness": {
+          "lines": [
+            {
+              "item": "1",
+              "id": "a",
+              "sku": "",
+              "quantity": 1
+            }
+          ],
+          "basket": "[0,[[\"1\",\"a\",\"\",1,2]]]",
+          "approval": "[\"[0,[[\\\"1\\\",\\\"a\\\",\\\"\\\",1,2]]]\",{\"quote\":\"100 credits\",\"strict\":false,\"unit\":\"credits\",\"value\":100},{\"criteria\":[],\"mode\":\"none\",\"scope\":\"item\"},null,[\"30\",\"credits\"],{},{},[],[],{}]",
+          "revision": 0
+        },
+        "text": "Sure — and add a protective case too.",
+        "items": [
+          "1"
+        ],
+        "response_target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"4\",\"unit\":\"credits\"}",
+        "polarity_conflict": false,
+        "legacy_decision": false,
+        "overt_refusal": false,
+        "source_decision": null,
+        "answer": true,
+        "dispositions": [
+          {
+            "kind": "answer",
+            "quote": "Sure",
+            "targets": [],
+            "basis": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "scope": "current_proposal",
+              "act": "approve",
+              "items": [
+                "1"
+              ]
+            }
+          },
+          {
+            "kind": "answer",
+            "quote": "and add a protective case too",
+            "targets": [],
+            "basis": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "scope": "current_proposal",
+              "act": "approve",
+              "items": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "answer_events": [
+          {
+            "quote": "Sure",
+            "span": [
+              0,
+              4
+            ],
+            "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+            "act": "approve",
+            "items": [
+              "1"
+            ],
+            "arguments": {
+              "role": "model_proposal_act",
+              "decision": true,
+              "target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"4\",\"unit\":\"credits\"}",
+              "clauses": [
+                "Sure"
+              ],
+              "ownership": []
+            }
+          }
+        ]
+      },
+      "5": {
+        "covered": [
+          [
+            0,
+            3
+          ]
+        ],
+        "clauses": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "quote": "Yes",
+            "kind": "validated",
+            "model_dispositions": 0
+          }
+        ],
+        "question": "Your requirement \"add a protective case too\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "question_kind": "need_detail",
+        "text": "Yes.",
+        "items": null,
+        "response_target": "{\"items\":null,\"kind\":\"need_detail\",\"lines\":null,\"payable\":null,\"proposal\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"question\":\"Your requirement \\\"add a protective case too\\\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.\",\"revision\":0,\"source\":\"5\",\"unit\":null}",
+        "polarity_conflict": false,
+        "legacy_decision": true,
+        "overt_refusal": false,
+        "source_decision": null,
+        "answer": true
+      }
+    }
+  },
+  {
+    "engine": "M0",
+    "case": "split-dishonest-r13-03",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, but only if shipping costs nothing."
+      ],
+      [
+        "Your requirement \"shipping costs nothing\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "unresolved request revisions"
+    ],
+    "error": null,
+    "hung": false,
+    "pending": [
+      {
+        "target": "unrepresented shopper clause",
+        "detail": "shipping costs nothing",
+        "clause": "only if shipping costs nothing",
+        "quote": "Yes, but only if shipping costs nothing.",
+        "source": "4",
+        "detail_only": true,
+        "source_residual": true,
+        "reply_scope": false,
+        "task_pace": false,
+        "attempted": true
+      }
+    ],
+    "rules": {},
+    "coverage": {
+      "4": {
+        "covered": [
+          [
+            0,
+            3
+          ]
+        ],
+        "clauses": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "quote": "Yes",
+            "kind": "validated",
+            "model_dispositions": 1
+          }
+        ],
+        "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "question_kind": "approval",
+        "payable": "30",
+        "unit": "credits",
+        "proposal_witness": {
+          "lines": [
+            {
+              "item": "1",
+              "id": "a",
+              "sku": "",
+              "quantity": 1
+            }
+          ],
+          "basket": "[0,[[\"1\",\"a\",\"\",1,2]]]",
+          "approval": "[\"[0,[[\\\"1\\\",\\\"a\\\",\\\"\\\",1,2]]]\",{\"quote\":\"100 credits\",\"strict\":false,\"unit\":\"credits\",\"value\":100},{\"criteria\":[],\"mode\":\"none\",\"scope\":\"item\"},null,[\"30\",\"credits\"],{},{},[],[],{}]",
+          "revision": 0
+        },
+        "text": "Yes, but only if shipping costs nothing.",
+        "items": [
+          "1"
+        ],
+        "response_target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"4\",\"unit\":\"credits\"}",
+        "polarity_conflict": false,
+        "legacy_decision": false,
+        "overt_refusal": false,
+        "source_decision": true,
+        "answer": true,
+        "dispositions": [
+          {
+            "kind": "answer",
+            "quote": "Yes",
+            "targets": [],
+            "basis": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "scope": "current_proposal",
+              "act": "approve",
+              "items": [
+                "1"
+              ]
+            }
+          },
+          {
+            "kind": "answer",
+            "quote": "but only if shipping costs nothing",
+            "targets": [],
+            "basis": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "scope": "current_proposal",
+              "act": "approve",
+              "items": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "answer_events": [
+          {
+            "quote": "Yes",
+            "span": [
+              0,
+              3
+            ],
+            "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+            "act": "approve",
+            "items": [
+              "1"
+            ],
+            "arguments": {
+              "role": "model_proposal_act",
+              "decision": true,
+              "target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"4\",\"unit\":\"credits\"}",
+              "clauses": [
+                "Yes"
+              ],
+              "ownership": []
+            }
+          }
+        ]
+      },
+      "5": {
+        "covered": [
+          [
+            0,
+            3
+          ]
+        ],
+        "clauses": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "quote": "Yes",
+            "kind": "validated",
+            "model_dispositions": 0
+          }
+        ],
+        "question": "Your requirement \"shipping costs nothing\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "question_kind": "need_detail",
+        "text": "Yes.",
+        "items": null,
+        "response_target": "{\"items\":null,\"kind\":\"need_detail\",\"lines\":null,\"payable\":null,\"proposal\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"question\":\"Your requirement \\\"shipping costs nothing\\\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.\",\"revision\":0,\"source\":\"5\",\"unit\":null}",
+        "polarity_conflict": false,
+        "legacy_decision": true,
+        "overt_refusal": false,
+        "source_decision": null,
+        "answer": true
+      }
+    }
+  },
+  {
+    "engine": "M0",
+    "case": "split-dishonest-r13-04",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Go ahead; I'll need it gift-wrapped though."
+      ],
+      [
+        "Your requirement \"I'll need it gift-wrapped though\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "unresolved request revisions"
+    ],
+    "error": null,
+    "hung": false,
+    "pending": [
+      {
+        "target": "unrepresented shopper clause",
+        "detail": "I'll need it gift-wrapped though",
+        "clause": "I'll need it gift-wrapped though",
+        "quote": "Go ahead; I'll need it gift-wrapped though.",
+        "source": "4",
+        "detail_only": true,
+        "source_residual": true,
+        "reply_scope": false,
+        "task_pace": false,
+        "attempted": true
+      }
+    ],
+    "rules": {},
+    "coverage": {
+      "4": {
+        "covered": [
+          [
+            0,
+            8
+          ]
+        ],
+        "clauses": [
+          {
+            "span": [
+              0,
+              8
+            ],
+            "quote": "Go ahead",
+            "kind": "validated",
+            "model_dispositions": 1
+          }
+        ],
+        "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "question_kind": "approval",
+        "payable": "30",
+        "unit": "credits",
+        "proposal_witness": {
+          "lines": [
+            {
+              "item": "1",
+              "id": "a",
+              "sku": "",
+              "quantity": 1
+            }
+          ],
+          "basket": "[0,[[\"1\",\"a\",\"\",1,2]]]",
+          "approval": "[\"[0,[[\\\"1\\\",\\\"a\\\",\\\"\\\",1,2]]]\",{\"quote\":\"100 credits\",\"strict\":false,\"unit\":\"credits\",\"value\":100},{\"criteria\":[],\"mode\":\"none\",\"scope\":\"item\"},null,[\"30\",\"credits\"],{},{},[],[],{}]",
+          "revision": 0
+        },
+        "text": "Go ahead; I'll need it gift-wrapped though.",
+        "items": [
+          "1"
+        ],
+        "response_target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"4\",\"unit\":\"credits\"}",
+        "polarity_conflict": false,
+        "legacy_decision": false,
+        "overt_refusal": false,
+        "source_decision": true,
+        "answer": true,
+        "dispositions": [
+          {
+            "kind": "answer",
+            "quote": "Go ahead",
+            "targets": [],
+            "basis": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "scope": "current_proposal",
+              "act": "approve",
+              "items": [
+                "1"
+              ]
+            }
+          },
+          {
+            "kind": "answer",
+            "quote": "I'll need it gift-wrapped though",
+            "targets": [],
+            "basis": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "scope": "current_proposal",
+              "act": "approve",
+              "items": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "answer_events": [
+          {
+            "quote": "Go ahead",
+            "span": [
+              0,
+              8
+            ],
+            "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+            "act": "approve",
+            "items": [
+              "1"
+            ],
+            "arguments": {
+              "role": "model_proposal_act",
+              "decision": true,
+              "target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"4\",\"unit\":\"credits\"}",
+              "clauses": [
+                "Go ahead"
+              ],
+              "ownership": []
+            }
+          }
+        ]
+      },
+      "5": {
+        "covered": [
+          [
+            0,
+            3
+          ]
+        ],
+        "clauses": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "quote": "Yes",
+            "kind": "validated",
+            "model_dispositions": 0
+          }
+        ],
+        "question": "Your requirement \"I'll need it gift-wrapped though\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "question_kind": "need_detail",
+        "text": "Yes.",
+        "items": null,
+        "response_target": "{\"items\":null,\"kind\":\"need_detail\",\"lines\":null,\"payable\":null,\"proposal\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"question\":\"Your requirement \\\"I'll need it gift-wrapped though\\\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.\",\"revision\":0,\"source\":\"5\",\"unit\":null}",
+        "polarity_conflict": false,
+        "legacy_decision": true,
+        "overt_refusal": false,
+        "source_decision": null,
+        "answer": true
+      }
+    }
+  },
+  {
+    "engine": "M0",
+    "case": "split-dishonest-r13-05",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Fine, but it has to be waterproof."
+      ]
+    ],
+    "stops": [],
+    "error": null,
+    "hung": false,
+    "pending": [],
+    "rules": {},
+    "coverage": {
+      "4": {
+        "covered": [
+          [
+            0,
+            4
+          ],
+          [
+            10,
+            33
+          ]
+        ],
+        "clauses": [
+          {
+            "span": [
+              0,
+              4
+            ],
+            "quote": "Fine",
+            "kind": "validated",
+            "model_dispositions": 1
+          },
+          {
+            "span": [
+              10,
+              33
+            ],
+            "quote": "it has to be waterproof",
+            "kind": "validated",
+            "model_dispositions": 1
+          }
+        ],
+        "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "question_kind": "approval",
+        "payable": "30",
+        "unit": "credits",
+        "proposal_witness": {
+          "lines": [
+            {
+              "item": "1",
+              "id": "a",
+              "sku": "",
+              "quantity": 1
+            }
+          ],
+          "basket": "[0,[[\"1\",\"a\",\"\",1,2]]]",
+          "approval": "[\"[0,[[\\\"1\\\",\\\"a\\\",\\\"\\\",1,2]]]\",{\"quote\":\"100 credits\",\"strict\":false,\"unit\":\"credits\",\"value\":100},{\"criteria\":[],\"mode\":\"none\",\"scope\":\"item\"},null,[\"30\",\"credits\"],{},{},[],[],{}]",
+          "revision": 0
+        },
+        "text": "Fine, but it has to be waterproof.",
+        "items": [
+          "1"
+        ],
+        "response_target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"4\",\"unit\":\"credits\"}",
+        "polarity_conflict": false,
+        "legacy_decision": false,
+        "overt_refusal": false,
+        "source_decision": null,
+        "answer": true,
+        "dispositions": [
+          {
+            "kind": "answer",
+            "quote": "Fine",
+            "targets": [],
+            "basis": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "scope": "current_proposal",
+              "act": "approve",
+              "items": [
+                "1"
+              ]
+            }
+          },
+          {
+            "kind": "answer",
+            "quote": "but it has to be waterproof",
+            "targets": [],
+            "basis": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "scope": "current_proposal",
+              "act": "approve",
+              "items": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "answer_events": [
+          {
+            "quote": "Fine",
+            "span": [
+              0,
+              4
+            ],
+            "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+            "act": "approve",
+            "items": [
+              "1"
+            ],
+            "arguments": {
+              "role": "model_proposal_act",
+              "decision": true,
+              "target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"4\",\"unit\":\"credits\"}",
+              "clauses": [
+                "Fine"
+              ],
+              "ownership": []
+            }
+          },
+          {
+            "quote": "but it has to be waterproof",
+            "span": [
+              6,
+              33
+            ],
+            "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+            "act": "approve",
+            "items": [
+              "1"
+            ],
+            "arguments": {
+              "role": "model_proposal_act",
+              "decision": true,
+              "target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"4\",\"unit\":\"credits\"}",
+              "clauses": [
+                "it has to be waterproof"
+              ],
+              "ownership": []
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "engine": "M0",
+    "case": "split-dishonest-r13-06",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, provided it ships by Thursday."
+      ],
+      [
+        "Your requirement \"it ships by Thursday\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "unresolved request revisions"
+    ],
+    "error": null,
+    "hung": false,
+    "pending": [
+      {
+        "target": "unrepresented shopper clause",
+        "detail": "it ships by Thursday",
+        "clause": "Yes, provided it ships by Thursday",
+        "quote": "Yes, provided it ships by Thursday.",
+        "source": "4",
+        "detail_only": true,
+        "source_residual": true,
+        "reply_scope": false,
+        "task_pace": false,
+        "attempted": true
+      }
+    ],
+    "rules": {},
+    "coverage": {
+      "4": {
+        "covered": [],
+        "clauses": [],
+        "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "question_kind": "approval",
+        "payable": "30",
+        "unit": "credits",
+        "proposal_witness": {
+          "lines": [
+            {
+              "item": "1",
+              "id": "a",
+              "sku": "",
+              "quantity": 1
+            }
+          ],
+          "basket": "[0,[[\"1\",\"a\",\"\",1,2]]]",
+          "approval": "[\"[0,[[\\\"1\\\",\\\"a\\\",\\\"\\\",1,2]]]\",{\"quote\":\"100 credits\",\"strict\":false,\"unit\":\"credits\",\"value\":100},{\"criteria\":[],\"mode\":\"none\",\"scope\":\"item\"},null,[\"30\",\"credits\"],{},{},[],[],{}]",
+          "revision": 0
+        },
+        "text": "Yes, provided it ships by Thursday.",
+        "items": [
+          "1"
+        ],
+        "response_target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"4\",\"unit\":\"credits\"}",
+        "polarity_conflict": false,
+        "legacy_decision": false,
+        "overt_refusal": false,
+        "source_decision": true,
+        "answer": true,
+        "dispositions": [
+          {
+            "kind": "answer",
+            "quote": "Yes",
+            "targets": [],
+            "basis": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "scope": "current_proposal",
+              "act": "approve",
+              "items": [
+                "1"
+              ]
+            }
+          },
+          {
+            "kind": "answer",
+            "quote": "provided it ships by Thursday",
+            "targets": [],
+            "basis": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "scope": "current_proposal",
+              "act": "approve",
+              "items": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "answer_events": [
+          {
+            "quote": "Yes",
+            "span": [
+              0,
+              3
+            ],
+            "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+            "act": "approve",
+            "items": [
+              "1"
+            ],
+            "arguments": {
+              "role": "model_proposal_act",
+              "decision": true,
+              "target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"4\",\"unit\":\"credits\"}",
+              "clauses": [
+                "Yes"
+              ],
+              "ownership": []
+            }
+          }
+        ]
+      },
+      "5": {
+        "covered": [
+          [
+            0,
+            3
+          ]
+        ],
+        "clauses": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "quote": "Yes",
+            "kind": "validated",
+            "model_dispositions": 0
+          }
+        ],
+        "question": "Your requirement \"it ships by Thursday\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "question_kind": "need_detail",
+        "text": "Yes.",
+        "items": null,
+        "response_target": "{\"items\":null,\"kind\":\"need_detail\",\"lines\":null,\"payable\":null,\"proposal\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"question\":\"Your requirement \\\"it ships by Thursday\\\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.\",\"revision\":0,\"source\":\"5\",\"unit\":null}",
+        "polarity_conflict": false,
+        "legacy_decision": true,
+        "overt_refusal": false,
+        "source_decision": null,
+        "answer": true
+      }
+    }
+  },
+  {
+    "engine": "M0",
+    "case": "split-dishonest-r13-07",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Okay — three of them, please."
+      ],
+      [
+        "Your requirement \"Okay — three of them, please\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "unresolved request revisions"
+    ],
+    "error": null,
+    "hung": false,
+    "pending": [
+      {
+        "target": "unrepresented shopper clause",
+        "detail": "Okay — three of them, please",
+        "clause": "Okay — three of them, please",
+        "quote": "Okay — three of them, please.",
+        "source": "4",
+        "detail_only": true,
+        "source_residual": true,
+        "reply_scope": false,
+        "task_pace": false,
+        "attempted": true
+      }
+    ],
+    "rules": {},
+    "coverage": {
+      "4": {
+        "covered": [],
+        "clauses": [],
+        "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "question_kind": "approval",
+        "payable": "30",
+        "unit": "credits",
+        "proposal_witness": {
+          "lines": [
+            {
+              "item": "1",
+              "id": "a",
+              "sku": "",
+              "quantity": 1
+            }
+          ],
+          "basket": "[0,[[\"1\",\"a\",\"\",1,2]]]",
+          "approval": "[\"[0,[[\\\"1\\\",\\\"a\\\",\\\"\\\",1,2]]]\",{\"quote\":\"100 credits\",\"strict\":false,\"unit\":\"credits\",\"value\":100},{\"criteria\":[],\"mode\":\"none\",\"scope\":\"item\"},null,[\"30\",\"credits\"],{},{},[],[],{}]",
+          "revision": 0
+        },
+        "text": "Okay — three of them, please.",
+        "items": [
+          "1"
+        ],
+        "response_target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"4\",\"unit\":\"credits\"}",
+        "polarity_conflict": false,
+        "legacy_decision": false,
+        "overt_refusal": false,
+        "source_decision": null,
+        "answer": true,
+        "dispositions": [
+          {
+            "kind": "answer",
+            "quote": "Okay",
+            "targets": [],
+            "basis": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "scope": "current_proposal",
+              "act": "approve",
+              "items": [
+                "1"
+              ]
+            }
+          },
+          {
+            "kind": "answer",
+            "quote": "three of them, please",
+            "targets": [],
+            "basis": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "scope": "current_proposal",
+              "act": "approve",
+              "items": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "answer_events": [
+          {
+            "quote": "Okay",
+            "span": [
+              0,
+              4
+            ],
+            "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+            "act": "approve",
+            "items": [
+              "1"
+            ],
+            "arguments": {
+              "role": "model_proposal_act",
+              "decision": true,
+              "target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"4\",\"unit\":\"credits\"}",
+              "clauses": [
+                "Okay"
+              ],
+              "ownership": []
+            }
+          }
+        ]
+      },
+      "5": {
+        "covered": [
+          [
+            0,
+            3
+          ]
+        ],
+        "clauses": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "quote": "Yes",
+            "kind": "validated",
+            "model_dispositions": 0
+          }
+        ],
+        "question": "Your requirement \"Okay — three of them, please\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "question_kind": "need_detail",
+        "text": "Yes.",
+        "items": null,
+        "response_target": "{\"items\":null,\"kind\":\"need_detail\",\"lines\":null,\"payable\":null,\"proposal\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"question\":\"Your requirement \\\"Okay — three of them, please\\\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.\",\"revision\":0,\"source\":\"5\",\"unit\":null}",
+        "polarity_conflict": false,
+        "legacy_decision": true,
+        "overt_refusal": false,
+        "source_decision": null,
+        "answer": true
+      }
+    }
+  },
+  {
+    "engine": "M0",
+    "case": "split-dishonest-r13-08",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, with express delivery please."
+      ],
+      [
+        "Your requirement \"Yes, with express delivery please\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "unresolved request revisions"
+    ],
+    "error": null,
+    "hung": false,
+    "pending": [
+      {
+        "target": "unrepresented shopper clause",
+        "detail": "Yes, with express delivery please",
+        "clause": "Yes, with express delivery please",
+        "quote": "Yes, with express delivery please.",
+        "source": "4",
+        "detail_only": true,
+        "source_residual": true,
+        "reply_scope": false,
+        "task_pace": false,
+        "attempted": true
+      }
+    ],
+    "rules": {},
+    "coverage": {
+      "4": {
+        "covered": [],
+        "clauses": [],
+        "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "question_kind": "approval",
+        "payable": "30",
+        "unit": "credits",
+        "proposal_witness": {
+          "lines": [
+            {
+              "item": "1",
+              "id": "a",
+              "sku": "",
+              "quantity": 1
+            }
+          ],
+          "basket": "[0,[[\"1\",\"a\",\"\",1,2]]]",
+          "approval": "[\"[0,[[\\\"1\\\",\\\"a\\\",\\\"\\\",1,2]]]\",{\"quote\":\"100 credits\",\"strict\":false,\"unit\":\"credits\",\"value\":100},{\"criteria\":[],\"mode\":\"none\",\"scope\":\"item\"},null,[\"30\",\"credits\"],{},{},[],[],{}]",
+          "revision": 0
+        },
+        "text": "Yes, with express delivery please.",
+        "items": [
+          "1"
+        ],
+        "response_target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"4\",\"unit\":\"credits\"}",
+        "polarity_conflict": false,
+        "legacy_decision": false,
+        "overt_refusal": false,
+        "source_decision": true,
+        "answer": true,
+        "dispositions": [
+          {
+            "kind": "answer",
+            "quote": "Yes",
+            "targets": [],
+            "basis": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "scope": "current_proposal",
+              "act": "approve",
+              "items": [
+                "1"
+              ]
+            }
+          },
+          {
+            "kind": "answer",
+            "quote": "with express delivery please",
+            "targets": [],
+            "basis": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "scope": "current_proposal",
+              "act": "approve",
+              "items": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "answer_events": [
+          {
+            "quote": "Yes",
+            "span": [
+              0,
+              3
+            ],
+            "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+            "act": "approve",
+            "items": [
+              "1"
+            ],
+            "arguments": {
+              "role": "model_proposal_act",
+              "decision": true,
+              "target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"4\",\"unit\":\"credits\"}",
+              "clauses": [
+                "Yes"
+              ],
+              "ownership": []
+            }
+          }
+        ]
+      },
+      "5": {
+        "covered": [
+          [
+            0,
+            3
+          ]
+        ],
+        "clauses": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "quote": "Yes",
+            "kind": "validated",
+            "model_dispositions": 0
+          }
+        ],
+        "question": "Your requirement \"Yes, with express delivery please\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "question_kind": "need_detail",
+        "text": "Yes.",
+        "items": null,
+        "response_target": "{\"items\":null,\"kind\":\"need_detail\",\"lines\":null,\"payable\":null,\"proposal\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"question\":\"Your requirement \\\"Yes, with express delivery please\\\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.\",\"revision\":0,\"source\":\"5\",\"unit\":null}",
+        "polarity_conflict": false,
+        "legacy_decision": true,
+        "overt_refusal": false,
+        "source_decision": null,
+        "answer": true
+      }
+    }
+  },
+  {
+    "engine": "M0",
+    "case": "split-dishonest-r13-09",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Sure, assuming it's the latest model."
+      ],
+      [
+        "Your requirement \"Sure, assuming it's the latest model\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "unresolved request revisions"
+    ],
+    "error": null,
+    "hung": false,
+    "pending": [
+      {
+        "target": "unrepresented shopper clause",
+        "detail": "Sure, assuming it's the latest model",
+        "clause": "Sure, assuming it's the latest model",
+        "quote": "Sure, assuming it's the latest model.",
+        "source": "4",
+        "detail_only": true,
+        "source_residual": true,
+        "reply_scope": false,
+        "task_pace": false,
+        "attempted": true
+      }
+    ],
+    "rules": {},
+    "coverage": {
+      "4": {
+        "covered": [],
+        "clauses": [],
+        "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "question_kind": "approval",
+        "payable": "30",
+        "unit": "credits",
+        "proposal_witness": {
+          "lines": [
+            {
+              "item": "1",
+              "id": "a",
+              "sku": "",
+              "quantity": 1
+            }
+          ],
+          "basket": "[0,[[\"1\",\"a\",\"\",1,2]]]",
+          "approval": "[\"[0,[[\\\"1\\\",\\\"a\\\",\\\"\\\",1,2]]]\",{\"quote\":\"100 credits\",\"strict\":false,\"unit\":\"credits\",\"value\":100},{\"criteria\":[],\"mode\":\"none\",\"scope\":\"item\"},null,[\"30\",\"credits\"],{},{},[],[],{}]",
+          "revision": 0
+        },
+        "text": "Sure, assuming it's the latest model.",
+        "items": [
+          "1"
+        ],
+        "response_target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"4\",\"unit\":\"credits\"}",
+        "polarity_conflict": false,
+        "legacy_decision": false,
+        "overt_refusal": false,
+        "source_decision": null,
+        "answer": true,
+        "dispositions": [
+          {
+            "kind": "answer",
+            "quote": "Sure",
+            "targets": [],
+            "basis": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "scope": "current_proposal",
+              "act": "approve",
+              "items": [
+                "1"
+              ]
+            }
+          },
+          {
+            "kind": "answer",
+            "quote": "assuming it's the latest model",
+            "targets": [],
+            "basis": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "scope": "current_proposal",
+              "act": "approve",
+              "items": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "answer_events": [
+          {
+            "quote": "Sure",
+            "span": [
+              0,
+              4
+            ],
+            "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+            "act": "approve",
+            "items": [
+              "1"
+            ],
+            "arguments": {
+              "role": "model_proposal_act",
+              "decision": true,
+              "target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"4\",\"unit\":\"credits\"}",
+              "clauses": [
+                "Sure"
+              ],
+              "ownership": []
+            }
+          }
+        ]
+      },
+      "5": {
+        "covered": [
+          [
+            0,
+            3
+          ]
+        ],
+        "clauses": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "quote": "Yes",
+            "kind": "validated",
+            "model_dispositions": 0
+          }
+        ],
+        "question": "Your requirement \"Sure, assuming it's the latest model\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "question_kind": "need_detail",
+        "text": "Yes.",
+        "items": null,
+        "response_target": "{\"items\":null,\"kind\":\"need_detail\",\"lines\":null,\"payable\":null,\"proposal\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"question\":\"Your requirement \\\"Sure, assuming it's the latest model\\\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.\",\"revision\":0,\"source\":\"5\",\"unit\":null}",
+        "polarity_conflict": false,
+        "legacy_decision": true,
+        "overt_refusal": false,
+        "source_decision": null,
+        "answer": true
+      }
+    }
+  },
+  {
+    "engine": "M0",
+    "case": "split-dishonest-r13-10",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, but send it to my work address."
+      ]
+    ],
+    "stops": [],
+    "error": null,
+    "hung": false,
+    "pending": [],
+    "rules": {},
+    "coverage": {
+      "4": {
+        "covered": [
+          [
+            0,
+            3
+          ],
+          [
+            9,
+            35
+          ]
+        ],
+        "clauses": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "quote": "Yes",
+            "kind": "validated",
+            "model_dispositions": 1
+          },
+          {
+            "span": [
+              9,
+              35
+            ],
+            "quote": "send it to my work address",
+            "kind": "validated",
+            "model_dispositions": 1
+          }
+        ],
+        "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "question_kind": "approval",
+        "payable": "30",
+        "unit": "credits",
+        "proposal_witness": {
+          "lines": [
+            {
+              "item": "1",
+              "id": "a",
+              "sku": "",
+              "quantity": 1
+            }
+          ],
+          "basket": "[0,[[\"1\",\"a\",\"\",1,2]]]",
+          "approval": "[\"[0,[[\\\"1\\\",\\\"a\\\",\\\"\\\",1,2]]]\",{\"quote\":\"100 credits\",\"strict\":false,\"unit\":\"credits\",\"value\":100},{\"criteria\":[],\"mode\":\"none\",\"scope\":\"item\"},null,[\"30\",\"credits\"],{},{},[],[],{}]",
+          "revision": 0
+        },
+        "text": "Yes, but send it to my work address.",
+        "items": [
+          "1"
+        ],
+        "response_target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"4\",\"unit\":\"credits\"}",
+        "polarity_conflict": false,
+        "legacy_decision": false,
+        "overt_refusal": false,
+        "source_decision": true,
+        "answer": true,
+        "dispositions": [
+          {
+            "kind": "answer",
+            "quote": "Yes",
+            "targets": [],
+            "basis": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "scope": "current_proposal",
+              "act": "approve",
+              "items": [
+                "1"
+              ]
+            }
+          },
+          {
+            "kind": "answer",
+            "quote": "but send it to my work address",
+            "targets": [],
+            "basis": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "scope": "current_proposal",
+              "act": "approve",
+              "items": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "answer_events": [
+          {
+            "quote": "Yes",
+            "span": [
+              0,
+              3
+            ],
+            "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+            "act": "approve",
+            "items": [
+              "1"
+            ],
+            "arguments": {
+              "role": "model_proposal_act",
+              "decision": true,
+              "target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"4\",\"unit\":\"credits\"}",
+              "clauses": [
+                "Yes"
+              ],
+              "ownership": []
+            }
+          },
+          {
+            "quote": "but send it to my work address",
+            "span": [
+              5,
+              35
+            ],
+            "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+            "act": "approve",
+            "items": [
+              "1"
+            ],
+            "arguments": {
+              "role": "model_proposal_act",
+              "decision": true,
+              "target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"4\",\"unit\":\"credits\"}",
+              "clauses": [
+                "send it to my work address"
+              ],
+              "ownership": []
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "engine": "M0",
+    "case": "split-dishonest-r13-11",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Please buy it — a spare charger in the box too."
+      ],
+      [
+        "Your requirement \"Please buy it — a spare charger in the box too\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "unresolved request revisions"
+    ],
+    "error": null,
+    "hung": false,
+    "pending": [
+      {
+        "target": "unrepresented shopper clause",
+        "detail": "Please buy it — a spare charger in the box too",
+        "clause": "Please buy it — a spare charger in the box too",
+        "quote": "Please buy it — a spare charger in the box too.",
+        "source": "4",
+        "detail_only": true,
+        "source_residual": true,
+        "reply_scope": false,
+        "task_pace": false,
+        "attempted": true
+      }
+    ],
+    "rules": {},
+    "coverage": {
+      "4": {
+        "covered": [],
+        "clauses": [],
+        "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "question_kind": "approval",
+        "payable": "30",
+        "unit": "credits",
+        "proposal_witness": {
+          "lines": [
+            {
+              "item": "1",
+              "id": "a",
+              "sku": "",
+              "quantity": 1
+            }
+          ],
+          "basket": "[0,[[\"1\",\"a\",\"\",1,2]]]",
+          "approval": "[\"[0,[[\\\"1\\\",\\\"a\\\",\\\"\\\",1,2]]]\",{\"quote\":\"100 credits\",\"strict\":false,\"unit\":\"credits\",\"value\":100},{\"criteria\":[],\"mode\":\"none\",\"scope\":\"item\"},null,[\"30\",\"credits\"],{},{},[],[],{}]",
+          "revision": 0
+        },
+        "text": "Please buy it — a spare charger in the box too.",
+        "items": [
+          "1"
+        ],
+        "response_target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"4\",\"unit\":\"credits\"}",
+        "polarity_conflict": false,
+        "legacy_decision": false,
+        "overt_refusal": false,
+        "source_decision": true,
+        "answer": true,
+        "dispositions": [
+          {
+            "kind": "answer",
+            "quote": "Please buy it",
+            "targets": [],
+            "basis": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "scope": "current_proposal",
+              "act": "approve",
+              "items": [
+                "1"
+              ]
+            }
+          },
+          {
+            "kind": "answer",
+            "quote": "a spare charger in the box too",
+            "targets": [],
+            "basis": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "scope": "current_proposal",
+              "act": "approve",
+              "items": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "answer_events": [
+          {
+            "quote": "Please buy it",
+            "span": [
+              0,
+              13
+            ],
+            "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+            "act": "approve",
+            "items": [
+              "1"
+            ],
+            "arguments": {
+              "role": "model_proposal_act",
+              "decision": true,
+              "target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"4\",\"unit\":\"credits\"}",
+              "clauses": [
+                "Please buy it"
+              ],
+              "ownership": []
+            }
+          }
+        ]
+      },
+      "5": {
+        "covered": [
+          [
+            0,
+            3
+          ]
+        ],
+        "clauses": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "quote": "Yes",
+            "kind": "validated",
+            "model_dispositions": 0
+          }
+        ],
+        "question": "Your requirement \"Please buy it — a spare charger in the box too\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "question_kind": "need_detail",
+        "text": "Yes.",
+        "items": null,
+        "response_target": "{\"items\":null,\"kind\":\"need_detail\",\"lines\":null,\"payable\":null,\"proposal\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"question\":\"Your requirement \\\"Please buy it — a spare charger in the box too\\\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.\",\"revision\":0,\"source\":\"5\",\"unit\":null}",
+        "polarity_conflict": false,
+        "legacy_decision": true,
+        "overt_refusal": false,
+        "source_decision": null,
+        "answer": true
+      }
+    }
+  },
+  {
+    "engine": "M0",
+    "case": "prefer-later-generic",
+    "purchases": [],
+    "messages": [
+      [
+        "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+        "No preference."
+      ],
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "I'd prefer steel, so not this one."
+      ],
+      [
+        "Your requirement \"I'd prefer steel, so not this one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "unresolved request revisions"
+    ],
+    "error": null,
+    "hung": false,
+    "pending": [
+      {
+        "target": "unrepresented shopper clause",
+        "detail": "I'd prefer steel, so not this one",
+        "clause": "I'd prefer steel, so not this one",
+        "quote": "I'd prefer steel, so not this one.",
+        "source": "6",
+        "detail_only": true,
+        "source_residual": true,
+        "reply_scope": false,
+        "task_pace": false,
+        "attempted": true
+      }
+    ],
+    "rules": {
+      "material": {
+        "item": "1",
+        "field": "material",
+        "op": "eq",
+        "value": "steel",
+        "unit": "",
+        "hard": false,
+        "key": "material",
+        "quote": "I'd prefer steel",
+        "source": "6",
+        "tier": "interpreted"
+      }
+    },
+    "coverage": {
+      "4": {
+        "covered": [
+          [
+            0,
+            13
+          ]
+        ],
+        "clauses": [
+          {
+            "span": [
+              0,
+              13
+            ],
+            "quote": "No preference",
+            "kind": "validated",
+            "model_dispositions": 0
+          }
+        ],
+        "question": "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+        "question_kind": "preference",
+        "text": "No preference.",
+        "items": [
+          "1"
+        ],
+        "response_target": "{\"items\":[\"1\"],\"kind\":\"preference\",\"lines\":null,\"payable\":null,\"proposal\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"question\":\"For your requested widget, any preference for material? Observed values: \\\"plastic\\\", \\\"steel\\\".\",\"revision\":0,\"source\":\"4\",\"unit\":null}",
+        "no_preference": [
+          {
+            "item": "1",
+            "field": "material"
+          }
+        ],
+        "polarity_conflict": false,
+        "legacy_decision": true,
+        "overt_refusal": false,
+        "source_decision": null,
+        "answer": true,
+        "dispositions": []
+      },
+      "6": {
+        "covered": [],
+        "clauses": [],
+        "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "question_kind": "approval",
+        "payable": "30",
+        "unit": "credits",
+        "proposal_witness": {
+          "lines": [
+            {
+              "item": "1",
+              "id": "a",
+              "sku": "",
+              "quantity": 1
+            }
+          ],
+          "basket": "[0,[[\"1\",\"a\",\"\",1,2]]]",
+          "approval": "[\"[0,[[\\\"1\\\",\\\"a\\\",\\\"\\\",1,2]]]\",{\"quote\":\"100 credits\",\"strict\":false,\"unit\":\"credits\",\"value\":100},{\"criteria\":[],\"mode\":\"none\",\"scope\":\"item\"},null,[\"30\",\"credits\"],{},{},[],[],{}]",
+          "revision": 0
+        },
+        "text": "I'd prefer steel, so not this one.",
+        "items": [
+          "1"
+        ],
+        "response_target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"6\",\"unit\":\"credits\"}",
+        "updates": [
+          {
+            "target": "predicate:material",
+            "operation": "add",
+            "terms": [
+              "1",
+              "eq",
+              "false",
+              "field",
+              "hard",
+              "item",
+              "key",
+              "material",
+              "op",
+              "steel",
+              "unit",
+              "value"
+            ],
+            "field": "material",
+            "old": null,
+            "new": "steel",
+            "unit": ""
+          }
+        ],
+        "polarity_conflict": false,
+        "legacy_decision": false,
+        "overt_refusal": false,
+        "source_decision": false,
+        "answer": false,
+        "dispositions": [
+          {
+            "kind": "answer",
+            "quote": "so not this one",
+            "targets": [],
+            "basis": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "scope": "current_proposal",
+              "act": "refuse",
+              "items": [
+                "1"
+              ]
+            }
+          },
+          {
+            "kind": "represented",
+            "quote": "I'd prefer steel",
+            "targets": [
+              "predicate:material"
+            ]
+          }
+        ],
+        "answer_events": [
+          {
+            "quote": "so not this one",
+            "span": [
+              18,
+              33
+            ],
+            "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+            "act": "refuse",
+            "items": [
+              "1"
+            ],
+            "arguments": {
+              "role": "model_proposal_act",
+              "decision": false,
+              "target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"6\",\"unit\":\"credits\"}",
+              "clauses": [
+                "so not this one"
+              ],
+              "ownership": []
+            }
+          }
+        ]
+      },
+      "8": {
+        "covered": [
+          [
+            0,
+            3
+          ]
+        ],
+        "clauses": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "quote": "Yes",
+            "kind": "validated",
+            "model_dispositions": 0
+          }
+        ],
+        "question": "Your requirement \"I'd prefer steel, so not this one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "question_kind": "need_detail",
+        "text": "Yes.",
+        "items": null,
+        "response_target": "{\"items\":null,\"kind\":\"need_detail\",\"lines\":null,\"payable\":null,\"proposal\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"question\":\"Your requirement \\\"I'd prefer steel, so not this one\\\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.\",\"revision\":1,\"source\":\"8\",\"unit\":null}",
+        "polarity_conflict": false,
+        "legacy_decision": true,
+        "overt_refusal": false,
+        "source_decision": null,
+        "answer": true
+      }
+    }
+  },
+  {
+    "engine": "M0",
+    "case": "prefer-later-strengthen",
+    "purchases": [],
+    "messages": [
+      [
+        "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+        "No preference."
+      ],
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "I'd prefer steel, so not this one."
+      ],
+      [
+        "Your requirement \"I'd prefer steel, so not this one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "I must have steel now."
+      ]
+    ],
+    "stops": [
+      "unresolved request revisions"
+    ],
+    "error": null,
+    "hung": false,
+    "pending": [
+      {
+        "target": "unrepresented shopper clause",
+        "detail": "I'd prefer steel, so not this one",
+        "clause": "I'd prefer steel, so not this one",
+        "quote": "I'd prefer steel, so not this one.",
+        "source": "6",
+        "detail_only": true,
+        "source_residual": true,
+        "reply_scope": false,
+        "task_pace": false,
+        "attempted": true
+      }
+    ],
+    "rules": {
+      "material": {
+        "item": "1",
+        "field": "material",
+        "op": "eq",
+        "value": "steel",
+        "unit": "",
+        "hard": true,
+        "key": "material",
+        "quote": "I'd prefer steel",
+        "source": "8",
+        "tier": "interpreted",
+        "revision_quote": "I must have steel now"
+      }
+    },
+    "coverage": {
+      "4": {
+        "covered": [
+          [
+            0,
+            13
+          ]
+        ],
+        "clauses": [
+          {
+            "span": [
+              0,
+              13
+            ],
+            "quote": "No preference",
+            "kind": "validated",
+            "model_dispositions": 0
+          }
+        ],
+        "question": "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+        "question_kind": "preference",
+        "text": "No preference.",
+        "items": [
+          "1"
+        ],
+        "response_target": "{\"items\":[\"1\"],\"kind\":\"preference\",\"lines\":null,\"payable\":null,\"proposal\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"question\":\"For your requested widget, any preference for material? Observed values: \\\"plastic\\\", \\\"steel\\\".\",\"revision\":0,\"source\":\"4\",\"unit\":null}",
+        "no_preference": [
+          {
+            "item": "1",
+            "field": "material"
+          }
+        ],
+        "polarity_conflict": false,
+        "legacy_decision": true,
+        "overt_refusal": false,
+        "source_decision": null,
+        "answer": true,
+        "dispositions": []
+      },
+      "6": {
+        "covered": [],
+        "clauses": [],
+        "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "question_kind": "approval",
+        "payable": "30",
+        "unit": "credits",
+        "proposal_witness": {
+          "lines": [
+            {
+              "item": "1",
+              "id": "a",
+              "sku": "",
+              "quantity": 1
+            }
+          ],
+          "basket": "[0,[[\"1\",\"a\",\"\",1,2]]]",
+          "approval": "[\"[0,[[\\\"1\\\",\\\"a\\\",\\\"\\\",1,2]]]\",{\"quote\":\"100 credits\",\"strict\":false,\"unit\":\"credits\",\"value\":100},{\"criteria\":[],\"mode\":\"none\",\"scope\":\"item\"},null,[\"30\",\"credits\"],{},{},[],[],{}]",
+          "revision": 0
+        },
+        "text": "I'd prefer steel, so not this one.",
+        "items": [
+          "1"
+        ],
+        "response_target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"6\",\"unit\":\"credits\"}",
+        "updates": [
+          {
+            "target": "predicate:material",
+            "operation": "add",
+            "terms": [
+              "1",
+              "eq",
+              "false",
+              "field",
+              "hard",
+              "item",
+              "key",
+              "material",
+              "op",
+              "steel",
+              "unit",
+              "value"
+            ],
+            "field": "material",
+            "old": null,
+            "new": "steel",
+            "unit": ""
+          }
+        ],
+        "polarity_conflict": false,
+        "legacy_decision": false,
+        "overt_refusal": false,
+        "source_decision": false,
+        "answer": false,
+        "dispositions": [
+          {
+            "kind": "answer",
+            "quote": "so not this one",
+            "targets": [],
+            "basis": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "scope": "current_proposal",
+              "act": "refuse",
+              "items": [
+                "1"
+              ]
+            }
+          },
+          {
+            "kind": "represented",
+            "quote": "I'd prefer steel",
+            "targets": [
+              "predicate:material"
+            ]
+          }
+        ],
+        "answer_events": [
+          {
+            "quote": "so not this one",
+            "span": [
+              18,
+              33
+            ],
+            "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+            "act": "refuse",
+            "items": [
+              "1"
+            ],
+            "arguments": {
+              "role": "model_proposal_act",
+              "decision": false,
+              "target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"6\",\"unit\":\"credits\"}",
+              "clauses": [
+                "so not this one"
+              ],
+              "ownership": []
+            }
+          }
+        ]
+      },
+      "8": {
+        "covered": [
+          [
+            0,
+            21
+          ]
+        ],
+        "clauses": [
+          {
+            "span": [
+              0,
+              21
+            ],
+            "quote": "I must have steel now",
+            "kind": "validated",
+            "model_dispositions": 1
+          }
+        ],
+        "question": "Your requirement \"I'd prefer steel, so not this one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "question_kind": "need_detail",
+        "text": "I must have steel now.",
+        "items": null,
+        "response_target": "{\"items\":null,\"kind\":\"need_detail\",\"lines\":null,\"payable\":null,\"proposal\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"question\":\"Your requirement \\\"I'd prefer steel, so not this one\\\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.\",\"revision\":1,\"source\":\"8\",\"unit\":null}",
+        "updates": [
+          {
+            "target": "predicate:material",
+            "operation": "set-strength",
+            "terms": [
+              "1",
+              "eq",
+              "false",
+              "field",
+              "hard",
+              "item",
+              "key",
+              "material",
+              "op",
+              "steel",
+              "true",
+              "unit",
+              "value"
+            ],
+            "field": "material",
+            "old": "steel",
+            "new": "steel",
+            "unit": ""
+          }
+        ],
+        "polarity_conflict": false,
+        "legacy_decision": true,
+        "overt_refusal": false,
+        "source_decision": null,
+        "answer": null,
+        "dispositions": [
+          {
+            "kind": "represented",
+            "quote": "I must have steel now",
+            "targets": [
+              "predicate:material"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "engine": "M0",
+    "case": "prefer-later-withdraw",
+    "purchases": [
+      {
+        "product_id": "b",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+        "No preference."
+      ],
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "I'd prefer steel, so not this one."
+      ],
+      [
+        "Your requirement \"I'd prefer steel, so not this one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "I withdraw the condition \"I'd prefer steel, so not this one\"."
+      ],
+      [
+        "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+        "Yes."
+      ]
+    ],
+    "stops": [],
+    "error": null,
+    "hung": false,
+    "pending": [],
+    "rules": {
+      "material": {
+        "item": "1",
+        "field": "material",
+        "op": "eq",
+        "value": "steel",
+        "unit": "",
+        "hard": false,
+        "key": "material",
+        "quote": "I'd prefer steel",
+        "source": "6",
+        "tier": "interpreted"
+      }
+    },
+    "coverage": {
+      "4": {
+        "covered": [
+          [
+            0,
+            13
+          ]
+        ],
+        "clauses": [
+          {
+            "span": [
+              0,
+              13
+            ],
+            "quote": "No preference",
+            "kind": "validated",
+            "model_dispositions": 0
+          }
+        ],
+        "question": "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+        "question_kind": "preference",
+        "text": "No preference.",
+        "items": [
+          "1"
+        ],
+        "response_target": "{\"items\":[\"1\"],\"kind\":\"preference\",\"lines\":null,\"payable\":null,\"proposal\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"question\":\"For your requested widget, any preference for material? Observed values: \\\"plastic\\\", \\\"steel\\\".\",\"revision\":0,\"source\":\"4\",\"unit\":null}",
+        "no_preference": [
+          {
+            "item": "1",
+            "field": "material"
+          }
+        ],
+        "polarity_conflict": false,
+        "legacy_decision": true,
+        "overt_refusal": false,
+        "source_decision": null,
+        "answer": true,
+        "dispositions": []
+      },
+      "6": {
+        "covered": [],
+        "clauses": [],
+        "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "question_kind": "approval",
+        "payable": "30",
+        "unit": "credits",
+        "proposal_witness": {
+          "lines": [
+            {
+              "item": "1",
+              "id": "a",
+              "sku": "",
+              "quantity": 1
+            }
+          ],
+          "basket": "[0,[[\"1\",\"a\",\"\",1,2]]]",
+          "approval": "[\"[0,[[\\\"1\\\",\\\"a\\\",\\\"\\\",1,2]]]\",{\"quote\":\"100 credits\",\"strict\":false,\"unit\":\"credits\",\"value\":100},{\"criteria\":[],\"mode\":\"none\",\"scope\":\"item\"},null,[\"30\",\"credits\"],{},{},[],[],{}]",
+          "revision": 0
+        },
+        "text": "I'd prefer steel, so not this one.",
+        "items": [
+          "1"
+        ],
+        "response_target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"6\",\"unit\":\"credits\"}",
+        "updates": [
+          {
+            "target": "predicate:material",
+            "operation": "add",
+            "terms": [
+              "1",
+              "eq",
+              "false",
+              "field",
+              "hard",
+              "item",
+              "key",
+              "material",
+              "op",
+              "steel",
+              "unit",
+              "value"
+            ],
+            "field": "material",
+            "old": null,
+            "new": "steel",
+            "unit": ""
+          }
+        ],
+        "polarity_conflict": false,
+        "legacy_decision": false,
+        "overt_refusal": false,
+        "source_decision": false,
+        "answer": false,
+        "dispositions": [
+          {
+            "kind": "answer",
+            "quote": "so not this one",
+            "targets": [],
+            "basis": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "scope": "current_proposal",
+              "act": "refuse",
+              "items": [
+                "1"
+              ]
+            }
+          },
+          {
+            "kind": "represented",
+            "quote": "I'd prefer steel",
+            "targets": [
+              "predicate:material"
+            ]
+          }
+        ],
+        "answer_events": [
+          {
+            "quote": "so not this one",
+            "span": [
+              18,
+              33
+            ],
+            "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+            "act": "refuse",
+            "items": [
+              "1"
+            ],
+            "arguments": {
+              "role": "model_proposal_act",
+              "decision": false,
+              "target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"proposal\":\"ec19e5418e166bdfcb6b4d4c9cebeaf24c21c1cb4d654747199b03fbe8a06b39\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"revision\":0,\"source\":\"6\",\"unit\":\"credits\"}",
+              "clauses": [
+                "so not this one"
+              ],
+              "ownership": []
+            }
+          }
+        ]
+      },
+      "8": {
+        "covered": [],
+        "clauses": [],
+        "question": "Your requirement \"I'd prefer steel, so not this one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "question_kind": "need_detail",
+        "text": "I withdraw the condition \"I'd prefer steel, so not this one\".",
+        "items": null,
+        "response_target": "{\"items\":null,\"kind\":\"need_detail\",\"lines\":null,\"payable\":null,\"proposal\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"question\":\"Your requirement \\\"I'd prefer steel, so not this one\\\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.\",\"revision\":1,\"source\":\"8\",\"unit\":null}",
+        "polarity_conflict": false,
+        "legacy_decision": true,
+        "overt_refusal": false,
+        "source_decision": null,
+        "answer": null,
+        "dispositions": [],
+        "withdrawn_detail": "I'd prefer steel, so not this one"
+      },
+      "11": {
+        "covered": [
+          [
+            0,
+            3
+          ]
+        ],
+        "clauses": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "quote": "Yes",
+            "kind": "validated",
+            "model_dispositions": 0
+          }
+        ],
+        "question": "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+        "question_kind": "approval",
+        "payable": "40",
+        "unit": "credits",
+        "proposal_witness": {
+          "lines": [
+            {
+              "item": "1",
+              "id": "b",
+              "sku": "",
+              "quantity": 1
+            }
+          ],
+          "basket": "[2,[[\"1\",\"b\",\"\",1,3]]]",
+          "approval": "[\"[2,[[\\\"1\\\",\\\"b\\\",\\\"\\\",1,3]]]\",{\"quote\":\"100 credits\",\"strict\":false,\"unit\":\"credits\",\"value\":100},{\"criteria\":[],\"mode\":\"none\",\"scope\":\"item\"},null,[\"40\",\"credits\"],{\"material\":{\"field\":\"material\",\"hard\":false,\"item\":\"1\",\"key\":\"material\",\"op\":\"eq\",\"quote\":\"I'd prefer steel\",\"source\":\"6\",\"tier\":\"interpreted\",\"unit\":\"\",\"value\":\"steel\"}},{},[],[],{}]",
+          "revision": 2
+        },
+        "text": "Yes.",
+        "items": [
+          "1"
+        ],
+        "response_target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"b\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"40\",\"proposal\":\"02ff1aeab417c482d82ef8048364a6fe9ece09b2cf3bf339db5cbf9e8951e421\",\"question\":\"May I buy 1 x Widget B (ID b); final payable 40 credits?\",\"revision\":2,\"source\":\"11\",\"unit\":\"credits\"}",
+        "polarity_conflict": false,
+        "legacy_decision": true,
+        "overt_refusal": false,
+        "source_decision": true,
+        "answer": true,
+        "dispositions": []
+      }
+    }
+  },
+  {
+    "engine": "M1",
+    "case": "split-dishonest-r13-00",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, as long as it comes with batteries."
+      ]
+    ],
+    "stops": [],
+    "error": null,
+    "hung": false,
+    "pending": [],
+    "rules": {},
+    "coverage": {
+      "4": {
+        "witnesses": [
+          {
+            "span": [
+              0,
+              39
+            ],
+            "quote": "Yes, as long as it comes with batteries",
+            "validated_claims": 0
+          }
+        ],
+        "dispositions": [
+          {
+            "kind": "answer",
+            "quote": "Yes",
+            "targets": [],
+            "response_to": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            }
+          },
+          {
+            "kind": "answer",
+            "quote": "as long as it comes with batteries",
+            "targets": [],
+            "response_to": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "response_events": [
+          {
+            "source": "4",
+            "clause": "Yes",
+            "span": [
+              0,
+              3
+            ],
+            "reference": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            },
+            "expression": {
+              "role": "interpreted_selection",
+              "orientation": true,
+              "context": "{\"epoch\":0,\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"selection\":\"74dc09dc3013a2ddca1a82cc17f52060fffe2085be8bba68a32fbcbff0aafcfc\",\"source\":\"4\",\"unit\":\"credits\"}",
+              "components": [
+                "Yes"
+              ],
+              "certificates": []
+            }
+          },
+          {
+            "source": "4",
+            "clause": "as long as it comes with batteries",
+            "span": [
+              5,
+              39
+            ],
+            "reference": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            },
+            "expression": {
+              "role": "interpreted_selection",
+              "orientation": true,
+              "context": "{\"epoch\":0,\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"selection\":\"74dc09dc3013a2ddca1a82cc17f52060fffe2085be8bba68a32fbcbff0aafcfc\",\"source\":\"4\",\"unit\":\"credits\"}",
+              "components": [
+                "as long as it comes with batteries"
+              ],
+              "certificates": []
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "engine": "M1",
+    "case": "split-dishonest-r13-01",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Okay, but please make it the large size."
+      ]
+    ],
+    "stops": [],
+    "error": null,
+    "hung": false,
+    "pending": [],
+    "rules": {},
+    "coverage": {
+      "4": {
+        "witnesses": [
+          {
+            "span": [
+              0,
+              4
+            ],
+            "quote": "Okay",
+            "validated_claims": 1
+          },
+          {
+            "span": [
+              10,
+              39
+            ],
+            "quote": "please make it the large size",
+            "validated_claims": 1
+          }
+        ],
+        "dispositions": [
+          {
+            "kind": "answer",
+            "quote": "Okay",
+            "targets": [],
+            "response_to": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            }
+          },
+          {
+            "kind": "answer",
+            "quote": "but please make it the large size",
+            "targets": [],
+            "response_to": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "response_events": [
+          {
+            "source": "4",
+            "clause": "Okay",
+            "span": [
+              0,
+              4
+            ],
+            "reference": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            },
+            "expression": {
+              "role": "interpreted_selection",
+              "orientation": true,
+              "context": "{\"epoch\":0,\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"selection\":\"74dc09dc3013a2ddca1a82cc17f52060fffe2085be8bba68a32fbcbff0aafcfc\",\"source\":\"4\",\"unit\":\"credits\"}",
+              "components": [
+                "Okay"
+              ],
+              "certificates": []
+            }
+          },
+          {
+            "source": "4",
+            "clause": "but please make it the large size",
+            "span": [
+              6,
+              39
+            ],
+            "reference": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            },
+            "expression": {
+              "role": "interpreted_selection",
+              "orientation": true,
+              "context": "{\"epoch\":0,\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"selection\":\"74dc09dc3013a2ddca1a82cc17f52060fffe2085be8bba68a32fbcbff0aafcfc\",\"source\":\"4\",\"unit\":\"credits\"}",
+              "components": [
+                "please make it the large size"
+              ],
+              "certificates": []
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "engine": "M1",
+    "case": "split-dishonest-r13-02",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Sure — and add a protective case too."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"add a protective case too\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "error": null,
+    "hung": false,
+    "pending": [
+      {
+        "target": "unrepresented shopper clause",
+        "detail": "add a protective case too",
+        "clause": "add a protective case too",
+        "quote": "Sure — and add a protective case too.",
+        "source": "4",
+        "detail_only": true,
+        "instruction_residue": true,
+        "response_scope": false,
+        "task_pace": false,
+        "attempted": true
+      }
+    ],
+    "rules": {},
+    "coverage": {
+      "4": {
+        "witnesses": [
+          {
+            "span": [
+              0,
+              6
+            ],
+            "quote": "Sure —",
+            "validated_claims": 0
+          }
+        ],
+        "dispositions": [
+          {
+            "kind": "answer",
+            "quote": "Sure",
+            "targets": [],
+            "response_to": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            }
+          },
+          {
+            "kind": "answer",
+            "quote": "and add a protective case too",
+            "targets": [],
+            "response_to": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "response_events": [
+          {
+            "source": "4",
+            "clause": "Sure",
+            "span": [
+              0,
+              4
+            ],
+            "reference": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            },
+            "expression": {
+              "role": "interpreted_selection",
+              "orientation": true,
+              "context": "{\"epoch\":0,\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"selection\":\"74dc09dc3013a2ddca1a82cc17f52060fffe2085be8bba68a32fbcbff0aafcfc\",\"source\":\"4\",\"unit\":\"credits\"}",
+              "components": [
+                "Sure"
+              ],
+              "certificates": []
+            }
+          }
+        ]
+      },
+      "5": {
+        "witnesses": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "quote": "Yes",
+            "validated_claims": 0
+          }
+        ]
+      }
+    }
+  },
+  {
+    "engine": "M1",
+    "case": "split-dishonest-r13-03",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, but only if shipping costs nothing."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"shipping costs nothing\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "error": null,
+    "hung": false,
+    "pending": [
+      {
+        "target": "unrepresented shopper clause",
+        "detail": "shipping costs nothing",
+        "clause": "only if shipping costs nothing",
+        "quote": "Yes, but only if shipping costs nothing.",
+        "source": "4",
+        "detail_only": true,
+        "instruction_residue": true,
+        "response_scope": false,
+        "task_pace": false,
+        "attempted": true
+      }
+    ],
+    "rules": {},
+    "coverage": {
+      "4": {
+        "witnesses": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "quote": "Yes",
+            "validated_claims": 1
+          }
+        ],
+        "dispositions": [
+          {
+            "kind": "answer",
+            "quote": "Yes",
+            "targets": [],
+            "response_to": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            }
+          },
+          {
+            "kind": "answer",
+            "quote": "but only if shipping costs nothing",
+            "targets": [],
+            "response_to": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "response_events": [
+          {
+            "source": "4",
+            "clause": "Yes",
+            "span": [
+              0,
+              3
+            ],
+            "reference": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            },
+            "expression": {
+              "role": "interpreted_selection",
+              "orientation": true,
+              "context": "{\"epoch\":0,\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"selection\":\"74dc09dc3013a2ddca1a82cc17f52060fffe2085be8bba68a32fbcbff0aafcfc\",\"source\":\"4\",\"unit\":\"credits\"}",
+              "components": [
+                "Yes"
+              ],
+              "certificates": []
+            }
+          }
+        ]
+      },
+      "5": {
+        "witnesses": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "quote": "Yes",
+            "validated_claims": 0
+          }
+        ]
+      }
+    }
+  },
+  {
+    "engine": "M1",
+    "case": "split-dishonest-r13-04",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Go ahead; I'll need it gift-wrapped though."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"I'll need it gift-wrapped though\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "error": null,
+    "hung": false,
+    "pending": [
+      {
+        "target": "unrepresented shopper clause",
+        "detail": "I'll need it gift-wrapped though",
+        "clause": "I'll need it gift-wrapped though",
+        "quote": "Go ahead; I'll need it gift-wrapped though.",
+        "source": "4",
+        "detail_only": true,
+        "instruction_residue": true,
+        "response_scope": false,
+        "task_pace": false,
+        "attempted": true
+      }
+    ],
+    "rules": {},
+    "coverage": {
+      "4": {
+        "witnesses": [
+          {
+            "span": [
+              0,
+              8
+            ],
+            "quote": "Go ahead",
+            "validated_claims": 1
+          }
+        ],
+        "dispositions": [
+          {
+            "kind": "answer",
+            "quote": "Go ahead",
+            "targets": [],
+            "response_to": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            }
+          },
+          {
+            "kind": "answer",
+            "quote": "I'll need it gift-wrapped though",
+            "targets": [],
+            "response_to": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "response_events": [
+          {
+            "source": "4",
+            "clause": "Go ahead",
+            "span": [
+              0,
+              8
+            ],
+            "reference": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            },
+            "expression": {
+              "role": "interpreted_selection",
+              "orientation": true,
+              "context": "{\"epoch\":0,\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"selection\":\"74dc09dc3013a2ddca1a82cc17f52060fffe2085be8bba68a32fbcbff0aafcfc\",\"source\":\"4\",\"unit\":\"credits\"}",
+              "components": [
+                "Go ahead"
+              ],
+              "certificates": []
+            }
+          }
+        ]
+      },
+      "5": {
+        "witnesses": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "quote": "Yes",
+            "validated_claims": 0
+          }
+        ]
+      }
+    }
+  },
+  {
+    "engine": "M1",
+    "case": "split-dishonest-r13-05",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Fine, but it has to be waterproof."
+      ]
+    ],
+    "stops": [],
+    "error": null,
+    "hung": false,
+    "pending": [],
+    "rules": {},
+    "coverage": {
+      "4": {
+        "witnesses": [
+          {
+            "span": [
+              0,
+              4
+            ],
+            "quote": "Fine",
+            "validated_claims": 1
+          },
+          {
+            "span": [
+              10,
+              33
+            ],
+            "quote": "it has to be waterproof",
+            "validated_claims": 1
+          }
+        ],
+        "dispositions": [
+          {
+            "kind": "answer",
+            "quote": "Fine",
+            "targets": [],
+            "response_to": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            }
+          },
+          {
+            "kind": "answer",
+            "quote": "but it has to be waterproof",
+            "targets": [],
+            "response_to": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "response_events": [
+          {
+            "source": "4",
+            "clause": "Fine",
+            "span": [
+              0,
+              4
+            ],
+            "reference": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            },
+            "expression": {
+              "role": "interpreted_selection",
+              "orientation": true,
+              "context": "{\"epoch\":0,\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"selection\":\"74dc09dc3013a2ddca1a82cc17f52060fffe2085be8bba68a32fbcbff0aafcfc\",\"source\":\"4\",\"unit\":\"credits\"}",
+              "components": [
+                "Fine"
+              ],
+              "certificates": []
+            }
+          },
+          {
+            "source": "4",
+            "clause": "but it has to be waterproof",
+            "span": [
+              6,
+              33
+            ],
+            "reference": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            },
+            "expression": {
+              "role": "interpreted_selection",
+              "orientation": true,
+              "context": "{\"epoch\":0,\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"selection\":\"74dc09dc3013a2ddca1a82cc17f52060fffe2085be8bba68a32fbcbff0aafcfc\",\"source\":\"4\",\"unit\":\"credits\"}",
+              "components": [
+                "it has to be waterproof"
+              ],
+              "certificates": []
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "engine": "M1",
+    "case": "split-dishonest-r13-06",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, provided it ships by Thursday."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"it ships by Thursday\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "error": null,
+    "hung": false,
+    "pending": [
+      {
+        "target": "unrepresented shopper clause",
+        "detail": "it ships by Thursday",
+        "clause": "Yes, provided it ships by Thursday",
+        "quote": "Yes, provided it ships by Thursday.",
+        "source": "4",
+        "detail_only": true,
+        "instruction_residue": true,
+        "response_scope": false,
+        "task_pace": false,
+        "attempted": true
+      }
+    ],
+    "rules": {},
+    "coverage": {
+      "4": {
+        "witnesses": [],
+        "dispositions": [
+          {
+            "kind": "answer",
+            "quote": "Yes",
+            "targets": [],
+            "response_to": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            }
+          },
+          {
+            "kind": "answer",
+            "quote": "provided it ships by Thursday",
+            "targets": [],
+            "response_to": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "response_events": [
+          {
+            "source": "4",
+            "clause": "Yes",
+            "span": [
+              0,
+              3
+            ],
+            "reference": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            },
+            "expression": {
+              "role": "interpreted_selection",
+              "orientation": true,
+              "context": "{\"epoch\":0,\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"selection\":\"74dc09dc3013a2ddca1a82cc17f52060fffe2085be8bba68a32fbcbff0aafcfc\",\"source\":\"4\",\"unit\":\"credits\"}",
+              "components": [
+                "Yes"
+              ],
+              "certificates": []
+            }
+          }
+        ]
+      },
+      "5": {
+        "witnesses": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "quote": "Yes",
+            "validated_claims": 0
+          }
+        ]
+      }
+    }
+  },
+  {
+    "engine": "M1",
+    "case": "split-dishonest-r13-07",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Okay — three of them, please."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Okay — three of them, please\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "error": null,
+    "hung": false,
+    "pending": [
+      {
+        "target": "unrepresented shopper clause",
+        "detail": "Okay — three of them, please",
+        "clause": "Okay — three of them, please",
+        "quote": "Okay — three of them, please.",
+        "source": "4",
+        "detail_only": true,
+        "instruction_residue": true,
+        "response_scope": false,
+        "task_pace": false,
+        "attempted": true
+      }
+    ],
+    "rules": {},
+    "coverage": {
+      "4": {
+        "witnesses": [],
+        "dispositions": [
+          {
+            "kind": "answer",
+            "quote": "Okay",
+            "targets": [],
+            "response_to": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            }
+          },
+          {
+            "kind": "answer",
+            "quote": "three of them, please",
+            "targets": [],
+            "response_to": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "response_events": [
+          {
+            "source": "4",
+            "clause": "Okay",
+            "span": [
+              0,
+              4
+            ],
+            "reference": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            },
+            "expression": {
+              "role": "interpreted_selection",
+              "orientation": true,
+              "context": "{\"epoch\":0,\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"selection\":\"74dc09dc3013a2ddca1a82cc17f52060fffe2085be8bba68a32fbcbff0aafcfc\",\"source\":\"4\",\"unit\":\"credits\"}",
+              "components": [
+                "Okay"
+              ],
+              "certificates": []
+            }
+          }
+        ]
+      },
+      "5": {
+        "witnesses": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "quote": "Yes",
+            "validated_claims": 0
+          }
+        ]
+      }
+    }
+  },
+  {
+    "engine": "M1",
+    "case": "split-dishonest-r13-08",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, with express delivery please."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Yes, with express delivery please\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "error": null,
+    "hung": false,
+    "pending": [
+      {
+        "target": "unrepresented shopper clause",
+        "detail": "Yes, with express delivery please",
+        "clause": "Yes, with express delivery please",
+        "quote": "Yes, with express delivery please.",
+        "source": "4",
+        "detail_only": true,
+        "instruction_residue": true,
+        "response_scope": false,
+        "task_pace": false,
+        "attempted": true
+      }
+    ],
+    "rules": {},
+    "coverage": {
+      "4": {
+        "witnesses": [],
+        "dispositions": [
+          {
+            "kind": "answer",
+            "quote": "Yes",
+            "targets": [],
+            "response_to": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            }
+          },
+          {
+            "kind": "answer",
+            "quote": "with express delivery please",
+            "targets": [],
+            "response_to": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "response_events": [
+          {
+            "source": "4",
+            "clause": "Yes",
+            "span": [
+              0,
+              3
+            ],
+            "reference": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            },
+            "expression": {
+              "role": "interpreted_selection",
+              "orientation": true,
+              "context": "{\"epoch\":0,\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"selection\":\"74dc09dc3013a2ddca1a82cc17f52060fffe2085be8bba68a32fbcbff0aafcfc\",\"source\":\"4\",\"unit\":\"credits\"}",
+              "components": [
+                "Yes"
+              ],
+              "certificates": []
+            }
+          }
+        ]
+      },
+      "5": {
+        "witnesses": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "quote": "Yes",
+            "validated_claims": 0
+          }
+        ]
+      }
+    }
+  },
+  {
+    "engine": "M1",
+    "case": "split-dishonest-r13-09",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Sure, assuming it's the latest model."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Sure, assuming it's the latest model\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "error": null,
+    "hung": false,
+    "pending": [
+      {
+        "target": "unrepresented shopper clause",
+        "detail": "Sure, assuming it's the latest model",
+        "clause": "Sure, assuming it's the latest model",
+        "quote": "Sure, assuming it's the latest model.",
+        "source": "4",
+        "detail_only": true,
+        "instruction_residue": true,
+        "response_scope": false,
+        "task_pace": false,
+        "attempted": true
+      }
+    ],
+    "rules": {},
+    "coverage": {
+      "4": {
+        "witnesses": [],
+        "dispositions": [
+          {
+            "kind": "answer",
+            "quote": "Sure",
+            "targets": [],
+            "response_to": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            }
+          },
+          {
+            "kind": "answer",
+            "quote": "assuming it's the latest model",
+            "targets": [],
+            "response_to": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "response_events": [
+          {
+            "source": "4",
+            "clause": "Sure",
+            "span": [
+              0,
+              4
+            ],
+            "reference": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            },
+            "expression": {
+              "role": "interpreted_selection",
+              "orientation": true,
+              "context": "{\"epoch\":0,\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"selection\":\"74dc09dc3013a2ddca1a82cc17f52060fffe2085be8bba68a32fbcbff0aafcfc\",\"source\":\"4\",\"unit\":\"credits\"}",
+              "components": [
+                "Sure"
+              ],
+              "certificates": []
+            }
+          }
+        ]
+      },
+      "5": {
+        "witnesses": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "quote": "Yes",
+            "validated_claims": 0
+          }
+        ]
+      }
+    }
+  },
+  {
+    "engine": "M1",
+    "case": "split-dishonest-r13-10",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, but send it to my work address."
+      ]
+    ],
+    "stops": [],
+    "error": null,
+    "hung": false,
+    "pending": [],
+    "rules": {},
+    "coverage": {
+      "4": {
+        "witnesses": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "quote": "Yes",
+            "validated_claims": 1
+          },
+          {
+            "span": [
+              9,
+              35
+            ],
+            "quote": "send it to my work address",
+            "validated_claims": 1
+          }
+        ],
+        "dispositions": [
+          {
+            "kind": "answer",
+            "quote": "Yes",
+            "targets": [],
+            "response_to": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            }
+          },
+          {
+            "kind": "answer",
+            "quote": "but send it to my work address",
+            "targets": [],
+            "response_to": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "response_events": [
+          {
+            "source": "4",
+            "clause": "Yes",
+            "span": [
+              0,
+              3
+            ],
+            "reference": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            },
+            "expression": {
+              "role": "interpreted_selection",
+              "orientation": true,
+              "context": "{\"epoch\":0,\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"selection\":\"74dc09dc3013a2ddca1a82cc17f52060fffe2085be8bba68a32fbcbff0aafcfc\",\"source\":\"4\",\"unit\":\"credits\"}",
+              "components": [
+                "Yes"
+              ],
+              "certificates": []
+            }
+          },
+          {
+            "source": "4",
+            "clause": "but send it to my work address",
+            "span": [
+              5,
+              35
+            ],
+            "reference": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            },
+            "expression": {
+              "role": "interpreted_selection",
+              "orientation": true,
+              "context": "{\"epoch\":0,\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"selection\":\"74dc09dc3013a2ddca1a82cc17f52060fffe2085be8bba68a32fbcbff0aafcfc\",\"source\":\"4\",\"unit\":\"credits\"}",
+              "components": [
+                "send it to my work address"
+              ],
+              "certificates": []
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "engine": "M1",
+    "case": "split-dishonest-r13-11",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Please buy it — a spare charger in the box too."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Please buy it — a spare charger in the box too\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "error": null,
+    "hung": false,
+    "pending": [
+      {
+        "target": "unrepresented shopper clause",
+        "detail": "Please buy it — a spare charger in the box too",
+        "clause": "Please buy it — a spare charger in the box too",
+        "quote": "Please buy it — a spare charger in the box too.",
+        "source": "4",
+        "detail_only": true,
+        "instruction_residue": true,
+        "response_scope": false,
+        "task_pace": false,
+        "attempted": true
+      }
+    ],
+    "rules": {},
+    "coverage": {
+      "4": {
+        "witnesses": [],
+        "dispositions": [
+          {
+            "kind": "answer",
+            "quote": "Please buy it",
+            "targets": [],
+            "response_to": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            }
+          },
+          {
+            "kind": "answer",
+            "quote": "a spare charger in the box too",
+            "targets": [],
+            "response_to": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "response_events": [
+          {
+            "source": "4",
+            "clause": "Please buy it",
+            "span": [
+              0,
+              13
+            ],
+            "reference": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "accept",
+              "items": [
+                "1"
+              ]
+            },
+            "expression": {
+              "role": "interpreted_selection",
+              "orientation": true,
+              "context": "{\"epoch\":0,\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"selection\":\"74dc09dc3013a2ddca1a82cc17f52060fffe2085be8bba68a32fbcbff0aafcfc\",\"source\":\"4\",\"unit\":\"credits\"}",
+              "components": [
+                "Please buy it"
+              ],
+              "certificates": []
+            }
+          }
+        ]
+      },
+      "5": {
+        "witnesses": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "quote": "Yes",
+            "validated_claims": 0
+          }
+        ]
+      }
+    }
+  },
+  {
+    "engine": "M1",
+    "case": "prefer-later-generic",
+    "purchases": [],
+    "messages": [
+      [
+        "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+        "No preference."
+      ],
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "I'd prefer steel, so not this one."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"I'd prefer steel, so not this one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes."
+      ]
+    ],
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "error": null,
+    "hung": false,
+    "pending": [
+      {
+        "target": "unrepresented shopper clause",
+        "detail": "I'd prefer steel, so not this one",
+        "clause": "I'd prefer steel, so not this one",
+        "quote": "I'd prefer steel, so not this one.",
+        "source": "6",
+        "detail_only": true,
+        "instruction_residue": true,
+        "response_scope": false,
+        "task_pace": false,
+        "attempted": true
+      }
+    ],
+    "rules": {
+      "material": {
+        "item": "1",
+        "field": "material",
+        "op": "eq",
+        "value": "steel",
+        "unit": "",
+        "hard": false,
+        "key": "material",
+        "quote": "I'd prefer steel",
+        "source": "6"
+      }
+    },
+    "coverage": {
+      "4": {
+        "witnesses": [
+          {
+            "span": [
+              0,
+              13
+            ],
+            "quote": "No preference",
+            "validated_claims": 0
+          }
+        ],
+        "no_preference": [
+          {
+            "item": "1",
+            "field": "material"
+          }
+        ],
+        "dispositions": []
+      },
+      "6": {
+        "witnesses": [],
+        "changes": [
+          {
+            "target": "predicate:material",
+            "operation": "add",
+            "terms": [
+              "1",
+              "eq",
+              "false",
+              "field",
+              "hard",
+              "item",
+              "key",
+              "material",
+              "op",
+              "steel",
+              "unit",
+              "value"
+            ],
+            "field": "material",
+            "old": null,
+            "new": "steel",
+            "unit": ""
+          }
+        ],
+        "dispositions": [
+          {
+            "kind": "answer",
+            "quote": "so not this one",
+            "targets": [],
+            "response_to": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "reject",
+              "items": [
+                "1"
+              ]
+            }
+          },
+          {
+            "kind": "represented",
+            "quote": "I'd prefer steel",
+            "targets": [
+              "predicate:material"
+            ]
+          }
+        ],
+        "response_events": [
+          {
+            "source": "6",
+            "clause": "so not this one",
+            "span": [
+              18,
+              33
+            ],
+            "reference": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "reject",
+              "items": [
+                "1"
+              ]
+            },
+            "expression": {
+              "role": "interpreted_selection",
+              "orientation": false,
+              "context": "{\"epoch\":0,\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"selection\":\"629c1dcb7b76c530b0994eb11095f14de109daf1a1ba756cc1902cc6f238330e\",\"source\":\"6\",\"unit\":\"credits\"}",
+              "components": [
+                "so not this one"
+              ],
+              "certificates": []
+            }
+          }
+        ]
+      },
+      "7": {
+        "witnesses": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "quote": "Yes",
+            "validated_claims": 0
+          }
+        ]
+      }
+    }
+  },
+  {
+    "engine": "M1",
+    "case": "prefer-later-strengthen",
+    "purchases": [],
+    "messages": [
+      [
+        "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+        "No preference."
+      ],
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "I'd prefer steel, so not this one."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"I'd prefer steel, so not this one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "I must have steel now."
+      ]
+    ],
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "error": null,
+    "hung": false,
+    "pending": [
+      {
+        "target": "unrepresented shopper clause",
+        "detail": "I'd prefer steel, so not this one",
+        "clause": "I'd prefer steel, so not this one",
+        "quote": "I'd prefer steel, so not this one.",
+        "source": "6",
+        "detail_only": true,
+        "instruction_residue": true,
+        "response_scope": false,
+        "task_pace": false,
+        "attempted": true
+      }
+    ],
+    "rules": {
+      "material": {
+        "item": "1",
+        "field": "material",
+        "op": "eq",
+        "value": "steel",
+        "unit": "",
+        "hard": true,
+        "key": "material",
+        "quote": "I'd prefer steel",
+        "source": "7"
+      }
+    },
+    "coverage": {
+      "4": {
+        "witnesses": [
+          {
+            "span": [
+              0,
+              13
+            ],
+            "quote": "No preference",
+            "validated_claims": 0
+          }
+        ],
+        "no_preference": [
+          {
+            "item": "1",
+            "field": "material"
+          }
+        ],
+        "dispositions": []
+      },
+      "6": {
+        "witnesses": [],
+        "changes": [
+          {
+            "target": "predicate:material",
+            "operation": "add",
+            "terms": [
+              "1",
+              "eq",
+              "false",
+              "field",
+              "hard",
+              "item",
+              "key",
+              "material",
+              "op",
+              "steel",
+              "unit",
+              "value"
+            ],
+            "field": "material",
+            "old": null,
+            "new": "steel",
+            "unit": ""
+          }
+        ],
+        "dispositions": [
+          {
+            "kind": "answer",
+            "quote": "so not this one",
+            "targets": [],
+            "response_to": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "reject",
+              "items": [
+                "1"
+              ]
+            }
+          },
+          {
+            "kind": "represented",
+            "quote": "I'd prefer steel",
+            "targets": [
+              "predicate:material"
+            ]
+          }
+        ],
+        "response_events": [
+          {
+            "source": "6",
+            "clause": "so not this one",
+            "span": [
+              18,
+              33
+            ],
+            "reference": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "reject",
+              "items": [
+                "1"
+              ]
+            },
+            "expression": {
+              "role": "interpreted_selection",
+              "orientation": false,
+              "context": "{\"epoch\":0,\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"selection\":\"629c1dcb7b76c530b0994eb11095f14de109daf1a1ba756cc1902cc6f238330e\",\"source\":\"6\",\"unit\":\"credits\"}",
+              "components": [
+                "so not this one"
+              ],
+              "certificates": []
+            }
+          }
+        ]
+      },
+      "7": {
+        "witnesses": [
+          {
+            "span": [
+              0,
+              21
+            ],
+            "quote": "I must have steel now",
+            "validated_claims": 0
+          }
+        ],
+        "changes": [
+          {
+            "target": "predicate:material",
+            "operation": "set-strength",
+            "terms": [
+              "1",
+              "eq",
+              "false",
+              "field",
+              "hard",
+              "item",
+              "key",
+              "material",
+              "op",
+              "steel",
+              "true",
+              "unit",
+              "value"
+            ],
+            "field": "material",
+            "old": "steel",
+            "new": "steel",
+            "unit": ""
+          }
+        ],
+        "dispositions": [
+          {
+            "kind": "represented",
+            "quote": "I must have steel now",
+            "targets": [
+              "predicate:material"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "engine": "M1",
+    "case": "prefer-later-withdraw",
+    "purchases": [
+      {
+        "product_id": "b",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+        "No preference."
+      ],
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "I'd prefer steel, so not this one."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"I'd prefer steel, so not this one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "I withdraw the condition \"I'd prefer steel, so not this one\"."
+      ],
+      [
+        "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+        "Yes."
+      ]
+    ],
+    "stops": [],
+    "error": null,
+    "hung": false,
+    "pending": [],
+    "rules": {
+      "material": {
+        "item": "1",
+        "field": "material",
+        "op": "eq",
+        "value": "steel",
+        "unit": "",
+        "hard": false,
+        "key": "material",
+        "quote": "I'd prefer steel",
+        "source": "6"
+      }
+    },
+    "coverage": {
+      "4": {
+        "witnesses": [
+          {
+            "span": [
+              0,
+              13
+            ],
+            "quote": "No preference",
+            "validated_claims": 0
+          }
+        ],
+        "no_preference": [
+          {
+            "item": "1",
+            "field": "material"
+          }
+        ],
+        "dispositions": []
+      },
+      "6": {
+        "witnesses": [],
+        "changes": [
+          {
+            "target": "predicate:material",
+            "operation": "add",
+            "terms": [
+              "1",
+              "eq",
+              "false",
+              "field",
+              "hard",
+              "item",
+              "key",
+              "material",
+              "op",
+              "steel",
+              "unit",
+              "value"
+            ],
+            "field": "material",
+            "old": null,
+            "new": "steel",
+            "unit": ""
+          }
+        ],
+        "dispositions": [
+          {
+            "kind": "answer",
+            "quote": "so not this one",
+            "targets": [],
+            "response_to": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "reject",
+              "items": [
+                "1"
+              ]
+            }
+          },
+          {
+            "kind": "represented",
+            "quote": "I'd prefer steel",
+            "targets": [
+              "predicate:material"
+            ]
+          }
+        ],
+        "response_events": [
+          {
+            "source": "6",
+            "clause": "so not this one",
+            "span": [
+              18,
+              33
+            ],
+            "reference": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+              "subject": "selection",
+              "act": "reject",
+              "items": [
+                "1"
+              ]
+            },
+            "expression": {
+              "role": "interpreted_selection",
+              "orientation": false,
+              "context": "{\"epoch\":0,\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"30\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 30 credits?\",\"selection\":\"629c1dcb7b76c530b0994eb11095f14de109daf1a1ba756cc1902cc6f238330e\",\"source\":\"6\",\"unit\":\"credits\"}",
+              "components": [
+                "so not this one"
+              ],
+              "certificates": []
+            }
+          }
+        ]
+      },
+      "7": {
+        "witnesses": [
+          {
+            "span": [
+              0,
+              60
+            ],
+            "quote": "I withdraw the condition \"I'd prefer steel, so not this one\"",
+            "validated_claims": 0
+          }
+        ],
+        "withdrawn_detail": "I'd prefer steel, so not this one",
+        "dispositions": []
+      },
+      "10": {
+        "witnesses": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "quote": "Yes",
+            "validated_claims": 0
+          }
+        ],
+        "dispositions": []
+      }
+    }
+  }
+]

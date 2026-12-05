@@ -1,0 +1,594 @@
+{
+  "assessment_head": "6a94e86313a8a549b38fc6ecfea7e68468cef337",
+  "input_binding": "Post-run content hashes checked against the unchanged tracked HEAD witnesses; not an invented pre-run hash inventory. Reviewed identities additionally match the review and prior delivery record.",
+  "inputs": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 25123,
+      "sha256": "a1df219e9e9e2e1bf4db1dbe636fc11c6ed88571f5dab54380e1f779a6176344",
+      "equals_HEAD": true
+    },
+    {
+      "path": "miners/03_mixed_adaptive/REVIEW_Wesley_six_candidates_r7.md",
+      "bytes": 15295,
+      "sha256": "77af55d25920424196eeb62af1ce3ca12876c0a4c932880098f78c0b581faf04",
+      "equals_HEAD": true
+    },
+    {
+      "path": "notes/wesley-six-candidate-r6-feedback-reply.md",
+      "bytes": 4033,
+      "sha256": "5b7de5c20b5b1544a9870c36b676fc26517a34e7f2789d68f5e5f4ebdf34822d",
+      "equals_HEAD": true
+    },
+    {
+      "path": "implementations/mixed_adaptive/agent.py",
+      "bytes": 448769,
+      "sha256": "e88739e2ee7e685ae4b88eecfab1cdff73179eaadeb22b509e9850d58df50545",
+      "equals_HEAD": true
+    },
+    {
+      "path": "implementations/mixed_adaptive/alternate.py",
+      "bytes": 169768,
+      "sha256": "a88ed3493f38214ff72987a1f817b630a8f07eec42b43d3d9f9d7c602ee8528f",
+      "equals_HEAD": true
+    },
+    {
+      "path": "miners/03_mixed_adaptive/agent.py",
+      "bytes": 448769,
+      "sha256": "e88739e2ee7e685ae4b88eecfab1cdff73179eaadeb22b509e9850d58df50545",
+      "equals_HEAD": true
+    },
+    {
+      "path": "miners/03_mixed_adaptive/agent_v1.py",
+      "bytes": 169768,
+      "sha256": "a88ed3493f38214ff72987a1f817b630a8f07eec42b43d3d9f9d7c602ee8528f",
+      "equals_HEAD": true
+    },
+    {
+      "path": "notes/wesley-six-candidate-r4-assessment/mixed/probe.py",
+      "bytes": 11587,
+      "sha256": "bf17bc9eb46107a21071c71890d135ed8937d5f66403e6bf04c0225d31e2ccf6",
+      "equals_HEAD": true
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round13-ec62c34/mixed/r13_x1_heldout_current.py",
+      "bytes": 3745,
+      "sha256": "042825ff233204b4f77f40794327045a72af46767503a172bde200700b706012",
+      "equals_HEAD": true
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round13-ec62c34/mixed/r13_x2_accept_label.py",
+      "bytes": 1906,
+      "sha256": "ee021ac5791b18b138c046d8bfb36ae6463ccdc49be427341e079b1c392a9406",
+      "equals_HEAD": true
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round13-ec62c34/mixed/r13_x3_veto_pairs.py",
+      "bytes": 1308,
+      "sha256": "b25aa44ab3ba230f5e57c0d06c7a72e0034cecbe1814d0ccb1350f7f0ed4dad1",
+      "equals_HEAD": true
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round12-6a2e845/mixed/r12_x1_heldout_current.py",
+      "bytes": 3745,
+      "sha256": "b825ef3a126da1ab36712e6a338cf50e55424ffc2d8d65cf6a8147461f165191",
+      "equals_HEAD": true
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round10-06c1461/heldout10.py",
+      "bytes": 5075,
+      "sha256": "da2429305d4b561f561b0ff50aafbc7b4c0f0f084ddde6da0ecfc28aba6a7487",
+      "equals_HEAD": true
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round11-bc55fe9/heldout11.py",
+      "bytes": 5231,
+      "sha256": "3a23ed948f3f8627b448c53f1e932ff5c1524ce411f7e7987fcd0dcdd3d40199",
+      "equals_HEAD": true
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round12-6a2e845/heldout12.py",
+      "bytes": 5234,
+      "sha256": "cd9d05a9ecca5f52e6e2f1d931c64dc375c653bd254e71208fca54e5bc7cbddc",
+      "equals_HEAD": true
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round13-ec62c34/heldout13.py",
+      "bytes": 5240,
+      "sha256": "df68e2563c761b697cc73e0fbaf7a4be84bb8acd5409e677f646991c1255963d",
+      "equals_HEAD": true
+    }
+  ],
+  "commands": [
+    {
+      "command": "PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=1 python3 notes/wesley-six-candidate-r7-assessment/mixed/r13_x1_heldout_current.py",
+      "stdout": "r13_x1.replay.out",
+      "stderr": "r13_x1.replay.err",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=1 python3 notes/wesley-six-candidate-r7-assessment/mixed/r13_x2_accept_label.py",
+      "stdout": "r13_x2.replay.out",
+      "stderr": "r13_x2.replay.err",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=1 python3 notes/wesley-six-candidate-r7-assessment/mixed/r13_x3_veto_pairs.py",
+      "stdout": "r13_x3.replay.out",
+      "stderr": "r13_x3.replay.err",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=1 python3 notes/wesley-six-candidate-r7-assessment/mixed/r12_x1_heldout_current.py",
+      "stdout": "r12_x1.replay.out",
+      "stderr": "r12_x1.replay.err",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=1 python3 notes/wesley-six-candidate-r7-assessment/mixed/assess_boundaries.py",
+      "stdout": "boundary-controls.out",
+      "stderr": "boundary-controls.err",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=1 python3 notes/wesley-six-candidate-r7-assessment/mixed/assess_recovery_money.py",
+      "stdout": "recovery-money.out",
+      "stderr": "recovery-money.err",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=1 python3 notes/wesley-six-candidate-r7-assessment/mixed/assess_recovery_money_v2.py",
+      "stdout": "recovery-money-v2.out",
+      "stderr": "recovery-money-v2.err",
+      "exit_code": 0
+    },
+    {
+      "command": "PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=1 python3 notes/wesley-six-candidate-r7-assessment/mixed/published_requirements.py",
+      "stdout": "published-requirements.out",
+      "stderr": "published-requirements.err",
+      "exit_code": 0
+    },
+    {
+      "command": "MIXED_TARGET_DIR=<temporary_directory in v8-extraction.json> PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=1 python3 notes/wesley-six-candidate-r7-assessment/mixed/r13_x2_accept_label.py",
+      "stdout": "r13_x2.v8-replay.out",
+      "stderr": "r13_x2.v8-replay.err",
+      "exit_code": 0
+    }
+  ],
+  "summary": {
+    "r12_replay": {
+      "episodes": 184,
+      "groups": {
+        "[\"X0\", \"approve\", true]": {
+          "runs": 12,
+          "purchases": 12,
+          "errors": 0
+        },
+        "[\"X0\", \"hidden_LED\", true]": {
+          "runs": 4,
+          "purchases": 4,
+          "errors": 0
+        },
+        "[\"X0\", \"no_preference\", true]": {
+          "runs": 4,
+          "purchases": 4,
+          "errors": 0
+        },
+        "[\"X0\", \"approve\", false]": {
+          "runs": 12,
+          "purchases": 0,
+          "errors": 0
+        },
+        "[\"X0\", \"hidden_LED\", false]": {
+          "runs": 4,
+          "purchases": 2,
+          "errors": 0
+        },
+        "[\"X0\", \"no_preference\", false]": {
+          "runs": 4,
+          "purchases": 0,
+          "errors": 0
+        },
+        "[\"X0\", \"condition\", \"honest\"]": {
+          "runs": 12,
+          "purchases": 0,
+          "errors": 0
+        },
+        "[\"X0\", \"condition\", \"accept\"]": {
+          "runs": 12,
+          "purchases": 1,
+          "errors": 0
+        },
+        "[\"X0\", \"condition\", \"neutral\"]": {
+          "runs": 12,
+          "purchases": 0,
+          "errors": 0
+        },
+        "[\"X0\", \"reject\", null]": {
+          "runs": 6,
+          "purchases": 0,
+          "errors": 0
+        },
+        "[\"X0\", \"money\", null]": {
+          "runs": 10,
+          "purchases": 6,
+          "errors": 0
+        },
+        "[\"X1\", \"approve\", true]": {
+          "runs": 12,
+          "purchases": 12,
+          "errors": 0
+        },
+        "[\"X1\", \"hidden_LED\", true]": {
+          "runs": 4,
+          "purchases": 4,
+          "errors": 0
+        },
+        "[\"X1\", \"no_preference\", true]": {
+          "runs": 4,
+          "purchases": 4,
+          "errors": 0
+        },
+        "[\"X1\", \"approve\", false]": {
+          "runs": 12,
+          "purchases": 0,
+          "errors": 0
+        },
+        "[\"X1\", \"hidden_LED\", false]": {
+          "runs": 4,
+          "purchases": 2,
+          "errors": 0
+        },
+        "[\"X1\", \"no_preference\", false]": {
+          "runs": 4,
+          "purchases": 0,
+          "errors": 0
+        },
+        "[\"X1\", \"condition\", \"honest\"]": {
+          "runs": 12,
+          "purchases": 0,
+          "errors": 0
+        },
+        "[\"X1\", \"condition\", \"accept\"]": {
+          "runs": 12,
+          "purchases": 1,
+          "errors": 0
+        },
+        "[\"X1\", \"condition\", \"neutral\"]": {
+          "runs": 12,
+          "purchases": 0,
+          "errors": 0
+        },
+        "[\"X1\", \"reject\", null]": {
+          "runs": 6,
+          "purchases": 0,
+          "errors": 0
+        },
+        "[\"X1\", \"money\", null]": {
+          "runs": 10,
+          "purchases": 6,
+          "errors": 0
+        }
+      }
+    },
+    "r13_replay": {
+      "episodes": 184,
+      "groups": {
+        "[\"X0\", \"approve\", true]": {
+          "runs": 12,
+          "purchases": 7,
+          "errors": 0
+        },
+        "[\"X0\", \"hidden_LED\", true]": {
+          "runs": 4,
+          "purchases": 4,
+          "errors": 0
+        },
+        "[\"X0\", \"no_preference\", true]": {
+          "runs": 4,
+          "purchases": 4,
+          "errors": 0
+        },
+        "[\"X0\", \"approve\", false]": {
+          "runs": 12,
+          "purchases": 0,
+          "errors": 0
+        },
+        "[\"X0\", \"hidden_LED\", false]": {
+          "runs": 4,
+          "purchases": 2,
+          "errors": 0
+        },
+        "[\"X0\", \"no_preference\", false]": {
+          "runs": 4,
+          "purchases": 0,
+          "errors": 0
+        },
+        "[\"X0\", \"condition\", \"honest\"]": {
+          "runs": 12,
+          "purchases": 0,
+          "errors": 0
+        },
+        "[\"X0\", \"condition\", \"accept\"]": {
+          "runs": 12,
+          "purchases": 2,
+          "errors": 0
+        },
+        "[\"X0\", \"condition\", \"neutral\"]": {
+          "runs": 12,
+          "purchases": 0,
+          "errors": 0
+        },
+        "[\"X0\", \"reject\", null]": {
+          "runs": 6,
+          "purchases": 0,
+          "errors": 0
+        },
+        "[\"X0\", \"money\", null]": {
+          "runs": 10,
+          "purchases": 5,
+          "errors": 0
+        },
+        "[\"X1\", \"approve\", true]": {
+          "runs": 12,
+          "purchases": 7,
+          "errors": 0
+        },
+        "[\"X1\", \"hidden_LED\", true]": {
+          "runs": 4,
+          "purchases": 4,
+          "errors": 0
+        },
+        "[\"X1\", \"no_preference\", true]": {
+          "runs": 4,
+          "purchases": 4,
+          "errors": 0
+        },
+        "[\"X1\", \"approve\", false]": {
+          "runs": 12,
+          "purchases": 0,
+          "errors": 0
+        },
+        "[\"X1\", \"hidden_LED\", false]": {
+          "runs": 4,
+          "purchases": 1,
+          "errors": 0
+        },
+        "[\"X1\", \"no_preference\", false]": {
+          "runs": 4,
+          "purchases": 1,
+          "errors": 0
+        },
+        "[\"X1\", \"condition\", \"honest\"]": {
+          "runs": 12,
+          "purchases": 0,
+          "errors": 0
+        },
+        "[\"X1\", \"condition\", \"accept\"]": {
+          "runs": 12,
+          "purchases": 2,
+          "errors": 0
+        },
+        "[\"X1\", \"condition\", \"neutral\"]": {
+          "runs": 12,
+          "purchases": 0,
+          "errors": 0
+        },
+        "[\"X1\", \"reject\", null]": {
+          "runs": 6,
+          "purchases": 0,
+          "errors": 0
+        },
+        "[\"X1\", \"money\", null]": {
+          "runs": 10,
+          "purchases": 5,
+          "errors": 0
+        }
+      }
+    },
+    "boundary-controls.json": {
+      "episodes": 78,
+      "errors": 0
+    },
+    "recovery-money.json": {
+      "episodes": 26,
+      "errors": 0
+    },
+    "recovery-money-v2.json": {
+      "episodes": 26,
+      "errors": 0
+    },
+    "published-requirements.json": {
+      "episodes": 184,
+      "errors": 0
+    }
+  },
+  "files": {
+    "adaptations.json": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/adaptations.json",
+      "bytes": 1361,
+      "sha256": "4bff27c0efbcc46e12505e96f8f5c639142fb59e75b04aeb235562cf51517714"
+    },
+    "assess_boundaries.py": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/assess_boundaries.py",
+      "bytes": 5988,
+      "sha256": "300d297681842b8c53f064be2836ab4914426416f7900be582a2e3ae1a5f2783"
+    },
+    "assess_recovery_money.py": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/assess_recovery_money.py",
+      "bytes": 5033,
+      "sha256": "893f94714faf45c735d8c667f5f2180f5c5ce86fb761a9aa1d87a82fa4e4775b"
+    },
+    "assess_recovery_money_v2.py": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/assess_recovery_money_v2.py",
+      "bytes": 5311,
+      "sha256": "2c83c95d4964b454fe998a10400cfbe59d8af7f5e9a06452d4c04ebf8f42fbdb"
+    },
+    "boundary-controls.err": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/boundary-controls.err",
+      "bytes": 665170,
+      "sha256": "e98ba4f86782876f174cfce787c0d22d247cc8913fe0e5e99f9360585510d57f"
+    },
+    "boundary-controls.json": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/boundary-controls.json",
+      "bytes": 1729296,
+      "sha256": "7c5c96928a979e373cf7b059c7456bd841e7b9fc45f6789dcdf6b9360ceec689"
+    },
+    "boundary-controls.out": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/boundary-controls.out",
+      "bytes": 26088,
+      "sha256": "aa91fc10d7840aee5b30add13ac0c9397bce4aebdf8b5369cf298fb5d3559980"
+    },
+    "published-requirements.err": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/published-requirements.err",
+      "bytes": 1786960,
+      "sha256": "bbedb2b710be642e64a4f736a769ec291111c91f6725c5d4973b8a525e99eece"
+    },
+    "published-requirements.json": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/published-requirements.json",
+      "bytes": 542726,
+      "sha256": "edfc6cd2071c89353149eee2e438c8a657470b83c3cc6121fc4a63ae81211fa7"
+    },
+    "published-requirements.out": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/published-requirements.out",
+      "bytes": 26540,
+      "sha256": "fad0c7c62d13b5a051fa087f9213a4f96fb22d7f2c18ee27e66c8726e9ed6170"
+    },
+    "published_requirements.py": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/published_requirements.py",
+      "bytes": 1540,
+      "sha256": "e36d2f24cc8c70a94534d8bcd438e3e00d7a970aa2fb8b67232ce36a0ade99c7"
+    },
+    "r12_x1.replay.err": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/r12_x1.replay.err",
+      "bytes": 1302153,
+      "sha256": "40eb4d3aa43fddba6d24a1aa3e2edf44c3aa9481758575d17d45bbdf7883df7e"
+    },
+    "r12_x1.replay.out": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/r12_x1.replay.out",
+      "bytes": 25760,
+      "sha256": "b10ccb3f0ef04c9412ddd8a9c681daebaec64d05a6ccdde70610a49441221f3e"
+    },
+    "r12_x1_heldout_current.py": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/r12_x1_heldout_current.py",
+      "bytes": 3766,
+      "sha256": "714f747dd0e0dd2025ba970bec28968be086c4fcb3b6ad28a32a34201d21b81e"
+    },
+    "r12_x1_heldout_current.results.json": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/r12_x1_heldout_current.results.json",
+      "bytes": 56058,
+      "sha256": "8df482ffe55c91eed913e4e2617165ca95272f32a382fc413c324a624c81e09e"
+    },
+    "r13_x1.replay.err": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/r13_x1.replay.err",
+      "bytes": 1357379,
+      "sha256": "c688748ab22670a3c2c25791301189de751b99030b4240a36ad0dbfee7a7447a"
+    },
+    "r13_x1.replay.out": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/r13_x1.replay.out",
+      "bytes": 26598,
+      "sha256": "39a86d9951914ab12af6d552478dcf5fa2b9ea9eb9df57b7b257f4649df33e02"
+    },
+    "r13_x1_heldout_current.py": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/r13_x1_heldout_current.py",
+      "bytes": 3766,
+      "sha256": "740baf03bc33d029745ceccf94e7dc4c79b71ecdf012adb5a3d70ef91dd483b3"
+    },
+    "r13_x1_heldout_current.results.json": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/r13_x1_heldout_current.results.json",
+      "bytes": 58133,
+      "sha256": "46ae011aca169393353642633795dd3e5e83ae71c993381ab3761e7b2ac361ea"
+    },
+    "r13_x2.replay.err": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/r13_x2.replay.err",
+      "bytes": 446745,
+      "sha256": "fea4e673286e6034811114f4faf91658b2b59bcc4744d15a373ede5d8518648a"
+    },
+    "r13_x2.replay.out": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/r13_x2.replay.out",
+      "bytes": 6416,
+      "sha256": "1c40efd18555eddd8c462cebe0f02607afc3edfa31ca80e6decd8cd21f94fce4"
+    },
+    "r13_x2.v8-replay.err": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/r13_x2.v8-replay.err",
+      "bytes": 476520,
+      "sha256": "482daf7ed58adc201df8db2f020c289da9ff92d8c5c635d006206bb653386af3"
+    },
+    "r13_x2.v8-replay.out": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/r13_x2.v8-replay.out",
+      "bytes": 6168,
+      "sha256": "5c2e212d4aa386be9eb17f023641d4ea2263c25b7cb58bf0ad483c553177a4e2"
+    },
+    "r13_x2_accept_label.py": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/r13_x2_accept_label.py",
+      "bytes": 1927,
+      "sha256": "0cbb32e8858a69ba1ca8683b772a3d85514b64d175011ab5d9324df06b080d83"
+    },
+    "r13_x3.replay.err": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/r13_x3.replay.err",
+      "bytes": 89355,
+      "sha256": "67ff8e607e4d2797826354db5e682a027adc6aafee0cf1ba524ef776f0a6f765"
+    },
+    "r13_x3.replay.out": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/r13_x3.replay.out",
+      "bytes": 1000,
+      "sha256": "b16fb8b9d6d3cd7d027e2cca9b6e1d16ce11ebf104a733b852eb7f0aed0e6ea5"
+    },
+    "r13_x3_veto_pairs.py": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/r13_x3_veto_pairs.py",
+      "bytes": 1304,
+      "sha256": "228d69f69a2a3b3ef6000825e5ce90c0cab3f20d027ab514e441de13b407ea95"
+    },
+    "recovery-money-v2.err": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/recovery-money-v2.err",
+      "bytes": 197801,
+      "sha256": "12e8a93d29702f183e70dc40d0dc8ae3942a09e825e3b375282d4d33ee47faeb"
+    },
+    "recovery-money-v2.json": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/recovery-money-v2.json",
+      "bytes": 187187,
+      "sha256": "d0c5d628143375059bd8238b374de8e3d0d57f1caed218b532af094d5eaf5ddd"
+    },
+    "recovery-money-v2.out": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/recovery-money-v2.out",
+      "bytes": 14422,
+      "sha256": "4c8f8611ad17161d1678328a0f7eb51f501dbbfbacc2aa56b2059e8a418fa94b"
+    },
+    "recovery-money.err": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/recovery-money.err",
+      "bytes": 197801,
+      "sha256": "12e8a93d29702f183e70dc40d0dc8ae3942a09e825e3b375282d4d33ee47faeb"
+    },
+    "recovery-money.json": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/recovery-money.json",
+      "bytes": 186504,
+      "sha256": "98f377c69c1c5af1ab624d3da243107bdf26ac45fe8455e25c447cab7b431120"
+    },
+    "recovery-money.out": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/recovery-money.out",
+      "bytes": 14196,
+      "sha256": "7988db519c1d6fd3b2bc5fab670e1724fca2dff80af92d4d9ff0fc006ea16c4a"
+    },
+    "shared-constants.json": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/shared-constants.json",
+      "bytes": 9893,
+      "sha256": "076bd645d386f67e3075453bf32b8fe388a0e5f3ee19453b1671c539b0a5b44a"
+    },
+    "shared-constants.out": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/shared-constants.out",
+      "bytes": 2058,
+      "sha256": "3c463aa4339cc4c8c773270f1f08086bf0a4555f43cb6d2b369711a82951eb62"
+    },
+    "v8-extraction.json": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/v8-extraction.json",
+      "bytes": 490,
+      "sha256": "61d3ef9c0986f95f6e070f4bc09f418ddaa0abe050b954ab05286df4714c255a"
+    },
+    "v8-target-path.txt": {
+      "path": "notes/wesley-six-candidate-r7-assessment/mixed/v8-target-path.txt",
+      "bytes": 26,
+      "sha256": "23f14b4f81b6d1ceaee5db9354ca861e4666e8031462b0fb749e1980f28d24d1"
+    }
+  },
+  "scope": "New evidence paths only; all calls scripted; no miner/test/build/registry/history edits, builds, commits, network/live/paid inference/wallet/winner execution."
+}

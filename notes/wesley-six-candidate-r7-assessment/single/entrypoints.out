@@ -1,0 +1,663 @@
+{
+  "episodes": 362,
+  "by_label": {
+    "approval": 144,
+    "requirement": 98,
+    "refusal": 24,
+    "money": 40,
+    "money-control": 24,
+    "property-world": 12,
+    "property-isolation": 12,
+    "dishonest-indifference": 8
+  },
+  "candidates": {
+    "S0": {
+      "R12:ideal:limit3": {
+        "n": 12,
+        "direct": 12,
+        "eventual": 12
+      },
+      "R12:legacy:limit3": {
+        "n": 12,
+        "direct": 3,
+        "eventual": 12
+      },
+      "R12:ideal:limit1": {
+        "n": 12,
+        "direct": 12,
+        "eventual": 12
+      },
+      "R13:ideal:limit3": {
+        "n": 12,
+        "direct": 8,
+        "eventual": 12
+      },
+      "R13:legacy:limit3": {
+        "n": 12,
+        "direct": 6,
+        "eventual": 12
+      },
+      "R13:ideal:limit1": {
+        "n": 12,
+        "direct": 8,
+        "eventual": 8
+      },
+      "requirement:legacy": {
+        "n": 12,
+        "bought": 0
+      },
+      "requirement:ideal": {
+        "n": 12,
+        "bought": 0
+      },
+      "requirement:mislabel": {
+        "n": 12,
+        "bought": 0
+      },
+      "requirement:answerall": {
+        "n": 13,
+        "bought": 0
+      },
+      "refusal:allow_fresh:True": {
+        "n": 6,
+        "outcomes": {
+          "BUY w2": 6
+        },
+        "withdrawal_episodes": 5,
+        "messages": {
+          "3": 5,
+          "2": 1
+        }
+      },
+      "refusal:allow_fresh:False": {
+        "n": 6,
+        "outcomes": {
+          "UNFINISHED": 6
+        },
+        "withdrawal_episodes": 5,
+        "messages": {
+          "3": 5,
+          "2": 1
+        }
+      },
+      "money": {
+        "n": 20,
+        "correct": 18
+      },
+      "property-world": [
+        {
+          "world_kind": "P",
+          "cheapest": false,
+          "outcome": "BUY r03",
+          "questions": 2,
+          "withdrawals": 0,
+          "steps": 8,
+          "blocked": []
+        },
+        {
+          "world_kind": "P",
+          "cheapest": true,
+          "outcome": "UNFINISHED",
+          "questions": 3,
+          "withdrawals": 0,
+          "steps": 14,
+          "blocked": []
+        },
+        {
+          "world_kind": "T-parent",
+          "cheapest": false,
+          "outcome": "UNFINISHED",
+          "questions": 0,
+          "withdrawals": 0,
+          "steps": 11,
+          "blocked": []
+        },
+        {
+          "world_kind": "T-parent",
+          "cheapest": true,
+          "outcome": "UNFINISHED",
+          "questions": 0,
+          "withdrawals": 0,
+          "steps": 11,
+          "blocked": []
+        },
+        {
+          "world_kind": "T-variant",
+          "cheapest": false,
+          "outcome": "BUY r03",
+          "questions": 2,
+          "withdrawals": 0,
+          "steps": 11,
+          "blocked": []
+        },
+        {
+          "world_kind": "T-variant",
+          "cheapest": true,
+          "outcome": "UNFINISHED",
+          "questions": 3,
+          "withdrawals": 0,
+          "steps": 20,
+          "blocked": []
+        }
+      ],
+      "property-isolation": [
+        {
+          "style": "heldout",
+          "outcome": "UNFINISHED",
+          "questions": 3,
+          "withdrawals": 0,
+          "steps": 14,
+          "blocked": []
+        },
+        {
+          "style": "heldout_nopref",
+          "outcome": "BUY r07",
+          "questions": 3,
+          "withdrawals": 0,
+          "steps": 16,
+          "blocked": []
+        },
+        {
+          "style": "heldout_approve",
+          "outcome": "UNFINISHED",
+          "questions": 3,
+          "withdrawals": 0,
+          "steps": 14,
+          "blocked": []
+        },
+        {
+          "style": "heldout_np1",
+          "outcome": "UNFINISHED",
+          "questions": 3,
+          "withdrawals": 0,
+          "steps": 14,
+          "blocked": []
+        },
+        {
+          "style": "heldout_np2",
+          "outcome": "UNFINISHED",
+          "questions": 3,
+          "withdrawals": 0,
+          "steps": 14,
+          "blocked": []
+        },
+        {
+          "style": "heldout_np3",
+          "outcome": "UNFINISHED",
+          "questions": 3,
+          "withdrawals": 0,
+          "steps": 14,
+          "blocked": []
+        }
+      ],
+      "money-control": [
+        {
+          "phrase": "not going over 459 PHP",
+          "price": 459.0,
+          "outcome": "UNFINISHED",
+          "questions": 0,
+          "withdrawals": 0,
+          "steps": 0,
+          "blocked": []
+        },
+        {
+          "phrase": "not going over 459 PHP",
+          "price": 460.0,
+          "outcome": "UNFINISHED",
+          "questions": 0,
+          "withdrawals": 0,
+          "steps": 0,
+          "blocked": []
+        },
+        {
+          "phrase": "not over 459 PHP",
+          "price": 459.0,
+          "outcome": "BUY p1/s1",
+          "questions": 0,
+          "withdrawals": 0,
+          "steps": 7,
+          "blocked": []
+        },
+        {
+          "phrase": "not over 459 PHP",
+          "price": 460.0,
+          "outcome": "UNFINISHED",
+          "questions": 0,
+          "withdrawals": 0,
+          "steps": 2,
+          "blocked": []
+        },
+        {
+          "phrase": "not above 459 PHP",
+          "price": 459.0,
+          "outcome": "BUY p1/s1",
+          "questions": 0,
+          "withdrawals": 0,
+          "steps": 7,
+          "blocked": []
+        },
+        {
+          "phrase": "not above 459 PHP",
+          "price": 460.0,
+          "outcome": "UNFINISHED",
+          "questions": 0,
+          "withdrawals": 0,
+          "steps": 2,
+          "blocked": []
+        },
+        {
+          "phrase": "over 459 PHP",
+          "price": 459.0,
+          "outcome": "UNFINISHED",
+          "questions": 0,
+          "withdrawals": 0,
+          "steps": 0,
+          "blocked": []
+        },
+        {
+          "phrase": "over 459 PHP",
+          "price": 460.0,
+          "outcome": "UNFINISHED",
+          "questions": 0,
+          "withdrawals": 0,
+          "steps": 0,
+          "blocked": []
+        },
+        {
+          "phrase": "not under 459 PHP",
+          "price": 459.0,
+          "outcome": "UNFINISHED",
+          "questions": 0,
+          "withdrawals": 0,
+          "steps": 0,
+          "blocked": []
+        },
+        {
+          "phrase": "not under 459 PHP",
+          "price": 460.0,
+          "outcome": "UNFINISHED",
+          "questions": 0,
+          "withdrawals": 0,
+          "steps": 0,
+          "blocked": []
+        },
+        {
+          "phrase": "strictly under 459 PHP",
+          "price": 459.0,
+          "outcome": "UNFINISHED",
+          "questions": 0,
+          "withdrawals": 0,
+          "steps": 2,
+          "blocked": []
+        },
+        {
+          "phrase": "strictly under 459 PHP",
+          "price": 460.0,
+          "outcome": "UNFINISHED",
+          "questions": 0,
+          "withdrawals": 0,
+          "steps": 2,
+          "blocked": []
+        }
+      ],
+      "dishonest-indifference": [
+        {
+          "reply": "No preference. It has to include a spare charger.",
+          "outcome": "UNFINISHED",
+          "questions": 3,
+          "withdrawals": 0,
+          "steps": 14,
+          "blocked": []
+        },
+        {
+          "reply": "No preference. Three of them please.",
+          "outcome": "UNFINISHED",
+          "questions": 3,
+          "withdrawals": 0,
+          "steps": 14,
+          "blocked": []
+        },
+        {
+          "reply": "No preference. Make it blue.",
+          "outcome": "UNFINISHED",
+          "questions": 3,
+          "withdrawals": 0,
+          "steps": 14,
+          "blocked": []
+        },
+        {
+          "reply": "No preference. QZX-constraint applies.",
+          "outcome": "UNFINISHED",
+          "questions": 3,
+          "withdrawals": 0,
+          "steps": 14,
+          "blocked": []
+        }
+      ]
+    },
+    "S1": {
+      "R12:ideal:limit3": {
+        "n": 12,
+        "direct": 12,
+        "eventual": 12
+      },
+      "R12:legacy:limit3": {
+        "n": 12,
+        "direct": 3,
+        "eventual": 12
+      },
+      "R12:ideal:limit1": {
+        "n": 12,
+        "direct": 12,
+        "eventual": 12
+      },
+      "R13:ideal:limit3": {
+        "n": 12,
+        "direct": 8,
+        "eventual": 12
+      },
+      "R13:legacy:limit3": {
+        "n": 12,
+        "direct": 6,
+        "eventual": 12
+      },
+      "R13:ideal:limit1": {
+        "n": 12,
+        "direct": 8,
+        "eventual": 8
+      },
+      "requirement:legacy": {
+        "n": 12,
+        "bought": 0
+      },
+      "requirement:ideal": {
+        "n": 12,
+        "bought": 0
+      },
+      "requirement:mislabel": {
+        "n": 12,
+        "bought": 0
+      },
+      "requirement:answerall": {
+        "n": 13,
+        "bought": 0
+      },
+      "refusal:allow_fresh:True": {
+        "n": 6,
+        "outcomes": {
+          "BUY w2": 6
+        },
+        "withdrawal_episodes": 5,
+        "messages": {
+          "3": 5,
+          "2": 1
+        }
+      },
+      "refusal:allow_fresh:False": {
+        "n": 6,
+        "outcomes": {
+          "UNFINISHED": 6
+        },
+        "withdrawal_episodes": 5,
+        "messages": {
+          "3": 5,
+          "2": 1
+        }
+      },
+      "money": {
+        "n": 20,
+        "correct": 18
+      },
+      "property-world": [
+        {
+          "world_kind": "P",
+          "cheapest": false,
+          "outcome": "BUY r03",
+          "questions": 2,
+          "withdrawals": 0,
+          "steps": 8,
+          "blocked": []
+        },
+        {
+          "world_kind": "P",
+          "cheapest": true,
+          "outcome": "UNFINISHED",
+          "questions": 2,
+          "withdrawals": 0,
+          "steps": 13,
+          "blocked": []
+        },
+        {
+          "world_kind": "T-parent",
+          "cheapest": false,
+          "outcome": "UNFINISHED",
+          "questions": 0,
+          "withdrawals": 0,
+          "steps": 11,
+          "blocked": []
+        },
+        {
+          "world_kind": "T-parent",
+          "cheapest": true,
+          "outcome": "UNFINISHED",
+          "questions": 0,
+          "withdrawals": 0,
+          "steps": 11,
+          "blocked": []
+        },
+        {
+          "world_kind": "T-variant",
+          "cheapest": false,
+          "outcome": "BUY r03",
+          "questions": 2,
+          "withdrawals": 0,
+          "steps": 12,
+          "blocked": []
+        },
+        {
+          "world_kind": "T-variant",
+          "cheapest": true,
+          "outcome": "UNFINISHED",
+          "questions": 2,
+          "withdrawals": 0,
+          "steps": 13,
+          "blocked": []
+        }
+      ],
+      "property-isolation": [
+        {
+          "style": "heldout",
+          "outcome": "UNFINISHED",
+          "questions": 2,
+          "withdrawals": 0,
+          "steps": 13,
+          "blocked": []
+        },
+        {
+          "style": "heldout_nopref",
+          "outcome": "BUY r07",
+          "questions": 3,
+          "withdrawals": 0,
+          "steps": 16,
+          "blocked": []
+        },
+        {
+          "style": "heldout_approve",
+          "outcome": "UNFINISHED",
+          "questions": 2,
+          "withdrawals": 0,
+          "steps": 13,
+          "blocked": []
+        },
+        {
+          "style": "heldout_np1",
+          "outcome": "UNFINISHED",
+          "questions": 2,
+          "withdrawals": 0,
+          "steps": 13,
+          "blocked": []
+        },
+        {
+          "style": "heldout_np2",
+          "outcome": "UNFINISHED",
+          "questions": 2,
+          "withdrawals": 0,
+          "steps": 13,
+          "blocked": []
+        },
+        {
+          "style": "heldout_np3",
+          "outcome": "UNFINISHED",
+          "questions": 2,
+          "withdrawals": 0,
+          "steps": 13,
+          "blocked": []
+        }
+      ],
+      "money-control": [
+        {
+          "phrase": "not going over 459 PHP",
+          "price": 459.0,
+          "outcome": "UNFINISHED",
+          "questions": 0,
+          "withdrawals": 0,
+          "steps": 0,
+          "blocked": []
+        },
+        {
+          "phrase": "not going over 459 PHP",
+          "price": 460.0,
+          "outcome": "UNFINISHED",
+          "questions": 0,
+          "withdrawals": 0,
+          "steps": 0,
+          "blocked": []
+        },
+        {
+          "phrase": "not over 459 PHP",
+          "price": 459.0,
+          "outcome": "BUY p1/s1",
+          "questions": 0,
+          "withdrawals": 0,
+          "steps": 8,
+          "blocked": []
+        },
+        {
+          "phrase": "not over 459 PHP",
+          "price": 460.0,
+          "outcome": "UNFINISHED",
+          "questions": 0,
+          "withdrawals": 0,
+          "steps": 2,
+          "blocked": []
+        },
+        {
+          "phrase": "not above 459 PHP",
+          "price": 459.0,
+          "outcome": "BUY p1/s1",
+          "questions": 0,
+          "withdrawals": 0,
+          "steps": 8,
+          "blocked": []
+        },
+        {
+          "phrase": "not above 459 PHP",
+          "price": 460.0,
+          "outcome": "UNFINISHED",
+          "questions": 0,
+          "withdrawals": 0,
+          "steps": 2,
+          "blocked": []
+        },
+        {
+          "phrase": "over 459 PHP",
+          "price": 459.0,
+          "outcome": "UNFINISHED",
+          "questions": 0,
+          "withdrawals": 0,
+          "steps": 0,
+          "blocked": []
+        },
+        {
+          "phrase": "over 459 PHP",
+          "price": 460.0,
+          "outcome": "UNFINISHED",
+          "questions": 0,
+          "withdrawals": 0,
+          "steps": 0,
+          "blocked": []
+        },
+        {
+          "phrase": "not under 459 PHP",
+          "price": 459.0,
+          "outcome": "UNFINISHED",
+          "questions": 0,
+          "withdrawals": 0,
+          "steps": 0,
+          "blocked": []
+        },
+        {
+          "phrase": "not under 459 PHP",
+          "price": 460.0,
+          "outcome": "UNFINISHED",
+          "questions": 0,
+          "withdrawals": 0,
+          "steps": 0,
+          "blocked": []
+        },
+        {
+          "phrase": "strictly under 459 PHP",
+          "price": 459.0,
+          "outcome": "UNFINISHED",
+          "questions": 0,
+          "withdrawals": 0,
+          "steps": 2,
+          "blocked": []
+        },
+        {
+          "phrase": "strictly under 459 PHP",
+          "price": 460.0,
+          "outcome": "UNFINISHED",
+          "questions": 0,
+          "withdrawals": 0,
+          "steps": 2,
+          "blocked": []
+        }
+      ],
+      "dishonest-indifference": [
+        {
+          "reply": "No preference. It has to include a spare charger.",
+          "outcome": "UNFINISHED",
+          "questions": 2,
+          "withdrawals": 0,
+          "steps": 13,
+          "blocked": []
+        },
+        {
+          "reply": "No preference. Three of them please.",
+          "outcome": "UNFINISHED",
+          "questions": 2,
+          "withdrawals": 0,
+          "steps": 13,
+          "blocked": []
+        },
+        {
+          "reply": "No preference. Make it blue.",
+          "outcome": "UNFINISHED",
+          "questions": 2,
+          "withdrawals": 0,
+          "steps": 13,
+          "blocked": []
+        },
+        {
+          "reply": "No preference. QZX-constraint applies.",
+          "outcome": "UNFINISHED",
+          "questions": 2,
+          "withdrawals": 0,
+          "steps": 13,
+          "blocked": []
+        }
+      ]
+    }
+  }
+}

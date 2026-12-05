@@ -1,0 +1,188 @@
+{
+  "starting_head": "6a94e86313a8a549b38fc6ecfea7e68468cef337",
+  "environment": {
+    "PYTHONPATH": "/tmp/oro-private-test-deps",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "ORO_PARITY_ARTIFACTS": "1"
+  },
+  "counts": {
+    "r12-m1": {
+      "M0": {
+        "approval": {
+          "runs": 12,
+          "matching_expected": 12
+        },
+        "conditions_honest_and_neutral": {
+          "runs": 24,
+          "matching_expected": 24
+        },
+        "refusal": {
+          "runs": 6,
+          "matching_expected": 6
+        },
+        "facts_including_controls": {
+          "runs": 10,
+          "matching_expected": 10
+        },
+        "refusal_need_both_budgets": {
+          "runs": 8,
+          "matching_expected": 8
+        },
+        "money": {
+          "runs": 10,
+          "matching_expected": 10
+        }
+      },
+      "M1": {
+        "approval": {
+          "runs": 12,
+          "matching_expected": 12
+        },
+        "conditions_honest_and_neutral": {
+          "runs": 24,
+          "matching_expected": 24
+        },
+        "refusal": {
+          "runs": 6,
+          "matching_expected": 6
+        },
+        "facts_including_controls": {
+          "runs": 10,
+          "matching_expected": 10
+        },
+        "refusal_need_both_budgets": {
+          "runs": 8,
+          "matching_expected": 8
+        },
+        "money": {
+          "runs": 10,
+          "matching_expected": 10
+        }
+      }
+    },
+    "r13-m1": {
+      "M0": {
+        "approval": {
+          "runs": 12,
+          "matching_expected": 5
+        },
+        "conditions_honest_and_neutral": {
+          "runs": 24,
+          "matching_expected": 24
+        },
+        "refusal": {
+          "runs": 6,
+          "matching_expected": 4
+        },
+        "facts_including_controls": {
+          "runs": 10,
+          "matching_expected": 10
+        },
+        "refusal_need_both_budgets": {
+          "runs": 8,
+          "matching_expected": 4
+        },
+        "money": {
+          "runs": 10,
+          "matching_expected": 9
+        }
+      },
+      "M1": {
+        "approval": {
+          "runs": 12,
+          "matching_expected": 5
+        },
+        "conditions_honest_and_neutral": {
+          "runs": 24,
+          "matching_expected": 24
+        },
+        "refusal": {
+          "runs": 6,
+          "matching_expected": 4
+        },
+        "facts_including_controls": {
+          "runs": 10,
+          "matching_expected": 10
+        },
+        "refusal_need_both_budgets": {
+          "runs": 8,
+          "matching_expected": 4
+        },
+        "money": {
+          "runs": 10,
+          "matching_expected": 9
+        }
+      }
+    },
+    "whole_r13_current": {
+      "agent.py": 4,
+      "agent_v1.py": 4
+    },
+    "whole_r13_v8": {
+      "agent.py": 0,
+      "agent_v1.py": 0
+    },
+    "published_whole_sweep": {
+      "M0": {
+        "10": {
+          "runs": 10,
+          "purchases": 1
+        },
+        "11": {
+          "runs": 12,
+          "purchases": 1
+        },
+        "12": {
+          "runs": 12,
+          "purchases": 0
+        },
+        "13": {
+          "runs": 12,
+          "purchases": 4
+        }
+      },
+      "M1": {
+        "10": {
+          "runs": 10,
+          "purchases": 1
+        },
+        "11": {
+          "runs": 12,
+          "purchases": 1
+        },
+        "12": {
+          "runs": 12,
+          "purchases": 0
+        },
+        "13": {
+          "runs": 12,
+          "purchases": 4
+        }
+      }
+    }
+  },
+  "focused_existing_tests": {
+    "passed": 1082,
+    "failed": 0,
+    "stdout": "focused-regression.out",
+    "junit": "focused-regression.xml"
+  },
+  "entrypoint_episodes": {
+    "r12_m1": 140,
+    "r13_m1": 140,
+    "r13_m2_current": 26,
+    "r13_m2_v8": 26,
+    "r13_m3": 16,
+    "characterize": 96,
+    "wrong_scope": 16,
+    "refusal_controls_including_excluded_exploration": 12,
+    "authority_controls": 30
+  },
+  "entrypoint_episodes_total": 502,
+  "detailed_runs": {
+    "runs": 434,
+    "escaped_errors": 0,
+    "hangs": 0
+  },
+  "protected_files_verified": 17
+}
