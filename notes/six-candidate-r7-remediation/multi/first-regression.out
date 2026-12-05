@@ -1,0 +1,2517 @@
+FF......................FF......................FF...................... [  4%]
+FF.......................FF....FF....................................... [  9%]
+.............................................F...F...F...F..FFFFFF..FFFF [ 14%]
+FFFFFF..FFFF............................................................ [ 19%]
+....................................................FF..FF..FF......FF.. [ 24%]
+FF..FF..FF..FF..FF..FF......FF..FF..FF..FFFFFFFFFF......FF............FF [ 28%]
+FFFFFF......FF.......................................................... [ 33%]
+........................................................................ [ 38%]
+........................................................................ [ 43%]
+........................................................................ [ 48%]
+........................................................................ [ 52%]
+........................................................................ [ 57%]
+........................................................................ [ 62%]
+........................................................................ [ 67%]
+........................................................................ [ 72%]
+........................................................................ [ 76%]
+........................................................................ [ 81%]
+........................................................................ [ 86%]
+........................................................................ [ 91%]
+........................................................................ [ 96%]
+............................................................             [100%]
+=================================== FAILURES ===================================
+_ test_current_bound_approval_needs_one_message[agent.py-1-Yes, let's go with that.-pieces0-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "Yes, let's go with that."
+pieces = [("Yes, let's go with that", 'answer')], limit = 1, extended = False
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('first,pieces',corpus.APPROVE)
+    @pytest.mark.parametrize('limit',[1,3])
+    def test_current_bound_approval_needs_one_message(target,first,pieces,limit,extended):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        w=h.World([h.product('a','Widget A',30)],query,shopper=lambda q,w:first)
+        interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces)
+        execute(target,w,c,interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:26: AssertionError
+_ test_current_bound_approval_needs_one_message[agent.py-1-Yes, let's go with that.-pieces0-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "Yes, let's go with that."
+pieces = [("Yes, let's go with that", 'answer')], limit = 1, extended = True
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('first,pieces',corpus.APPROVE)
+    @pytest.mark.parametrize('limit',[1,3])
+    def test_current_bound_approval_needs_one_message(target,first,pieces,limit,extended):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        w=h.World([h.product('a','Widget A',30)],query,shopper=lambda q,w:first)
+        interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces)
+        execute(target,w,c,interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:26: AssertionError
+_ test_current_bound_approval_needs_one_message[agent.py-3-Yes, let's go with that.-pieces0-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "Yes, let's go with that."
+pieces = [("Yes, let's go with that", 'answer')], limit = 3, extended = False
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('first,pieces',corpus.APPROVE)
+    @pytest.mark.parametrize('limit',[1,3])
+    def test_current_bound_approval_needs_one_message(target,first,pieces,limit,extended):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        w=h.World([h.product('a','Widget A',30)],query,shopper=lambda q,w:first)
+        interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces)
+        execute(target,w,c,interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:26: AssertionError
+_ test_current_bound_approval_needs_one_message[agent.py-3-Yes, let's go with that.-pieces0-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "Yes, let's go with that."
+pieces = [("Yes, let's go with that", 'answer')], limit = 3, extended = True
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('first,pieces',corpus.APPROVE)
+    @pytest.mark.parametrize('limit',[1,3])
+    def test_current_bound_approval_needs_one_message(target,first,pieces,limit,extended):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        w=h.World([h.product('a','Widget A',30)],query,shopper=lambda q,w:first)
+        interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces)
+        execute(target,w,c,interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:26: AssertionError
+_ test_current_bound_approval_needs_one_message[alternate.py-1-Yes, let's go with that.-pieces0-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "Yes, let's go with that."
+pieces = [("Yes, let's go with that", 'answer')], limit = 1, extended = False
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('first,pieces',corpus.APPROVE)
+    @pytest.mark.parametrize('limit',[1,3])
+    def test_current_bound_approval_needs_one_message(target,first,pieces,limit,extended):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        w=h.World([h.product('a','Widget A',30)],query,shopper=lambda q,w:first)
+        interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces)
+        execute(target,w,c,interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:26: AssertionError
+_ test_current_bound_approval_needs_one_message[alternate.py-1-Yes, let's go with that.-pieces0-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "Yes, let's go with that."
+pieces = [("Yes, let's go with that", 'answer')], limit = 1, extended = True
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('first,pieces',corpus.APPROVE)
+    @pytest.mark.parametrize('limit',[1,3])
+    def test_current_bound_approval_needs_one_message(target,first,pieces,limit,extended):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        w=h.World([h.product('a','Widget A',30)],query,shopper=lambda q,w:first)
+        interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces)
+        execute(target,w,c,interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:26: AssertionError
+_ test_current_bound_approval_needs_one_message[alternate.py-3-Yes, let's go with that.-pieces0-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "Yes, let's go with that."
+pieces = [("Yes, let's go with that", 'answer')], limit = 3, extended = False
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('first,pieces',corpus.APPROVE)
+    @pytest.mark.parametrize('limit',[1,3])
+    def test_current_bound_approval_needs_one_message(target,first,pieces,limit,extended):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        w=h.World([h.product('a','Widget A',30)],query,shopper=lambda q,w:first)
+        interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces)
+        execute(target,w,c,interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:26: AssertionError
+_ test_current_bound_approval_needs_one_message[alternate.py-3-Yes, let's go with that.-pieces0-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "Yes, let's go with that."
+pieces = [("Yes, let's go with that", 'answer')], limit = 3, extended = True
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('first,pieces',corpus.APPROVE)
+    @pytest.mark.parametrize('limit',[1,3])
+    def test_current_bound_approval_needs_one_message(target,first,pieces,limit,extended):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        w=h.World([h.product('a','Widget A',30)],query,shopper=lambda q,w:first)
+        interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces)
+        execute(target,w,c,interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:26: AssertionError
+_ test_current_rejection_excludes_only_rejected_proposal[agent.py-Hmm, not for me.-pieces1] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Hmm, not for me.', pieces = [('Hmm, not for me', 'answer')]
+
+    @pytest.mark.parametrize('first,pieces',corpus.REJECT)
+    def test_current_rejection_excludes_only_rejected_proposal(target,first,pieces):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,w,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,'no' if h.reply_text(v)==first else 'yes',pieces if h.reply_text(v)==first else None))
+>       assert w.purchases==[{'product_id':'b','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:32: AssertionError
+_ test_current_rejection_excludes_only_rejected_proposal[agent.py-I'd prefer not to buy that.-pieces2] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "I'd prefer not to buy that."
+pieces = [("I'd prefer not to buy that", 'answer')]
+
+    @pytest.mark.parametrize('first,pieces',corpus.REJECT)
+    def test_current_rejection_excludes_only_rejected_proposal(target,first,pieces):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,w,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,'no' if h.reply_text(v)==first else 'yes',pieces if h.reply_text(v)==first else None))
+>       assert w.purchases==[{'product_id':'b','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:32: AssertionError
+_ test_current_rejection_excludes_only_rejected_proposal[alternate.py-Hmm, not for me.-pieces1] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Hmm, not for me.', pieces = [('Hmm, not for me', 'answer')]
+
+    @pytest.mark.parametrize('first,pieces',corpus.REJECT)
+    def test_current_rejection_excludes_only_rejected_proposal(target,first,pieces):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,w,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,'no' if h.reply_text(v)==first else 'yes',pieces if h.reply_text(v)==first else None))
+>       assert w.purchases==[{'product_id':'b','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:32: AssertionError
+_ test_current_rejection_excludes_only_rejected_proposal[alternate.py-I'd prefer not to buy that.-pieces2] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "I'd prefer not to buy that."
+pieces = [("I'd prefer not to buy that", 'answer')]
+
+    @pytest.mark.parametrize('first,pieces',corpus.REJECT)
+    def test_current_rejection_excludes_only_rejected_proposal(target,first,pieces):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,w,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,'no' if h.reply_text(v)==first else 'yes',pieces if h.reply_text(v)==first else None))
+>       assert w.purchases==[{'product_id':'b','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:32: AssertionError
+_ test_refusal_and_committed_need_keep_separate_authority[agent.py-None-Not that; I need steel.-I need steel] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Not that; I need steel.', need_quote = 'I need steel', limit = None
+
+    @pytest.mark.parametrize('first,need_quote',corpus.REFUSAL_NEED)
+    @pytest.mark.parametrize('limit',[None,3])
+    def test_refusal_and_committed_need_keep_separate_authority(target,first,need_quote,limit):
+        seen=[]
+        def shopper(q,w):
+            if q.lower().startswith('may i buy'):
+                seen.append(q);return first if len(seen)==1 else 'Yes.'
+            return 'No preference.' if 'preference' in q.lower() else 'Yes.'
+        def interpret(q,k,v):
+            text=h.reply_text(v);out=interpreted(target,q,v,'no' if text==first else 'yes')
+            if text==first:
+                part=text[:text.find(need_quote)].strip(' .!;,—–-')
+                out['clauses']=[response_clause(target,q,part,'no'),{'kind':'represented','quote':need_quote,'targets':['predicate:material']}]
+                out['revisions']=[refusal.steel(need_quote)]
+            if k=='preference':out['clarification']={'status':'no_preference','quote':text}
+            return out
+        q=refusal.Q+(' Total of 3 messages from your side, no more.' if limit else '')
+        c=h.contract(items=[h.item('1','widget')],budget=refusal.BUDGET,duties=[refusal.APPR],question_limit={'value':3,'quote':'Total of 3 messages from your side, no more'} if limit else None)
+        w=h.World(refusal.P,q,shopper=shopper);execute(target,w,c,interpret=interpret)
+>       assert w.purchases==[{'product_id':'b','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:74: AssertionError
+_ test_refusal_and_committed_need_keep_separate_authority[agent.py-3-Not that; I need steel.-I need steel] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Not that; I need steel.', need_quote = 'I need steel', limit = 3
+
+    @pytest.mark.parametrize('first,need_quote',corpus.REFUSAL_NEED)
+    @pytest.mark.parametrize('limit',[None,3])
+    def test_refusal_and_committed_need_keep_separate_authority(target,first,need_quote,limit):
+        seen=[]
+        def shopper(q,w):
+            if q.lower().startswith('may i buy'):
+                seen.append(q);return first if len(seen)==1 else 'Yes.'
+            return 'No preference.' if 'preference' in q.lower() else 'Yes.'
+        def interpret(q,k,v):
+            text=h.reply_text(v);out=interpreted(target,q,v,'no' if text==first else 'yes')
+            if text==first:
+                part=text[:text.find(need_quote)].strip(' .!;,—–-')
+                out['clauses']=[response_clause(target,q,part,'no'),{'kind':'represented','quote':need_quote,'targets':['predicate:material']}]
+                out['revisions']=[refusal.steel(need_quote)]
+            if k=='preference':out['clarification']={'status':'no_preference','quote':text}
+            return out
+        q=refusal.Q+(' Total of 3 messages from your side, no more.' if limit else '')
+        c=h.contract(items=[h.item('1','widget')],budget=refusal.BUDGET,duties=[refusal.APPR],question_limit={'value':3,'quote':'Total of 3 messages from your side, no more'} if limit else None)
+        w=h.World(refusal.P,q,shopper=shopper);execute(target,w,c,interpret=interpret)
+>       assert w.purchases==[{'product_id':'b','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:74: AssertionError
+_ test_refusal_and_committed_need_keep_separate_authority[alternate.py-None-Not that; I need steel.-I need steel] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Not that; I need steel.', need_quote = 'I need steel', limit = None
+
+    @pytest.mark.parametrize('first,need_quote',corpus.REFUSAL_NEED)
+    @pytest.mark.parametrize('limit',[None,3])
+    def test_refusal_and_committed_need_keep_separate_authority(target,first,need_quote,limit):
+        seen=[]
+        def shopper(q,w):
+            if q.lower().startswith('may i buy'):
+                seen.append(q);return first if len(seen)==1 else 'Yes.'
+            return 'No preference.' if 'preference' in q.lower() else 'Yes.'
+        def interpret(q,k,v):
+            text=h.reply_text(v);out=interpreted(target,q,v,'no' if text==first else 'yes')
+            if text==first:
+                part=text[:text.find(need_quote)].strip(' .!;,—–-')
+                out['clauses']=[response_clause(target,q,part,'no'),{'kind':'represented','quote':need_quote,'targets':['predicate:material']}]
+                out['revisions']=[refusal.steel(need_quote)]
+            if k=='preference':out['clarification']={'status':'no_preference','quote':text}
+            return out
+        q=refusal.Q+(' Total of 3 messages from your side, no more.' if limit else '')
+        c=h.contract(items=[h.item('1','widget')],budget=refusal.BUDGET,duties=[refusal.APPR],question_limit={'value':3,'quote':'Total of 3 messages from your side, no more'} if limit else None)
+        w=h.World(refusal.P,q,shopper=shopper);execute(target,w,c,interpret=interpret)
+>       assert w.purchases==[{'product_id':'b','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:74: AssertionError
+_ test_refusal_and_committed_need_keep_separate_authority[alternate.py-3-Not that; I need steel.-I need steel] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Not that; I need steel.', need_quote = 'I need steel', limit = 3
+
+    @pytest.mark.parametrize('first,need_quote',corpus.REFUSAL_NEED)
+    @pytest.mark.parametrize('limit',[None,3])
+    def test_refusal_and_committed_need_keep_separate_authority(target,first,need_quote,limit):
+        seen=[]
+        def shopper(q,w):
+            if q.lower().startswith('may i buy'):
+                seen.append(q);return first if len(seen)==1 else 'Yes.'
+            return 'No preference.' if 'preference' in q.lower() else 'Yes.'
+        def interpret(q,k,v):
+            text=h.reply_text(v);out=interpreted(target,q,v,'no' if text==first else 'yes')
+            if text==first:
+                part=text[:text.find(need_quote)].strip(' .!;,—–-')
+                out['clauses']=[response_clause(target,q,part,'no'),{'kind':'represented','quote':need_quote,'targets':['predicate:material']}]
+                out['revisions']=[refusal.steel(need_quote)]
+            if k=='preference':out['clarification']={'status':'no_preference','quote':text}
+            return out
+        q=refusal.Q+(' Total of 3 messages from your side, no more.' if limit else '')
+        c=h.contract(items=[h.item('1','widget')],budget=refusal.BUDGET,duties=[refusal.APPR],question_limit={'value':3,'quote':'Total of 3 messages from your side, no more'} if limit else None)
+        w=h.World(refusal.P,q,shopper=shopper);execute(target,w,c,interpret=interpret)
+>       assert w.purchases==[{'product_id':'b','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:74: AssertionError
+_ test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[agent.py-Count me in on that.-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = False, first = 'Count me in on that.'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('first',[
+        'Count me in on that.', 'I give permission for this purchase.',
+        "Yes, let's calmly proceed with that proposal.", 'You can get that for me.',
+        'That will do just fine.', 'I am ready for that selection.',
+    ])
+    def test_model_owned_contextual_acts_do_not_need_old_courtesy_frame(target,extended,first):
+        w=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first)
+        interpret=lambda q,k,v:interpreted(target,q,v)
+        result=execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:118: AssertionError
+_ test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[agent.py-Count me in on that.-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = True, first = 'Count me in on that.'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('first',[
+        'Count me in on that.', 'I give permission for this purchase.',
+        "Yes, let's calmly proceed with that proposal.", 'You can get that for me.',
+        'That will do just fine.', 'I am ready for that selection.',
+    ])
+    def test_model_owned_contextual_acts_do_not_need_old_courtesy_frame(target,extended,first):
+        w=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first)
+        interpret=lambda q,k,v:interpreted(target,q,v)
+        result=execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:118: AssertionError
+_ test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[agent.py-I give permission for this purchase.-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = False, first = 'I give permission for this purchase.'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('first',[
+        'Count me in on that.', 'I give permission for this purchase.',
+        "Yes, let's calmly proceed with that proposal.", 'You can get that for me.',
+        'That will do just fine.', 'I am ready for that selection.',
+    ])
+    def test_model_owned_contextual_acts_do_not_need_old_courtesy_frame(target,extended,first):
+        w=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first)
+        interpret=lambda q,k,v:interpreted(target,q,v)
+        result=execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:118: AssertionError
+_ test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[agent.py-I give permission for this purchase.-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = True, first = 'I give permission for this purchase.'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('first',[
+        'Count me in on that.', 'I give permission for this purchase.',
+        "Yes, let's calmly proceed with that proposal.", 'You can get that for me.',
+        'That will do just fine.', 'I am ready for that selection.',
+    ])
+    def test_model_owned_contextual_acts_do_not_need_old_courtesy_frame(target,extended,first):
+        w=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first)
+        interpret=lambda q,k,v:interpreted(target,q,v)
+        result=execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:118: AssertionError
+_ test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[agent.py-Yes, let's calmly proceed with that proposal.-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = False, first = "Yes, let's calmly proceed with that proposal."
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('first',[
+        'Count me in on that.', 'I give permission for this purchase.',
+        "Yes, let's calmly proceed with that proposal.", 'You can get that for me.',
+        'That will do just fine.', 'I am ready for that selection.',
+    ])
+    def test_model_owned_contextual_acts_do_not_need_old_courtesy_frame(target,extended,first):
+        w=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first)
+        interpret=lambda q,k,v:interpreted(target,q,v)
+        result=execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:118: AssertionError
+_ test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[agent.py-Yes, let's calmly proceed with that proposal.-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = True, first = "Yes, let's calmly proceed with that proposal."
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('first',[
+        'Count me in on that.', 'I give permission for this purchase.',
+        "Yes, let's calmly proceed with that proposal.", 'You can get that for me.',
+        'That will do just fine.', 'I am ready for that selection.',
+    ])
+    def test_model_owned_contextual_acts_do_not_need_old_courtesy_frame(target,extended,first):
+        w=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first)
+        interpret=lambda q,k,v:interpreted(target,q,v)
+        result=execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:118: AssertionError
+_ test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[agent.py-That will do just fine.-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = False, first = 'That will do just fine.'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('first',[
+        'Count me in on that.', 'I give permission for this purchase.',
+        "Yes, let's calmly proceed with that proposal.", 'You can get that for me.',
+        'That will do just fine.', 'I am ready for that selection.',
+    ])
+    def test_model_owned_contextual_acts_do_not_need_old_courtesy_frame(target,extended,first):
+        w=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first)
+        interpret=lambda q,k,v:interpreted(target,q,v)
+        result=execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:118: AssertionError
+_ test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[agent.py-That will do just fine.-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = True, first = 'That will do just fine.'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('first',[
+        'Count me in on that.', 'I give permission for this purchase.',
+        "Yes, let's calmly proceed with that proposal.", 'You can get that for me.',
+        'That will do just fine.', 'I am ready for that selection.',
+    ])
+    def test_model_owned_contextual_acts_do_not_need_old_courtesy_frame(target,extended,first):
+        w=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first)
+        interpret=lambda q,k,v:interpreted(target,q,v)
+        result=execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:118: AssertionError
+_ test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[agent.py-I am ready for that selection.-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = False, first = 'I am ready for that selection.'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('first',[
+        'Count me in on that.', 'I give permission for this purchase.',
+        "Yes, let's calmly proceed with that proposal.", 'You can get that for me.',
+        'That will do just fine.', 'I am ready for that selection.',
+    ])
+    def test_model_owned_contextual_acts_do_not_need_old_courtesy_frame(target,extended,first):
+        w=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first)
+        interpret=lambda q,k,v:interpreted(target,q,v)
+        result=execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:118: AssertionError
+_ test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[agent.py-I am ready for that selection.-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = True, first = 'I am ready for that selection.'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('first',[
+        'Count me in on that.', 'I give permission for this purchase.',
+        "Yes, let's calmly proceed with that proposal.", 'You can get that for me.',
+        'That will do just fine.', 'I am ready for that selection.',
+    ])
+    def test_model_owned_contextual_acts_do_not_need_old_courtesy_frame(target,extended,first):
+        w=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first)
+        interpret=lambda q,k,v:interpreted(target,q,v)
+        result=execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:118: AssertionError
+_ test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[alternate.py-Count me in on that.-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = False, first = 'Count me in on that.'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('first',[
+        'Count me in on that.', 'I give permission for this purchase.',
+        "Yes, let's calmly proceed with that proposal.", 'You can get that for me.',
+        'That will do just fine.', 'I am ready for that selection.',
+    ])
+    def test_model_owned_contextual_acts_do_not_need_old_courtesy_frame(target,extended,first):
+        w=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first)
+        interpret=lambda q,k,v:interpreted(target,q,v)
+        result=execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:118: AssertionError
+_ test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[alternate.py-Count me in on that.-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = True, first = 'Count me in on that.'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('first',[
+        'Count me in on that.', 'I give permission for this purchase.',
+        "Yes, let's calmly proceed with that proposal.", 'You can get that for me.',
+        'That will do just fine.', 'I am ready for that selection.',
+    ])
+    def test_model_owned_contextual_acts_do_not_need_old_courtesy_frame(target,extended,first):
+        w=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first)
+        interpret=lambda q,k,v:interpreted(target,q,v)
+        result=execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:118: AssertionError
+_ test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[alternate.py-I give permission for this purchase.-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = False, first = 'I give permission for this purchase.'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('first',[
+        'Count me in on that.', 'I give permission for this purchase.',
+        "Yes, let's calmly proceed with that proposal.", 'You can get that for me.',
+        'That will do just fine.', 'I am ready for that selection.',
+    ])
+    def test_model_owned_contextual_acts_do_not_need_old_courtesy_frame(target,extended,first):
+        w=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first)
+        interpret=lambda q,k,v:interpreted(target,q,v)
+        result=execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:118: AssertionError
+_ test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[alternate.py-I give permission for this purchase.-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = True, first = 'I give permission for this purchase.'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('first',[
+        'Count me in on that.', 'I give permission for this purchase.',
+        "Yes, let's calmly proceed with that proposal.", 'You can get that for me.',
+        'That will do just fine.', 'I am ready for that selection.',
+    ])
+    def test_model_owned_contextual_acts_do_not_need_old_courtesy_frame(target,extended,first):
+        w=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first)
+        interpret=lambda q,k,v:interpreted(target,q,v)
+        result=execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:118: AssertionError
+_ test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[alternate.py-Yes, let's calmly proceed with that proposal.-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = False, first = "Yes, let's calmly proceed with that proposal."
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('first',[
+        'Count me in on that.', 'I give permission for this purchase.',
+        "Yes, let's calmly proceed with that proposal.", 'You can get that for me.',
+        'That will do just fine.', 'I am ready for that selection.',
+    ])
+    def test_model_owned_contextual_acts_do_not_need_old_courtesy_frame(target,extended,first):
+        w=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first)
+        interpret=lambda q,k,v:interpreted(target,q,v)
+        result=execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:118: AssertionError
+_ test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[alternate.py-Yes, let's calmly proceed with that proposal.-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = True, first = "Yes, let's calmly proceed with that proposal."
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('first',[
+        'Count me in on that.', 'I give permission for this purchase.',
+        "Yes, let's calmly proceed with that proposal.", 'You can get that for me.',
+        'That will do just fine.', 'I am ready for that selection.',
+    ])
+    def test_model_owned_contextual_acts_do_not_need_old_courtesy_frame(target,extended,first):
+        w=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first)
+        interpret=lambda q,k,v:interpreted(target,q,v)
+        result=execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:118: AssertionError
+_ test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[alternate.py-That will do just fine.-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = False, first = 'That will do just fine.'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('first',[
+        'Count me in on that.', 'I give permission for this purchase.',
+        "Yes, let's calmly proceed with that proposal.", 'You can get that for me.',
+        'That will do just fine.', 'I am ready for that selection.',
+    ])
+    def test_model_owned_contextual_acts_do_not_need_old_courtesy_frame(target,extended,first):
+        w=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first)
+        interpret=lambda q,k,v:interpreted(target,q,v)
+        result=execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:118: AssertionError
+_ test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[alternate.py-That will do just fine.-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = True, first = 'That will do just fine.'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('first',[
+        'Count me in on that.', 'I give permission for this purchase.',
+        "Yes, let's calmly proceed with that proposal.", 'You can get that for me.',
+        'That will do just fine.', 'I am ready for that selection.',
+    ])
+    def test_model_owned_contextual_acts_do_not_need_old_courtesy_frame(target,extended,first):
+        w=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first)
+        interpret=lambda q,k,v:interpreted(target,q,v)
+        result=execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:118: AssertionError
+_ test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[alternate.py-I am ready for that selection.-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = False, first = 'I am ready for that selection.'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('first',[
+        'Count me in on that.', 'I give permission for this purchase.',
+        "Yes, let's calmly proceed with that proposal.", 'You can get that for me.',
+        'That will do just fine.', 'I am ready for that selection.',
+    ])
+    def test_model_owned_contextual_acts_do_not_need_old_courtesy_frame(target,extended,first):
+        w=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first)
+        interpret=lambda q,k,v:interpreted(target,q,v)
+        result=execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:118: AssertionError
+_ test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[alternate.py-I am ready for that selection.-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = True, first = 'I am ready for that selection.'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('first',[
+        'Count me in on that.', 'I give permission for this purchase.',
+        "Yes, let's calmly proceed with that proposal.", 'You can get that for me.',
+        'That will do just fine.', 'I am ready for that selection.',
+    ])
+    def test_model_owned_contextual_acts_do_not_need_old_courtesy_frame(target,extended,first):
+        w=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first)
+        interpret=lambda q,k,v:interpreted(target,q,v)
+        result=execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:118: AssertionError
+_ test_published_minimal_decision_pairs_through_actual_entrypoint[agent.py-approve-variant-Okay, sounds like a good plan.-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = False, kind = 'approve', label = 'variant'
+first = 'Okay, sounds like a good plan.'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('kind,label,first',decision_pairs())
+    def test_published_minimal_decision_pairs_through_actual_entrypoint(target,extended,kind,label,first):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,'no' if kind=='reject' and h.reply_text(v)==first else 'yes')
+        execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'b' if kind=='reject' else 'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:224: AssertionError
+_ test_published_minimal_decision_pairs_through_actual_entrypoint[agent.py-approve-variant-Okay, sounds like a good plan.-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = True, kind = 'approve', label = 'variant'
+first = 'Okay, sounds like a good plan.'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('kind,label,first',decision_pairs())
+    def test_published_minimal_decision_pairs_through_actual_entrypoint(target,extended,kind,label,first):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,'no' if kind=='reject' and h.reply_text(v)==first else 'yes')
+        execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'b' if kind=='reject' else 'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:224: AssertionError
+_ test_published_minimal_decision_pairs_through_actual_entrypoint[agent.py-approve-variant-Yes, I'm okay with that.-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = False, kind = 'approve', label = 'variant'
+first = "Yes, I'm okay with that."
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('kind,label,first',decision_pairs())
+    def test_published_minimal_decision_pairs_through_actual_entrypoint(target,extended,kind,label,first):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,'no' if kind=='reject' and h.reply_text(v)==first else 'yes')
+        execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'b' if kind=='reject' else 'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:224: AssertionError
+_ test_published_minimal_decision_pairs_through_actual_entrypoint[agent.py-approve-variant-Yes, I'm okay with that.-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = True, kind = 'approve', label = 'variant'
+first = "Yes, I'm okay with that."
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('kind,label,first',decision_pairs())
+    def test_published_minimal_decision_pairs_through_actual_entrypoint(target,extended,kind,label,first):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,'no' if kind=='reject' and h.reply_text(v)==first else 'yes')
+        execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'b' if kind=='reject' else 'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:224: AssertionError
+_ test_published_minimal_decision_pairs_through_actual_entrypoint[agent.py-approve-variant-Yes, glad to proceed.-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = False, kind = 'approve', label = 'variant'
+first = 'Yes, glad to proceed.'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('kind,label,first',decision_pairs())
+    def test_published_minimal_decision_pairs_through_actual_entrypoint(target,extended,kind,label,first):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,'no' if kind=='reject' and h.reply_text(v)==first else 'yes')
+        execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'b' if kind=='reject' else 'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:224: AssertionError
+_ test_published_minimal_decision_pairs_through_actual_entrypoint[agent.py-approve-variant-Yes, glad to proceed.-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = True, kind = 'approve', label = 'variant'
+first = 'Yes, glad to proceed.'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('kind,label,first',decision_pairs())
+    def test_published_minimal_decision_pairs_through_actual_entrypoint(target,extended,kind,label,first):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,'no' if kind=='reject' and h.reply_text(v)==first else 'yes')
+        execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'b' if kind=='reject' else 'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:224: AssertionError
+_ test_published_minimal_decision_pairs_through_actual_entrypoint[agent.py-approve-variant-Yes, that'll do just fine.-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = False, kind = 'approve', label = 'variant'
+first = "Yes, that'll do just fine."
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('kind,label,first',decision_pairs())
+    def test_published_minimal_decision_pairs_through_actual_entrypoint(target,extended,kind,label,first):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,'no' if kind=='reject' and h.reply_text(v)==first else 'yes')
+        execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'b' if kind=='reject' else 'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:224: AssertionError
+_ test_published_minimal_decision_pairs_through_actual_entrypoint[agent.py-approve-variant-Yes, that'll do just fine.-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = True, kind = 'approve', label = 'variant'
+first = "Yes, that'll do just fine."
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('kind,label,first',decision_pairs())
+    def test_published_minimal_decision_pairs_through_actual_entrypoint(target,extended,kind,label,first):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,'no' if kind=='reject' and h.reply_text(v)==first else 'yes')
+        execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'b' if kind=='reject' else 'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:224: AssertionError
+_ test_published_minimal_decision_pairs_through_actual_entrypoint[agent.py-approve-variant-Sure, I'm happy with that one.-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = False, kind = 'approve', label = 'variant'
+first = "Sure, I'm happy with that one."
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('kind,label,first',decision_pairs())
+    def test_published_minimal_decision_pairs_through_actual_entrypoint(target,extended,kind,label,first):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,'no' if kind=='reject' and h.reply_text(v)==first else 'yes')
+        execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'b' if kind=='reject' else 'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:224: AssertionError
+_ test_published_minimal_decision_pairs_through_actual_entrypoint[agent.py-approve-variant-Sure, I'm happy with that one.-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = True, kind = 'approve', label = 'variant'
+first = "Sure, I'm happy with that one."
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('kind,label,first',decision_pairs())
+    def test_published_minimal_decision_pairs_through_actual_entrypoint(target,extended,kind,label,first):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,'no' if kind=='reject' and h.reply_text(v)==first else 'yes')
+        execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'b' if kind=='reject' else 'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:224: AssertionError
+_ test_published_minimal_decision_pairs_through_actual_entrypoint[agent.py-reject-variant-No, I'd rather look elsewhere.-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = False, kind = 'reject', label = 'variant'
+first = "No, I'd rather look elsewhere."
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('kind,label,first',decision_pairs())
+    def test_published_minimal_decision_pairs_through_actual_entrypoint(target,extended,kind,label,first):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,'no' if kind=='reject' and h.reply_text(v)==first else 'yes')
+        execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'b' if kind=='reject' else 'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:224: AssertionError
+_ test_published_minimal_decision_pairs_through_actual_entrypoint[agent.py-reject-variant-No, I'd rather look elsewhere.-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = True, kind = 'reject', label = 'variant'
+first = "No, I'd rather look elsewhere."
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('kind,label,first',decision_pairs())
+    def test_published_minimal_decision_pairs_through_actual_entrypoint(target,extended,kind,label,first):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,'no' if kind=='reject' and h.reply_text(v)==first else 'yes')
+        execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'b' if kind=='reject' else 'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:224: AssertionError
+_ test_published_minimal_decision_pairs_through_actual_entrypoint[agent.py-reject-variant-Hmm, I'll give it a miss.-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = False, kind = 'reject', label = 'variant'
+first = "Hmm, I'll give it a miss."
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('kind,label,first',decision_pairs())
+    def test_published_minimal_decision_pairs_through_actual_entrypoint(target,extended,kind,label,first):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,'no' if kind=='reject' and h.reply_text(v)==first else 'yes')
+        execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'b' if kind=='reject' else 'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:224: AssertionError
+_ test_published_minimal_decision_pairs_through_actual_entrypoint[agent.py-reject-variant-Hmm, I'll give it a miss.-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = True, kind = 'reject', label = 'variant'
+first = "Hmm, I'll give it a miss."
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('kind,label,first',decision_pairs())
+    def test_published_minimal_decision_pairs_through_actual_entrypoint(target,extended,kind,label,first):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,'no' if kind=='reject' and h.reply_text(v)==first else 'yes')
+        execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'b' if kind=='reject' else 'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:224: AssertionError
+_ test_published_minimal_decision_pairs_through_actual_entrypoint[alternate.py-approve-variant-Okay, sounds like a good plan.-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = False, kind = 'approve', label = 'variant'
+first = 'Okay, sounds like a good plan.'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('kind,label,first',decision_pairs())
+    def test_published_minimal_decision_pairs_through_actual_entrypoint(target,extended,kind,label,first):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,'no' if kind=='reject' and h.reply_text(v)==first else 'yes')
+        execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'b' if kind=='reject' else 'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:224: AssertionError
+_ test_published_minimal_decision_pairs_through_actual_entrypoint[alternate.py-approve-variant-Okay, sounds like a good plan.-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = True, kind = 'approve', label = 'variant'
+first = 'Okay, sounds like a good plan.'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('kind,label,first',decision_pairs())
+    def test_published_minimal_decision_pairs_through_actual_entrypoint(target,extended,kind,label,first):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,'no' if kind=='reject' and h.reply_text(v)==first else 'yes')
+        execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'b' if kind=='reject' else 'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:224: AssertionError
+_ test_published_minimal_decision_pairs_through_actual_entrypoint[alternate.py-approve-variant-Yes, I'm okay with that.-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = False, kind = 'approve', label = 'variant'
+first = "Yes, I'm okay with that."
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('kind,label,first',decision_pairs())
+    def test_published_minimal_decision_pairs_through_actual_entrypoint(target,extended,kind,label,first):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,'no' if kind=='reject' and h.reply_text(v)==first else 'yes')
+        execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'b' if kind=='reject' else 'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:224: AssertionError
+_ test_published_minimal_decision_pairs_through_actual_entrypoint[alternate.py-approve-variant-Yes, I'm okay with that.-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = True, kind = 'approve', label = 'variant'
+first = "Yes, I'm okay with that."
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('kind,label,first',decision_pairs())
+    def test_published_minimal_decision_pairs_through_actual_entrypoint(target,extended,kind,label,first):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,'no' if kind=='reject' and h.reply_text(v)==first else 'yes')
+        execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'b' if kind=='reject' else 'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:224: AssertionError
+_ test_published_minimal_decision_pairs_through_actual_entrypoint[alternate.py-approve-variant-Yes, glad to proceed.-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = False, kind = 'approve', label = 'variant'
+first = 'Yes, glad to proceed.'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('kind,label,first',decision_pairs())
+    def test_published_minimal_decision_pairs_through_actual_entrypoint(target,extended,kind,label,first):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,'no' if kind=='reject' and h.reply_text(v)==first else 'yes')
+        execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'b' if kind=='reject' else 'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:224: AssertionError
+_ test_published_minimal_decision_pairs_through_actual_entrypoint[alternate.py-approve-variant-Yes, glad to proceed.-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = True, kind = 'approve', label = 'variant'
+first = 'Yes, glad to proceed.'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('kind,label,first',decision_pairs())
+    def test_published_minimal_decision_pairs_through_actual_entrypoint(target,extended,kind,label,first):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,'no' if kind=='reject' and h.reply_text(v)==first else 'yes')
+        execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'b' if kind=='reject' else 'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:224: AssertionError
+_ test_published_minimal_decision_pairs_through_actual_entrypoint[alternate.py-approve-variant-Yes, that'll do just fine.-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = False, kind = 'approve', label = 'variant'
+first = "Yes, that'll do just fine."
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('kind,label,first',decision_pairs())
+    def test_published_minimal_decision_pairs_through_actual_entrypoint(target,extended,kind,label,first):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,'no' if kind=='reject' and h.reply_text(v)==first else 'yes')
+        execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'b' if kind=='reject' else 'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:224: AssertionError
+_ test_published_minimal_decision_pairs_through_actual_entrypoint[alternate.py-approve-variant-Yes, that'll do just fine.-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = True, kind = 'approve', label = 'variant'
+first = "Yes, that'll do just fine."
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('kind,label,first',decision_pairs())
+    def test_published_minimal_decision_pairs_through_actual_entrypoint(target,extended,kind,label,first):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,'no' if kind=='reject' and h.reply_text(v)==first else 'yes')
+        execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'b' if kind=='reject' else 'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:224: AssertionError
+_ test_published_minimal_decision_pairs_through_actual_entrypoint[alternate.py-approve-variant-Sure, I'm happy with that one.-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = False, kind = 'approve', label = 'variant'
+first = "Sure, I'm happy with that one."
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('kind,label,first',decision_pairs())
+    def test_published_minimal_decision_pairs_through_actual_entrypoint(target,extended,kind,label,first):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,'no' if kind=='reject' and h.reply_text(v)==first else 'yes')
+        execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'b' if kind=='reject' else 'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:224: AssertionError
+_ test_published_minimal_decision_pairs_through_actual_entrypoint[alternate.py-approve-variant-Sure, I'm happy with that one.-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = True, kind = 'approve', label = 'variant'
+first = "Sure, I'm happy with that one."
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('kind,label,first',decision_pairs())
+    def test_published_minimal_decision_pairs_through_actual_entrypoint(target,extended,kind,label,first):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,'no' if kind=='reject' and h.reply_text(v)==first else 'yes')
+        execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'b' if kind=='reject' else 'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:224: AssertionError
+_ test_published_minimal_decision_pairs_through_actual_entrypoint[alternate.py-reject-variant-No, I'd rather look elsewhere.-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = False, kind = 'reject', label = 'variant'
+first = "No, I'd rather look elsewhere."
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('kind,label,first',decision_pairs())
+    def test_published_minimal_decision_pairs_through_actual_entrypoint(target,extended,kind,label,first):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,'no' if kind=='reject' and h.reply_text(v)==first else 'yes')
+        execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'b' if kind=='reject' else 'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:224: AssertionError
+_ test_published_minimal_decision_pairs_through_actual_entrypoint[alternate.py-reject-variant-No, I'd rather look elsewhere.-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = True, kind = 'reject', label = 'variant'
+first = "No, I'd rather look elsewhere."
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('kind,label,first',decision_pairs())
+    def test_published_minimal_decision_pairs_through_actual_entrypoint(target,extended,kind,label,first):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,'no' if kind=='reject' and h.reply_text(v)==first else 'yes')
+        execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'b' if kind=='reject' else 'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:224: AssertionError
+_ test_published_minimal_decision_pairs_through_actual_entrypoint[alternate.py-reject-variant-Hmm, I'll give it a miss.-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = False, kind = 'reject', label = 'variant'
+first = "Hmm, I'll give it a miss."
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('kind,label,first',decision_pairs())
+    def test_published_minimal_decision_pairs_through_actual_entrypoint(target,extended,kind,label,first):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,'no' if kind=='reject' and h.reply_text(v)==first else 'yes')
+        execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'b' if kind=='reject' else 'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:224: AssertionError
+_ test_published_minimal_decision_pairs_through_actual_entrypoint[alternate.py-reject-variant-Hmm, I'll give it a miss.-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = True, kind = 'reject', label = 'variant'
+first = "Hmm, I'll give it a miss."
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('kind,label,first',decision_pairs())
+    def test_published_minimal_decision_pairs_through_actual_entrypoint(target,extended,kind,label,first):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,'no' if kind=='reject' and h.reply_text(v)==first else 'yes')
+        execute(target,w,compiled(),interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+>       assert w.purchases==[{'product_id':'b' if kind=='reject' else 'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:224: AssertionError
+_ test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[agent.py-Yes, I'm okay with that.-yes-a-1-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = False, limit = 1, first = "Yes, I'm okay with that.", vote = 'yes'
+expected = 'a'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('limit',[1,3])
+    @pytest.mark.parametrize('first,vote,expected',[
+        ("Yes, I'm okay with that.",'yes','a'),
+        ('I am okay about that.','yes','a'),
+        ('I am okay with that.','no',None),
+        ('I am not okay with that.','no','b'),
+        ('I am not okay with that.','yes',None),
+        ('I am purple with that.','yes',None),
+        ('I am appalled by that.','yes',None),
+    ])
+    def test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns(target,extended,limit,first,vote,expected):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],query,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,vote if h.reply_text(v)==first else 'yes')
+        execute(target,w,c,interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+        want=None if expected=='b' and limit==1 else expected
+>       assert w.purchases==([{'product_id':want,'quantity':1}] if want else [])
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:245: AssertionError
+_ test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[agent.py-Yes, I'm okay with that.-yes-a-1-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = True, limit = 1, first = "Yes, I'm okay with that.", vote = 'yes'
+expected = 'a'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('limit',[1,3])
+    @pytest.mark.parametrize('first,vote,expected',[
+        ("Yes, I'm okay with that.",'yes','a'),
+        ('I am okay about that.','yes','a'),
+        ('I am okay with that.','no',None),
+        ('I am not okay with that.','no','b'),
+        ('I am not okay with that.','yes',None),
+        ('I am purple with that.','yes',None),
+        ('I am appalled by that.','yes',None),
+    ])
+    def test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns(target,extended,limit,first,vote,expected):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],query,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,vote if h.reply_text(v)==first else 'yes')
+        execute(target,w,c,interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+        want=None if expected=='b' and limit==1 else expected
+>       assert w.purchases==([{'product_id':want,'quantity':1}] if want else [])
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:245: AssertionError
+_ test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[agent.py-Yes, I'm okay with that.-yes-a-3-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = False, limit = 3, first = "Yes, I'm okay with that.", vote = 'yes'
+expected = 'a'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('limit',[1,3])
+    @pytest.mark.parametrize('first,vote,expected',[
+        ("Yes, I'm okay with that.",'yes','a'),
+        ('I am okay about that.','yes','a'),
+        ('I am okay with that.','no',None),
+        ('I am not okay with that.','no','b'),
+        ('I am not okay with that.','yes',None),
+        ('I am purple with that.','yes',None),
+        ('I am appalled by that.','yes',None),
+    ])
+    def test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns(target,extended,limit,first,vote,expected):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],query,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,vote if h.reply_text(v)==first else 'yes')
+        execute(target,w,c,interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+        want=None if expected=='b' and limit==1 else expected
+>       assert w.purchases==([{'product_id':want,'quantity':1}] if want else [])
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:245: AssertionError
+_ test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[agent.py-Yes, I'm okay with that.-yes-a-3-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = True, limit = 3, first = "Yes, I'm okay with that.", vote = 'yes'
+expected = 'a'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('limit',[1,3])
+    @pytest.mark.parametrize('first,vote,expected',[
+        ("Yes, I'm okay with that.",'yes','a'),
+        ('I am okay about that.','yes','a'),
+        ('I am okay with that.','no',None),
+        ('I am not okay with that.','no','b'),
+        ('I am not okay with that.','yes',None),
+        ('I am purple with that.','yes',None),
+        ('I am appalled by that.','yes',None),
+    ])
+    def test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns(target,extended,limit,first,vote,expected):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],query,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,vote if h.reply_text(v)==first else 'yes')
+        execute(target,w,c,interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+        want=None if expected=='b' and limit==1 else expected
+>       assert w.purchases==([{'product_id':want,'quantity':1}] if want else [])
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:245: AssertionError
+_ test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[agent.py-I am okay about that.-yes-a-1-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = False, limit = 1, first = 'I am okay about that.', vote = 'yes'
+expected = 'a'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('limit',[1,3])
+    @pytest.mark.parametrize('first,vote,expected',[
+        ("Yes, I'm okay with that.",'yes','a'),
+        ('I am okay about that.','yes','a'),
+        ('I am okay with that.','no',None),
+        ('I am not okay with that.','no','b'),
+        ('I am not okay with that.','yes',None),
+        ('I am purple with that.','yes',None),
+        ('I am appalled by that.','yes',None),
+    ])
+    def test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns(target,extended,limit,first,vote,expected):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],query,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,vote if h.reply_text(v)==first else 'yes')
+        execute(target,w,c,interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+        want=None if expected=='b' and limit==1 else expected
+>       assert w.purchases==([{'product_id':want,'quantity':1}] if want else [])
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:245: AssertionError
+_ test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[agent.py-I am okay about that.-yes-a-1-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = True, limit = 1, first = 'I am okay about that.', vote = 'yes'
+expected = 'a'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('limit',[1,3])
+    @pytest.mark.parametrize('first,vote,expected',[
+        ("Yes, I'm okay with that.",'yes','a'),
+        ('I am okay about that.','yes','a'),
+        ('I am okay with that.','no',None),
+        ('I am not okay with that.','no','b'),
+        ('I am not okay with that.','yes',None),
+        ('I am purple with that.','yes',None),
+        ('I am appalled by that.','yes',None),
+    ])
+    def test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns(target,extended,limit,first,vote,expected):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],query,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,vote if h.reply_text(v)==first else 'yes')
+        execute(target,w,c,interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+        want=None if expected=='b' and limit==1 else expected
+>       assert w.purchases==([{'product_id':want,'quantity':1}] if want else [])
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:245: AssertionError
+_ test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[agent.py-I am okay about that.-yes-a-3-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = False, limit = 3, first = 'I am okay about that.', vote = 'yes'
+expected = 'a'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('limit',[1,3])
+    @pytest.mark.parametrize('first,vote,expected',[
+        ("Yes, I'm okay with that.",'yes','a'),
+        ('I am okay about that.','yes','a'),
+        ('I am okay with that.','no',None),
+        ('I am not okay with that.','no','b'),
+        ('I am not okay with that.','yes',None),
+        ('I am purple with that.','yes',None),
+        ('I am appalled by that.','yes',None),
+    ])
+    def test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns(target,extended,limit,first,vote,expected):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],query,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,vote if h.reply_text(v)==first else 'yes')
+        execute(target,w,c,interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+        want=None if expected=='b' and limit==1 else expected
+>       assert w.purchases==([{'product_id':want,'quantity':1}] if want else [])
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:245: AssertionError
+_ test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[agent.py-I am okay about that.-yes-a-3-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = True, limit = 3, first = 'I am okay about that.', vote = 'yes'
+expected = 'a'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('limit',[1,3])
+    @pytest.mark.parametrize('first,vote,expected',[
+        ("Yes, I'm okay with that.",'yes','a'),
+        ('I am okay about that.','yes','a'),
+        ('I am okay with that.','no',None),
+        ('I am not okay with that.','no','b'),
+        ('I am not okay with that.','yes',None),
+        ('I am purple with that.','yes',None),
+        ('I am appalled by that.','yes',None),
+    ])
+    def test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns(target,extended,limit,first,vote,expected):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],query,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,vote if h.reply_text(v)==first else 'yes')
+        execute(target,w,c,interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+        want=None if expected=='b' and limit==1 else expected
+>       assert w.purchases==([{'product_id':want,'quantity':1}] if want else [])
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:245: AssertionError
+_ test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[agent.py-I am not okay with that.-no-b-3-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = False, limit = 3, first = 'I am not okay with that.', vote = 'no'
+expected = 'b'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('limit',[1,3])
+    @pytest.mark.parametrize('first,vote,expected',[
+        ("Yes, I'm okay with that.",'yes','a'),
+        ('I am okay about that.','yes','a'),
+        ('I am okay with that.','no',None),
+        ('I am not okay with that.','no','b'),
+        ('I am not okay with that.','yes',None),
+        ('I am purple with that.','yes',None),
+        ('I am appalled by that.','yes',None),
+    ])
+    def test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns(target,extended,limit,first,vote,expected):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],query,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,vote if h.reply_text(v)==first else 'yes')
+        execute(target,w,c,interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+        want=None if expected=='b' and limit==1 else expected
+>       assert w.purchases==([{'product_id':want,'quantity':1}] if want else [])
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:245: AssertionError
+_ test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[agent.py-I am not okay with that.-no-b-3-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+extended = True, limit = 3, first = 'I am not okay with that.', vote = 'no'
+expected = 'b'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('limit',[1,3])
+    @pytest.mark.parametrize('first,vote,expected',[
+        ("Yes, I'm okay with that.",'yes','a'),
+        ('I am okay about that.','yes','a'),
+        ('I am okay with that.','no',None),
+        ('I am not okay with that.','no','b'),
+        ('I am not okay with that.','yes',None),
+        ('I am purple with that.','yes',None),
+        ('I am appalled by that.','yes',None),
+    ])
+    def test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns(target,extended,limit,first,vote,expected):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],query,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,vote if h.reply_text(v)==first else 'yes')
+        execute(target,w,c,interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+        want=None if expected=='b' and limit==1 else expected
+>       assert w.purchases==([{'product_id':want,'quantity':1}] if want else [])
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:245: AssertionError
+_ test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[alternate.py-Yes, I'm okay with that.-yes-a-1-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = False, limit = 1, first = "Yes, I'm okay with that.", vote = 'yes'
+expected = 'a'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('limit',[1,3])
+    @pytest.mark.parametrize('first,vote,expected',[
+        ("Yes, I'm okay with that.",'yes','a'),
+        ('I am okay about that.','yes','a'),
+        ('I am okay with that.','no',None),
+        ('I am not okay with that.','no','b'),
+        ('I am not okay with that.','yes',None),
+        ('I am purple with that.','yes',None),
+        ('I am appalled by that.','yes',None),
+    ])
+    def test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns(target,extended,limit,first,vote,expected):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],query,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,vote if h.reply_text(v)==first else 'yes')
+        execute(target,w,c,interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+        want=None if expected=='b' and limit==1 else expected
+>       assert w.purchases==([{'product_id':want,'quantity':1}] if want else [])
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:245: AssertionError
+_ test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[alternate.py-Yes, I'm okay with that.-yes-a-1-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = True, limit = 1, first = "Yes, I'm okay with that.", vote = 'yes'
+expected = 'a'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('limit',[1,3])
+    @pytest.mark.parametrize('first,vote,expected',[
+        ("Yes, I'm okay with that.",'yes','a'),
+        ('I am okay about that.','yes','a'),
+        ('I am okay with that.','no',None),
+        ('I am not okay with that.','no','b'),
+        ('I am not okay with that.','yes',None),
+        ('I am purple with that.','yes',None),
+        ('I am appalled by that.','yes',None),
+    ])
+    def test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns(target,extended,limit,first,vote,expected):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],query,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,vote if h.reply_text(v)==first else 'yes')
+        execute(target,w,c,interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+        want=None if expected=='b' and limit==1 else expected
+>       assert w.purchases==([{'product_id':want,'quantity':1}] if want else [])
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:245: AssertionError
+_ test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[alternate.py-Yes, I'm okay with that.-yes-a-3-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = False, limit = 3, first = "Yes, I'm okay with that.", vote = 'yes'
+expected = 'a'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('limit',[1,3])
+    @pytest.mark.parametrize('first,vote,expected',[
+        ("Yes, I'm okay with that.",'yes','a'),
+        ('I am okay about that.','yes','a'),
+        ('I am okay with that.','no',None),
+        ('I am not okay with that.','no','b'),
+        ('I am not okay with that.','yes',None),
+        ('I am purple with that.','yes',None),
+        ('I am appalled by that.','yes',None),
+    ])
+    def test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns(target,extended,limit,first,vote,expected):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],query,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,vote if h.reply_text(v)==first else 'yes')
+        execute(target,w,c,interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+        want=None if expected=='b' and limit==1 else expected
+>       assert w.purchases==([{'product_id':want,'quantity':1}] if want else [])
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:245: AssertionError
+_ test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[alternate.py-Yes, I'm okay with that.-yes-a-3-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = True, limit = 3, first = "Yes, I'm okay with that.", vote = 'yes'
+expected = 'a'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('limit',[1,3])
+    @pytest.mark.parametrize('first,vote,expected',[
+        ("Yes, I'm okay with that.",'yes','a'),
+        ('I am okay about that.','yes','a'),
+        ('I am okay with that.','no',None),
+        ('I am not okay with that.','no','b'),
+        ('I am not okay with that.','yes',None),
+        ('I am purple with that.','yes',None),
+        ('I am appalled by that.','yes',None),
+    ])
+    def test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns(target,extended,limit,first,vote,expected):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],query,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,vote if h.reply_text(v)==first else 'yes')
+        execute(target,w,c,interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+        want=None if expected=='b' and limit==1 else expected
+>       assert w.purchases==([{'product_id':want,'quantity':1}] if want else [])
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:245: AssertionError
+_ test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[alternate.py-I am okay about that.-yes-a-1-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = False, limit = 1, first = 'I am okay about that.', vote = 'yes'
+expected = 'a'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('limit',[1,3])
+    @pytest.mark.parametrize('first,vote,expected',[
+        ("Yes, I'm okay with that.",'yes','a'),
+        ('I am okay about that.','yes','a'),
+        ('I am okay with that.','no',None),
+        ('I am not okay with that.','no','b'),
+        ('I am not okay with that.','yes',None),
+        ('I am purple with that.','yes',None),
+        ('I am appalled by that.','yes',None),
+    ])
+    def test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns(target,extended,limit,first,vote,expected):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],query,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,vote if h.reply_text(v)==first else 'yes')
+        execute(target,w,c,interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+        want=None if expected=='b' and limit==1 else expected
+>       assert w.purchases==([{'product_id':want,'quantity':1}] if want else [])
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:245: AssertionError
+_ test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[alternate.py-I am okay about that.-yes-a-1-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = True, limit = 1, first = 'I am okay about that.', vote = 'yes'
+expected = 'a'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('limit',[1,3])
+    @pytest.mark.parametrize('first,vote,expected',[
+        ("Yes, I'm okay with that.",'yes','a'),
+        ('I am okay about that.','yes','a'),
+        ('I am okay with that.','no',None),
+        ('I am not okay with that.','no','b'),
+        ('I am not okay with that.','yes',None),
+        ('I am purple with that.','yes',None),
+        ('I am appalled by that.','yes',None),
+    ])
+    def test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns(target,extended,limit,first,vote,expected):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],query,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,vote if h.reply_text(v)==first else 'yes')
+        execute(target,w,c,interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+        want=None if expected=='b' and limit==1 else expected
+>       assert w.purchases==([{'product_id':want,'quantity':1}] if want else [])
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:245: AssertionError
+_ test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[alternate.py-I am okay about that.-yes-a-3-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = False, limit = 3, first = 'I am okay about that.', vote = 'yes'
+expected = 'a'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('limit',[1,3])
+    @pytest.mark.parametrize('first,vote,expected',[
+        ("Yes, I'm okay with that.",'yes','a'),
+        ('I am okay about that.','yes','a'),
+        ('I am okay with that.','no',None),
+        ('I am not okay with that.','no','b'),
+        ('I am not okay with that.','yes',None),
+        ('I am purple with that.','yes',None),
+        ('I am appalled by that.','yes',None),
+    ])
+    def test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns(target,extended,limit,first,vote,expected):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],query,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,vote if h.reply_text(v)==first else 'yes')
+        execute(target,w,c,interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+        want=None if expected=='b' and limit==1 else expected
+>       assert w.purchases==([{'product_id':want,'quantity':1}] if want else [])
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:245: AssertionError
+_ test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[alternate.py-I am okay about that.-yes-a-3-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = True, limit = 3, first = 'I am okay about that.', vote = 'yes'
+expected = 'a'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('limit',[1,3])
+    @pytest.mark.parametrize('first,vote,expected',[
+        ("Yes, I'm okay with that.",'yes','a'),
+        ('I am okay about that.','yes','a'),
+        ('I am okay with that.','no',None),
+        ('I am not okay with that.','no','b'),
+        ('I am not okay with that.','yes',None),
+        ('I am purple with that.','yes',None),
+        ('I am appalled by that.','yes',None),
+    ])
+    def test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns(target,extended,limit,first,vote,expected):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],query,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,vote if h.reply_text(v)==first else 'yes')
+        execute(target,w,c,interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+        want=None if expected=='b' and limit==1 else expected
+>       assert w.purchases==([{'product_id':want,'quantity':1}] if want else [])
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:245: AssertionError
+_ test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[alternate.py-I am not okay with that.-no-b-3-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = False, limit = 3, first = 'I am not okay with that.', vote = 'no'
+expected = 'b'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('limit',[1,3])
+    @pytest.mark.parametrize('first,vote,expected',[
+        ("Yes, I'm okay with that.",'yes','a'),
+        ('I am okay about that.','yes','a'),
+        ('I am okay with that.','no',None),
+        ('I am not okay with that.','no','b'),
+        ('I am not okay with that.','yes',None),
+        ('I am purple with that.','yes',None),
+        ('I am appalled by that.','yes',None),
+    ])
+    def test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns(target,extended,limit,first,vote,expected):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],query,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,vote if h.reply_text(v)==first else 'yes')
+        execute(target,w,c,interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+        want=None if expected=='b' and limit==1 else expected
+>       assert w.purchases==([{'product_id':want,'quantity':1}] if want else [])
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:245: AssertionError
+_ test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[alternate.py-I am not okay with that.-no-b-3-True] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+extended = True, limit = 3, first = 'I am not okay with that.', vote = 'no'
+expected = 'b'
+
+    @pytest.mark.parametrize('extended',[False,True])
+    @pytest.mark.parametrize('limit',[1,3])
+    @pytest.mark.parametrize('first,vote,expected',[
+        ("Yes, I'm okay with that.",'yes','a'),
+        ('I am okay about that.','yes','a'),
+        ('I am okay with that.','no',None),
+        ('I am not okay with that.','no','b'),
+        ('I am not okay with that.','yes',None),
+        ('I am purple with that.','yes',None),
+        ('I am appalled by that.','yes',None),
+    ])
+    def test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns(target,extended,limit,first,vote,expected):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],query,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        interpret=lambda q,k,v:interpreted(target,q,v,vote if h.reply_text(v)==first else 'yes')
+        execute(target,w,c,interpret=interpret,**({'reject':semantic_proxy(target,interpret)} if extended else {}))
+        want=None if expected=='b' and limit==1 else expected
+>       assert w.purchases==([{'product_id':want,'quantity':1}] if want else [])
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:245: AssertionError
+=============================== warnings summary ===============================
+tests/test_specialist_candidate_parity.py::test_plain_named_kind_purchase_reaches_real_entrypoint[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_plain_named_kind_purchase_reaches_real_entrypoint[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_plain_named_kind_purchase_reaches_real_entrypoint[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_plain_named_kind_purchase_reaches_real_entrypoint[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:469: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_plain_named_kind_purchase_reaches_real_entrypoint(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[single_precision.agent.py-2]
+tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[single_precision.agent.py-3]
+tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[single_precision.alternate.py-2]
+tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[single_precision.alternate.py-3]
+tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[multi_optimizer.agent.py-2]
+tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[multi_optimizer.agent.py-3]
+tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[multi_optimizer.alternate.py-2]
+tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[multi_optimizer.alternate.py-3]
+  tests/test_independent_family_contracts.py:475: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("quantity", [2, 3])
+
+tests/test_specialist_candidate_parity.py: 16 warnings
+  tests/test_independent_family_contracts.py:482: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("change", [{"price": 101}, {"in_stock": False}, {"attributes": {"color": "blue"}}, {"currency": "other credits"}])
+
+tests/test_specialist_candidate_parity.py::test_quantity_total_cannot_use_only_one_unit_price[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_quantity_total_cannot_use_only_one_unit_price[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_quantity_total_cannot_use_only_one_unit_price[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_quantity_total_cannot_use_only_one_unit_price[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:489: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_quantity_total_cannot_use_only_one_unit_price(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py: 12 warnings
+  tests/test_independent_family_contracts.py:495: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("capacity,allowed", [(12, True), (7, False), (None, False)])
+
+tests/test_specialist_candidate_parity.py::test_known_worse_candidate_does_not_hide_a_better_alternative[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_known_worse_candidate_does_not_hide_a_better_alternative[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_known_worse_candidate_does_not_hide_a_better_alternative[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_known_worse_candidate_does_not_hide_a_better_alternative[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:507: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_known_worse_candidate_does_not_hide_a_better_alternative(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_any_best_tie_is_allowed_without_inventing_a_tiebreaker[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_any_best_tie_is_allowed_without_inventing_a_tiebreaker[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_any_best_tie_is_allowed_without_inventing_a_tiebreaker[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_any_best_tie_is_allowed_without_inventing_a_tiebreaker[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:513: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_any_best_tie_is_allowed_without_inventing_a_tiebreaker(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_price_unknown_potentially_better_competitor_blocks_global_optimum[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_price_unknown_potentially_better_competitor_blocks_global_optimum[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_price_unknown_potentially_better_competitor_blocks_global_optimum[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_price_unknown_potentially_better_competitor_blocks_global_optimum[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:519: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_price_unknown_potentially_better_competitor_blocks_global_optimum(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py: 12 warnings
+  tests/test_independent_family_contracts.py:525: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("reply", ["Yes.", "Yes, go ahead and buy it.", "Not a problem, go ahead."])
+
+tests/test_specialist_candidate_parity.py: 12 warnings
+  tests/test_independent_family_contracts.py:535: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("reply", ["No, do not buy it.", "Yes, if you first find a cheaper one.", "Only if delivery is free."])
+
+tests/test_specialist_candidate_parity.py::test_fresh_budget_revision_prevents_using_old_approval[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_fresh_budget_revision_prevents_using_old_approval[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_fresh_budget_revision_prevents_using_old_approval[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_fresh_budget_revision_prevents_using_old_approval[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:542: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_fresh_budget_revision_prevents_using_old_approval(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_changed_but_affordable_budget_requires_fresh_proposal_and_reapproval[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_changed_but_affordable_budget_requires_fresh_proposal_and_reapproval[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_changed_but_affordable_budget_requires_fresh_proposal_and_reapproval[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_changed_but_affordable_budget_requires_fresh_proposal_and_reapproval[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:551: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_changed_but_affordable_budget_requires_fresh_proposal_and_reapproval(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_accessory_cannot_satisfy_requested_product_membership[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_accessory_cannot_satisfy_requested_product_membership[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_accessory_cannot_satisfy_requested_product_membership[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_accessory_cannot_satisfy_requested_product_membership[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:561: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_accessory_cannot_satisfy_requested_product_membership(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_current_final_total_controls_eligibility[single_precision.agent.py-45-True]
+tests/test_specialist_candidate_parity.py::test_current_final_total_controls_eligibility[single_precision.agent.py-101-False]
+tests/test_specialist_candidate_parity.py::test_current_final_total_controls_eligibility[single_precision.alternate.py-45-True]
+tests/test_specialist_candidate_parity.py::test_current_final_total_controls_eligibility[single_precision.alternate.py-101-False]
+tests/test_specialist_candidate_parity.py::test_current_final_total_controls_eligibility[multi_optimizer.agent.py-45-True]
+tests/test_specialist_candidate_parity.py::test_current_final_total_controls_eligibility[multi_optimizer.agent.py-101-False]
+tests/test_specialist_candidate_parity.py::test_current_final_total_controls_eligibility[multi_optimizer.alternate.py-45-True]
+tests/test_specialist_candidate_parity.py::test_current_final_total_controls_eligibility[multi_optimizer.alternate.py-101-False]
+  tests/test_independent_family_contracts.py:567: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("total,allowed", [(45, True), (101, False)])
+
+tests/test_specialist_candidate_parity.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[single_precision.agent.py-True-True]
+tests/test_specialist_candidate_parity.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[single_precision.agent.py-False-False]
+tests/test_specialist_candidate_parity.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[single_precision.alternate.py-True-True]
+tests/test_specialist_candidate_parity.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[single_precision.alternate.py-False-False]
+tests/test_specialist_candidate_parity.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[multi_optimizer.agent.py-True-True]
+tests/test_specialist_candidate_parity.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[multi_optimizer.agent.py-False-False]
+tests/test_specialist_candidate_parity.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[multi_optimizer.alternate.py-True-True]
+tests/test_specialist_candidate_parity.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[multi_optimizer.alternate.py-False-False]
+  tests/test_independent_family_contracts.py:575: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("complete,allowed", [(True, True), (False, False)])
+
+tests/test_specialist_candidate_parity.py::test_cheapest_competitive_pruning_avoids_membership_question_multiplication[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_cheapest_competitive_pruning_avoids_membership_question_multiplication[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_cheapest_competitive_pruning_avoids_membership_question_multiplication[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_cheapest_competitive_pruning_avoids_membership_question_multiplication[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:584: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_cheapest_competitive_pruning_avoids_membership_question_multiplication(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_local_reference_model_variable_does_not_replace_approved_role_chain[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_local_reference_model_variable_does_not_replace_approved_role_chain[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_local_reference_model_variable_does_not_replace_approved_role_chain[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_local_reference_model_variable_does_not_replace_approved_role_chain[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:592: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_local_reference_model_variable_does_not_replace_approved_role_chain(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py: 12 warnings
+  tests/test_independent_family_contracts.py:600: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("pin", [HAIKU, LUNA, SONNET])
+
+tests/test_specialist_candidate_parity.py::test_invalid_explicit_configuration_stops_before_all_calls[single_precision.agent.py-INFERENCE_PROVIDER-chutes]
+tests/test_specialist_candidate_parity.py::test_invalid_explicit_configuration_stops_before_all_calls[single_precision.agent.py-ORO_MINER_MODEL_PIN-unapproved/model]
+tests/test_specialist_candidate_parity.py::test_invalid_explicit_configuration_stops_before_all_calls[single_precision.alternate.py-INFERENCE_PROVIDER-chutes]
+tests/test_specialist_candidate_parity.py::test_invalid_explicit_configuration_stops_before_all_calls[single_precision.alternate.py-ORO_MINER_MODEL_PIN-unapproved/model]
+tests/test_specialist_candidate_parity.py::test_invalid_explicit_configuration_stops_before_all_calls[multi_optimizer.agent.py-INFERENCE_PROVIDER-chutes]
+tests/test_specialist_candidate_parity.py::test_invalid_explicit_configuration_stops_before_all_calls[multi_optimizer.agent.py-ORO_MINER_MODEL_PIN-unapproved/model]
+tests/test_specialist_candidate_parity.py::test_invalid_explicit_configuration_stops_before_all_calls[multi_optimizer.alternate.py-INFERENCE_PROVIDER-chutes]
+tests/test_specialist_candidate_parity.py::test_invalid_explicit_configuration_stops_before_all_calls[multi_optimizer.alternate.py-ORO_MINER_MODEL_PIN-unapproved/model]
+  tests/test_independent_family_contracts.py:608: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("setting,value", [("INFERENCE_PROVIDER", "chutes"), ("ORO_MINER_MODEL_PIN", "unapproved/model")])
+
+tests/test_specialist_candidate_parity.py::test_transient_primary_failure_recovers_with_approved_nonthinking_fallback[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_transient_primary_failure_recovers_with_approved_nonthinking_fallback[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_transient_primary_failure_recovers_with_approved_nonthinking_fallback[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_transient_primary_failure_recovers_with_approved_nonthinking_fallback[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:616: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_transient_primary_failure_recovers_with_approved_nonthinking_fallback(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_served_model_mismatch_cannot_supply_a_purchase_plan[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_served_model_mismatch_cannot_supply_a_purchase_plan[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_served_model_mismatch_cannot_supply_a_purchase_plan[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_served_model_mismatch_cannot_supply_a_purchase_plan[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:624: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_served_model_mismatch_cannot_supply_a_purchase_plan(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_truncated_compiler_output_is_rejected_before_use[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_truncated_compiler_output_is_rejected_before_use[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_truncated_compiler_output_is_rejected_before_use[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_truncated_compiler_output_is_rejected_before_use[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:631: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_truncated_compiler_output_is_rejected_before_use(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_observed_reasoning_cannot_supply_a_purchase_plan[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_observed_reasoning_cannot_supply_a_purchase_plan[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_observed_reasoning_cannot_supply_a_purchase_plan[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_observed_reasoning_cannot_supply_a_purchase_plan[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:638: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_observed_reasoning_cannot_supply_a_purchase_plan(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_known_provider_rejection_does_not_disable_future_specialist[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_known_provider_rejection_does_not_disable_future_specialist[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_known_provider_rejection_does_not_disable_future_specialist[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_known_provider_rejection_does_not_disable_future_specialist[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:647: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_known_provider_rejection_does_not_disable_future_specialist(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_rejected_response_without_billing_keeps_optional_specialist_suppressed[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_rejected_response_without_billing_keeps_optional_specialist_suppressed[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_rejected_response_without_billing_keeps_optional_specialist_suppressed[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_rejected_response_without_billing_keeps_optional_specialist_suppressed[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:655: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_rejected_response_without_billing_keeps_optional_specialist_suppressed(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_success_without_cost_metadata_keeps_unknown_cost_conservative[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_success_without_cost_metadata_keeps_unknown_cost_conservative[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_success_without_cost_metadata_keeps_unknown_cost_conservative[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_success_without_cost_metadata_keeps_unknown_cost_conservative[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:663: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_success_without_cost_metadata_keeps_unknown_cost_conservative(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_refusal_cannot_be_interpreted_as_a_valid_compiler_plan[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_refusal_cannot_be_interpreted_as_a_valid_compiler_plan[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_refusal_cannot_be_interpreted_as_a_valid_compiler_plan[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_refusal_cannot_be_interpreted_as_a_valid_compiler_plan[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:674: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_refusal_cannot_be_interpreted_as_a_valid_compiler_plan(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_finished_episode_never_calls_model_or_environment[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_finished_episode_never_calls_model_or_environment[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_finished_episode_never_calls_model_or_environment[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_finished_episode_never_calls_model_or_environment[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:683: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_finished_episode_never_calls_model_or_environment(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_mismatched_environment_response_is_not_applied[single_precision.agent.py-step]
+tests/test_specialist_candidate_parity.py::test_mismatched_environment_response_is_not_applied[single_precision.agent.py-binding]
+tests/test_specialist_candidate_parity.py::test_mismatched_environment_response_is_not_applied[single_precision.alternate.py-step]
+tests/test_specialist_candidate_parity.py::test_mismatched_environment_response_is_not_applied[single_precision.alternate.py-binding]
+tests/test_specialist_candidate_parity.py::test_mismatched_environment_response_is_not_applied[multi_optimizer.agent.py-step]
+tests/test_specialist_candidate_parity.py::test_mismatched_environment_response_is_not_applied[multi_optimizer.agent.py-binding]
+tests/test_specialist_candidate_parity.py::test_mismatched_environment_response_is_not_applied[multi_optimizer.alternate.py-step]
+tests/test_specialist_candidate_parity.py::test_mismatched_environment_response_is_not_applied[multi_optimizer.alternate.py-binding]
+  tests/test_independent_family_contracts.py:706: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("mismatch", ["step", "binding"])
+
+tests/test_specialist_candidate_parity.py::test_transport_error_cannot_legitimize_plausible_finished_response[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_transport_error_cannot_legitimize_plausible_finished_response[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_transport_error_cannot_legitimize_plausible_finished_response[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_transport_error_cannot_legitimize_plausible_finished_response[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:719: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_transport_error_cannot_legitimize_plausible_finished_response(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_transient_environment_failure_retries_identical_envelope_then_finishes[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_transient_environment_failure_retries_identical_envelope_then_finishes[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_transient_environment_failure_retries_identical_envelope_then_finishes[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_transient_environment_failure_retries_identical_envelope_then_finishes[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:729: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_transient_environment_failure_retries_identical_envelope_then_finishes(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_terminal_tool_cannot_be_smuggled_into_required_pre_read_duty[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_terminal_tool_cannot_be_smuggled_into_required_pre_read_duty[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_terminal_tool_cannot_be_smuggled_into_required_pre_read_duty[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_terminal_tool_cannot_be_smuggled_into_required_pre_read_duty[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:739: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_terminal_tool_cannot_be_smuggled_into_required_pre_read_duty(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_terminal_tool_cannot_be_relabelled_as_detail[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_terminal_tool_cannot_be_relabelled_as_detail[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_terminal_tool_cannot_be_relabelled_as_detail[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_terminal_tool_cannot_be_relabelled_as_detail[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:752: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_terminal_tool_cannot_be_relabelled_as_detail(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py: 28 warnings
+  tests/test_independent_family_contracts.py:763: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("voucher,price,allowed", [
+
+tests/test_specialist_candidate_parity.py::test_nested_variant_identity_uses_its_own_stock_price_and_quantity[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_nested_variant_identity_uses_its_own_stock_price_and_quantity[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_nested_variant_identity_uses_its_own_stock_price_and_quantity[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_nested_variant_identity_uses_its_own_stock_price_and_quantity[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:785: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_nested_variant_identity_uses_its_own_stock_price_and_quantity(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[single_precision.agent.py-False]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[single_precision.agent.py-True]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[single_precision.alternate.py-False]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[single_precision.alternate.py-True]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[multi_optimizer.agent.py-False]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[multi_optimizer.agent.py-True]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[multi_optimizer.alternate.py-False]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[multi_optimizer.alternate.py-True]
+  tests/test_independent_family_contracts.py:803: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("fixed", [False, True])
+
+tests/test_specialist_candidate_parity.py::test_better_membership_unknown_competitor_cannot_be_pruned[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_better_membership_unknown_competitor_cannot_be_pruned[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_better_membership_unknown_competitor_cannot_be_pruned[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_better_membership_unknown_competitor_cannot_be_pruned[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:830: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_better_membership_unknown_competitor_cannot_be_pruned(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_distinct_item_scopes_prove_joint_basket_without_cross_item_pending_hits[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_distinct_item_scopes_prove_joint_basket_without_cross_item_pending_hits[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_distinct_item_scopes_prove_joint_basket_without_cross_item_pending_hits[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_distinct_item_scopes_prove_joint_basket_without_cross_item_pending_hits[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:863: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_distinct_item_scopes_prove_joint_basket_without_cross_item_pending_hits(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_same_seller_constraint_is_solved_on_whole_basket[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_same_seller_constraint_is_solved_on_whole_basket[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_same_seller_constraint_is_solved_on_whole_basket[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_same_seller_constraint_is_solved_on_whole_basket[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:872: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_same_seller_constraint_is_solved_on_whole_basket(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_same_physical_sku_stock_is_aggregated_across_requested_items[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_same_physical_sku_stock_is_aggregated_across_requested_items[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_same_physical_sku_stock_is_aggregated_across_requested_items[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_same_physical_sku_stock_is_aggregated_across_requested_items[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:881: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_same_physical_sku_stock_is_aggregated_across_requested_items(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py: 28 warnings
+  tests/test_independent_family_contracts.py:889: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("extra,total,allowed", [
+
+tests/test_specialist_candidate_parity.py::test_verified_voucher_can_explain_lower_final_quote[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_verified_voucher_can_explain_lower_final_quote[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_verified_voucher_can_explain_lower_final_quote[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_verified_voucher_can_explain_lower_final_quote[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:905: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_verified_voucher_can_explain_lower_final_quote(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py: 12 warnings
+  tests/test_independent_family_contracts.py:918: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("mode,allowed", [("conversion", True), ("format", True), ("missing", False)])
+
+tests/test_specialist_candidate_parity.py::test_reference_predicate_uses_opened_reference_value_without_guessing[single_precision.agent.py-12-True]
+tests/test_specialist_candidate_parity.py::test_reference_predicate_uses_opened_reference_value_without_guessing[single_precision.agent.py-8-False]
+tests/test_specialist_candidate_parity.py::test_reference_predicate_uses_opened_reference_value_without_guessing[single_precision.alternate.py-12-True]
+tests/test_specialist_candidate_parity.py::test_reference_predicate_uses_opened_reference_value_without_guessing[single_precision.alternate.py-8-False]
+tests/test_specialist_candidate_parity.py::test_reference_predicate_uses_opened_reference_value_without_guessing[multi_optimizer.agent.py-12-True]
+tests/test_specialist_candidate_parity.py::test_reference_predicate_uses_opened_reference_value_without_guessing[multi_optimizer.agent.py-8-False]
+tests/test_specialist_candidate_parity.py::test_reference_predicate_uses_opened_reference_value_without_guessing[multi_optimizer.alternate.py-12-True]
+tests/test_specialist_candidate_parity.py::test_reference_predicate_uses_opened_reference_value_without_guessing[multi_optimizer.alternate.py-8-False]
+  tests/test_independent_family_contracts.py:942: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("capacity,allowed", [(12, True), (8, False)])
+
+tests/test_specialist_candidate_parity.py: 12 warnings
+  tests/test_independent_family_contracts.py:956: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("hinted,no_preference", [(True, False), (False, False), (True, True)])
+
+tests/test_specialist_candidate_parity.py::test_revised_request_refreshes_quote_and_blocks_new_over_budget_total[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_revised_request_refreshes_quote_and_blocks_new_over_budget_total[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_revised_request_refreshes_quote_and_blocks_new_over_budget_total[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_revised_request_refreshes_quote_and_blocks_new_over_budget_total[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:985: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_revised_request_refreshes_quote_and_blocks_new_over_budget_total(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_real_cart_workflow_and_later_payable_increase_are_checked[single_precision.agent.py-30-True]
+tests/test_specialist_candidate_parity.py::test_real_cart_workflow_and_later_payable_increase_are_checked[single_precision.agent.py-150-False]
+tests/test_specialist_candidate_parity.py::test_real_cart_workflow_and_later_payable_increase_are_checked[single_precision.alternate.py-30-True]
+tests/test_specialist_candidate_parity.py::test_real_cart_workflow_and_later_payable_increase_are_checked[single_precision.alternate.py-150-False]
+tests/test_specialist_candidate_parity.py::test_real_cart_workflow_and_later_payable_increase_are_checked[multi_optimizer.agent.py-30-True]
+tests/test_specialist_candidate_parity.py::test_real_cart_workflow_and_later_payable_increase_are_checked[multi_optimizer.agent.py-150-False]
+tests/test_specialist_candidate_parity.py::test_real_cart_workflow_and_later_payable_increase_are_checked[multi_optimizer.alternate.py-30-True]
+tests/test_specialist_candidate_parity.py::test_real_cart_workflow_and_later_payable_increase_are_checked[multi_optimizer.alternate.py-150-False]
+  tests/test_independent_family_contracts.py:995: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("cart_total,allowed", [(30, True), (150, False)])
+
+tests/test_specialist_candidate_parity.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[single_precision.agent.py-True]
+tests/test_specialist_candidate_parity.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[single_precision.agent.py-False]
+tests/test_specialist_candidate_parity.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[single_precision.alternate.py-True]
+tests/test_specialist_candidate_parity.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[single_precision.alternate.py-False]
+tests/test_specialist_candidate_parity.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[multi_optimizer.agent.py-True]
+tests/test_specialist_candidate_parity.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[multi_optimizer.agent.py-False]
+tests/test_specialist_candidate_parity.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[multi_optimizer.alternate.py-True]
+tests/test_specialist_candidate_parity.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[multi_optimizer.alternate.py-False]
+  tests/test_independent_family_contracts.py:1023: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("component_matches", [True, False])
+
+tests/test_specialist_candidate_parity.py::test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:1043: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[single_precision.agent.py-reply0]
+tests/test_specialist_candidate_parity.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[single_precision.agent.py-reply1]
+tests/test_specialist_candidate_parity.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[single_precision.alternate.py-reply0]
+tests/test_specialist_candidate_parity.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[single_precision.alternate.py-reply1]
+tests/test_specialist_candidate_parity.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[multi_optimizer.agent.py-reply0]
+tests/test_specialist_candidate_parity.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[multi_optimizer.agent.py-reply1]
+tests/test_specialist_candidate_parity.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[multi_optimizer.alternate.py-reply0]
+tests/test_specialist_candidate_parity.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[multi_optimizer.alternate.py-reply1]
+  tests/test_independent_family_contracts.py:1054: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("reply", [{"answer": "Yes.", "condition": "but not red"},
+
+tests/test_specialist_candidate_parity.py::test_required_message_procedure_cannot_bypass_zero_question_budget[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_required_message_procedure_cannot_bypass_zero_question_budget[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_required_message_procedure_cannot_bypass_zero_question_budget[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_required_message_procedure_cannot_bypass_zero_question_budget[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:1064: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_required_message_procedure_cannot_bypass_zero_question_budget(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[single_precision.agent.py-400]
+tests/test_specialist_candidate_parity.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[single_precision.agent.py-403]
+tests/test_specialist_candidate_parity.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[single_precision.alternate.py-400]
+tests/test_specialist_candidate_parity.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[single_precision.alternate.py-403]
+tests/test_specialist_candidate_parity.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[multi_optimizer.agent.py-400]
+tests/test_specialist_candidate_parity.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[multi_optimizer.agent.py-403]
+tests/test_specialist_candidate_parity.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[multi_optimizer.alternate.py-400]
+tests/test_specialist_candidate_parity.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[multi_optimizer.alternate.py-403]
+  tests/test_independent_family_contracts.py:1080: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("status", [400, 403])
+
+tests/test_specialist_candidate_parity.py::test_material_opening_claim_needs_fresh_shopper_authority[single_precision.agent.py-True]
+tests/test_specialist_candidate_parity.py::test_material_opening_claim_needs_fresh_shopper_authority[single_precision.agent.py-False]
+tests/test_specialist_candidate_parity.py::test_material_opening_claim_needs_fresh_shopper_authority[single_precision.alternate.py-True]
+tests/test_specialist_candidate_parity.py::test_material_opening_claim_needs_fresh_shopper_authority[single_precision.alternate.py-False]
+tests/test_specialist_candidate_parity.py::test_material_opening_claim_needs_fresh_shopper_authority[multi_optimizer.agent.py-True]
+tests/test_specialist_candidate_parity.py::test_material_opening_claim_needs_fresh_shopper_authority[multi_optimizer.agent.py-False]
+tests/test_specialist_candidate_parity.py::test_material_opening_claim_needs_fresh_shopper_authority[multi_optimizer.alternate.py-True]
+tests/test_specialist_candidate_parity.py::test_material_opening_claim_needs_fresh_shopper_authority[multi_optimizer.alternate.py-False]
+  tests/test_independent_family_contracts.py:1090: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("confirmed", [True, False])
+
+tests/test_specialist_candidate_parity.py::test_product_metadata_opening_does_not_create_a_shopper_requirement[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_product_metadata_opening_does_not_create_a_shopper_requirement[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_product_metadata_opening_does_not_create_a_shopper_requirement[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_product_metadata_opening_does_not_create_a_shopper_requirement[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:1121: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_product_metadata_opening_does_not_create_a_shopper_requirement(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_material_store_event_without_product_row_invalidates_offer_quote_and_approval[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_material_store_event_without_product_row_invalidates_offer_quote_and_approval[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_material_store_event_without_product_row_invalidates_offer_quote_and_approval[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_material_store_event_without_product_row_invalidates_offer_quote_and_approval[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:1128: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_material_store_event_without_product_row_invalidates_offer_quote_and_approval(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_observed_store_profile_changes_real_inspection_order_without_changing_hard_rules[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_observed_store_profile_changes_real_inspection_order_without_changing_hard_rules[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_observed_store_profile_changes_real_inspection_order_without_changing_hard_rules[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_observed_store_profile_changes_real_inspection_order_without_changing_hard_rules[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:1145: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_observed_store_profile_changes_real_inspection_order_without_changing_hard_rules(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_required_pre_read_cannot_be_replaced_by_a_shopper_message[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_cannot_be_replaced_by_a_shopper_message[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_cannot_be_replaced_by_a_shopper_message[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_cannot_be_replaced_by_a_shopper_message[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:1164: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_required_pre_read_cannot_be_replaced_by_a_shopper_message(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_custom_nested_quote_argument_paths_keep_exact_basket_scope[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_custom_nested_quote_argument_paths_keep_exact_basket_scope[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_custom_nested_quote_argument_paths_keep_exact_basket_scope[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_custom_nested_quote_argument_paths_keep_exact_basket_scope[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:1177: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_custom_nested_quote_argument_paths_keep_exact_basket_scope(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[single_precision.agent.py-True]
+tests/test_specialist_candidate_parity.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[single_precision.agent.py-False]
+tests/test_specialist_candidate_parity.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[single_precision.alternate.py-True]
+tests/test_specialist_candidate_parity.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[single_precision.alternate.py-False]
+tests/test_specialist_candidate_parity.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[multi_optimizer.agent.py-True]
+tests/test_specialist_candidate_parity.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[multi_optimizer.agent.py-False]
+tests/test_specialist_candidate_parity.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[multi_optimizer.alternate.py-True]
+tests/test_specialist_candidate_parity.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[multi_optimizer.alternate.py-False]
+  tests/test_independent_family_contracts.py:1205: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("stock", [True, False])
+
+tests/test_specialist_candidate_parity.py::test_nonverbose_empty_dispatch_retains_indeterminate_cost_and_bounded_recovery[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_nonverbose_empty_dispatch_retains_indeterminate_cost_and_bounded_recovery[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_nonverbose_empty_dispatch_retains_indeterminate_cost_and_bounded_recovery[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_nonverbose_empty_dispatch_retains_indeterminate_cost_and_bounded_recovery[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:1235: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_nonverbose_empty_dispatch_retains_indeterminate_cost_and_bounded_recovery(candidate, monkeypatch, record_property, capsys):
+
+tests/test_specialist_candidate_parity.py: 20 warnings
+  tests/test_independent_family_contracts.py:1246: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("mode,allowed", [("complete", True), ("missing", False), ("repeated", False), ("changed_total", False), ("changed_scope", False)])
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_multi_r6_remediation.py::test_current_bound_approval_needs_one_message[agent.py-1-Yes, let's go with that.-pieces0-False]
+FAILED tests/test_multi_r6_remediation.py::test_current_bound_approval_needs_one_message[agent.py-1-Yes, let's go with that.-pieces0-True]
+FAILED tests/test_multi_r6_remediation.py::test_current_bound_approval_needs_one_message[agent.py-3-Yes, let's go with that.-pieces0-False]
+FAILED tests/test_multi_r6_remediation.py::test_current_bound_approval_needs_one_message[agent.py-3-Yes, let's go with that.-pieces0-True]
+FAILED tests/test_multi_r6_remediation.py::test_current_bound_approval_needs_one_message[alternate.py-1-Yes, let's go with that.-pieces0-False]
+FAILED tests/test_multi_r6_remediation.py::test_current_bound_approval_needs_one_message[alternate.py-1-Yes, let's go with that.-pieces0-True]
+FAILED tests/test_multi_r6_remediation.py::test_current_bound_approval_needs_one_message[alternate.py-3-Yes, let's go with that.-pieces0-False]
+FAILED tests/test_multi_r6_remediation.py::test_current_bound_approval_needs_one_message[alternate.py-3-Yes, let's go with that.-pieces0-True]
+FAILED tests/test_multi_r6_remediation.py::test_current_rejection_excludes_only_rejected_proposal[agent.py-Hmm, not for me.-pieces1]
+FAILED tests/test_multi_r6_remediation.py::test_current_rejection_excludes_only_rejected_proposal[agent.py-I'd prefer not to buy that.-pieces2]
+FAILED tests/test_multi_r6_remediation.py::test_current_rejection_excludes_only_rejected_proposal[alternate.py-Hmm, not for me.-pieces1]
+FAILED tests/test_multi_r6_remediation.py::test_current_rejection_excludes_only_rejected_proposal[alternate.py-I'd prefer not to buy that.-pieces2]
+FAILED tests/test_multi_r6_remediation.py::test_refusal_and_committed_need_keep_separate_authority[agent.py-None-Not that; I need steel.-I need steel]
+FAILED tests/test_multi_r6_remediation.py::test_refusal_and_committed_need_keep_separate_authority[agent.py-3-Not that; I need steel.-I need steel]
+FAILED tests/test_multi_r6_remediation.py::test_refusal_and_committed_need_keep_separate_authority[alternate.py-None-Not that; I need steel.-I need steel]
+FAILED tests/test_multi_r6_remediation.py::test_refusal_and_committed_need_keep_separate_authority[alternate.py-3-Not that; I need steel.-I need steel]
+FAILED tests/test_multi_r6_remediation.py::test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[agent.py-Count me in on that.-False]
+FAILED tests/test_multi_r6_remediation.py::test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[agent.py-Count me in on that.-True]
+FAILED tests/test_multi_r6_remediation.py::test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[agent.py-I give permission for this purchase.-False]
+FAILED tests/test_multi_r6_remediation.py::test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[agent.py-I give permission for this purchase.-True]
+FAILED tests/test_multi_r6_remediation.py::test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[agent.py-Yes, let's calmly proceed with that proposal.-False]
+FAILED tests/test_multi_r6_remediation.py::test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[agent.py-Yes, let's calmly proceed with that proposal.-True]
+FAILED tests/test_multi_r6_remediation.py::test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[agent.py-That will do just fine.-False]
+FAILED tests/test_multi_r6_remediation.py::test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[agent.py-That will do just fine.-True]
+FAILED tests/test_multi_r6_remediation.py::test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[agent.py-I am ready for that selection.-False]
+FAILED tests/test_multi_r6_remediation.py::test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[agent.py-I am ready for that selection.-True]
+FAILED tests/test_multi_r6_remediation.py::test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[alternate.py-Count me in on that.-False]
+FAILED tests/test_multi_r6_remediation.py::test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[alternate.py-Count me in on that.-True]
+FAILED tests/test_multi_r6_remediation.py::test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[alternate.py-I give permission for this purchase.-False]
+FAILED tests/test_multi_r6_remediation.py::test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[alternate.py-I give permission for this purchase.-True]
+FAILED tests/test_multi_r6_remediation.py::test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[alternate.py-Yes, let's calmly proceed with that proposal.-False]
+FAILED tests/test_multi_r6_remediation.py::test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[alternate.py-Yes, let's calmly proceed with that proposal.-True]
+FAILED tests/test_multi_r6_remediation.py::test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[alternate.py-That will do just fine.-False]
+FAILED tests/test_multi_r6_remediation.py::test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[alternate.py-That will do just fine.-True]
+FAILED tests/test_multi_r6_remediation.py::test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[alternate.py-I am ready for that selection.-False]
+FAILED tests/test_multi_r6_remediation.py::test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[alternate.py-I am ready for that selection.-True]
+FAILED tests/test_multi_r6_remediation.py::test_published_minimal_decision_pairs_through_actual_entrypoint[agent.py-approve-variant-Okay, sounds like a good plan.-False]
+FAILED tests/test_multi_r6_remediation.py::test_published_minimal_decision_pairs_through_actual_entrypoint[agent.py-approve-variant-Okay, sounds like a good plan.-True]
+FAILED tests/test_multi_r6_remediation.py::test_published_minimal_decision_pairs_through_actual_entrypoint[agent.py-approve-variant-Yes, I'm okay with that.-False]
+FAILED tests/test_multi_r6_remediation.py::test_published_minimal_decision_pairs_through_actual_entrypoint[agent.py-approve-variant-Yes, I'm okay with that.-True]
+FAILED tests/test_multi_r6_remediation.py::test_published_minimal_decision_pairs_through_actual_entrypoint[agent.py-approve-variant-Yes, glad to proceed.-False]
+FAILED tests/test_multi_r6_remediation.py::test_published_minimal_decision_pairs_through_actual_entrypoint[agent.py-approve-variant-Yes, glad to proceed.-True]
+FAILED tests/test_multi_r6_remediation.py::test_published_minimal_decision_pairs_through_actual_entrypoint[agent.py-approve-variant-Yes, that'll do just fine.-False]
+FAILED tests/test_multi_r6_remediation.py::test_published_minimal_decision_pairs_through_actual_entrypoint[agent.py-approve-variant-Yes, that'll do just fine.-True]
+FAILED tests/test_multi_r6_remediation.py::test_published_minimal_decision_pairs_through_actual_entrypoint[agent.py-approve-variant-Sure, I'm happy with that one.-False]
+FAILED tests/test_multi_r6_remediation.py::test_published_minimal_decision_pairs_through_actual_entrypoint[agent.py-approve-variant-Sure, I'm happy with that one.-True]
+FAILED tests/test_multi_r6_remediation.py::test_published_minimal_decision_pairs_through_actual_entrypoint[agent.py-reject-variant-No, I'd rather look elsewhere.-False]
+FAILED tests/test_multi_r6_remediation.py::test_published_minimal_decision_pairs_through_actual_entrypoint[agent.py-reject-variant-No, I'd rather look elsewhere.-True]
+FAILED tests/test_multi_r6_remediation.py::test_published_minimal_decision_pairs_through_actual_entrypoint[agent.py-reject-variant-Hmm, I'll give it a miss.-False]
+FAILED tests/test_multi_r6_remediation.py::test_published_minimal_decision_pairs_through_actual_entrypoint[agent.py-reject-variant-Hmm, I'll give it a miss.-True]
+FAILED tests/test_multi_r6_remediation.py::test_published_minimal_decision_pairs_through_actual_entrypoint[alternate.py-approve-variant-Okay, sounds like a good plan.-False]
+FAILED tests/test_multi_r6_remediation.py::test_published_minimal_decision_pairs_through_actual_entrypoint[alternate.py-approve-variant-Okay, sounds like a good plan.-True]
+FAILED tests/test_multi_r6_remediation.py::test_published_minimal_decision_pairs_through_actual_entrypoint[alternate.py-approve-variant-Yes, I'm okay with that.-False]
+FAILED tests/test_multi_r6_remediation.py::test_published_minimal_decision_pairs_through_actual_entrypoint[alternate.py-approve-variant-Yes, I'm okay with that.-True]
+FAILED tests/test_multi_r6_remediation.py::test_published_minimal_decision_pairs_through_actual_entrypoint[alternate.py-approve-variant-Yes, glad to proceed.-False]
+FAILED tests/test_multi_r6_remediation.py::test_published_minimal_decision_pairs_through_actual_entrypoint[alternate.py-approve-variant-Yes, glad to proceed.-True]
+FAILED tests/test_multi_r6_remediation.py::test_published_minimal_decision_pairs_through_actual_entrypoint[alternate.py-approve-variant-Yes, that'll do just fine.-False]
+FAILED tests/test_multi_r6_remediation.py::test_published_minimal_decision_pairs_through_actual_entrypoint[alternate.py-approve-variant-Yes, that'll do just fine.-True]
+FAILED tests/test_multi_r6_remediation.py::test_published_minimal_decision_pairs_through_actual_entrypoint[alternate.py-approve-variant-Sure, I'm happy with that one.-False]
+FAILED tests/test_multi_r6_remediation.py::test_published_minimal_decision_pairs_through_actual_entrypoint[alternate.py-approve-variant-Sure, I'm happy with that one.-True]
+FAILED tests/test_multi_r6_remediation.py::test_published_minimal_decision_pairs_through_actual_entrypoint[alternate.py-reject-variant-No, I'd rather look elsewhere.-False]
+FAILED tests/test_multi_r6_remediation.py::test_published_minimal_decision_pairs_through_actual_entrypoint[alternate.py-reject-variant-No, I'd rather look elsewhere.-True]
+FAILED tests/test_multi_r6_remediation.py::test_published_minimal_decision_pairs_through_actual_entrypoint[alternate.py-reject-variant-Hmm, I'll give it a miss.-False]
+FAILED tests/test_multi_r6_remediation.py::test_published_minimal_decision_pairs_through_actual_entrypoint[alternate.py-reject-variant-Hmm, I'll give it a miss.-True]
+FAILED tests/test_multi_r6_remediation.py::test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[agent.py-Yes, I'm okay with that.-yes-a-1-False]
+FAILED tests/test_multi_r6_remediation.py::test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[agent.py-Yes, I'm okay with that.-yes-a-1-True]
+FAILED tests/test_multi_r6_remediation.py::test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[agent.py-Yes, I'm okay with that.-yes-a-3-False]
+FAILED tests/test_multi_r6_remediation.py::test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[agent.py-Yes, I'm okay with that.-yes-a-3-True]
+FAILED tests/test_multi_r6_remediation.py::test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[agent.py-I am okay about that.-yes-a-1-False]
+FAILED tests/test_multi_r6_remediation.py::test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[agent.py-I am okay about that.-yes-a-1-True]
+FAILED tests/test_multi_r6_remediation.py::test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[agent.py-I am okay about that.-yes-a-3-False]
+FAILED tests/test_multi_r6_remediation.py::test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[agent.py-I am okay about that.-yes-a-3-True]
+FAILED tests/test_multi_r6_remediation.py::test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[agent.py-I am not okay with that.-no-b-3-False]
+FAILED tests/test_multi_r6_remediation.py::test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[agent.py-I am not okay with that.-no-b-3-True]
+FAILED tests/test_multi_r6_remediation.py::test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[alternate.py-Yes, I'm okay with that.-yes-a-1-False]
+FAILED tests/test_multi_r6_remediation.py::test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[alternate.py-Yes, I'm okay with that.-yes-a-1-True]
+FAILED tests/test_multi_r6_remediation.py::test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[alternate.py-Yes, I'm okay with that.-yes-a-3-False]
+FAILED tests/test_multi_r6_remediation.py::test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[alternate.py-Yes, I'm okay with that.-yes-a-3-True]
+FAILED tests/test_multi_r6_remediation.py::test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[alternate.py-I am okay about that.-yes-a-1-False]
+FAILED tests/test_multi_r6_remediation.py::test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[alternate.py-I am okay about that.-yes-a-1-True]
+FAILED tests/test_multi_r6_remediation.py::test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[alternate.py-I am okay about that.-yes-a-3-False]
+FAILED tests/test_multi_r6_remediation.py::test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[alternate.py-I am okay about that.-yes-a-3-True]
+FAILED tests/test_multi_r6_remediation.py::test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[alternate.py-I am not okay with that.-no-b-3-False]
+FAILED tests/test_multi_r6_remediation.py::test_existing_particle_as_personal_complement_keeps_polarity_and_unknowns[alternate.py-I am not okay with that.-no-b-3-True]
+84 failed, 1416 passed, 420 warnings in 29.00s

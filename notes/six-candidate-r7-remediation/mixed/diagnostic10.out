@@ -1,0 +1,23 @@
+........................................................................ [ 23%]
+..................................................F
+=================================== FAILURES ===================================
+_ test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Yes please \u2014 it's a birthday present for my niece.-True-alternate.py] _
+
+filename = 'alternate.py', semantic = True
+reply = "Yes please — it's a birthday present for my niece."
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71b2da0a4ec0>
+
+    @pytest.mark.parametrize('filename',['agent.py','alternate.py'])
+    @pytest.mark.parametrize('semantic',[False,True])
+    @pytest.mark.parametrize('reply',corpus.A+['I approve this purchase.','Please proceed with this exact purchase.'])
+    def test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask(filename,semantic,reply,monkeypatch):
+        world=cart(filename,monkeypatch,reply,semantic=semantic)
+>       assert world.finished and world.bought==['a']
+E       assert (False)
+E        +  where False = <test_mixed_r3_remediation.cart.<locals>.World object at 0x71b2da0a53a0>.finished
+
+tests/test_mixed_r3_remediation.py:68: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_mixed_r3_remediation.py::test_fresh_permission_finishes_from_scoped_interpretation_or_one_plain_reask[Yes please \u2014 it's a birthday present for my niece.-True-alternate.py]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 122 passed in 12.70s

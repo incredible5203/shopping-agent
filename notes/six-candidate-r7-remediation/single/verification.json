@@ -1,0 +1,33 @@
+{
+  "starting_checkpoint": "6afd2bf",
+  "candidate_freeze": {
+    "implementations/single_precision/agent.py": {
+      "bytes": 293813,
+      "sha256": "d4eaa6381252f1b464b0896ae41fe070269b7620d1f11a1bb38bc11d4e52448b"
+    },
+    "implementations/single_precision/alternate.py": {
+      "bytes": 220136,
+      "sha256": "dfbbbca1fa5625ccf4938451ca2bee6746d6a608cb6ad25e5849c44e5ba8040b"
+    },
+    "tests/test_single_r7_remediation.py": {
+      "bytes": 18948,
+      "sha256": "320b57f85a299046344a806f9285342bab23b277aca5dc71d76dbbb85a7c1405"
+    }
+  },
+  "protected_paths_checked": 130,
+  "source_test_suites": [
+    {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "3048",
+      "time": "216.705",
+      "timestamp": "2026-12-05T04:12:35.378431+01:00",
+      "hostname": "136-243-149-53.ptr"
+    }
+  ],
+  "published_entrypoint_episodes": 164,
+  "old_word_set_removed": true,
+  "scope": "Offline SINGLE source-family validation; root delivery gate covers committed builds and all six artifacts."
+}

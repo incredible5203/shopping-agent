@@ -22,7 +22,7 @@ from typing import Any
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = "single_precision"
-IMPLEMENTATION_ID = "single_precision.verification_fsm.v9"
+IMPLEMENTATION_ID = "single_precision.verification_fsm.v10"
 MISSING = object()
 
 
@@ -2112,14 +2112,19 @@ class VerificationFSM:
         unit = str(self.rules.get("money_unit", ""))
         if not unit:
             return []
-        inclusive = r"(?:less|lower|cheaper)\s+than\s+or\s+equal\s+to|at\s+or\s+(?:below|under)|at\s+most|(?:no|not)\s+(?:more|higher|greater)\s+than|(?:not|never)\s+exceeding|(?:does|do)\s+not\s+exceed|not\s+(?:above|over)|up\s+to(?:\s+and\s+including)?|(?:a\s+)?maximum(?:\s+of)?|within"
+        inclusive = r"(?:less|lower|cheaper)\s+than\s+or\s+equal\s+to|at\s+or\s+(?:below|under)|at\s+most|(?:no|not)\s+(?:more|higher|greater)\s+than|(?:not|never)\s+exceeding|(?:does|do)\s+not\s+exceed|not\s+(?:going\s+)?(?:above|over)|up\s+to(?:\s+and\s+including)?|(?:a\s+)?maximum(?:\s+of)?|(?:an?\s+)?upper\s+limit(?:\s+of)?|(?:a\s+)?ceiling(?:\s+of)?|within(?:\s+a)?"
         exclusive = r"not\s+at\s+least|(?:strictly\s+)?(?:less\s+than|lower\s+than|cheaper\s+than|under|below|beneath)"
         lead = inclusive+"|"+exclusive
-        pattern = r"(?<![\w.+-])(?:(?P<operator>"+lead+r")\s+)?(?P<amount>\d+(?:\.\d+)?)\s+"+"(?-i:"+re.escape(unit)+")"+r"(?!\w)(?:\s+(?P<trailing>or\s+(?:less|below|under)|max(?:imum)?))?"
+        pattern = r"(?<![\w.+-])(?:(?P<operator>"+lead+r")\s+)?(?P<amount>\d+(?:\.\d+)?)\s+"+"(?-i:"+re.escape(unit)+")"+r"(?!\w)(?:\s+(?P<trailing>or\s+(?:less|lower|cheaper|below|under)|at\s+most|max(?:imum)?|tops|inclusive|limit)(?!\w))?"
         bounds = []
         for match in re.finditer(pattern, text, re.I):
             operation = re.sub(r"\s+", " ", (match.group("operator") or "").casefold())
-            if not operation and not match.group("trailing"):
+            trailing = re.sub(r"\s+", " ", (match.group("trailing") or "").casefold())
+            if re.match(r"\s+(?:or\s+(?:more|higher|greater)|at\s+least|min(?:imum)?)(?!\w)", text[match.end():], re.I):
+                continue
+            if not operation and (not trailing or trailing == "inclusive"):
+                continue
+            if trailing == "inclusive" and re.fullmatch(exclusive, operation, re.I):
                 continue
             prefix = text[max(0, match.start()-48):match.start()]
             if re.search(r"\b(?:not|no|never|don't|do not)\s+(?:\w+\s+){0,3}$", prefix, re.I):
@@ -2134,6 +2139,8 @@ class VerificationFSM:
             return False
         proven = [span for _, _, span in self.money_operators(text)]
         for amount in re.finditer(r"(?<![\w.+-])\d+(?:\.\d+)?\s+"+"(?-i:"+re.escape(unit)+")"+r"(?!\w)", text, re.I):
+            if re.match(r"\s+(?:or\s+(?:more|higher|greater)|at\s+least|min(?:imum)?)(?!\w)", text[amount.end():], re.I):
+                return True
             if any(a <= amount.start() and b >= amount.end() for a,b in proven):
                 continue
             prefix = re.split(r"[;!?]|\.(?!\d)", text[:amount.start()])[-1]
@@ -2219,13 +2226,78 @@ class VerificationFSM:
         object_form = r"(?:it|this|that|(?:this|that) one|the (?:purchase|order))"
         direct = re.fullmatch(r"(?:buy|purchase|order)(?:\s+"+object_form+r")?|(?:place|get|do)\s+"+object_form, action)
         progress = re.fullmatch(r"proceed(?:\s+with\s+"+object_form+r")?|go\s+(?:(?:ahead|on)(?:\s+then)?(?:\s+(?:(?:with|for)\s+)?"+object_form+r"|\s+(?:buy|order|get|do)\s+"+object_form+r")?|for\s+"+object_form+r")", action)
-        return bool(direct or progress)
+        permission = re.fullmatch(r"you\s+(?:can|may)\s+(?:(?:buy|purchase|order)\s+"+object_form+r"|place\s+the\s+order)", action)
+        return bool(direct or progress or permission)
 
     def proposal_refusal(self, clause, question, reading):
         if "approval" not in question.get("propositions", []) or not any(isinstance(a, dict) and a.get("id") == question.get("id") and a.get("answer") is False for a in reading.get("answers", [])):
             return False
+        # A false decision is committed separately from any remaining duty.
+        # Its local refusal predicate owns no requested value or new object.
         deictic = r"(?:it|this|that|(?:this|that) one)"
-        return bool(re.fullmatch(r"(?:I(?:'d| would)\s+rather\s+(?:keep|continue)\s+(?:looking|searching)|I(?:'ll| will)\s+(?:skip|decline|reject|pass on)\s+"+deictic+r"|(?:leave|skip|decline|reject)\s+"+deictic+r"|(?:this|that)(?:'s| is)\s+not\s+what\s+I(?:'m| am)\s+after|I(?:'ll| will)\s+say\s+no\s+to\s+"+deictic+r")", clause, re.I))
+        core = re.sub(r"^(?:no(?: thanks)?|hmm)\b[ ,:]*", "", clause.replace("’", "'"), flags=re.I)
+        core = re.sub(r"\s*(?:,?\s*please)$", "", core, flags=re.I)
+        core = re.sub(r"^(?:I\s+think\s+)", "", core, flags=re.I)
+        frames = [r"I(?:'d| would)\s+rather\s+(?:keep|continue)\s+(?:looking|searching)",
+                  r"I(?:'ll| will)\s+(?:skip|decline|reject|pass on|leave)\s+"+deictic,
+                  r"(?:leave|skip|decline|reject)\s+"+deictic,
+                  r"(?:this|that)(?:'s| is)\s+not\s+what\s+I(?:'m| am)\s+after",
+                  r"I(?:'ll| will)\s+say\s+no\s+to\s+"+deictic,
+                  deictic+r"\s+(?:isn't|is not)\s+for\s+(?:me|us)",
+                  r"I(?:'ll| will)\s+pass", r"let's\s+not",
+                  r"I(?:'d| would)\s+rather\s+not\s+(?:buy|purchase|order)\s+"+deictic,
+                  r"not\s+(?:quite\s+)?what\s+(?:I(?:'m| am)|we(?:'re| are))\s+looking\s+for",
+                  r"so\s+no", r"not\s+for\s+(?:me|us)", r"not\s+"+deictic,
+                  r"I(?:'d| would)\s+prefer\s+not\s+to\s+(?:buy|order|purchase)\s+"+deictic,
+                  deictic+r"(?:'s| is)\s+a\s+no\s+from\s+(?:me|us)",
+                  deictic+r"(?:'s| is| looks| seems)\s+too\s+[a-z]+(?:\s+for\s+(?:me|us))?",
+                  deictic+r"(?:'s| is)\s+more\s+than\s+(?:I|we)\s+(?:wanted|want)\s+to\s+spend"]
+        return any(re.fullmatch(frame, core, re.I) for frame in frames)
+
+    def optional_preference_owner(self, body, question):
+        """Recognize a preference relation, not a closed set of reply words.
+
+        The quantified argument is the asked field or a generic alternative,
+        never a product value. Every suffix must belong to this same relation.
+        Independent objects, values, conditions and opaque tails stay residual.
+        """
+        if question.get("propositions") != ["observed_property"] or not question.get("field"):
+            return False
+        text = body.casefold().replace("’", "'")
+        text = re.sub(r"\b(?:i've|we've)\b", lambda m: "i have" if m[0] == "i've" else "we have", text)
+        text = re.sub(r"\bdoesn't\b", "does not", text)
+        field = re.escape(str(question["field"]).replace("_", " ").casefold())
+        scope = r"(?:there|(?:on|about|for|with)\s+(?:(?:the|my|our)\s+)?(?:"+field+r"|it|this|that))"
+        # These predicate operators express acceptance/relevance. Their
+        # modifiers and exact field argument remain open; a product adjective
+        # such as "waterproof" does not establish a preference relation.
+        acceptance = r"(?:fine|okay|acceptable|satisfactory)"
+        # Negation scopes preference/relevance, not the whole shopper message.
+        absent = r"(?:(?:i|we)\s+(?:have\s+(?:got\s+)?|got\s+))?no\s+(?:strong\s+)?(?:preference|feelings)(?:\s+(?:at\s+all|either\s+way|"+scope+r"))*"
+        irrelevant = r"(?:(?:(?:the|my|our)\s+)?(?:"+field+r"|it|this|that)\s+)?does\s+not\s+(?:(?:really|particularly|especially|greatly)\s+)?matter(?:\s+(?:much|at\s+all))?(?:\s+to\s+(?:me|us))?"
+        alternatives = r"(?:either(?:\s+(?:kind|type|one|"+field+r"))?|any\s+(?:kind|type|one|"+field+r"))"
+        interchangeable = alternatives+r"\s+(?:is|would\s+be)\s+"+acceptance+r"(?:\s+(?:with|to|for)\s+(?:me|us))?"
+        personal = r"(?:i'm|i\s+am|we're|we\s+are)\s+(?:happy|content|comfortable)\s+with\s+"+alternatives
+        outcome = alternatives+r"\s+(?:works?(?:\s+for\s+(?:me|us))?|(?:would\s+suit|suits?)\s+(?:me|us))"
+        sentiment = r"(?:i'm|i\s+am|we're|we\s+are)\s+(?:indifferent|neutral|easy)(?:\s+"+scope+r")?"
+        return any(re.fullmatch(frame, text, re.I) for frame in (absent, irrelevant, interchangeable, personal, outcome, sentiment))
+
+    def proposal_appraisal(self, clause):
+        """A subjective satisfaction predicate has the proposal as argument.
+
+        Lexical heads identify evaluation, not product properties. This is an
+        auxiliary local relation; other independently proved speech acts do
+        not need one of these words, and unknown predicates stay unresolved.
+        """
+        head = r"(?:perfect|fine|grand|great|good|lovely|excellent|ideal|suitable|acceptable)"
+        subject = r"(?:that|this|it)(?: one)?"
+        predicate = r"(?:(?:looks|sounds|seems|is|'s)\s+)?(?:(?:very|quite|really|entirely|fully|just)\s+)*"+head
+        relative = r"(?:\s+(?:for\s+what\s+(?:I|we)\s+need|(?:for|by|to)\s+(?:me|us)))?"
+        satisfaction = re.fullmatch(subject+r"(?:\s+|(?='s))"+predicate+relative, clause, re.I)
+        choice = re.fullmatch(subject+r"(?:\s+is|'s)\s+the\s+one(?:\s+(?:I|we)(?:'d| would)?\s+(?:want|need|pick|choose|select)(?:\s+too)?)?", clause, re.I)
+        outcome = re.fullmatch(subject+r"\s+works(?:\s+(?:well|fine|perfectly|wonderfully))?(?:\s+for\s+(?:me|us))?", clause, re.I)
+        gift_context = re.fullmatch(subject+r"(?:\s+is|'s)\s+a\s+(?:birthday\s+)?(?:present|gift)\s+for\s+(?:my|our)\s+[a-z]+", clause, re.I)
+        return bool(satisfaction or choice or outcome or gift_context)
 
     def scoped_reply_handoff(self, body, question, reading, source, offset):
         """Consume a model's *local role*, not its whole-message completeness.
@@ -2254,7 +2326,7 @@ class VerificationFSM:
                 committed = {c.get("target") for c in reading.get("_committed_changes", []) if isinstance(c, dict)}
                 if owner.get("target") and (owner.get("role") == "response" or owner["target"] not in committed):
                     return False
-            if row.get("kind") == "answer" and row.get("targets") and row["targets"] != [qid]:
+            if row.get("kind") in {"answer", "no_preference"} and row.get("targets") and row["targets"] != [qid]:
                 return False
             # Optional richer same-call semantics make residual/unknown explicit.
             # They strengthen binding; they do not prove their own truth.
@@ -2295,13 +2367,19 @@ class VerificationFSM:
                 return None
             if any(r.get("speech") and (r["speech"].get("role") != "indifference" or r["speech"].get("referent") != "asked_field" or r["speech"].get("value") is not None) for r in rows):
                 return False
-            # A personal state ABOUT the asked field is a role relation, not
-            # an adjective allowlist. It owns no requested value/object.
-            state = re.fullmatch(r"(?:i'm|i am|we're|we are) not [a-z]+(?: (?:about|on|with) (?:it|this|that))?", words)
+            if self.optional_preference_owner(body, question) and not self.material_clause(body):
+                return True
+            # A negated indifference predicate owns only the asked field.
+            # A factual personal state is not indifference just from NOT.
+            state = re.fullmatch(r"(?:i'm|i am|we're|we are) not (?:picky|fussy|particular|choosy|bothered|fastidious)(?: (?:about|on|with) (?:it|this|that))?", words)
             if state and not self.material_clause(body) and not re.search(r"\b(?:conditional|conditionally|unless|only|need|want|unhappy|displeased|dissatisfied)\b", words):
                 return True
         if "approval" not in question.get("propositions", []) or not votes:
             return None
+        # A local evaluation of the proposal is separate from the actual
+        # affirmative permission. A product property cannot use this owner.
+        if votes[0]["answer"] is True and rows and all(r.get("kind") in {"answer", "neutral"} for r in rows) and self.proposal_appraisal(body):
+            return True
         answer_rows = [r for r in rows if r.get("kind") == "answer" and (r.get("targets") == [qid] or isinstance(r.get("owner"), dict) and r["owner"].get("role") == "response")]
         if not answer_rows:
             return None
@@ -2319,12 +2397,14 @@ class VerificationFSM:
         # Clause roles have a positive grammatical object: the speaker's
         # stance, the proposal's deictic object, or an action of the supplied
         # purchase proposal. No new lexical noun object is consumed.
-        state = re.fullmatch(r"(?:i'm|i am|we're|we are) [a-z]+(?: (?:with|about) (?:it|this|that))?", words)
-        personal = re.fullmatch(r"(?:i'll|i will|we'll|we will|i|we) [a-z]+ (?:it|this|that|this one|that one)", words)
-        addressed = re.fullmatch(r"[a-z]+(?: [a-z]+)? (?:to|with|for|by) (?:me|us)|[a-z]+ (?:me|us) (?:in|on)", words)
-        hortative = re.fullmatch(r"let's [a-z]+ (?:with|for) (?:it|this|that)", words)
+        state = re.fullmatch(r"(?:i'm|i am|we're|we are) (?:sold|convinced|delighted|pleased|satisfied|happy|ready|content|comfortable|fine|good)(?: (?:with|about) (?:it|this|that))?", words)
+        personal = re.fullmatch(r"(?:i'll|i will|we'll|we will|i|we) (?:select|choose|pick|take|accept|approve|buy|order|purchase) (?:it|this|that|this one|that one)", words)
+        addressed = re.fullmatch(r"(?:(?:feels|sounds|looks) )?(?:fine|good|great|excellent|acceptable|suitable|perfect|okay|lovely) (?:to|with|for|by) (?:me|us)|works for (?:me|us)|count (?:me|us) in", words)
+        hortative = re.fullmatch(r"let's (?:proceed|go) (?:with|for) (?:it|this|that)", words)
         action_particle = re.fullmatch(r"(?:buy|purchase|order) away", words)
-        if (state or personal or addressed or hortative or action_particle) and not self.material_clause(body):
+        # Permission/stance arguments refer only to this proposed purchase.
+        addressed_permission = re.fullmatch(r"i(?:'d| would) be (?:happy|content|comfortable|willing|ready) for you to (?:buy|purchase|order) (?:it|this|that)", words)
+        if (state or personal or addressed or hortative or action_particle or addressed_permission) and not self.material_clause(body):
             return True
         # A discourse atom is scoped only beside another actual proposal act;
         # an isolated unknown adjective/noun cannot become approval this way.
@@ -2405,8 +2485,14 @@ class VerificationFSM:
         # A personal subject alone proves nothing. These grammatical speech
         # acts describe assent/evaluation or prior context, rather than a new
         # requested object. An unknown present predicate retains its clause.
-        evaluation = re.match(r"(?:I|we)\s+(?:[a-z]+ly\s+)*(?:approve|agree|accept|trust|appreciate)\b|(?:it|that|this)(?:'s| is| one(?:'s| is))?\s+(?:works|looks|sounds|seems|a|an|the|fine|perfect|great|good|too|more|less)\b|(?:thanks|thank you)\b|(?:I|we|my|our)\b.*\b(?:was|were|had|kept|used|been|broke)\b|(?:because|since)\s+(?:I|we|my|our|it|they)\b", body, re.I)
-        deictic_desire = re.fullmatch(r"(?:I|we)\s+(?:[a-z'-]+\s+){0,4}?(?:need|want)\s+(?:it|that|this|them|one)(?:\s+(?:please|now))?", body, re.I)
+        prior_context = re.fullmatch(r"(?:I|we)\s+(?:was|were|had|kept|used|been|broke)\b.*|(?:my|our)\s+(?:old|previous|former|last)\s+[a-z]+(?:\s+[a-z]+)?\s+(?:was|were|had|kept|used|been|broke)\b.*", body, re.I)
+        stance = re.fullmatch(r"(?:I|we)\s+(?:(?:fully|entirely|really|certainly|absolutely)\s+)*(?:(?:approve|agree|accept)(?:\s+(?:with\s+)?(?:it|this|that))?|(?:trust|appreciate)\s+(?:it|this|that|your\s+(?:pick|choice|selection))|appreciate\s+the\s+(?:note|help|explanation|suggestion))", body, re.I)
+        # A committed field value may have a personal possession/use reason.
+        # Its factual predicate cannot consume a new requested product action.
+        reason = bool(reading.get("_committed_changes")) and re.fullmatch(r"(?:because|since)\s+(?:I|we)\s+(?:have|had|use|used|own|owned)\s+(?:(?:a\s+lot\s+of|many|several|some|the|our|my)\s+)?[a-z]+(?:\s+[a-z]+)?", body, re.I)
+        past_search = re.fullmatch(r"(?:I|we)(?:'ve| have)\s+been\s+(?:looking|searching|waiting)\s+for\s+(?:it|this|that|them|one\s+of\s+(?:these|those))(?:\s+for\s+(?:ages|a\s+while|some\s+time))?", body, re.I)
+        evaluation = self.proposal_appraisal(body) or prior_context or stance or reason or past_search
+        deictic_desire = re.fullmatch(r"(?:I|we)\s+(?:(?:do|just|really|urgently)\s+)?(?:need|want)\s+(?:it|that|this|them|one)(?:\s+(?:please|now))?", body, re.I)
         if (evaluation or deictic_desire) and (answers or reading.get("no_preference") is True or reading.get("changes")):
             return True
         if self.atomic_source_verdict(body, question) is not None:
@@ -2415,13 +2501,8 @@ class VerificationFSM:
             if isinstance(change, dict) and isinstance(change.get("value"), str) and question.get("field") == change.get("field"):
                 if re.match(re.escape(change["value"])+r"(?:\s*,)?\s+(?:because|since)\b", body, re.I):
                     return True
-        if reading.get("no_preference") is True and question.get("field"):
-            words = re.findall(r"[a-z]+", re.sub(r"\bdoesn't\b", "does not", re.sub(r"\bI'm\b", "I am", body, flags=re.I), flags=re.I).casefold())
-            grammar = {"i","we","have","am","is","are","it","that","this","does","do","not","no","any","either","one","ones","type","kind","works","fine","okay","acceptable","strong","preference","feelings","matter","indifferent","neutral","easy","on","for","about","to","me","us","our","the","of","those","these","way"}
-            grammar.update(re.findall(r"[a-z]+", str(question["field"]).casefold()))
-            indifference = bool(set(words) & {"preference","feelings","matter","indifferent","neutral","easy"}) or "any" in words and bool(set(words) & {"works","fine","okay","acceptable"})
-            if indifference and set(words) <= grammar:
-                return True
+        if reading.get("no_preference") is True and self.optional_preference_owner(body, question):
+            return True
         if not answers:
             return False
         if re.fullmatch(r"(?:not|no)\s+(?:(?:a|any)\s+)?(?:problem|issue|objection|concern)", body, re.I):

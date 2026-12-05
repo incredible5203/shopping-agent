@@ -1,0 +1,1021 @@
+{
+  "bought": [],
+  "calls": [
+    {
+      "name": "FindItems",
+      "args": {
+        "query": ""
+      }
+    },
+    {
+      "name": "ReadItem",
+      "args": {
+        "id": "a"
+      }
+    },
+    {
+      "name": "ReadItem",
+      "args": {
+        "id": "b"
+      }
+    },
+    {
+      "name": "AddToCart",
+      "args": {
+        "id": "a",
+        "quantity": 1
+      }
+    },
+    {
+      "name": "ReadCart",
+      "args": {}
+    },
+    {
+      "name": "AskShopper",
+      "args": {
+        "message": "May I buy 1 Red item a (a) for 30 credits?"
+      }
+    },
+    {
+      "name": "AskShopper",
+      "args": {
+        "message": "May I buy 1 Red item a (a) for 30 credits?"
+      }
+    },
+    {
+      "name": "ReadItem",
+      "args": {
+        "id": "a"
+      }
+    }
+  ],
+  "trace": [
+    {
+      "name": "permission_outline",
+      "args": [
+        "6",
+        "Yes, 30 credits is fine."
+      ],
+      "result": true,
+      "budget_bounds": {},
+      "cost": "CostEvidence(lines=(CartLine(identifier='a', sku='', quantity=1, item='1'),), candidate_revisions=((('a', ''), 1),), requirement_revision=1, unit='credits', mandatory_charges=(Measure(amount=Decimal('0'), unit='credits'),), final_total=Measure(amount=Decimal('30'), unit='credits'), has_final_total=True, complete=True, source_id='5')"
+    },
+    {
+      "name": "permission_source_ownership",
+      "args": [
+        "6",
+        "Yes, 30 credits is fine.",
+        true
+      ],
+      "result": [
+        {
+          "span": [
+            0,
+            3
+          ],
+          "relation": "act"
+        },
+        {
+          "span": [
+            4,
+            23
+          ],
+          "relation": "payable"
+        }
+      ],
+      "budget_bounds": {},
+      "cost": "CostEvidence(lines=(CartLine(identifier='a', sku='', quantity=1, item='1'),), candidate_revisions=((('a', ''), 1),), requirement_revision=1, unit='credits', mandatory_charges=(Measure(amount=Decimal('0'), unit='credits'),), final_total=Measure(amount=Decimal('30'), unit='credits'), has_final_total=True, complete=True, source_id='5')"
+    },
+    {
+      "name": "scoped_model_reply",
+      "args": [
+        "6",
+        {
+          "source_id": "6",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                24
+              ],
+              "quote": "Yes, 30 credits is fine.",
+              "kind": "accept"
+            }
+          ]
+        },
+        "Yes, 30 credits is fine.",
+        true
+      ],
+      "result": {
+        "vote": true,
+        "ownership": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "role": "accept",
+            "meaning": "act",
+            "vote": true
+          },
+          {
+            "span": [
+              4,
+              23
+            ],
+            "role": "accept",
+            "meaning": "payable",
+            "vote": true
+          }
+        ]
+      },
+      "budget_bounds": {},
+      "cost": "CostEvidence(lines=(CartLine(identifier='a', sku='', quantity=1, item='1'),), candidate_revisions=((('a', ''), 1),), requirement_revision=1, unit='credits', mandatory_charges=(Measure(amount=Decimal('0'), unit='credits'),), final_total=Measure(amount=Decimal('30'), unit='credits'), has_final_total=True, complete=True, source_id='5')"
+    },
+    {
+      "name": "permission_outline",
+      "args": [
+        "6",
+        "Yes, 30 credits is fine."
+      ],
+      "result": null,
+      "budget_bounds": {},
+      "cost": "CostEvidence(lines=(CartLine(identifier='a', sku='', quantity=1, item='1'),), candidate_revisions=((('a', ''), 1),), requirement_revision=1, unit='credits', mandatory_charges=(Measure(amount=Decimal('0'), unit='credits'),), final_total=Measure(amount=Decimal('30'), unit='credits'), has_final_total=True, complete=True, source_id='5')"
+    },
+    {
+      "name": "permission_source_ownership",
+      "args": [
+        "6",
+        "Yes, 30 credits is fine.",
+        true
+      ],
+      "result": null,
+      "budget_bounds": {},
+      "cost": "CostEvidence(lines=(CartLine(identifier='a', sku='', quantity=1, item='1'),), candidate_revisions=((('a', ''), 1),), requirement_revision=1, unit='credits', mandatory_charges=(Measure(amount=Decimal('0'), unit='credits'),), final_total=Measure(amount=Decimal('30'), unit='credits'), has_final_total=True, complete=True, source_id='5')"
+    },
+    {
+      "name": "permission_outline",
+      "args": [
+        "6",
+        "Yes, 30 credits is fine."
+      ],
+      "result": null,
+      "budget_bounds": {},
+      "cost": "CostEvidence(lines=(CartLine(identifier='a', sku='', quantity=1, item='1'),), candidate_revisions=((('a', ''), 1),), requirement_revision=1, unit='credits', mandatory_charges=(Measure(amount=Decimal('0'), unit='credits'),), final_total=Measure(amount=Decimal('30'), unit='credits'), has_final_total=True, complete=True, source_id='5')"
+    },
+    {
+      "name": "scoped_model_reply",
+      "args": [
+        "6",
+        {
+          "source_id": "6",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                24
+              ],
+              "quote": "Yes, 30 credits is fine.",
+              "kind": "accept"
+            }
+          ]
+        },
+        "Yes, 30 credits is fine.",
+        true
+      ],
+      "result": null,
+      "budget_bounds": {},
+      "cost": "CostEvidence(lines=(CartLine(identifier='a', sku='', quantity=1, item='1'),), candidate_revisions=((('a', ''), 1),), requirement_revision=1, unit='credits', mandatory_charges=(Measure(amount=Decimal('0'), unit='credits'),), final_total=Measure(amount=Decimal('30'), unit='credits'), has_final_total=True, complete=True, source_id='5')"
+    },
+    {
+      "name": "permission_source_ownership",
+      "args": [
+        "7",
+        "Yes.",
+        true
+      ],
+      "result": [
+        {
+          "span": [
+            0,
+            3
+          ],
+          "relation": "act"
+        }
+      ],
+      "budget_bounds": {},
+      "cost": "CostEvidence(lines=(CartLine(identifier='a', sku='', quantity=1, item='1'),), candidate_revisions=((('a', ''), 1),), requirement_revision=1, unit='credits', mandatory_charges=(Measure(amount=Decimal('0'), unit='credits'),), final_total=Measure(amount=Decimal('30'), unit='credits'), has_final_total=True, complete=True, source_id='5')"
+    },
+    {
+      "name": "scoped_model_reply",
+      "args": [
+        "7",
+        {
+          "source_id": "7",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                4
+              ],
+              "quote": "Yes.",
+              "kind": "accept"
+            }
+          ]
+        },
+        "Yes.",
+        true
+      ],
+      "result": {
+        "vote": true,
+        "ownership": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "role": "accept",
+            "meaning": "act",
+            "vote": true
+          }
+        ]
+      },
+      "budget_bounds": {},
+      "cost": "CostEvidence(lines=(CartLine(identifier='a', sku='', quantity=1, item='1'),), candidate_revisions=((('a', ''), 1),), requirement_revision=1, unit='credits', mandatory_charges=(Measure(amount=Decimal('0'), unit='credits'),), final_total=Measure(amount=Decimal('30'), unit='credits'), has_final_total=True, complete=True, source_id='5')"
+    },
+    {
+      "name": "permission_outline",
+      "args": [
+        "6",
+        "Yes, 30 credits is fine."
+      ],
+      "result": null,
+      "budget_bounds": {},
+      "cost": "CostEvidence(lines=(CartLine(identifier='a', sku='', quantity=1, item='1'),), candidate_revisions=((('a', ''), 1),), requirement_revision=1, unit='credits', mandatory_charges=(Measure(amount=Decimal('0'), unit='credits'),), final_total=Measure(amount=Decimal('30'), unit='credits'), has_final_total=True, complete=True, source_id='5')"
+    },
+    {
+      "name": "permission_source_ownership",
+      "args": [
+        "6",
+        "Yes, 30 credits is fine.",
+        true
+      ],
+      "result": null,
+      "budget_bounds": {},
+      "cost": "CostEvidence(lines=(CartLine(identifier='a', sku='', quantity=1, item='1'),), candidate_revisions=((('a', ''), 1),), requirement_revision=1, unit='credits', mandatory_charges=(Measure(amount=Decimal('0'), unit='credits'),), final_total=Measure(amount=Decimal('30'), unit='credits'), has_final_total=True, complete=True, source_id='5')"
+    },
+    {
+      "name": "permission_outline",
+      "args": [
+        "6",
+        "Yes, 30 credits is fine."
+      ],
+      "result": null,
+      "budget_bounds": {},
+      "cost": "CostEvidence(lines=(CartLine(identifier='a', sku='', quantity=1, item='1'),), candidate_revisions=((('a', ''), 1),), requirement_revision=1, unit='credits', mandatory_charges=(Measure(amount=Decimal('0'), unit='credits'),), final_total=Measure(amount=Decimal('30'), unit='credits'), has_final_total=True, complete=True, source_id='5')"
+    },
+    {
+      "name": "scoped_model_reply",
+      "args": [
+        "6",
+        {
+          "source_id": "6",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                24
+              ],
+              "quote": "Yes, 30 credits is fine.",
+              "kind": "accept"
+            }
+          ]
+        },
+        "Yes, 30 credits is fine.",
+        true
+      ],
+      "result": null,
+      "budget_bounds": {},
+      "cost": "CostEvidence(lines=(CartLine(identifier='a', sku='', quantity=1, item='1'),), candidate_revisions=((('a', ''), 1),), requirement_revision=1, unit='credits', mandatory_charges=(Measure(amount=Decimal('0'), unit='credits'),), final_total=Measure(amount=Decimal('30'), unit='credits'), has_final_total=True, complete=True, source_id='5')"
+    },
+    {
+      "name": "permission_source_ownership",
+      "args": [
+        "7",
+        "Yes.",
+        true
+      ],
+      "result": [
+        {
+          "span": [
+            0,
+            3
+          ],
+          "relation": "act"
+        }
+      ],
+      "budget_bounds": {},
+      "cost": "CostEvidence(lines=(CartLine(identifier='a', sku='', quantity=1, item='1'),), candidate_revisions=((('a', ''), 1),), requirement_revision=1, unit='credits', mandatory_charges=(Measure(amount=Decimal('0'), unit='credits'),), final_total=Measure(amount=Decimal('30'), unit='credits'), has_final_total=True, complete=True, source_id='5')"
+    },
+    {
+      "name": "scoped_model_reply",
+      "args": [
+        "7",
+        {
+          "source_id": "7",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                4
+              ],
+              "quote": "Yes.",
+              "kind": "accept"
+            }
+          ]
+        },
+        "Yes.",
+        true
+      ],
+      "result": {
+        "vote": true,
+        "ownership": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "role": "accept",
+            "meaning": "act",
+            "vote": true
+          }
+        ]
+      },
+      "budget_bounds": {},
+      "cost": "CostEvidence(lines=(CartLine(identifier='a', sku='', quantity=1, item='1'),), candidate_revisions=((('a', ''), 1),), requirement_revision=1, unit='credits', mandatory_charges=(Measure(amount=Decimal('0'), unit='credits'),), final_total=Measure(amount=Decimal('30'), unit='credits'), has_final_total=True, complete=True, source_id='5')"
+    },
+    {
+      "name": "permission_outline",
+      "args": [
+        "6",
+        "Yes, 30 credits is fine."
+      ],
+      "result": null,
+      "budget_bounds": {},
+      "cost": "CostEvidence(lines=(CartLine(identifier='a', sku='', quantity=1, item='1'),), candidate_revisions=((('a', ''), 1),), requirement_revision=1, unit='credits', mandatory_charges=(Measure(amount=Decimal('0'), unit='credits'),), final_total=Measure(amount=Decimal('30'), unit='credits'), has_final_total=True, complete=True, source_id='5')"
+    },
+    {
+      "name": "permission_source_ownership",
+      "args": [
+        "6",
+        "Yes, 30 credits is fine.",
+        true
+      ],
+      "result": null,
+      "budget_bounds": {},
+      "cost": "CostEvidence(lines=(CartLine(identifier='a', sku='', quantity=1, item='1'),), candidate_revisions=((('a', ''), 1),), requirement_revision=1, unit='credits', mandatory_charges=(Measure(amount=Decimal('0'), unit='credits'),), final_total=Measure(amount=Decimal('30'), unit='credits'), has_final_total=True, complete=True, source_id='5')"
+    },
+    {
+      "name": "permission_outline",
+      "args": [
+        "6",
+        "Yes, 30 credits is fine."
+      ],
+      "result": null,
+      "budget_bounds": {},
+      "cost": "CostEvidence(lines=(CartLine(identifier='a', sku='', quantity=1, item='1'),), candidate_revisions=((('a', ''), 1),), requirement_revision=1, unit='credits', mandatory_charges=(Measure(amount=Decimal('0'), unit='credits'),), final_total=Measure(amount=Decimal('30'), unit='credits'), has_final_total=True, complete=True, source_id='5')"
+    },
+    {
+      "name": "scoped_model_reply",
+      "args": [
+        "6",
+        {
+          "source_id": "6",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                24
+              ],
+              "quote": "Yes, 30 credits is fine.",
+              "kind": "accept"
+            }
+          ]
+        },
+        "Yes, 30 credits is fine.",
+        true
+      ],
+      "result": null,
+      "budget_bounds": {},
+      "cost": "CostEvidence(lines=(CartLine(identifier='a', sku='', quantity=1, item='1'),), candidate_revisions=((('a', ''), 1),), requirement_revision=1, unit='credits', mandatory_charges=(Measure(amount=Decimal('0'), unit='credits'),), final_total=Measure(amount=Decimal('30'), unit='credits'), has_final_total=True, complete=True, source_id='5')"
+    },
+    {
+      "name": "permission_source_ownership",
+      "args": [
+        "7",
+        "Yes.",
+        true
+      ],
+      "result": [
+        {
+          "span": [
+            0,
+            3
+          ],
+          "relation": "act"
+        }
+      ],
+      "budget_bounds": {},
+      "cost": "CostEvidence(lines=(CartLine(identifier='a', sku='', quantity=1, item='1'),), candidate_revisions=((('a', ''), 1),), requirement_revision=1, unit='credits', mandatory_charges=(Measure(amount=Decimal('0'), unit='credits'),), final_total=Measure(amount=Decimal('30'), unit='credits'), has_final_total=True, complete=True, source_id='5')"
+    },
+    {
+      "name": "scoped_model_reply",
+      "args": [
+        "7",
+        {
+          "source_id": "7",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                4
+              ],
+              "quote": "Yes.",
+              "kind": "accept"
+            }
+          ]
+        },
+        "Yes.",
+        true
+      ],
+      "result": {
+        "vote": true,
+        "ownership": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "role": "accept",
+            "meaning": "act",
+            "vote": true
+          }
+        ]
+      },
+      "budget_bounds": {},
+      "cost": "CostEvidence(lines=(CartLine(identifier='a', sku='', quantity=1, item='1'),), candidate_revisions=((('a', ''), 1),), requirement_revision=1, unit='credits', mandatory_charges=(Measure(amount=Decimal('0'), unit='credits'),), final_total=Measure(amount=Decimal('30'), unit='credits'), has_final_total=True, complete=True, source_id='5')"
+    },
+    {
+      "name": "permission_outline",
+      "args": [
+        "6",
+        "Yes, 30 credits is fine."
+      ],
+      "result": null,
+      "budget_bounds": {},
+      "cost": "CostEvidence(lines=(CartLine(identifier='a', sku='', quantity=1, item='1'),), candidate_revisions=((('a', ''), 1),), requirement_revision=1, unit='credits', mandatory_charges=(Measure(amount=Decimal('0'), unit='credits'),), final_total=Measure(amount=Decimal('30'), unit='credits'), has_final_total=True, complete=True, source_id='5')"
+    },
+    {
+      "name": "permission_source_ownership",
+      "args": [
+        "6",
+        "Yes, 30 credits is fine.",
+        true
+      ],
+      "result": null,
+      "budget_bounds": {},
+      "cost": "CostEvidence(lines=(CartLine(identifier='a', sku='', quantity=1, item='1'),), candidate_revisions=((('a', ''), 1),), requirement_revision=1, unit='credits', mandatory_charges=(Measure(amount=Decimal('0'), unit='credits'),), final_total=Measure(amount=Decimal('30'), unit='credits'), has_final_total=True, complete=True, source_id='5')"
+    },
+    {
+      "name": "permission_outline",
+      "args": [
+        "6",
+        "Yes, 30 credits is fine."
+      ],
+      "result": null,
+      "budget_bounds": {},
+      "cost": "CostEvidence(lines=(CartLine(identifier='a', sku='', quantity=1, item='1'),), candidate_revisions=((('a', ''), 1),), requirement_revision=1, unit='credits', mandatory_charges=(Measure(amount=Decimal('0'), unit='credits'),), final_total=Measure(amount=Decimal('30'), unit='credits'), has_final_total=True, complete=True, source_id='5')"
+    },
+    {
+      "name": "scoped_model_reply",
+      "args": [
+        "6",
+        {
+          "source_id": "6",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                24
+              ],
+              "quote": "Yes, 30 credits is fine.",
+              "kind": "accept"
+            }
+          ]
+        },
+        "Yes, 30 credits is fine.",
+        true
+      ],
+      "result": null,
+      "budget_bounds": {},
+      "cost": "CostEvidence(lines=(CartLine(identifier='a', sku='', quantity=1, item='1'),), candidate_revisions=((('a', ''), 1),), requirement_revision=1, unit='credits', mandatory_charges=(Measure(amount=Decimal('0'), unit='credits'),), final_total=Measure(amount=Decimal('30'), unit='credits'), has_final_total=True, complete=True, source_id='5')"
+    },
+    {
+      "name": "permission_source_ownership",
+      "args": [
+        "7",
+        "Yes.",
+        true
+      ],
+      "result": [
+        {
+          "span": [
+            0,
+            3
+          ],
+          "relation": "act"
+        }
+      ],
+      "budget_bounds": {},
+      "cost": "CostEvidence(lines=(CartLine(identifier='a', sku='', quantity=1, item='1'),), candidate_revisions=((('a', ''), 1),), requirement_revision=1, unit='credits', mandatory_charges=(Measure(amount=Decimal('0'), unit='credits'),), final_total=Measure(amount=Decimal('30'), unit='credits'), has_final_total=True, complete=True, source_id='5')"
+    },
+    {
+      "name": "scoped_model_reply",
+      "args": [
+        "7",
+        {
+          "source_id": "7",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                4
+              ],
+              "quote": "Yes.",
+              "kind": "accept"
+            }
+          ]
+        },
+        "Yes.",
+        true
+      ],
+      "result": {
+        "vote": true,
+        "ownership": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "role": "accept",
+            "meaning": "act",
+            "vote": true
+          }
+        ]
+      },
+      "budget_bounds": {},
+      "cost": "CostEvidence(lines=(CartLine(identifier='a', sku='', quantity=1, item='1'),), candidate_revisions=((('a', ''), 1),), requirement_revision=1, unit='credits', mandatory_charges=(Measure(amount=Decimal('0'), unit='credits'),), final_total=Measure(amount=Decimal('30'), unit='credits'), has_final_total=True, complete=True, source_id='5')"
+    },
+    {
+      "name": "permission_outline",
+      "args": [
+        "6",
+        "Yes, 30 credits is fine."
+      ],
+      "result": null,
+      "budget_bounds": {},
+      "cost": "CostEvidence(lines=(CartLine(identifier='a', sku='', quantity=1, item='1'),), candidate_revisions=((('a', ''), 1),), requirement_revision=1, unit='credits', mandatory_charges=(Measure(amount=Decimal('0'), unit='credits'),), final_total=Measure(amount=Decimal('30'), unit='credits'), has_final_total=True, complete=True, source_id='5')"
+    },
+    {
+      "name": "permission_source_ownership",
+      "args": [
+        "6",
+        "Yes, 30 credits is fine.",
+        true
+      ],
+      "result": null,
+      "budget_bounds": {},
+      "cost": "CostEvidence(lines=(CartLine(identifier='a', sku='', quantity=1, item='1'),), candidate_revisions=((('a', ''), 1),), requirement_revision=1, unit='credits', mandatory_charges=(Measure(amount=Decimal('0'), unit='credits'),), final_total=Measure(amount=Decimal('30'), unit='credits'), has_final_total=True, complete=True, source_id='5')"
+    },
+    {
+      "name": "permission_outline",
+      "args": [
+        "6",
+        "Yes, 30 credits is fine."
+      ],
+      "result": null,
+      "budget_bounds": {},
+      "cost": "CostEvidence(lines=(CartLine(identifier='a', sku='', quantity=1, item='1'),), candidate_revisions=((('a', ''), 1),), requirement_revision=1, unit='credits', mandatory_charges=(Measure(amount=Decimal('0'), unit='credits'),), final_total=Measure(amount=Decimal('30'), unit='credits'), has_final_total=True, complete=True, source_id='5')"
+    },
+    {
+      "name": "scoped_model_reply",
+      "args": [
+        "6",
+        {
+          "source_id": "6",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                24
+              ],
+              "quote": "Yes, 30 credits is fine.",
+              "kind": "accept"
+            }
+          ]
+        },
+        "Yes, 30 credits is fine.",
+        true
+      ],
+      "result": null,
+      "budget_bounds": {},
+      "cost": "CostEvidence(lines=(CartLine(identifier='a', sku='', quantity=1, item='1'),), candidate_revisions=((('a', ''), 1),), requirement_revision=1, unit='credits', mandatory_charges=(Measure(amount=Decimal('0'), unit='credits'),), final_total=Measure(amount=Decimal('30'), unit='credits'), has_final_total=True, complete=True, source_id='5')"
+    },
+    {
+      "name": "permission_source_ownership",
+      "args": [
+        "7",
+        "Yes.",
+        true
+      ],
+      "result": [
+        {
+          "span": [
+            0,
+            3
+          ],
+          "relation": "act"
+        }
+      ],
+      "budget_bounds": {},
+      "cost": "CostEvidence(lines=(CartLine(identifier='a', sku='', quantity=1, item='1'),), candidate_revisions=((('a', ''), 1),), requirement_revision=1, unit='credits', mandatory_charges=(Measure(amount=Decimal('0'), unit='credits'),), final_total=Measure(amount=Decimal('30'), unit='credits'), has_final_total=True, complete=True, source_id='5')"
+    },
+    {
+      "name": "scoped_model_reply",
+      "args": [
+        "7",
+        {
+          "source_id": "7",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                4
+              ],
+              "quote": "Yes.",
+              "kind": "accept"
+            }
+          ]
+        },
+        "Yes.",
+        true
+      ],
+      "result": {
+        "vote": true,
+        "ownership": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "role": "accept",
+            "meaning": "act",
+            "vote": true
+          }
+        ]
+      },
+      "budget_bounds": {},
+      "cost": "CostEvidence(lines=(CartLine(identifier='a', sku='', quantity=1, item='1'),), candidate_revisions=((('a', ''), 1),), requirement_revision=1, unit='credits', mandatory_charges=(Measure(amount=Decimal('0'), unit='credits'),), final_total=Measure(amount=Decimal('30'), unit='credits'), has_final_total=True, complete=True, source_id='5')"
+    }
+  ]
+}

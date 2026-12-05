@@ -1,0 +1,32 @@
+........F
+=================================== FAILURES ===================================
+_ test_new_corpus_approval_is_direct_with_one_message[primary-Yes please, that's the one I'd pick too.-clauses4-omitted] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7abc3c3a5790>
+metadata = 'omitted', text = "Yes please, that's the one I'd pick too."
+clauses = [('Yes please', 'answer'), ("that's the one I'd pick too", 'neutral')]
+
+    @pytest.mark.parametrize('metadata', ['omitted', 'scoped'])
+    @pytest.mark.parametrize('text,clauses', CORPUS['APPROVE'])
+    def test_new_corpus_approval_is_direct_with_one_message(candidate, monkeypatch, metadata, text, clauses):
+        world = World(approval=True)
+        world.shopper = lambda message: text
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    scoped = [{'quote': q, 'kind': kind, 'targets': [context['question']['id']] if kind == 'answer' else [],
+                               'owner': {'question_id': context['question']['id'], 'role': 'response' if kind == 'answer' else 'explanation'}} for q, kind in clauses]
+                    value = interpreted(context, clauses=scoped if metadata == 'scoped' else [])
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=1), Proxy)
+>       assert chosen(world)['id'] == 'a'
+               ^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_single_r5_remediation.py:37: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_single_r5_remediation.py::test_new_corpus_approval_is_direct_with_one_message[primary-Yes please, that's the one I'd pick too.-clauses4-omitted]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 8 passed in 0.97s

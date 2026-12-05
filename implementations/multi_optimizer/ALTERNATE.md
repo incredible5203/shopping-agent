@@ -172,3 +172,13 @@ full-frontier delivery, ambiguous effect/authority, missing removal/quote
 capabilities or insufficient steps/messages can prevent a safe finish. Optional
 questions are not a proof of undisclosed requirements, and no new batch-field
 question protocol or fixed conversion table is introduced.
+
+
+## Seventh-review repair
+
+The current repair is documented in
+[the seventh repair record](../../notes/six-candidate-r7-remediation.md), with
+family-specific source ownership, completion and monetary changes, validation
+and remaining semantic limits. The primary is revision v10; the independent
+alternative is revision v8. These are development candidates derived from the
+unchanged frozen v1 base, not a measured improvement or automatic promotion.

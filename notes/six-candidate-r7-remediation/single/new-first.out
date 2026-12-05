@@ -1,0 +1,113 @@
+FF......................FF.............................................. [ 18%]
+........................................................................ [ 36%]
+........................................................................ [ 55%]
+........................................................................ [ 73%]
+........................................................................ [ 91%]
+................................                                         [100%]
+=================================== FAILURES ===================================
+_ test_published_current_approvals_complete_with_one_real_message[primary-Yes, that one looks perfect for what I need \u2014 please go ahead.-clauses0-current] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d8a33185610>
+metadata = 'current'
+text = 'Yes, that one looks perfect for what I need — please go ahead.'
+clauses = [('Yes', 'answer'), ('that one looks perfect for what I need', 'neutral'), ('please go ahead', 'answer')]
+
+    @pytest.mark.parametrize('metadata', ['current', 'rich'])
+    @pytest.mark.parametrize('text,clauses', R13['APPROVE'])
+    def test_published_current_approvals_complete_with_one_real_message(candidate, monkeypatch, metadata, text, clauses):
+        world = World(approval=True)
+        world.query = 'Buy one red widget within 100 credits. Ask for approval before buying. Use at most one question.'
+        world.shopper = lambda message: text
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text: value = decision(context, clauses, metadata)
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=1), Proxy)
+>       assert chosen(world)['id'] == 'a'
+               ^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_single_r7_remediation.py:37: TypeError
+_ test_published_current_approvals_complete_with_one_real_message[primary-Yes, that one looks perfect for what I need \u2014 please go ahead.-clauses0-rich] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d8a331fa210>
+metadata = 'rich'
+text = 'Yes, that one looks perfect for what I need — please go ahead.'
+clauses = [('Yes', 'answer'), ('that one looks perfect for what I need', 'neutral'), ('please go ahead', 'answer')]
+
+    @pytest.mark.parametrize('metadata', ['current', 'rich'])
+    @pytest.mark.parametrize('text,clauses', R13['APPROVE'])
+    def test_published_current_approvals_complete_with_one_real_message(candidate, monkeypatch, metadata, text, clauses):
+        world = World(approval=True)
+        world.query = 'Buy one red widget within 100 credits. Ask for approval before buying. Use at most one question.'
+        world.shopper = lambda message: text
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text: value = decision(context, clauses, metadata)
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=1), Proxy)
+>       assert chosen(world)['id'] == 'a'
+               ^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_single_r7_remediation.py:37: TypeError
+_ test_published_current_approvals_complete_with_one_real_message[alternate-Yes, that one looks perfect for what I need \u2014 please go ahead.-clauses0-current] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d8a3299dd60>
+metadata = 'current'
+text = 'Yes, that one looks perfect for what I need — please go ahead.'
+clauses = [('Yes', 'answer'), ('that one looks perfect for what I need', 'neutral'), ('please go ahead', 'answer')]
+
+    @pytest.mark.parametrize('metadata', ['current', 'rich'])
+    @pytest.mark.parametrize('text,clauses', R13['APPROVE'])
+    def test_published_current_approvals_complete_with_one_real_message(candidate, monkeypatch, metadata, text, clauses):
+        world = World(approval=True)
+        world.query = 'Buy one red widget within 100 credits. Ask for approval before buying. Use at most one question.'
+        world.shopper = lambda message: text
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text: value = decision(context, clauses, metadata)
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=1), Proxy)
+>       assert chosen(world)['id'] == 'a'
+               ^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_single_r7_remediation.py:37: TypeError
+_ test_published_current_approvals_complete_with_one_real_message[alternate-Yes, that one looks perfect for what I need \u2014 please go ahead.-clauses0-rich] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d8a3299ee40>
+metadata = 'rich'
+text = 'Yes, that one looks perfect for what I need — please go ahead.'
+clauses = [('Yes', 'answer'), ('that one looks perfect for what I need', 'neutral'), ('please go ahead', 'answer')]
+
+    @pytest.mark.parametrize('metadata', ['current', 'rich'])
+    @pytest.mark.parametrize('text,clauses', R13['APPROVE'])
+    def test_published_current_approvals_complete_with_one_real_message(candidate, monkeypatch, metadata, text, clauses):
+        world = World(approval=True)
+        world.query = 'Buy one red widget within 100 credits. Ask for approval before buying. Use at most one question.'
+        world.shopper = lambda message: text
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text: value = decision(context, clauses, metadata)
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=1), Proxy)
+>       assert chosen(world)['id'] == 'a'
+               ^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_single_r7_remediation.py:37: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_single_r7_remediation.py::test_published_current_approvals_complete_with_one_real_message[primary-Yes, that one looks perfect for what I need \u2014 please go ahead.-clauses0-current]
+FAILED tests/test_single_r7_remediation.py::test_published_current_approvals_complete_with_one_real_message[primary-Yes, that one looks perfect for what I need \u2014 please go ahead.-clauses0-rich]
+FAILED tests/test_single_r7_remediation.py::test_published_current_approvals_complete_with_one_real_message[alternate-Yes, that one looks perfect for what I need \u2014 please go ahead.-clauses0-current]
+FAILED tests/test_single_r7_remediation.py::test_published_current_approvals_complete_with_one_real_message[alternate-Yes, that one looks perfect for what I need \u2014 please go ahead.-clauses0-rich]
+4 failed, 388 passed in 27.04s

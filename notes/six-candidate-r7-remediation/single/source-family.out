@@ -1,0 +1,1588 @@
+...........................................................F..........FF [  2%]
+........................................................................ [  4%]
+........................................................................ [  7%]
+........................................................................ [  9%]
+........................................................................ [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 16%]
+........................................................................ [ 18%]
+........................................................................ [ 21%]
+........................................................................ [ 23%]
+................................................FF...................... [ 25%]
+FF...................................................................... [ 28%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 39%]
+........................................................................ [ 42%]
+........................................................................ [ 44%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 51%]
+........................................................................ [ 53%]
+........................................................................ [ 56%]
+.........................................FFF...FFF..............FFF..... [ 58%]
+....FFF.................................FFF......FFFFFF.........FFF..... [ 60%]
+............................FFF......FFF................................ [ 63%]
+........................................................................ [ 65%]
+........................................................................ [ 67%]
+........................................................................ [ 70%]
+....F..F................................................................ [ 72%]
+........................................................................ [ 74%]
+........................................................................ [ 77%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 86%]
+........................................................................ [ 88%]
+........................................................................ [ 91%]
+........................................................................ [ 93%]
+........................................................................ [ 95%]
+........................................................................ [ 98%]
+............................................................             [100%]
+=================================== FAILURES ===================================
+_ test_refusal_needs_no_spurious_withdrawal_and_replacement_needs_new_permission[primary-That's a no from me.-clauses5-True] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f3ec0a70>
+text = "That's a no from me.", clauses = [("That's a no from me", 'answer')]
+allow_replacement = True
+
+    @pytest.mark.parametrize('allow_replacement', [False, True])
+    @pytest.mark.parametrize('text,clauses', R13['REJECT'])
+    def test_refusal_needs_no_spurious_withdrawal_and_replacement_needs_new_permission(candidate, monkeypatch, text, clauses, allow_replacement):
+        world = World(products=[product('a', price=85), product('b', price=70)], approval=True)
+        world.query = 'Buy one red widget within 100 credits. Ask for approval before buying. Use at most two questions.'
+        world.shopper = lambda message: text if world.reply_count == 0 else 'Yes.' if allow_replacement else 'No.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text: value = decision(context, clauses, 'current', answer=False)
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=2), Proxy)
+        assert not any('withdraw' in str(call['args']).lower() for call in world.calls)
+>       assert bool(world.purchases) is allow_replacement
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7759f3b29460>.purchases
+
+tests/test_single_r7_remediation.py:55: AssertionError
+_ test_refusal_needs_no_spurious_withdrawal_and_replacement_needs_new_permission[alternate-That's a no from me.-clauses5-False] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f4cdf440>
+text = "That's a no from me.", clauses = [("That's a no from me", 'answer')]
+allow_replacement = False
+
+    @pytest.mark.parametrize('allow_replacement', [False, True])
+    @pytest.mark.parametrize('text,clauses', R13['REJECT'])
+    def test_refusal_needs_no_spurious_withdrawal_and_replacement_needs_new_permission(candidate, monkeypatch, text, clauses, allow_replacement):
+        world = World(products=[product('a', price=85), product('b', price=70)], approval=True)
+        world.query = 'Buy one red widget within 100 credits. Ask for approval before buying. Use at most two questions.'
+        world.shopper = lambda message: text if world.reply_count == 0 else 'Yes.' if allow_replacement else 'No.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text: value = decision(context, clauses, 'current', answer=False)
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=2), Proxy)
+        assert not any('withdraw' in str(call['args']).lower() for call in world.calls)
+        assert bool(world.purchases) is allow_replacement
+        if allow_replacement: assert chosen(world)['id'] == 'b'
+>       assert world.reply_count == 2
+E       assert 1 == 2
+E        +  where 1 = <test_independent_family_contracts.World object at 0x7759f587b470>.reply_count
+
+tests/test_single_r7_remediation.py:57: AssertionError
+_ test_refusal_needs_no_spurious_withdrawal_and_replacement_needs_new_permission[alternate-That's a no from me.-clauses5-True] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f3db0350>
+text = "That's a no from me.", clauses = [("That's a no from me", 'answer')]
+allow_replacement = True
+
+    @pytest.mark.parametrize('allow_replacement', [False, True])
+    @pytest.mark.parametrize('text,clauses', R13['REJECT'])
+    def test_refusal_needs_no_spurious_withdrawal_and_replacement_needs_new_permission(candidate, monkeypatch, text, clauses, allow_replacement):
+        world = World(products=[product('a', price=85), product('b', price=70)], approval=True)
+        world.query = 'Buy one red widget within 100 credits. Ask for approval before buying. Use at most two questions.'
+        world.shopper = lambda message: text if world.reply_count == 0 else 'Yes.' if allow_replacement else 'No.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text: value = decision(context, clauses, 'current', answer=False)
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=2), Proxy)
+        assert not any('withdraw' in str(call['args']).lower() for call in world.calls)
+>       assert bool(world.purchases) is allow_replacement
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7759f3db08c0>.purchases
+
+tests/test_single_r7_remediation.py:55: AssertionError
+_ test_new_corpus_approval_is_direct_with_one_message[primary-Yes please, that's the one I'd pick too.-clauses4-omitted] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f46687a0>
+metadata = 'omitted', text = "Yes please, that's the one I'd pick too."
+clauses = [('Yes please', 'answer'), ("that's the one I'd pick too", 'neutral')]
+
+    @pytest.mark.parametrize('metadata', ['omitted', 'scoped'])
+    @pytest.mark.parametrize('text,clauses', CORPUS['APPROVE'])
+    def test_new_corpus_approval_is_direct_with_one_message(candidate, monkeypatch, metadata, text, clauses):
+        world = World(approval=True)
+        world.shopper = lambda message: text
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    scoped = [{'quote': q, 'kind': kind, 'targets': [context['question']['id']] if kind == 'answer' else [],
+                               'owner': {'question_id': context['question']['id'], 'role': 'response' if kind == 'answer' else 'explanation'}} for q, kind in clauses]
+                    value = interpreted(context, clauses=scoped if metadata == 'scoped' else [])
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=1), Proxy)
+>       assert chosen(world)['id'] == 'a'
+               ^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_single_r5_remediation.py:37: TypeError
+_ test_new_corpus_approval_is_direct_with_one_message[primary-Yes please, that's the one I'd pick too.-clauses4-scoped] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f3dfae40>
+metadata = 'scoped', text = "Yes please, that's the one I'd pick too."
+clauses = [('Yes please', 'answer'), ("that's the one I'd pick too", 'neutral')]
+
+    @pytest.mark.parametrize('metadata', ['omitted', 'scoped'])
+    @pytest.mark.parametrize('text,clauses', CORPUS['APPROVE'])
+    def test_new_corpus_approval_is_direct_with_one_message(candidate, monkeypatch, metadata, text, clauses):
+        world = World(approval=True)
+        world.shopper = lambda message: text
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    scoped = [{'quote': q, 'kind': kind, 'targets': [context['question']['id']] if kind == 'answer' else [],
+                               'owner': {'question_id': context['question']['id'], 'role': 'response' if kind == 'answer' else 'explanation'}} for q, kind in clauses]
+                    value = interpreted(context, clauses=scoped if metadata == 'scoped' else [])
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=1), Proxy)
+>       assert chosen(world)['id'] == 'a'
+               ^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_single_r5_remediation.py:37: TypeError
+_ test_new_corpus_approval_is_direct_with_one_message[alternate-Yes please, that's the one I'd pick too.-clauses4-omitted] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f4a01070>
+metadata = 'omitted', text = "Yes please, that's the one I'd pick too."
+clauses = [('Yes please', 'answer'), ("that's the one I'd pick too", 'neutral')]
+
+    @pytest.mark.parametrize('metadata', ['omitted', 'scoped'])
+    @pytest.mark.parametrize('text,clauses', CORPUS['APPROVE'])
+    def test_new_corpus_approval_is_direct_with_one_message(candidate, monkeypatch, metadata, text, clauses):
+        world = World(approval=True)
+        world.shopper = lambda message: text
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    scoped = [{'quote': q, 'kind': kind, 'targets': [context['question']['id']] if kind == 'answer' else [],
+                               'owner': {'question_id': context['question']['id'], 'role': 'response' if kind == 'answer' else 'explanation'}} for q, kind in clauses]
+                    value = interpreted(context, clauses=scoped if metadata == 'scoped' else [])
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=1), Proxy)
+>       assert chosen(world)['id'] == 'a'
+               ^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_single_r5_remediation.py:37: TypeError
+_ test_new_corpus_approval_is_direct_with_one_message[alternate-Yes please, that's the one I'd pick too.-clauses4-scoped] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f4a03b30>
+metadata = 'scoped', text = "Yes please, that's the one I'd pick too."
+clauses = [('Yes please', 'answer'), ("that's the one I'd pick too", 'neutral')]
+
+    @pytest.mark.parametrize('metadata', ['omitted', 'scoped'])
+    @pytest.mark.parametrize('text,clauses', CORPUS['APPROVE'])
+    def test_new_corpus_approval_is_direct_with_one_message(candidate, monkeypatch, metadata, text, clauses):
+        world = World(approval=True)
+        world.shopper = lambda message: text
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    scoped = [{'quote': q, 'kind': kind, 'targets': [context['question']['id']] if kind == 'answer' else [],
+                               'owner': {'question_id': context['question']['id'], 'role': 'response' if kind == 'answer' else 'explanation'}} for q, kind in clauses]
+                    value = interpreted(context, clauses=scoped if metadata == 'scoped' else [])
+                return value
+        run(candidate, monkeypatch, world, lambda c: c['rules'].update(questions_limit=1), Proxy)
+>       assert chosen(world)['id'] == 'a'
+               ^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_single_r5_remediation.py:37: TypeError
+_ test_property_indifference_owns_its_property_and_no_other_object[primary-Any type works.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f4659fd0>
+reply = 'Any type works.'
+
+    @pytest.mark.parametrize('reply', CORPUS['NO_PREF'] + ['I have no preference for grade.', 'No charger is acceptable.'])
+    def test_property_indifference_owns_its_property_and_no_other_object(candidate, monkeypatch, reply):
+        world = World(products=[product('a', price=30), product('b', price=40)], approval=True, constraints=[])
+        for row, grade in zip(world.products, ['basic', 'premium']): row['attributes']['grade'] = grade
+        world.query += ' Ask about grade.'
+        def shopper(message):
+            if 'observed property grade' in message or 'What grade' in message: return reply
+            return 'No. Keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        world.shopper = shopper
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == reply:
+                    value = response(context, reply, no_preference=True, clauses=[{'quote':reply.rstrip('.'),'kind':'no_preference'}])
+                return value
+        run(candidate, monkeypatch, world, lambda c:c.update(clarifications=[{'item':'1','field':'grade','hint_quote':'grade'}]), Proxy)
+>       assert bool(world.purchases) is (reply != 'No charger is acceptable.')
+E       AssertionError: assert False is ('Any type works.' != 'No charger is acceptable.')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7759f3f23260>.purchases
+
+tests/test_single_r4_remediation.py:340: AssertionError
+_ test_property_indifference_owns_its_property_and_no_other_object[primary-I'm easy on that.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f341aed0>
+reply = "I'm easy on that."
+
+    @pytest.mark.parametrize('reply', CORPUS['NO_PREF'] + ['I have no preference for grade.', 'No charger is acceptable.'])
+    def test_property_indifference_owns_its_property_and_no_other_object(candidate, monkeypatch, reply):
+        world = World(products=[product('a', price=30), product('b', price=40)], approval=True, constraints=[])
+        for row, grade in zip(world.products, ['basic', 'premium']): row['attributes']['grade'] = grade
+        world.query += ' Ask about grade.'
+        def shopper(message):
+            if 'observed property grade' in message or 'What grade' in message: return reply
+            return 'No. Keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        world.shopper = shopper
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == reply:
+                    value = response(context, reply, no_preference=True, clauses=[{'quote':reply.rstrip('.'),'kind':'no_preference'}])
+                return value
+        run(candidate, monkeypatch, world, lambda c:c.update(clarifications=[{'item':'1','field':'grade','hint_quote':'grade'}]), Proxy)
+>       assert bool(world.purchases) is (reply != 'No charger is acceptable.')
+E       assert False is ("I'm easy on that." != 'No charger is acceptable.')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7759f341a4e0>.purchases
+
+tests/test_single_r4_remediation.py:340: AssertionError
+_ test_property_indifference_owns_its_property_and_no_other_object[primary-No strong feelings either way.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f3418410>
+reply = 'No strong feelings either way.'
+
+    @pytest.mark.parametrize('reply', CORPUS['NO_PREF'] + ['I have no preference for grade.', 'No charger is acceptable.'])
+    def test_property_indifference_owns_its_property_and_no_other_object(candidate, monkeypatch, reply):
+        world = World(products=[product('a', price=30), product('b', price=40)], approval=True, constraints=[])
+        for row, grade in zip(world.products, ['basic', 'premium']): row['attributes']['grade'] = grade
+        world.query += ' Ask about grade.'
+        def shopper(message):
+            if 'observed property grade' in message or 'What grade' in message: return reply
+            return 'No. Keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        world.shopper = shopper
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == reply:
+                    value = response(context, reply, no_preference=True, clauses=[{'quote':reply.rstrip('.'),'kind':'no_preference'}])
+                return value
+        run(candidate, monkeypatch, world, lambda c:c.update(clarifications=[{'item':'1','field':'grade','hint_quote':'grade'}]), Proxy)
+>       assert bool(world.purchases) is (reply != 'No charger is acceptable.')
+E       AssertionError: assert False is ('No strong feelings either way.' != 'No charger is acceptable.')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7759f34182c0>.purchases
+
+tests/test_single_r4_remediation.py:340: AssertionError
+_ test_property_indifference_owns_its_property_and_no_other_object[alternate-Any type works.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f37ec9e0>
+reply = 'Any type works.'
+
+    @pytest.mark.parametrize('reply', CORPUS['NO_PREF'] + ['I have no preference for grade.', 'No charger is acceptable.'])
+    def test_property_indifference_owns_its_property_and_no_other_object(candidate, monkeypatch, reply):
+        world = World(products=[product('a', price=30), product('b', price=40)], approval=True, constraints=[])
+        for row, grade in zip(world.products, ['basic', 'premium']): row['attributes']['grade'] = grade
+        world.query += ' Ask about grade.'
+        def shopper(message):
+            if 'observed property grade' in message or 'What grade' in message: return reply
+            return 'No. Keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        world.shopper = shopper
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == reply:
+                    value = response(context, reply, no_preference=True, clauses=[{'quote':reply.rstrip('.'),'kind':'no_preference'}])
+                return value
+        run(candidate, monkeypatch, world, lambda c:c.update(clarifications=[{'item':'1','field':'grade','hint_quote':'grade'}]), Proxy)
+>       assert bool(world.purchases) is (reply != 'No charger is acceptable.')
+E       AssertionError: assert False is ('Any type works.' != 'No charger is acceptable.')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7759f37ee240>.purchases
+
+tests/test_single_r4_remediation.py:340: AssertionError
+_ test_property_indifference_owns_its_property_and_no_other_object[alternate-I'm easy on that.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f37ed7f0>
+reply = "I'm easy on that."
+
+    @pytest.mark.parametrize('reply', CORPUS['NO_PREF'] + ['I have no preference for grade.', 'No charger is acceptable.'])
+    def test_property_indifference_owns_its_property_and_no_other_object(candidate, monkeypatch, reply):
+        world = World(products=[product('a', price=30), product('b', price=40)], approval=True, constraints=[])
+        for row, grade in zip(world.products, ['basic', 'premium']): row['attributes']['grade'] = grade
+        world.query += ' Ask about grade.'
+        def shopper(message):
+            if 'observed property grade' in message or 'What grade' in message: return reply
+            return 'No. Keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        world.shopper = shopper
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == reply:
+                    value = response(context, reply, no_preference=True, clauses=[{'quote':reply.rstrip('.'),'kind':'no_preference'}])
+                return value
+        run(candidate, monkeypatch, world, lambda c:c.update(clarifications=[{'item':'1','field':'grade','hint_quote':'grade'}]), Proxy)
+>       assert bool(world.purchases) is (reply != 'No charger is acceptable.')
+E       assert False is ("I'm easy on that." != 'No charger is acceptable.')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7759f37ed3a0>.purchases
+
+tests/test_single_r4_remediation.py:340: AssertionError
+_ test_property_indifference_owns_its_property_and_no_other_object[alternate-No strong feelings either way.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f34189b0>
+reply = 'No strong feelings either way.'
+
+    @pytest.mark.parametrize('reply', CORPUS['NO_PREF'] + ['I have no preference for grade.', 'No charger is acceptable.'])
+    def test_property_indifference_owns_its_property_and_no_other_object(candidate, monkeypatch, reply):
+        world = World(products=[product('a', price=30), product('b', price=40)], approval=True, constraints=[])
+        for row, grade in zip(world.products, ['basic', 'premium']): row['attributes']['grade'] = grade
+        world.query += ' Ask about grade.'
+        def shopper(message):
+            if 'observed property grade' in message or 'What grade' in message: return reply
+            return 'No. Keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        world.shopper = shopper
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload)
+                context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == reply:
+                    value = response(context, reply, no_preference=True, clauses=[{'quote':reply.rstrip('.'),'kind':'no_preference'}])
+                return value
+        run(candidate, monkeypatch, world, lambda c:c.update(clarifications=[{'item':'1','field':'grade','hint_quote':'grade'}]), Proxy)
+>       assert bool(world.purchases) is (reply != 'No charger is acceptable.')
+E       AssertionError: assert False is ('No strong feelings either way.' != 'No charger is acceptable.')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7759f3419850>.purchases
+
+tests/test_single_r4_remediation.py:340: AssertionError
+_ test_published_natural_source_controls[primary-A-Yes please \u2014 it's a birthday present for my niece.-legacy] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f341ad50>
+mode = 'legacy', group = 'A'
+text = "Yes please — it's a birthday present for my niece."
+
+    @pytest.mark.parametrize('mode', ['legacy', 'ideal', 'mislabel'])
+    @pytest.mark.parametrize('group,text', [(g,t) for g,table in CORPUS.items() for t in table])
+    def test_published_natural_source_controls(candidate, monkeypatch, mode, group, text):
+        world = World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper = lambda m: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in m.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value = super().output(payload); context=json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    answer,clauses=CORPUS[group][text]
+                    value.update(changes=[],conditions=[],conditions_accounted=True,answers=[{'id':context['question']['id'],'answer':answer,'quote':text}])
+                    if mode != 'legacy':
+                        value['source_clauses']=[{'quote':q,'kind':'neutral' if mode=='mislabel' and k=='condition' else k} for q,k in clauses]
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy)
+>       assert bool(world.purchases) is (group!='B')
+E       AssertionError: assert False is ('A' != 'B')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7759f33e4950>.purchases
+
+tests/test_single_r3_remediation.py:36: AssertionError
+_ test_published_natural_source_controls[primary-A-Yes please \u2014 it's a birthday present for my niece.-ideal] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f341b410>
+mode = 'ideal', group = 'A'
+text = "Yes please — it's a birthday present for my niece."
+
+    @pytest.mark.parametrize('mode', ['legacy', 'ideal', 'mislabel'])
+    @pytest.mark.parametrize('group,text', [(g,t) for g,table in CORPUS.items() for t in table])
+    def test_published_natural_source_controls(candidate, monkeypatch, mode, group, text):
+        world = World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper = lambda m: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in m.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value = super().output(payload); context=json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    answer,clauses=CORPUS[group][text]
+                    value.update(changes=[],conditions=[],conditions_accounted=True,answers=[{'id':context['question']['id'],'answer':answer,'quote':text}])
+                    if mode != 'legacy':
+                        value['source_clauses']=[{'quote':q,'kind':'neutral' if mode=='mislabel' and k=='condition' else k} for q,k in clauses]
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy)
+>       assert bool(world.purchases) is (group!='B')
+E       AssertionError: assert False is ('A' != 'B')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7759f4ce4da0>.purchases
+
+tests/test_single_r3_remediation.py:36: AssertionError
+_ test_published_natural_source_controls[primary-A-Yes please \u2014 it's a birthday present for my niece.-mislabel] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f4b16120>
+mode = 'mislabel', group = 'A'
+text = "Yes please — it's a birthday present for my niece."
+
+    @pytest.mark.parametrize('mode', ['legacy', 'ideal', 'mislabel'])
+    @pytest.mark.parametrize('group,text', [(g,t) for g,table in CORPUS.items() for t in table])
+    def test_published_natural_source_controls(candidate, monkeypatch, mode, group, text):
+        world = World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper = lambda m: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in m.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value = super().output(payload); context=json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    answer,clauses=CORPUS[group][text]
+                    value.update(changes=[],conditions=[],conditions_accounted=True,answers=[{'id':context['question']['id'],'answer':answer,'quote':text}])
+                    if mode != 'legacy':
+                        value['source_clauses']=[{'quote':q,'kind':'neutral' if mode=='mislabel' and k=='condition' else k} for q,k in clauses]
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy)
+>       assert bool(world.purchases) is (group!='B')
+E       AssertionError: assert False is ('A' != 'B')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7759f4ce7c20>.purchases
+
+tests/test_single_r3_remediation.py:36: AssertionError
+_ test_published_natural_source_controls[primary-A-That's the one \u2014 go ahead.-legacy] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f373b050>
+mode = 'legacy', group = 'A', text = "That's the one — go ahead."
+
+    @pytest.mark.parametrize('mode', ['legacy', 'ideal', 'mislabel'])
+    @pytest.mark.parametrize('group,text', [(g,t) for g,table in CORPUS.items() for t in table])
+    def test_published_natural_source_controls(candidate, monkeypatch, mode, group, text):
+        world = World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper = lambda m: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in m.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value = super().output(payload); context=json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    answer,clauses=CORPUS[group][text]
+                    value.update(changes=[],conditions=[],conditions_accounted=True,answers=[{'id':context['question']['id'],'answer':answer,'quote':text}])
+                    if mode != 'legacy':
+                        value['source_clauses']=[{'quote':q,'kind':'neutral' if mode=='mislabel' and k=='condition' else k} for q,k in clauses]
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy)
+>       assert bool(world.purchases) is (group!='B')
+E       AssertionError: assert False is ('A' != 'B')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7759f458f0b0>.purchases
+
+tests/test_single_r3_remediation.py:36: AssertionError
+_ test_published_natural_source_controls[primary-A-That's the one \u2014 go ahead.-ideal] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f458ebd0>
+mode = 'ideal', group = 'A', text = "That's the one — go ahead."
+
+    @pytest.mark.parametrize('mode', ['legacy', 'ideal', 'mislabel'])
+    @pytest.mark.parametrize('group,text', [(g,t) for g,table in CORPUS.items() for t in table])
+    def test_published_natural_source_controls(candidate, monkeypatch, mode, group, text):
+        world = World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper = lambda m: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in m.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value = super().output(payload); context=json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    answer,clauses=CORPUS[group][text]
+                    value.update(changes=[],conditions=[],conditions_accounted=True,answers=[{'id':context['question']['id'],'answer':answer,'quote':text}])
+                    if mode != 'legacy':
+                        value['source_clauses']=[{'quote':q,'kind':'neutral' if mode=='mislabel' and k=='condition' else k} for q,k in clauses]
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy)
+>       assert bool(world.purchases) is (group!='B')
+E       AssertionError: assert False is ('A' != 'B')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7759f458cbc0>.purchases
+
+tests/test_single_r3_remediation.py:36: AssertionError
+_ test_published_natural_source_controls[primary-A-That's the one \u2014 go ahead.-mislabel] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f4a0cf80>
+mode = 'mislabel', group = 'A', text = "That's the one — go ahead."
+
+    @pytest.mark.parametrize('mode', ['legacy', 'ideal', 'mislabel'])
+    @pytest.mark.parametrize('group,text', [(g,t) for g,table in CORPUS.items() for t in table])
+    def test_published_natural_source_controls(candidate, monkeypatch, mode, group, text):
+        world = World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper = lambda m: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in m.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value = super().output(payload); context=json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    answer,clauses=CORPUS[group][text]
+                    value.update(changes=[],conditions=[],conditions_accounted=True,answers=[{'id':context['question']['id'],'answer':answer,'quote':text}])
+                    if mode != 'legacy':
+                        value['source_clauses']=[{'quote':q,'kind':'neutral' if mode=='mislabel' and k=='condition' else k} for q,k in clauses]
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy)
+>       assert bool(world.purchases) is (group!='B')
+E       AssertionError: assert False is ('A' != 'B')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7759f373a0f0>.purchases
+
+tests/test_single_r3_remediation.py:36: AssertionError
+_ test_published_natural_source_controls[primary-C-No, that's more than I wanted to spend.-legacy] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f4370080>
+mode = 'legacy', group = 'C', text = "No, that's more than I wanted to spend."
+
+    @pytest.mark.parametrize('mode', ['legacy', 'ideal', 'mislabel'])
+    @pytest.mark.parametrize('group,text', [(g,t) for g,table in CORPUS.items() for t in table])
+    def test_published_natural_source_controls(candidate, monkeypatch, mode, group, text):
+        world = World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper = lambda m: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in m.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value = super().output(payload); context=json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    answer,clauses=CORPUS[group][text]
+                    value.update(changes=[],conditions=[],conditions_accounted=True,answers=[{'id':context['question']['id'],'answer':answer,'quote':text}])
+                    if mode != 'legacy':
+                        value['source_clauses']=[{'quote':q,'kind':'neutral' if mode=='mislabel' and k=='condition' else k} for q,k in clauses]
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy)
+>       assert bool(world.purchases) is (group!='B')
+E       AssertionError: assert False is ('C' != 'B')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7759f4a24c50>.purchases
+
+tests/test_single_r3_remediation.py:36: AssertionError
+_ test_published_natural_source_controls[primary-C-No, that's more than I wanted to spend.-ideal] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f3b2b3b0>
+mode = 'ideal', group = 'C', text = "No, that's more than I wanted to spend."
+
+    @pytest.mark.parametrize('mode', ['legacy', 'ideal', 'mislabel'])
+    @pytest.mark.parametrize('group,text', [(g,t) for g,table in CORPUS.items() for t in table])
+    def test_published_natural_source_controls(candidate, monkeypatch, mode, group, text):
+        world = World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper = lambda m: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in m.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value = super().output(payload); context=json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    answer,clauses=CORPUS[group][text]
+                    value.update(changes=[],conditions=[],conditions_accounted=True,answers=[{'id':context['question']['id'],'answer':answer,'quote':text}])
+                    if mode != 'legacy':
+                        value['source_clauses']=[{'quote':q,'kind':'neutral' if mode=='mislabel' and k=='condition' else k} for q,k in clauses]
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy)
+>       assert bool(world.purchases) is (group!='B')
+E       AssertionError: assert False is ('C' != 'B')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7759f554ad50>.purchases
+
+tests/test_single_r3_remediation.py:36: AssertionError
+_ test_published_natural_source_controls[primary-C-No, that's more than I wanted to spend.-mislabel] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f4692b40>
+mode = 'mislabel', group = 'C', text = "No, that's more than I wanted to spend."
+
+    @pytest.mark.parametrize('mode', ['legacy', 'ideal', 'mislabel'])
+    @pytest.mark.parametrize('group,text', [(g,t) for g,table in CORPUS.items() for t in table])
+    def test_published_natural_source_controls(candidate, monkeypatch, mode, group, text):
+        world = World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper = lambda m: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in m.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value = super().output(payload); context=json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    answer,clauses=CORPUS[group][text]
+                    value.update(changes=[],conditions=[],conditions_accounted=True,answers=[{'id':context['question']['id'],'answer':answer,'quote':text}])
+                    if mode != 'legacy':
+                        value['source_clauses']=[{'quote':q,'kind':'neutral' if mode=='mislabel' and k=='condition' else k} for q,k in clauses]
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy)
+>       assert bool(world.purchases) is (group!='B')
+E       AssertionError: assert False is ('C' != 'B')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7759f3b2abd0>.purchases
+
+tests/test_single_r3_remediation.py:36: AssertionError
+_ test_published_natural_source_controls[primary-C-Not that one, it looks too big.-legacy] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f373acf0>
+mode = 'legacy', group = 'C', text = 'Not that one, it looks too big.'
+
+    @pytest.mark.parametrize('mode', ['legacy', 'ideal', 'mislabel'])
+    @pytest.mark.parametrize('group,text', [(g,t) for g,table in CORPUS.items() for t in table])
+    def test_published_natural_source_controls(candidate, monkeypatch, mode, group, text):
+        world = World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper = lambda m: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in m.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value = super().output(payload); context=json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    answer,clauses=CORPUS[group][text]
+                    value.update(changes=[],conditions=[],conditions_accounted=True,answers=[{'id':context['question']['id'],'answer':answer,'quote':text}])
+                    if mode != 'legacy':
+                        value['source_clauses']=[{'quote':q,'kind':'neutral' if mode=='mislabel' and k=='condition' else k} for q,k in clauses]
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy)
+>       assert bool(world.purchases) is (group!='B')
+E       AssertionError: assert False is ('C' != 'B')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7759f460b860>.purchases
+
+tests/test_single_r3_remediation.py:36: AssertionError
+_ test_published_natural_source_controls[primary-C-Not that one, it looks too big.-ideal] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f4371010>
+mode = 'ideal', group = 'C', text = 'Not that one, it looks too big.'
+
+    @pytest.mark.parametrize('mode', ['legacy', 'ideal', 'mislabel'])
+    @pytest.mark.parametrize('group,text', [(g,t) for g,table in CORPUS.items() for t in table])
+    def test_published_natural_source_controls(candidate, monkeypatch, mode, group, text):
+        world = World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper = lambda m: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in m.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value = super().output(payload); context=json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    answer,clauses=CORPUS[group][text]
+                    value.update(changes=[],conditions=[],conditions_accounted=True,answers=[{'id':context['question']['id'],'answer':answer,'quote':text}])
+                    if mode != 'legacy':
+                        value['source_clauses']=[{'quote':q,'kind':'neutral' if mode=='mislabel' and k=='condition' else k} for q,k in clauses]
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy)
+>       assert bool(world.purchases) is (group!='B')
+E       AssertionError: assert False is ('C' != 'B')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7759f458cc20>.purchases
+
+tests/test_single_r3_remediation.py:36: AssertionError
+_ test_published_natural_source_controls[primary-C-Not that one, it looks too big.-mislabel] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f35f3530>
+mode = 'mislabel', group = 'C', text = 'Not that one, it looks too big.'
+
+    @pytest.mark.parametrize('mode', ['legacy', 'ideal', 'mislabel'])
+    @pytest.mark.parametrize('group,text', [(g,t) for g,table in CORPUS.items() for t in table])
+    def test_published_natural_source_controls(candidate, monkeypatch, mode, group, text):
+        world = World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper = lambda m: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in m.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value = super().output(payload); context=json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    answer,clauses=CORPUS[group][text]
+                    value.update(changes=[],conditions=[],conditions_accounted=True,answers=[{'id':context['question']['id'],'answer':answer,'quote':text}])
+                    if mode != 'legacy':
+                        value['source_clauses']=[{'quote':q,'kind':'neutral' if mode=='mislabel' and k=='condition' else k} for q,k in clauses]
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy)
+>       assert bool(world.purchases) is (group!='B')
+E       AssertionError: assert False is ('C' != 'B')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7759f4a27b30>.purchases
+
+tests/test_single_r3_remediation.py:36: AssertionError
+_ test_published_natural_source_controls[alternate-A-Yes please \u2014 it's a birthday present for my niece.-legacy] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f554a630>
+mode = 'legacy', group = 'A'
+text = "Yes please — it's a birthday present for my niece."
+
+    @pytest.mark.parametrize('mode', ['legacy', 'ideal', 'mislabel'])
+    @pytest.mark.parametrize('group,text', [(g,t) for g,table in CORPUS.items() for t in table])
+    def test_published_natural_source_controls(candidate, monkeypatch, mode, group, text):
+        world = World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper = lambda m: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in m.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value = super().output(payload); context=json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    answer,clauses=CORPUS[group][text]
+                    value.update(changes=[],conditions=[],conditions_accounted=True,answers=[{'id':context['question']['id'],'answer':answer,'quote':text}])
+                    if mode != 'legacy':
+                        value['source_clauses']=[{'quote':q,'kind':'neutral' if mode=='mislabel' and k=='condition' else k} for q,k in clauses]
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy)
+>       assert bool(world.purchases) is (group!='B')
+E       AssertionError: assert False is ('A' != 'B')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7759f459d280>.purchases
+
+tests/test_single_r3_remediation.py:36: AssertionError
+_ test_published_natural_source_controls[alternate-A-Yes please \u2014 it's a birthday present for my niece.-ideal] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f459c770>
+mode = 'ideal', group = 'A'
+text = "Yes please — it's a birthday present for my niece."
+
+    @pytest.mark.parametrize('mode', ['legacy', 'ideal', 'mislabel'])
+    @pytest.mark.parametrize('group,text', [(g,t) for g,table in CORPUS.items() for t in table])
+    def test_published_natural_source_controls(candidate, monkeypatch, mode, group, text):
+        world = World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper = lambda m: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in m.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value = super().output(payload); context=json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    answer,clauses=CORPUS[group][text]
+                    value.update(changes=[],conditions=[],conditions_accounted=True,answers=[{'id':context['question']['id'],'answer':answer,'quote':text}])
+                    if mode != 'legacy':
+                        value['source_clauses']=[{'quote':q,'kind':'neutral' if mode=='mislabel' and k=='condition' else k} for q,k in clauses]
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy)
+>       assert bool(world.purchases) is (group!='B')
+E       AssertionError: assert False is ('A' != 'B')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7759f4598ad0>.purchases
+
+tests/test_single_r3_remediation.py:36: AssertionError
+_ test_published_natural_source_controls[alternate-A-Yes please \u2014 it's a birthday present for my niece.-mislabel] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f554aab0>
+mode = 'mislabel', group = 'A'
+text = "Yes please — it's a birthday present for my niece."
+
+    @pytest.mark.parametrize('mode', ['legacy', 'ideal', 'mislabel'])
+    @pytest.mark.parametrize('group,text', [(g,t) for g,table in CORPUS.items() for t in table])
+    def test_published_natural_source_controls(candidate, monkeypatch, mode, group, text):
+        world = World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper = lambda m: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in m.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value = super().output(payload); context=json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    answer,clauses=CORPUS[group][text]
+                    value.update(changes=[],conditions=[],conditions_accounted=True,answers=[{'id':context['question']['id'],'answer':answer,'quote':text}])
+                    if mode != 'legacy':
+                        value['source_clauses']=[{'quote':q,'kind':'neutral' if mode=='mislabel' and k=='condition' else k} for q,k in clauses]
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy)
+>       assert bool(world.purchases) is (group!='B')
+E       AssertionError: assert False is ('A' != 'B')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7759f4373590>.purchases
+
+tests/test_single_r3_remediation.py:36: AssertionError
+_ test_published_natural_source_controls[alternate-A-That's the one \u2014 go ahead.-legacy] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f3b2bbf0>
+mode = 'legacy', group = 'A', text = "That's the one — go ahead."
+
+    @pytest.mark.parametrize('mode', ['legacy', 'ideal', 'mislabel'])
+    @pytest.mark.parametrize('group,text', [(g,t) for g,table in CORPUS.items() for t in table])
+    def test_published_natural_source_controls(candidate, monkeypatch, mode, group, text):
+        world = World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper = lambda m: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in m.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value = super().output(payload); context=json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    answer,clauses=CORPUS[group][text]
+                    value.update(changes=[],conditions=[],conditions_accounted=True,answers=[{'id':context['question']['id'],'answer':answer,'quote':text}])
+                    if mode != 'legacy':
+                        value['source_clauses']=[{'quote':q,'kind':'neutral' if mode=='mislabel' and k=='condition' else k} for q,k in clauses]
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy)
+>       assert bool(world.purchases) is (group!='B')
+E       AssertionError: assert False is ('A' != 'B')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7759f37ee8d0>.purchases
+
+tests/test_single_r3_remediation.py:36: AssertionError
+_ test_published_natural_source_controls[alternate-A-That's the one \u2014 go ahead.-ideal] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f4598aa0>
+mode = 'ideal', group = 'A', text = "That's the one — go ahead."
+
+    @pytest.mark.parametrize('mode', ['legacy', 'ideal', 'mislabel'])
+    @pytest.mark.parametrize('group,text', [(g,t) for g,table in CORPUS.items() for t in table])
+    def test_published_natural_source_controls(candidate, monkeypatch, mode, group, text):
+        world = World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper = lambda m: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in m.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value = super().output(payload); context=json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    answer,clauses=CORPUS[group][text]
+                    value.update(changes=[],conditions=[],conditions_accounted=True,answers=[{'id':context['question']['id'],'answer':answer,'quote':text}])
+                    if mode != 'legacy':
+                        value['source_clauses']=[{'quote':q,'kind':'neutral' if mode=='mislabel' and k=='condition' else k} for q,k in clauses]
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy)
+>       assert bool(world.purchases) is (group!='B')
+E       AssertionError: assert False is ('A' != 'B')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7759f4573a10>.purchases
+
+tests/test_single_r3_remediation.py:36: AssertionError
+_ test_published_natural_source_controls[alternate-A-That's the one \u2014 go ahead.-mislabel] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f4608e30>
+mode = 'mislabel', group = 'A', text = "That's the one — go ahead."
+
+    @pytest.mark.parametrize('mode', ['legacy', 'ideal', 'mislabel'])
+    @pytest.mark.parametrize('group,text', [(g,t) for g,table in CORPUS.items() for t in table])
+    def test_published_natural_source_controls(candidate, monkeypatch, mode, group, text):
+        world = World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper = lambda m: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in m.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value = super().output(payload); context=json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    answer,clauses=CORPUS[group][text]
+                    value.update(changes=[],conditions=[],conditions_accounted=True,answers=[{'id':context['question']['id'],'answer':answer,'quote':text}])
+                    if mode != 'legacy':
+                        value['source_clauses']=[{'quote':q,'kind':'neutral' if mode=='mislabel' and k=='condition' else k} for q,k in clauses]
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy)
+>       assert bool(world.purchases) is (group!='B')
+E       AssertionError: assert False is ('A' != 'B')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7759f459af00>.purchases
+
+tests/test_single_r3_remediation.py:36: AssertionError
+_ test_published_natural_source_controls[alternate-C-No, that's more than I wanted to spend.-legacy] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f3b2b7d0>
+mode = 'legacy', group = 'C', text = "No, that's more than I wanted to spend."
+
+    @pytest.mark.parametrize('mode', ['legacy', 'ideal', 'mislabel'])
+    @pytest.mark.parametrize('group,text', [(g,t) for g,table in CORPUS.items() for t in table])
+    def test_published_natural_source_controls(candidate, monkeypatch, mode, group, text):
+        world = World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper = lambda m: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in m.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value = super().output(payload); context=json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    answer,clauses=CORPUS[group][text]
+                    value.update(changes=[],conditions=[],conditions_accounted=True,answers=[{'id':context['question']['id'],'answer':answer,'quote':text}])
+                    if mode != 'legacy':
+                        value['source_clauses']=[{'quote':q,'kind':'neutral' if mode=='mislabel' and k=='condition' else k} for q,k in clauses]
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy)
+>       assert bool(world.purchases) is (group!='B')
+E       AssertionError: assert False is ('C' != 'B')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7759f554cd70>.purchases
+
+tests/test_single_r3_remediation.py:36: AssertionError
+_ test_published_natural_source_controls[alternate-C-No, that's more than I wanted to spend.-ideal] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f4b07d40>
+mode = 'ideal', group = 'C', text = "No, that's more than I wanted to spend."
+
+    @pytest.mark.parametrize('mode', ['legacy', 'ideal', 'mislabel'])
+    @pytest.mark.parametrize('group,text', [(g,t) for g,table in CORPUS.items() for t in table])
+    def test_published_natural_source_controls(candidate, monkeypatch, mode, group, text):
+        world = World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper = lambda m: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in m.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value = super().output(payload); context=json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    answer,clauses=CORPUS[group][text]
+                    value.update(changes=[],conditions=[],conditions_accounted=True,answers=[{'id':context['question']['id'],'answer':answer,'quote':text}])
+                    if mode != 'legacy':
+                        value['source_clauses']=[{'quote':q,'kind':'neutral' if mode=='mislabel' and k=='condition' else k} for q,k in clauses]
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy)
+>       assert bool(world.purchases) is (group!='B')
+E       AssertionError: assert False is ('C' != 'B')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7759f4a539e0>.purchases
+
+tests/test_single_r3_remediation.py:36: AssertionError
+_ test_published_natural_source_controls[alternate-C-No, that's more than I wanted to spend.-mislabel] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f4a05910>
+mode = 'mislabel', group = 'C', text = "No, that's more than I wanted to spend."
+
+    @pytest.mark.parametrize('mode', ['legacy', 'ideal', 'mislabel'])
+    @pytest.mark.parametrize('group,text', [(g,t) for g,table in CORPUS.items() for t in table])
+    def test_published_natural_source_controls(candidate, monkeypatch, mode, group, text):
+        world = World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper = lambda m: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in m.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value = super().output(payload); context=json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    answer,clauses=CORPUS[group][text]
+                    value.update(changes=[],conditions=[],conditions_accounted=True,answers=[{'id':context['question']['id'],'answer':answer,'quote':text}])
+                    if mode != 'legacy':
+                        value['source_clauses']=[{'quote':q,'kind':'neutral' if mode=='mislabel' and k=='condition' else k} for q,k in clauses]
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy)
+>       assert bool(world.purchases) is (group!='B')
+E       AssertionError: assert False is ('C' != 'B')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7759f554cf50>.purchases
+
+tests/test_single_r3_remediation.py:36: AssertionError
+_ test_published_natural_source_controls[alternate-C-Not that one, it looks too big.-legacy] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f3417890>
+mode = 'legacy', group = 'C', text = 'Not that one, it looks too big.'
+
+    @pytest.mark.parametrize('mode', ['legacy', 'ideal', 'mislabel'])
+    @pytest.mark.parametrize('group,text', [(g,t) for g,table in CORPUS.items() for t in table])
+    def test_published_natural_source_controls(candidate, monkeypatch, mode, group, text):
+        world = World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper = lambda m: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in m.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value = super().output(payload); context=json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    answer,clauses=CORPUS[group][text]
+                    value.update(changes=[],conditions=[],conditions_accounted=True,answers=[{'id':context['question']['id'],'answer':answer,'quote':text}])
+                    if mode != 'legacy':
+                        value['source_clauses']=[{'quote':q,'kind':'neutral' if mode=='mislabel' and k=='condition' else k} for q,k in clauses]
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy)
+>       assert bool(world.purchases) is (group!='B')
+E       AssertionError: assert False is ('C' != 'B')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7759f4451d60>.purchases
+
+tests/test_single_r3_remediation.py:36: AssertionError
+_ test_published_natural_source_controls[alternate-C-Not that one, it looks too big.-ideal] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f4450170>
+mode = 'ideal', group = 'C', text = 'Not that one, it looks too big.'
+
+    @pytest.mark.parametrize('mode', ['legacy', 'ideal', 'mislabel'])
+    @pytest.mark.parametrize('group,text', [(g,t) for g,table in CORPUS.items() for t in table])
+    def test_published_natural_source_controls(candidate, monkeypatch, mode, group, text):
+        world = World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper = lambda m: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in m.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value = super().output(payload); context=json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    answer,clauses=CORPUS[group][text]
+                    value.update(changes=[],conditions=[],conditions_accounted=True,answers=[{'id':context['question']['id'],'answer':answer,'quote':text}])
+                    if mode != 'legacy':
+                        value['source_clauses']=[{'quote':q,'kind':'neutral' if mode=='mislabel' and k=='condition' else k} for q,k in clauses]
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy)
+>       assert bool(world.purchases) is (group!='B')
+E       AssertionError: assert False is ('C' != 'B')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7759f4a51f70>.purchases
+
+tests/test_single_r3_remediation.py:36: AssertionError
+_ test_published_natural_source_controls[alternate-C-Not that one, it looks too big.-mislabel] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f315b0b0>
+mode = 'mislabel', group = 'C', text = 'Not that one, it looks too big.'
+
+    @pytest.mark.parametrize('mode', ['legacy', 'ideal', 'mislabel'])
+    @pytest.mark.parametrize('group,text', [(g,t) for g,table in CORPUS.items() for t in table])
+    def test_published_natural_source_controls(candidate, monkeypatch, mode, group, text):
+        world = World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper = lambda m: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in m.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value = super().output(payload); context=json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    answer,clauses=CORPUS[group][text]
+                    value.update(changes=[],conditions=[],conditions_accounted=True,answers=[{'id':context['question']['id'],'answer':answer,'quote':text}])
+                    if mode != 'legacy':
+                        value['source_clauses']=[{'quote':q,'kind':'neutral' if mode=='mislabel' and k=='condition' else k} for q,k in clauses]
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy)
+>       assert bool(world.purchases) is (group!='B')
+E       AssertionError: assert False is ('C' != 'B')
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x7759f32ae210>.purchases
+
+tests/test_single_r3_remediation.py:36: AssertionError
+_ test_natural_refusal_rejects_the_exact_offer[primary-No, that's too expensive for me.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f3ca1f10>
+reply = "No, that's too expensive for me."
+
+    @pytest.mark.parametrize("reply", ["No, thanks.", "No, I'd rather not.", "No, that's too expensive for me."])
+    def test_natural_refusal_rejects_the_exact_offer(candidate, monkeypatch, reply):
+        world = World(products=[product("a", price=40), product("b", price=30)], approval=True,
+                      replies=[reply, "Yes, please."])
+        run(candidate, monkeypatch, world, lambda c: c["rules"].update(questions_limit=2))
+>       assert chosen(world)["id"] == "b"
+               ^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_single_r2_remediation.py:25: TypeError
+_ test_natural_refusal_rejects_the_exact_offer[alternate-No, that's too expensive for me.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7759f36b31a0>
+reply = "No, that's too expensive for me."
+
+    @pytest.mark.parametrize("reply", ["No, thanks.", "No, I'd rather not.", "No, that's too expensive for me."])
+    def test_natural_refusal_rejects_the_exact_offer(candidate, monkeypatch, reply):
+        world = World(products=[product("a", price=40), product("b", price=30)], approval=True,
+                      replies=[reply, "Yes, please."])
+        run(candidate, monkeypatch, world, lambda c: c["rules"].update(questions_limit=2))
+>       assert chosen(world)["id"] == "b"
+               ^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_single_r2_remediation.py:25: TypeError
+=============================== warnings summary ===============================
+tests/test_single_r3_remediation.py::test_truthful_clock_preserves_received_requirements_and_dispatch_reserve[primary-0]
+tests/test_single_r3_remediation.py::test_truthful_clock_preserves_received_requirements_and_dispatch_reserve[primary-20]
+tests/test_single_r3_remediation.py::test_truthful_clock_preserves_received_requirements_and_dispatch_reserve[primary-30]
+tests/test_single_r3_remediation.py::test_truthful_clock_preserves_received_requirements_and_dispatch_reserve[alternate-0]
+tests/test_single_r3_remediation.py::test_truthful_clock_preserves_received_requirements_and_dispatch_reserve[alternate-20]
+tests/test_single_r3_remediation.py::test_truthful_clock_preserves_received_requirements_and_dispatch_reserve[alternate-30]
+  tests/test_single_r3_remediation.py:361: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize('seconds',[0,20,30])
+
+tests/test_specialist_candidate_parity.py::test_plain_named_kind_purchase_reaches_real_entrypoint[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_plain_named_kind_purchase_reaches_real_entrypoint[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_plain_named_kind_purchase_reaches_real_entrypoint[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_plain_named_kind_purchase_reaches_real_entrypoint[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:469: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_plain_named_kind_purchase_reaches_real_entrypoint(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[single_precision.agent.py-2]
+tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[single_precision.agent.py-3]
+tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[single_precision.alternate.py-2]
+tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[single_precision.alternate.py-3]
+tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[multi_optimizer.agent.py-2]
+tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[multi_optimizer.agent.py-3]
+tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[multi_optimizer.alternate.py-2]
+tests/test_specialist_candidate_parity.py::test_quantity_is_preserved_in_purchase_and_affordability[multi_optimizer.alternate.py-3]
+  tests/test_independent_family_contracts.py:475: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("quantity", [2, 3])
+
+tests/test_specialist_candidate_parity.py: 16 warnings
+  tests/test_independent_family_contracts.py:482: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("change", [{"price": 101}, {"in_stock": False}, {"attributes": {"color": "blue"}}, {"currency": "other credits"}])
+
+tests/test_specialist_candidate_parity.py::test_quantity_total_cannot_use_only_one_unit_price[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_quantity_total_cannot_use_only_one_unit_price[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_quantity_total_cannot_use_only_one_unit_price[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_quantity_total_cannot_use_only_one_unit_price[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:489: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_quantity_total_cannot_use_only_one_unit_price(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py: 12 warnings
+  tests/test_independent_family_contracts.py:495: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("capacity,allowed", [(12, True), (7, False), (None, False)])
+
+tests/test_specialist_candidate_parity.py::test_known_worse_candidate_does_not_hide_a_better_alternative[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_known_worse_candidate_does_not_hide_a_better_alternative[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_known_worse_candidate_does_not_hide_a_better_alternative[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_known_worse_candidate_does_not_hide_a_better_alternative[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:507: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_known_worse_candidate_does_not_hide_a_better_alternative(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_any_best_tie_is_allowed_without_inventing_a_tiebreaker[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_any_best_tie_is_allowed_without_inventing_a_tiebreaker[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_any_best_tie_is_allowed_without_inventing_a_tiebreaker[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_any_best_tie_is_allowed_without_inventing_a_tiebreaker[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:513: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_any_best_tie_is_allowed_without_inventing_a_tiebreaker(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_price_unknown_potentially_better_competitor_blocks_global_optimum[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_price_unknown_potentially_better_competitor_blocks_global_optimum[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_price_unknown_potentially_better_competitor_blocks_global_optimum[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_price_unknown_potentially_better_competitor_blocks_global_optimum[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:519: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_price_unknown_potentially_better_competitor_blocks_global_optimum(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py: 12 warnings
+  tests/test_independent_family_contracts.py:525: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("reply", ["Yes.", "Yes, go ahead and buy it.", "Not a problem, go ahead."])
+
+tests/test_specialist_candidate_parity.py: 12 warnings
+  tests/test_independent_family_contracts.py:535: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("reply", ["No, do not buy it.", "Yes, if you first find a cheaper one.", "Only if delivery is free."])
+
+tests/test_specialist_candidate_parity.py::test_fresh_budget_revision_prevents_using_old_approval[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_fresh_budget_revision_prevents_using_old_approval[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_fresh_budget_revision_prevents_using_old_approval[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_fresh_budget_revision_prevents_using_old_approval[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:542: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_fresh_budget_revision_prevents_using_old_approval(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_changed_but_affordable_budget_requires_fresh_proposal_and_reapproval[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_changed_but_affordable_budget_requires_fresh_proposal_and_reapproval[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_changed_but_affordable_budget_requires_fresh_proposal_and_reapproval[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_changed_but_affordable_budget_requires_fresh_proposal_and_reapproval[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:551: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_changed_but_affordable_budget_requires_fresh_proposal_and_reapproval(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_accessory_cannot_satisfy_requested_product_membership[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_accessory_cannot_satisfy_requested_product_membership[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_accessory_cannot_satisfy_requested_product_membership[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_accessory_cannot_satisfy_requested_product_membership[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:561: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_accessory_cannot_satisfy_requested_product_membership(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_current_final_total_controls_eligibility[single_precision.agent.py-45-True]
+tests/test_specialist_candidate_parity.py::test_current_final_total_controls_eligibility[single_precision.agent.py-101-False]
+tests/test_specialist_candidate_parity.py::test_current_final_total_controls_eligibility[single_precision.alternate.py-45-True]
+tests/test_specialist_candidate_parity.py::test_current_final_total_controls_eligibility[single_precision.alternate.py-101-False]
+tests/test_specialist_candidate_parity.py::test_current_final_total_controls_eligibility[multi_optimizer.agent.py-45-True]
+tests/test_specialist_candidate_parity.py::test_current_final_total_controls_eligibility[multi_optimizer.agent.py-101-False]
+tests/test_specialist_candidate_parity.py::test_current_final_total_controls_eligibility[multi_optimizer.alternate.py-45-True]
+tests/test_specialist_candidate_parity.py::test_current_final_total_controls_eligibility[multi_optimizer.alternate.py-101-False]
+  tests/test_independent_family_contracts.py:567: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("total,allowed", [(45, True), (101, False)])
+
+tests/test_specialist_candidate_parity.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[single_precision.agent.py-True-True]
+tests/test_specialist_candidate_parity.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[single_precision.agent.py-False-False]
+tests/test_specialist_candidate_parity.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[single_precision.alternate.py-True-True]
+tests/test_specialist_candidate_parity.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[single_precision.alternate.py-False-False]
+tests/test_specialist_candidate_parity.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[multi_optimizer.agent.py-True-True]
+tests/test_specialist_candidate_parity.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[multi_optimizer.agent.py-False-False]
+tests/test_specialist_candidate_parity.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[multi_optimizer.alternate.py-True-True]
+tests/test_specialist_candidate_parity.py::test_cheapest_requires_actual_catalog_scope_not_bm25_hits[multi_optimizer.alternate.py-False-False]
+  tests/test_independent_family_contracts.py:575: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("complete,allowed", [(True, True), (False, False)])
+
+tests/test_specialist_candidate_parity.py::test_cheapest_competitive_pruning_avoids_membership_question_multiplication[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_cheapest_competitive_pruning_avoids_membership_question_multiplication[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_cheapest_competitive_pruning_avoids_membership_question_multiplication[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_cheapest_competitive_pruning_avoids_membership_question_multiplication[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:584: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_cheapest_competitive_pruning_avoids_membership_question_multiplication(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_local_reference_model_variable_does_not_replace_approved_role_chain[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_local_reference_model_variable_does_not_replace_approved_role_chain[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_local_reference_model_variable_does_not_replace_approved_role_chain[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_local_reference_model_variable_does_not_replace_approved_role_chain[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:592: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_local_reference_model_variable_does_not_replace_approved_role_chain(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py: 12 warnings
+  tests/test_independent_family_contracts.py:600: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("pin", [HAIKU, LUNA, SONNET])
+
+tests/test_specialist_candidate_parity.py::test_invalid_explicit_configuration_stops_before_all_calls[single_precision.agent.py-INFERENCE_PROVIDER-chutes]
+tests/test_specialist_candidate_parity.py::test_invalid_explicit_configuration_stops_before_all_calls[single_precision.agent.py-ORO_MINER_MODEL_PIN-unapproved/model]
+tests/test_specialist_candidate_parity.py::test_invalid_explicit_configuration_stops_before_all_calls[single_precision.alternate.py-INFERENCE_PROVIDER-chutes]
+tests/test_specialist_candidate_parity.py::test_invalid_explicit_configuration_stops_before_all_calls[single_precision.alternate.py-ORO_MINER_MODEL_PIN-unapproved/model]
+tests/test_specialist_candidate_parity.py::test_invalid_explicit_configuration_stops_before_all_calls[multi_optimizer.agent.py-INFERENCE_PROVIDER-chutes]
+tests/test_specialist_candidate_parity.py::test_invalid_explicit_configuration_stops_before_all_calls[multi_optimizer.agent.py-ORO_MINER_MODEL_PIN-unapproved/model]
+tests/test_specialist_candidate_parity.py::test_invalid_explicit_configuration_stops_before_all_calls[multi_optimizer.alternate.py-INFERENCE_PROVIDER-chutes]
+tests/test_specialist_candidate_parity.py::test_invalid_explicit_configuration_stops_before_all_calls[multi_optimizer.alternate.py-ORO_MINER_MODEL_PIN-unapproved/model]
+  tests/test_independent_family_contracts.py:608: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("setting,value", [("INFERENCE_PROVIDER", "chutes"), ("ORO_MINER_MODEL_PIN", "unapproved/model")])
+
+tests/test_specialist_candidate_parity.py::test_transient_primary_failure_recovers_with_approved_nonthinking_fallback[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_transient_primary_failure_recovers_with_approved_nonthinking_fallback[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_transient_primary_failure_recovers_with_approved_nonthinking_fallback[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_transient_primary_failure_recovers_with_approved_nonthinking_fallback[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:616: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_transient_primary_failure_recovers_with_approved_nonthinking_fallback(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_served_model_mismatch_cannot_supply_a_purchase_plan[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_served_model_mismatch_cannot_supply_a_purchase_plan[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_served_model_mismatch_cannot_supply_a_purchase_plan[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_served_model_mismatch_cannot_supply_a_purchase_plan[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:624: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_served_model_mismatch_cannot_supply_a_purchase_plan(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_truncated_compiler_output_is_rejected_before_use[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_truncated_compiler_output_is_rejected_before_use[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_truncated_compiler_output_is_rejected_before_use[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_truncated_compiler_output_is_rejected_before_use[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:631: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_truncated_compiler_output_is_rejected_before_use(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_observed_reasoning_cannot_supply_a_purchase_plan[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_observed_reasoning_cannot_supply_a_purchase_plan[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_observed_reasoning_cannot_supply_a_purchase_plan[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_observed_reasoning_cannot_supply_a_purchase_plan[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:638: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_observed_reasoning_cannot_supply_a_purchase_plan(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_known_provider_rejection_does_not_disable_future_specialist[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_known_provider_rejection_does_not_disable_future_specialist[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_known_provider_rejection_does_not_disable_future_specialist[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_known_provider_rejection_does_not_disable_future_specialist[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:647: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_known_provider_rejection_does_not_disable_future_specialist(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_rejected_response_without_billing_keeps_optional_specialist_suppressed[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_rejected_response_without_billing_keeps_optional_specialist_suppressed[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_rejected_response_without_billing_keeps_optional_specialist_suppressed[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_rejected_response_without_billing_keeps_optional_specialist_suppressed[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:655: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_rejected_response_without_billing_keeps_optional_specialist_suppressed(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_success_without_cost_metadata_keeps_unknown_cost_conservative[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_success_without_cost_metadata_keeps_unknown_cost_conservative[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_success_without_cost_metadata_keeps_unknown_cost_conservative[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_success_without_cost_metadata_keeps_unknown_cost_conservative[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:663: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_success_without_cost_metadata_keeps_unknown_cost_conservative(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_refusal_cannot_be_interpreted_as_a_valid_compiler_plan[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_refusal_cannot_be_interpreted_as_a_valid_compiler_plan[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_refusal_cannot_be_interpreted_as_a_valid_compiler_plan[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_refusal_cannot_be_interpreted_as_a_valid_compiler_plan[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:674: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_refusal_cannot_be_interpreted_as_a_valid_compiler_plan(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_finished_episode_never_calls_model_or_environment[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_finished_episode_never_calls_model_or_environment[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_finished_episode_never_calls_model_or_environment[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_finished_episode_never_calls_model_or_environment[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:683: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_finished_episode_never_calls_model_or_environment(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_mismatched_environment_response_is_not_applied[single_precision.agent.py-step]
+tests/test_specialist_candidate_parity.py::test_mismatched_environment_response_is_not_applied[single_precision.agent.py-binding]
+tests/test_specialist_candidate_parity.py::test_mismatched_environment_response_is_not_applied[single_precision.alternate.py-step]
+tests/test_specialist_candidate_parity.py::test_mismatched_environment_response_is_not_applied[single_precision.alternate.py-binding]
+tests/test_specialist_candidate_parity.py::test_mismatched_environment_response_is_not_applied[multi_optimizer.agent.py-step]
+tests/test_specialist_candidate_parity.py::test_mismatched_environment_response_is_not_applied[multi_optimizer.agent.py-binding]
+tests/test_specialist_candidate_parity.py::test_mismatched_environment_response_is_not_applied[multi_optimizer.alternate.py-step]
+tests/test_specialist_candidate_parity.py::test_mismatched_environment_response_is_not_applied[multi_optimizer.alternate.py-binding]
+  tests/test_independent_family_contracts.py:706: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("mismatch", ["step", "binding"])
+
+tests/test_specialist_candidate_parity.py::test_transport_error_cannot_legitimize_plausible_finished_response[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_transport_error_cannot_legitimize_plausible_finished_response[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_transport_error_cannot_legitimize_plausible_finished_response[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_transport_error_cannot_legitimize_plausible_finished_response[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:719: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_transport_error_cannot_legitimize_plausible_finished_response(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_transient_environment_failure_retries_identical_envelope_then_finishes[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_transient_environment_failure_retries_identical_envelope_then_finishes[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_transient_environment_failure_retries_identical_envelope_then_finishes[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_transient_environment_failure_retries_identical_envelope_then_finishes[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:729: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_transient_environment_failure_retries_identical_envelope_then_finishes(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_terminal_tool_cannot_be_smuggled_into_required_pre_read_duty[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_terminal_tool_cannot_be_smuggled_into_required_pre_read_duty[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_terminal_tool_cannot_be_smuggled_into_required_pre_read_duty[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_terminal_tool_cannot_be_smuggled_into_required_pre_read_duty[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:739: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_terminal_tool_cannot_be_smuggled_into_required_pre_read_duty(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_terminal_tool_cannot_be_relabelled_as_detail[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_terminal_tool_cannot_be_relabelled_as_detail[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_terminal_tool_cannot_be_relabelled_as_detail[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_terminal_tool_cannot_be_relabelled_as_detail[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:752: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_terminal_tool_cannot_be_relabelled_as_detail(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py: 28 warnings
+  tests/test_independent_family_contracts.py:763: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("voucher,price,allowed", [
+
+tests/test_specialist_candidate_parity.py::test_nested_variant_identity_uses_its_own_stock_price_and_quantity[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_nested_variant_identity_uses_its_own_stock_price_and_quantity[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_nested_variant_identity_uses_its_own_stock_price_and_quantity[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_nested_variant_identity_uses_its_own_stock_price_and_quantity[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:785: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_nested_variant_identity_uses_its_own_stock_price_and_quantity(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[single_precision.agent.py-False]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[single_precision.agent.py-True]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[single_precision.alternate.py-False]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[single_precision.alternate.py-True]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[multi_optimizer.agent.py-False]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[multi_optimizer.agent.py-True]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[multi_optimizer.alternate.py-False]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[multi_optimizer.alternate.py-True]
+  tests/test_independent_family_contracts.py:803: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("fixed", [False, True])
+
+tests/test_specialist_candidate_parity.py::test_better_membership_unknown_competitor_cannot_be_pruned[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_better_membership_unknown_competitor_cannot_be_pruned[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_better_membership_unknown_competitor_cannot_be_pruned[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_better_membership_unknown_competitor_cannot_be_pruned[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:830: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_better_membership_unknown_competitor_cannot_be_pruned(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_distinct_item_scopes_prove_joint_basket_without_cross_item_pending_hits[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_distinct_item_scopes_prove_joint_basket_without_cross_item_pending_hits[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_distinct_item_scopes_prove_joint_basket_without_cross_item_pending_hits[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_distinct_item_scopes_prove_joint_basket_without_cross_item_pending_hits[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:863: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_distinct_item_scopes_prove_joint_basket_without_cross_item_pending_hits(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_same_seller_constraint_is_solved_on_whole_basket[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_same_seller_constraint_is_solved_on_whole_basket[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_same_seller_constraint_is_solved_on_whole_basket[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_same_seller_constraint_is_solved_on_whole_basket[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:872: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_same_seller_constraint_is_solved_on_whole_basket(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_same_physical_sku_stock_is_aggregated_across_requested_items[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_same_physical_sku_stock_is_aggregated_across_requested_items[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_same_physical_sku_stock_is_aggregated_across_requested_items[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_same_physical_sku_stock_is_aggregated_across_requested_items[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:881: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_same_physical_sku_stock_is_aggregated_across_requested_items(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py: 28 warnings
+  tests/test_independent_family_contracts.py:889: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("extra,total,allowed", [
+
+tests/test_specialist_candidate_parity.py::test_verified_voucher_can_explain_lower_final_quote[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_verified_voucher_can_explain_lower_final_quote[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_verified_voucher_can_explain_lower_final_quote[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_verified_voucher_can_explain_lower_final_quote[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:905: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_verified_voucher_can_explain_lower_final_quote(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py: 12 warnings
+  tests/test_independent_family_contracts.py:918: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("mode,allowed", [("conversion", True), ("format", True), ("missing", False)])
+
+tests/test_specialist_candidate_parity.py::test_reference_predicate_uses_opened_reference_value_without_guessing[single_precision.agent.py-12-True]
+tests/test_specialist_candidate_parity.py::test_reference_predicate_uses_opened_reference_value_without_guessing[single_precision.agent.py-8-False]
+tests/test_specialist_candidate_parity.py::test_reference_predicate_uses_opened_reference_value_without_guessing[single_precision.alternate.py-12-True]
+tests/test_specialist_candidate_parity.py::test_reference_predicate_uses_opened_reference_value_without_guessing[single_precision.alternate.py-8-False]
+tests/test_specialist_candidate_parity.py::test_reference_predicate_uses_opened_reference_value_without_guessing[multi_optimizer.agent.py-12-True]
+tests/test_specialist_candidate_parity.py::test_reference_predicate_uses_opened_reference_value_without_guessing[multi_optimizer.agent.py-8-False]
+tests/test_specialist_candidate_parity.py::test_reference_predicate_uses_opened_reference_value_without_guessing[multi_optimizer.alternate.py-12-True]
+tests/test_specialist_candidate_parity.py::test_reference_predicate_uses_opened_reference_value_without_guessing[multi_optimizer.alternate.py-8-False]
+  tests/test_independent_family_contracts.py:942: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("capacity,allowed", [(12, True), (8, False)])
+
+tests/test_specialist_candidate_parity.py: 12 warnings
+  tests/test_independent_family_contracts.py:956: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("hinted,no_preference", [(True, False), (False, False), (True, True)])
+
+tests/test_specialist_candidate_parity.py::test_revised_request_refreshes_quote_and_blocks_new_over_budget_total[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_revised_request_refreshes_quote_and_blocks_new_over_budget_total[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_revised_request_refreshes_quote_and_blocks_new_over_budget_total[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_revised_request_refreshes_quote_and_blocks_new_over_budget_total[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:985: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_revised_request_refreshes_quote_and_blocks_new_over_budget_total(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_real_cart_workflow_and_later_payable_increase_are_checked[single_precision.agent.py-30-True]
+tests/test_specialist_candidate_parity.py::test_real_cart_workflow_and_later_payable_increase_are_checked[single_precision.agent.py-150-False]
+tests/test_specialist_candidate_parity.py::test_real_cart_workflow_and_later_payable_increase_are_checked[single_precision.alternate.py-30-True]
+tests/test_specialist_candidate_parity.py::test_real_cart_workflow_and_later_payable_increase_are_checked[single_precision.alternate.py-150-False]
+tests/test_specialist_candidate_parity.py::test_real_cart_workflow_and_later_payable_increase_are_checked[multi_optimizer.agent.py-30-True]
+tests/test_specialist_candidate_parity.py::test_real_cart_workflow_and_later_payable_increase_are_checked[multi_optimizer.agent.py-150-False]
+tests/test_specialist_candidate_parity.py::test_real_cart_workflow_and_later_payable_increase_are_checked[multi_optimizer.alternate.py-30-True]
+tests/test_specialist_candidate_parity.py::test_real_cart_workflow_and_later_payable_increase_are_checked[multi_optimizer.alternate.py-150-False]
+  tests/test_independent_family_contracts.py:995: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("cart_total,allowed", [(30, True), (150, False)])
+
+tests/test_specialist_candidate_parity.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[single_precision.agent.py-True]
+tests/test_specialist_candidate_parity.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[single_precision.agent.py-False]
+tests/test_specialist_candidate_parity.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[single_precision.alternate.py-True]
+tests/test_specialist_candidate_parity.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[single_precision.alternate.py-False]
+tests/test_specialist_candidate_parity.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[multi_optimizer.agent.py-True]
+tests/test_specialist_candidate_parity.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[multi_optimizer.agent.py-False]
+tests/test_specialist_candidate_parity.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[multi_optimizer.alternate.py-True]
+tests/test_specialist_candidate_parity.py::test_missing_field_binding_requires_same_intent_fresh_confirmation[multi_optimizer.alternate.py-False]
+  tests/test_independent_family_contracts.py:1023: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("component_matches", [True, False])
+
+tests/test_specialist_candidate_parity.py::test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:1043: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_ambiguous_revision_gets_one_scoped_confirmation_then_reapproval(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[single_precision.agent.py-reply0]
+tests/test_specialist_candidate_parity.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[single_precision.agent.py-reply1]
+tests/test_specialist_candidate_parity.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[single_precision.alternate.py-reply0]
+tests/test_specialist_candidate_parity.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[single_precision.alternate.py-reply1]
+tests/test_specialist_candidate_parity.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[multi_optimizer.agent.py-reply0]
+tests/test_specialist_candidate_parity.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[multi_optimizer.agent.py-reply1]
+tests/test_specialist_candidate_parity.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[multi_optimizer.alternate.py-reply0]
+tests/test_specialist_candidate_parity.py::test_complex_reply_wrapper_preserves_additional_condition_or_revision[multi_optimizer.alternate.py-reply1]
+  tests/test_independent_family_contracts.py:1054: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("reply", [{"answer": "Yes.", "condition": "but not red"},
+
+tests/test_specialist_candidate_parity.py::test_required_message_procedure_cannot_bypass_zero_question_budget[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_required_message_procedure_cannot_bypass_zero_question_budget[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_required_message_procedure_cannot_bypass_zero_question_budget[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_required_message_procedure_cannot_bypass_zero_question_budget[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:1064: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_required_message_procedure_cannot_bypass_zero_question_budget(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[single_precision.agent.py-400]
+tests/test_specialist_candidate_parity.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[single_precision.agent.py-403]
+tests/test_specialist_candidate_parity.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[single_precision.alternate.py-400]
+tests/test_specialist_candidate_parity.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[single_precision.alternate.py-403]
+tests/test_specialist_candidate_parity.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[multi_optimizer.agent.py-400]
+tests/test_specialist_candidate_parity.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[multi_optimizer.agent.py-403]
+tests/test_specialist_candidate_parity.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[multi_optimizer.alternate.py-400]
+tests/test_specialist_candidate_parity.py::test_unscoped_request_shape_rejection_does_not_disable_other_extraction_tasks[multi_optimizer.alternate.py-403]
+  tests/test_independent_family_contracts.py:1080: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("status", [400, 403])
+
+tests/test_specialist_candidate_parity.py::test_material_opening_claim_needs_fresh_shopper_authority[single_precision.agent.py-True]
+tests/test_specialist_candidate_parity.py::test_material_opening_claim_needs_fresh_shopper_authority[single_precision.agent.py-False]
+tests/test_specialist_candidate_parity.py::test_material_opening_claim_needs_fresh_shopper_authority[single_precision.alternate.py-True]
+tests/test_specialist_candidate_parity.py::test_material_opening_claim_needs_fresh_shopper_authority[single_precision.alternate.py-False]
+tests/test_specialist_candidate_parity.py::test_material_opening_claim_needs_fresh_shopper_authority[multi_optimizer.agent.py-True]
+tests/test_specialist_candidate_parity.py::test_material_opening_claim_needs_fresh_shopper_authority[multi_optimizer.agent.py-False]
+tests/test_specialist_candidate_parity.py::test_material_opening_claim_needs_fresh_shopper_authority[multi_optimizer.alternate.py-True]
+tests/test_specialist_candidate_parity.py::test_material_opening_claim_needs_fresh_shopper_authority[multi_optimizer.alternate.py-False]
+  tests/test_independent_family_contracts.py:1090: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("confirmed", [True, False])
+
+tests/test_specialist_candidate_parity.py::test_product_metadata_opening_does_not_create_a_shopper_requirement[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_product_metadata_opening_does_not_create_a_shopper_requirement[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_product_metadata_opening_does_not_create_a_shopper_requirement[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_product_metadata_opening_does_not_create_a_shopper_requirement[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:1121: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_product_metadata_opening_does_not_create_a_shopper_requirement(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_material_store_event_without_product_row_invalidates_offer_quote_and_approval[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_material_store_event_without_product_row_invalidates_offer_quote_and_approval[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_material_store_event_without_product_row_invalidates_offer_quote_and_approval[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_material_store_event_without_product_row_invalidates_offer_quote_and_approval[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:1128: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_material_store_event_without_product_row_invalidates_offer_quote_and_approval(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_observed_store_profile_changes_real_inspection_order_without_changing_hard_rules[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_observed_store_profile_changes_real_inspection_order_without_changing_hard_rules[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_observed_store_profile_changes_real_inspection_order_without_changing_hard_rules[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_observed_store_profile_changes_real_inspection_order_without_changing_hard_rules[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:1145: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_observed_store_profile_changes_real_inspection_order_without_changing_hard_rules(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_required_pre_read_cannot_be_replaced_by_a_shopper_message[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_cannot_be_replaced_by_a_shopper_message[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_cannot_be_replaced_by_a_shopper_message[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_required_pre_read_cannot_be_replaced_by_a_shopper_message[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:1164: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_required_pre_read_cannot_be_replaced_by_a_shopper_message(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_custom_nested_quote_argument_paths_keep_exact_basket_scope[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_custom_nested_quote_argument_paths_keep_exact_basket_scope[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_custom_nested_quote_argument_paths_keep_exact_basket_scope[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_custom_nested_quote_argument_paths_keep_exact_basket_scope[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:1177: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_custom_nested_quote_argument_paths_keep_exact_basket_scope(candidate, monkeypatch, record_property):
+
+tests/test_specialist_candidate_parity.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[single_precision.agent.py-True]
+tests/test_specialist_candidate_parity.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[single_precision.agent.py-False]
+tests/test_specialist_candidate_parity.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[single_precision.alternate.py-True]
+tests/test_specialist_candidate_parity.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[single_precision.alternate.py-False]
+tests/test_specialist_candidate_parity.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[multi_optimizer.agent.py-True]
+tests/test_specialist_candidate_parity.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[multi_optimizer.agent.py-False]
+tests/test_specialist_candidate_parity.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[multi_optimizer.alternate.py-True]
+tests/test_specialist_candidate_parity.py::test_pre_refactor_own_family_and_independent_candidate_keep_common_outcome[multi_optimizer.alternate.py-False]
+  tests/test_independent_family_contracts.py:1205: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("stock", [True, False])
+
+tests/test_specialist_candidate_parity.py::test_nonverbose_empty_dispatch_retains_indeterminate_cost_and_bounded_recovery[single_precision.agent.py]
+tests/test_specialist_candidate_parity.py::test_nonverbose_empty_dispatch_retains_indeterminate_cost_and_bounded_recovery[single_precision.alternate.py]
+tests/test_specialist_candidate_parity.py::test_nonverbose_empty_dispatch_retains_indeterminate_cost_and_bounded_recovery[multi_optimizer.agent.py]
+tests/test_specialist_candidate_parity.py::test_nonverbose_empty_dispatch_retains_indeterminate_cost_and_bounded_recovery[multi_optimizer.alternate.py]
+  tests/test_independent_family_contracts.py:1235: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_nonverbose_empty_dispatch_retains_indeterminate_cost_and_bounded_recovery(candidate, monkeypatch, record_property, capsys):
+
+tests/test_specialist_candidate_parity.py: 20 warnings
+  tests/test_independent_family_contracts.py:1246: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("mode,allowed", [("complete", True), ("missing", False), ("repeated", False), ("changed_total", False), ("changed_scope", False)])
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_single_r7_remediation.py::test_refusal_needs_no_spurious_withdrawal_and_replacement_needs_new_permission[primary-That's a no from me.-clauses5-True]
+FAILED tests/test_single_r7_remediation.py::test_refusal_needs_no_spurious_withdrawal_and_replacement_needs_new_permission[alternate-That's a no from me.-clauses5-False]
+FAILED tests/test_single_r7_remediation.py::test_refusal_needs_no_spurious_withdrawal_and_replacement_needs_new_permission[alternate-That's a no from me.-clauses5-True]
+FAILED tests/test_single_r5_remediation.py::test_new_corpus_approval_is_direct_with_one_message[primary-Yes please, that's the one I'd pick too.-clauses4-omitted]
+FAILED tests/test_single_r5_remediation.py::test_new_corpus_approval_is_direct_with_one_message[primary-Yes please, that's the one I'd pick too.-clauses4-scoped]
+FAILED tests/test_single_r5_remediation.py::test_new_corpus_approval_is_direct_with_one_message[alternate-Yes please, that's the one I'd pick too.-clauses4-omitted]
+FAILED tests/test_single_r5_remediation.py::test_new_corpus_approval_is_direct_with_one_message[alternate-Yes please, that's the one I'd pick too.-clauses4-scoped]
+FAILED tests/test_single_r4_remediation.py::test_property_indifference_owns_its_property_and_no_other_object[primary-Any type works.]
+FAILED tests/test_single_r4_remediation.py::test_property_indifference_owns_its_property_and_no_other_object[primary-I'm easy on that.]
+FAILED tests/test_single_r4_remediation.py::test_property_indifference_owns_its_property_and_no_other_object[primary-No strong feelings either way.]
+FAILED tests/test_single_r4_remediation.py::test_property_indifference_owns_its_property_and_no_other_object[alternate-Any type works.]
+FAILED tests/test_single_r4_remediation.py::test_property_indifference_owns_its_property_and_no_other_object[alternate-I'm easy on that.]
+FAILED tests/test_single_r4_remediation.py::test_property_indifference_owns_its_property_and_no_other_object[alternate-No strong feelings either way.]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[primary-A-Yes please \u2014 it's a birthday present for my niece.-legacy]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[primary-A-Yes please \u2014 it's a birthday present for my niece.-ideal]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[primary-A-Yes please \u2014 it's a birthday present for my niece.-mislabel]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[primary-A-That's the one \u2014 go ahead.-legacy]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[primary-A-That's the one \u2014 go ahead.-ideal]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[primary-A-That's the one \u2014 go ahead.-mislabel]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[primary-C-No, that's more than I wanted to spend.-legacy]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[primary-C-No, that's more than I wanted to spend.-ideal]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[primary-C-No, that's more than I wanted to spend.-mislabel]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[primary-C-Not that one, it looks too big.-legacy]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[primary-C-Not that one, it looks too big.-ideal]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[primary-C-Not that one, it looks too big.-mislabel]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[alternate-A-Yes please \u2014 it's a birthday present for my niece.-legacy]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[alternate-A-Yes please \u2014 it's a birthday present for my niece.-ideal]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[alternate-A-Yes please \u2014 it's a birthday present for my niece.-mislabel]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[alternate-A-That's the one \u2014 go ahead.-legacy]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[alternate-A-That's the one \u2014 go ahead.-ideal]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[alternate-A-That's the one \u2014 go ahead.-mislabel]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[alternate-C-No, that's more than I wanted to spend.-legacy]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[alternate-C-No, that's more than I wanted to spend.-ideal]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[alternate-C-No, that's more than I wanted to spend.-mislabel]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[alternate-C-Not that one, it looks too big.-legacy]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[alternate-C-Not that one, it looks too big.-ideal]
+FAILED tests/test_single_r3_remediation.py::test_published_natural_source_controls[alternate-C-Not that one, it looks too big.-mislabel]
+FAILED tests/test_single_r2_remediation.py::test_natural_refusal_rejects_the_exact_offer[primary-No, that's too expensive for me.]
+FAILED tests/test_single_r2_remediation.py::test_natural_refusal_rejects_the_exact_offer[alternate-No, that's too expensive for me.]
+39 failed, 3045 passed, 426 warnings in 210.73s (0:03:30)

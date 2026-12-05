@@ -380,3 +380,13 @@ unchanged. Both candidates run against identical external contract worlds throug
 measure a live score, discovery rate or future price/stock guarantee. Ambiguous
 identity, missing cost/authority, exhausted question reserves and incomplete global
 inventory remain unresolved rather than weakening a hard condition or objective.
+
+
+## Seventh-review repair
+
+The current repair is documented in
+[the seventh repair record](../../notes/six-candidate-r7-remediation.md), with
+family-specific source ownership, completion and monetary changes, validation
+and remaining semantic limits. The primary is revision v10; the independent
+alternative is revision v8. These are development candidates derived from the
+unchanged frozen v1 base, not a measured improvement or automatic promotion.

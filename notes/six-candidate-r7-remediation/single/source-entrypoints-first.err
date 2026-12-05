@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r7-remediation/single/replay_entrypoints.py", line 37, in <module>
+    Base = definitions('base7', SINGLE/'base7.py', omit={'AGENTS'}, stop='load_agent')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r7-remediation/single/replay_entrypoints.py", line 33, in definitions
+    exec(compile(tree, str(path), 'exec'), module.__dict__)
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-probes/round13-ec62c34/single/base7.py", line 17, in <module>
+    from harness import *  # noqa: F401,F403
+    ^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'harness'

@@ -116,3 +116,13 @@ No local stock check reserves an item or controls a future external price change
 The final task handoff records exact source digests, byte counts and test totals;
 the packager records artifact provenance separately. Source size remains below
 900,000 UTF-8 bytes with no compression, encoding, dynamic loading or padding.
+
+
+## Seventh-review repair
+
+The current repair is documented in
+[the seventh repair record](../../notes/six-candidate-r7-remediation.md), with
+family-specific source ownership, completion and monetary changes, validation
+and remaining semantic limits. The primary is revision v10; the independent
+alternative is revision v8. These are development candidates derived from the
+unchanged frozen v1 base, not a measured improvement or automatic promotion.

@@ -143,7 +143,7 @@ Git paths and an original-manifest witness. The builder verifies these before
 any output changes; replacing expected snapshot hashes cannot bless edits.
 Never rebuild or alter the snapshot or frozen mixed_adaptive.v1. The repaired
 active mixed source is `implementations/mixed_adaptive/agent.py`, identified as
-`mixed_adaptive.orchestrator.v9`. It retains its own broad orchestration design;
+`mixed_adaptive.orchestrator.v10`. It retains its own broad orchestration design;
 do not copy substantial specialist engines or prompts into it. Legacy
 common modules `profile_support.py`, `strategy_engine.py`, `clarification.py`,
 `decision_support.py` and `mining_runtime.py` remain regression inputs for the
@@ -405,3 +405,33 @@ base, control and winner record. Source gates precede committed-input builds
 and a fresh whole generated-artifact suite. Approved model roles, non-thinking
 controls, actual dispatch caps, budgets, deadlines, stock/cost/procedure gates
 and strict UTF-8 size below 900000 bytes remain unchanged.
+
+
+## Seventh six-candidate repair
+
+The independently settled scope is `notes/wesley-six-candidate-r7-assessment.md`,
+with the fixture and causal qualifications in
+`notes/wesley-six-candidate-r7-feedback.md`. Implementation and fresh evidence
+belong in `notes/six-candidate-r7-remediation.md` and its evidence directory.
+The repaired primaries use v10 and the independent alternatives v8. Keep the
+six filenames, separate controllers and frozen development-base identities.
+
+Validate local source/act ownership before discharging a requirement. An
+accepted outer reply, split false role, complete flag or same-call meaning
+witness cannot consume independent product, delivery, quantity or other duties.
+Keep residuals through omitted updates. Preserve valid typed handoff, scoped
+indifference, soft preferences, actual refusal and later fresh approval. Handle
+complete monetary operator and negation scope before inner comparisons.
+Do not replace an old veto list with another closed courtesy prerequisite or
+claim that source alignment proves arbitrary natural-language meaning.
+
+Use all published R10-R13 conditions as development regressions with applicable
+protocol roles, whole/split false labels, honest/unknown/residual and opposite
+polarity controls. Preserve existing behavioral assertions; only the current
+MIXED alternate identity selector changes v7 to v8. Source gates must bind
+stable source/test bytes before committed-input builds and the complete new
+artifact suite. All old review/probe/output/manifest/baseline/control/winner
+bytes remain unchanged. Preserve approved non-thinking model roles, actual
+dispatch caps, budgets, deadlines, stock/cost/procedure gates and strict UTF-8
+source size below 900000 bytes. Do not inspect a future reviewer corpus before
+the next repaired source freeze.

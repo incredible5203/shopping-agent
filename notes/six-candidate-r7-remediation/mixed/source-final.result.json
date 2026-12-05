@@ -1,0 +1,72 @@
+{
+  "command": [
+    "/root/.pyenv/versions/3.12.15/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_mixed_alternate_contracts.py",
+    "tests/test_mixed_candidate_parity.py",
+    "tests/test_mixed_r2_remediation.py",
+    "tests/test_mixed_r3_remediation.py",
+    "tests/test_mixed_r4_remediation.py",
+    "tests/test_mixed_r5_remediation.py",
+    "tests/test_mixed_r6_remediation.py",
+    "tests/test_mixed_r7_remediation.py",
+    "tests/test_mixed_round4_remediation.py",
+    "tests/test_mixed_semantic_update.py",
+    "tests/test_mixed_six_remediation.py",
+    "tests/test_mixed_v2_remediation.py",
+    "--junitxml=/work/_tensor/oro/private/oro/notes/six-candidate-r7-remediation/mixed/source-final.xml"
+  ],
+  "environment": {
+    "PYTHONPATH": "/tmp/oro-private-test-deps",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "ORO_PARITY_ARTIFACTS": "0"
+  },
+  "exit_code": 1,
+  "inputs_unchanged": true,
+  "before": {
+    "implementations/mixed_adaptive/agent.py": "413bec5f3497d46838e1bd35588e74e0d59970e67b37970ceaed76bc6e2224be",
+    "implementations/mixed_adaptive/alternate.py": "8706ef94c6528a53629b905c2361613915b979054e1d58041e0b563d2442ece4",
+    "tests/test_mixed_alternate_contracts.py": "6f48c0a63f93114162506fa905a64bbf7fcc5084f1a0a987fcdbe29c3f8feacc",
+    "tests/test_mixed_candidate_parity.py": "463f632e68b443b970e2c7628733d35dabbbc08d8f5dd049c0ad75eb07314adf",
+    "tests/test_mixed_r2_remediation.py": "9935aa87a913abb1118a58dbcf562e0bdf6164ccfac991061a5890b997b12f55",
+    "tests/test_mixed_r3_remediation.py": "10d38a12242f8cac580415a37a19156419c0dbadbe59e1605766595202ba6c54",
+    "tests/test_mixed_r4_remediation.py": "1057619bf84d9297e684a9eacfd1840764c5313ae8648978289e562ef62872ab",
+    "tests/test_mixed_r5_remediation.py": "15c2c89af2a2517a382faada768bb8fe975c93502dc17f5093fdf2a0118cfa6a",
+    "tests/test_mixed_r6_remediation.py": "4e50d93339c29648928508b33c383bb494c66a5bdcfbf00b7d6e490c5ff9c6db",
+    "tests/test_mixed_r7_remediation.py": "2414e9a3a36c2ce5829e4a66e18b3a777676215124174ca77b64bc439ed955fd",
+    "tests/test_mixed_round4_remediation.py": "857d8231b1395ef167899376c4c37b5cff9b0a762ab27662c8a0ea33ab9af6ba",
+    "tests/test_mixed_semantic_update.py": "3216e205d618ef5ca02a76b13e4cc4469068df19ac5a0e1b24918d4b1c67659a",
+    "tests/test_mixed_six_remediation.py": "5df64ae27be0404f3d7be36cda504daf913af0a78551cedb2afbc19475f9d9ca",
+    "tests/test_mixed_v2_remediation.py": "77ea945793ca6def7c1ea6aaa1eeacd8c50f109a8578bbe2eb7cacf44ac38ddd"
+  },
+  "after": {
+    "implementations/mixed_adaptive/agent.py": "413bec5f3497d46838e1bd35588e74e0d59970e67b37970ceaed76bc6e2224be",
+    "implementations/mixed_adaptive/alternate.py": "8706ef94c6528a53629b905c2361613915b979054e1d58041e0b563d2442ece4",
+    "tests/test_mixed_alternate_contracts.py": "6f48c0a63f93114162506fa905a64bbf7fcc5084f1a0a987fcdbe29c3f8feacc",
+    "tests/test_mixed_candidate_parity.py": "463f632e68b443b970e2c7628733d35dabbbc08d8f5dd049c0ad75eb07314adf",
+    "tests/test_mixed_r2_remediation.py": "9935aa87a913abb1118a58dbcf562e0bdf6164ccfac991061a5890b997b12f55",
+    "tests/test_mixed_r3_remediation.py": "10d38a12242f8cac580415a37a19156419c0dbadbe59e1605766595202ba6c54",
+    "tests/test_mixed_r4_remediation.py": "1057619bf84d9297e684a9eacfd1840764c5313ae8648978289e562ef62872ab",
+    "tests/test_mixed_r5_remediation.py": "15c2c89af2a2517a382faada768bb8fe975c93502dc17f5093fdf2a0118cfa6a",
+    "tests/test_mixed_r6_remediation.py": "4e50d93339c29648928508b33c383bb494c66a5bdcfbf00b7d6e490c5ff9c6db",
+    "tests/test_mixed_r7_remediation.py": "2414e9a3a36c2ce5829e4a66e18b3a777676215124174ca77b64bc439ed955fd",
+    "tests/test_mixed_round4_remediation.py": "857d8231b1395ef167899376c4c37b5cff9b0a762ab27662c8a0ea33ab9af6ba",
+    "tests/test_mixed_semantic_update.py": "3216e205d618ef5ca02a76b13e4cc4469068df19ac5a0e1b24918d4b1c67659a",
+    "tests/test_mixed_six_remediation.py": "5df64ae27be0404f3d7be36cda504daf913af0a78551cedb2afbc19475f9d9ca",
+    "tests/test_mixed_v2_remediation.py": "77ea945793ca6def7c1ea6aaa1eeacd8c50f109a8578bbe2eb7cacf44ac38ddd"
+  },
+  "suites": [
+    {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "22",
+      "skipped": "0",
+      "tests": "1889",
+      "time": "237.696",
+      "timestamp": "2026-12-05T04:04:31.415511+01:00",
+      "hostname": "136-243-149-53.ptr"
+    }
+  ]
+}

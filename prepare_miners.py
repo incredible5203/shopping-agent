@@ -18,9 +18,9 @@ APPROVED_MODEL_ROLES = {
     "FALLBACK": "openai/gpt-6-luna",
 }
 IMPLEMENTATIONS = {
-    "single_precision": {"id": "single_precision.verification_fsm.v9", "kind": "independent", "sources": ["implementations/single_precision/agent.py"]},
-    "multi_optimizer": {"id": "multi_optimizer.constraint_table.v9", "kind": "independent", "sources": ["implementations/multi_optimizer/agent.py"]},
-    "mixed_adaptive": {"id": "mixed_adaptive.orchestrator.v9", "kind": "orchestration", "sources": ["implementations/mixed_adaptive/agent.py"], "manifest": "miners/refactor-control.json"},
+    "single_precision": {"id": "single_precision.verification_fsm.v10", "kind": "independent", "sources": ["implementations/single_precision/agent.py"]},
+    "multi_optimizer": {"id": "multi_optimizer.constraint_table.v10", "kind": "independent", "sources": ["implementations/multi_optimizer/agent.py"]},
+    "mixed_adaptive": {"id": "mixed_adaptive.orchestrator.v10", "kind": "orchestration", "sources": ["implementations/mixed_adaptive/agent.py"], "manifest": "miners/refactor-control.json"},
 }
 LEGACY_MODULES = ("profile_support.py", "strategy_engine.py", "clarification.py", "decision_support.py", "mining_runtime.py")
 FAMILIES = {
@@ -323,7 +323,7 @@ def render_independent_readme(spec, baseline, source, role, implementation):
     alternate = ROOT / "implementations" / baseline["family"] / "alternate.py"
     alternatives = ""
     if alternate.is_file():
-        alternatives = """\n## Two current review candidates\n\n[agent.py](agent.py) retains this repaired architecture.\n[agent_v1.py](agent_v1.py) is the independent alternative, built from\n`implementations/""" + baseline["family"] + """/alternate.py`. The filename was explicitly\nselected by the user; it is not the earlier reviewed v1 snapshot. That original\nis preserved under `controls/reviewed_agent_v1/` with Git witnesses.\nThe [six-candidate manifest](../six-candidates.json) identifies the six current\nreview targets across three families. See the [current repair and validation record](../../notes/six-candidate-r6-remediation.md).\nBuild/check both slots with `python3 prepare_six_miners.py` after the active\nsource/artifact inputs are committed. Neither slot is automatically registered.\n"""
+        alternatives = """\n## Two current review candidates\n\n[agent.py](agent.py) retains this repaired architecture.\n[agent_v1.py](agent_v1.py) is the independent alternative, built from\n`implementations/""" + baseline["family"] + """/alternate.py`. The filename was explicitly\nselected by the user; it is not the earlier reviewed v1 snapshot. That original\nis preserved under `controls/reviewed_agent_v1/` with Git witnesses.\nThe [six-candidate manifest](../six-candidates.json) identifies the six current\nreview targets across three families. See the [current repair and validation record](../../notes/six-candidate-r7-remediation.md).\nBuild/check both slots with `python3 prepare_six_miners.py` after the active\nsource/artifact inputs are committed. Neither slot is automatically registered.\n"""
     return f"""# {spec['title']}
 
 Current implementation: **`{implementation['id']}`**, {origin} {mechanism}.

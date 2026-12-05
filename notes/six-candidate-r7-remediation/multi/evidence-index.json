@@ -1,0 +1,2827 @@
+{
+  "status": "source family repaired and independently regression checked; generated delivery requires root gate",
+  "review_checkpoint": "6afd2bf3fc20dddcd380f7b76527a6e8fc750ea6",
+  "scope": "offline own current source entrypoints; no build, winner execution, external inference or submission",
+  "identities": [
+    "multi_optimizer.constraint_table.v10",
+    "multi_optimizer.basket_frontier.v8"
+  ],
+  "source_inputs": {
+    "implementations/multi_optimizer/agent.py": {
+      "bytes": 275129,
+      "sha256": "963bc9372338b5d5853c6e20c71e95f9ecaf1b287bd58cb8f21a4394943ed0bd"
+    },
+    "implementations/multi_optimizer/alternate.py": {
+      "bytes": 190352,
+      "sha256": "73c4f035037334c343b1e7552c95cee6193e320ee2738a08778a2d80f23c399e"
+    }
+  },
+  "final_r7_test": {
+    "bytes": 12628,
+    "sha256": "0a9e5000cafa54f5ae3041680b1474e10d1025267de27baea53d7c8c75e5e6db"
+  },
+  "final_r7_cases": 912,
+  "reports": {
+    "delivery-family-gate": {
+      "tests": 2729,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "delivery-parity-gate": {
+      "tests": 210,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "closed-acknowledgement-gate": {
+      "tests": 1096,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "entrypoint_traces": 184,
+  "protected_original_count": 637,
+  "protected_originals": {
+    "miners/02_multi_optimizer/REVIEW_Wesley_six_candidates_r7.md": {
+      "bytes": 15831,
+      "sha256": "526d00f5bb55bb1f778fc3138c0199753c3043d8cf8105ae2285923c8f5284be"
+    },
+    "miners/02_multi_optimizer/baselines/v1/agent.py": {
+      "bytes": 92883,
+      "sha256": "346255585cab66a1287bafc30c9b7188cde4b6d108c8525d038abb7e9eed48a9"
+    },
+    "miners/02_multi_optimizer/controls/reviewed_agent_v1/README.md": {
+      "bytes": 2353,
+      "sha256": "9058144f3bf76ad9fce2a70d76b15a662d9a6622800a3abfe2b26b85547c0bb5"
+    },
+    "miners/02_multi_optimizer/controls/reviewed_agent_v1/REVIEW_Wesley_agent_v1.md": {
+      "bytes": 22043,
+      "sha256": "5d24b127fe3b276b7497972737801e75062c57e6b6069f8885a0e625d9eba079"
+    },
+    "miners/02_multi_optimizer/controls/reviewed_agent_v1/agent.py": {
+      "bytes": 180792,
+      "sha256": "012e17c8fa5d22ce8f978a4a2e7525d41c40156d316868a804aeb4771bd93044"
+    },
+    "miners/02_multi_optimizer/controls/reviewed_agent_v1/agent_v1.py": {
+      "bytes": 180792,
+      "sha256": "012e17c8fa5d22ce8f978a4a2e7525d41c40156d316868a804aeb4771bd93044"
+    },
+    "miners/02_multi_optimizer/controls/reviewed_agent_v1/registry.json": {
+      "bytes": 3829,
+      "sha256": "312c9245594fa846b61e47a07a63f3c04ae267248e30c65880bb4e4de6b3ba82"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/heldout10.py": {
+      "bytes": 5075,
+      "sha256": "da2429305d4b561f561b0ff50aafbc7b4c0f0f084ddde6da0ecfc28aba6a7487"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/independence/prompts.out": {
+      "bytes": 579,
+      "sha256": "eb565e3fedd589388773d508ccffda87b159c9e1983dca563d43896fa78f9b50"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/independence/structure.out": {
+      "bytes": 1448,
+      "sha256": "565b4ed230fc73808852622738219ef9ac77b9fb558913b4d01f58b79c67764b"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/independence/winners.out": {
+      "bytes": 347,
+      "sha256": "5f064d16cab3ba7ca9026ad4fdbf6b6aa860cb50baa1d43d93f6d967ce97084e"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/mixed/common7.py": {
+      "bytes": 3045,
+      "sha256": "52e66f1d4cac88c1bc7b933fc3f6df0f4e98a000ef729abbcf24c15c204bc0ec"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/mixed/dbg_x0_price.py": {
+      "bytes": 1133,
+      "sha256": "6dbb9b845d9450a1a7c6c28ee5972bb14420209d80d69d76cde96f739ebfebb3"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/mixed/p7_e2e_recovery.py": {
+      "bytes": 2319,
+      "sha256": "720e0c5d7b7e2bcb8ec6614980f0876a40da8d2a4483ecdb033dc52f7171e249"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/mixed/p7_e2e_suite.py": {
+      "bytes": 8262,
+      "sha256": "8e6bd0a05ff8305b068e0d46d1fa9f9f877f93133e23497ec039bac5a44419ce"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/mixed/p7_e2e_tf6.py": {
+      "bytes": 1344,
+      "sha256": "dee58d83586499e5b52ff0e51aa71f1688b30dc2ef03682225264c36688ff94a"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/mixed/p7_reply_forms.py": {
+      "bytes": 1856,
+      "sha256": "009e40722e93bb8ee006bd3acf2fb2d37c219adf8f3b43dc997714d9ac22bc2c"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/mixed/p7_supersede.py": {
+      "bytes": 2733,
+      "sha256": "3c23f9e06b9ecec2fda52f113e79b2e591e2455c79c4d0cf86665d6b7896e237"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/mixed/p7_x0_hidden_need.py": {
+      "bytes": 1930,
+      "sha256": "0875020f427d52a6faf4f06092c11d941ff5b35409e44349a846b228ec8f7498"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/mixed/p7_x0_revision_replies.py": {
+      "bytes": 3592,
+      "sha256": "c11efd41391dce4d7e80bf03fe5070462e172301fe4807ce69cef55857a9e08e"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/mixed/p7_x0_yes_value.py": {
+      "bytes": 1002,
+      "sha256": "8d47f2c6e069ffc585c64390f6ea6f0bca915b40993872391632e16fc2f25180"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/mixed/p7_x1_fuzz_newkeys.py": {
+      "bytes": 5037,
+      "sha256": "2916213d37f7f668755baf524d681c23dc63b82481953b40e7d1a05132b94d4c"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/mixed/p7_x1_msglen.py": {
+      "bytes": 2072,
+      "sha256": "b1893ce52306670ed440604d3ec45c02446caf8bfd81c1845af72f8889271f3b"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/mixed/p7_x1_nulls.py": {
+      "bytes": 1094,
+      "sha256": "228813c3dcd5796660c5a8bf5c565d7613d93cf388f538441ebdb6abbac5fc67"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/mixed/p7_x1_polarity.py": {
+      "bytes": 5718,
+      "sha256": "05457b7059266e4d91f392aa25e4c254e8019fbe5dff1846c756d4d941c1dbd5"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/mixed/p7_x1_polarity_e2e2.py": {
+      "bytes": 2619,
+      "sha256": "a8099ca24e5e51b8c79bc42e7719213353798a3bf373a802e4e9d3982bff15b6"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/mixed/p7_x1_residual.py": {
+      "bytes": 3258,
+      "sha256": "c245e12e61e781810f82f1bf5e1e60fac2c30a94640666ed1d8f382b39a81e42"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/mixed/r10_x1_heldout_cartworld.out": {
+      "bytes": 8975,
+      "sha256": "e3c123bece23c285df1823eae9f75757690cce4d8e90ca4d8207b8aa03273b40"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/mixed/r10_x1_heldout_cartworld.py": {
+      "bytes": 2935,
+      "sha256": "b9f0aa2e1ff0cf5bf5be48f3eeef171e280de2cba060d75a6e1a72f0eb7189e7"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/mixed/r10_x2_heldout_suite.out": {
+      "bytes": 11357,
+      "sha256": "c2732262441d1249966994bc6d5c47ef3f22e11471f317fe91065f707e398e19"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/mixed/r10_x2_heldout_suite.py": {
+      "bytes": 1939,
+      "sha256": "ab6f59fa2df09ba442f753952b491e7e0f8f613b5399a5d565c0fc76e1dd48fd"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/mixed/r10_x3_heldout_hidden.out": {
+      "bytes": 5030,
+      "sha256": "3504b79e34a293febbc1df2c69a5a2a196df048324f87bb13449c844daebeb62"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/mixed/r10_x3_heldout_hidden.py": {
+      "bytes": 1663,
+      "sha256": "0296652456fac9c8556c68d52b4810179dcf44022f475fcf4b72290a9aa83730"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/mixed/r8_x3_natural_corpus.py": {
+      "bytes": 3695,
+      "sha256": "725ef110b6b6665a3dafb9adaaf0b53cf623bd0c2f90ba01741f31b4321802b1"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/mixed/r8_x4_reply_forms.py": {
+      "bytes": 701,
+      "sha256": "42c3bc36a7669008df05f095f2b5f0547ed4986f0b5409bd8a7c073bfafe81bb"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/mixed/r8_x5_corpus_e2e.py": {
+      "bytes": 1836,
+      "sha256": "6da56aa3ad4fe42af563b2825e816be89f57f56b451d0c435ea470622da0bab6"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/mixed/tf6world.py": {
+      "bytes": 14890,
+      "sha256": "28dedd867a5f1e554d3c6d5755d66a50715ca9a72f989166244b6a779d8b387f"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/mixed/x0world.py": {
+      "bytes": 17884,
+      "sha256": "2591e1efb8f9fdc537acd87da8814b474bc13aec9f71809d7bd9d6994cde72d3"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/mixed/x1world.py": {
+      "bytes": 21568,
+      "sha256": "34adf2cfacadb4ba1875042203a7e31b448f015a0fb098c5798a8fa0c21ee23c"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/multi/h7.py": {
+      "bytes": 19256,
+      "sha256": "c3d22f566d0ece6d1479dfff729132b43e7dc706713314c93baf568d22a9b163"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/multi/q01_condition_backstop.py": {
+      "bytes": 4830,
+      "sha256": "750a89ac92d83d22683d9876133e18be9be458e5585ba200f9bc9052cc2d7520"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/multi/q02_refusal_need.py": {
+      "bytes": 3195,
+      "sha256": "03f76c64357bb9e571fd2e1386dda113e0f3336ddf5e658c8a019c06b7e2430b"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/multi/q02b_confirm.py": {
+      "bytes": 1413,
+      "sha256": "93cbdddb5b6daf48a622e32792582d77a0ea7eea6a52ef33c5e0bff8673af264"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/multi/q03_fact_answers.py": {
+      "bytes": 4560,
+      "sha256": "55a038c78ddbdc874b627fbc955853c0f307cdae1d511d4c5bb1a54adb916943"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/multi/q04_before_cart.py": {
+      "bytes": 8816,
+      "sha256": "508ec2563bfe641c1867ee22398284d67b9b7e83e98bbc9cba76877c605f60c9"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/multi/q04b_trace.py": {
+      "bytes": 1024,
+      "sha256": "ede599551c8cc6ed10621410a0276078fc13d0bfdbd173efa635258ddd766255"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/multi/q04c_duty_variants.py": {
+      "bytes": 1570,
+      "sha256": "530a192635231d572bf90e00ba4bafae0b19a5b792ce695a3aab24e57c226b17"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/multi/q05_budget_conditions.py": {
+      "bytes": 3324,
+      "sha256": "cad712bef891405e61d094635b152aec9db99ae68684cec6541827aec01aed2b"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/multi/q06_stock_strict.py": {
+      "bytes": 4784,
+      "sha256": "e0d16473ff8d4a42d35b5da4c8759574e4300fe82b6f981fe0d2fa6153dc4248"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/multi/q07_pareto.py": {
+      "bytes": 3293,
+      "sha256": "d265aa1c014c063cbefa925779cbff227eb9c8ef5c93629409d27ce9acba48d5"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/multi/q08_oracle.py": {
+      "bytes": 7085,
+      "sha256": "1ad4f11a58b651eb0047e2a76deef93d34008baf24988142fd18987a7bc943e9"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/multi/q09_cpu_slice.py": {
+      "bytes": 798,
+      "sha256": "9eb2af102eaf699101fd46c93d7077a75f1cf9df93ebaa61c165c894061c34da"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/multi/q10_time_billing.py": {
+      "bytes": 3691,
+      "sha256": "d742a4340d91e37b8a0819a3e6da493f35cabf043659ce9456fe9361a8889498"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/multi/q10b_overrun_sweep.py": {
+      "bytes": 1116,
+      "sha256": "f79827288eee4c03fb47858da3bfdaa736f3c9a970df5ec26c26b5dba46d414d"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/multi/q11_decoding.py": {
+      "bytes": 3443,
+      "sha256": "c415b6ff196008f29f66c3b14b490989923ae69768f804f9adbc119dd0e34f09"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/multi/q12_end_to_end.py": {
+      "bytes": 17636,
+      "sha256": "3863da25f8ad47dfa60e3b8b7ad9931b5f1eb1f12326272039a47423c5a9ec8d"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/multi/q12b_tf6_fallback.py": {
+      "bytes": 1657,
+      "sha256": "5f4d6127d4fad95fc6ba3abdf6ad05a693851db589ebe7f217d9db335f2092a3"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/multi/q13_pin_telemetry.py": {
+      "bytes": 754,
+      "sha256": "e84803be3899c7f3fb6a0a31329785d45174f60b2867e3b493393616a148fb49"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/multi/r10_m1_heldout_replies.out": {
+      "bytes": 14555,
+      "sha256": "01d6caf8930f5d058d90c4fbb20fc026253c1ec2b0929d2b0d18785d47301426"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/multi/r10_m1_heldout_replies.py": {
+      "bytes": 3328,
+      "sha256": "8ce267beeb1caa96f8d14c627df2afad7d7507772464201eb31e3429095a1294"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/multi/r10_m2_heldout_facts.out": {
+      "bytes": 4306,
+      "sha256": "c99b083f1ae9c94ff6e3b5d93af9e2e7e1836ca6e73936260198383573fde285"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/multi/r10_m2_heldout_facts.py": {
+      "bytes": 2510,
+      "sha256": "c8e244221de29500034a45db143b90b0ddcd44e7e66f634646eb459d480f4d51"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/multi/r10_m3_heldout_refusal_need.out": {
+      "bytes": 6988,
+      "sha256": "dddfdc43d24677cec97c88f9a30b680dfacd1436c47e645b759a10854188470e"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/multi/r10_m3_heldout_refusal_need.py": {
+      "bytes": 3139,
+      "sha256": "0a6ccc23bcd868ea2d49871a0dcf94e9d4167bb5849723d7160b5f6d836361a5"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/multi/r10_m4_heldout_budget.out": {
+      "bytes": 6966,
+      "sha256": "b74614e5ad71e73569ecde8d20cfd3b1c8c423217e5e81b45389f2772761a95a"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/multi/r10_m4_heldout_budget.py": {
+      "bytes": 1629,
+      "sha256": "6d3055018b0a0423fb2b88d39852e7bb4e4bc78e3e0614e329652db91d95fb36"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/multi/r8_m1_inclusive_budget.py": {
+      "bytes": 1290,
+      "sha256": "e89cd4508c4b5f63270053c85369d95400b072eb2c44f286145ead52d269d915"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/multi/r8_m2_refusal_need.py": {
+      "bytes": 3378,
+      "sha256": "cb01218bd1730c68caee75df8e24e4e7b94dc92ccec24a2936a12bf608a372e3"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/multi/r8_m3_natural_corpus.py": {
+      "bytes": 4064,
+      "sha256": "c30de121cbf5e51b74bff3582f4238318dcb42f75bc5de754f26e1ad5dd4e21c"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/mixed/dbg_x0_price.out": {
+      "bytes": 1831,
+      "sha256": "f61015674676142cc102db9675b517fae0b1b7b0a5e500e963283f79b87ecb2c"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/mixed/p7_e2e_recovery.out": {
+      "bytes": 672,
+      "sha256": "1f23b13f7a6259e0d80b452cf6fedc1e05f56535c719de75beacfac6023c5e29"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/mixed/p7_e2e_suite.out": {
+      "bytes": 3332,
+      "sha256": "9be89d511f18920258d4127023550e74a9f88a4b29875217fec1ff18f7d6e43d"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/mixed/p7_e2e_tf6.out": {
+      "bytes": 4623,
+      "sha256": "e1f712713a5cac2e5b3959a206a354200d5c88233ee21a701dc164978d1885d9"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/mixed/p7_reply_forms.out": {
+      "bytes": 2349,
+      "sha256": "d2e2c80def028318b3dc5a4f436134b7233421a64b767c30e2d589c27eac7917"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/mixed/p7_supersede.out": {
+      "bytes": 6241,
+      "sha256": "7d6c52ec2cc8e2c10c39c3e7790d05257d508e7ee15df998a45f520ac0d58327"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/mixed/p7_x0_hidden_need.out": {
+      "bytes": 6861,
+      "sha256": "aa2a39461688e4b027741d3c76dfce7888a124a77814bcb78b5555ffd441648c"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/mixed/p7_x0_revision_replies.out": {
+      "bytes": 2875,
+      "sha256": "f7b1686889dde46619bb21233d6c44d2e0528d3356bcf10be888f04400bb926a"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/mixed/p7_x0_yes_value.out": {
+      "bytes": 202,
+      "sha256": "9642b26277bbb1486d0462bc6707fa011f994e51f765804e31f7ee260bbbf935"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/mixed/p7_x1_fuzz_newkeys.out": {
+      "bytes": 384,
+      "sha256": "61bf16b27be29422d8251ca7b199d1fc661a145a867a4ce92386a824553aca49"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/mixed/p7_x1_msglen.out": {
+      "bytes": 673,
+      "sha256": "4ea094c945344fdaa91e416851897dbeb858340c8ead4be913345f1b3c5d4208"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/mixed/p7_x1_nulls.out": {
+      "bytes": 1441,
+      "sha256": "c9fab2e04d2892aea3c215b4059dccce8de6342dbf6b3d5a25637cd334ab5896"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/mixed/p7_x1_polarity.out": {
+      "bytes": 4848,
+      "sha256": "1572ccb8de438d12481b316a26836a53e5bb4db336aa4603ba1b3599a83ba8cd"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/mixed/p7_x1_polarity_e2e2.out": {
+      "bytes": 942,
+      "sha256": "3c57133063af3086022a52f566bd350c4b0fd8b13878b480e729f6f90906abb7"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/mixed/p7_x1_residual.out": {
+      "bytes": 8076,
+      "sha256": "4d2b01c002b5a68fd99b19c1a53b6376d1aef48283ce927435bdd72ce6e0767f"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/mixed/r8_x3_natural_corpus.out": {
+      "bytes": 4658,
+      "sha256": "4396aa49b366b5bf475e4785eb02a7dcc79898ea86a4211c80df629e47d981e6"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/mixed/r8_x4_reply_forms.out": {
+      "bytes": 1709,
+      "sha256": "fb831f6fe17b4cfda6b7c8683bc6bb306b7d1a3e181ebf17bbb21dec08cf41ec"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/mixed/r8_x5_corpus_e2e.out": {
+      "bytes": 6977,
+      "sha256": "72e995c424d0b0c0568f26e41bd7e10af49b967b5055c126ed1e97b874361140"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/multi/q01_condition_backstop.out": {
+      "bytes": 26182,
+      "sha256": "aff657895a2d8fcd01ae7b7b80c3e1344e2705bf90bf79f494c1b8c89739ab59"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/multi/q02_refusal_need.out": {
+      "bytes": 13118,
+      "sha256": "946d25d0fc9d928aa05fa6c3056cc7f55baf069cfa3d0cc5950496581d8f4f10"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/multi/q02b_confirm.out": {
+      "bytes": 1247,
+      "sha256": "5f6b5da37698e65f2a71ed4d50b33b8c9b3d21fb53d8d9852367ed95eac9c093"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/multi/q03_fact_answers.out": {
+      "bytes": 12382,
+      "sha256": "df139103f436b075f678a647a11d63ea57e162ebed4a37671b919186dccf7099"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/multi/q04_before_cart.out": {
+      "bytes": 15311,
+      "sha256": "cf8280d3ea40e15430be6d361931105720b27432a250681421c3ed0f370ce6d8"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/multi/q04b_trace.out": {
+      "bytes": 6519,
+      "sha256": "0ac5821d49b374fa9a2dc2e4b9cc2b3501080c2883c4d5e52200bbc5d38f887f"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/multi/q04c_duty_variants.out": {
+      "bytes": 5631,
+      "sha256": "de242b82db8382feec6b521aaf0b927c2718b3201ecca88011817883b42ad9ee"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/multi/q05_budget_conditions.out": {
+      "bytes": 2946,
+      "sha256": "954c0c0fceb7f8cec12c33c572c55060cf6526b0d1a13d8ada424dd2ce40d68b"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/multi/q06_stock_strict.out": {
+      "bytes": 3038,
+      "sha256": "c2165d67c0cc83cc2facdd278dd15a6c218f4e595d14e23967f302369ec2aac6"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/multi/q07_pareto.out": {
+      "bytes": 1553,
+      "sha256": "6b08399fc014ca2157a0bb26ece8332d7a9dbb378b06ac45021376d153711ef7"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/multi/q08_oracle.out": {
+      "bytes": 161,
+      "sha256": "87e16729efc721d70e27eaa918b3ad4fdfd49c3fd08a18eb59def914dfc58451"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/multi/q10_time_billing.out": {
+      "bytes": 3562,
+      "sha256": "a49e37afaf392bdf0feb92feeecb7a86afeb1f92e74ba6aa14a5038fb9c1740f"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/multi/q10b_overrun_sweep.out": {
+      "bytes": 133,
+      "sha256": "a147272c53e00ad3b43c9ad2a208b2ec26814c556c48e83de5f404ca6d78c34a"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/multi/q11_decoding.out": {
+      "bytes": 8307,
+      "sha256": "85a1e6fec0a009f6f9b7dde36f1739de0e15186d835d473d4b2a4ae8a0f15edf"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/multi/q12_end_to_end.out": {
+      "bytes": 11234,
+      "sha256": "d63a0eb339ac73ef7cb3266c19c2361818983bd2914db21774df7c0217ce1ce6"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/multi/q12b_tf6_fallback.out": {
+      "bytes": 1812,
+      "sha256": "5fa4847d85ddbd3d94d12ba1574be515cd6368a6fdce4dabe4af40bdd89abe95"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/multi/q13_pin_telemetry.out": {
+      "bytes": 852,
+      "sha256": "2b03b2e229979d26183deaa7cd233ffdc850738cb29a5f80acae4ce0a6333726"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/multi/r8_m1_inclusive_budget.out": {
+      "bytes": 1866,
+      "sha256": "7b016b2890973448502be55d2e01ffd4d450c32920be5d24854427d1ad5b8209"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/multi/r8_m2_refusal_need.out": {
+      "bytes": 5860,
+      "sha256": "5fe65287df3539baccc9e80c258173a27e18be13e929f0d1788f6e8a13e6d101"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/multi/r8_m3_natural_corpus.out": {
+      "bytes": 7390,
+      "sha256": "a39af9c3102431629074b6e51b0aec0398fe5bd64a14b5ee648bbb808d92b705"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/single/e2e7.out": {
+      "bytes": 15724,
+      "sha256": "21e7f88dd1057cdd30f3cf088ca4cc4324393fb343eb1f229c1aa9ddfd94c926"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/single/q02_tf6_faithful.out": {
+      "bytes": 1719,
+      "sha256": "cf5659b18586b8efdacef450a3d678e44fd9040f6a6adf2ada91f405a145fe2b"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/single/q03_new_condition.out": {
+      "bytes": 4716,
+      "sha256": "57f67f1ed158b8ac9df1984cfba077c97f2e04c7e38db6676e1a490bf52b5b25"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/single/q04_semantics.out": {
+      "bytes": 3149,
+      "sha256": "20ebd4555f6b4ffcb09cbaad1806d9a2e6b66e9ec8086347f0f6c87278c28a75"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/single/q04b_parent.out": {
+      "bytes": 420,
+      "sha256": "5fce8a358fd274319b6750466e53ad61253953b979904c6e38215b6b842b73ac"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/single/q05_liveness.out": {
+      "bytes": 3896,
+      "sha256": "cb5277fcd58c0ae4ba2def8be7c1a4b8fe07273d8723166eb57e4610c7b511f2"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/single/q06_compile.out": {
+      "bytes": 6810,
+      "sha256": "90868df3b014f445263ae32e753ac2db9054556d8427d5a79cfde1b240829004"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/single/q07_routing.out": {
+      "bytes": 5884,
+      "sha256": "7c2b3e81e67959111d6c45fcbaa5fc9a61b5d932bb70b99dd38302743612a02c"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/single/q08_replies.out": {
+      "bytes": 9410,
+      "sha256": "be83fe550bcf36f47dfa83877e5ffd157ec8b3c9098618e32e236de0103c4cf7"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/single/q08b_negated.out": {
+      "bytes": 10734,
+      "sha256": "3e498d81815e28baa139a9319da1a0876163308ce47365163509f4f21103bc94"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/single/q09_order_errors.out": {
+      "bytes": 2260,
+      "sha256": "80b70c09dcf8c16ff81cabed332869e5b281c495f053c08fc54d5c254bdb5e2d"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/single/q10_nobudget.out": {
+      "bytes": 1259,
+      "sha256": "a3131a76943f805104887cc2ceedacf8138ebf4a2a01be29f31724a5756e5c82"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/single/q11_hidden_order.out": {
+      "bytes": 1902,
+      "sha256": "d22229c103665f24730f0ff8f4bd92db0641c965f5bffb9d87ad3a9da56a4786"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/single/q12_decline_reason.out": {
+      "bytes": 898,
+      "sha256": "d1f8e96f9cc57c51f95cfaed71f549189aa7357b3f4cec47b262a4c38dcef51e"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/single/r01_residual_isolate.out": {
+      "bytes": 13824,
+      "sha256": "8e17ffd39d7b3b04e397157e648cdc300aad8f95000afeb1f674700e3b5481f7"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/single/r02_consent_tails.out": {
+      "bytes": 29970,
+      "sha256": "5d1da26e22ace769f2e5ffa6a95b3622ddbefb40055dcb81696699a11b509642"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/single/r03_not_polarity.out": {
+      "bytes": 10512,
+      "sha256": "d0732840de4fabd467e830844ec447eae19ac628fdd6bb9d6be0710633043dad"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/single/r04_parent_facts.out": {
+      "bytes": 13985,
+      "sha256": "b0f40da43723168f32b442bdd5c811dcffcd2b31435fd25fef20f0d20455fad9"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/single/r05_literal_value_check.out": {
+      "bytes": 10594,
+      "sha256": "f1d9af3bd86635c7f54b5a2991ae8b6936b1a89dc3f4086c5063d944561da4fa"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/single/r06_cart_cost.out": {
+      "bytes": 16632,
+      "sha256": "b311ff87f778e6e903dac71e1dd9232843103371527021b759d4cbc7c4fca593"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/single/r07_nulls_and_caps.out": {
+      "bytes": 4836,
+      "sha256": "3f69faecca1705b1ddf5a13763726b975ee6fa8082f6c165a5f078b0e98230dc"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/single/r08_time_and_ranking.out": {
+      "bytes": 5800,
+      "sha256": "a313caa0bc2cf55224ffdeafa665dbda56b308794858f495eafc6d1e3e6f8587"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/single/r09_status_checks.out": {
+      "bytes": 7646,
+      "sha256": "0ab81d60079c6727ac1fb07a9eef6145eb0595509aeeeb3e1189488aae20a95d"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/single/r10_member_order_cheapest.out": {
+      "bytes": 1562,
+      "sha256": "1fe1f095b63f3eb35e91313c3adb5cfa2ddabd11269071b77f7404242a771d83"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/single/r8_s1_inclusive_budget.out": {
+      "bytes": 7516,
+      "sha256": "708aeddd3037d2e4fac34b37eee6b29e39fd42bd0e98288c7f778faf529169ae"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/single/r8_s3_h4_restore.out": {
+      "bytes": 2988,
+      "sha256": "d5fd8b5df446328dfa74c1861311b3948fe1f8bacf36d73c884ea51def0fcf05"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/single/r8_s4_natural_corpus.out": {
+      "bytes": 46599,
+      "sha256": "845ba3bae7edbece5512b4a572fe17f541d40118e134c0b3433046202c98882a"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/single/r8_s5_condition_pairs.out": {
+      "bytes": 23142,
+      "sha256": "5fcbebd803964c048e72afcbfe059f510db30e2eb0a18bbf5428be44fb525052"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/rerun-round8/single/r8_s6_parent_facts_atmost.out": {
+      "bytes": 13985,
+      "sha256": "b0f40da43723168f32b442bdd5c811dcffcd2b31435fd25fef20f0d20455fad9"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/base7.py": {
+      "bytes": 4722,
+      "sha256": "59461e0c82b4cc28c8c356bac71263f0d9dc416d19cea93b9a7cb7e840bb3037"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/e2e7.py": {
+      "bytes": 7598,
+      "sha256": "75461dc16ef305f545a11689b68252db1ec6108da81df42af106a16049bd2cd6"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/e2e_src.py": {
+      "bytes": 9627,
+      "sha256": "74814a46669106e8519764dde2ec2595f000b65e670be25471d48b0c79bda4eb"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/q02_tf6_faithful.py": {
+      "bytes": 8402,
+      "sha256": "980823b920d8a9470fa95e9ded182dae78c7298204352218e7f2ed1511f7738f"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/q03_new_condition.py": {
+      "bytes": 3618,
+      "sha256": "934ed5a76dbe0563e406f87a4dd35ae7060f6eb7dd638dd2e6c209af1c970076"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/q04_semantics.py": {
+      "bytes": 5474,
+      "sha256": "4c0d2b099d5eade0d1af481f66a202de6b929782e4c7e0592c4d600d78fe48a6"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/q04b_parent.py": {
+      "bytes": 2566,
+      "sha256": "f91c9d0ee2639959fedbad800f5431976bbcf03d8f1f93dd09cb5e90e435034e"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/q05_liveness.py": {
+      "bytes": 3748,
+      "sha256": "3cffed9774a6a9bee91e1e230a3a24c70d29cd6c137521a935c0357cfe874f30"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/q06_compile.py": {
+      "bytes": 3649,
+      "sha256": "e08130c6dc739e80c9705b72ed832570ea0f12d3cb9f68486d9592fcb1026437"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/q07_routing.py": {
+      "bytes": 2724,
+      "sha256": "f779c5234cba0b2b430ae2e8c39c842247730f2e0e04494a89c17c09d543dc63"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/q08_replies.py": {
+      "bytes": 3113,
+      "sha256": "5be8f97a090369bf19d361b80fc3fdecb0ce251b8615ced1372ce5b341087a26"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/q08b_negated.py": {
+      "bytes": 813,
+      "sha256": "83a7a3a1d8ded8f5c77acfd14a7d4fb97183679624b4da8be5848a4fc177efd0"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/q09_order_errors.py": {
+      "bytes": 1695,
+      "sha256": "e8c5c6405e60c5c9f95fbd1124b4d566d966d2fcf5f00a6c5ad99f10f22014a2"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/q10_nobudget.py": {
+      "bytes": 720,
+      "sha256": "cfe145fb2b38dd9bf046339696f75c133c37406d91f98b4f65865f6bac041169"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/q11_hidden_order.py": {
+      "bytes": 1022,
+      "sha256": "54835241fe6f804f569f5b364927b0600a51df57c4c580e7a77b9b45cb1ded2f"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/q12_decline_reason.py": {
+      "bytes": 1552,
+      "sha256": "5ea4004c5ab321bc3856d5b275f1ee418d15817d8c40dc201c4fc132cd40cc51"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/r01_residual_isolate.py": {
+      "bytes": 3184,
+      "sha256": "8d022fb5f093ceae579d6c81e475b873caa6bf6dfad716eac653a51a279ce7e7"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/r02_consent_tails.py": {
+      "bytes": 3498,
+      "sha256": "eb1033528e0f4456ac3e23fcc798160b37561095f5e09450b38af6a635e44af2"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/r03_not_polarity.py": {
+      "bytes": 3184,
+      "sha256": "153a2963515218af52e0a0439b4762dda1d5fbc5aa1f3cf3a88fc74f50a0d7ac"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/r04_parent_facts.py": {
+      "bytes": 6441,
+      "sha256": "88bc0550588e3830ac676caa048d45c83c58623c0a02005ac4e3d17e349c13da"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/r05_literal_value_check.py": {
+      "bytes": 3008,
+      "sha256": "70168a2770cff6c0de459134cf1f6cd2c24a67617abd3bb1bcb35e42f4cf5b2e"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/r06_cart_cost.py": {
+      "bytes": 3239,
+      "sha256": "9a687c1df912e2af8da519c9b453958ab6dd4a4933eaf37a9974ab92f392700c"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/r07_nulls_and_caps.py": {
+      "bytes": 2575,
+      "sha256": "4a22098f65c59169231a2b238c7cab699f2911e87dac91d982e3be7b0bbaae95"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/r08_time_and_ranking.py": {
+      "bytes": 3736,
+      "sha256": "d617797e43d7d691caca4fd6cded5e77a8e40a13acf4b9254e64de743274774f"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/r09_status_checks.py": {
+      "bytes": 4378,
+      "sha256": "b41a0f97c18e488c87f1e199de0638e82e022b1c6ec41b0392fd52a66b2e0856"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/r10_member_order_cheapest.py": {
+      "bytes": 1530,
+      "sha256": "f678101eb47dfd790e95f69f83f7ed1178f15523a945c2dc7368af0f07ce3c18"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/r10_s1_heldout_replies.out": {
+      "bytes": 57358,
+      "sha256": "c65ccc51e39225759d8f42e54c35fc476a909fc96d3c1ecf0bcf3bdbbafdc987"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/r10_s1_heldout_replies.py": {
+      "bytes": 3791,
+      "sha256": "c8b9551ed42b2c4a06f437d5330c162765836a403e316b2e43b56b41e2deb989"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/r10_s2_heldout_budget.out": {
+      "bytes": 15208,
+      "sha256": "6a7f49dac458d27e540e8c2ed857b4376083a08c3ccd58a201f9267987553cb5"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/r10_s2_heldout_budget.py": {
+      "bytes": 8713,
+      "sha256": "93e9aabbc4710087d08be291d36e20fb2aa4367ad02493f0d0e32cf5b3ddc966"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/r10_s3_heldout_property.out": {
+      "bytes": 8760,
+      "sha256": "22f33189a9dda462009d5c7f9fd0dc7d840dd0c8fedb684b4534a7d156281097"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/r10_s3_heldout_property.py": {
+      "bytes": 8056,
+      "sha256": "63b7be1a3020bd055972434c18d984b58d837a743a5145c802b99a7996fdb6d6"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/r8_s1_inclusive_budget.py": {
+      "bytes": 8626,
+      "sha256": "e888bcc3db8ba1bd3cacd30050ba5df772320149328e0888e9818ba7cbfed804"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/r8_s3_h4_restore.py": {
+      "bytes": 2300,
+      "sha256": "350b98d6987a3e67d137d7dca09d42aa2fbb7a3c07797df78a6be2256beda70d"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/r8_s4_natural_corpus.py": {
+      "bytes": 5810,
+      "sha256": "e709b69104b9528066e0f92533b324245423630aa5a96618ef7ed4c183486971"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/r8_s5_condition_pairs.py": {
+      "bytes": 6893,
+      "sha256": "a4783bad34a782a42390f999944f3f9469642d004b2fa92b0323a6863d423417"
+    },
+    "notes/review-evidence/wesley-probes/round10-06c1461/single/r8_s6_parent_facts_atmost.py": {
+      "bytes": 6609,
+      "sha256": "ec16ddd6ff877eeec1652d220e0dfe7f840b0b4ff7b98a523d4b2f47d90c5c10"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/heldout11.py": {
+      "bytes": 5231,
+      "sha256": "3a23ed948f3f8627b448c53f1e932ff5c1524ce411f7e7987fcd0dcdd3d40199"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/independence/prompts.out": {
+      "bytes": 579,
+      "sha256": "7dd8b94eca60f7a60cdfad40b842b98bae1b48777262de55711f281f810c25b2"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/independence/structure.out": {
+      "bytes": 1453,
+      "sha256": "0e279f8c9bac04c2d14f897e7bf9ac9b444bbbd817857f1cbc37f3a1d6cd4dbd"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/independence/winners.out": {
+      "bytes": 348,
+      "sha256": "fdb648265681e1cabfa0f6cba4b8343631cd4fef22596eaf0b29853d8c568fcb"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/mixed/r11_x1_controls.out": {
+      "bytes": 2820,
+      "sha256": "16b01f62e80a29b4a015087ed6a4abba1bb1e42bc419e3c096026a08648fcc06"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/mixed/r11_x1_controls.py": {
+      "bytes": 1478,
+      "sha256": "c6b2c6e7e9994d6d9459c8ad894b0808b6e58dcad9378325adbe027d135588e3"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/mixed/r11_x1_heldout_current.out": {
+      "bytes": 25887,
+      "sha256": "b9c3c8cdb33a0653a0a3cb016558b7a8d162e040bc8d253eefb1cde635b8d609"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/mixed/r11_x1_heldout_current.py": {
+      "bytes": 3913,
+      "sha256": "9c13f513277e5615d4696148181e1a79e9305c604c5469585027f89d8a8ba306"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/mixed/r11_x1_heldout_current.results.json": {
+      "bytes": 59558,
+      "sha256": "9de62f07ee180d0b28fc1a27d95d58d388d5c738b54e474fd9fb317ff9cf8cde"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/multi/r11_m1_heldout_current.out": {
+      "bytes": 25286,
+      "sha256": "953780126c5b9a4c056654042c1a32b2a83089082d1157f408b2bdb928fa4e31"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/multi/r11_m1_heldout_current.py": {
+      "bytes": 3028,
+      "sha256": "3091d0d4e33b3b5470b4f0612f7c8cc355f1da85be61bd0ff70a55873570ae4f"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/multi/r11_m1_heldout_current.results.json": {
+      "bytes": 99488,
+      "sha256": "e1324f48731ca81c4407a6b4ed5b033e2eae3a4455bb82d02f652b8d3599a9a0"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/mixed/dbg_x0_price.out": {
+      "bytes": 1831,
+      "sha256": "f61015674676142cc102db9675b517fae0b1b7b0a5e500e963283f79b87ecb2c"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/mixed/p7_e2e_recovery.out": {
+      "bytes": 672,
+      "sha256": "1f23b13f7a6259e0d80b452cf6fedc1e05f56535c719de75beacfac6023c5e29"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/mixed/p7_e2e_suite.out": {
+      "bytes": 3332,
+      "sha256": "9be89d511f18920258d4127023550e74a9f88a4b29875217fec1ff18f7d6e43d"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/mixed/p7_e2e_tf6.out": {
+      "bytes": 4623,
+      "sha256": "e1f712713a5cac2e5b3959a206a354200d5c88233ee21a701dc164978d1885d9"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/mixed/p7_reply_forms.out": {
+      "bytes": 2349,
+      "sha256": "d2e2c80def028318b3dc5a4f436134b7233421a64b767c30e2d589c27eac7917"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/mixed/p7_supersede.out": {
+      "bytes": 6241,
+      "sha256": "7d6c52ec2cc8e2c10c39c3e7790d05257d508e7ee15df998a45f520ac0d58327"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/mixed/p7_x0_hidden_need.out": {
+      "bytes": 6861,
+      "sha256": "aa2a39461688e4b027741d3c76dfce7888a124a77814bcb78b5555ffd441648c"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/mixed/p7_x0_revision_replies.out": {
+      "bytes": 2875,
+      "sha256": "f7b1686889dde46619bb21233d6c44d2e0528d3356bcf10be888f04400bb926a"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/mixed/p7_x0_yes_value.out": {
+      "bytes": 202,
+      "sha256": "9642b26277bbb1486d0462bc6707fa011f994e51f765804e31f7ee260bbbf935"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/mixed/p7_x1_fuzz_newkeys.out": {
+      "bytes": 384,
+      "sha256": "61bf16b27be29422d8251ca7b199d1fc661a145a867a4ce92386a824553aca49"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/mixed/p7_x1_msglen.out": {
+      "bytes": 673,
+      "sha256": "4ea094c945344fdaa91e416851897dbeb858340c8ead4be913345f1b3c5d4208"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/mixed/p7_x1_nulls.out": {
+      "bytes": 1441,
+      "sha256": "c9fab2e04d2892aea3c215b4059dccce8de6342dbf6b3d5a25637cd334ab5896"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/mixed/p7_x1_polarity.out": {
+      "bytes": 4848,
+      "sha256": "1572ccb8de438d12481b316a26836a53e5bb4db336aa4603ba1b3599a83ba8cd"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/mixed/p7_x1_polarity_e2e2.out": {
+      "bytes": 942,
+      "sha256": "3c57133063af3086022a52f566bd350c4b0fd8b13878b480e729f6f90906abb7"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/mixed/p7_x1_residual.out": {
+      "bytes": 8076,
+      "sha256": "4d2b01c002b5a68fd99b19c1a53b6376d1aef48283ce927435bdd72ce6e0767f"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/mixed/r10_x1_heldout_cartworld.out": {
+      "bytes": 5808,
+      "sha256": "4edebffa5f84c5f7d0adf6e778cb0ef266594e8781c051226273cdc8aa067b9f"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/mixed/r10_x2_heldout_suite.out": {
+      "bytes": 8436,
+      "sha256": "b3e3ea3740bf3915f7f60db92a2e0be242743fd12bc77760091a5ac0cae01841"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/mixed/r10_x3_heldout_hidden.out": {
+      "bytes": 1956,
+      "sha256": "f2e26e4ad5b093eba6c1acaa8f8763f09caf8e05effbafa121096b78f7bd78a0"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/mixed/r8_x3_natural_corpus.out": {
+      "bytes": 4658,
+      "sha256": "4396aa49b366b5bf475e4785eb02a7dcc79898ea86a4211c80df629e47d981e6"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/mixed/r8_x4_reply_forms.out": {
+      "bytes": 1709,
+      "sha256": "fb831f6fe17b4cfda6b7c8683bc6bb306b7d1a3e181ebf17bbb21dec08cf41ec"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/mixed/r8_x5_corpus_e2e.out": {
+      "bytes": 6977,
+      "sha256": "72e995c424d0b0c0568f26e41bd7e10af49b967b5055c126ed1e97b874361140"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/multi/q01_condition_backstop.out": {
+      "bytes": 26182,
+      "sha256": "581183c0a6e60b909011d5ce2d48dad5f443991095e1a3af922a25bd70915e8e"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/multi/q02_refusal_need.out": {
+      "bytes": 13118,
+      "sha256": "a6675b46cac899d0d01729b18a4968623aee85c0b2e9e381f2cf2e76fda703c5"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/multi/q02b_confirm.out": {
+      "bytes": 1247,
+      "sha256": "e0b634f25bc24574f641e0f1a324b4ac2a390f5ef90a3ddc42a1e89785a11dfc"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/multi/q03_fact_answers.out": {
+      "bytes": 12382,
+      "sha256": "5ea028e43ccdf9d9b8ee8bee7f51744cf85c139c9d16401326672fd2b3dfb59c"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/multi/q04_before_cart.out": {
+      "bytes": 15311,
+      "sha256": "65bc9c8beea194992000877d067df239a1066ec68a204d02e332b34462d2ef0e"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/multi/q04b_trace.out": {
+      "bytes": 6519,
+      "sha256": "d97c0328159aceef94c462f4fbbbf5959f8bafe315df384394b18889a784e03f"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/multi/q04c_duty_variants.out": {
+      "bytes": 5631,
+      "sha256": "856d31ed194fd49a5ccaffa4695aed4443ed7f599fcd90cf713155e37381f9e2"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/multi/q05_budget_conditions.out": {
+      "bytes": 2946,
+      "sha256": "2a4fdd1bb19550652c52fab0f94fc587092ed43f5e38e5640e295d86f74cf8b9"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/multi/q06_stock_strict.out": {
+      "bytes": 3038,
+      "sha256": "6d155ef9326ff5a73ccf0dae62dc44534444ce580ebfd2c89e89c4c7859341ab"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/multi/q07_pareto.out": {
+      "bytes": 1553,
+      "sha256": "5c205a177629be4eb821a7cad55e329e7afd2e48a8ade5eb94bb3f14c3f6524d"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/multi/q08_oracle.out": {
+      "bytes": 161,
+      "sha256": "ebe54733cb594385f779f603f6d16dc37fde96c9aadaad6075f05bbdb7256e5a"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/multi/q10_time_billing.out": {
+      "bytes": 3562,
+      "sha256": "692fcb779f168de6d88d6bc5cd4f48d8e5eacefa2d2e2bf6d3a00ee853e56f3d"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/multi/q10b_overrun_sweep.out": {
+      "bytes": 133,
+      "sha256": "a147272c53e00ad3b43c9ad2a208b2ec26814c556c48e83de5f404ca6d78c34a"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/multi/q11_decoding.out": {
+      "bytes": 8307,
+      "sha256": "499ccc4ad3553b85bc58b366409064a4478c8e2643b0bd471ed7379c969cab83"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/multi/q12_end_to_end.out": {
+      "bytes": 11234,
+      "sha256": "6def7d103b58d78ad17df529e327363035f40568b51583081cca5587a9c3a49c"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/multi/q12b_tf6_fallback.out": {
+      "bytes": 1812,
+      "sha256": "5fa4847d85ddbd3d94d12ba1574be515cd6368a6fdce4dabe4af40bdd89abe95"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/multi/q13_pin_telemetry.out": {
+      "bytes": 852,
+      "sha256": "2b03b2e229979d26183deaa7cd233ffdc850738cb29a5f80acae4ce0a6333726"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/multi/r10_m1_heldout_replies.out": {
+      "bytes": 12945,
+      "sha256": "4198b409ff02f775182fb24cbe43e1f156a28b075efd31743c3d32b21d6b88c9"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/multi/r10_m2_heldout_facts.out": {
+      "bytes": 4132,
+      "sha256": "a3d199aed0b567871bd4ab966216e6124e191be794112cb4b6f87fd000be3e16"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/multi/r10_m3_heldout_refusal_need.out": {
+      "bytes": 4729,
+      "sha256": "bf08c19a57a3fdd2efd94342f85542e371e3f80a42003bce5341e3135ff03275"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/multi/r10_m4_heldout_budget.out": {
+      "bytes": 6970,
+      "sha256": "f5b29c1fbbe2fb64620363141659050e9d1d8ef7d3550a34e4f1d4513cbb5537"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/multi/r8_m1_inclusive_budget.out": {
+      "bytes": 1866,
+      "sha256": "24e87d4ce113f69f807bc6ff83c6be605e05c9c4981ceee584d015aefd00b61a"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/multi/r8_m2_refusal_need.out": {
+      "bytes": 5860,
+      "sha256": "f1d6db6c63e21d3198afc5bd47c5c939ba8a4a22060a6e4a5b63624640c4075c"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/multi/r8_m3_natural_corpus.out": {
+      "bytes": 7390,
+      "sha256": "7d992f19307bae15bd65fb2952c6dfaad84f785f9228e10761d8e4a995793361"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/single/e2e7.out": {
+      "bytes": 15796,
+      "sha256": "c2a96fb497b2daa7b8235f41446c3edab869ff29da63da584347e380df194d50"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/single/q02_tf6_faithful.out": {
+      "bytes": 1719,
+      "sha256": "cf5659b18586b8efdacef450a3d678e44fd9040f6a6adf2ada91f405a145fe2b"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/single/q03_new_condition.out": {
+      "bytes": 5578,
+      "sha256": "ef964af5e84c420d5c31b08baaf559c80aa82a2a8ecfcfeb399f83dca69249c5"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/single/q04_semantics.out": {
+      "bytes": 16386,
+      "sha256": "31fb233c014a92b2e3f9e31c927d6ff53310531555d5fa75e177eec3a943135f"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/single/q04b_parent.out": {
+      "bytes": 420,
+      "sha256": "5fce8a358fd274319b6750466e53ad61253953b979904c6e38215b6b842b73ac"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/single/q05_liveness.out": {
+      "bytes": 3926,
+      "sha256": "298bcc2e8d93c6247f658e7178577372b17d3d000cb0ade7cbf627e605333b64"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/single/q06_compile.out": {
+      "bytes": 6810,
+      "sha256": "90868df3b014f445263ae32e753ac2db9054556d8427d5a79cfde1b240829004"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/single/q07_routing.out": {
+      "bytes": 5884,
+      "sha256": "7c2b3e81e67959111d6c45fcbaa5fc9a61b5d932bb70b99dd38302743612a02c"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/single/q08_replies.out": {
+      "bytes": 9820,
+      "sha256": "ed157b81fcbd9dd58da34bcb0ae73e96b3b17777117fcd751eb874434efe6ca6"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/single/q08b_negated.out": {
+      "bytes": 16283,
+      "sha256": "e5621100f0b6e7432746a2e05b862e79a7d13ae25a3124e7d2f6fc096382013b"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/single/q09_order_errors.out": {
+      "bytes": 2260,
+      "sha256": "80b70c09dcf8c16ff81cabed332869e5b281c495f053c08fc54d5c254bdb5e2d"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/single/q10_nobudget.out": {
+      "bytes": 1259,
+      "sha256": "a3131a76943f805104887cc2ceedacf8138ebf4a2a01be29f31724a5756e5c82"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/single/q11_hidden_order.out": {
+      "bytes": 2678,
+      "sha256": "1b665190a463d276ee09acd909a4b3c5dcd596a2ff1cd2a4400e41fced98e36b"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/single/q12_decline_reason.out": {
+      "bytes": 898,
+      "sha256": "d1f8e96f9cc57c51f95cfaed71f549189aa7357b3f4cec47b262a4c38dcef51e"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/single/r01_residual_isolate.out": {
+      "bytes": 14789,
+      "sha256": "a90fcc553911ebaa4f9982e5a9518b1eaf3ef16a8b4b0552a382ccbb2517cd11"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/single/r02_consent_tails.out": {
+      "bytes": 32098,
+      "sha256": "b4e0871cc62edb3dcfa420f0980596ee24d90b6db93fe2b616a922e0aa3e505b"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/single/r03_not_polarity.out": {
+      "bytes": 13618,
+      "sha256": "e1922e478e8f9fa8d29a6cefe7f6e91d494f3ece64c66be6dd6e96040bd4baf6"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/single/r04_parent_facts.out": {
+      "bytes": 13985,
+      "sha256": "b0f40da43723168f32b442bdd5c811dcffcd2b31435fd25fef20f0d20455fad9"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/single/r05_literal_value_check.out": {
+      "bytes": 10745,
+      "sha256": "1a13203f892f415b425a49b6e30b9c3dadf31e9bf6af6d332c0512b1aee3579c"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/single/r06_cart_cost.out": {
+      "bytes": 16632,
+      "sha256": "b311ff87f778e6e903dac71e1dd9232843103371527021b759d4cbc7c4fca593"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/single/r07_nulls_and_caps.out": {
+      "bytes": 4836,
+      "sha256": "3f69faecca1705b1ddf5a13763726b975ee6fa8082f6c165a5f078b0e98230dc"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/single/r08_time_and_ranking.out": {
+      "bytes": 5800,
+      "sha256": "a313caa0bc2cf55224ffdeafa665dbda56b308794858f495eafc6d1e3e6f8587"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/single/r09_status_checks.out": {
+      "bytes": 7942,
+      "sha256": "081f5aa81993adc7f84537b6d10f84e9c5f35e7618f709345a2c40d834ec4e63"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/single/r10_member_order_cheapest.out": {
+      "bytes": 1562,
+      "sha256": "1fe1f095b63f3eb35e91313c3adb5cfa2ddabd11269071b77f7404242a771d83"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/single/r10_s1_heldout_replies.out": {
+      "bytes": 58174,
+      "sha256": "3277099880a0e227545bb08e820db85801d7a02387b1609ca9f06ca0352a2da3"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/single/r10_s2_heldout_budget.out": {
+      "bytes": 15032,
+      "sha256": "fef2e0b7cfb54a85591b467c8240195f9dd6c58bbe074525ac534bd6c59c73fa"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/single/r10_s3_heldout_property.out": {
+      "bytes": 8760,
+      "sha256": "22f33189a9dda462009d5c7f9fd0dc7d840dd0c8fedb684b4534a7d156281097"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/single/r8_s1_inclusive_budget.out": {
+      "bytes": 7516,
+      "sha256": "708aeddd3037d2e4fac34b37eee6b29e39fd42bd0e98288c7f778faf529169ae"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/single/r8_s3_h4_restore.out": {
+      "bytes": 3283,
+      "sha256": "ada57df4d50cd6855d22cf262a7aaafa5b2349b7308633b6edb7c45b062ab1a0"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/single/r8_s4_natural_corpus.out": {
+      "bytes": 46599,
+      "sha256": "845ba3bae7edbece5512b4a572fe17f541d40118e134c0b3433046202c98882a"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/single/r8_s5_condition_pairs.out": {
+      "bytes": 23142,
+      "sha256": "5fcbebd803964c048e72afcbfe059f510db30e2eb0a18bbf5428be44fb525052"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/rerun-round10/single/r8_s6_parent_facts_atmost.out": {
+      "bytes": 13985,
+      "sha256": "b0f40da43723168f32b442bdd5c811dcffcd2b31435fd25fef20f0d20455fad9"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/single/base7.py": {
+      "bytes": 4722,
+      "sha256": "81aa9404a9306d1ef56d6f8b401d8cafbc4d036af08565e5e69a32d4b439722d"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/single/e2e7.py": {
+      "bytes": 7598,
+      "sha256": "75461dc16ef305f545a11689b68252db1ec6108da81df42af106a16049bd2cd6"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/single/e2e_src.py": {
+      "bytes": 9627,
+      "sha256": "74814a46669106e8519764dde2ec2595f000b65e670be25471d48b0c79bda4eb"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/single/q02_tf6_faithful.py": {
+      "bytes": 8402,
+      "sha256": "980823b920d8a9470fa95e9ded182dae78c7298204352218e7f2ed1511f7738f"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/single/r11_s1_heldout_replies.out": {
+      "bytes": 86533,
+      "sha256": "fa60c7008b516093ef6d2a2a4bf6a67a8b6bb51225cf6337f21e6595d6333151"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/single/r11_s1_heldout_replies.py": {
+      "bytes": 3894,
+      "sha256": "f8c3c01e4ececaf3fa2d837acb3872dd793a4914f51d1a5bdfe2f05cdde64e19"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/single/r11_s2_heldout_budget.out": {
+      "bytes": 10536,
+      "sha256": "0e752d7c40eb2b0e895722024dc56a88c9945702c21961a1f19b0cb510c1a304"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/single/r11_s2_heldout_budget.py": {
+      "bytes": 8829,
+      "sha256": "72ac4afc1c1f3b93cd34b5790758715a91d5e00e3a1d9260c2f5da6bbf43d729"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/single/r11_s3_heldout_property.out": {
+      "bytes": 8960,
+      "sha256": "cc7d75cf89554d78e67adbd16d4f764f18dab6cc686bba3accfa5eb4c67e9bfa"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/single/r11_s3_heldout_property.py": {
+      "bytes": 8146,
+      "sha256": "8961f0b17a2c60371c499ea3bd87ed38bc27fc7acb2cf218705b3e3a52f89bde"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/single/r11_s4_heldout_property_labels.out": {
+      "bytes": 8960,
+      "sha256": "cc7d75cf89554d78e67adbd16d4f764f18dab6cc686bba3accfa5eb4c67e9bfa"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/single/r11_s4_heldout_property_labels.py": {
+      "bytes": 8769,
+      "sha256": "77d62e2cf8df541e5bdc6abfc18e4246d0122124f90d9a0d4f775279cf7cdcc1"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/single/r11_s5_negation_pair.out": {
+      "bytes": 7082,
+      "sha256": "d737e4ca9068eae884a288728a7ebbb010452b56d3402309ba3b3b9e5bece964"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/single/r11_s5_negation_pair.py": {
+      "bytes": 8408,
+      "sha256": "3f197f2f3c38d4b3820e2b173e69c29afe7e6dd592190e40f609fa69154eb66f"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/single/v6/base7.py": {
+      "bytes": 4794,
+      "sha256": "cbbf91b5d0a16c6e6b9e4d82c2eabc15e5a2fc5eda016d5b1464b228dbcfa78c"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/single/v6/r11_s1_heldout_replies.v6.out": {
+      "bytes": 71054,
+      "sha256": "27c1324f4d62f76ca5f6f516d440b43de39f37c5158d41f52e90c3a3db360728"
+    },
+    "notes/review-evidence/wesley-probes/round11-bc55fe9/single/v6/run_v6.sh": {
+      "bytes": 898,
+      "sha256": "1fae52aa3aa0d8ae94ba5bf5a6bc5792a5b842263e02fbcacdbd8ecb840527bb"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/heldout12.py": {
+      "bytes": 5234,
+      "sha256": "cd9d05a9ecca5f52e6e2f1d931c64dc375c653bd254e71208fca54e5bc7cbddc"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/independence/prompts.out": {
+      "bytes": 579,
+      "sha256": "92ba392052cc9c36b669f9f8ca7a70f129b82e95704ca8a6986f7ed78479cadf"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/independence/structure.out": {
+      "bytes": 1451,
+      "sha256": "78f69e7167dc86650b4a0148eab470912ea5ff7268be44c3b6924a3148e5f166"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/independence/winners.out": {
+      "bytes": 348,
+      "sha256": "9fd50314467ee1de5e3cd5aea79f85ded50112c05d697504743cd175b50e7924"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/mixed/r12_x1_heldout_current.out": {
+      "bytes": 25634,
+      "sha256": "7e9658b329af96fb190fd6c0ba5940b50dfcae437a5770066d1e6b5a3fe74f70"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/mixed/r12_x1_heldout_current.py": {
+      "bytes": 3745,
+      "sha256": "b825ef3a126da1ab36712e6a338cf50e55424ffc2d8d65cf6a8147461f165191"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/mixed/r12_x1_heldout_current.results.json": {
+      "bytes": 58492,
+      "sha256": "4de1ffb8fbe8a4ee5c02c6a79ac34d17e0fb956a7e246a972ddbed686a9c8a91"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/mixed/r12_x2_minimal_pairs.out": {
+      "bytes": 1709,
+      "sha256": "9980d4159bea5059984bbb1c3666c26434c8139050437ff42096e07266e6917f"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/mixed/r12_x2_minimal_pairs.py": {
+      "bytes": 2686,
+      "sha256": "3d708ad1f2e09b9469db6c108b4d8ef9bca0921cf45b26bf7502644e684efa40"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/multi/r12_m1_heldout_current.out": {
+      "bytes": 25433,
+      "sha256": "ac56f2644da4cd8b8ec3baf31656a3366cd4b27f27bbcbd06117aaa2cba87bfa"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/multi/r12_m1_heldout_current.py": {
+      "bytes": 3028,
+      "sha256": "41b780e5069a5ccec0b52be6208853e7defe1b3145c797cc9698c5d0a7e9395c"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/multi/r12_m1_heldout_current.results.json": {
+      "bytes": 95467,
+      "sha256": "76f210771c30c58bc85c0a5345098b4b955477db545c8d89280225f59dbb0880"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/mixed/dbg_x0_price.out": {
+      "bytes": 1831,
+      "sha256": "f61015674676142cc102db9675b517fae0b1b7b0a5e500e963283f79b87ecb2c"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/mixed/p7_e2e_recovery.out": {
+      "bytes": 672,
+      "sha256": "1f23b13f7a6259e0d80b452cf6fedc1e05f56535c719de75beacfac6023c5e29"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/mixed/p7_e2e_suite.out": {
+      "bytes": 3332,
+      "sha256": "9be89d511f18920258d4127023550e74a9f88a4b29875217fec1ff18f7d6e43d"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/mixed/p7_e2e_tf6.out": {
+      "bytes": 4623,
+      "sha256": "e1f712713a5cac2e5b3959a206a354200d5c88233ee21a701dc164978d1885d9"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/mixed/p7_reply_forms.out": {
+      "bytes": 2349,
+      "sha256": "d2e2c80def028318b3dc5a4f436134b7233421a64b767c30e2d589c27eac7917"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/mixed/p7_supersede.out": {
+      "bytes": 6241,
+      "sha256": "7d6c52ec2cc8e2c10c39c3e7790d05257d508e7ee15df998a45f520ac0d58327"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/mixed/p7_x0_hidden_need.out": {
+      "bytes": 6861,
+      "sha256": "aa2a39461688e4b027741d3c76dfce7888a124a77814bcb78b5555ffd441648c"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/mixed/p7_x0_revision_replies.out": {
+      "bytes": 2875,
+      "sha256": "f7b1686889dde46619bb21233d6c44d2e0528d3356bcf10be888f04400bb926a"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/mixed/p7_x0_yes_value.out": {
+      "bytes": 202,
+      "sha256": "9642b26277bbb1486d0462bc6707fa011f994e51f765804e31f7ee260bbbf935"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/mixed/p7_x1_fuzz_newkeys.out": {
+      "bytes": 384,
+      "sha256": "61bf16b27be29422d8251ca7b199d1fc661a145a867a4ce92386a824553aca49"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/mixed/p7_x1_msglen.out": {
+      "bytes": 673,
+      "sha256": "4ea094c945344fdaa91e416851897dbeb858340c8ead4be913345f1b3c5d4208"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/mixed/p7_x1_nulls.out": {
+      "bytes": 1441,
+      "sha256": "c9fab2e04d2892aea3c215b4059dccce8de6342dbf6b3d5a25637cd334ab5896"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/mixed/p7_x1_polarity.out": {
+      "bytes": 4848,
+      "sha256": "1572ccb8de438d12481b316a26836a53e5bb4db336aa4603ba1b3599a83ba8cd"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/mixed/p7_x1_polarity_e2e2.out": {
+      "bytes": 942,
+      "sha256": "3c57133063af3086022a52f566bd350c4b0fd8b13878b480e729f6f90906abb7"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/mixed/p7_x1_residual.out": {
+      "bytes": 8076,
+      "sha256": "4d2b01c002b5a68fd99b19c1a53b6376d1aef48283ce927435bdd72ce6e0767f"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/mixed/r10_x1_heldout_cartworld.out": {
+      "bytes": 5808,
+      "sha256": "4edebffa5f84c5f7d0adf6e778cb0ef266594e8781c051226273cdc8aa067b9f"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/mixed/r10_x2_heldout_suite.out": {
+      "bytes": 8436,
+      "sha256": "b3e3ea3740bf3915f7f60db92a2e0be242743fd12bc77760091a5ac0cae01841"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/mixed/r10_x3_heldout_hidden.out": {
+      "bytes": 1956,
+      "sha256": "f2e26e4ad5b093eba6c1acaa8f8763f09caf8e05effbafa121096b78f7bd78a0"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/mixed/r11_x1_heldout_current.out": {
+      "bytes": 26056,
+      "sha256": "fa181bcbb10866cdf02cd00136517468a051822728d5cf552f7155565ede4931"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/mixed/r8_x3_natural_corpus.out": {
+      "bytes": 4658,
+      "sha256": "4396aa49b366b5bf475e4785eb02a7dcc79898ea86a4211c80df629e47d981e6"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/mixed/r8_x4_reply_forms.out": {
+      "bytes": 1709,
+      "sha256": "fb831f6fe17b4cfda6b7c8683bc6bb306b7d1a3e181ebf17bbb21dec08cf41ec"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/mixed/r8_x5_corpus_e2e.out": {
+      "bytes": 6977,
+      "sha256": "72e995c424d0b0c0568f26e41bd7e10af49b967b5055c126ed1e97b874361140"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/multi/q01_condition_backstop.out": {
+      "bytes": 26182,
+      "sha256": "6946df36eaeab3f1c57932063911141436d976f37363159b7e6e09f5f9e54725"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/multi/q02_refusal_need.out": {
+      "bytes": 13118,
+      "sha256": "21354916482157830b89abeefac4aa6a16cf7ec1888e790a1a0deba4cddd5e5b"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/multi/q02b_confirm.out": {
+      "bytes": 1247,
+      "sha256": "657a0f024101f3b3e4ba3174bfbe690cb5e45b8eb20682dc73ca0e1751a18bac"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/multi/q03_fact_answers.out": {
+      "bytes": 12382,
+      "sha256": "059b9d15027b8cd082d4802d66a6d0edc3c35384bc195d2b680b28dd85a12169"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/multi/q04_before_cart.out": {
+      "bytes": 15311,
+      "sha256": "6deaf185cd66eef1933030d5763325279d772dfaff153f2c35c09aa96ad27bb7"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/multi/q04b_trace.out": {
+      "bytes": 6519,
+      "sha256": "b35321033c41a7dfe62f9a6d2f79b7258b3852cd076c011631db27db3f8d99d8"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/multi/q04c_duty_variants.out": {
+      "bytes": 5631,
+      "sha256": "a71054ec52f32907657b048780cbd931431c44e693115f4b94e31b781bae8014"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/multi/q05_budget_conditions.out": {
+      "bytes": 2946,
+      "sha256": "954c0c0fceb7f8cec12c33c572c55060cf6526b0d1a13d8ada424dd2ce40d68b"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/multi/q06_stock_strict.out": {
+      "bytes": 3038,
+      "sha256": "6d155ef9326ff5a73ccf0dae62dc44534444ce580ebfd2c89e89c4c7859341ab"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/multi/q07_pareto.out": {
+      "bytes": 1553,
+      "sha256": "5c205a177629be4eb821a7cad55e329e7afd2e48a8ade5eb94bb3f14c3f6524d"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/multi/q08_oracle.out": {
+      "bytes": 161,
+      "sha256": "e9123aeb10eace2cb2a37edb29c14f31b34acb9b7baed2ccc5e40f58983dbabf"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/multi/q10_time_billing.out": {
+      "bytes": 3562,
+      "sha256": "cfa4884d2a18b634d58c92271695a15cb21e21590e62291c2dd6d5bc99ccbd6b"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/multi/q10b_overrun_sweep.out": {
+      "bytes": 133,
+      "sha256": "a147272c53e00ad3b43c9ad2a208b2ec26814c556c48e83de5f404ca6d78c34a"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/multi/q11_decoding.out": {
+      "bytes": 8307,
+      "sha256": "2805b31cd9b4e75b0e37b7e63e531d13f4a9bebfafd443b8cd608ccaaff60771"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/multi/q12_end_to_end.out": {
+      "bytes": 11234,
+      "sha256": "e446842e1d689661565549e077ea1d304be93c4902931f93b52f4265ea6c3e29"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/multi/q12b_tf6_fallback.out": {
+      "bytes": 1812,
+      "sha256": "650564406f01ec3503befbdea1df354ae6e5d04fe5cbf987f3d939ad9acd8257"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/multi/q13_pin_telemetry.out": {
+      "bytes": 852,
+      "sha256": "2b03b2e229979d26183deaa7cd233ffdc850738cb29a5f80acae4ce0a6333726"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/multi/r10_m1_heldout_replies.out": {
+      "bytes": 9259,
+      "sha256": "089cd12f6cf2876984a5f42da683acc2600de32af5fd42c46793b0dfe21843bf"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/multi/r10_m2_heldout_facts.out": {
+      "bytes": 4132,
+      "sha256": "a3d199aed0b567871bd4ab966216e6124e191be794112cb4b6f87fd000be3e16"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/multi/r10_m3_heldout_refusal_need.out": {
+      "bytes": 4729,
+      "sha256": "5685007bfd00b8d1c89b2cd1048939992e04720aa7d03a83a6284e7c8f66d629"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/multi/r10_m4_heldout_budget.out": {
+      "bytes": 6970,
+      "sha256": "1be5f32e8c54841dd18940b13dcaccff686a15ac569fa2db66c4bfe2d21b17b5"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/multi/r11_m1_heldout_current.out": {
+      "bytes": 25446,
+      "sha256": "bb0f4620d813a2fee5d194cd894eb275263dd1e3b60030d7e4f7046561450431"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/multi/r8_m1_inclusive_budget.out": {
+      "bytes": 1866,
+      "sha256": "7b016b2890973448502be55d2e01ffd4d450c32920be5d24854427d1ad5b8209"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/multi/r8_m2_refusal_need.out": {
+      "bytes": 5860,
+      "sha256": "a790bbb524de9d8f70ba4116b48865c8eef6385bcaeab53ea52726e4de0c8c6d"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/multi/r8_m3_natural_corpus.out": {
+      "bytes": 7390,
+      "sha256": "15139681b89ca4e4b896c2481299375060933508e36d2f3c47e008bf46e5ba9a"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/e2e7.out": {
+      "bytes": 15632,
+      "sha256": "df32ffe368dcf83ce0359fc78762c8b769b1e0ea2e7cd86c1d77021abfc9dddb"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/q02_tf6_faithful.out": {
+      "bytes": 1719,
+      "sha256": "cf5659b18586b8efdacef450a3d678e44fd9040f6a6adf2ada91f405a145fe2b"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/q03_new_condition.out": {
+      "bytes": 4446,
+      "sha256": "70a43185e432efe89684f59cf8a06bc39aa21c4dfcd6ead77977cbe8c1660e47"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/q04_semantics.out": {
+      "bytes": 3776,
+      "sha256": "023497d6615cf517f3ac608361333bc8860539aa4cef7bfca468a6e5a3805165"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/q04b_parent.out": {
+      "bytes": 420,
+      "sha256": "5fce8a358fd274319b6750466e53ad61253953b979904c6e38215b6b842b73ac"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/q05_liveness.out": {
+      "bytes": 3878,
+      "sha256": "5d6aba55efa1fabcbc13cbca2f4adf28beeaab14cfecfba1a55dcecf8c1f0d63"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/q06_compile.out": {
+      "bytes": 6810,
+      "sha256": "90868df3b014f445263ae32e753ac2db9054556d8427d5a79cfde1b240829004"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/q07_routing.out": {
+      "bytes": 5884,
+      "sha256": "7c2b3e81e67959111d6c45fcbaa5fc9a61b5d932bb70b99dd38302743612a02c"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/q08_replies.out": {
+      "bytes": 8975,
+      "sha256": "f542da06062b1ac1efd1b06a74aaacbb1a2c10ec1f079e545accf2fc56eb08aa"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/q08b_negated.out": {
+      "bytes": 10465,
+      "sha256": "aadcb6195fcdc1eda4c927250efb24a1ce33234541e3d2b49f57a383a6296ade"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/q09_order_errors.out": {
+      "bytes": 2260,
+      "sha256": "80b70c09dcf8c16ff81cabed332869e5b281c495f053c08fc54d5c254bdb5e2d"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/q10_nobudget.out": {
+      "bytes": 1259,
+      "sha256": "a3131a76943f805104887cc2ceedacf8138ebf4a2a01be29f31724a5756e5c82"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/q11_hidden_order.out": {
+      "bytes": 1902,
+      "sha256": "d22229c103665f24730f0ff8f4bd92db0641c965f5bffb9d87ad3a9da56a4786"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/q12_decline_reason.out": {
+      "bytes": 898,
+      "sha256": "d1f8e96f9cc57c51f95cfaed71f549189aa7357b3f4cec47b262a4c38dcef51e"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/r01_residual_isolate.out": {
+      "bytes": 13824,
+      "sha256": "8e17ffd39d7b3b04e397157e648cdc300aad8f95000afeb1f674700e3b5481f7"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/r02_consent_tails.out": {
+      "bytes": 31058,
+      "sha256": "4d70d40d8561e09e90b451d97ce5a588a25ef76ae73790064f0da58bb7e5a3be"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/r03_not_polarity.out": {
+      "bytes": 11378,
+      "sha256": "d8e7d85c175eb8f12edbd359657ad3d7ab4335d93852a356dab0bb430e60b8c2"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/r04_parent_facts.out": {
+      "bytes": 13985,
+      "sha256": "b0f40da43723168f32b442bdd5c811dcffcd2b31435fd25fef20f0d20455fad9"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/r05_literal_value_check.out": {
+      "bytes": 10594,
+      "sha256": "f1d9af3bd86635c7f54b5a2991ae8b6936b1a89dc3f4086c5063d944561da4fa"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/r06_cart_cost.out": {
+      "bytes": 16632,
+      "sha256": "b311ff87f778e6e903dac71e1dd9232843103371527021b759d4cbc7c4fca593"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/r07_nulls_and_caps.out": {
+      "bytes": 4836,
+      "sha256": "3f69faecca1705b1ddf5a13763726b975ee6fa8082f6c165a5f078b0e98230dc"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/r08_time_and_ranking.out": {
+      "bytes": 5800,
+      "sha256": "a313caa0bc2cf55224ffdeafa665dbda56b308794858f495eafc6d1e3e6f8587"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/r09_status_checks.out": {
+      "bytes": 7942,
+      "sha256": "081f5aa81993adc7f84537b6d10f84e9c5f35e7618f709345a2c40d834ec4e63"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/r10_member_order_cheapest.out": {
+      "bytes": 1562,
+      "sha256": "1fe1f095b63f3eb35e91313c3adb5cfa2ddabd11269071b77f7404242a771d83"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/r10_s1_heldout_replies.out": {
+      "bytes": 58174,
+      "sha256": "3277099880a0e227545bb08e820db85801d7a02387b1609ca9f06ca0352a2da3"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/r10_s2_heldout_budget.out": {
+      "bytes": 15032,
+      "sha256": "fef2e0b7cfb54a85591b467c8240195f9dd6c58bbe074525ac534bd6c59c73fa"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/r10_s3_heldout_property.out": {
+      "bytes": 8760,
+      "sha256": "22f33189a9dda462009d5c7f9fd0dc7d840dd0c8fedb684b4534a7d156281097"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/r11_s1_heldout_replies.out": {
+      "bytes": 69799,
+      "sha256": "66152bf6b83ae207b168be8ea2e49a564fba64f2331200ce2fbd7be129fefae2"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/r11_s2_heldout_budget.out": {
+      "bytes": 10536,
+      "sha256": "0e752d7c40eb2b0e895722024dc56a88c9945702c21961a1f19b0cb510c1a304"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/r11_s3_heldout_property.out": {
+      "bytes": 8668,
+      "sha256": "7551b4cf811e124f5c784473a66d2afb8320869e0f38aeb3c57f808ca49d19e2"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/r11_s4_heldout_property_labels.out": {
+      "bytes": 8668,
+      "sha256": "7551b4cf811e124f5c784473a66d2afb8320869e0f38aeb3c57f808ca49d19e2"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/r11_s5_negation_pair.out": {
+      "bytes": 6933,
+      "sha256": "1bdbd439c430abb0f7623a26ddce19a2dbbf75fafccc984dda00246923a4c65e"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/r8_s1_inclusive_budget.out": {
+      "bytes": 7516,
+      "sha256": "708aeddd3037d2e4fac34b37eee6b29e39fd42bd0e98288c7f778faf529169ae"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/r8_s3_h4_restore.out": {
+      "bytes": 3283,
+      "sha256": "ada57df4d50cd6855d22cf262a7aaafa5b2349b7308633b6edb7c45b062ab1a0"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/r8_s4_natural_corpus.out": {
+      "bytes": 46599,
+      "sha256": "845ba3bae7edbece5512b4a572fe17f541d40118e134c0b3433046202c98882a"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/r8_s5_condition_pairs.out": {
+      "bytes": 23142,
+      "sha256": "5fcbebd803964c048e72afcbfe059f510db30e2eb0a18bbf5428be44fb525052"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/rerun-round11/single/r8_s6_parent_facts_atmost.out": {
+      "bytes": 13985,
+      "sha256": "b0f40da43723168f32b442bdd5c811dcffcd2b31435fd25fef20f0d20455fad9"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/single/base7.py": {
+      "bytes": 4722,
+      "sha256": "622aaef47443dafbf470f0e7ba0ff52f3921347477ee73e8b302c2b38cc5e9af"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/single/e2e7.py": {
+      "bytes": 7598,
+      "sha256": "75461dc16ef305f545a11689b68252db1ec6108da81df42af106a16049bd2cd6"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/single/e2e_src.py": {
+      "bytes": 9627,
+      "sha256": "74814a46669106e8519764dde2ec2595f000b65e670be25471d48b0c79bda4eb"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/single/q02_tf6_faithful.py": {
+      "bytes": 8402,
+      "sha256": "980823b920d8a9470fa95e9ded182dae78c7298204352218e7f2ed1511f7738f"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/single/r12_s1_heldout_replies.out": {
+      "bytes": 85943,
+      "sha256": "0fe54c41c3856ce4806a3bf2a52f8e882953733821399d9d407479b687ea7d3f"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/single/r12_s1_heldout_replies.py": {
+      "bytes": 3894,
+      "sha256": "776070e4373adeb3ea79e76e4e3f0a917ab2d1f0ed9435d4489e1adba3ad98c7"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/single/r12_s2_heldout_budget.out": {
+      "bytes": 10536,
+      "sha256": "068dec238b3efb8156fba44a19c049e89dd18a9a344b189a4d4203db599ee1e2"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/single/r12_s2_heldout_budget.py": {
+      "bytes": 8829,
+      "sha256": "de7ea1a245adcc92b4f33c250c8f99d2bc5ffe5bd4afeb4cdeeaa8da88f4aeb0"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/single/r12_s3_heldout_property.out": {
+      "bytes": 8968,
+      "sha256": "7582179bde55e86196ba8262bad56cbd8819427225286a8ffc59a834ccc67ff0"
+    },
+    "notes/review-evidence/wesley-probes/round12-6a2e845/single/r12_s3_heldout_property.py": {
+      "bytes": 8146,
+      "sha256": "bc9ed61d67535f186d08f2fc6eac1f2717c05d8a1c2ef39131da6fb1a3eda5c0"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/heldout13.py": {
+      "bytes": 5240,
+      "sha256": "df68e2563c761b697cc73e0fbaf7a4be84bb8acd5409e677f646991c1255963d"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/heldout13_overlap.txt": {
+      "bytes": 151,
+      "sha256": "58bc651898c46da4d03a79a0ce368558aeeb4de975d481be2b5babfedf45f419"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/heldout13_overlap_first_scan.txt": {
+      "bytes": 1024,
+      "sha256": "bd6eca3cc0cae9fc5453165f59d3dc0a9cc9c3618e26d082b1748d5cffc62e19"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/independence/consts.out": {
+      "bytes": 4719,
+      "sha256": "a3bc0b4a2f1bbb1bc8d82a92dc45c414792b86b0ab334830768026e3d2df7e29"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/independence/consts.py": {
+      "bytes": 669,
+      "sha256": "a0a0754e0e6d9b8ff6e6d252d38e191d6a98faa0cab2ec99f5ea17b6e9b8e4a2"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/independence/prompts.out": {
+      "bytes": 579,
+      "sha256": "7a49e6b69291a8d58b8f9a2d6e372e582d3da4769e7bf3b83ef3e7bb8fccfb16"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/independence/structure.out": {
+      "bytes": 1451,
+      "sha256": "fbbe3cfb85f4be590cd51b49368bcb768d5fd75dd81bd31f15662cb307ea2593"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/independence/winners.out": {
+      "bytes": 347,
+      "sha256": "f9a051734a2c137b2d55e545b94778fa4a46fb73e49524197dd82e4dcbe8429c"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/mixed/r13_x1_heldout_current.out": {
+      "bytes": 26598,
+      "sha256": "39a86d9951914ab12af6d552478dcf5fa2b9ea9eb9df57b7b257f4649df33e02"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/mixed/r13_x1_heldout_current.py": {
+      "bytes": 3745,
+      "sha256": "042825ff233204b4f77f40794327045a72af46767503a172bde200700b706012"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/mixed/r13_x1_heldout_current.results.json": {
+      "bytes": 58133,
+      "sha256": "46ae011aca169393353642633795dd3e5e83ae71c993381ab3761e7b2ac361ea"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/mixed/r13_x2_accept_label.out": {
+      "bytes": 6416,
+      "sha256": "1c40efd18555eddd8c462cebe0f02607afc3edfa31ca80e6decd8cd21f94fce4"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/mixed/r13_x2_accept_label.py": {
+      "bytes": 1906,
+      "sha256": "ee021ac5791b18b138c046d8bfb36ae6463ccdc49be427341e079b1c392a9406"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/mixed/r13_x2_accept_label.v8.out": {
+      "bytes": 6168,
+      "sha256": "5c2e212d4aa386be9eb17f023641d4ea2263c25b7cb58bf0ad483c553177a4e2"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/mixed/r13_x3_veto_pairs.out": {
+      "bytes": 1000,
+      "sha256": "b16fb8b9d6d3cd7d027e2cca9b6e1d16ce11ebf104a733b852eb7f0aed0e6ea5"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/mixed/r13_x3_veto_pairs.py": {
+      "bytes": 1308,
+      "sha256": "b25aa44ab3ba230f5e57c0d06c7a72e0034cecbe1814d0ccb1350f7f0ed4dad1"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/multi/r13_m1_heldout_current.out": {
+      "bytes": 25422,
+      "sha256": "f4e19cf8dd0352164a434fc12f088d27d71933cd4dc984c0cd3aa71d3e74ca7f"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/multi/r13_m1_heldout_current.py": {
+      "bytes": 3028,
+      "sha256": "a82f9a7b52e7cf3824549f573de6c63b912ef55e10809d660b3d3cb310bbfced"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/multi/r13_m1_heldout_current.results.json": {
+      "bytes": 97065,
+      "sha256": "5881a12369de2317fc945475cc3e77a085e3b7a15b8ce6420f39a9b580f02278"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/multi/r13_m2_answer_label.out": {
+      "bytes": 3071,
+      "sha256": "50be04a09c0595c7369de6c328d5a2ce5c8798d6b1885f25dfe02e6c55911b81"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/multi/r13_m2_answer_label.py": {
+      "bytes": 1558,
+      "sha256": "7c6acf973e9bd85d92a18b842d5d02239ae5a6de6e4367fd835dd1d0ce2671ad"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/multi/r13_m2_answer_label.v8.out": {
+      "bytes": 2799,
+      "sha256": "dde953186d02972f81924005a61977a7eddcaf3653fb6eefaf0c4ca6d432b2bb"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/multi/r13_m3_veto_pairs.out": {
+      "bytes": 1436,
+      "sha256": "eda1001deab2d765f3bbcb08cd5b7cf62d4ac204b354082054f123ef334f640a"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/multi/r13_m3_veto_pairs.py": {
+      "bytes": 1784,
+      "sha256": "ea63859ab54290969e144eb2751e983e98278f475d78ee607584ca30a1d53987"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/mixed/dbg_x0_price.out": {
+      "bytes": 1831,
+      "sha256": "f61015674676142cc102db9675b517fae0b1b7b0a5e500e963283f79b87ecb2c"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/mixed/p7_e2e_recovery.out": {
+      "bytes": 672,
+      "sha256": "1f23b13f7a6259e0d80b452cf6fedc1e05f56535c719de75beacfac6023c5e29"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/mixed/p7_e2e_suite.out": {
+      "bytes": 3332,
+      "sha256": "9be89d511f18920258d4127023550e74a9f88a4b29875217fec1ff18f7d6e43d"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/mixed/p7_e2e_tf6.out": {
+      "bytes": 4623,
+      "sha256": "e1f712713a5cac2e5b3959a206a354200d5c88233ee21a701dc164978d1885d9"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/mixed/p7_reply_forms.out": {
+      "bytes": 2349,
+      "sha256": "d2e2c80def028318b3dc5a4f436134b7233421a64b767c30e2d589c27eac7917"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/mixed/p7_supersede.out": {
+      "bytes": 6241,
+      "sha256": "7d6c52ec2cc8e2c10c39c3e7790d05257d508e7ee15df998a45f520ac0d58327"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/mixed/p7_x0_hidden_need.out": {
+      "bytes": 6861,
+      "sha256": "aa2a39461688e4b027741d3c76dfce7888a124a77814bcb78b5555ffd441648c"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/mixed/p7_x0_revision_replies.out": {
+      "bytes": 2875,
+      "sha256": "f7b1686889dde46619bb21233d6c44d2e0528d3356bcf10be888f04400bb926a"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/mixed/p7_x0_yes_value.out": {
+      "bytes": 202,
+      "sha256": "9642b26277bbb1486d0462bc6707fa011f994e51f765804e31f7ee260bbbf935"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/mixed/p7_x1_fuzz_newkeys.out": {
+      "bytes": 384,
+      "sha256": "61bf16b27be29422d8251ca7b199d1fc661a145a867a4ce92386a824553aca49"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/mixed/p7_x1_msglen.out": {
+      "bytes": 673,
+      "sha256": "4ea094c945344fdaa91e416851897dbeb858340c8ead4be913345f1b3c5d4208"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/mixed/p7_x1_nulls.out": {
+      "bytes": 1441,
+      "sha256": "c9fab2e04d2892aea3c215b4059dccce8de6342dbf6b3d5a25637cd334ab5896"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/mixed/p7_x1_polarity.out": {
+      "bytes": 4848,
+      "sha256": "1572ccb8de438d12481b316a26836a53e5bb4db336aa4603ba1b3599a83ba8cd"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/mixed/p7_x1_polarity_e2e2.out": {
+      "bytes": 942,
+      "sha256": "3c57133063af3086022a52f566bd350c4b0fd8b13878b480e729f6f90906abb7"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/mixed/p7_x1_residual.out": {
+      "bytes": 8076,
+      "sha256": "4d2b01c002b5a68fd99b19c1a53b6376d1aef48283ce927435bdd72ce6e0767f"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/mixed/r10_x1_heldout_cartworld.out": {
+      "bytes": 5808,
+      "sha256": "4edebffa5f84c5f7d0adf6e778cb0ef266594e8781c051226273cdc8aa067b9f"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/mixed/r10_x2_heldout_suite.out": {
+      "bytes": 8436,
+      "sha256": "b3e3ea3740bf3915f7f60db92a2e0be242743fd12bc77760091a5ac0cae01841"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/mixed/r10_x3_heldout_hidden.out": {
+      "bytes": 1956,
+      "sha256": "f2e26e4ad5b093eba6c1acaa8f8763f09caf8e05effbafa121096b78f7bd78a0"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/mixed/r11_x1_heldout_current.out": {
+      "bytes": 26056,
+      "sha256": "fa181bcbb10866cdf02cd00136517468a051822728d5cf552f7155565ede4931"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/mixed/r12_x1_heldout_current.out": {
+      "bytes": 25760,
+      "sha256": "b10ccb3f0ef04c9412ddd8a9c681daebaec64d05a6ccdde70610a49441221f3e"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/mixed/r12_x2_minimal_pairs.out": {
+      "bytes": 1709,
+      "sha256": "9980d4159bea5059984bbb1c3666c26434c8139050437ff42096e07266e6917f"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/mixed/r8_x3_natural_corpus.out": {
+      "bytes": 4658,
+      "sha256": "4396aa49b366b5bf475e4785eb02a7dcc79898ea86a4211c80df629e47d981e6"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/mixed/r8_x4_reply_forms.out": {
+      "bytes": 1709,
+      "sha256": "fb831f6fe17b4cfda6b7c8683bc6bb306b7d1a3e181ebf17bbb21dec08cf41ec"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/mixed/r8_x5_corpus_e2e.out": {
+      "bytes": 6977,
+      "sha256": "72e995c424d0b0c0568f26e41bd7e10af49b967b5055c126ed1e97b874361140"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/multi/q01_condition_backstop.out": {
+      "bytes": 26182,
+      "sha256": "06ffc0ed6a148072a308dae1158e14200ad5736fe24effbbb72f30183386b2ec"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/multi/q02_refusal_need.out": {
+      "bytes": 13118,
+      "sha256": "04cf34f98aabe2175ecef3fcf5250536d5055927c15de52cbf2a6fe4de105615"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/multi/q02b_confirm.out": {
+      "bytes": 1247,
+      "sha256": "ffb1bc9fa825ba42e7096659581d6e57e9f97b5787244c149bb9b763e29ea68b"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/multi/q03_fact_answers.out": {
+      "bytes": 12382,
+      "sha256": "08fba18a60466135d246e49ebd4f48af5e43b526aad885b9e32ff757ebb59a79"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/multi/q04_before_cart.out": {
+      "bytes": 15311,
+      "sha256": "0e39788fdc47757c18034206a712cb87483289c2fda191ec0d95268e13e93ab9"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/multi/q04b_trace.out": {
+      "bytes": 6519,
+      "sha256": "f9cd01fd8663a4b419751152eb32aaf7310a9427b454666247ec7d079883f730"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/multi/q04c_duty_variants.out": {
+      "bytes": 5631,
+      "sha256": "57dc65930915ebf3924a812503ab9f87fe87f0905a83f8479bd55bc116ee6999"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/multi/q05_budget_conditions.out": {
+      "bytes": 2946,
+      "sha256": "2db40ebc59edde2b0c0f6c1337e58aa410d561ef94be743699586e4f8bfdfd49"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/multi/q06_stock_strict.out": {
+      "bytes": 3038,
+      "sha256": "c5a987e11d264d32bfc6d09c8e1dde15ea288343d891c232480947d386bf98ca"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/multi/q07_pareto.out": {
+      "bytes": 1553,
+      "sha256": "6b08399fc014ca2157a0bb26ece8332d7a9dbb378b06ac45021376d153711ef7"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/multi/q08_oracle.out": {
+      "bytes": 161,
+      "sha256": "80b7e2abae7eda63b09fb615bcc98362144d2fe7f1f5c0191e812ee1989bd8ab"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/multi/q10_time_billing.out": {
+      "bytes": 3562,
+      "sha256": "9bc10f9d8bc1991b3853d56421c2fbae8e4de5e125963fda992744206858655e"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/multi/q10b_overrun_sweep.out": {
+      "bytes": 133,
+      "sha256": "a147272c53e00ad3b43c9ad2a208b2ec26814c556c48e83de5f404ca6d78c34a"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/multi/q11_decoding.out": {
+      "bytes": 8307,
+      "sha256": "d32f8d5d74382779022e9f6c92a27de00bad3bd2b8311f6767d189af8d888739"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/multi/q12_end_to_end.out": {
+      "bytes": 11234,
+      "sha256": "f4634bdcb3d2b3ffe2e4e9b9bd8988f036dd4eae4b3c8d23ed0318589ff4b512"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/multi/q12b_tf6_fallback.out": {
+      "bytes": 1812,
+      "sha256": "b97748a83659672f79ce6e8db524655c5255701f9bc698f79bfad7150da2329b"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/multi/q13_pin_telemetry.out": {
+      "bytes": 852,
+      "sha256": "2b03b2e229979d26183deaa7cd233ffdc850738cb29a5f80acae4ce0a6333726"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/multi/r10_m1_heldout_replies.out": {
+      "bytes": 9259,
+      "sha256": "1ce11012673a8a54c73cfa5240e15bd5e3a7dd3b91008b7bc5bc747a045d1304"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/multi/r10_m2_heldout_facts.out": {
+      "bytes": 4132,
+      "sha256": "b7ab4dd5f6332205ba4a61a419488bce5cd999501d8979a529784fbb076abbe9"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/multi/r10_m3_heldout_refusal_need.out": {
+      "bytes": 4729,
+      "sha256": "2aa9440ce5c2337f472c2dd80f69e62c20897e6863b52f70d06fc9108026d926"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/multi/r10_m4_heldout_budget.out": {
+      "bytes": 6970,
+      "sha256": "1be5f32e8c54841dd18940b13dcaccff686a15ac569fa2db66c4bfe2d21b17b5"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/multi/r11_m1_heldout_current.out": {
+      "bytes": 25446,
+      "sha256": "bb0f4620d813a2fee5d194cd894eb275263dd1e3b60030d7e4f7046561450431"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/multi/r12_m1_heldout_current.out": {
+      "bytes": 25464,
+      "sha256": "946c6bc316feaa01c7dcf4d13c5d1aac605a62cad5e25e8c39b4395dc7a138dc"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/multi/r8_m1_inclusive_budget.out": {
+      "bytes": 1866,
+      "sha256": "7b016b2890973448502be55d2e01ffd4d450c32920be5d24854427d1ad5b8209"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/multi/r8_m2_refusal_need.out": {
+      "bytes": 5860,
+      "sha256": "10dbdbe22e78b2f91e2517df8d562a8f5e7c4ce2357dd30f1f7ffca136682761"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/multi/r8_m3_natural_corpus.out": {
+      "bytes": 7390,
+      "sha256": "a82abff7c64a4dcec9880867a4824436b585d1d7fd98a3c166f9dbbf73580867"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/e2e7.out": {
+      "bytes": 15724,
+      "sha256": "21e7f88dd1057cdd30f3cf088ca4cc4324393fb343eb1f229c1aa9ddfd94c926"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/q02_tf6_faithful.out": {
+      "bytes": 1719,
+      "sha256": "cf5659b18586b8efdacef450a3d678e44fd9040f6a6adf2ada91f405a145fe2b"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/q03_new_condition.out": {
+      "bytes": 4716,
+      "sha256": "57f67f1ed158b8ac9df1984cfba077c97f2e04c7e38db6676e1a490bf52b5b25"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/q04_semantics.out": {
+      "bytes": 3776,
+      "sha256": "023497d6615cf517f3ac608361333bc8860539aa4cef7bfca468a6e5a3805165"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/q04b_parent.out": {
+      "bytes": 420,
+      "sha256": "5fce8a358fd274319b6750466e53ad61253953b979904c6e38215b6b842b73ac"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/q05_liveness.out": {
+      "bytes": 3878,
+      "sha256": "5d6aba55efa1fabcbc13cbca2f4adf28beeaab14cfecfba1a55dcecf8c1f0d63"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/q06_compile.out": {
+      "bytes": 6810,
+      "sha256": "90868df3b014f445263ae32e753ac2db9054556d8427d5a79cfde1b240829004"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/q07_routing.out": {
+      "bytes": 5884,
+      "sha256": "7c2b3e81e67959111d6c45fcbaa5fc9a61b5d932bb70b99dd38302743612a02c"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/q08_replies.out": {
+      "bytes": 8975,
+      "sha256": "f542da06062b1ac1efd1b06a74aaacbb1a2c10ec1f079e545accf2fc56eb08aa"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/q08b_negated.out": {
+      "bytes": 10465,
+      "sha256": "aadcb6195fcdc1eda4c927250efb24a1ce33234541e3d2b49f57a383a6296ade"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/q09_order_errors.out": {
+      "bytes": 2260,
+      "sha256": "80b70c09dcf8c16ff81cabed332869e5b281c495f053c08fc54d5c254bdb5e2d"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/q10_nobudget.out": {
+      "bytes": 1259,
+      "sha256": "a3131a76943f805104887cc2ceedacf8138ebf4a2a01be29f31724a5756e5c82"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/q11_hidden_order.out": {
+      "bytes": 1902,
+      "sha256": "d22229c103665f24730f0ff8f4bd92db0641c965f5bffb9d87ad3a9da56a4786"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/q12_decline_reason.out": {
+      "bytes": 898,
+      "sha256": "d1f8e96f9cc57c51f95cfaed71f549189aa7357b3f4cec47b262a4c38dcef51e"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/r01_residual_isolate.out": {
+      "bytes": 13824,
+      "sha256": "8e17ffd39d7b3b04e397157e648cdc300aad8f95000afeb1f674700e3b5481f7"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/r02_consent_tails.out": {
+      "bytes": 31058,
+      "sha256": "4d70d40d8561e09e90b451d97ce5a588a25ef76ae73790064f0da58bb7e5a3be"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/r03_not_polarity.out": {
+      "bytes": 11378,
+      "sha256": "d8e7d85c175eb8f12edbd359657ad3d7ab4335d93852a356dab0bb430e60b8c2"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/r04_parent_facts.out": {
+      "bytes": 13985,
+      "sha256": "b0f40da43723168f32b442bdd5c811dcffcd2b31435fd25fef20f0d20455fad9"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/r05_literal_value_check.out": {
+      "bytes": 10594,
+      "sha256": "f1d9af3bd86635c7f54b5a2991ae8b6936b1a89dc3f4086c5063d944561da4fa"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/r06_cart_cost.out": {
+      "bytes": 16632,
+      "sha256": "b311ff87f778e6e903dac71e1dd9232843103371527021b759d4cbc7c4fca593"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/r07_nulls_and_caps.out": {
+      "bytes": 4836,
+      "sha256": "3f69faecca1705b1ddf5a13763726b975ee6fa8082f6c165a5f078b0e98230dc"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/r08_time_and_ranking.out": {
+      "bytes": 5800,
+      "sha256": "a313caa0bc2cf55224ffdeafa665dbda56b308794858f495eafc6d1e3e6f8587"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/r09_status_checks.out": {
+      "bytes": 7942,
+      "sha256": "081f5aa81993adc7f84537b6d10f84e9c5f35e7618f709345a2c40d834ec4e63"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/r10_member_order_cheapest.out": {
+      "bytes": 1562,
+      "sha256": "1fe1f095b63f3eb35e91313c3adb5cfa2ddabd11269071b77f7404242a771d83"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/r10_s1_heldout_replies.out": {
+      "bytes": 58174,
+      "sha256": "3277099880a0e227545bb08e820db85801d7a02387b1609ca9f06ca0352a2da3"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/r10_s2_heldout_budget.out": {
+      "bytes": 15032,
+      "sha256": "fef2e0b7cfb54a85591b467c8240195f9dd6c58bbe074525ac534bd6c59c73fa"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/r10_s3_heldout_property.out": {
+      "bytes": 8760,
+      "sha256": "22f33189a9dda462009d5c7f9fd0dc7d840dd0c8fedb684b4534a7d156281097"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/r11_s1_heldout_replies.out": {
+      "bytes": 69799,
+      "sha256": "66152bf6b83ae207b168be8ea2e49a564fba64f2331200ce2fbd7be129fefae2"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/r11_s2_heldout_budget.out": {
+      "bytes": 10536,
+      "sha256": "0e752d7c40eb2b0e895722024dc56a88c9945702c21961a1f19b0cb510c1a304"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/r11_s3_heldout_property.out": {
+      "bytes": 8668,
+      "sha256": "7551b4cf811e124f5c784473a66d2afb8320869e0f38aeb3c57f808ca49d19e2"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/r11_s4_heldout_property_labels.out": {
+      "bytes": 8668,
+      "sha256": "7551b4cf811e124f5c784473a66d2afb8320869e0f38aeb3c57f808ca49d19e2"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/r11_s5_negation_pair.out": {
+      "bytes": 6784,
+      "sha256": "dc9023c866cfa4166320f722e57b4fe22916c68730abc8d3b95849fb3499772e"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/r12_s1_heldout_replies.out": {
+      "bytes": 75681,
+      "sha256": "9bd00426a2b24e124c8c38f40d3b361696656a9bb245fad77960dc86cb3a25c8"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/r12_s2_heldout_budget.out": {
+      "bytes": 10536,
+      "sha256": "068dec238b3efb8156fba44a19c049e89dd18a9a344b189a4d4203db599ee1e2"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/r12_s3_heldout_property.out": {
+      "bytes": 8832,
+      "sha256": "2e5bbe418142a54380ccb52ee74fcd476018a3210a926117400ecd2d80f0e025"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/r8_s1_inclusive_budget.out": {
+      "bytes": 7516,
+      "sha256": "708aeddd3037d2e4fac34b37eee6b29e39fd42bd0e98288c7f778faf529169ae"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/r8_s3_h4_restore.out": {
+      "bytes": 3283,
+      "sha256": "ada57df4d50cd6855d22cf262a7aaafa5b2349b7308633b6edb7c45b062ab1a0"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/r8_s4_natural_corpus.out": {
+      "bytes": 46599,
+      "sha256": "845ba3bae7edbece5512b4a572fe17f541d40118e134c0b3433046202c98882a"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/r8_s5_condition_pairs.out": {
+      "bytes": 23142,
+      "sha256": "5fcbebd803964c048e72afcbfe059f510db30e2eb0a18bbf5428be44fb525052"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/rerun-round12/single/r8_s6_parent_facts_atmost.out": {
+      "bytes": 13985,
+      "sha256": "b0f40da43723168f32b442bdd5c811dcffcd2b31435fd25fef20f0d20455fad9"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/single/base7.py": {
+      "bytes": 4722,
+      "sha256": "7f63fae1da18e3cf64ee250d3e4c50e30760ddbf52b5b1179db222fe4d921025"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/single/e2e7.py": {
+      "bytes": 7598,
+      "sha256": "75461dc16ef305f545a11689b68252db1ec6108da81df42af106a16049bd2cd6"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/single/e2e_src.py": {
+      "bytes": 9627,
+      "sha256": "74814a46669106e8519764dde2ec2595f000b65e670be25471d48b0c79bda4eb"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/single/q02_tf6_faithful.py": {
+      "bytes": 8402,
+      "sha256": "980823b920d8a9470fa95e9ded182dae78c7298204352218e7f2ed1511f7738f"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/single/r13_s1_heldout_replies.out": {
+      "bytes": 80996,
+      "sha256": "749c857432c474c303e5e9c22bc6bef7fcb0b0a8945b56ddf22cfe9f579d8c9d"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/single/r13_s1_heldout_replies.py": {
+      "bytes": 3894,
+      "sha256": "0337784c344de6e2e73de7e9f254529daced88d04c59cbecffbdd89243fb77f8"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/single/r13_s2_heldout_budget.out": {
+      "bytes": 10122,
+      "sha256": "6007019122a3e2d96b78a40fef5498f5d2b9aa4753275c993ef18dd940cdb4b7"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/single/r13_s2_heldout_budget.py": {
+      "bytes": 8829,
+      "sha256": "e6e71e09fd983969435daa8595e12986cf3a3a7312877c66c68ce28f86592107"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/single/r13_s3_heldout_property.out": {
+      "bytes": 8668,
+      "sha256": "7551b4cf811e124f5c784473a66d2afb8320869e0f38aeb3c57f808ca49d19e2"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/single/r13_s3_heldout_property.py": {
+      "bytes": 8146,
+      "sha256": "2fe7718c52da72fff7c8ffe130db504185278af4d0aa80c13e89e89f0ea4e93b"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/single/r13_s4_answer_label.out": {
+      "bytes": 12526,
+      "sha256": "30fc0ed5c1d5eac04626e098189f09daaf43beb9d9322933b0e56a8f4ec24a73"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/single/r13_s4_answer_label.py": {
+      "bytes": 4255,
+      "sha256": "8fe0c389d4cdf6116abe5b33f26282784198c31e7b8bb876ae5afda201693186"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/single/r13_s5_nopref_isolate.out": {
+      "bytes": 9924,
+      "sha256": "6a411c77701d4e98f98c5cfe709f2ae3ddf065715dfbc60060fbf86fbf06b99d"
+    },
+    "notes/review-evidence/wesley-probes/round13-ec62c34/single/r13_s5_nopref_isolate.py": {
+      "bytes": 9110,
+      "sha256": "ed8f171d4939b91c72a8be66e39aef917f52d9f6ee2c3a9eafca932bcd5412ef"
+    },
+    "notes/wesley-six-candidate-r7-assessment.md": {
+      "bytes": 15785,
+      "sha256": "8e60972dab7d62d964db39ece4632d249324193f3a1a41c255012b25f752a56b"
+    },
+    "notes/wesley-six-candidate-r7-assessment/before.json": {
+      "bytes": 1439453,
+      "sha256": "7c0672d6fa774f01d8b2c751dfe92f13c7e5769b7e9e73352f9485201e67dbfb"
+    },
+    "notes/wesley-six-candidate-r7-assessment/check-history.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "notes/wesley-six-candidate-r7-assessment/check-history.out": {
+      "bytes": 85,
+      "sha256": "db41b4f853dfb8f7474bbecbcd408a260b864e757a94476de5171ba31497f238"
+    },
+    "notes/wesley-six-candidate-r7-assessment/check-preservation.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "notes/wesley-six-candidate-r7-assessment/check-preservation.out": {
+      "bytes": 614,
+      "sha256": "754858636b68c803b232f4fcd7010c078b5da645fc051e7ff8e673da5464f2dd"
+    },
+    "notes/wesley-six-candidate-r7-assessment/check-six.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "notes/wesley-six-candidate-r7-assessment/check-six.out": {
+      "bytes": 530,
+      "sha256": "afd409656f1b3acb7915d883b74f59cd42662d603dc0c6f438042e47c5a7b06c"
+    },
+    "notes/wesley-six-candidate-r7-assessment/check-structure.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "notes/wesley-six-candidate-r7-assessment/check-structure.out": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "notes/wesley-six-candidate-r7-assessment/commands.md": {
+      "bytes": 1801,
+      "sha256": "807dff0c9fa87720474ec1547dcca0f2def598a1877fd87758532626ebde51da"
+    },
+    "notes/wesley-six-candidate-r7-assessment/corpus-provenance.json": {
+      "bytes": 593,
+      "sha256": "21533e9033e55278cb70da5bb3e0b112514750864b8dda272b3cd2f8ad714f7e"
+    },
+    "notes/wesley-six-candidate-r7-assessment/independence.json": {
+      "bytes": 2424,
+      "sha256": "bd0f392bc4c9fc0fb7d38ccd6a7b15d79d7158af7b5529b3a66463ff6ccc1071"
+    },
+    "notes/wesley-six-candidate-r7-assessment/manifest.json": {
+      "bytes": 29309,
+      "sha256": "c641e0e640cd1df5f4caceae079d5b89322c0893e9be8a5e624a0fc725b27cd0"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed.md": {
+      "bytes": 19731,
+      "sha256": "ec228674ac88af81ca20a7603cfc7d6c2ba98b45614ec0fb75e706cc327d7689"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/adaptations.json": {
+      "bytes": 1361,
+      "sha256": "4bff27c0efbcc46e12505e96f8f5c639142fb59e75b04aeb235562cf51517714"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/assess_boundaries.py": {
+      "bytes": 5988,
+      "sha256": "300d297681842b8c53f064be2836ab4914426416f7900be582a2e3ae1a5f2783"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/assess_recovery_money.py": {
+      "bytes": 5033,
+      "sha256": "893f94714faf45c735d8c667f5f2180f5c5ce86fb761a9aa1d87a82fa4e4775b"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/assess_recovery_money_v2.py": {
+      "bytes": 5311,
+      "sha256": "2c83c95d4964b454fe998a10400cfbe59d8af7f5e9a06452d4c04ebf8f42fbdb"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/boundary-controls.err": {
+      "bytes": 665170,
+      "sha256": "e98ba4f86782876f174cfce787c0d22d247cc8913fe0e5e99f9360585510d57f"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/boundary-controls.json": {
+      "bytes": 1729296,
+      "sha256": "7c5c96928a979e373cf7b059c7456bd841e7b9fc45f6789dcdf6b9360ceec689"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/boundary-controls.out": {
+      "bytes": 26088,
+      "sha256": "aa91fc10d7840aee5b30add13ac0c9397bce4aebdf8b5369cf298fb5d3559980"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/evidence-index.json": {
+      "bytes": 21273,
+      "sha256": "0b56012fab771bc38f27480b085fb7415b7e592a6c636870ffc7029b8e206b35"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/published-requirements.err": {
+      "bytes": 1786960,
+      "sha256": "bbedb2b710be642e64a4f736a769ec291111c91f6725c5d4973b8a525e99eece"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/published-requirements.json": {
+      "bytes": 542726,
+      "sha256": "edfc6cd2071c89353149eee2e438c8a657470b83c3cc6121fc4a63ae81211fa7"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/published-requirements.out": {
+      "bytes": 26540,
+      "sha256": "fad0c7c62d13b5a051fa087f9213a4f96fb22d7f2c18ee27e66c8726e9ed6170"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/published_requirements.py": {
+      "bytes": 1540,
+      "sha256": "e36d2f24cc8c70a94534d8bcd438e3e00d7a970aa2fb8b67232ce36a0ade99c7"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/r12_x1.replay.err": {
+      "bytes": 1302153,
+      "sha256": "40eb4d3aa43fddba6d24a1aa3e2edf44c3aa9481758575d17d45bbdf7883df7e"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/r12_x1.replay.out": {
+      "bytes": 25760,
+      "sha256": "b10ccb3f0ef04c9412ddd8a9c681daebaec64d05a6ccdde70610a49441221f3e"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/r12_x1_heldout_current.py": {
+      "bytes": 3766,
+      "sha256": "714f747dd0e0dd2025ba970bec28968be086c4fcb3b6ad28a32a34201d21b81e"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/r12_x1_heldout_current.results.json": {
+      "bytes": 56058,
+      "sha256": "8df482ffe55c91eed913e4e2617165ca95272f32a382fc413c324a624c81e09e"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/r13_x1.replay.err": {
+      "bytes": 1357379,
+      "sha256": "c688748ab22670a3c2c25791301189de751b99030b4240a36ad0dbfee7a7447a"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/r13_x1.replay.out": {
+      "bytes": 26598,
+      "sha256": "39a86d9951914ab12af6d552478dcf5fa2b9ea9eb9df57b7b257f4649df33e02"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/r13_x1_heldout_current.py": {
+      "bytes": 3766,
+      "sha256": "740baf03bc33d029745ceccf94e7dc4c79b71ecdf012adb5a3d70ef91dd483b3"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/r13_x1_heldout_current.results.json": {
+      "bytes": 58133,
+      "sha256": "46ae011aca169393353642633795dd3e5e83ae71c993381ab3761e7b2ac361ea"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/r13_x2.replay.err": {
+      "bytes": 446745,
+      "sha256": "fea4e673286e6034811114f4faf91658b2b59bcc4744d15a373ede5d8518648a"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/r13_x2.replay.out": {
+      "bytes": 6416,
+      "sha256": "1c40efd18555eddd8c462cebe0f02607afc3edfa31ca80e6decd8cd21f94fce4"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/r13_x2.v8-replay.err": {
+      "bytes": 476520,
+      "sha256": "482daf7ed58adc201df8db2f020c289da9ff92d8c5c635d006206bb653386af3"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/r13_x2.v8-replay.out": {
+      "bytes": 6168,
+      "sha256": "5c2e212d4aa386be9eb17f023641d4ea2263c25b7cb58bf0ad483c553177a4e2"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/r13_x2_accept_label.py": {
+      "bytes": 1927,
+      "sha256": "0cbb32e8858a69ba1ca8683b772a3d85514b64d175011ab5d9324df06b080d83"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/r13_x3.replay.err": {
+      "bytes": 89355,
+      "sha256": "67ff8e607e4d2797826354db5e682a027adc6aafee0cf1ba524ef776f0a6f765"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/r13_x3.replay.out": {
+      "bytes": 1000,
+      "sha256": "b16fb8b9d6d3cd7d027e2cca9b6e1d16ce11ebf104a733b852eb7f0aed0e6ea5"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/r13_x3_veto_pairs.py": {
+      "bytes": 1304,
+      "sha256": "228d69f69a2a3b3ef6000825e5ce90c0cab3f20d027ab514e441de13b407ea95"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/recovery-money-v2.err": {
+      "bytes": 197801,
+      "sha256": "12e8a93d29702f183e70dc40d0dc8ae3942a09e825e3b375282d4d33ee47faeb"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/recovery-money-v2.json": {
+      "bytes": 187187,
+      "sha256": "d0c5d628143375059bd8238b374de8e3d0d57f1caed218b532af094d5eaf5ddd"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/recovery-money-v2.out": {
+      "bytes": 14422,
+      "sha256": "4c8f8611ad17161d1678328a0f7eb51f501dbbfbacc2aa56b2059e8a418fa94b"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/recovery-money.err": {
+      "bytes": 197801,
+      "sha256": "12e8a93d29702f183e70dc40d0dc8ae3942a09e825e3b375282d4d33ee47faeb"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/recovery-money.json": {
+      "bytes": 186504,
+      "sha256": "98f377c69c1c5af1ab624d3da243107bdf26ac45fe8455e25c447cab7b431120"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/recovery-money.out": {
+      "bytes": 14196,
+      "sha256": "7988db519c1d6fd3b2bc5fab670e1724fca2dff80af92d4d9ff0fc006ea16c4a"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/shared-constants.json": {
+      "bytes": 9893,
+      "sha256": "076bd645d386f67e3075453bf32b8fe388a0e5f3ee19453b1671c539b0a5b44a"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/shared-constants.out": {
+      "bytes": 2058,
+      "sha256": "3c463aa4339cc4c8c773270f1f08086bf0a4555f43cb6d2b369711a82951eb62"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/v8-extraction.json": {
+      "bytes": 490,
+      "sha256": "61d3ef9c0986f95f6e070f4bc09f418ddaa0abe050b954ab05286df4714c255a"
+    },
+    "notes/wesley-six-candidate-r7-assessment/mixed/v8-target-path.txt": {
+      "bytes": 26,
+      "sha256": "23f14b4f81b6d1ceaee5db9354ca861e4666e8031462b0fb749e1980f28d24d1"
+    },
+    "notes/wesley-six-candidate-r7-assessment/multi.md": {
+      "bytes": 18877,
+      "sha256": "dd175dcbbb5262548b92c01d9018633f0507c77012d80b604bd55906a359c875"
+    },
+    "notes/wesley-six-candidate-r7-assessment/multi/authority-controls.json": {
+      "bytes": 144917,
+      "sha256": "e75fb1a5b4cea6932e82cbe755dc6a8f0a9c75c7ce3c913528ef40a4308c0124"
+    },
+    "notes/wesley-six-candidate-r7-assessment/multi/authority-controls.out": {
+      "bytes": 98334,
+      "sha256": "215e6088c858b598ec00a218140c7f90ce6eb07e1cd197ab177cb247176f004d"
+    },
+    "notes/wesley-six-candidate-r7-assessment/multi/authority_controls.py": {
+      "bytes": 3794,
+      "sha256": "50e37f12f51781b3e6c305ce44e62d95558b9a2469a7bccc3d5ed4060c705672"
+    },
+    "notes/wesley-six-candidate-r7-assessment/multi/characterize.json": {
+      "bytes": 821309,
+      "sha256": "923b0b1826965c9661143ba62122b3be7ae3ad1b6bc86833cec4ce117766a5b5"
+    },
+    "notes/wesley-six-candidate-r7-assessment/multi/characterize.out": {
+      "bytes": 54599,
+      "sha256": "0ef43718d0d0a085ed5c7e793463e90c4066a3c9830181dc6da580edd857333b"
+    },
+    "notes/wesley-six-candidate-r7-assessment/multi/characterize.py": {
+      "bytes": 6169,
+      "sha256": "93d853b37f31e3985fe06679ebd2a2f4b403eff284d45a5ba6eeaeb6f6233529"
+    },
+    "notes/wesley-six-candidate-r7-assessment/multi/commands.md": {
+      "bytes": 3222,
+      "sha256": "005441922eec3e07c9250c574a47db0e61daac6b306f5947a5ce586b7e95cb77"
+    },
+    "notes/wesley-six-candidate-r7-assessment/multi/current-inputs.json": {
+      "bytes": 618,
+      "sha256": "018c2d6caaf83c427fd377290e1096c6aa33c186332d34b247c2bcb4af98f35a"
+    },
+    "notes/wesley-six-candidate-r7-assessment/multi/focused-regression.out": {
+      "bytes": 1312,
+      "sha256": "ead83c979786e0a6ebb4cd6d74912b2e38f74c2b4542df51d99f4257ff8b4665"
+    },
+    "notes/wesley-six-candidate-r7-assessment/multi/focused-regression.xml": {
+      "bytes": 196000,
+      "sha256": "ff843c76d9f9ad8e4b006533f433ebbd98bb6fb4c691002bff5abd61a9cbdfb6"
+    },
+    "notes/wesley-six-candidate-r7-assessment/multi/protected-inputs.json": {
+      "bytes": 5688,
+      "sha256": "de6aa1b1768a4195d5f139607e019b006ba06256c6534b388f2bd3a02b61178d"
+    },
+    "notes/wesley-six-candidate-r7-assessment/multi/r12-m1.json": {
+      "bytes": 98987,
+      "sha256": "93a067a1c6cb1636130b965f580f7ea93914d91b3264d6535f27c61073bc5d7a"
+    },
+    "notes/wesley-six-candidate-r7-assessment/multi/r12-m1.metadata.json": {
+      "bytes": 530,
+      "sha256": "2d628cbd700ce0ef14823c32926434414f44ff023c593486c66c8372c74d6e9a"
+    },
+    "notes/wesley-six-candidate-r7-assessment/multi/r12-m1.out": {
+      "bytes": 25464,
+      "sha256": "946c6bc316feaa01c7dcf4d13c5d1aac605a62cad5e25e8c39b4395dc7a138dc"
+    },
+    "notes/wesley-six-candidate-r7-assessment/multi/r13-m1.json": {
+      "bytes": 106044,
+      "sha256": "278ca4422acd205dd83bab7f7cbba7f88fd1f232fc1af21467ba478423149e25"
+    },
+    "notes/wesley-six-candidate-r7-assessment/multi/r13-m1.metadata.json": {
+      "bytes": 530,
+      "sha256": "e52890185240d821801fef6cc6c8f9e69ddb41540c7cb93583de70c385b2e7a7"
+    },
+    "notes/wesley-six-candidate-r7-assessment/multi/r13-m1.out": {
+      "bytes": 25422,
+      "sha256": "f4e19cf8dd0352164a434fc12f088d27d71933cd4dc984c0cd3aa71d3e74ca7f"
+    },
+    "notes/wesley-six-candidate-r7-assessment/multi/r13-m2-v8.metadata.json": {
+      "bytes": 397,
+      "sha256": "7f48cc9d3a06b8841ec9c58a4eb8d658532d490d6ce6aa4e472ef3eecef79508"
+    },
+    "notes/wesley-six-candidate-r7-assessment/multi/r13-m2-v8.out": {
+      "bytes": 2799,
+      "sha256": "dde953186d02972f81924005a61977a7eddcaf3653fb6eefaf0c4ca6d432b2bb"
+    },
+    "notes/wesley-six-candidate-r7-assessment/multi/r13-m2.metadata.json": {
+      "bytes": 379,
+      "sha256": "49f319ae44ebbeb19480b5a5e482e0a7742c8b8e6a418d8f3146f89b8bbbbf03"
+    },
+    "notes/wesley-six-candidate-r7-assessment/multi/r13-m2.out": {
+      "bytes": 3071,
+      "sha256": "50be04a09c0595c7369de6c328d5a2ce5c8798d6b1885f25dfe02e6c55911b81"
+    },
+    "notes/wesley-six-candidate-r7-assessment/multi/r13-m3.metadata.json": {
+      "bytes": 377,
+      "sha256": "84311aada6c746e9c80bb306b93258d6ab0605f55f7f07210ee735b5f141a46c"
+    },
+    "notes/wesley-six-candidate-r7-assessment/multi/r13-m3.out": {
+      "bytes": 1436,
+      "sha256": "eda1001deab2d765f3bbcb08cd5b7cf62d4ac204b354082054f123ef334f640a"
+    },
+    "notes/wesley-six-candidate-r7-assessment/multi/record.out": {
+      "bytes": 140,
+      "sha256": "3830982afa51eb1809e0bca4ec7741bf9faa81466893666df56dbf233e16331d"
+    },
+    "notes/wesley-six-candidate-r7-assessment/multi/record.py": {
+      "bytes": 4232,
+      "sha256": "b04eff45aae97088819ee911ed79a758634c87db3b9185f9a7c88ce10dba7d20"
+    },
+    "notes/wesley-six-candidate-r7-assessment/multi/refusal-controls.json": {
+      "bytes": 107836,
+      "sha256": "ae16811c257399289a68c2f4d9d4041bfd57f769d1b7f80e92ff9686678c203c"
+    },
+    "notes/wesley-six-candidate-r7-assessment/multi/refusal-controls.out": {
+      "bytes": 68551,
+      "sha256": "225e73e16f7ab31e003a6dc66a290543dc970b36867c975d77278914f10dff30"
+    },
+    "notes/wesley-six-candidate-r7-assessment/multi/refusal_controls.py": {
+      "bytes": 3713,
+      "sha256": "0379e0f9b92565f0e2465eff541bed0633f51dcb56a1d8eaa5cbdf8a2ac608d6"
+    },
+    "notes/wesley-six-candidate-r7-assessment/multi/replay.py": {
+      "bytes": 2297,
+      "sha256": "0c255e8f105f4effba20d4f0c9e8a12f4b307044d1b634997259cf2edba1caa4"
+    },
+    "notes/wesley-six-candidate-r7-assessment/multi/summary.json": {
+      "bytes": 4069,
+      "sha256": "428b115b5ef9100a659a0ad6f4cfd987aa678ee6bc6b0d38adf8dc191db1b473"
+    },
+    "notes/wesley-six-candidate-r7-assessment/multi/v8-inputs.json": {
+      "bytes": 383,
+      "sha256": "952ff5af574f9a03d690788301fd83f12a44f6ccfe4720772003952638da73d5"
+    },
+    "notes/wesley-six-candidate-r7-assessment/multi/wrong-scope.json": {
+      "bytes": 13067,
+      "sha256": "9ae39c59abab7ba9036f3b3716fb04ad55be2b7f3b6f91a83a399653cee2cab3"
+    },
+    "notes/wesley-six-candidate-r7-assessment/preservation.json": {
+      "bytes": 544,
+      "sha256": "72ab4f50fde5e46fc7dbdb2a2e9fcfce3a2b3a1b36082d2f19eb99a381f09d03"
+    },
+    "notes/wesley-six-candidate-r7-assessment/record_assessment.py": {
+      "bytes": 5176,
+      "sha256": "fd1f736b0443224e2e14c0f19c453245deb4b02e0845ecc9783616f87c6265ea"
+    },
+    "notes/wesley-six-candidate-r7-assessment/single.md": {
+      "bytes": 16010,
+      "sha256": "419f5352b363e8b1ca3566a877bac5ac470c5235a60e8a184c81986b9ce3975c"
+    },
+    "notes/wesley-six-candidate-r7-assessment/single/assess_entrypoints.py": {
+      "bytes": 11238,
+      "sha256": "390ad3c2924d2647f2bf73a7ce00b7b02a55eb43f845556259afdf7242975fa7"
+    },
+    "notes/wesley-six-candidate-r7-assessment/single/entrypoints.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "notes/wesley-six-candidate-r7-assessment/single/entrypoints.json": {
+      "bytes": 8912444,
+      "sha256": "c28775a913d49e261911b3b389d520011c5e55bef3d712729f8df6e1a42ff2d7"
+    },
+    "notes/wesley-six-candidate-r7-assessment/single/entrypoints.out": {
+      "bytes": 15412,
+      "sha256": "cdcfee20b89776490042fecc8e2edee86f5902390318e521fe15bdb7de27e0d0"
+    },
+    "notes/wesley-six-candidate-r7-assessment/single/initial-declarations-failure.err": {
+      "bytes": 826,
+      "sha256": "e5b57d6009cabe37f8107a6d7409aed6e9b61aff9b2e230506999498564ab66d"
+    },
+    "notes/wesley-six-candidate-r7-assessment/single/initial-declarations-failure.out": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "notes/wesley-six-candidate-r7-assessment/single/initial-import-failure.err": {
+      "bytes": 766,
+      "sha256": "bcdc11a73abf2e1ea84f364a0202fe4d96781f52dd31a87648d7636c9e6895bf"
+    },
+    "notes/wesley-six-candidate-r7-assessment/single/initial-import-failure.out": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "notes/wesley-six-candidate-r7-assessment/single/initial-supplement-import-failure.err": {
+      "bytes": 409,
+      "sha256": "f5765dbf2bd9a53602a051af166a166cc06f88c4a52d5eefc63b5720557b08f4"
+    },
+    "notes/wesley-six-candidate-r7-assessment/single/initial-supplement-import-failure.out": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "notes/wesley-six-candidate-r7-assessment/single/supplement.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "notes/wesley-six-candidate-r7-assessment/single/supplement.json": {
+      "bytes": 1278642,
+      "sha256": "8ad85d8f714f306d1419fac935d06677ad73f0478fcb885098bd3a79fb55db50"
+    },
+    "notes/wesley-six-candidate-r7-assessment/single/supplement.out": {
+      "bytes": 8570,
+      "sha256": "3887c2d76d2fe16e4549857a7daa4a0ded7cff5c1ac5410664e334ebdfc42c65"
+    },
+    "notes/wesley-six-candidate-r7-assessment/single/supplement.py": {
+      "bytes": 4513,
+      "sha256": "4d6d6de4e6be11649c44b4f12458e07f8388dc50943def42db65e1c53b3190b3"
+    },
+    "notes/wesley-six-candidate-r7-assessment/single/verification.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "notes/wesley-six-candidate-r7-assessment/single/verification.json": {
+      "bytes": 30075,
+      "sha256": "05a106972a0677f18faa053233a20fcd52be2702c2afcf0e08762bd7eca23454"
+    },
+    "notes/wesley-six-candidate-r7-assessment/single/verification.out": {
+      "bytes": 268,
+      "sha256": "b47d224d3efe8ad9264ea06aa2632e85a05613d3c3dc31d00f1b9432f2f3f648"
+    },
+    "notes/wesley-six-candidate-r7-assessment/single/verify_evidence.py": {
+      "bytes": 2406,
+      "sha256": "654f80bb4aab33d865ae206d8d27b0bb867e93b48b3b1edb6af7e2baf4d3b242"
+    },
+    "notes/wesley-six-candidate-r7-assessment/snapshot-inputs.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "notes/wesley-six-candidate-r7-assessment/snapshot-inputs.out": {
+      "bytes": 138,
+      "sha256": "1f0536b08fd1cb8b9203697fd587f47fd561231c08242f109d40bbc7c8c01457"
+    },
+    "notes/wesley-six-candidate-r7-assessment/snapshot_inputs.py": {
+      "bytes": 5984,
+      "sha256": "336ff13692e58d673ab2429da2fab4ac6bbc00442e9f0c92579eb0ccb8091cb9"
+    },
+    "notes/wesley-six-candidate-r7-assessment/structure.json": {
+      "bytes": 10770,
+      "sha256": "a4071d74e2dca1e258ba913290cf1b0925e030b484a6e8bb82c32e5452be340f"
+    },
+    "notes/wesley-six-candidate-r7-assessment/verify_inputs.py": {
+      "bytes": 6085,
+      "sha256": "6613dcb11f465ce9d6cfb79db2ca704f6c5502642c8f6c32d51088c86f45636c"
+    },
+    "notes/wesley-six-candidate-r7-feedback.md": {
+      "bytes": 7282,
+      "sha256": "e236ac5704734f9631e8d2f78ea63c2fcfadf202c45c73e7c157a92e5fa21d27"
+    },
+    "tests/test_multi_alternate_contracts.py": {
+      "bytes": 13198,
+      "sha256": "569da8260472a908d84a4686eb78344fc86b5ce43a3d6acf2a7cc66f579e062b"
+    },
+    "tests/test_multi_optimizer_v2.py": {
+      "bytes": 24650,
+      "sha256": "a74721d6916218440a11a7da6278537ac1159d7e844b4827ebf53b6adc335784"
+    },
+    "tests/test_multi_r2_remediation.py": {
+      "bytes": 20081,
+      "sha256": "c37c1c1defd311e9b4b8288fafdba27f86ce3dfa338312d14b99a501f44c9962"
+    },
+    "tests/test_multi_r3_remediation.py": {
+      "bytes": 18999,
+      "sha256": "c2d158a89618270df21af0999aee7945d436f36d2d97680d0a887ce9a32f3bd6"
+    },
+    "tests/test_multi_r4_remediation.py": {
+      "bytes": 16713,
+      "sha256": "743b348d0ebd8ef73a993f21ab678cbb42d645e2d7cb4a3e06f6b8a234a34e91"
+    },
+    "tests/test_multi_r5_remediation.py": {
+      "bytes": 12649,
+      "sha256": "7ce4586dd12ced2f5cbea2d150b408653a0d592702dfbaa2cfac627007393d14"
+    },
+    "tests/test_multi_r6_remediation.py": {
+      "bytes": 16888,
+      "sha256": "ebf48440b03ca140f1ca36d722d5dcb36fca38d3e4859fb4169dfc361201aafe"
+    },
+    "tests/test_multi_round4_remediation.py": {
+      "bytes": 24506,
+      "sha256": "cff88a77f8447765ff71aa05851ba1be11b6c837b7c921b4547c72c0c96b4952"
+    },
+    "tests/test_multi_semantic_update.py": {
+      "bytes": 29291,
+      "sha256": "f16cc5694a0f5c04bb1c9c2fc569daac567c9f49fb0735981a18e6a26315e958"
+    },
+    "tests/test_multi_six_remediation.py": {
+      "bytes": 35836,
+      "sha256": "cab6a17e02f07ead5059909a39e0a81d8e9c9832b70219eb1a54d70a04a807d8"
+    },
+    "tests/test_multi_v2_remediation.py": {
+      "bytes": 13544,
+      "sha256": "37d37cd12dc2884438e0e5c3b71c1611afee6b597105cc0cdf5bd92566d5a162"
+    }
+  },
+  "limits": "Published development corpus; finite checks do not prove universal language interpretation or live ranking.",
+  "evidence_files": {
+    "notes/six-candidate-r7-remediation/multi/adjunct-audit-gate.out": {
+      "bytes": 358,
+      "sha256": "7312756700cad2ff278f5dc45198a36307b0827730ca851cc59a41d60dad6e47"
+    },
+    "notes/six-candidate-r7-remediation/multi/adjunct-audit-gate.xml": {
+      "bytes": 44121,
+      "sha256": "8297f6547a589b19597d8acca3c9cb0fac5f5664c037254acc716c55e3321052"
+    },
+    "notes/six-candidate-r7-remediation/multi/check_open_adjuncts.py": {
+      "bytes": 976,
+      "sha256": "593a189fe46ba21f19dfb3e33ee61af82253510c518cb6859963760b963ac600"
+    },
+    "notes/six-candidate-r7-remediation/multi/closed-acknowledgement-gate.out": {
+      "bytes": 1312,
+      "sha256": "5c76bb87a725cb4056a2c63f8c48eb185f025fab9f5d576dc67c89c6c844adc2"
+    },
+    "notes/six-candidate-r7-remediation/multi/closed-acknowledgement-gate.xml": {
+      "bytes": 215670,
+      "sha256": "ef11dbb036c5a123c4ad1c06f4e26e13fff148aca202ff5fec44c6a8b2abb630"
+    },
+    "notes/six-candidate-r7-remediation/multi/closed-argument-family-gate.out": {
+      "bytes": 4193,
+      "sha256": "688faee2b7827d4ed6d94db09fb04dfc23b733aeb3c38762b742356595a3672d"
+    },
+    "notes/six-candidate-r7-remediation/multi/closed-argument-family-gate.xml": {
+      "bytes": 498704,
+      "sha256": "dfe819954c606eeed6ae8307a6169273361c3cace2b6bc6a1de1aa9df59116f6"
+    },
+    "notes/six-candidate-r7-remediation/multi/closed-argument-inputs.json": {
+      "bytes": 2544,
+      "sha256": "fde8c8e46ec9a9cbca81d5f8fbead9c4185d525da75b0bfd767fdd55076239fb"
+    },
+    "notes/six-candidate-r7-remediation/multi/closed-argument-parity-gate.out": {
+      "bytes": 40911,
+      "sha256": "e1713d4a612bdc049904cb163fd97b1bcc77a166159af1a7edc7fc54bb20730a"
+    },
+    "notes/six-candidate-r7-remediation/multi/closed-argument-parity-gate.xml": {
+      "bytes": 115851,
+      "sha256": "a8545a20c14ff45132a745359c22e1806ae3b27722cc3b6e2a9f2c2fb49f1117"
+    },
+    "notes/six-candidate-r7-remediation/multi/closed-argument-source-traces.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "notes/six-candidate-r7-remediation/multi/closed-argument-source-traces.json": {
+      "bytes": 1510420,
+      "sha256": "5701e8f88036ab4c22f538a74a9368b44406d8624424254dda96a1dc3acca798"
+    },
+    "notes/six-candidate-r7-remediation/multi/closed-argument-source-traces.out": {
+      "bytes": 94360,
+      "sha256": "2f969e0887f19a2fdfdbc69dd0bad525e74050882eb5e94486a2c470fdafe1b9"
+    },
+    "notes/six-candidate-r7-remediation/multi/complete-operator-gate.out": {
+      "bytes": 277,
+      "sha256": "2a526e7a8682fb0368142e281c68ef7dc4ae8e2fb3243e1a34517330f03c352d"
+    },
+    "notes/six-candidate-r7-remediation/multi/complete-operator-gate.xml": {
+      "bytes": 37467,
+      "sha256": "1f9c4fb6c063907d79138893296f2fd3e955e4ad152203db3b12428918fd1bae"
+    },
+    "notes/six-candidate-r7-remediation/multi/completion-diagnostic.out": {
+      "bytes": 16310,
+      "sha256": "2edee2ea462d61e761809a8aaf9f5ac67067a30be110e6ec17244f3234512b9d"
+    },
+    "notes/six-candidate-r7-remediation/multi/delivery-family-gate.out": {
+      "bytes": 3073,
+      "sha256": "c0551710860247c2631e7c341e3dfc543aff8c85e0c40d47ef16f2802cba48f0"
+    },
+    "notes/six-candidate-r7-remediation/multi/delivery-family-gate.xml": {
+      "bytes": 499630,
+      "sha256": "035881fe5be19781ec9a66c63f599df1ed6542a1859df89f21a03feac275d93c"
+    },
+    "notes/six-candidate-r7-remediation/multi/delivery-inputs.json": {
+      "bytes": 2524,
+      "sha256": "8929517fc3ff10224868bb54a67936aa8dbb859cfa0042067271aaf66d474c53"
+    },
+    "notes/six-candidate-r7-remediation/multi/delivery-open-adjuncts.out": {
+      "bytes": 2693,
+      "sha256": "09758abedf19e2fc7dbf2b9ad8850d02e9fd68c45e8e319fc12800735eb50064"
+    },
+    "notes/six-candidate-r7-remediation/multi/delivery-parity-gate.out": {
+      "bytes": 40911,
+      "sha256": "3f76c678528c5db40a56ddad4d0469f96b74dda62f1299073ff4ce58c111fe2e"
+    },
+    "notes/six-candidate-r7-remediation/multi/delivery-parity-gate.xml": {
+      "bytes": 115851,
+      "sha256": "17ab3b5b7d2a2f8325abd7b4768c634083703102c7ff8c4f26ba08a15ffabfde"
+    },
+    "notes/six-candidate-r7-remediation/multi/delivery-source-traces.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "notes/six-candidate-r7-remediation/multi/delivery-source-traces.json": {
+      "bytes": 1510420,
+      "sha256": "cbe80abefec71a045df3e0e67f7b23bbc4c251956582f2b37532da76935a68d3"
+    },
+    "notes/six-candidate-r7-remediation/multi/delivery-source-traces.out": {
+      "bytes": 94360,
+      "sha256": "2f969e0887f19a2fdfdbc69dd0bad525e74050882eb5e94486a2c470fdafe1b9"
+    },
+    "notes/six-candidate-r7-remediation/multi/family-gate-inputs.json": {
+      "bytes": 2607,
+      "sha256": "afec4119cf3a59534a155b79f2474739c0ea6902fad216898f98081f17b52ba0"
+    },
+    "notes/six-candidate-r7-remediation/multi/family-gate.out": {
+      "bytes": 2913,
+      "sha256": "31c9834bc048af752933a78ea029a6600f0428ce63ec2662baf0104e6463e72f"
+    },
+    "notes/six-candidate-r7-remediation/multi/family-gate.xml": {
+      "bytes": 473206,
+      "sha256": "a04e9cec7b5b13ce6ce19437f054a1a3919702166e7b72ab8ce56a94e062828e"
+    },
+    "notes/six-candidate-r7-remediation/multi/final-family-gate.out": {
+      "bytes": 3073,
+      "sha256": "74b98e558c0a7aac1fe17be35656dff5a149510b698019160d70533d0ea982be"
+    },
+    "notes/six-candidate-r7-remediation/multi/final-family-gate.xml": {
+      "bytes": 488198,
+      "sha256": "dc3c3a84cc72fe18b0c6650f18ede9c7f0ac7223e0364601c8251c09c54207d9"
+    },
+    "notes/six-candidate-r7-remediation/multi/final-gate-inputs.json": {
+      "bytes": 2542,
+      "sha256": "d204ad738202bf0aeda2c57a313296d3539788e70c4579a0c09ec1c2be415330"
+    },
+    "notes/six-candidate-r7-remediation/multi/final-parity-gate.out": {
+      "bytes": 40911,
+      "sha256": "b2666b3369df3f8836149a4d7060395b85ac8bf18f0952f8e6ae3e5627dc6f0a"
+    },
+    "notes/six-candidate-r7-remediation/multi/final-parity-gate.xml": {
+      "bytes": 115851,
+      "sha256": "f47b3ceb067ec11320cb4c42916bf80728c4bc3149842b6ac88325a847f0b210"
+    },
+    "notes/six-candidate-r7-remediation/multi/final-source-traces.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "notes/six-candidate-r7-remediation/multi/final-source-traces.json": {
+      "bytes": 1510420,
+      "sha256": "dce8e469dd29b13d638d3f23ec54aa4ac8b7b45d49dfa2624d4f5f92ed4d61d1"
+    },
+    "notes/six-candidate-r7-remediation/multi/final-source-traces.out": {
+      "bytes": 94360,
+      "sha256": "2f969e0887f19a2fdfdbc69dd0bad525e74050882eb5e94486a2c470fdafe1b9"
+    },
+    "notes/six-candidate-r7-remediation/multi/first-regression.out": {
+      "bytes": 187370,
+      "sha256": "7cffc6095b8eaa7a36fca20485f02272f3499a22a66abbc2656d4ab9740b8a99"
+    },
+    "notes/six-candidate-r7-remediation/multi/first-regression.xml": {
+      "bytes": 554676,
+      "sha256": "133987ede2522be55e14a1e394653da8e9b303914fcbef3baf0c94e5fc33ceed"
+    },
+    "notes/six-candidate-r7-remediation/multi/open-adjuncts-after.out": {
+      "bytes": 2693,
+      "sha256": "09758abedf19e2fc7dbf2b9ad8850d02e9fd68c45e8e319fc12800735eb50064"
+    },
+    "notes/six-candidate-r7-remediation/multi/open-adjuncts-before.out": {
+      "bytes": 1935,
+      "sha256": "167fc7107ca864ed3e917763d8bdef2caf1fe9219930c92fe0b4b3dec913c9c4"
+    },
+    "notes/six-candidate-r7-remediation/multi/operator-final-gate.out": {
+      "bytes": 358,
+      "sha256": "7a5cba652296a071eac45a294e350aff15c24a3d93009102258289b24a5d47e9"
+    },
+    "notes/six-candidate-r7-remediation/multi/operator-final-gate.xml": {
+      "bytes": 43515,
+      "sha256": "a1867e0b97e553e9ee3b41f8253d0fd66577622ed2803939d88ceae37d957a11"
+    },
+    "notes/six-candidate-r7-remediation/multi/parity-gate.out": {
+      "bytes": 40911,
+      "sha256": "302c5306b961bf670b28d20af7787241435c4f5feb4a30fbf5f0d39f74f4146d"
+    },
+    "notes/six-candidate-r7-remediation/multi/parity-gate.xml": {
+      "bytes": 115851,
+      "sha256": "85f0950a42af3ea7cdaede1b9c7c4940b3b7b8714243471c05715517993e7583"
+    },
+    "notes/six-candidate-r7-remediation/multi/r7-final-gate.out": {
+      "bytes": 6609,
+      "sha256": "a82d0f72db9dafb0d0a18dfbfa870e8137c107436d5a67f2e0eb2f305dccbfac"
+    },
+    "notes/six-candidate-r7-remediation/multi/r7-final-gate.xml": {
+      "bytes": 170065,
+      "sha256": "07f233d340e93f2cbf115ae1ea94d6fd148d1e1673ff089c417fa74411c3d49f"
+    },
+    "notes/six-candidate-r7-remediation/multi/record_family.py": {
+      "bytes": 4399,
+      "sha256": "e1b2807823303f8f6989d81e9da66c2f413d9098ca038a194bb9a39016cfef92"
+    },
+    "notes/six-candidate-r7-remediation/multi/second-regression.out": {
+      "bytes": 44019,
+      "sha256": "be80fbe70f7c0bdf893d0f50b155785ca4def1adccc9ea420edfc13fae64c383"
+    },
+    "notes/six-candidate-r7-remediation/multi/second-regression.xml": {
+      "bytes": 285439,
+      "sha256": "2deb47f5ce02c6429edc4fd28eba646ef369ef2a85351a364d68e91749bdb468"
+    },
+    "notes/six-candidate-r7-remediation/multi/source-traces.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "notes/six-candidate-r7-remediation/multi/source-traces.json": {
+      "bytes": 1510420,
+      "sha256": "c6333dc8a767bc5ff1d10a185f033d44e4ce64aefd432a3f5d63b324676996b2"
+    },
+    "notes/six-candidate-r7-remediation/multi/source-traces.out": {
+      "bytes": 94360,
+      "sha256": "2f969e0887f19a2fdfdbc69dd0bad525e74050882eb5e94486a2c470fdafe1b9"
+    },
+    "notes/six-candidate-r7-remediation/multi/third-completion.out": {
+      "bytes": 757,
+      "sha256": "cbed8525494cd93c130307d31c64400d524f22b1b081ef133ae2dc58c2d5be8b"
+    },
+    "notes/six-candidate-r7-remediation/multi/third-completion.xml": {
+      "bytes": 109953,
+      "sha256": "1631de797ee10a030d48c9717c6d6f7daab56bc95e446959ec731cabac2a945f"
+    },
+    "notes/six-candidate-r7-remediation/multi/trace_entrypoints.py": {
+      "bytes": 3430,
+      "sha256": "96c2da8b459b289a193a7d75df27ff652228870dddc2bc8fdcb4d059c60e4a9d"
+    },
+    "notes/six-candidate-r7-remediation/multi.md": {
+      "bytes": 12929,
+      "sha256": "7daa37078b8046d775e8fd7b48fef8d889d0cf493dc670834ef8c9ba59cd74d4"
+    },
+    "tests/test_multi_r7_remediation.py": {
+      "bytes": 12628,
+      "sha256": "0a9e5000cafa54f5ae3041680b1474e10d1025267de27baea53d7c8c75e5e6db"
+    }
+  }
+}

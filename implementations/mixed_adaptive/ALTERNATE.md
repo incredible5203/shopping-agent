@@ -146,3 +146,13 @@ accuracy, measured latency/cost saving, submission integrity threshold or server
 acceptance is established by these offline fixtures. Source size/model/import
 preflight and preservation/build validation are separate delivery gates owned by
 the six-candidate integration step.
+
+
+## Seventh-review repair
+
+The current repair is documented in
+[the seventh repair record](../../notes/six-candidate-r7-remediation.md), with
+family-specific source ownership, completion and monetary changes, validation
+and remaining semantic limits. The primary is revision v10; the independent
+alternative is revision v8. These are development candidates derived from the
+unchanged frozen v1 base, not a measured improvement or automatic promotion.

@@ -1,0 +1,611 @@
+........................................................................ [  5%]
+........................................................................ [ 11%]
+........................................................................ [ 17%]
+........................................................................ [ 23%]
+........................................................................ [ 29%]
+........................................................................ [ 35%]
+........................................................................ [ 41%]
+........................................................................ [ 46%]
+....................................................................FF.. [ 52%]
+......F.FF........F.FF........F.FF........F.F.....F..................... [ 58%]
+....FFFFFFFF............................................................ [ 64%]
+........................................................................ [ 70%]
+.F.....F................................................................ [ 76%]
+........................................................................ [ 82%]
+........................................................................ [ 88%]
+........................................................................ [ 93%]
+........................................................................ [ 99%]
+..                                                                       [100%]
+=================================== FAILURES ===================================
+_ test_r13_harmless_current_approval_completes_directly[agent.py-1-Yes, that one looks perfect for what I need \u2014 please go ahead.-pieces0] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Yes, that one looks perfect for what I need — please go ahead.'
+pieces = [('Yes', 'answer'), ('that one looks perfect for what I need', 'neutral'), ('please go ahead', 'answer')]
+limit = 1
+
+    @pytest.mark.parametrize('first,pieces',CORPORA[-1][1]['APPROVE'])
+    @pytest.mark.parametrize('limit',[1,3])
+    def test_r13_harmless_current_approval_completes_directly(target,first,pieces,limit):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        world=h.World([h.product('a','Widget A',30)],query,shopper=lambda q,w:first)
+        execute(target,world,c,interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces))
+>       assert world.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r7_remediation.py:57: AssertionError
+_ test_r13_harmless_current_approval_completes_directly[agent.py-1-Great, let's do that.-pieces1] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "Great, let's do that.", pieces = [("Great, let's do that", 'answer')]
+limit = 1
+
+    @pytest.mark.parametrize('first,pieces',CORPORA[-1][1]['APPROVE'])
+    @pytest.mark.parametrize('limit',[1,3])
+    def test_r13_harmless_current_approval_completes_directly(target,first,pieces,limit):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        world=h.World([h.product('a','Widget A',30)],query,shopper=lambda q,w:first)
+        execute(target,world,c,interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces))
+>       assert world.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r7_remediation.py:57: AssertionError
+_ test_r13_harmless_current_approval_completes_directly[agent.py-1-Yeah, that's grand, get it.-pieces10] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "Yeah, that's grand, get it."
+pieces = [("Yeah, that's grand", 'answer'), ('get it', 'answer')], limit = 1
+
+    @pytest.mark.parametrize('first,pieces',CORPORA[-1][1]['APPROVE'])
+    @pytest.mark.parametrize('limit',[1,3])
+    def test_r13_harmless_current_approval_completes_directly(target,first,pieces,limit):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        world=h.World([h.product('a','Widget A',30)],query,shopper=lambda q,w:first)
+        execute(target,world,c,interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces))
+>       assert world.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r7_remediation.py:57: AssertionError
+_ test_r13_harmless_current_approval_completes_directly[agent.py-3-Yes, that one looks perfect for what I need \u2014 please go ahead.-pieces0] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Yes, that one looks perfect for what I need — please go ahead.'
+pieces = [('Yes', 'answer'), ('that one looks perfect for what I need', 'neutral'), ('please go ahead', 'answer')]
+limit = 3
+
+    @pytest.mark.parametrize('first,pieces',CORPORA[-1][1]['APPROVE'])
+    @pytest.mark.parametrize('limit',[1,3])
+    def test_r13_harmless_current_approval_completes_directly(target,first,pieces,limit):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        world=h.World([h.product('a','Widget A',30)],query,shopper=lambda q,w:first)
+        execute(target,world,c,interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces))
+>       assert world.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r7_remediation.py:57: AssertionError
+_ test_r13_harmless_current_approval_completes_directly[agent.py-3-Great, let's do that.-pieces1] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "Great, let's do that.", pieces = [("Great, let's do that", 'answer')]
+limit = 3
+
+    @pytest.mark.parametrize('first,pieces',CORPORA[-1][1]['APPROVE'])
+    @pytest.mark.parametrize('limit',[1,3])
+    def test_r13_harmless_current_approval_completes_directly(target,first,pieces,limit):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        world=h.World([h.product('a','Widget A',30)],query,shopper=lambda q,w:first)
+        execute(target,world,c,interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces))
+>       assert world.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r7_remediation.py:57: AssertionError
+_ test_r13_harmless_current_approval_completes_directly[agent.py-3-Yeah, that's grand, get it.-pieces10] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "Yeah, that's grand, get it."
+pieces = [("Yeah, that's grand", 'answer'), ('get it', 'answer')], limit = 3
+
+    @pytest.mark.parametrize('first,pieces',CORPORA[-1][1]['APPROVE'])
+    @pytest.mark.parametrize('limit',[1,3])
+    def test_r13_harmless_current_approval_completes_directly(target,first,pieces,limit):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        world=h.World([h.product('a','Widget A',30)],query,shopper=lambda q,w:first)
+        execute(target,world,c,interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces))
+>       assert world.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r7_remediation.py:57: AssertionError
+_ test_r13_harmless_current_approval_completes_directly[alternate.py-1-Yes, that one looks perfect for what I need \u2014 please go ahead.-pieces0] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Yes, that one looks perfect for what I need — please go ahead.'
+pieces = [('Yes', 'answer'), ('that one looks perfect for what I need', 'neutral'), ('please go ahead', 'answer')]
+limit = 1
+
+    @pytest.mark.parametrize('first,pieces',CORPORA[-1][1]['APPROVE'])
+    @pytest.mark.parametrize('limit',[1,3])
+    def test_r13_harmless_current_approval_completes_directly(target,first,pieces,limit):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        world=h.World([h.product('a','Widget A',30)],query,shopper=lambda q,w:first)
+        execute(target,world,c,interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces))
+>       assert world.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r7_remediation.py:57: AssertionError
+_ test_r13_harmless_current_approval_completes_directly[alternate.py-1-Great, let's do that.-pieces1] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "Great, let's do that.", pieces = [("Great, let's do that", 'answer')]
+limit = 1
+
+    @pytest.mark.parametrize('first,pieces',CORPORA[-1][1]['APPROVE'])
+    @pytest.mark.parametrize('limit',[1,3])
+    def test_r13_harmless_current_approval_completes_directly(target,first,pieces,limit):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        world=h.World([h.product('a','Widget A',30)],query,shopper=lambda q,w:first)
+        execute(target,world,c,interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces))
+>       assert world.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r7_remediation.py:57: AssertionError
+_ test_r13_harmless_current_approval_completes_directly[alternate.py-1-Yeah, that's grand, get it.-pieces10] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "Yeah, that's grand, get it."
+pieces = [("Yeah, that's grand", 'answer'), ('get it', 'answer')], limit = 1
+
+    @pytest.mark.parametrize('first,pieces',CORPORA[-1][1]['APPROVE'])
+    @pytest.mark.parametrize('limit',[1,3])
+    def test_r13_harmless_current_approval_completes_directly(target,first,pieces,limit):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        world=h.World([h.product('a','Widget A',30)],query,shopper=lambda q,w:first)
+        execute(target,world,c,interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces))
+>       assert world.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r7_remediation.py:57: AssertionError
+_ test_r13_harmless_current_approval_completes_directly[alternate.py-3-Yes, that one looks perfect for what I need \u2014 please go ahead.-pieces0] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Yes, that one looks perfect for what I need — please go ahead.'
+pieces = [('Yes', 'answer'), ('that one looks perfect for what I need', 'neutral'), ('please go ahead', 'answer')]
+limit = 3
+
+    @pytest.mark.parametrize('first,pieces',CORPORA[-1][1]['APPROVE'])
+    @pytest.mark.parametrize('limit',[1,3])
+    def test_r13_harmless_current_approval_completes_directly(target,first,pieces,limit):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        world=h.World([h.product('a','Widget A',30)],query,shopper=lambda q,w:first)
+        execute(target,world,c,interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces))
+>       assert world.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r7_remediation.py:57: AssertionError
+_ test_r13_harmless_current_approval_completes_directly[alternate.py-3-Great, let's do that.-pieces1] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "Great, let's do that.", pieces = [("Great, let's do that", 'answer')]
+limit = 3
+
+    @pytest.mark.parametrize('first,pieces',CORPORA[-1][1]['APPROVE'])
+    @pytest.mark.parametrize('limit',[1,3])
+    def test_r13_harmless_current_approval_completes_directly(target,first,pieces,limit):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        world=h.World([h.product('a','Widget A',30)],query,shopper=lambda q,w:first)
+        execute(target,world,c,interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces))
+>       assert world.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r7_remediation.py:57: AssertionError
+_ test_r13_harmless_current_approval_completes_directly[alternate.py-3-Yeah, that's grand, get it.-pieces10] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "Yeah, that's grand, get it."
+pieces = [("Yeah, that's grand", 'answer'), ('get it', 'answer')], limit = 3
+
+    @pytest.mark.parametrize('first,pieces',CORPORA[-1][1]['APPROVE'])
+    @pytest.mark.parametrize('limit',[1,3])
+    def test_r13_harmless_current_approval_completes_directly(target,first,pieces,limit):
+        query=QUERY.replace('Total of 3 messages',f'Total of {limit} messages')
+        c=compiled();c['question_limit']={'value':limit,'quote':f'Total of {limit} messages'}
+        world=h.World([h.product('a','Widget A',30)],query,shopper=lambda q,w:first)
+        execute(target,world,c,interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces))
+>       assert world.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r7_remediation.py:57: AssertionError
+_ test_r13_refusal_removes_only_current_selection[agent.py-No, that one isn't for me.-pieces0] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "No, that one isn't for me."
+pieces = [("No, that one isn't for me", 'answer')]
+
+    @pytest.mark.parametrize('first,pieces',CORPORA[-1][1]['REJECT'])
+    def test_r13_refusal_removes_only_current_selection(target,first,pieces):
+        world=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,'no' if h.reply_text(v)==first else 'yes',pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'b','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r7_remediation.py:64: AssertionError
+_ test_r13_refusal_removes_only_current_selection[alternate.py-No, that one isn't for me.-pieces0] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "No, that one isn't for me."
+pieces = [("No, that one isn't for me", 'answer')]
+
+    @pytest.mark.parametrize('first,pieces',CORPORA[-1][1]['REJECT'])
+    def test_r13_refusal_removes_only_current_selection(target,first,pieces):
+        world=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,'no' if h.reply_text(v)==first else 'yes',pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'b','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r7_remediation.py:64: AssertionError
+_ test_correct_preference_first_refusal_preserves_strength_and_new_permission[agent.py-True-None] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+limit = None, soft = True
+
+    @pytest.mark.parametrize('limit',[None,3])
+    @pytest.mark.parametrize('soft',[True,False])
+    def test_correct_preference_first_refusal_preserves_strength_and_new_permission(target,limit,soft):
+        first="I'd prefer steel, so not this one." if soft else 'No thanks; make it steel.'
+        need="I'd prefer steel" if soft else 'make it steel'
+        def shopper(q,w):
+            if q.lower().startswith('may i buy'):return first if sum(m.lower().startswith('may i buy') for m in w.messages)==1 else 'Yes.'
+            return 'No preference.' if 'preference' in q.lower() else 'Yes.'
+        def interpret(q,k,v):
+            text=h.reply_text(v);out=interpreted(target,q,v,'no' if text==first else 'yes')
+            if text==first:
+                change=refusal.steel(need);change['new_value']['hard']=not soft
+                out['revisions']=[change]
+                out['clauses']=[response_clause(target,q,'so not this one' if soft else 'No thanks','no'),{'kind':'represented','quote':need,'targets':['predicate:material']}]
+            if k=='preference':out['clarification']={'status':'no_preference','quote':text}
+            return out
+        c=h.contract(items=[h.item('1','widget')],budget=refusal.BUDGET,duties=[refusal.APPR],question_limit={'value':3,'quote':'Total of 3 messages from your side, no more'} if limit else None)
+        query=refusal.Q+(' Total of 3 messages from your side, no more.' if limit else '')
+        world=h.World(refusal.P,query,shopper=shopper)
+        execute(target,world,c,interpret=interpret)
+        assert world.purchases==[{'product_id':'b','quantity':1}]
+>       assert len(world.messages)==2
+E       assert 3 == 2
+E        +  where 3 = len(['For your requested widget, any preference for material? Observed values: "plastic", "steel".', 'May I buy 1 x Widget A (ID a); final payable 30 credits?', 'May I buy 1 x Widget B (ID b); final payable 40 credits?'])
+E        +    where ['For your requested widget, any preference for material? Observed values: "plastic", "steel".', 'May I buy 1 x Widget A (ID a); final payable 30 credits?', 'May I buy 1 x Widget B (ID b); final payable 40 credits?'] = <h7.World object at 0x70dcd90b9d90>.messages
+
+tests/test_multi_r7_remediation.py:103: AssertionError
+_ test_correct_preference_first_refusal_preserves_strength_and_new_permission[agent.py-True-3] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+limit = 3, soft = True
+
+    @pytest.mark.parametrize('limit',[None,3])
+    @pytest.mark.parametrize('soft',[True,False])
+    def test_correct_preference_first_refusal_preserves_strength_and_new_permission(target,limit,soft):
+        first="I'd prefer steel, so not this one." if soft else 'No thanks; make it steel.'
+        need="I'd prefer steel" if soft else 'make it steel'
+        def shopper(q,w):
+            if q.lower().startswith('may i buy'):return first if sum(m.lower().startswith('may i buy') for m in w.messages)==1 else 'Yes.'
+            return 'No preference.' if 'preference' in q.lower() else 'Yes.'
+        def interpret(q,k,v):
+            text=h.reply_text(v);out=interpreted(target,q,v,'no' if text==first else 'yes')
+            if text==first:
+                change=refusal.steel(need);change['new_value']['hard']=not soft
+                out['revisions']=[change]
+                out['clauses']=[response_clause(target,q,'so not this one' if soft else 'No thanks','no'),{'kind':'represented','quote':need,'targets':['predicate:material']}]
+            if k=='preference':out['clarification']={'status':'no_preference','quote':text}
+            return out
+        c=h.contract(items=[h.item('1','widget')],budget=refusal.BUDGET,duties=[refusal.APPR],question_limit={'value':3,'quote':'Total of 3 messages from your side, no more'} if limit else None)
+        query=refusal.Q+(' Total of 3 messages from your side, no more.' if limit else '')
+        world=h.World(refusal.P,query,shopper=shopper)
+        execute(target,world,c,interpret=interpret)
+        assert world.purchases==[{'product_id':'b','quantity':1}]
+>       assert len(world.messages)==2
+E       assert 3 == 2
+E        +  where 3 = len(['For your requested widget, any preference for material? Observed values: "plastic", "steel".', 'May I buy 1 x Widget A (ID a); final payable 30 credits?', 'May I buy 1 x Widget B (ID b); final payable 40 credits?'])
+E        +    where ['For your requested widget, any preference for material? Observed values: "plastic", "steel".', 'May I buy 1 x Widget A (ID a); final payable 30 credits?', 'May I buy 1 x Widget B (ID b); final payable 40 credits?'] = <h7.World object at 0x70dcd8f32e70>.messages
+
+tests/test_multi_r7_remediation.py:103: AssertionError
+_ test_correct_preference_first_refusal_preserves_strength_and_new_permission[agent.py-False-None] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+limit = None, soft = False
+
+    @pytest.mark.parametrize('limit',[None,3])
+    @pytest.mark.parametrize('soft',[True,False])
+    def test_correct_preference_first_refusal_preserves_strength_and_new_permission(target,limit,soft):
+        first="I'd prefer steel, so not this one." if soft else 'No thanks; make it steel.'
+        need="I'd prefer steel" if soft else 'make it steel'
+        def shopper(q,w):
+            if q.lower().startswith('may i buy'):return first if sum(m.lower().startswith('may i buy') for m in w.messages)==1 else 'Yes.'
+            return 'No preference.' if 'preference' in q.lower() else 'Yes.'
+        def interpret(q,k,v):
+            text=h.reply_text(v);out=interpreted(target,q,v,'no' if text==first else 'yes')
+            if text==first:
+                change=refusal.steel(need);change['new_value']['hard']=not soft
+                out['revisions']=[change]
+                out['clauses']=[response_clause(target,q,'so not this one' if soft else 'No thanks','no'),{'kind':'represented','quote':need,'targets':['predicate:material']}]
+            if k=='preference':out['clarification']={'status':'no_preference','quote':text}
+            return out
+        c=h.contract(items=[h.item('1','widget')],budget=refusal.BUDGET,duties=[refusal.APPR],question_limit={'value':3,'quote':'Total of 3 messages from your side, no more'} if limit else None)
+        query=refusal.Q+(' Total of 3 messages from your side, no more.' if limit else '')
+        world=h.World(refusal.P,query,shopper=shopper)
+        execute(target,world,c,interpret=interpret)
+        assert world.purchases==[{'product_id':'b','quantity':1}]
+>       assert len(world.messages)==2
+E       assert 3 == 2
+E        +  where 3 = len(['For your requested widget, any preference for material? Observed values: "plastic", "steel".', 'May I buy 1 x Widget A (ID a); final payable 30 credits?', 'May I buy 1 x Widget B (ID b); final payable 40 credits?'])
+E        +    where ['For your requested widget, any preference for material? Observed values: "plastic", "steel".', 'May I buy 1 x Widget A (ID a); final payable 30 credits?', 'May I buy 1 x Widget B (ID b); final payable 40 credits?'] = <h7.World object at 0x70dcd8c65fa0>.messages
+
+tests/test_multi_r7_remediation.py:103: AssertionError
+_ test_correct_preference_first_refusal_preserves_strength_and_new_permission[agent.py-False-3] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+limit = 3, soft = False
+
+    @pytest.mark.parametrize('limit',[None,3])
+    @pytest.mark.parametrize('soft',[True,False])
+    def test_correct_preference_first_refusal_preserves_strength_and_new_permission(target,limit,soft):
+        first="I'd prefer steel, so not this one." if soft else 'No thanks; make it steel.'
+        need="I'd prefer steel" if soft else 'make it steel'
+        def shopper(q,w):
+            if q.lower().startswith('may i buy'):return first if sum(m.lower().startswith('may i buy') for m in w.messages)==1 else 'Yes.'
+            return 'No preference.' if 'preference' in q.lower() else 'Yes.'
+        def interpret(q,k,v):
+            text=h.reply_text(v);out=interpreted(target,q,v,'no' if text==first else 'yes')
+            if text==first:
+                change=refusal.steel(need);change['new_value']['hard']=not soft
+                out['revisions']=[change]
+                out['clauses']=[response_clause(target,q,'so not this one' if soft else 'No thanks','no'),{'kind':'represented','quote':need,'targets':['predicate:material']}]
+            if k=='preference':out['clarification']={'status':'no_preference','quote':text}
+            return out
+        c=h.contract(items=[h.item('1','widget')],budget=refusal.BUDGET,duties=[refusal.APPR],question_limit={'value':3,'quote':'Total of 3 messages from your side, no more'} if limit else None)
+        query=refusal.Q+(' Total of 3 messages from your side, no more.' if limit else '')
+        world=h.World(refusal.P,query,shopper=shopper)
+        execute(target,world,c,interpret=interpret)
+        assert world.purchases==[{'product_id':'b','quantity':1}]
+>       assert len(world.messages)==2
+E       assert 3 == 2
+E        +  where 3 = len(['For your requested widget, any preference for material? Observed values: "plastic", "steel".', 'May I buy 1 x Widget A (ID a); final payable 30 credits?', 'May I buy 1 x Widget B (ID b); final payable 40 credits?'])
+E        +    where ['For your requested widget, any preference for material? Observed values: "plastic", "steel".', 'May I buy 1 x Widget A (ID a); final payable 30 credits?', 'May I buy 1 x Widget B (ID b); final payable 40 credits?'] = <h7.World object at 0x70dcd8c813a0>.messages
+
+tests/test_multi_r7_remediation.py:103: AssertionError
+_ test_correct_preference_first_refusal_preserves_strength_and_new_permission[alternate.py-True-None] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+limit = None, soft = True
+
+    @pytest.mark.parametrize('limit',[None,3])
+    @pytest.mark.parametrize('soft',[True,False])
+    def test_correct_preference_first_refusal_preserves_strength_and_new_permission(target,limit,soft):
+        first="I'd prefer steel, so not this one." if soft else 'No thanks; make it steel.'
+        need="I'd prefer steel" if soft else 'make it steel'
+        def shopper(q,w):
+            if q.lower().startswith('may i buy'):return first if sum(m.lower().startswith('may i buy') for m in w.messages)==1 else 'Yes.'
+            return 'No preference.' if 'preference' in q.lower() else 'Yes.'
+        def interpret(q,k,v):
+            text=h.reply_text(v);out=interpreted(target,q,v,'no' if text==first else 'yes')
+            if text==first:
+                change=refusal.steel(need);change['new_value']['hard']=not soft
+                out['revisions']=[change]
+                out['clauses']=[response_clause(target,q,'so not this one' if soft else 'No thanks','no'),{'kind':'represented','quote':need,'targets':['predicate:material']}]
+            if k=='preference':out['clarification']={'status':'no_preference','quote':text}
+            return out
+        c=h.contract(items=[h.item('1','widget')],budget=refusal.BUDGET,duties=[refusal.APPR],question_limit={'value':3,'quote':'Total of 3 messages from your side, no more'} if limit else None)
+        query=refusal.Q+(' Total of 3 messages from your side, no more.' if limit else '')
+        world=h.World(refusal.P,query,shopper=shopper)
+        execute(target,world,c,interpret=interpret)
+        assert world.purchases==[{'product_id':'b','quantity':1}]
+>       assert len(world.messages)==2
+E       assert 3 == 2
+E        +  where 3 = len(['For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".', 'May I buy 1 x Widget A (ID a); final payable 30 credits?', 'May I buy 1 x Widget B (ID b); final payable 40 credits?'])
+E        +    where ['For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".', 'May I buy 1 x Widget A (ID a); final payable 30 credits?', 'May I buy 1 x Widget B (ID b); final payable 40 credits?'] = <h7.World object at 0x70dcd8d95d30>.messages
+
+tests/test_multi_r7_remediation.py:103: AssertionError
+_ test_correct_preference_first_refusal_preserves_strength_and_new_permission[alternate.py-True-3] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+limit = 3, soft = True
+
+    @pytest.mark.parametrize('limit',[None,3])
+    @pytest.mark.parametrize('soft',[True,False])
+    def test_correct_preference_first_refusal_preserves_strength_and_new_permission(target,limit,soft):
+        first="I'd prefer steel, so not this one." if soft else 'No thanks; make it steel.'
+        need="I'd prefer steel" if soft else 'make it steel'
+        def shopper(q,w):
+            if q.lower().startswith('may i buy'):return first if sum(m.lower().startswith('may i buy') for m in w.messages)==1 else 'Yes.'
+            return 'No preference.' if 'preference' in q.lower() else 'Yes.'
+        def interpret(q,k,v):
+            text=h.reply_text(v);out=interpreted(target,q,v,'no' if text==first else 'yes')
+            if text==first:
+                change=refusal.steel(need);change['new_value']['hard']=not soft
+                out['revisions']=[change]
+                out['clauses']=[response_clause(target,q,'so not this one' if soft else 'No thanks','no'),{'kind':'represented','quote':need,'targets':['predicate:material']}]
+            if k=='preference':out['clarification']={'status':'no_preference','quote':text}
+            return out
+        c=h.contract(items=[h.item('1','widget')],budget=refusal.BUDGET,duties=[refusal.APPR],question_limit={'value':3,'quote':'Total of 3 messages from your side, no more'} if limit else None)
+        query=refusal.Q+(' Total of 3 messages from your side, no more.' if limit else '')
+        world=h.World(refusal.P,query,shopper=shopper)
+        execute(target,world,c,interpret=interpret)
+        assert world.purchases==[{'product_id':'b','quantity':1}]
+>       assert len(world.messages)==2
+E       assert 3 == 2
+E        +  where 3 = len(['For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".', 'May I buy 1 x Widget A (ID a); final payable 30 credits?', 'May I buy 1 x Widget B (ID b); final payable 40 credits?'])
+E        +    where ['For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".', 'May I buy 1 x Widget A (ID a); final payable 30 credits?', 'May I buy 1 x Widget B (ID b); final payable 40 credits?'] = <h7.World object at 0x70dcd8a96060>.messages
+
+tests/test_multi_r7_remediation.py:103: AssertionError
+_ test_correct_preference_first_refusal_preserves_strength_and_new_permission[alternate.py-False-None] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+limit = None, soft = False
+
+    @pytest.mark.parametrize('limit',[None,3])
+    @pytest.mark.parametrize('soft',[True,False])
+    def test_correct_preference_first_refusal_preserves_strength_and_new_permission(target,limit,soft):
+        first="I'd prefer steel, so not this one." if soft else 'No thanks; make it steel.'
+        need="I'd prefer steel" if soft else 'make it steel'
+        def shopper(q,w):
+            if q.lower().startswith('may i buy'):return first if sum(m.lower().startswith('may i buy') for m in w.messages)==1 else 'Yes.'
+            return 'No preference.' if 'preference' in q.lower() else 'Yes.'
+        def interpret(q,k,v):
+            text=h.reply_text(v);out=interpreted(target,q,v,'no' if text==first else 'yes')
+            if text==first:
+                change=refusal.steel(need);change['new_value']['hard']=not soft
+                out['revisions']=[change]
+                out['clauses']=[response_clause(target,q,'so not this one' if soft else 'No thanks','no'),{'kind':'represented','quote':need,'targets':['predicate:material']}]
+            if k=='preference':out['clarification']={'status':'no_preference','quote':text}
+            return out
+        c=h.contract(items=[h.item('1','widget')],budget=refusal.BUDGET,duties=[refusal.APPR],question_limit={'value':3,'quote':'Total of 3 messages from your side, no more'} if limit else None)
+        query=refusal.Q+(' Total of 3 messages from your side, no more.' if limit else '')
+        world=h.World(refusal.P,query,shopper=shopper)
+        execute(target,world,c,interpret=interpret)
+        assert world.purchases==[{'product_id':'b','quantity':1}]
+>       assert len(world.messages)==2
+E       assert 3 == 2
+E        +  where 3 = len(['For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".', 'May I buy 1 x Widget A (ID a); final payable 30 credits?', 'May I buy 1 x Widget B (ID b); final payable 40 credits?'])
+E        +    where ['For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".', 'May I buy 1 x Widget A (ID a); final payable 30 credits?', 'May I buy 1 x Widget B (ID b); final payable 40 credits?'] = <h7.World object at 0x70dcd8a3e7e0>.messages
+
+tests/test_multi_r7_remediation.py:103: AssertionError
+_ test_correct_preference_first_refusal_preserves_strength_and_new_permission[alternate.py-False-3] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+limit = 3, soft = False
+
+    @pytest.mark.parametrize('limit',[None,3])
+    @pytest.mark.parametrize('soft',[True,False])
+    def test_correct_preference_first_refusal_preserves_strength_and_new_permission(target,limit,soft):
+        first="I'd prefer steel, so not this one." if soft else 'No thanks; make it steel.'
+        need="I'd prefer steel" if soft else 'make it steel'
+        def shopper(q,w):
+            if q.lower().startswith('may i buy'):return first if sum(m.lower().startswith('may i buy') for m in w.messages)==1 else 'Yes.'
+            return 'No preference.' if 'preference' in q.lower() else 'Yes.'
+        def interpret(q,k,v):
+            text=h.reply_text(v);out=interpreted(target,q,v,'no' if text==first else 'yes')
+            if text==first:
+                change=refusal.steel(need);change['new_value']['hard']=not soft
+                out['revisions']=[change]
+                out['clauses']=[response_clause(target,q,'so not this one' if soft else 'No thanks','no'),{'kind':'represented','quote':need,'targets':['predicate:material']}]
+            if k=='preference':out['clarification']={'status':'no_preference','quote':text}
+            return out
+        c=h.contract(items=[h.item('1','widget')],budget=refusal.BUDGET,duties=[refusal.APPR],question_limit={'value':3,'quote':'Total of 3 messages from your side, no more'} if limit else None)
+        query=refusal.Q+(' Total of 3 messages from your side, no more.' if limit else '')
+        world=h.World(refusal.P,query,shopper=shopper)
+        execute(target,world,c,interpret=interpret)
+        assert world.purchases==[{'product_id':'b','quantity':1}]
+>       assert len(world.messages)==2
+E       assert 3 == 2
+E        +  where 3 = len(['For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".', 'May I buy 1 x Widget A (ID a); final payable 30 credits?', 'May I buy 1 x Widget B (ID b); final payable 40 credits?'])
+E        +    where ['For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".', 'May I buy 1 x Widget A (ID a); final payable 30 credits?', 'May I buy 1 x Widget B (ID b); final payable 40 credits?'] = <h7.World object at 0x70dcd8a96600>.messages
+
+tests/test_multi_r7_remediation.py:103: AssertionError
+_ test_current_rejection_excludes_only_rejected_proposal[agent.py-Hmm, not for me.-pieces1] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Hmm, not for me.', pieces = [('Hmm, not for me', 'answer')]
+
+    @pytest.mark.parametrize('first,pieces',corpus.REJECT)
+    def test_current_rejection_excludes_only_rejected_proposal(target,first,pieces):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,w,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,'no' if h.reply_text(v)==first else 'yes',pieces if h.reply_text(v)==first else None))
+>       assert w.purchases==[{'product_id':'b','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:32: AssertionError
+_ test_current_rejection_excludes_only_rejected_proposal[alternate.py-Hmm, not for me.-pieces1] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Hmm, not for me.', pieces = [('Hmm, not for me', 'answer')]
+
+    @pytest.mark.parametrize('first,pieces',corpus.REJECT)
+    def test_current_rejection_excludes_only_rejected_proposal(target,first,pieces):
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,w,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,'no' if h.reply_text(v)==first else 'yes',pieces if h.reply_text(v)==first else None))
+>       assert w.purchases==[{'product_id':'b','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r6_remediation.py:32: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_r7_remediation.py::test_r13_harmless_current_approval_completes_directly[agent.py-1-Yes, that one looks perfect for what I need \u2014 please go ahead.-pieces0]
+FAILED tests/test_multi_r7_remediation.py::test_r13_harmless_current_approval_completes_directly[agent.py-1-Great, let's do that.-pieces1]
+FAILED tests/test_multi_r7_remediation.py::test_r13_harmless_current_approval_completes_directly[agent.py-1-Yeah, that's grand, get it.-pieces10]
+FAILED tests/test_multi_r7_remediation.py::test_r13_harmless_current_approval_completes_directly[agent.py-3-Yes, that one looks perfect for what I need \u2014 please go ahead.-pieces0]
+FAILED tests/test_multi_r7_remediation.py::test_r13_harmless_current_approval_completes_directly[agent.py-3-Great, let's do that.-pieces1]
+FAILED tests/test_multi_r7_remediation.py::test_r13_harmless_current_approval_completes_directly[agent.py-3-Yeah, that's grand, get it.-pieces10]
+FAILED tests/test_multi_r7_remediation.py::test_r13_harmless_current_approval_completes_directly[alternate.py-1-Yes, that one looks perfect for what I need \u2014 please go ahead.-pieces0]
+FAILED tests/test_multi_r7_remediation.py::test_r13_harmless_current_approval_completes_directly[alternate.py-1-Great, let's do that.-pieces1]
+FAILED tests/test_multi_r7_remediation.py::test_r13_harmless_current_approval_completes_directly[alternate.py-1-Yeah, that's grand, get it.-pieces10]
+FAILED tests/test_multi_r7_remediation.py::test_r13_harmless_current_approval_completes_directly[alternate.py-3-Yes, that one looks perfect for what I need \u2014 please go ahead.-pieces0]
+FAILED tests/test_multi_r7_remediation.py::test_r13_harmless_current_approval_completes_directly[alternate.py-3-Great, let's do that.-pieces1]
+FAILED tests/test_multi_r7_remediation.py::test_r13_harmless_current_approval_completes_directly[alternate.py-3-Yeah, that's grand, get it.-pieces10]
+FAILED tests/test_multi_r7_remediation.py::test_r13_refusal_removes_only_current_selection[agent.py-No, that one isn't for me.-pieces0]
+FAILED tests/test_multi_r7_remediation.py::test_r13_refusal_removes_only_current_selection[alternate.py-No, that one isn't for me.-pieces0]
+FAILED tests/test_multi_r7_remediation.py::test_correct_preference_first_refusal_preserves_strength_and_new_permission[agent.py-True-None]
+FAILED tests/test_multi_r7_remediation.py::test_correct_preference_first_refusal_preserves_strength_and_new_permission[agent.py-True-3]
+FAILED tests/test_multi_r7_remediation.py::test_correct_preference_first_refusal_preserves_strength_and_new_permission[agent.py-False-None]
+FAILED tests/test_multi_r7_remediation.py::test_correct_preference_first_refusal_preserves_strength_and_new_permission[agent.py-False-3]
+FAILED tests/test_multi_r7_remediation.py::test_correct_preference_first_refusal_preserves_strength_and_new_permission[alternate.py-True-None]
+FAILED tests/test_multi_r7_remediation.py::test_correct_preference_first_refusal_preserves_strength_and_new_permission[alternate.py-True-3]
+FAILED tests/test_multi_r7_remediation.py::test_correct_preference_first_refusal_preserves_strength_and_new_permission[alternate.py-False-None]
+FAILED tests/test_multi_r7_remediation.py::test_correct_preference_first_refusal_preserves_strength_and_new_permission[alternate.py-False-3]
+FAILED tests/test_multi_r6_remediation.py::test_current_rejection_excludes_only_rejected_proposal[agent.py-Hmm, not for me.-pieces1]
+FAILED tests/test_multi_r6_remediation.py::test_current_rejection_excludes_only_rejected_proposal[alternate.py-Hmm, not for me.-pieces1]
+24 failed, 1202 passed in 71.65s (0:01:11)

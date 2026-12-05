@@ -1,0 +1,71 @@
+{
+  "starting_commit": "6afd2bf3fc20dddcd380f7b76527a6e8fc750ea6",
+  "sources": [
+    {
+      "path": "implementations/single_precision/agent.py",
+      "bytes": 293813,
+      "sha256": "d4eaa6381252f1b464b0896ae41fe070269b7620d1f11a1bb38bc11d4e52448b"
+    },
+    {
+      "path": "implementations/single_precision/alternate.py",
+      "bytes": 220136,
+      "sha256": "dfbbbca1fa5625ccf4938451ca2bee6746d6a608cb6ad25e5849c44e5ba8040b"
+    },
+    {
+      "path": "implementations/multi_optimizer/agent.py",
+      "bytes": 275129,
+      "sha256": "963bc9372338b5d5853c6e20c71e95f9ecaf1b287bd58cb8f21a4394943ed0bd"
+    },
+    {
+      "path": "implementations/multi_optimizer/alternate.py",
+      "bytes": 190352,
+      "sha256": "73c4f035037334c343b1e7552c95cee6193e320ee2738a08778a2d80f23c399e"
+    },
+    {
+      "path": "implementations/mixed_adaptive/agent.py",
+      "bytes": 459105,
+      "sha256": "55422bf754ec5ee574c21456018d85d6867a6f5264393accba4cb1468288cbee"
+    },
+    {
+      "path": "implementations/mixed_adaptive/alternate.py",
+      "bytes": 183374,
+      "sha256": "f668e647e063280fe64158d3068c9541603bf33178c89a9cbb5533d918a19971"
+    }
+  ],
+  "new_tests": [
+    {
+      "path": "tests/test_single_r7_remediation.py",
+      "bytes": 18948,
+      "sha256": "320b57f85a299046344a806f9285342bab23b277aca5dc71d76dbbb85a7c1405"
+    },
+    {
+      "path": "tests/test_multi_r7_remediation.py",
+      "bytes": 12628,
+      "sha256": "0a9e5000cafa54f5ae3041680b1474e10d1025267de27baea53d7c8c75e5e6db"
+    },
+    {
+      "path": "tests/test_mixed_r7_remediation.py",
+      "bytes": 14828,
+      "sha256": "5892e7d8b41868aca768a21c70925dafd09f0bf0868052d66284672fcb0b8f09"
+    }
+  ],
+  "passing_source_gate": {
+    "invocation": {
+      "path": "notes/six-candidate-r7-remediation/source-final-invocation.json",
+      "bytes": 16108,
+      "sha256": "dd2ba4844933bedf62f9afc8d414f63349461a3913f10056562c75e8611c8896"
+    },
+    "result": {
+      "path": "notes/six-candidate-r7-remediation/source-final-result.json",
+      "bytes": 15887,
+      "sha256": "f2d17bea289986c27ae1293629d77136c07cce5fd78ca3e832118e6150e0c0f3"
+    },
+    "totals": {
+      "tests": 2536,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "scope": "Actual stable source-mode new R7, specialist parity and recorded TF6 gate; broader family gates supplement it. Published R13 is development evidence, no future corpus inspected."
+}

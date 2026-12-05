@@ -1,0 +1,86 @@
+........................................................................ [  9%]
+......................................F............F.................... [ 19%]
+........................................................................ [ 28%]
+........................................................................ [ 38%]
+........................................................................ [ 47%]
+........................................................................ [ 57%]
+........................................................................ [ 66%]
+........................................................................ [ 76%]
+........................................................................ [ 85%]
+........................................................................ [ 95%]
+....................................                                     [100%]
+=================================== FAILURES ===================================
+_ test_optional_field_indifference_uses_relation_scope_not_a_reply_word_inventory[alternate-current-Either grade would suit us.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x78fb14cc40b0>
+text = 'Either grade would suit us.', metadata = 'current'
+
+    @pytest.mark.parametrize('text', R12['NO_PREF']+R13['NO_PREF']+[
+        'Either grade would be satisfactory to us.', 'I have no preference about grade.',
+        'The grade does not particularly matter to us.', "We're comfortable with any grade.", 'Either grade would suit us.'])
+    @pytest.mark.parametrize('metadata', ['current', 'rich'])
+    def test_optional_field_indifference_uses_relation_scope_not_a_reply_word_inventory(candidate, monkeypatch, text, metadata):
+        world = World(products=[product('a', price=30), product('b', price=40)], approval=True, constraints=[])
+        for row, grade in zip(world.products, ['basic', 'premium']): row['attributes']['grade'] = grade
+        world.query = 'Buy one widget within 100 credits. Ask about grade. Ask for approval before buying. Use at most two questions.'
+        world.shopper = lambda message: text if 'observed property grade' in message else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    qid = context['question']['id']
+                    row = {'quote': text.rstrip('.'), 'kind': 'no_preference', 'owner': {'question_id': qid, 'role': 'response'}}
+                    if metadata == 'rich': row['speech'] = {'question_id': qid, 'role': 'indifference', 'referent': 'asked_field', 'value': None, 'residual': []}
+                    value = {'answers': [], 'changes': [], 'conditions': [], 'no_preference': True, 'conditions_accounted': True, 'source_clauses': [row]}
+                if 'listing' in context:
+                    for relation in value.get('relations', []): relation['values'] = []
+                return value
+        def mutate(contract):
+            contract['rules']['questions_limit'] = 2
+            contract['clarifications'] = [{'item': '1', 'field': 'grade', 'hint_quote': 'grade'}]
+        run(candidate, monkeypatch, world, mutate, Proxy, limit=38)
+>       assert chosen(world)['id'] == 'a'
+               ^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_single_r7_remediation.py:88: TypeError
+_ test_optional_field_indifference_uses_relation_scope_not_a_reply_word_inventory[alternate-rich-Either grade would suit us.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x78fb14cc4830>
+text = 'Either grade would suit us.', metadata = 'rich'
+
+    @pytest.mark.parametrize('text', R12['NO_PREF']+R13['NO_PREF']+[
+        'Either grade would be satisfactory to us.', 'I have no preference about grade.',
+        'The grade does not particularly matter to us.', "We're comfortable with any grade.", 'Either grade would suit us.'])
+    @pytest.mark.parametrize('metadata', ['current', 'rich'])
+    def test_optional_field_indifference_uses_relation_scope_not_a_reply_word_inventory(candidate, monkeypatch, text, metadata):
+        world = World(products=[product('a', price=30), product('b', price=40)], approval=True, constraints=[])
+        for row, grade in zip(world.products, ['basic', 'premium']): row['attributes']['grade'] = grade
+        world.query = 'Buy one widget within 100 credits. Ask about grade. Ask for approval before buying. Use at most two questions.'
+        world.shopper = lambda message: text if 'observed property grade' in message else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    qid = context['question']['id']
+                    row = {'quote': text.rstrip('.'), 'kind': 'no_preference', 'owner': {'question_id': qid, 'role': 'response'}}
+                    if metadata == 'rich': row['speech'] = {'question_id': qid, 'role': 'indifference', 'referent': 'asked_field', 'value': None, 'residual': []}
+                    value = {'answers': [], 'changes': [], 'conditions': [], 'no_preference': True, 'conditions_accounted': True, 'source_clauses': [row]}
+                if 'listing' in context:
+                    for relation in value.get('relations', []): relation['values'] = []
+                return value
+        def mutate(contract):
+            contract['rules']['questions_limit'] = 2
+            contract['clarifications'] = [{'item': '1', 'field': 'grade', 'hint_quote': 'grade'}]
+        run(candidate, monkeypatch, world, mutate, Proxy, limit=38)
+>       assert chosen(world)['id'] == 'a'
+               ^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_single_r7_remediation.py:88: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_single_r7_remediation.py::test_optional_field_indifference_uses_relation_scope_not_a_reply_word_inventory[alternate-current-Either grade would suit us.]
+FAILED tests/test_single_r7_remediation.py::test_optional_field_indifference_uses_relation_scope_not_a_reply_word_inventory[alternate-rich-Either grade would suit us.]
+2 failed, 754 passed in 49.32s
