@@ -1,0 +1,106 @@
+{
+  "preservation": {
+    "starting_commit": "782b2db5e8cc69e73bb580baf9e89fa658b913f2",
+    "starting_tree": "8f4ea0eea3e3764572c0035a9a689d3914def3fb",
+    "authenticated_original_files": 6902,
+    "changed_original_files": [],
+    "public_commit": "cded183d1f67b74677a2e5600734a5b1064f9e90",
+    "public_tracked_status": ""
+  },
+  "plan": {
+    "scope": "Planning/schema/source-identity consistency only; no behavioral or performance test executed.",
+    "target_count": 6,
+    "mandatory_package_count": 8,
+    "evaluation_cells": 36,
+    "planned_development_tasks": 96,
+    "planned_executions_per_checkpoint": 576,
+    "markdown_links_checked": 12,
+    "targets": [
+      {
+        "id": "S0",
+        "artifact": "miners/01_single_precision/agent.py",
+        "source": "implementations/single_precision/agent.py",
+        "current_identity": "single_precision.verification_fsm.v11",
+        "bytes": 310087,
+        "sha256": "c4a2cd367e1755e7ed8ee2c176e0e268be66197cde860a9e9918f7deec0db144",
+        "existing_touchpoints_verified": [
+          "inspection_order",
+          "condition_order",
+          "clarify_observed_hint",
+          "run"
+        ]
+      },
+      {
+        "id": "S1",
+        "artifact": "miners/01_single_precision/agent_v1.py",
+        "source": "implementations/single_precision/alternate.py",
+        "current_identity": "single_precision.obligation_graph.v9",
+        "bytes": 235188,
+        "sha256": "5c0712f642519c030f510f4791decd1a1cd223c3ed2521f6b9f9fbeaa6f94392",
+        "existing_touchpoints_verified": [
+          "optional_question",
+          "plan"
+        ]
+      },
+      {
+        "id": "M0",
+        "artifact": "miners/02_multi_optimizer/agent.py",
+        "source": "implementations/multi_optimizer/agent.py",
+        "current_identity": "multi_optimizer.constraint_table.v11",
+        "bytes": 288802,
+        "sha256": "2fe1010f71dd0b78c21e7fd4dea141a0edb945c7c30e23116cc3f7a3b4823e04",
+        "existing_touchpoints_verified": [
+          "competitive",
+          "choose_acquisition",
+          "clarify_hints",
+          "run"
+        ]
+      },
+      {
+        "id": "M1",
+        "artifact": "miners/02_multi_optimizer/agent_v1.py",
+        "source": "implementations/multi_optimizer/alternate.py",
+        "current_identity": "multi_optimizer.basket_frontier.v9",
+        "bytes": 203768,
+        "sha256": "0fbcecc51b91d0963371092af3bc676938013baee77ca7f614870a38a26b8aa2",
+        "existing_touchpoints_verified": [
+          "frontier",
+          "acquire",
+          "optional_preference",
+          "run"
+        ]
+      },
+      {
+        "id": "X0",
+        "artifact": "miners/03_mixed_adaptive/agent.py",
+        "source": "implementations/mixed_adaptive/agent.py",
+        "current_identity": "mixed_adaptive.orchestrator.v11",
+        "bytes": 473651,
+        "sha256": "d8b0b15975dbbe3f91432a6036a2ff5f63a258ec85d1c02b964cfe10498b16f5",
+        "existing_touchpoints_verified": [
+          "schedule_observed_question",
+          "question_inventory",
+          "prioritize_work",
+          "refresh"
+        ]
+      },
+      {
+        "id": "X1",
+        "artifact": "miners/03_mixed_adaptive/agent_v1.py",
+        "source": "implementations/mixed_adaptive/alternate.py",
+        "current_identity": "mixed_adaptive.transaction_workflow.v9",
+        "bytes": 194229,
+        "sha256": "0d9982ccccd3dbaaf6dc3848366b068cc87f5915b0082d557932f846a5981c72",
+        "existing_touchpoints_verified": [
+          "snapshot",
+          "reserve",
+          "safety",
+          "run_episode"
+        ]
+      }
+    ]
+  },
+  "miner_changes": false,
+  "new_behavior_or_performance_tests": false,
+  "builds_or_external_calls": false
+}
