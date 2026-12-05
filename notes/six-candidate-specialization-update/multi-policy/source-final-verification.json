@@ -1,0 +1,32 @@
+{
+  "gate_record": "notes/six-candidate-specialization-update/multi-policy/family-source-1.json",
+  "gate_sha256": "b9272841282461f5b83a4fd0c107a3802fe7def02b21bd945d519db0b7d069ec",
+  "result": "4674 passed in 359.91 seconds",
+  "inputs_stable": true,
+  "checks": {
+    "implementations/multi_optimizer/agent.py": {
+      "sha256": "bc4b48e76d0ff8594ccd4b991c66447d09cd70f359228d4abe9ab96c6dc9f5ef",
+      "bytes": 307255,
+      "gate_before": "bc4b48e76d0ff8594ccd4b991c66447d09cd70f359228d4abe9ab96c6dc9f5ef",
+      "gate_after": "bc4b48e76d0ff8594ccd4b991c66447d09cd70f359228d4abe9ab96c6dc9f5ef",
+      "causal_record": "bc4b48e76d0ff8594ccd4b991c66447d09cd70f359228d4abe9ab96c6dc9f5ef",
+      "matches": true
+    },
+    "implementations/multi_optimizer/alternate.py": {
+      "sha256": "d5ac06aa35241ce71079be2f76dd04e4ac0377664511372b2ffd1613a6445901",
+      "bytes": 223347,
+      "gate_before": "d5ac06aa35241ce71079be2f76dd04e4ac0377664511372b2ffd1613a6445901",
+      "gate_after": "d5ac06aa35241ce71079be2f76dd04e4ac0377664511372b2ffd1613a6445901",
+      "causal_record": "d5ac06aa35241ce71079be2f76dd04e4ac0377664511372b2ffd1613a6445901",
+      "matches": true
+    },
+    "tests/test_multi_specialization_policy.py": {
+      "sha256": "fe13a52542a1d06c6de7712f2371538c288c10d5f26203d9db3aff82dc4d0709",
+      "bytes": 19493,
+      "gate_before": "fe13a52542a1d06c6de7712f2371538c288c10d5f26203d9db3aff82dc4d0709",
+      "gate_after": "fe13a52542a1d06c6de7712f2371538c288c10d5f26203d9db3aff82dc4d0709",
+      "causal_record": "fe13a52542a1d06c6de7712f2371538c288c10d5f26203d9db3aff82dc4d0709",
+      "matches": true
+    }
+  }
+}

@@ -1,0 +1,764 @@
+[
+  {
+    "source_sha256": "9d4fc8ebe77b576e8a15b1b0e35799d7393aa2c6e3f7a3c524ea35fe3a0a0707",
+    "query": "Buy one widget with capacity exactly 16 fathoms within 100 credits. Ask for approval before buying. Use at most 2 questions.",
+    "purchases": [],
+    "questions": [
+      "For your request for widget, do you have a requirement for the observed property incidental marker?"
+    ],
+    "actions": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": "widget"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "For your request for widget, do you have a requirement for the observed property incidental marker?"
+        }
+      }
+    ],
+    "events": [
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v10",
+        "step": 0,
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 0.0003036530688405037,
+        "requested_output_tokens": 4800,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 5239,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "compiled_request",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v10",
+        "step": 0,
+        "items": 1,
+        "conditions": 8,
+        "content_hash": "a21d02a804a1b395fd05e709feb2fd96eacf9adf82e28e98edbe591d5dc46a70"
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v10",
+        "step": 0,
+        "key": "search:372b6122698dff9c5ded54aaa1794c1740f27bdddccc27cc068a6ca7c954f247",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v10",
+        "step": 1,
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 8.511729538440704e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 2043,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v10",
+        "step": 1,
+        "label_state": "unknown",
+        "confidence": 0,
+        "observations": 0
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v10",
+        "step": 1,
+        "tool_role": "search",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v10",
+        "step": 1,
+        "key": "inspect:a",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v10",
+        "step": 2,
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 0.00010202731937170029,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 2127,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v10",
+        "step": 2,
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 7.353071123361588e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 1607,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v10",
+        "step": 2,
+        "label_state": "widget",
+        "confidence": 1.0,
+        "observations": 1
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v10",
+        "step": 2,
+        "tool_role": "detail",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v10",
+        "step": 2,
+        "key": "inspect:b",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v10",
+        "step": 3,
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 0.00013847090303897858,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 2127,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v10",
+        "step": 3,
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 7.231533527374268e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 1607,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v10",
+        "step": 3,
+        "label_state": "widget",
+        "confidence": 1.0,
+        "observations": 2
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v10",
+        "step": 3,
+        "tool_role": "detail",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v10",
+        "step": 3,
+        "key": "property:1:incidental_marker",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v10",
+        "step": 4,
+        "tool_role": "message",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v10",
+        "step": 4,
+        "task": "single.reply",
+        "model": "anthropic/claude-sonnet-5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 7.29970633983612e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 4865,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v10",
+        "step": 4,
+        "key": "goal",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v10",
+        "step": 4,
+        "task": "single.search",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 0.00013722479343414307,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 2518,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "episode",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v10",
+        "step": 4,
+        "outcome": "unresolved",
+        "calls": 8,
+        "request_revision": 0
+      }
+    ],
+    "candidate": "common"
+  },
+  {
+    "source_sha256": "ad37bed15887be40f2de0f95c835cb2cfd2c2a36e42da94267d398f61fe99a7a",
+    "query": "Buy one widget with capacity exactly 16 fathoms within 100 credits. Ask for approval before buying. Use at most 2 questions.",
+    "purchases": [
+      {
+        "mode": "buy",
+        "lines": [
+          {
+            "id": "a",
+            "sku": "",
+            "quantity": 1
+          }
+        ]
+      }
+    ],
+    "questions": [
+      "For item a, would you say \"16 cubits\" counts as 16?",
+      "May I buy 1 Red widget (a) for 30 credits?"
+    ],
+    "actions": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": "widget"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "For item a, would you say \"16 cubits\" counts as 16?"
+        }
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 Red widget (a) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "Finish",
+        "args": {
+          "mode": "buy",
+          "lines": [
+            {
+              "id": "a",
+              "sku": "",
+              "quantity": 1
+            }
+          ]
+        }
+      }
+    ],
+    "events": [
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v11",
+        "step": 0,
+        "task": "single.request",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 0.00013044383376836777,
+        "requested_output_tokens": 4800,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 5239,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "compiled_request",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v11",
+        "step": 0,
+        "items": 1,
+        "conditions": 8,
+        "content_hash": "a21d02a804a1b395fd05e709feb2fd96eacf9adf82e28e98edbe591d5dc46a70"
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v11",
+        "step": 0,
+        "key": "search:372b6122698dff9c5ded54aaa1794c1740f27bdddccc27cc068a6ca7c954f247",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v11",
+        "step": 1,
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 8.108187466859818e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 2043,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v11",
+        "step": 1,
+        "label_state": "unknown",
+        "confidence": 0,
+        "observations": 0
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v11",
+        "step": 1,
+        "tool_role": "search",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v11",
+        "step": 1,
+        "key": "inspect:a",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v11",
+        "step": 2,
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 7.144827395677567e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 2127,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v11",
+        "step": 2,
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 7.057283073663712e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 1607,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v11",
+        "step": 2,
+        "label_state": "widget",
+        "confidence": 1.0,
+        "observations": 1
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v11",
+        "step": 2,
+        "tool_role": "detail",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v11",
+        "step": 2,
+        "key": "inspect:b",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v11",
+        "step": 3,
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 7.120240479707718e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 2127,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v11",
+        "step": 3,
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 7.061567157506943e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 1607,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v11",
+        "step": 3,
+        "label_state": "widget",
+        "confidence": 1.0,
+        "observations": 2
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v11",
+        "step": 3,
+        "tool_role": "detail",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "decisive_proof_priority",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v11",
+        "step": 3,
+        "key": "value:decisive:a:eee0670c68dab9520d1531a96c175c34c36a87c60ca3a4077a86746f798b1032",
+        "field": "capacity",
+        "alternatives": 2
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v11",
+        "step": 3,
+        "key": "value:decisive:a:eee0670c68dab9520d1531a96c175c34c36a87c60ca3a4077a86746f798b1032",
+        "dependencies": 0,
+        "witnessed_nodes": 0
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v11",
+        "step": 4,
+        "tool_role": "message",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v11",
+        "step": 4,
+        "key": "procedure:approval",
+        "dependencies": 1,
+        "witnessed_nodes": 1
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v11",
+        "step": 5,
+        "tool_role": "message",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v11",
+        "step": 5,
+        "key": "refresh:823599212414dcb7c4c9551aae8ac90038fdf1d3593c940e67192794a46b36ba",
+        "dependencies": 2,
+        "witnessed_nodes": 2
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v11",
+        "step": 6,
+        "task": "single.observe",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 7.143151015043259e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 2127,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "inference",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v11",
+        "step": 6,
+        "task": "single.relation",
+        "model": "anthropic/claude-haiku-5.5",
+        "outcome": "success",
+        "status": null,
+        "elapsed_seconds": 7.127877324819565e-05,
+        "requested_output_tokens": 2000,
+        "timeout": 40,
+        "cost_usd": "0",
+        "reported_cost": "0",
+        "thinking_requested": false,
+        "estimated_input_token_upper_bound": 1607,
+        "transport_cost_unknown": 0,
+        "unpriced_receipt": 0,
+        "prompt_tokens": 30,
+        "completion_tokens": 10
+      },
+      {
+        "event": "profile",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v11",
+        "step": 6,
+        "label_state": "widget",
+        "confidence": 1.0,
+        "observations": 2
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v11",
+        "step": 6,
+        "tool_role": "detail",
+        "outcome": "unknown",
+        "finished": false
+      },
+      {
+        "event": "obligation",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v11",
+        "step": 6,
+        "key": "goal",
+        "dependencies": 2,
+        "witnessed_nodes": 3
+      },
+      {
+        "event": "action_outcome",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v11",
+        "step": 7,
+        "tool_role": "buy",
+        "outcome": "finished",
+        "finished": true
+      },
+      {
+        "event": "episode",
+        "family": "single_precision",
+        "implementation": "single_precision.obligation_graph.v11",
+        "step": 7,
+        "outcome": "finished",
+        "calls": 8,
+        "request_revision": 0
+      }
+    ],
+    "candidate": "trial"
+  }
+]

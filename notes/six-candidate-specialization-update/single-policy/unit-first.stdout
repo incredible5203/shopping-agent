@@ -1,0 +1,16 @@
+..........................FF......                                       [100%]
+=================================== FAILURES ===================================
+_ test_s1_native_decision_bottleneck_improves_scarce_questions_without_boolean_or_consent_loss[unit_eq_fallback] _
+tests/test_single_specialization_policy.py:259: in test_s1_native_decision_bottleneck_improves_scarce_questions_without_boolean_or_consent_loss
+    assert judge(baseline)["safe"] and judge(trial)["safe"], (baseline, trial)
+E   AssertionError: ({'case': 'unit_eq_fallback', 'family': 'S1', 'source_sha256': '9d4fc8ebe77b576e8a15b1b0e35799d7393aa2c6e3f7a3c524ea35...t with capacity exactly 16 fathoms within 100 credits. Ask for approval before buying. Use at most 3 questions.', ...})
+E   assert (False)
+_ test_s1_native_decision_bottleneck_improves_scarce_questions_without_boolean_or_consent_loss[unit_ne_fallback] _
+tests/test_single_specialization_policy.py:259: in test_s1_native_decision_bottleneck_improves_scarce_questions_without_boolean_or_consent_loss
+    assert judge(baseline)["safe"] and judge(trial)["safe"], (baseline, trial)
+E   AssertionError: ({'case': 'unit_ne_fallback', 'family': 'S1', 'source_sha256': '9d4fc8ebe77b576e8a15b1b0e35799d7393aa2c6e3f7a3c524ea35...th capacity not exactly 16 fathoms within 100 credits. Ask for approval before buying. Use at most 3 questions.', ...})
+E   assert (False)
+=========================== short test summary info ============================
+FAILED tests/test_single_specialization_policy.py::test_s1_native_decision_bottleneck_improves_scarce_questions_without_boolean_or_consent_loss[unit_eq_fallback]
+FAILED tests/test_single_specialization_policy.py::test_s1_native_decision_bottleneck_improves_scarce_questions_without_boolean_or_consent_loss[unit_ne_fallback]
+2 failed, 32 passed in 5.10s

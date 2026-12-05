@@ -14,9 +14,9 @@ from candidate_structure import architecture_hash
 
 MANIFEST = "miners/six-candidates.json"
 ALTERNATE_IDS = {
-    "single_precision": "single_precision.obligation_graph.v10",
-    "multi_optimizer": "multi_optimizer.basket_frontier.v10",
-    "mixed_adaptive": "mixed_adaptive.transaction_workflow.v10",
+    "single_precision": "single_precision.obligation_graph.v11",
+    "multi_optimizer": "multi_optimizer.basket_frontier.v11",
+    "mixed_adaptive": "mixed_adaptive.transaction_workflow.v11",
 }
 
 

@@ -1,0 +1,14 @@
+.........................................F                               [100%]
+=================================== FAILURES ===================================
+_ test_s1_native_decision_bottleneck_improves_scarce_questions_without_boolean_or_consent_loss[hidden_hint_no_preference] _
+tests/test_single_specialization_policy.py:303: in test_s1_native_decision_bottleneck_improves_scarce_questions_without_boolean_or_consent_loss
+    assert baseline["profile"] == trial["profile"]
+E   AssertionError: assert {'label': 'wi...hade_hint']}]} == {'label': 'wi...hade_hint']}]}
+E     
+E     Omitting 3 identical items, use -vv to show
+E     Differing items:
+E     {'evidence': [{'source': 2, 'category': 'widget', 'fields': ['capacity', 'color', 'firmness', 'incidental_marker', 'sh..., {'source': 3, 'category': 'widget', 'fields': ['capacity', 'color', 'firmness', 'incidental_marker', 'shade_hint']}]} != {'evidence': [{'source': 7, 'category': 'widget', 'fields': ['capacity', 'color', 'firmness', 'incidental_marker', 'sh..., {'source': 3, 'category': 'widget', 'fields': ['capacity', 'color', 'firmness', 'incidental_marker', 'shade_hint']}]}
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED tests/test_single_specialization_policy.py::test_s1_native_decision_bottleneck_improves_scarce_questions_without_boolean_or_consent_loss[hidden_hint_no_preference]
+1 failed, 41 passed in 5.87s

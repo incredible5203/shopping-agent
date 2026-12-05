@@ -147,7 +147,7 @@ def test_transaction_real_budget_cut_retires_old_consent(alternate,monkeypatch):
 
 def test_alternate_has_distinct_workflow_identity_and_no_engine_imports(alternate):
     text=(BASE/'implementations/mixed_adaptive/alternate.py').read_text()
-    assert alternate.IMPLEMENTATION_ID=='mixed_adaptive.transaction_workflow.v10'
+    assert alternate.IMPLEMENTATION_ID=='mixed_adaptive.transaction_workflow.v11'
     assert all(name not in text for name in ('class LivePlan','class StrategyEngine','class DecisionEvidence','from strategy_engine','from mining_runtime'))
     assert len(text.encode())<900000
 

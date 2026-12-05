@@ -1,0 +1,90 @@
+{
+  "status": "frozen; owned source/test/helper inputs ready for coordinator gates",
+  "before": {
+    "implementations/mixed_adaptive/agent.py": {
+      "bytes": 492876,
+      "sha256": "f2f0f87b71572bf82a57c2384cccd4abb94e86734d764693cbfcfe99f6ec4d1a"
+    },
+    "implementations/mixed_adaptive/alternate.py": {
+      "bytes": 221933,
+      "sha256": "e3f304c27be70258bd4216fe1dc1fe3fafa841f5b8070f03af2eb9bf1835f963"
+    },
+    "tests/test_mixed_specialization_policy.py": {
+      "bytes": 33746,
+      "sha256": "f8e56725d665489c6ac64b81e92671573e20c39360f35b023ce7ed4fdc4c2bad"
+    },
+    "tests/test_mixed_alternate_contracts.py": {
+      "bytes": 21926,
+      "sha256": "9b5f12b80a7678196d5641e79d80ce7e5d36ca680b843d01cd9126af239d4e22"
+    }
+  },
+  "after": {
+    "implementations/mixed_adaptive/agent.py": {
+      "bytes": 492876,
+      "sha256": "f2f0f87b71572bf82a57c2384cccd4abb94e86734d764693cbfcfe99f6ec4d1a"
+    },
+    "implementations/mixed_adaptive/alternate.py": {
+      "bytes": 221933,
+      "sha256": "e3f304c27be70258bd4216fe1dc1fe3fafa841f5b8070f03af2eb9bf1835f963"
+    },
+    "tests/test_mixed_specialization_policy.py": {
+      "bytes": 33746,
+      "sha256": "f8e56725d665489c6ac64b81e92671573e20c39360f35b023ce7ed4fdc4c2bad"
+    },
+    "tests/test_mixed_alternate_contracts.py": {
+      "bytes": 21926,
+      "sha256": "9b5f12b80a7678196d5641e79d80ce7e5d36ca680b843d01cd9126af239d4e22"
+    }
+  },
+  "source_and_test_hashes_stable": true,
+  "syntax_valid": true,
+  "model_policy_ast_unchanged": {
+    "implementations/mixed_adaptive/agent.py": true,
+    "implementations/mixed_adaptive/alternate.py": true
+  },
+  "final_affected_gate": {
+    "passed": 1229,
+    "seconds": 164.42,
+    "artifact_mode": 0
+  },
+  "prior_full_family_gate": {
+    "passed": 3003,
+    "seconds": 438.76,
+    "scope": "X0 final bytes; X1 checkpoint-1 before reserve normalization; then-current 48 policy cases"
+  },
+  "native_evidence": {
+    "whole_episodes": 68,
+    "native_method_witnesses": 4,
+    "scripted_model": true,
+    "live_competitive_gain_proved": false,
+    "real_cost_measured": false
+  },
+  "evidence": {
+    "final-affected-source-gate.stdout": {
+      "bytes": 1473,
+      "sha256": "daf6bbc0108d7ff77d01c56f5d12d6cf4643ee51311657b2f93c9fee79ebfe77"
+    },
+    "final-affected-source-gate.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-policy-comparisons-final.json": {
+      "bytes": 270341,
+      "sha256": "6584442f05075de728655ddd1862c7990e51c6f3e5d170a5a3065c1998d0161f"
+    },
+    "native-policy-comparisons-final.stdout": {
+      "bytes": 137,
+      "sha256": "901e34c65fc511708bd08ed0d033a0b6188ca3efbc667e57874c33a1f202e490"
+    },
+    "native-policy-comparisons-final.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-policy-comparisons.py": {
+      "bytes": 6870,
+      "sha256": "3bef17ecbbb7f11a151b01f006ed772d85bee877b4f5a5fbec4ffa80ea295b65"
+    }
+  },
+  "historical_test_change": "Only current X1 implementation identity v10 to v11; no behavioral assertion changes.",
+  "build_commit_submission_performed": false
+}

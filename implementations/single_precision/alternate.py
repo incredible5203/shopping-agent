@@ -22,7 +22,7 @@ from decimal import Decimal, InvalidOperation
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = "single_precision"
-IMPLEMENTATION_ID = "single_precision.obligation_graph.v10"
+IMPLEMENTATION_ID = "single_precision.obligation_graph.v11"
 ABSENT = object()
 
 
@@ -990,9 +990,20 @@ class PrecisionProofs:
         values = [self.field(r, proof.get("field")) for r in rows]
         return rows[0] if all(v == values[0] and v[0] is not ABSENT for v in values) else None
 
+    def atomic_value_applicable(self, condition, row):
+        # A semantic yes/no can settle a string alias, never a missing numeric
+        # measurement or unit conversion. Use the same boundary for asking and
+        # consuming the certificate, including the later fallback scheduler.
+        if condition.get("op", "eq") not in {"eq", "ne"} or condition.get("reference"):
+            return False
+        actual, unit = self.field(row, condition["field"])
+        expected, expected_unit = condition.get("value"), condition.get("unit", "")
+        scalar = lambda value: isinstance(value, str) or type(value) is bool
+        return scalar(actual) and scalar(expected) and not unit and not expected_unit and self.measure(actual) is None and self.measure(expected) is None
+
     def predicate(self, item, condition, row):
         certified = self.predicate_answers.get((item["id"], condition["id"], row["id"], row["sku"], row["facts"], digest(condition)))
-        if type(certified) is bool:
+        if type(certified) is bool and self.atomic_value_applicable(condition, row):
             return certified
         actual, unit = self.field(row, condition["field"])
         expected, expected_unit = condition.get("value"), condition.get("unit", "")
@@ -3102,6 +3113,83 @@ class PrecisionProofs:
         text = "For your request for "+item["quote"]+", do you have a requirement for the observed property "+field.replace("_", " ").replace("-", " ")+"?"
         return key, lambda: self.ask(key, text, {"propositions": ["observed_property"], "item": item["id"], "field": field, "target": "new:"+item["id"]+":"+field})
 
+    def proof_outcomes(self, item, predicate, row):
+        """Preview this proof edge without writing a fact or changing scope."""
+        outcomes = []
+        for assumption in (False, True):
+            atoms = set()
+            def atom(identifier):
+                condition = next((p for p in item.get("constraints", []) if p["id"] == identifier), None)
+                return assumption if identifier == predicate["id"] else self.predicate(item, condition, row) if condition else "removed"
+            def formula(node):
+                operation, value = next(iter(node.items()))
+                if operation == "atom":
+                    atoms.add(value)
+                    return atom(value)
+                if operation == "not":
+                    state = formula(value)
+                    return "removed" if state == "removed" else None if state is None else not state
+                states = [state for child in value if (state := formula(child)) != "removed"]
+                if not states:
+                    return "removed"
+                return (False if False in states else None if None in states else True) if operation == "all" else (True if True in states else None if None in states else False)
+            states = []
+            if item.get("requirement"):
+                state = formula(item["requirement"])
+                if state != "removed":
+                    states.append(state)
+            states += [atom(p["id"]) for p in item.get("constraints", []) if p.get("hard", True) and p["id"] not in atoms]
+            stock = row["stock"]
+            states += [stock if type(stock) is bool else decimal(stock) >= item["quantity"] if decimal(stock) is not None else None, True if row["live"] else None]
+            outcomes.append(False if False in states else None if None in states else True)
+        return tuple(outcomes)
+
+    def decisive_question(self):
+        """Spend a scarce question on a live eligibility bottleneck first."""
+        if not self.can_probe():
+            return None
+        proposals = []
+        for item in self.items.values():
+            for row in self.offers.values():
+                if not row["live"] or self.eligibility(item, row) is False:
+                    continue
+                for predicate in item.get("constraints", []):
+                    if not predicate.get("hard", True) or self.predicate(item, predicate, row) is not None:
+                        continue
+                    outcomes = self.proof_outcomes(item, predicate, row)
+                    if outcomes[0] == outcomes[1]:
+                        continue
+                    score = (-int(True in outcomes and False in outcomes), -int(True in outcomes), item["id"], row["id"], row["sku"], predicate["id"])
+                    binding = self.bindings.get((item["id"], predicate["id"]))
+                    if binding:
+                        key = "binding:"+predicate["id"]+":"+binding["field"]
+                        message = "Should your requirement '"+predicate["quote"]+"' use the observed field "+binding["field"]+" with the same operator, value and unit? Every other condition stays."
+                        if key not in self.question_history and self.fitting_question([message]):
+                            def bind_field(predicate=predicate, binding=binding):
+                                predicate["field"] = binding["field"]
+                                self.revision += 1
+                                self.quotes.clear()
+                            question = {"propositions": ["binding"]}
+                            proposals.append((score, key, message, question, bind_field, None))
+                            continue
+                    actual, _ = self.field(row, predicate["field"])
+                    if not self.atomic_value_applicable(predicate, row):
+                        continue
+                    key = "value:"+predicate["id"]+":"+row["id"]+":"+row["facts"]
+                    message = "For item "+row["id"]+("/"+row["sku"] if row["sku"] else "")+", would you say "+wire(actual)+" counts as "+wire(predicate.get("value"))+"?"
+                    if key in self.question_history or not self.fitting_question([message]):
+                        continue
+                    proof = (item["id"], predicate["id"], row["id"], row["sku"], row["facts"], digest(predicate))
+                    question = {"propositions": ["value"], "item": item["id"], "field": predicate["field"], "atomic_equality": True, "actual": actual, "expected": predicate.get("value")}
+                    yes = lambda proof=proof, predicate=predicate: self.predicate_answers.__setitem__(proof, predicate.get("op", "eq") != "ne")
+                    no = lambda proof=proof, predicate=predicate: self.predicate_answers.__setitem__(proof, predicate.get("op", "eq") == "ne")
+                    proposals.append((score, key, message, question, yes, no))
+        if not proposals:
+            return None
+        _, key, message, question, yes, no = min(proposals, key=lambda proposal: proposal[0])
+        self.emit("decisive_proof_priority", key=key, field=question.get("field"), alternatives=len(proposals))
+        return key, lambda: self.ask(key, message, question, yes, no)
+
     def refresh(self, lines, stamp):
         for _, row in lines:
             if self.action("detail") and self.refresh_proofs.get((stamp, row["id"])) != self.offers[(row["id"], row["sku"])]["facts"]:
@@ -3297,6 +3385,15 @@ class PrecisionProofs:
             graph.add("goal", prerequisites)
             return graph
         optional = self.optional_question()
+        # A shopper-hinted property can change which offer needs a hard proof.
+        # Keep that source-owned frontier refinement before candidate-specific
+        # questions; only incidental optional discovery yields to a bottleneck.
+        hinted_optional = optional and any(optional[0] == "property:"+str(hint.get("item"))+":"+str(hint.get("field")) and hint.get("hint_quote") and hint["hint_quote"] in self.query for hint in self.contract.get("clarifications", []) if isinstance(hint, dict))
+        bottleneck = self.decisive_question() if not options and not hinted_optional else None
+        if bottleneck:
+            key, work = bottleneck
+            graph.add("goal", [graph.add(key, work=work, priority=-25)])
+            return graph
         if optional:
             key, work = optional
             graph.add("goal", [graph.add(key, work=work, priority=-20)])
@@ -3384,8 +3481,7 @@ class PrecisionProofs:
                             graph.add("goal", [graph.add(key, work=lambda: self.ask(key, message, {"propositions": ["binding"]}, bind_field))])
                             return graph
                     actual, _ = self.field(row, predicate["field"])
-                    reference_known = not predicate.get("reference") or self.reference(predicate["reference"]) is not None
-                    if actual is not ABSENT and actual is not None and reference_known and self.can_probe():
+                    if self.atomic_value_applicable(predicate, row) and self.can_probe():
                         key = "value:"+predicate["id"]+":"+row["id"]+":"+row["facts"]
                         if key not in self.question_history:
                             proof = (item["id"], predicate["id"], row["id"], row["sku"], row["facts"], digest(predicate))

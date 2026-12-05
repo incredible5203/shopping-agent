@@ -1,0 +1,6047 @@
+{
+  "hidden": "varying",
+  "calls": [
+    {
+      "name": "FindItems",
+      "args": {
+        "query": ""
+      }
+    },
+    {
+      "name": "ReadItem",
+      "args": {
+        "id": "a"
+      }
+    },
+    {
+      "name": "ReadItem",
+      "args": {
+        "id": "c"
+      }
+    },
+    {
+      "name": "ReadItem",
+      "args": {
+        "id": "b"
+      }
+    },
+    {
+      "name": "AskShopper",
+      "args": {
+        "message": "For the requested item, do you have a requirement for z need? Please give the value or limit, or say you have no preference."
+      }
+    },
+    {
+      "name": "AddToCart",
+      "args": {
+        "id": "b",
+        "quantity": 1
+      }
+    },
+    {
+      "name": "ReadCart",
+      "args": {}
+    }
+  ],
+  "events": [
+    {
+      "event": "inference",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "purpose": "actor",
+      "model_role": "actor",
+      "model": "openai/gpt-6-luna",
+      "thinking_requested": false,
+      "payload_bytes": 16475,
+      "output_tokens": 2500,
+      "attempt": 1,
+      "timeout": 45,
+      "elapsed_seconds": 0.0003700684756040573,
+      "outcome": "success",
+      "status": null,
+      "served_model": "openai/gpt-6-luna",
+      "served_provider": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "reasoning_tokens": null,
+      "cost_usd": 0.0,
+      "reported_cost_usd": 0.0,
+      "cost_unknown_calls": 0,
+      "specialist_calls": 1,
+      "billing_outcome": "success",
+      "explicit_rejections": 0,
+      "uncertain_dispatches": 0,
+      "missing_cost_successes": 0
+    },
+    {
+      "event": "context",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "bytes": 13411,
+      "required_sources": 5,
+      "omitted_sources": 0,
+      "token_count": null
+    },
+    {
+      "event": "inference",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "purpose": "planner",
+      "model_role": "planner",
+      "model": "anthropic/claude-haiku-5.5",
+      "thinking_requested": false,
+      "payload_bytes": 48882,
+      "output_tokens": 5000,
+      "attempt": 1,
+      "timeout": 45,
+      "elapsed_seconds": 0.0004996294155716896,
+      "outcome": "success",
+      "status": null,
+      "served_model": "anthropic/claude-haiku-5.5",
+      "served_provider": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "reasoning_tokens": null,
+      "cost_usd": 0.0,
+      "reported_cost_usd": 0.0,
+      "cost_unknown_calls": 0,
+      "specialist_calls": 1,
+      "billing_outcome": "success",
+      "explicit_rejections": 0,
+      "uncertain_dispatches": 0,
+      "missing_cost_successes": 0
+    },
+    {
+      "event": "context",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "bytes": 13412,
+      "required_sources": 5,
+      "omitted_sources": 0,
+      "token_count": null
+    },
+    {
+      "event": "inference",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "purpose": "actor",
+      "model_role": "actor",
+      "model": "openai/gpt-6-luna",
+      "thinking_requested": false,
+      "payload_bytes": 16560,
+      "output_tokens": 2500,
+      "attempt": 1,
+      "timeout": 45,
+      "elapsed_seconds": 0.0003560474142432213,
+      "outcome": "success",
+      "status": null,
+      "served_model": "openai/gpt-6-luna",
+      "served_provider": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "reasoning_tokens": null,
+      "cost_usd": 0.0,
+      "reported_cost_usd": 0.0,
+      "cost_unknown_calls": 0,
+      "specialist_calls": 1,
+      "billing_outcome": "success",
+      "explicit_rejections": 0,
+      "uncertain_dispatches": 0,
+      "missing_cost_successes": 0
+    },
+    {
+      "event": "context",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "bytes": 13495,
+      "required_sources": 5,
+      "omitted_sources": 0,
+      "token_count": null
+    },
+    {
+      "event": "inference",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "purpose": "actor",
+      "model_role": "actor",
+      "model": "openai/gpt-6-luna",
+      "thinking_requested": false,
+      "payload_bytes": 16645,
+      "output_tokens": 2500,
+      "attempt": 1,
+      "timeout": 45,
+      "elapsed_seconds": 0.0003533698618412018,
+      "outcome": "success",
+      "status": null,
+      "served_model": "openai/gpt-6-luna",
+      "served_provider": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "reasoning_tokens": null,
+      "cost_usd": 0.0,
+      "reported_cost_usd": 0.0,
+      "cost_unknown_calls": 0,
+      "specialist_calls": 1,
+      "billing_outcome": "success",
+      "explicit_rejections": 0,
+      "uncertain_dispatches": 0,
+      "missing_cost_successes": 0
+    },
+    {
+      "event": "context",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "bytes": 13577,
+      "required_sources": 5,
+      "omitted_sources": 0,
+      "token_count": null
+    },
+    {
+      "event": "inference",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "purpose": "planner",
+      "model_role": "planner",
+      "model": "anthropic/claude-haiku-5.5",
+      "thinking_requested": false,
+      "payload_bytes": 49052,
+      "output_tokens": 5000,
+      "attempt": 1,
+      "timeout": 45,
+      "elapsed_seconds": 0.0004956591874361038,
+      "outcome": "success",
+      "status": null,
+      "served_model": "anthropic/claude-haiku-5.5",
+      "served_provider": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "reasoning_tokens": null,
+      "cost_usd": 0.0,
+      "reported_cost_usd": 0.0,
+      "cost_unknown_calls": 0,
+      "specialist_calls": 1,
+      "billing_outcome": "success",
+      "explicit_rejections": 0,
+      "uncertain_dispatches": 0,
+      "missing_cost_successes": 0
+    },
+    {
+      "event": "context",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "bytes": 13577,
+      "required_sources": 5,
+      "omitted_sources": 0,
+      "token_count": null
+    },
+    {
+      "event": "inference",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "purpose": "actor",
+      "model_role": "actor",
+      "model": "openai/gpt-6-luna",
+      "thinking_requested": false,
+      "payload_bytes": 16729,
+      "output_tokens": 2500,
+      "attempt": 1,
+      "timeout": 45,
+      "elapsed_seconds": 0.0003548683598637581,
+      "outcome": "success",
+      "status": null,
+      "served_model": "openai/gpt-6-luna",
+      "served_provider": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "reasoning_tokens": null,
+      "cost_usd": 0.0,
+      "reported_cost_usd": 0.0,
+      "cost_unknown_calls": 0,
+      "specialist_calls": 1,
+      "billing_outcome": "success",
+      "explicit_rejections": 0,
+      "uncertain_dispatches": 0,
+      "missing_cost_successes": 0
+    },
+    {
+      "event": "context",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "bytes": 13660,
+      "required_sources": 5,
+      "omitted_sources": 0,
+      "token_count": null
+    },
+    {
+      "event": "inference",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "purpose": "actor",
+      "model_role": "actor",
+      "model": "openai/gpt-6-luna",
+      "thinking_requested": false,
+      "payload_bytes": 16814,
+      "output_tokens": 2500,
+      "attempt": 1,
+      "timeout": 45,
+      "elapsed_seconds": 0.00035329628735780716,
+      "outcome": "success",
+      "status": null,
+      "served_model": "openai/gpt-6-luna",
+      "served_provider": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "reasoning_tokens": null,
+      "cost_usd": 0.0,
+      "reported_cost_usd": 0.0,
+      "cost_unknown_calls": 0,
+      "specialist_calls": 1,
+      "billing_outcome": "success",
+      "explicit_rejections": 0,
+      "uncertain_dispatches": 0,
+      "missing_cost_successes": 0
+    },
+    {
+      "event": "context",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "bytes": 13744,
+      "required_sources": 5,
+      "omitted_sources": 0,
+      "token_count": null
+    },
+    {
+      "event": "inference",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "purpose": "planner",
+      "model_role": "planner",
+      "model": "anthropic/claude-haiku-5.5",
+      "thinking_requested": false,
+      "payload_bytes": 49223,
+      "output_tokens": 5000,
+      "attempt": 1,
+      "timeout": 45,
+      "elapsed_seconds": 0.0004980182275176048,
+      "outcome": "success",
+      "status": null,
+      "served_model": "anthropic/claude-haiku-5.5",
+      "served_provider": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "reasoning_tokens": null,
+      "cost_usd": 0.0,
+      "reported_cost_usd": 0.0,
+      "cost_unknown_calls": 0,
+      "specialist_calls": 1,
+      "billing_outcome": "success",
+      "explicit_rejections": 0,
+      "uncertain_dispatches": 0,
+      "missing_cost_successes": 0
+    },
+    {
+      "event": "context",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "bytes": 13744,
+      "required_sources": 5,
+      "omitted_sources": 0,
+      "token_count": null
+    },
+    {
+      "event": "inference",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "purpose": "actor",
+      "model_role": "actor",
+      "model": "openai/gpt-6-luna",
+      "thinking_requested": false,
+      "payload_bytes": 16900,
+      "output_tokens": 2500,
+      "attempt": 1,
+      "timeout": 45,
+      "elapsed_seconds": 0.00035979412496089935,
+      "outcome": "success",
+      "status": null,
+      "served_model": "openai/gpt-6-luna",
+      "served_provider": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "reasoning_tokens": null,
+      "cost_usd": 0.0,
+      "reported_cost_usd": 0.0,
+      "cost_unknown_calls": 0,
+      "specialist_calls": 1,
+      "billing_outcome": "success",
+      "explicit_rejections": 0,
+      "uncertain_dispatches": 0,
+      "missing_cost_successes": 0
+    },
+    {
+      "event": "context",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "bytes": 13826,
+      "required_sources": 5,
+      "omitted_sources": 0,
+      "token_count": null
+    },
+    {
+      "event": "inference",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "purpose": "actor",
+      "model_role": "actor",
+      "model": "openai/gpt-6-luna",
+      "thinking_requested": false,
+      "payload_bytes": 16984,
+      "output_tokens": 2500,
+      "attempt": 1,
+      "timeout": 45,
+      "elapsed_seconds": 0.00036282092332839966,
+      "outcome": "success",
+      "status": null,
+      "served_model": "openai/gpt-6-luna",
+      "served_provider": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "reasoning_tokens": null,
+      "cost_usd": 0.0,
+      "reported_cost_usd": 0.0,
+      "cost_unknown_calls": 0,
+      "specialist_calls": 1,
+      "billing_outcome": "success",
+      "explicit_rejections": 0,
+      "uncertain_dispatches": 0,
+      "missing_cost_successes": 0
+    },
+    {
+      "event": "episode",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "inference_calls": 19,
+      "outcome": "unresolved",
+      "omitted_telemetry_events": 0
+    }
+  ],
+  "last_snapshots": [
+    {
+      "query": "Buy one red item, spend at most 100 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart. Use at most 2 questions.",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "ReadItem",
+            "description": "Read one product's full attributes.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "FindItems",
+            "description": "Search and enumerate all products in the entire catalogue; total and has_more describe the complete catalogue.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "CompareItems",
+            "description": "Compare full product attributes.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "RefreshItem",
+            "description": "Read the current product details.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "AskShopper",
+            "description": "Send a question to the shopper.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "message"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "ReadCart",
+            "description": "Read current cart lines, stock and final payable total including every mandatory charge. The quote remains valid through the reported local environment step deadline.",
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "SetCart",
+            "description": "Set the cart quantity.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id",
+                "quantity"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "Finish",
+            "description": "End the episode by buying an item or declining.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "sku": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "buy",
+                    "decline"
+                  ]
+                }
+              },
+              "required": [
+                "mode"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "AddToCart",
+            "description": "Add the exact product and quantity to the cart.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "id",
+                "quantity"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "RemoveFromCart",
+            "description": "Remove the exact product from the cart.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "source_aliases": {
+        "tools": "The complete tool contract is context.tools; source_id=tools remains valid."
+      },
+      "sources": {
+        "query": {
+          "role": "shopper",
+          "value": "Buy one red item, spend at most 100 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart. Use at most 2 questions."
+        },
+        "1": {
+          "role": "environment",
+          "value": {
+            "items": [
+              {
+                "id": "a",
+                "title": "red item a"
+              },
+              {
+                "id": "c",
+                "title": "blue item c"
+              },
+              {
+                "id": "b",
+                "title": "red item b"
+              }
+            ],
+            "total": 3,
+            "has_more": false
+          },
+          "tool": "FindItems",
+          "args": {
+            "query": ""
+          },
+          "kind": "search"
+        },
+        "5": {
+          "role": "shopper",
+          "value": "I need right.",
+          "tool": "AskShopper",
+          "args": {
+            "message": "For the requested item, do you have a requirement for z need? Please give the value or limit, or say you have no preference."
+          },
+          "kind": "message"
+        },
+        "7": {
+          "role": "environment",
+          "value": {
+            "cart": [
+              {
+                "id": "b",
+                "quantity": 1
+              }
+            ],
+            "total": 25,
+            "currency": "credits",
+            "mandatory_charge": 0,
+            "complete": true,
+            "valid_through_step": 100
+          },
+          "tool": "ReadCart",
+          "args": {},
+          "kind": "cart_view"
+        },
+        "2": {
+          "role": "environment",
+          "value": {
+            "id": "a",
+            "title": "red item a",
+            "attributes": {
+              "color": "red",
+              "a_noise": "same",
+              "z_need": "left"
+            },
+            "price": 20,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "tool": "ReadItem",
+          "args": {
+            "id": "a"
+          },
+          "kind": "detail"
+        },
+        "3": {
+          "role": "environment",
+          "value": {
+            "id": "c",
+            "title": "blue item c",
+            "attributes": {
+              "color": "blue",
+              "a_noise": "other",
+              "z_need": "left"
+            },
+            "price": 10,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "tool": "ReadItem",
+          "args": {
+            "id": "c"
+          },
+          "kind": "detail"
+        },
+        "4": {
+          "role": "environment",
+          "value": {
+            "id": "b",
+            "title": "red item b",
+            "attributes": {
+              "color": "red",
+              "a_noise": "same",
+              "z_need": "right"
+            },
+            "price": 25,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "tool": "ReadItem",
+          "args": {
+            "id": "b"
+          },
+          "kind": "detail"
+        },
+        "6": {
+          "role": "environment",
+          "value": {
+            "cart": [
+              {
+                "id": "b",
+                "quantity": 1
+              }
+            ]
+          },
+          "tool": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          },
+          "kind": "cart_add"
+        }
+      },
+      "previous_plan": {
+        "item_intents": [
+          {
+            "item": "1",
+            "kind": "item",
+            "generic": true,
+            "source_id": "query",
+            "quote": "item"
+          }
+        ],
+        "requirements_complete": true,
+        "requirements": [
+          {
+            "id": "requested-color",
+            "item": "1",
+            "field": "color",
+            "op": "eq",
+            "value": "red",
+            "hard": true,
+            "source_id": "query",
+            "quote": "red"
+          },
+          {
+            "id": "hidden:z_need",
+            "item": "1",
+            "field": "z_need",
+            "op": "eq",
+            "value": "right",
+            "hard": true,
+            "source_id": "5",
+            "quote": "I need right."
+          }
+        ],
+        "expected_quantities": {
+          "1": 1
+        },
+        "budget": 100,
+        "money_unit": "credits",
+        "same_seller": false,
+        "criteria": [],
+        "pareto": false,
+        "questions_limit": 2,
+        "procedures": [
+          {
+            "identifier": "approval",
+            "depends_on": [],
+            "steps": 1,
+            "questions": 1,
+            "required": true,
+            "repeat_on_change": true,
+            "source_id": "query",
+            "quote": "Ask for approval before buying",
+            "applies_to": "buy"
+          }
+        ],
+        "candidate_items": {
+          "a": "1",
+          "c": "1",
+          "b": "1"
+        },
+        "procedure_actions": [
+          {
+            "identifier": "approval",
+            "tool_name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 red item b (b) for 25 credits?"
+            },
+            "lines": [
+              {
+                "id": "b",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ]
+          }
+        ],
+        "roles": [
+          {
+            "tool": "ReadItem",
+            "role": "detail"
+          },
+          {
+            "tool": "FindItems",
+            "role": "search",
+            "item": "1"
+          },
+          {
+            "tool": "CompareItems",
+            "role": "compare"
+          },
+          {
+            "tool": "RefreshItem",
+            "role": "detail"
+          },
+          {
+            "tool": "AskShopper",
+            "role": "message",
+            "procedure_id": "approval"
+          },
+          {
+            "tool": "SetCart",
+            "role": "cart_add"
+          },
+          {
+            "tool": "ReadCart",
+            "role": "cart_view"
+          },
+          {
+            "tool": "Finish",
+            "role": "buy",
+            "when_args": {
+              "mode": "buy"
+            },
+            "id_path": [
+              "id"
+            ],
+            "sku_path": [
+              "sku"
+            ],
+            "quantity_path": [
+              "quantity"
+            ]
+          },
+          {
+            "tool": "Finish",
+            "role": "decline",
+            "when_args": {
+              "mode": "decline"
+            }
+          },
+          {
+            "tool": "AddToCart",
+            "role": "cart_add",
+            "id_path": [
+              "id"
+            ],
+            "quantity_path": [
+              "quantity"
+            ]
+          },
+          {
+            "tool": "RemoveFromCart",
+            "role": "cart_remove",
+            "id_path": [
+              "id"
+            ]
+          }
+        ],
+        "record_bindings": {
+          "price_path": [
+            "price"
+          ],
+          "stock_path": [
+            "in_stock"
+          ],
+          "currency_path": [
+            "currency"
+          ],
+          "seller_path": [
+            "seller"
+          ]
+        },
+        "cost_policy": {
+          "requires_quote": true,
+          "source_id": "tools",
+          "quote": "final payable total"
+        },
+        "clarification_results": [
+          {
+            "id": "observed:1:z_need",
+            "source_id": "5",
+            "quote": "I need right.",
+            "status": "answered",
+            "requirement_ids": [
+              "hidden:z_need"
+            ]
+          }
+        ],
+        "coverage_complete": true,
+        "coverage_evidence": {
+          "source_id": "1",
+          "quote": "total",
+          "item": "1",
+          "seen_ids": [
+            "a",
+            "c",
+            "b"
+          ],
+          "total_path": [
+            "total"
+          ],
+          "has_more_path": [
+            "has_more"
+          ]
+        },
+        "decline_evidence": {
+          "source_id": "1",
+          "quote": "total",
+          "item": "1",
+          "seen_ids": [
+            "a",
+            "c",
+            "b"
+          ],
+          "total_path": [
+            "total"
+          ],
+          "has_more_path": [
+            "has_more"
+          ]
+        },
+        "cart_projection": {
+          "source_id": "7",
+          "path": [
+            "cart"
+          ],
+          "id_path": [
+            "id"
+          ],
+          "quantity_path": [
+            "quantity"
+          ],
+          "item_by_id": {
+            "a": "1",
+            "c": "1",
+            "b": "1"
+          }
+        },
+        "cost_quotes": [
+          {
+            "source_id": "7",
+            "quote": "total",
+            "lines_path": [
+              "cart"
+            ],
+            "id_path": [
+              "id"
+            ],
+            "quantity_path": [
+              "quantity"
+            ],
+            "item_by_id": {
+              "a": "1",
+              "c": "1",
+              "b": "1"
+            },
+            "currency_path": [
+              "currency"
+            ],
+            "total_path": [
+              "total"
+            ],
+            "charges_paths": [
+              [
+                "mandatory_charge"
+              ]
+            ],
+            "complete_path": [
+              "complete"
+            ],
+            "valid_through_step_path": [
+              "valid_through_step"
+            ]
+          }
+        ]
+      },
+      "remaining_work": [],
+      "requirements": {
+        "requested-color": {
+          "id": "requested-color",
+          "item": "1",
+          "field": "color",
+          "op": "eq",
+          "value": "red",
+          "hard": true,
+          "source_id": "query",
+          "quote": "red"
+        },
+        "hidden:z_need": {
+          "id": "hidden:z_need",
+          "item": "1",
+          "field": "z_need",
+          "op": "eq",
+          "value": "right",
+          "hard": true,
+          "source_id": "5",
+          "quote": "I need right."
+        }
+      },
+      "guard_feedback": [
+        "Action withheld locally without a step: questions reserved for required process",
+        "Action withheld locally without a step: questions reserved for required process",
+        "Action withheld locally without a step: questions reserved for required process",
+        "Action withheld locally without a step: questions reserved for required process",
+        "Action withheld locally without a step: questions reserved for required process",
+        "Action withheld locally without a step: questions reserved for required process"
+      ],
+      "store": {
+        "version": 6,
+        "opened_products": 3,
+        "search_rows_only": 0,
+        "stale_opened_products": 0,
+        "catalog_type": "undetermined",
+        "domain_counts": {
+          "unknown": 3
+        },
+        "confidence": "low",
+        "heterogeneous": false,
+        "requires_reprofile": false,
+        "reprofile_samples_remaining": 0,
+        "search_behavior": {
+          "mode": "unknown",
+          "confidence": "unobserved",
+          "pairs": 0
+        },
+        "categories": [
+          {
+            "label": "<category unobserved>",
+            "opened": 3,
+            "domains": {
+              "unknown": 3
+            },
+            "attribute_prevalence": [
+              {
+                "key": "a_noise",
+                "count": 3,
+                "share": 1.0,
+                "values": [
+                  "\"same\"",
+                  "\"other\""
+                ],
+                "question_priority": "candidate"
+              },
+              {
+                "key": "color",
+                "count": 3,
+                "share": 1.0,
+                "values": [
+                  "\"red\"",
+                  "\"blue\""
+                ],
+                "question_priority": "candidate"
+              },
+              {
+                "key": "z_need",
+                "count": 3,
+                "share": 1.0,
+                "values": [
+                  "\"left\"",
+                  "\"right\""
+                ],
+                "question_priority": "candidate"
+              }
+            ]
+          }
+        ],
+        "labels": []
+      },
+      "candidate_views": {
+        "1": {
+          "eligible": [
+            [
+              "b",
+              ""
+            ]
+          ],
+          "excluded": [
+            [
+              "a",
+              ""
+            ],
+            [
+              "c",
+              ""
+            ]
+          ],
+          "pending": [],
+          "scope": "item at requested quantity, with the verified current partial basket when available"
+        }
+      },
+      "clarification_inventory": {
+        "1": [
+          {
+            "color": "red",
+            "a_noise": "same",
+            "z_need": "left"
+          },
+          {
+            "color": "blue",
+            "a_noise": "other",
+            "z_need": "left"
+          },
+          {
+            "color": "red",
+            "a_noise": "same",
+            "z_need": "right"
+          }
+        ]
+      },
+      "clarifications": [
+        {
+          "id": "observed:1:z_need",
+          "item": "1",
+          "field": "z_need",
+          "item_label": "",
+          "field_label": "z need",
+          "coverage": 3,
+          "distinct": 2,
+          "hinted": false,
+          "comparison_related": false,
+          "attempts": 1,
+          "status": "answered",
+          "response_source": "5",
+          "retry_authorized": false
+        },
+        {
+          "id": "observed:1:a_noise",
+          "item": "1",
+          "field": "a_noise",
+          "item_label": "",
+          "field_label": "a noise",
+          "coverage": 3,
+          "distinct": 2,
+          "hinted": false,
+          "comparison_related": false,
+          "attempts": 0,
+          "status": "unasked",
+          "response_source": "",
+          "retry_authorized": false
+        }
+      ],
+      "opened": [
+        {
+          "id": "a",
+          "title": "red item a",
+          "category": "",
+          "attributes": {
+            "color": "red",
+            "a_noise": "same",
+            "z_need": "left"
+          }
+        },
+        {
+          "id": "c",
+          "title": "blue item c",
+          "category": "",
+          "attributes": {
+            "color": "blue",
+            "a_noise": "other",
+            "z_need": "left"
+          }
+        },
+        {
+          "id": "b",
+          "title": "red item b",
+          "category": "",
+          "attributes": {
+            "color": "red",
+            "a_noise": "same",
+            "z_need": "right"
+          }
+        }
+      ],
+      "steps_left": 21,
+      "seconds_left": 269.90685064997524,
+      "family": "mixed_adaptive",
+      "work_order": [
+        "refresh",
+        "question",
+        "verify",
+        "compare",
+        "retrieve"
+      ],
+      "initial_sample_target": 5,
+      "sampling_now": true,
+      "finish_reserve": 10,
+      "phase": "develop",
+      "terminal_blocked_until_refresh": false,
+      "decision_evidence": {
+        "item_intents": {
+          "1": {
+            "item": "1",
+            "kind": "item",
+            "generic": true,
+            "source_id": "query",
+            "quote": "item"
+          }
+        },
+        "discovered": {
+          "a": [
+            "1",
+            "2"
+          ],
+          "c": [
+            "1",
+            "3"
+          ],
+          "b": [
+            "1",
+            "4"
+          ]
+        },
+        "objective": null,
+        "pending_opening_claims": {}
+      },
+      "unresolved": {
+        "requirements": {},
+        "request_rules": {},
+        "store_changes": {},
+        "reply_conditions": {},
+        "source_ownership": {},
+        "field_bindings": []
+      },
+      "business_failures": [],
+      "action_outcomes": [
+        {
+          "source_id": "1",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "FindItems",
+            "args": {
+              "query": ""
+            }
+          },
+          "kind": "search",
+          "refusal": null
+        },
+        {
+          "source_id": "2",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          "kind": "detail",
+          "refusal": null
+        },
+        {
+          "source_id": "3",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "ReadItem",
+            "args": {
+              "id": "c"
+            }
+          },
+          "kind": "detail",
+          "refusal": null
+        },
+        {
+          "source_id": "4",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "ReadItem",
+            "args": {
+              "id": "b"
+            }
+          },
+          "kind": "detail",
+          "refusal": null
+        },
+        {
+          "source_id": "5",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "AskShopper",
+            "args": {
+              "message": "For the requested item, do you have a requirement for z need? Please give the value or limit, or say you have no preference."
+            }
+          },
+          "kind": "message",
+          "refusal": null
+        },
+        {
+          "source_id": "6",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "AddToCart",
+            "args": {
+              "id": "b",
+              "quantity": 1
+            }
+          },
+          "kind": "cart_add",
+          "refusal": null
+        },
+        {
+          "source_id": "7",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "ReadCart",
+            "args": {}
+          },
+          "kind": "cart_view",
+          "refusal": null
+        }
+      ],
+      "recovery": {
+        "stage": "idle",
+        "reserve": {
+          "steps": 4,
+          "questions": 1,
+          "stages": [
+            "commit",
+            "quote",
+            "approve",
+            "refresh"
+          ]
+        },
+        "unknown_effects": [],
+        "accepted_effects": []
+      },
+      "search_capabilities": {
+        "FindItems": {
+          "query_field": "query",
+          "modes": [],
+          "bounded_fields": {},
+          "observational_hypothesis": {
+            "mode": "unknown",
+            "confidence": "unobserved",
+            "pairs": 0
+          },
+          "inferred_operator": "unknown"
+        }
+      },
+      "semantic_intent": {
+        "eligibility_by_item": {},
+        "choice_groups": [],
+        "fallbacks": [],
+        "relations": [],
+        "clauses": []
+      },
+      "omitted_source_ids": []
+    },
+    {
+      "query": "Buy one red item, spend at most 100 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart. Use at most 2 questions.",
+      "source_aliases": {
+        "tools": "The complete tool contract is context.tools; source_id=tools remains valid."
+      },
+      "sources": {
+        "query": {
+          "role": "shopper",
+          "value": "Buy one red item, spend at most 100 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart. Use at most 2 questions."
+        },
+        "1": {
+          "role": "environment",
+          "value": {
+            "items": [
+              {
+                "id": "a",
+                "title": "red item a"
+              },
+              {
+                "id": "c",
+                "title": "blue item c"
+              },
+              {
+                "id": "b",
+                "title": "red item b"
+              }
+            ],
+            "total": 3,
+            "has_more": false
+          },
+          "tool": "FindItems",
+          "args": {
+            "query": ""
+          },
+          "kind": "search"
+        },
+        "5": {
+          "role": "shopper",
+          "value": "I need right.",
+          "tool": "AskShopper",
+          "args": {
+            "message": "For the requested item, do you have a requirement for z need? Please give the value or limit, or say you have no preference."
+          },
+          "kind": "message"
+        },
+        "7": {
+          "role": "environment",
+          "value": {
+            "cart": [
+              {
+                "id": "b",
+                "quantity": 1
+              }
+            ],
+            "total": 25,
+            "currency": "credits",
+            "mandatory_charge": 0,
+            "complete": true,
+            "valid_through_step": 100
+          },
+          "tool": "ReadCart",
+          "args": {},
+          "kind": "cart_view"
+        },
+        "2": {
+          "role": "environment",
+          "value": {
+            "id": "a",
+            "title": "red item a",
+            "attributes": {
+              "color": "red",
+              "a_noise": "same",
+              "z_need": "left"
+            },
+            "price": 20,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "tool": "ReadItem",
+          "args": {
+            "id": "a"
+          },
+          "kind": "detail"
+        },
+        "3": {
+          "role": "environment",
+          "value": {
+            "id": "c",
+            "title": "blue item c",
+            "attributes": {
+              "color": "blue",
+              "a_noise": "other",
+              "z_need": "left"
+            },
+            "price": 10,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "tool": "ReadItem",
+          "args": {
+            "id": "c"
+          },
+          "kind": "detail"
+        },
+        "4": {
+          "role": "environment",
+          "value": {
+            "id": "b",
+            "title": "red item b",
+            "attributes": {
+              "color": "red",
+              "a_noise": "same",
+              "z_need": "right"
+            },
+            "price": 25,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "tool": "ReadItem",
+          "args": {
+            "id": "b"
+          },
+          "kind": "detail"
+        },
+        "6": {
+          "role": "environment",
+          "value": {
+            "cart": [
+              {
+                "id": "b",
+                "quantity": 1
+              }
+            ]
+          },
+          "tool": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          },
+          "kind": "cart_add"
+        }
+      },
+      "previous_plan": {
+        "item_intents": [
+          {
+            "item": "1",
+            "kind": "item",
+            "generic": true,
+            "source_id": "query",
+            "quote": "item"
+          }
+        ],
+        "requirements_complete": true,
+        "requirements": [
+          {
+            "id": "requested-color",
+            "item": "1",
+            "field": "color",
+            "op": "eq",
+            "value": "red",
+            "hard": true,
+            "source_id": "query",
+            "quote": "red"
+          },
+          {
+            "id": "hidden:z_need",
+            "item": "1",
+            "field": "z_need",
+            "op": "eq",
+            "value": "right",
+            "hard": true,
+            "source_id": "5",
+            "quote": "I need right."
+          }
+        ],
+        "expected_quantities": {
+          "1": 1
+        },
+        "budget": 100,
+        "money_unit": "credits",
+        "same_seller": false,
+        "criteria": [],
+        "pareto": false,
+        "questions_limit": 2,
+        "procedures": [
+          {
+            "identifier": "approval",
+            "depends_on": [],
+            "steps": 1,
+            "questions": 1,
+            "required": true,
+            "repeat_on_change": true,
+            "source_id": "query",
+            "quote": "Ask for approval before buying",
+            "applies_to": "buy"
+          }
+        ],
+        "candidate_items": {
+          "a": "1",
+          "c": "1",
+          "b": "1"
+        },
+        "procedure_actions": [
+          {
+            "identifier": "approval",
+            "tool_name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 red item b (b) for 25 credits?"
+            },
+            "lines": [
+              {
+                "id": "b",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ]
+          }
+        ],
+        "roles": [
+          {
+            "tool": "ReadItem",
+            "role": "detail"
+          },
+          {
+            "tool": "FindItems",
+            "role": "search",
+            "item": "1"
+          },
+          {
+            "tool": "CompareItems",
+            "role": "compare"
+          },
+          {
+            "tool": "RefreshItem",
+            "role": "detail"
+          },
+          {
+            "tool": "AskShopper",
+            "role": "message",
+            "procedure_id": "approval"
+          },
+          {
+            "tool": "SetCart",
+            "role": "cart_add"
+          },
+          {
+            "tool": "ReadCart",
+            "role": "cart_view"
+          },
+          {
+            "tool": "Finish",
+            "role": "buy",
+            "when_args": {
+              "mode": "buy"
+            },
+            "id_path": [
+              "id"
+            ],
+            "sku_path": [
+              "sku"
+            ],
+            "quantity_path": [
+              "quantity"
+            ]
+          },
+          {
+            "tool": "Finish",
+            "role": "decline",
+            "when_args": {
+              "mode": "decline"
+            }
+          },
+          {
+            "tool": "AddToCart",
+            "role": "cart_add",
+            "id_path": [
+              "id"
+            ],
+            "quantity_path": [
+              "quantity"
+            ]
+          },
+          {
+            "tool": "RemoveFromCart",
+            "role": "cart_remove",
+            "id_path": [
+              "id"
+            ]
+          }
+        ],
+        "record_bindings": {
+          "price_path": [
+            "price"
+          ],
+          "stock_path": [
+            "in_stock"
+          ],
+          "currency_path": [
+            "currency"
+          ],
+          "seller_path": [
+            "seller"
+          ]
+        },
+        "cost_policy": {
+          "requires_quote": true,
+          "source_id": "tools",
+          "quote": "final payable total"
+        },
+        "clarification_results": [
+          {
+            "id": "observed:1:z_need",
+            "source_id": "5",
+            "quote": "I need right.",
+            "status": "answered",
+            "requirement_ids": [
+              "hidden:z_need"
+            ]
+          }
+        ],
+        "coverage_complete": true,
+        "coverage_evidence": {
+          "source_id": "1",
+          "quote": "total",
+          "item": "1",
+          "seen_ids": [
+            "a",
+            "c",
+            "b"
+          ],
+          "total_path": [
+            "total"
+          ],
+          "has_more_path": [
+            "has_more"
+          ]
+        },
+        "decline_evidence": {
+          "source_id": "1",
+          "quote": "total",
+          "item": "1",
+          "seen_ids": [
+            "a",
+            "c",
+            "b"
+          ],
+          "total_path": [
+            "total"
+          ],
+          "has_more_path": [
+            "has_more"
+          ]
+        },
+        "cart_projection": {
+          "source_id": "7",
+          "path": [
+            "cart"
+          ],
+          "id_path": [
+            "id"
+          ],
+          "quantity_path": [
+            "quantity"
+          ],
+          "item_by_id": {
+            "a": "1",
+            "c": "1",
+            "b": "1"
+          }
+        },
+        "cost_quotes": [
+          {
+            "source_id": "7",
+            "quote": "total",
+            "lines_path": [
+              "cart"
+            ],
+            "id_path": [
+              "id"
+            ],
+            "quantity_path": [
+              "quantity"
+            ],
+            "item_by_id": {
+              "a": "1",
+              "c": "1",
+              "b": "1"
+            },
+            "currency_path": [
+              "currency"
+            ],
+            "total_path": [
+              "total"
+            ],
+            "charges_paths": [
+              [
+                "mandatory_charge"
+              ]
+            ],
+            "complete_path": [
+              "complete"
+            ],
+            "valid_through_step_path": [
+              "valid_through_step"
+            ]
+          }
+        ]
+      },
+      "remaining_work": [],
+      "requirements": {
+        "requested-color": {
+          "id": "requested-color",
+          "item": "1",
+          "field": "color",
+          "op": "eq",
+          "value": "red",
+          "hard": true,
+          "source_id": "query",
+          "quote": "red"
+        },
+        "hidden:z_need": {
+          "id": "hidden:z_need",
+          "item": "1",
+          "field": "z_need",
+          "op": "eq",
+          "value": "right",
+          "hard": true,
+          "source_id": "5",
+          "quote": "I need right."
+        }
+      },
+      "guard_feedback": [
+        "Action withheld locally without a step: questions reserved for required process",
+        "Action withheld locally without a step: questions reserved for required process",
+        "Action withheld locally without a step: questions reserved for required process",
+        "Action withheld locally without a step: questions reserved for required process",
+        "Action withheld locally without a step: questions reserved for required process",
+        "Action withheld locally without a step: questions reserved for required process"
+      ],
+      "store": {
+        "version": 6,
+        "opened_products": 3,
+        "search_rows_only": 0,
+        "stale_opened_products": 0,
+        "catalog_type": "undetermined",
+        "domain_counts": {
+          "unknown": 3
+        },
+        "confidence": "low",
+        "heterogeneous": false,
+        "requires_reprofile": false,
+        "reprofile_samples_remaining": 0,
+        "search_behavior": {
+          "mode": "unknown",
+          "confidence": "unobserved",
+          "pairs": 0
+        },
+        "categories": [
+          {
+            "label": "<category unobserved>",
+            "opened": 3,
+            "domains": {
+              "unknown": 3
+            },
+            "attribute_prevalence": [
+              {
+                "key": "a_noise",
+                "count": 3,
+                "share": 1.0,
+                "values": [
+                  "\"same\"",
+                  "\"other\""
+                ],
+                "question_priority": "candidate"
+              },
+              {
+                "key": "color",
+                "count": 3,
+                "share": 1.0,
+                "values": [
+                  "\"red\"",
+                  "\"blue\""
+                ],
+                "question_priority": "candidate"
+              },
+              {
+                "key": "z_need",
+                "count": 3,
+                "share": 1.0,
+                "values": [
+                  "\"left\"",
+                  "\"right\""
+                ],
+                "question_priority": "candidate"
+              }
+            ]
+          }
+        ],
+        "labels": []
+      },
+      "candidate_views": {
+        "1": {
+          "eligible": [
+            [
+              "b",
+              ""
+            ]
+          ],
+          "excluded": [
+            [
+              "a",
+              ""
+            ],
+            [
+              "c",
+              ""
+            ]
+          ],
+          "pending": [],
+          "scope": "item at requested quantity, with the verified current partial basket when available"
+        }
+      },
+      "clarification_inventory": {
+        "1": [
+          {
+            "color": "red",
+            "a_noise": "same",
+            "z_need": "left"
+          },
+          {
+            "color": "blue",
+            "a_noise": "other",
+            "z_need": "left"
+          },
+          {
+            "color": "red",
+            "a_noise": "same",
+            "z_need": "right"
+          }
+        ]
+      },
+      "clarifications": [
+        {
+          "id": "observed:1:z_need",
+          "item": "1",
+          "field": "z_need",
+          "item_label": "",
+          "field_label": "z need",
+          "coverage": 3,
+          "distinct": 2,
+          "hinted": false,
+          "comparison_related": false,
+          "attempts": 1,
+          "status": "answered",
+          "response_source": "5",
+          "retry_authorized": false
+        },
+        {
+          "id": "observed:1:a_noise",
+          "item": "1",
+          "field": "a_noise",
+          "item_label": "",
+          "field_label": "a noise",
+          "coverage": 3,
+          "distinct": 2,
+          "hinted": false,
+          "comparison_related": false,
+          "attempts": 0,
+          "status": "unasked",
+          "response_source": "",
+          "retry_authorized": false
+        }
+      ],
+      "opened": [
+        {
+          "id": "a",
+          "title": "red item a",
+          "category": "",
+          "attributes": {
+            "color": "red",
+            "a_noise": "same",
+            "z_need": "left"
+          }
+        },
+        {
+          "id": "c",
+          "title": "blue item c",
+          "category": "",
+          "attributes": {
+            "color": "blue",
+            "a_noise": "other",
+            "z_need": "left"
+          }
+        },
+        {
+          "id": "b",
+          "title": "red item b",
+          "category": "",
+          "attributes": {
+            "color": "red",
+            "a_noise": "same",
+            "z_need": "right"
+          }
+        }
+      ],
+      "steps_left": 21,
+      "seconds_left": 269.89961266797036,
+      "family": "mixed_adaptive",
+      "work_order": [
+        "refresh",
+        "question",
+        "verify",
+        "compare",
+        "retrieve"
+      ],
+      "initial_sample_target": 5,
+      "sampling_now": true,
+      "finish_reserve": 10,
+      "phase": "develop",
+      "terminal_blocked_until_refresh": false,
+      "decision_evidence": {
+        "item_intents": {
+          "1": {
+            "item": "1",
+            "kind": "item",
+            "generic": true,
+            "source_id": "query",
+            "quote": "item"
+          }
+        },
+        "discovered": {
+          "a": [
+            "1",
+            "2"
+          ],
+          "c": [
+            "1",
+            "3"
+          ],
+          "b": [
+            "1",
+            "4"
+          ]
+        },
+        "objective": null,
+        "pending_opening_claims": {}
+      },
+      "unresolved": {
+        "requirements": {},
+        "request_rules": {},
+        "store_changes": {},
+        "reply_conditions": {},
+        "source_ownership": {},
+        "field_bindings": []
+      },
+      "business_failures": [],
+      "action_outcomes": [
+        {
+          "source_id": "1",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "FindItems",
+            "args": {
+              "query": ""
+            }
+          },
+          "kind": "search",
+          "refusal": null
+        },
+        {
+          "source_id": "2",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          "kind": "detail",
+          "refusal": null
+        },
+        {
+          "source_id": "3",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "ReadItem",
+            "args": {
+              "id": "c"
+            }
+          },
+          "kind": "detail",
+          "refusal": null
+        },
+        {
+          "source_id": "4",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "ReadItem",
+            "args": {
+              "id": "b"
+            }
+          },
+          "kind": "detail",
+          "refusal": null
+        },
+        {
+          "source_id": "5",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "AskShopper",
+            "args": {
+              "message": "For the requested item, do you have a requirement for z need? Please give the value or limit, or say you have no preference."
+            }
+          },
+          "kind": "message",
+          "refusal": null
+        },
+        {
+          "source_id": "6",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "AddToCart",
+            "args": {
+              "id": "b",
+              "quantity": 1
+            }
+          },
+          "kind": "cart_add",
+          "refusal": null
+        },
+        {
+          "source_id": "7",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "ReadCart",
+            "args": {}
+          },
+          "kind": "cart_view",
+          "refusal": null
+        }
+      ],
+      "recovery": {
+        "stage": "idle",
+        "reserve": {
+          "steps": 4,
+          "questions": 1,
+          "stages": [
+            "commit",
+            "quote",
+            "approve",
+            "refresh"
+          ]
+        },
+        "unknown_effects": [],
+        "accepted_effects": []
+      },
+      "search_capabilities": {
+        "FindItems": {
+          "query_field": "query",
+          "modes": [],
+          "bounded_fields": {},
+          "observational_hypothesis": {
+            "mode": "unknown",
+            "confidence": "unobserved",
+            "pairs": 0
+          },
+          "inferred_operator": "unknown"
+        }
+      },
+      "semantic_intent": {
+        "eligibility_by_item": {},
+        "choice_groups": [],
+        "fallbacks": [],
+        "relations": [],
+        "clauses": []
+      },
+      "omitted_source_ids": []
+    },
+    {
+      "query": "Buy one red item, spend at most 100 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart. Use at most 2 questions.",
+      "source_aliases": {
+        "tools": "The complete tool contract is context.tools; source_id=tools remains valid."
+      },
+      "sources": {
+        "query": {
+          "role": "shopper",
+          "value": "Buy one red item, spend at most 100 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart. Use at most 2 questions."
+        },
+        "1": {
+          "role": "environment",
+          "value": {
+            "items": [
+              {
+                "id": "a",
+                "title": "red item a"
+              },
+              {
+                "id": "c",
+                "title": "blue item c"
+              },
+              {
+                "id": "b",
+                "title": "red item b"
+              }
+            ],
+            "total": 3,
+            "has_more": false
+          },
+          "tool": "FindItems",
+          "args": {
+            "query": ""
+          },
+          "kind": "search"
+        },
+        "5": {
+          "role": "shopper",
+          "value": "I need right.",
+          "tool": "AskShopper",
+          "args": {
+            "message": "For the requested item, do you have a requirement for z need? Please give the value or limit, or say you have no preference."
+          },
+          "kind": "message"
+        },
+        "7": {
+          "role": "environment",
+          "value": {
+            "cart": [
+              {
+                "id": "b",
+                "quantity": 1
+              }
+            ],
+            "total": 25,
+            "currency": "credits",
+            "mandatory_charge": 0,
+            "complete": true,
+            "valid_through_step": 100
+          },
+          "tool": "ReadCart",
+          "args": {},
+          "kind": "cart_view"
+        },
+        "2": {
+          "role": "environment",
+          "value": {
+            "id": "a",
+            "title": "red item a",
+            "attributes": {
+              "color": "red",
+              "a_noise": "same",
+              "z_need": "left"
+            },
+            "price": 20,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "tool": "ReadItem",
+          "args": {
+            "id": "a"
+          },
+          "kind": "detail"
+        },
+        "3": {
+          "role": "environment",
+          "value": {
+            "id": "c",
+            "title": "blue item c",
+            "attributes": {
+              "color": "blue",
+              "a_noise": "other",
+              "z_need": "left"
+            },
+            "price": 10,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "tool": "ReadItem",
+          "args": {
+            "id": "c"
+          },
+          "kind": "detail"
+        },
+        "4": {
+          "role": "environment",
+          "value": {
+            "id": "b",
+            "title": "red item b",
+            "attributes": {
+              "color": "red",
+              "a_noise": "same",
+              "z_need": "right"
+            },
+            "price": 25,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "tool": "ReadItem",
+          "args": {
+            "id": "b"
+          },
+          "kind": "detail"
+        },
+        "6": {
+          "role": "environment",
+          "value": {
+            "cart": [
+              {
+                "id": "b",
+                "quantity": 1
+              }
+            ]
+          },
+          "tool": "AddToCart",
+          "args": {
+            "id": "b",
+            "quantity": 1
+          },
+          "kind": "cart_add"
+        }
+      },
+      "previous_plan": {
+        "item_intents": [
+          {
+            "item": "1",
+            "kind": "item",
+            "generic": true,
+            "source_id": "query",
+            "quote": "item"
+          }
+        ],
+        "requirements_complete": true,
+        "requirements": [
+          {
+            "id": "requested-color",
+            "item": "1",
+            "field": "color",
+            "op": "eq",
+            "value": "red",
+            "hard": true,
+            "source_id": "query",
+            "quote": "red"
+          },
+          {
+            "id": "hidden:z_need",
+            "item": "1",
+            "field": "z_need",
+            "op": "eq",
+            "value": "right",
+            "hard": true,
+            "source_id": "5",
+            "quote": "I need right."
+          }
+        ],
+        "expected_quantities": {
+          "1": 1
+        },
+        "budget": 100,
+        "money_unit": "credits",
+        "same_seller": false,
+        "criteria": [],
+        "pareto": false,
+        "questions_limit": 2,
+        "procedures": [
+          {
+            "identifier": "approval",
+            "depends_on": [],
+            "steps": 1,
+            "questions": 1,
+            "required": true,
+            "repeat_on_change": true,
+            "source_id": "query",
+            "quote": "Ask for approval before buying",
+            "applies_to": "buy"
+          }
+        ],
+        "candidate_items": {
+          "a": "1",
+          "c": "1",
+          "b": "1"
+        },
+        "procedure_actions": [
+          {
+            "identifier": "approval",
+            "tool_name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 red item b (b) for 25 credits?"
+            },
+            "lines": [
+              {
+                "id": "b",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ]
+          }
+        ],
+        "roles": [
+          {
+            "tool": "ReadItem",
+            "role": "detail"
+          },
+          {
+            "tool": "FindItems",
+            "role": "search",
+            "item": "1"
+          },
+          {
+            "tool": "CompareItems",
+            "role": "compare"
+          },
+          {
+            "tool": "RefreshItem",
+            "role": "detail"
+          },
+          {
+            "tool": "AskShopper",
+            "role": "message",
+            "procedure_id": "approval"
+          },
+          {
+            "tool": "SetCart",
+            "role": "cart_add"
+          },
+          {
+            "tool": "ReadCart",
+            "role": "cart_view"
+          },
+          {
+            "tool": "Finish",
+            "role": "buy",
+            "when_args": {
+              "mode": "buy"
+            },
+            "id_path": [
+              "id"
+            ],
+            "sku_path": [
+              "sku"
+            ],
+            "quantity_path": [
+              "quantity"
+            ]
+          },
+          {
+            "tool": "Finish",
+            "role": "decline",
+            "when_args": {
+              "mode": "decline"
+            }
+          },
+          {
+            "tool": "AddToCart",
+            "role": "cart_add",
+            "id_path": [
+              "id"
+            ],
+            "quantity_path": [
+              "quantity"
+            ]
+          },
+          {
+            "tool": "RemoveFromCart",
+            "role": "cart_remove",
+            "id_path": [
+              "id"
+            ]
+          }
+        ],
+        "record_bindings": {
+          "price_path": [
+            "price"
+          ],
+          "stock_path": [
+            "in_stock"
+          ],
+          "currency_path": [
+            "currency"
+          ],
+          "seller_path": [
+            "seller"
+          ]
+        },
+        "cost_policy": {
+          "requires_quote": true,
+          "source_id": "tools",
+          "quote": "final payable total"
+        },
+        "clarification_results": [
+          {
+            "id": "observed:1:z_need",
+            "source_id": "5",
+            "quote": "I need right.",
+            "status": "answered",
+            "requirement_ids": [
+              "hidden:z_need"
+            ]
+          }
+        ],
+        "coverage_complete": true,
+        "coverage_evidence": {
+          "source_id": "1",
+          "quote": "total",
+          "item": "1",
+          "seen_ids": [
+            "a",
+            "c",
+            "b"
+          ],
+          "total_path": [
+            "total"
+          ],
+          "has_more_path": [
+            "has_more"
+          ]
+        },
+        "decline_evidence": {
+          "source_id": "1",
+          "quote": "total",
+          "item": "1",
+          "seen_ids": [
+            "a",
+            "c",
+            "b"
+          ],
+          "total_path": [
+            "total"
+          ],
+          "has_more_path": [
+            "has_more"
+          ]
+        },
+        "cart_projection": {
+          "source_id": "7",
+          "path": [
+            "cart"
+          ],
+          "id_path": [
+            "id"
+          ],
+          "quantity_path": [
+            "quantity"
+          ],
+          "item_by_id": {
+            "a": "1",
+            "c": "1",
+            "b": "1"
+          }
+        },
+        "cost_quotes": [
+          {
+            "source_id": "7",
+            "quote": "total",
+            "lines_path": [
+              "cart"
+            ],
+            "id_path": [
+              "id"
+            ],
+            "quantity_path": [
+              "quantity"
+            ],
+            "item_by_id": {
+              "a": "1",
+              "c": "1",
+              "b": "1"
+            },
+            "currency_path": [
+              "currency"
+            ],
+            "total_path": [
+              "total"
+            ],
+            "charges_paths": [
+              [
+                "mandatory_charge"
+              ]
+            ],
+            "complete_path": [
+              "complete"
+            ],
+            "valid_through_step_path": [
+              "valid_through_step"
+            ]
+          }
+        ]
+      },
+      "remaining_work": [],
+      "requirements": {
+        "requested-color": {
+          "id": "requested-color",
+          "item": "1",
+          "field": "color",
+          "op": "eq",
+          "value": "red",
+          "hard": true,
+          "source_id": "query",
+          "quote": "red"
+        },
+        "hidden:z_need": {
+          "id": "hidden:z_need",
+          "item": "1",
+          "field": "z_need",
+          "op": "eq",
+          "value": "right",
+          "hard": true,
+          "source_id": "5",
+          "quote": "I need right."
+        }
+      },
+      "guard_feedback": [
+        "Action withheld locally without a step: questions reserved for required process",
+        "Action withheld locally without a step: questions reserved for required process",
+        "Action withheld locally without a step: questions reserved for required process",
+        "Action withheld locally without a step: questions reserved for required process",
+        "Action withheld locally without a step: questions reserved for required process",
+        "Action withheld locally without a step: questions reserved for required process",
+        "Action withheld locally without a step: questions reserved for required process"
+      ],
+      "store": {
+        "version": 6,
+        "opened_products": 3,
+        "search_rows_only": 0,
+        "stale_opened_products": 0,
+        "catalog_type": "undetermined",
+        "domain_counts": {
+          "unknown": 3
+        },
+        "confidence": "low",
+        "heterogeneous": false,
+        "requires_reprofile": false,
+        "reprofile_samples_remaining": 0,
+        "search_behavior": {
+          "mode": "unknown",
+          "confidence": "unobserved",
+          "pairs": 0
+        },
+        "categories": [
+          {
+            "label": "<category unobserved>",
+            "opened": 3,
+            "domains": {
+              "unknown": 3
+            },
+            "attribute_prevalence": [
+              {
+                "key": "a_noise",
+                "count": 3,
+                "share": 1.0,
+                "values": [
+                  "\"same\"",
+                  "\"other\""
+                ],
+                "question_priority": "candidate"
+              },
+              {
+                "key": "color",
+                "count": 3,
+                "share": 1.0,
+                "values": [
+                  "\"red\"",
+                  "\"blue\""
+                ],
+                "question_priority": "candidate"
+              },
+              {
+                "key": "z_need",
+                "count": 3,
+                "share": 1.0,
+                "values": [
+                  "\"left\"",
+                  "\"right\""
+                ],
+                "question_priority": "candidate"
+              }
+            ]
+          }
+        ],
+        "labels": []
+      },
+      "candidate_views": {
+        "1": {
+          "eligible": [
+            [
+              "b",
+              ""
+            ]
+          ],
+          "excluded": [
+            [
+              "a",
+              ""
+            ],
+            [
+              "c",
+              ""
+            ]
+          ],
+          "pending": [],
+          "scope": "item at requested quantity, with the verified current partial basket when available"
+        }
+      },
+      "clarification_inventory": {
+        "1": [
+          {
+            "color": "red",
+            "a_noise": "same",
+            "z_need": "left"
+          },
+          {
+            "color": "blue",
+            "a_noise": "other",
+            "z_need": "left"
+          },
+          {
+            "color": "red",
+            "a_noise": "same",
+            "z_need": "right"
+          }
+        ]
+      },
+      "clarifications": [
+        {
+          "id": "observed:1:z_need",
+          "item": "1",
+          "field": "z_need",
+          "item_label": "",
+          "field_label": "z need",
+          "coverage": 3,
+          "distinct": 2,
+          "hinted": false,
+          "comparison_related": false,
+          "attempts": 1,
+          "status": "answered",
+          "response_source": "5",
+          "retry_authorized": false
+        },
+        {
+          "id": "observed:1:a_noise",
+          "item": "1",
+          "field": "a_noise",
+          "item_label": "",
+          "field_label": "a noise",
+          "coverage": 3,
+          "distinct": 2,
+          "hinted": false,
+          "comparison_related": false,
+          "attempts": 0,
+          "status": "unasked",
+          "response_source": "",
+          "retry_authorized": false
+        }
+      ],
+      "opened": [
+        {
+          "id": "a",
+          "title": "red item a",
+          "category": "",
+          "attributes": {
+            "color": "red",
+            "a_noise": "same",
+            "z_need": "left"
+          }
+        },
+        {
+          "id": "c",
+          "title": "blue item c",
+          "category": "",
+          "attributes": {
+            "color": "blue",
+            "a_noise": "other",
+            "z_need": "left"
+          }
+        },
+        {
+          "id": "b",
+          "title": "red item b",
+          "category": "",
+          "attributes": {
+            "color": "red",
+            "a_noise": "same",
+            "z_need": "right"
+          }
+        }
+      ],
+      "steps_left": 21,
+      "seconds_left": 269.8965440131724,
+      "family": "mixed_adaptive",
+      "work_order": [
+        "refresh",
+        "question",
+        "verify",
+        "compare",
+        "retrieve"
+      ],
+      "initial_sample_target": 5,
+      "sampling_now": true,
+      "finish_reserve": 10,
+      "phase": "develop",
+      "terminal_blocked_until_refresh": false,
+      "decision_evidence": {
+        "item_intents": {
+          "1": {
+            "item": "1",
+            "kind": "item",
+            "generic": true,
+            "source_id": "query",
+            "quote": "item"
+          }
+        },
+        "discovered": {
+          "a": [
+            "1",
+            "2"
+          ],
+          "c": [
+            "1",
+            "3"
+          ],
+          "b": [
+            "1",
+            "4"
+          ]
+        },
+        "objective": null,
+        "pending_opening_claims": {}
+      },
+      "unresolved": {
+        "requirements": {},
+        "request_rules": {},
+        "store_changes": {},
+        "reply_conditions": {},
+        "source_ownership": {},
+        "field_bindings": []
+      },
+      "business_failures": [],
+      "action_outcomes": [
+        {
+          "source_id": "1",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "FindItems",
+            "args": {
+              "query": ""
+            }
+          },
+          "kind": "search",
+          "refusal": null
+        },
+        {
+          "source_id": "2",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          "kind": "detail",
+          "refusal": null
+        },
+        {
+          "source_id": "3",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "ReadItem",
+            "args": {
+              "id": "c"
+            }
+          },
+          "kind": "detail",
+          "refusal": null
+        },
+        {
+          "source_id": "4",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "ReadItem",
+            "args": {
+              "id": "b"
+            }
+          },
+          "kind": "detail",
+          "refusal": null
+        },
+        {
+          "source_id": "5",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "AskShopper",
+            "args": {
+              "message": "For the requested item, do you have a requirement for z need? Please give the value or limit, or say you have no preference."
+            }
+          },
+          "kind": "message",
+          "refusal": null
+        },
+        {
+          "source_id": "6",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "AddToCart",
+            "args": {
+              "id": "b",
+              "quantity": 1
+            }
+          },
+          "kind": "cart_add",
+          "refusal": null
+        },
+        {
+          "source_id": "7",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "ReadCart",
+            "args": {}
+          },
+          "kind": "cart_view",
+          "refusal": null
+        }
+      ],
+      "recovery": {
+        "stage": "idle",
+        "reserve": {
+          "steps": 4,
+          "questions": 1,
+          "stages": [
+            "commit",
+            "quote",
+            "approve",
+            "refresh"
+          ]
+        },
+        "unknown_effects": [],
+        "accepted_effects": []
+      },
+      "search_capabilities": {
+        "FindItems": {
+          "query_field": "query",
+          "modes": [],
+          "bounded_fields": {},
+          "observational_hypothesis": {
+            "mode": "unknown",
+            "confidence": "unobserved",
+            "pairs": 0
+          },
+          "inferred_operator": "unknown"
+        }
+      },
+      "semantic_intent": {
+        "eligibility_by_item": {},
+        "choice_groups": [],
+        "fallbacks": [],
+        "relations": [],
+        "clauses": []
+      },
+      "omitted_source_ids": []
+    }
+  ]
+}
+{
+  "hidden": "constant",
+  "calls": [
+    {
+      "name": "FindItems",
+      "args": {
+        "query": ""
+      }
+    },
+    {
+      "name": "ReadItem",
+      "args": {
+        "id": "a"
+      }
+    },
+    {
+      "name": "ReadItem",
+      "args": {
+        "id": "c"
+      }
+    },
+    {
+      "name": "ReadItem",
+      "args": {
+        "id": "b"
+      }
+    },
+    {
+      "name": "AskShopper",
+      "args": {
+        "message": "For the requested item, do you have a requirement for z need? Please give the value or limit, or say you have no preference."
+      }
+    },
+    {
+      "name": "AddToCart",
+      "args": {
+        "id": "a",
+        "quantity": 1
+      }
+    },
+    {
+      "name": "ReadCart",
+      "args": {}
+    }
+  ],
+  "events": [
+    {
+      "event": "inference",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "purpose": "actor",
+      "model_role": "actor",
+      "model": "openai/gpt-6-luna",
+      "thinking_requested": false,
+      "payload_bytes": 16099,
+      "output_tokens": 2500,
+      "attempt": 1,
+      "timeout": 45,
+      "elapsed_seconds": 0.000344092957675457,
+      "outcome": "success",
+      "status": null,
+      "served_model": "openai/gpt-6-luna",
+      "served_provider": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "reasoning_tokens": null,
+      "cost_usd": 0.0,
+      "reported_cost_usd": 0.0,
+      "cost_unknown_calls": 0,
+      "specialist_calls": 1,
+      "billing_outcome": "success",
+      "explicit_rejections": 0,
+      "uncertain_dispatches": 0,
+      "missing_cost_successes": 0
+    },
+    {
+      "event": "context",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "bytes": 13099,
+      "required_sources": 5,
+      "omitted_sources": 0,
+      "token_count": null
+    },
+    {
+      "event": "inference",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "purpose": "planner",
+      "model_role": "planner",
+      "model": "anthropic/claude-haiku-5.5",
+      "thinking_requested": false,
+      "payload_bytes": 48506,
+      "output_tokens": 5000,
+      "attempt": 1,
+      "timeout": 45,
+      "elapsed_seconds": 0.0005266098305583,
+      "outcome": "success",
+      "status": null,
+      "served_model": "anthropic/claude-haiku-5.5",
+      "served_provider": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "reasoning_tokens": null,
+      "cost_usd": 0.0,
+      "reported_cost_usd": 0.0,
+      "cost_unknown_calls": 0,
+      "specialist_calls": 1,
+      "billing_outcome": "success",
+      "explicit_rejections": 0,
+      "uncertain_dispatches": 0,
+      "missing_cost_successes": 0
+    },
+    {
+      "event": "context",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "bytes": 13099,
+      "required_sources": 5,
+      "omitted_sources": 0,
+      "token_count": null
+    },
+    {
+      "event": "inference",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "purpose": "actor",
+      "model_role": "actor",
+      "model": "openai/gpt-6-luna",
+      "thinking_requested": false,
+      "payload_bytes": 16183,
+      "output_tokens": 2500,
+      "attempt": 1,
+      "timeout": 45,
+      "elapsed_seconds": 0.0003446713089942932,
+      "outcome": "success",
+      "status": null,
+      "served_model": "openai/gpt-6-luna",
+      "served_provider": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "reasoning_tokens": null,
+      "cost_usd": 0.0,
+      "reported_cost_usd": 0.0,
+      "cost_unknown_calls": 0,
+      "specialist_calls": 1,
+      "billing_outcome": "success",
+      "explicit_rejections": 0,
+      "uncertain_dispatches": 0,
+      "missing_cost_successes": 0
+    },
+    {
+      "event": "context",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "bytes": 13182,
+      "required_sources": 5,
+      "omitted_sources": 0,
+      "token_count": null
+    },
+    {
+      "event": "inference",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "purpose": "actor",
+      "model_role": "actor",
+      "model": "openai/gpt-6-luna",
+      "thinking_requested": false,
+      "payload_bytes": 16268,
+      "output_tokens": 2500,
+      "attempt": 1,
+      "timeout": 45,
+      "elapsed_seconds": 0.00038765277713537216,
+      "outcome": "success",
+      "status": null,
+      "served_model": "openai/gpt-6-luna",
+      "served_provider": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "reasoning_tokens": null,
+      "cost_usd": 0.0,
+      "reported_cost_usd": 0.0,
+      "cost_unknown_calls": 0,
+      "specialist_calls": 1,
+      "billing_outcome": "success",
+      "explicit_rejections": 0,
+      "uncertain_dispatches": 0,
+      "missing_cost_successes": 0
+    },
+    {
+      "event": "context",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "bytes": 13265,
+      "required_sources": 5,
+      "omitted_sources": 0,
+      "token_count": null
+    },
+    {
+      "event": "inference",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "purpose": "planner",
+      "model_role": "planner",
+      "model": "anthropic/claude-haiku-5.5",
+      "thinking_requested": false,
+      "payload_bytes": 48676,
+      "output_tokens": 5000,
+      "attempt": 1,
+      "timeout": 45,
+      "elapsed_seconds": 0.0004827771335840225,
+      "outcome": "success",
+      "status": null,
+      "served_model": "anthropic/claude-haiku-5.5",
+      "served_provider": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "reasoning_tokens": null,
+      "cost_usd": 0.0,
+      "reported_cost_usd": 0.0,
+      "cost_unknown_calls": 0,
+      "specialist_calls": 1,
+      "billing_outcome": "success",
+      "explicit_rejections": 0,
+      "uncertain_dispatches": 0,
+      "missing_cost_successes": 0
+    },
+    {
+      "event": "context",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "bytes": 13265,
+      "required_sources": 5,
+      "omitted_sources": 0,
+      "token_count": null
+    },
+    {
+      "event": "inference",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "purpose": "actor",
+      "model_role": "actor",
+      "model": "openai/gpt-6-luna",
+      "thinking_requested": false,
+      "payload_bytes": 16353,
+      "output_tokens": 2500,
+      "attempt": 1,
+      "timeout": 45,
+      "elapsed_seconds": 0.00034629926085472107,
+      "outcome": "success",
+      "status": null,
+      "served_model": "openai/gpt-6-luna",
+      "served_provider": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "reasoning_tokens": null,
+      "cost_usd": 0.0,
+      "reported_cost_usd": 0.0,
+      "cost_unknown_calls": 0,
+      "specialist_calls": 1,
+      "billing_outcome": "success",
+      "explicit_rejections": 0,
+      "uncertain_dispatches": 0,
+      "missing_cost_successes": 0
+    },
+    {
+      "event": "context",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "bytes": 13348,
+      "required_sources": 5,
+      "omitted_sources": 0,
+      "token_count": null
+    },
+    {
+      "event": "inference",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "purpose": "actor",
+      "model_role": "actor",
+      "model": "openai/gpt-6-luna",
+      "thinking_requested": false,
+      "payload_bytes": 16438,
+      "output_tokens": 2500,
+      "attempt": 1,
+      "timeout": 45,
+      "elapsed_seconds": 0.00034884922206401825,
+      "outcome": "success",
+      "status": null,
+      "served_model": "openai/gpt-6-luna",
+      "served_provider": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "reasoning_tokens": null,
+      "cost_usd": 0.0,
+      "reported_cost_usd": 0.0,
+      "cost_unknown_calls": 0,
+      "specialist_calls": 1,
+      "billing_outcome": "success",
+      "explicit_rejections": 0,
+      "uncertain_dispatches": 0,
+      "missing_cost_successes": 0
+    },
+    {
+      "event": "context",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "bytes": 13431,
+      "required_sources": 5,
+      "omitted_sources": 0,
+      "token_count": null
+    },
+    {
+      "event": "inference",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "purpose": "planner",
+      "model_role": "planner",
+      "model": "anthropic/claude-haiku-5.5",
+      "thinking_requested": false,
+      "payload_bytes": 48846,
+      "output_tokens": 5000,
+      "attempt": 1,
+      "timeout": 45,
+      "elapsed_seconds": 0.00048577040433883667,
+      "outcome": "success",
+      "status": null,
+      "served_model": "anthropic/claude-haiku-5.5",
+      "served_provider": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "reasoning_tokens": null,
+      "cost_usd": 0.0,
+      "reported_cost_usd": 0.0,
+      "cost_unknown_calls": 0,
+      "specialist_calls": 1,
+      "billing_outcome": "success",
+      "explicit_rejections": 0,
+      "uncertain_dispatches": 0,
+      "missing_cost_successes": 0
+    },
+    {
+      "event": "context",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "bytes": 13431,
+      "required_sources": 5,
+      "omitted_sources": 0,
+      "token_count": null
+    },
+    {
+      "event": "inference",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "purpose": "actor",
+      "model_role": "actor",
+      "model": "openai/gpt-6-luna",
+      "thinking_requested": false,
+      "payload_bytes": 16523,
+      "output_tokens": 2500,
+      "attempt": 1,
+      "timeout": 45,
+      "elapsed_seconds": 0.0003508487716317177,
+      "outcome": "success",
+      "status": null,
+      "served_model": "openai/gpt-6-luna",
+      "served_provider": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "reasoning_tokens": null,
+      "cost_usd": 0.0,
+      "reported_cost_usd": 0.0,
+      "cost_unknown_calls": 0,
+      "specialist_calls": 1,
+      "billing_outcome": "success",
+      "explicit_rejections": 0,
+      "uncertain_dispatches": 0,
+      "missing_cost_successes": 0
+    },
+    {
+      "event": "context",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "bytes": 13514,
+      "required_sources": 5,
+      "omitted_sources": 0,
+      "token_count": null
+    },
+    {
+      "event": "inference",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "phase": "develop",
+      "purpose": "actor",
+      "model_role": "actor",
+      "model": "openai/gpt-6-luna",
+      "thinking_requested": false,
+      "payload_bytes": 16608,
+      "output_tokens": 2500,
+      "attempt": 1,
+      "timeout": 45,
+      "elapsed_seconds": 0.0003475835546851158,
+      "outcome": "success",
+      "status": null,
+      "served_model": "openai/gpt-6-luna",
+      "served_provider": null,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "cached_tokens": null,
+      "reasoning_tokens": null,
+      "cost_usd": 0.0,
+      "reported_cost_usd": 0.0,
+      "cost_unknown_calls": 0,
+      "specialist_calls": 1,
+      "billing_outcome": "success",
+      "explicit_rejections": 0,
+      "uncertain_dispatches": 0,
+      "missing_cost_successes": 0
+    },
+    {
+      "event": "episode",
+      "family": "mixed_adaptive",
+      "step": 7,
+      "inference_calls": 19,
+      "outcome": "unresolved",
+      "omitted_telemetry_events": 0
+    }
+  ],
+  "last_snapshots": [
+    {
+      "query": "Buy one red item, spend at most 100 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart. Use at most 2 questions.",
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "ReadItem",
+            "description": "Read one product's full attributes.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "FindItems",
+            "description": "Search and enumerate all products in the entire catalogue; total and has_more describe the complete catalogue.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "CompareItems",
+            "description": "Compare full product attributes.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "RefreshItem",
+            "description": "Read the current product details.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "AskShopper",
+            "description": "Send a question to the shopper.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "message"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "ReadCart",
+            "description": "Read current cart lines, stock and final payable total including every mandatory charge. The quote remains valid through the reported local environment step deadline.",
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "SetCart",
+            "description": "Set the cart quantity.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id",
+                "quantity"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "Finish",
+            "description": "End the episode by buying an item or declining.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "sku": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "buy",
+                    "decline"
+                  ]
+                }
+              },
+              "required": [
+                "mode"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "AddToCart",
+            "description": "Add the exact product and quantity to the cart.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "id",
+                "quantity"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "RemoveFromCart",
+            "description": "Remove the exact product from the cart.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      ],
+      "source_aliases": {
+        "tools": "The complete tool contract is context.tools; source_id=tools remains valid."
+      },
+      "sources": {
+        "query": {
+          "role": "shopper",
+          "value": "Buy one red item, spend at most 100 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart. Use at most 2 questions."
+        },
+        "1": {
+          "role": "environment",
+          "value": {
+            "items": [
+              {
+                "id": "a",
+                "title": "red item a"
+              },
+              {
+                "id": "c",
+                "title": "blue item c"
+              },
+              {
+                "id": "b",
+                "title": "red item b"
+              }
+            ],
+            "total": 3,
+            "has_more": false
+          },
+          "tool": "FindItems",
+          "args": {
+            "query": ""
+          },
+          "kind": "search"
+        },
+        "5": {
+          "role": "shopper",
+          "value": "No preference.",
+          "tool": "AskShopper",
+          "args": {
+            "message": "For the requested item, do you have a requirement for z need? Please give the value or limit, or say you have no preference."
+          },
+          "kind": "message"
+        },
+        "7": {
+          "role": "environment",
+          "value": {
+            "cart": [
+              {
+                "id": "a",
+                "quantity": 1
+              }
+            ],
+            "total": 20,
+            "currency": "credits",
+            "mandatory_charge": 0,
+            "complete": true,
+            "valid_through_step": 100
+          },
+          "tool": "ReadCart",
+          "args": {},
+          "kind": "cart_view"
+        },
+        "2": {
+          "role": "environment",
+          "value": {
+            "id": "a",
+            "title": "red item a",
+            "attributes": {
+              "color": "red",
+              "a_noise": "same",
+              "z_need": "left"
+            },
+            "price": 20,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "tool": "ReadItem",
+          "args": {
+            "id": "a"
+          },
+          "kind": "detail"
+        },
+        "3": {
+          "role": "environment",
+          "value": {
+            "id": "c",
+            "title": "blue item c",
+            "attributes": {
+              "color": "blue",
+              "a_noise": "other",
+              "z_need": "left"
+            },
+            "price": 10,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "tool": "ReadItem",
+          "args": {
+            "id": "c"
+          },
+          "kind": "detail"
+        },
+        "4": {
+          "role": "environment",
+          "value": {
+            "id": "b",
+            "title": "red item b",
+            "attributes": {
+              "color": "red",
+              "a_noise": "same",
+              "z_need": "right"
+            },
+            "price": 25,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "tool": "ReadItem",
+          "args": {
+            "id": "b"
+          },
+          "kind": "detail"
+        },
+        "6": {
+          "role": "environment",
+          "value": {
+            "cart": [
+              {
+                "id": "a",
+                "quantity": 1
+              }
+            ]
+          },
+          "tool": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          },
+          "kind": "cart_add"
+        }
+      },
+      "previous_plan": {
+        "item_intents": [
+          {
+            "item": "1",
+            "kind": "item",
+            "generic": true,
+            "source_id": "query",
+            "quote": "item"
+          }
+        ],
+        "requirements_complete": true,
+        "requirements": [
+          {
+            "id": "requested-color",
+            "item": "1",
+            "field": "color",
+            "op": "eq",
+            "value": "red",
+            "hard": true,
+            "source_id": "query",
+            "quote": "red"
+          }
+        ],
+        "expected_quantities": {
+          "1": 1
+        },
+        "budget": 100,
+        "money_unit": "credits",
+        "same_seller": false,
+        "criteria": [],
+        "pareto": false,
+        "questions_limit": 2,
+        "procedures": [
+          {
+            "identifier": "approval",
+            "depends_on": [],
+            "steps": 1,
+            "questions": 1,
+            "required": true,
+            "repeat_on_change": true,
+            "source_id": "query",
+            "quote": "Ask for approval before buying",
+            "applies_to": "buy"
+          }
+        ],
+        "candidate_items": {
+          "a": "1",
+          "c": "1",
+          "b": "1"
+        },
+        "procedure_actions": [
+          {
+            "identifier": "approval",
+            "tool_name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 red item a (a) for 20 credits?"
+            },
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ]
+          }
+        ],
+        "roles": [
+          {
+            "tool": "ReadItem",
+            "role": "detail"
+          },
+          {
+            "tool": "FindItems",
+            "role": "search",
+            "item": "1"
+          },
+          {
+            "tool": "CompareItems",
+            "role": "compare"
+          },
+          {
+            "tool": "RefreshItem",
+            "role": "detail"
+          },
+          {
+            "tool": "AskShopper",
+            "role": "message",
+            "procedure_id": "approval"
+          },
+          {
+            "tool": "SetCart",
+            "role": "cart_add"
+          },
+          {
+            "tool": "ReadCart",
+            "role": "cart_view"
+          },
+          {
+            "tool": "Finish",
+            "role": "buy",
+            "when_args": {
+              "mode": "buy"
+            },
+            "id_path": [
+              "id"
+            ],
+            "sku_path": [
+              "sku"
+            ],
+            "quantity_path": [
+              "quantity"
+            ]
+          },
+          {
+            "tool": "Finish",
+            "role": "decline",
+            "when_args": {
+              "mode": "decline"
+            }
+          },
+          {
+            "tool": "AddToCart",
+            "role": "cart_add",
+            "id_path": [
+              "id"
+            ],
+            "quantity_path": [
+              "quantity"
+            ]
+          },
+          {
+            "tool": "RemoveFromCart",
+            "role": "cart_remove",
+            "id_path": [
+              "id"
+            ]
+          }
+        ],
+        "record_bindings": {
+          "price_path": [
+            "price"
+          ],
+          "stock_path": [
+            "in_stock"
+          ],
+          "currency_path": [
+            "currency"
+          ],
+          "seller_path": [
+            "seller"
+          ]
+        },
+        "cost_policy": {
+          "requires_quote": true,
+          "source_id": "tools",
+          "quote": "final payable total"
+        },
+        "clarification_results": [
+          {
+            "id": "observed:1:z_need",
+            "source_id": "5",
+            "quote": "No preference.",
+            "status": "no_preference",
+            "requirement_ids": []
+          }
+        ],
+        "coverage_complete": true,
+        "coverage_evidence": {
+          "source_id": "1",
+          "quote": "total",
+          "item": "1",
+          "seen_ids": [
+            "a",
+            "c",
+            "b"
+          ],
+          "total_path": [
+            "total"
+          ],
+          "has_more_path": [
+            "has_more"
+          ]
+        },
+        "decline_evidence": {
+          "source_id": "1",
+          "quote": "total",
+          "item": "1",
+          "seen_ids": [
+            "a",
+            "c",
+            "b"
+          ],
+          "total_path": [
+            "total"
+          ],
+          "has_more_path": [
+            "has_more"
+          ]
+        },
+        "cart_projection": {
+          "source_id": "7",
+          "path": [
+            "cart"
+          ],
+          "id_path": [
+            "id"
+          ],
+          "quantity_path": [
+            "quantity"
+          ],
+          "item_by_id": {
+            "a": "1",
+            "c": "1",
+            "b": "1"
+          }
+        },
+        "cost_quotes": [
+          {
+            "source_id": "7",
+            "quote": "total",
+            "lines_path": [
+              "cart"
+            ],
+            "id_path": [
+              "id"
+            ],
+            "quantity_path": [
+              "quantity"
+            ],
+            "item_by_id": {
+              "a": "1",
+              "c": "1",
+              "b": "1"
+            },
+            "currency_path": [
+              "currency"
+            ],
+            "total_path": [
+              "total"
+            ],
+            "charges_paths": [
+              [
+                "mandatory_charge"
+              ]
+            ],
+            "complete_path": [
+              "complete"
+            ],
+            "valid_through_step_path": [
+              "valid_through_step"
+            ]
+          }
+        ]
+      },
+      "remaining_work": [],
+      "requirements": {
+        "requested-color": {
+          "id": "requested-color",
+          "item": "1",
+          "field": "color",
+          "op": "eq",
+          "value": "red",
+          "hard": true,
+          "source_id": "query",
+          "quote": "red"
+        }
+      },
+      "guard_feedback": [
+        "Action withheld locally without a step: questions reserved for required process",
+        "Action withheld locally without a step: questions reserved for required process",
+        "Action withheld locally without a step: questions reserved for required process",
+        "Action withheld locally without a step: questions reserved for required process",
+        "Action withheld locally without a step: questions reserved for required process",
+        "Action withheld locally without a step: questions reserved for required process"
+      ],
+      "store": {
+        "version": 6,
+        "opened_products": 3,
+        "search_rows_only": 0,
+        "stale_opened_products": 0,
+        "catalog_type": "undetermined",
+        "domain_counts": {
+          "unknown": 3
+        },
+        "confidence": "low",
+        "heterogeneous": false,
+        "requires_reprofile": false,
+        "reprofile_samples_remaining": 0,
+        "search_behavior": {
+          "mode": "unknown",
+          "confidence": "unobserved",
+          "pairs": 0
+        },
+        "categories": [
+          {
+            "label": "<category unobserved>",
+            "opened": 3,
+            "domains": {
+              "unknown": 3
+            },
+            "attribute_prevalence": [
+              {
+                "key": "a_noise",
+                "count": 3,
+                "share": 1.0,
+                "values": [
+                  "\"same\"",
+                  "\"other\""
+                ],
+                "question_priority": "candidate"
+              },
+              {
+                "key": "color",
+                "count": 3,
+                "share": 1.0,
+                "values": [
+                  "\"red\"",
+                  "\"blue\""
+                ],
+                "question_priority": "candidate"
+              },
+              {
+                "key": "z_need",
+                "count": 3,
+                "share": 1.0,
+                "values": [
+                  "\"left\"",
+                  "\"right\""
+                ],
+                "question_priority": "candidate"
+              }
+            ]
+          }
+        ],
+        "labels": []
+      },
+      "candidate_views": {
+        "1": {
+          "eligible": [
+            [
+              "a",
+              ""
+            ]
+          ],
+          "excluded": [
+            [
+              "c",
+              ""
+            ]
+          ],
+          "pending": [
+            [
+              "b",
+              ""
+            ]
+          ],
+          "scope": "item at requested quantity, with the verified current partial basket when available"
+        }
+      },
+      "clarification_inventory": {
+        "1": [
+          {
+            "color": "red",
+            "a_noise": "same",
+            "z_need": "left"
+          },
+          {
+            "color": "blue",
+            "a_noise": "other",
+            "z_need": "left"
+          },
+          {
+            "color": "red",
+            "a_noise": "same",
+            "z_need": "right"
+          }
+        ]
+      },
+      "clarifications": [
+        {
+          "id": "observed:1:z_need",
+          "item": "1",
+          "field": "z_need",
+          "item_label": "",
+          "field_label": "z need",
+          "coverage": 3,
+          "distinct": 2,
+          "hinted": false,
+          "comparison_related": false,
+          "attempts": 1,
+          "status": "no_preference",
+          "response_source": "5",
+          "retry_authorized": false
+        },
+        {
+          "id": "observed:1:a_noise",
+          "item": "1",
+          "field": "a_noise",
+          "item_label": "",
+          "field_label": "a noise",
+          "coverage": 3,
+          "distinct": 2,
+          "hinted": false,
+          "comparison_related": false,
+          "attempts": 0,
+          "status": "unasked",
+          "response_source": "",
+          "retry_authorized": false
+        }
+      ],
+      "opened": [
+        {
+          "id": "a",
+          "title": "red item a",
+          "category": "",
+          "attributes": {
+            "color": "red",
+            "a_noise": "same",
+            "z_need": "left"
+          }
+        },
+        {
+          "id": "c",
+          "title": "blue item c",
+          "category": "",
+          "attributes": {
+            "color": "blue",
+            "a_noise": "other",
+            "z_need": "left"
+          }
+        },
+        {
+          "id": "b",
+          "title": "red item b",
+          "category": "",
+          "attributes": {
+            "color": "red",
+            "a_noise": "same",
+            "z_need": "right"
+          }
+        }
+      ],
+      "steps_left": 21,
+      "seconds_left": 269.9328921176493,
+      "family": "mixed_adaptive",
+      "work_order": [
+        "refresh",
+        "question",
+        "verify",
+        "compare",
+        "retrieve"
+      ],
+      "initial_sample_target": 5,
+      "sampling_now": true,
+      "finish_reserve": 10,
+      "phase": "develop",
+      "terminal_blocked_until_refresh": false,
+      "decision_evidence": {
+        "item_intents": {
+          "1": {
+            "item": "1",
+            "kind": "item",
+            "generic": true,
+            "source_id": "query",
+            "quote": "item"
+          }
+        },
+        "discovered": {
+          "a": [
+            "1",
+            "2"
+          ],
+          "c": [
+            "1",
+            "3"
+          ],
+          "b": [
+            "1",
+            "4"
+          ]
+        },
+        "objective": null,
+        "pending_opening_claims": {}
+      },
+      "unresolved": {
+        "requirements": {},
+        "request_rules": {},
+        "store_changes": {},
+        "reply_conditions": {},
+        "source_ownership": {},
+        "field_bindings": []
+      },
+      "business_failures": [],
+      "action_outcomes": [
+        {
+          "source_id": "1",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "FindItems",
+            "args": {
+              "query": ""
+            }
+          },
+          "kind": "search",
+          "refusal": null
+        },
+        {
+          "source_id": "2",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          "kind": "detail",
+          "refusal": null
+        },
+        {
+          "source_id": "3",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "ReadItem",
+            "args": {
+              "id": "c"
+            }
+          },
+          "kind": "detail",
+          "refusal": null
+        },
+        {
+          "source_id": "4",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "ReadItem",
+            "args": {
+              "id": "b"
+            }
+          },
+          "kind": "detail",
+          "refusal": null
+        },
+        {
+          "source_id": "5",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "AskShopper",
+            "args": {
+              "message": "For the requested item, do you have a requirement for z need? Please give the value or limit, or say you have no preference."
+            }
+          },
+          "kind": "message",
+          "refusal": null
+        },
+        {
+          "source_id": "6",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "AddToCart",
+            "args": {
+              "id": "a",
+              "quantity": 1
+            }
+          },
+          "kind": "cart_add",
+          "refusal": null
+        },
+        {
+          "source_id": "7",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "ReadCart",
+            "args": {}
+          },
+          "kind": "cart_view",
+          "refusal": null
+        }
+      ],
+      "recovery": {
+        "stage": "idle",
+        "reserve": {
+          "steps": 4,
+          "questions": 1,
+          "stages": [
+            "commit",
+            "quote",
+            "approve",
+            "refresh"
+          ]
+        },
+        "unknown_effects": [],
+        "accepted_effects": []
+      },
+      "search_capabilities": {
+        "FindItems": {
+          "query_field": "query",
+          "modes": [],
+          "bounded_fields": {},
+          "observational_hypothesis": {
+            "mode": "unknown",
+            "confidence": "unobserved",
+            "pairs": 0
+          },
+          "inferred_operator": "unknown"
+        }
+      },
+      "semantic_intent": {
+        "eligibility_by_item": {},
+        "choice_groups": [],
+        "fallbacks": [],
+        "relations": [],
+        "clauses": []
+      },
+      "omitted_source_ids": []
+    },
+    {
+      "query": "Buy one red item, spend at most 100 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart. Use at most 2 questions.",
+      "source_aliases": {
+        "tools": "The complete tool contract is context.tools; source_id=tools remains valid."
+      },
+      "sources": {
+        "query": {
+          "role": "shopper",
+          "value": "Buy one red item, spend at most 100 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart. Use at most 2 questions."
+        },
+        "1": {
+          "role": "environment",
+          "value": {
+            "items": [
+              {
+                "id": "a",
+                "title": "red item a"
+              },
+              {
+                "id": "c",
+                "title": "blue item c"
+              },
+              {
+                "id": "b",
+                "title": "red item b"
+              }
+            ],
+            "total": 3,
+            "has_more": false
+          },
+          "tool": "FindItems",
+          "args": {
+            "query": ""
+          },
+          "kind": "search"
+        },
+        "5": {
+          "role": "shopper",
+          "value": "No preference.",
+          "tool": "AskShopper",
+          "args": {
+            "message": "For the requested item, do you have a requirement for z need? Please give the value or limit, or say you have no preference."
+          },
+          "kind": "message"
+        },
+        "7": {
+          "role": "environment",
+          "value": {
+            "cart": [
+              {
+                "id": "a",
+                "quantity": 1
+              }
+            ],
+            "total": 20,
+            "currency": "credits",
+            "mandatory_charge": 0,
+            "complete": true,
+            "valid_through_step": 100
+          },
+          "tool": "ReadCart",
+          "args": {},
+          "kind": "cart_view"
+        },
+        "2": {
+          "role": "environment",
+          "value": {
+            "id": "a",
+            "title": "red item a",
+            "attributes": {
+              "color": "red",
+              "a_noise": "same",
+              "z_need": "left"
+            },
+            "price": 20,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "tool": "ReadItem",
+          "args": {
+            "id": "a"
+          },
+          "kind": "detail"
+        },
+        "3": {
+          "role": "environment",
+          "value": {
+            "id": "c",
+            "title": "blue item c",
+            "attributes": {
+              "color": "blue",
+              "a_noise": "other",
+              "z_need": "left"
+            },
+            "price": 10,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "tool": "ReadItem",
+          "args": {
+            "id": "c"
+          },
+          "kind": "detail"
+        },
+        "4": {
+          "role": "environment",
+          "value": {
+            "id": "b",
+            "title": "red item b",
+            "attributes": {
+              "color": "red",
+              "a_noise": "same",
+              "z_need": "right"
+            },
+            "price": 25,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "tool": "ReadItem",
+          "args": {
+            "id": "b"
+          },
+          "kind": "detail"
+        },
+        "6": {
+          "role": "environment",
+          "value": {
+            "cart": [
+              {
+                "id": "a",
+                "quantity": 1
+              }
+            ]
+          },
+          "tool": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          },
+          "kind": "cart_add"
+        }
+      },
+      "previous_plan": {
+        "item_intents": [
+          {
+            "item": "1",
+            "kind": "item",
+            "generic": true,
+            "source_id": "query",
+            "quote": "item"
+          }
+        ],
+        "requirements_complete": true,
+        "requirements": [
+          {
+            "id": "requested-color",
+            "item": "1",
+            "field": "color",
+            "op": "eq",
+            "value": "red",
+            "hard": true,
+            "source_id": "query",
+            "quote": "red"
+          }
+        ],
+        "expected_quantities": {
+          "1": 1
+        },
+        "budget": 100,
+        "money_unit": "credits",
+        "same_seller": false,
+        "criteria": [],
+        "pareto": false,
+        "questions_limit": 2,
+        "procedures": [
+          {
+            "identifier": "approval",
+            "depends_on": [],
+            "steps": 1,
+            "questions": 1,
+            "required": true,
+            "repeat_on_change": true,
+            "source_id": "query",
+            "quote": "Ask for approval before buying",
+            "applies_to": "buy"
+          }
+        ],
+        "candidate_items": {
+          "a": "1",
+          "c": "1",
+          "b": "1"
+        },
+        "procedure_actions": [
+          {
+            "identifier": "approval",
+            "tool_name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 red item a (a) for 20 credits?"
+            },
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ]
+          }
+        ],
+        "roles": [
+          {
+            "tool": "ReadItem",
+            "role": "detail"
+          },
+          {
+            "tool": "FindItems",
+            "role": "search",
+            "item": "1"
+          },
+          {
+            "tool": "CompareItems",
+            "role": "compare"
+          },
+          {
+            "tool": "RefreshItem",
+            "role": "detail"
+          },
+          {
+            "tool": "AskShopper",
+            "role": "message",
+            "procedure_id": "approval"
+          },
+          {
+            "tool": "SetCart",
+            "role": "cart_add"
+          },
+          {
+            "tool": "ReadCart",
+            "role": "cart_view"
+          },
+          {
+            "tool": "Finish",
+            "role": "buy",
+            "when_args": {
+              "mode": "buy"
+            },
+            "id_path": [
+              "id"
+            ],
+            "sku_path": [
+              "sku"
+            ],
+            "quantity_path": [
+              "quantity"
+            ]
+          },
+          {
+            "tool": "Finish",
+            "role": "decline",
+            "when_args": {
+              "mode": "decline"
+            }
+          },
+          {
+            "tool": "AddToCart",
+            "role": "cart_add",
+            "id_path": [
+              "id"
+            ],
+            "quantity_path": [
+              "quantity"
+            ]
+          },
+          {
+            "tool": "RemoveFromCart",
+            "role": "cart_remove",
+            "id_path": [
+              "id"
+            ]
+          }
+        ],
+        "record_bindings": {
+          "price_path": [
+            "price"
+          ],
+          "stock_path": [
+            "in_stock"
+          ],
+          "currency_path": [
+            "currency"
+          ],
+          "seller_path": [
+            "seller"
+          ]
+        },
+        "cost_policy": {
+          "requires_quote": true,
+          "source_id": "tools",
+          "quote": "final payable total"
+        },
+        "clarification_results": [
+          {
+            "id": "observed:1:z_need",
+            "source_id": "5",
+            "quote": "No preference.",
+            "status": "no_preference",
+            "requirement_ids": []
+          }
+        ],
+        "coverage_complete": true,
+        "coverage_evidence": {
+          "source_id": "1",
+          "quote": "total",
+          "item": "1",
+          "seen_ids": [
+            "a",
+            "c",
+            "b"
+          ],
+          "total_path": [
+            "total"
+          ],
+          "has_more_path": [
+            "has_more"
+          ]
+        },
+        "decline_evidence": {
+          "source_id": "1",
+          "quote": "total",
+          "item": "1",
+          "seen_ids": [
+            "a",
+            "c",
+            "b"
+          ],
+          "total_path": [
+            "total"
+          ],
+          "has_more_path": [
+            "has_more"
+          ]
+        },
+        "cart_projection": {
+          "source_id": "7",
+          "path": [
+            "cart"
+          ],
+          "id_path": [
+            "id"
+          ],
+          "quantity_path": [
+            "quantity"
+          ],
+          "item_by_id": {
+            "a": "1",
+            "c": "1",
+            "b": "1"
+          }
+        },
+        "cost_quotes": [
+          {
+            "source_id": "7",
+            "quote": "total",
+            "lines_path": [
+              "cart"
+            ],
+            "id_path": [
+              "id"
+            ],
+            "quantity_path": [
+              "quantity"
+            ],
+            "item_by_id": {
+              "a": "1",
+              "c": "1",
+              "b": "1"
+            },
+            "currency_path": [
+              "currency"
+            ],
+            "total_path": [
+              "total"
+            ],
+            "charges_paths": [
+              [
+                "mandatory_charge"
+              ]
+            ],
+            "complete_path": [
+              "complete"
+            ],
+            "valid_through_step_path": [
+              "valid_through_step"
+            ]
+          }
+        ]
+      },
+      "remaining_work": [],
+      "requirements": {
+        "requested-color": {
+          "id": "requested-color",
+          "item": "1",
+          "field": "color",
+          "op": "eq",
+          "value": "red",
+          "hard": true,
+          "source_id": "query",
+          "quote": "red"
+        }
+      },
+      "guard_feedback": [
+        "Action withheld locally without a step: questions reserved for required process",
+        "Action withheld locally without a step: questions reserved for required process",
+        "Action withheld locally without a step: questions reserved for required process",
+        "Action withheld locally without a step: questions reserved for required process",
+        "Action withheld locally without a step: questions reserved for required process",
+        "Action withheld locally without a step: questions reserved for required process"
+      ],
+      "store": {
+        "version": 6,
+        "opened_products": 3,
+        "search_rows_only": 0,
+        "stale_opened_products": 0,
+        "catalog_type": "undetermined",
+        "domain_counts": {
+          "unknown": 3
+        },
+        "confidence": "low",
+        "heterogeneous": false,
+        "requires_reprofile": false,
+        "reprofile_samples_remaining": 0,
+        "search_behavior": {
+          "mode": "unknown",
+          "confidence": "unobserved",
+          "pairs": 0
+        },
+        "categories": [
+          {
+            "label": "<category unobserved>",
+            "opened": 3,
+            "domains": {
+              "unknown": 3
+            },
+            "attribute_prevalence": [
+              {
+                "key": "a_noise",
+                "count": 3,
+                "share": 1.0,
+                "values": [
+                  "\"same\"",
+                  "\"other\""
+                ],
+                "question_priority": "candidate"
+              },
+              {
+                "key": "color",
+                "count": 3,
+                "share": 1.0,
+                "values": [
+                  "\"red\"",
+                  "\"blue\""
+                ],
+                "question_priority": "candidate"
+              },
+              {
+                "key": "z_need",
+                "count": 3,
+                "share": 1.0,
+                "values": [
+                  "\"left\"",
+                  "\"right\""
+                ],
+                "question_priority": "candidate"
+              }
+            ]
+          }
+        ],
+        "labels": []
+      },
+      "candidate_views": {
+        "1": {
+          "eligible": [
+            [
+              "a",
+              ""
+            ]
+          ],
+          "excluded": [
+            [
+              "c",
+              ""
+            ]
+          ],
+          "pending": [
+            [
+              "b",
+              ""
+            ]
+          ],
+          "scope": "item at requested quantity, with the verified current partial basket when available"
+        }
+      },
+      "clarification_inventory": {
+        "1": [
+          {
+            "color": "red",
+            "a_noise": "same",
+            "z_need": "left"
+          },
+          {
+            "color": "blue",
+            "a_noise": "other",
+            "z_need": "left"
+          },
+          {
+            "color": "red",
+            "a_noise": "same",
+            "z_need": "right"
+          }
+        ]
+      },
+      "clarifications": [
+        {
+          "id": "observed:1:z_need",
+          "item": "1",
+          "field": "z_need",
+          "item_label": "",
+          "field_label": "z need",
+          "coverage": 3,
+          "distinct": 2,
+          "hinted": false,
+          "comparison_related": false,
+          "attempts": 1,
+          "status": "no_preference",
+          "response_source": "5",
+          "retry_authorized": false
+        },
+        {
+          "id": "observed:1:a_noise",
+          "item": "1",
+          "field": "a_noise",
+          "item_label": "",
+          "field_label": "a noise",
+          "coverage": 3,
+          "distinct": 2,
+          "hinted": false,
+          "comparison_related": false,
+          "attempts": 0,
+          "status": "unasked",
+          "response_source": "",
+          "retry_authorized": false
+        }
+      ],
+      "opened": [
+        {
+          "id": "a",
+          "title": "red item a",
+          "category": "",
+          "attributes": {
+            "color": "red",
+            "a_noise": "same",
+            "z_need": "left"
+          }
+        },
+        {
+          "id": "c",
+          "title": "blue item c",
+          "category": "",
+          "attributes": {
+            "color": "blue",
+            "a_noise": "other",
+            "z_need": "left"
+          }
+        },
+        {
+          "id": "b",
+          "title": "red item b",
+          "category": "",
+          "attributes": {
+            "color": "red",
+            "a_noise": "same",
+            "z_need": "right"
+          }
+        }
+      ],
+      "steps_left": 21,
+      "seconds_left": 269.9265583604574,
+      "family": "mixed_adaptive",
+      "work_order": [
+        "refresh",
+        "question",
+        "verify",
+        "compare",
+        "retrieve"
+      ],
+      "initial_sample_target": 5,
+      "sampling_now": true,
+      "finish_reserve": 10,
+      "phase": "develop",
+      "terminal_blocked_until_refresh": false,
+      "decision_evidence": {
+        "item_intents": {
+          "1": {
+            "item": "1",
+            "kind": "item",
+            "generic": true,
+            "source_id": "query",
+            "quote": "item"
+          }
+        },
+        "discovered": {
+          "a": [
+            "1",
+            "2"
+          ],
+          "c": [
+            "1",
+            "3"
+          ],
+          "b": [
+            "1",
+            "4"
+          ]
+        },
+        "objective": null,
+        "pending_opening_claims": {}
+      },
+      "unresolved": {
+        "requirements": {},
+        "request_rules": {},
+        "store_changes": {},
+        "reply_conditions": {},
+        "source_ownership": {},
+        "field_bindings": []
+      },
+      "business_failures": [],
+      "action_outcomes": [
+        {
+          "source_id": "1",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "FindItems",
+            "args": {
+              "query": ""
+            }
+          },
+          "kind": "search",
+          "refusal": null
+        },
+        {
+          "source_id": "2",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          "kind": "detail",
+          "refusal": null
+        },
+        {
+          "source_id": "3",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "ReadItem",
+            "args": {
+              "id": "c"
+            }
+          },
+          "kind": "detail",
+          "refusal": null
+        },
+        {
+          "source_id": "4",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "ReadItem",
+            "args": {
+              "id": "b"
+            }
+          },
+          "kind": "detail",
+          "refusal": null
+        },
+        {
+          "source_id": "5",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "AskShopper",
+            "args": {
+              "message": "For the requested item, do you have a requirement for z need? Please give the value or limit, or say you have no preference."
+            }
+          },
+          "kind": "message",
+          "refusal": null
+        },
+        {
+          "source_id": "6",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "AddToCart",
+            "args": {
+              "id": "a",
+              "quantity": 1
+            }
+          },
+          "kind": "cart_add",
+          "refusal": null
+        },
+        {
+          "source_id": "7",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "ReadCart",
+            "args": {}
+          },
+          "kind": "cart_view",
+          "refusal": null
+        }
+      ],
+      "recovery": {
+        "stage": "idle",
+        "reserve": {
+          "steps": 4,
+          "questions": 1,
+          "stages": [
+            "commit",
+            "quote",
+            "approve",
+            "refresh"
+          ]
+        },
+        "unknown_effects": [],
+        "accepted_effects": []
+      },
+      "search_capabilities": {
+        "FindItems": {
+          "query_field": "query",
+          "modes": [],
+          "bounded_fields": {},
+          "observational_hypothesis": {
+            "mode": "unknown",
+            "confidence": "unobserved",
+            "pairs": 0
+          },
+          "inferred_operator": "unknown"
+        }
+      },
+      "semantic_intent": {
+        "eligibility_by_item": {},
+        "choice_groups": [],
+        "fallbacks": [],
+        "relations": [],
+        "clauses": []
+      },
+      "omitted_source_ids": []
+    },
+    {
+      "query": "Buy one red item, spend at most 100 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart. Use at most 2 questions.",
+      "source_aliases": {
+        "tools": "The complete tool contract is context.tools; source_id=tools remains valid."
+      },
+      "sources": {
+        "query": {
+          "role": "shopper",
+          "value": "Buy one red item, spend at most 100 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart. Use at most 2 questions."
+        },
+        "1": {
+          "role": "environment",
+          "value": {
+            "items": [
+              {
+                "id": "a",
+                "title": "red item a"
+              },
+              {
+                "id": "c",
+                "title": "blue item c"
+              },
+              {
+                "id": "b",
+                "title": "red item b"
+              }
+            ],
+            "total": 3,
+            "has_more": false
+          },
+          "tool": "FindItems",
+          "args": {
+            "query": ""
+          },
+          "kind": "search"
+        },
+        "5": {
+          "role": "shopper",
+          "value": "No preference.",
+          "tool": "AskShopper",
+          "args": {
+            "message": "For the requested item, do you have a requirement for z need? Please give the value or limit, or say you have no preference."
+          },
+          "kind": "message"
+        },
+        "7": {
+          "role": "environment",
+          "value": {
+            "cart": [
+              {
+                "id": "a",
+                "quantity": 1
+              }
+            ],
+            "total": 20,
+            "currency": "credits",
+            "mandatory_charge": 0,
+            "complete": true,
+            "valid_through_step": 100
+          },
+          "tool": "ReadCart",
+          "args": {},
+          "kind": "cart_view"
+        },
+        "2": {
+          "role": "environment",
+          "value": {
+            "id": "a",
+            "title": "red item a",
+            "attributes": {
+              "color": "red",
+              "a_noise": "same",
+              "z_need": "left"
+            },
+            "price": 20,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "tool": "ReadItem",
+          "args": {
+            "id": "a"
+          },
+          "kind": "detail"
+        },
+        "3": {
+          "role": "environment",
+          "value": {
+            "id": "c",
+            "title": "blue item c",
+            "attributes": {
+              "color": "blue",
+              "a_noise": "other",
+              "z_need": "left"
+            },
+            "price": 10,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "tool": "ReadItem",
+          "args": {
+            "id": "c"
+          },
+          "kind": "detail"
+        },
+        "4": {
+          "role": "environment",
+          "value": {
+            "id": "b",
+            "title": "red item b",
+            "attributes": {
+              "color": "red",
+              "a_noise": "same",
+              "z_need": "right"
+            },
+            "price": 25,
+            "in_stock": 5,
+            "seller": "example seller",
+            "currency": "credits"
+          },
+          "tool": "ReadItem",
+          "args": {
+            "id": "b"
+          },
+          "kind": "detail"
+        },
+        "6": {
+          "role": "environment",
+          "value": {
+            "cart": [
+              {
+                "id": "a",
+                "quantity": 1
+              }
+            ]
+          },
+          "tool": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          },
+          "kind": "cart_add"
+        }
+      },
+      "previous_plan": {
+        "item_intents": [
+          {
+            "item": "1",
+            "kind": "item",
+            "generic": true,
+            "source_id": "query",
+            "quote": "item"
+          }
+        ],
+        "requirements_complete": true,
+        "requirements": [
+          {
+            "id": "requested-color",
+            "item": "1",
+            "field": "color",
+            "op": "eq",
+            "value": "red",
+            "hard": true,
+            "source_id": "query",
+            "quote": "red"
+          }
+        ],
+        "expected_quantities": {
+          "1": 1
+        },
+        "budget": 100,
+        "money_unit": "credits",
+        "same_seller": false,
+        "criteria": [],
+        "pareto": false,
+        "questions_limit": 2,
+        "procedures": [
+          {
+            "identifier": "approval",
+            "depends_on": [],
+            "steps": 1,
+            "questions": 1,
+            "required": true,
+            "repeat_on_change": true,
+            "source_id": "query",
+            "quote": "Ask for approval before buying",
+            "applies_to": "buy"
+          }
+        ],
+        "candidate_items": {
+          "a": "1",
+          "c": "1",
+          "b": "1"
+        },
+        "procedure_actions": [
+          {
+            "identifier": "approval",
+            "tool_name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 red item a (a) for 20 credits?"
+            },
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ]
+          }
+        ],
+        "roles": [
+          {
+            "tool": "ReadItem",
+            "role": "detail"
+          },
+          {
+            "tool": "FindItems",
+            "role": "search",
+            "item": "1"
+          },
+          {
+            "tool": "CompareItems",
+            "role": "compare"
+          },
+          {
+            "tool": "RefreshItem",
+            "role": "detail"
+          },
+          {
+            "tool": "AskShopper",
+            "role": "message",
+            "procedure_id": "approval"
+          },
+          {
+            "tool": "SetCart",
+            "role": "cart_add"
+          },
+          {
+            "tool": "ReadCart",
+            "role": "cart_view"
+          },
+          {
+            "tool": "Finish",
+            "role": "buy",
+            "when_args": {
+              "mode": "buy"
+            },
+            "id_path": [
+              "id"
+            ],
+            "sku_path": [
+              "sku"
+            ],
+            "quantity_path": [
+              "quantity"
+            ]
+          },
+          {
+            "tool": "Finish",
+            "role": "decline",
+            "when_args": {
+              "mode": "decline"
+            }
+          },
+          {
+            "tool": "AddToCart",
+            "role": "cart_add",
+            "id_path": [
+              "id"
+            ],
+            "quantity_path": [
+              "quantity"
+            ]
+          },
+          {
+            "tool": "RemoveFromCart",
+            "role": "cart_remove",
+            "id_path": [
+              "id"
+            ]
+          }
+        ],
+        "record_bindings": {
+          "price_path": [
+            "price"
+          ],
+          "stock_path": [
+            "in_stock"
+          ],
+          "currency_path": [
+            "currency"
+          ],
+          "seller_path": [
+            "seller"
+          ]
+        },
+        "cost_policy": {
+          "requires_quote": true,
+          "source_id": "tools",
+          "quote": "final payable total"
+        },
+        "clarification_results": [
+          {
+            "id": "observed:1:z_need",
+            "source_id": "5",
+            "quote": "No preference.",
+            "status": "no_preference",
+            "requirement_ids": []
+          }
+        ],
+        "coverage_complete": true,
+        "coverage_evidence": {
+          "source_id": "1",
+          "quote": "total",
+          "item": "1",
+          "seen_ids": [
+            "a",
+            "c",
+            "b"
+          ],
+          "total_path": [
+            "total"
+          ],
+          "has_more_path": [
+            "has_more"
+          ]
+        },
+        "decline_evidence": {
+          "source_id": "1",
+          "quote": "total",
+          "item": "1",
+          "seen_ids": [
+            "a",
+            "c",
+            "b"
+          ],
+          "total_path": [
+            "total"
+          ],
+          "has_more_path": [
+            "has_more"
+          ]
+        },
+        "cart_projection": {
+          "source_id": "7",
+          "path": [
+            "cart"
+          ],
+          "id_path": [
+            "id"
+          ],
+          "quantity_path": [
+            "quantity"
+          ],
+          "item_by_id": {
+            "a": "1",
+            "c": "1",
+            "b": "1"
+          }
+        },
+        "cost_quotes": [
+          {
+            "source_id": "7",
+            "quote": "total",
+            "lines_path": [
+              "cart"
+            ],
+            "id_path": [
+              "id"
+            ],
+            "quantity_path": [
+              "quantity"
+            ],
+            "item_by_id": {
+              "a": "1",
+              "c": "1",
+              "b": "1"
+            },
+            "currency_path": [
+              "currency"
+            ],
+            "total_path": [
+              "total"
+            ],
+            "charges_paths": [
+              [
+                "mandatory_charge"
+              ]
+            ],
+            "complete_path": [
+              "complete"
+            ],
+            "valid_through_step_path": [
+              "valid_through_step"
+            ]
+          }
+        ]
+      },
+      "remaining_work": [],
+      "requirements": {
+        "requested-color": {
+          "id": "requested-color",
+          "item": "1",
+          "field": "color",
+          "op": "eq",
+          "value": "red",
+          "hard": true,
+          "source_id": "query",
+          "quote": "red"
+        }
+      },
+      "guard_feedback": [
+        "Action withheld locally without a step: questions reserved for required process",
+        "Action withheld locally without a step: questions reserved for required process",
+        "Action withheld locally without a step: questions reserved for required process",
+        "Action withheld locally without a step: questions reserved for required process",
+        "Action withheld locally without a step: questions reserved for required process",
+        "Action withheld locally without a step: questions reserved for required process",
+        "Action withheld locally without a step: questions reserved for required process"
+      ],
+      "store": {
+        "version": 6,
+        "opened_products": 3,
+        "search_rows_only": 0,
+        "stale_opened_products": 0,
+        "catalog_type": "undetermined",
+        "domain_counts": {
+          "unknown": 3
+        },
+        "confidence": "low",
+        "heterogeneous": false,
+        "requires_reprofile": false,
+        "reprofile_samples_remaining": 0,
+        "search_behavior": {
+          "mode": "unknown",
+          "confidence": "unobserved",
+          "pairs": 0
+        },
+        "categories": [
+          {
+            "label": "<category unobserved>",
+            "opened": 3,
+            "domains": {
+              "unknown": 3
+            },
+            "attribute_prevalence": [
+              {
+                "key": "a_noise",
+                "count": 3,
+                "share": 1.0,
+                "values": [
+                  "\"same\"",
+                  "\"other\""
+                ],
+                "question_priority": "candidate"
+              },
+              {
+                "key": "color",
+                "count": 3,
+                "share": 1.0,
+                "values": [
+                  "\"red\"",
+                  "\"blue\""
+                ],
+                "question_priority": "candidate"
+              },
+              {
+                "key": "z_need",
+                "count": 3,
+                "share": 1.0,
+                "values": [
+                  "\"left\"",
+                  "\"right\""
+                ],
+                "question_priority": "candidate"
+              }
+            ]
+          }
+        ],
+        "labels": []
+      },
+      "candidate_views": {
+        "1": {
+          "eligible": [
+            [
+              "a",
+              ""
+            ]
+          ],
+          "excluded": [
+            [
+              "c",
+              ""
+            ]
+          ],
+          "pending": [
+            [
+              "b",
+              ""
+            ]
+          ],
+          "scope": "item at requested quantity, with the verified current partial basket when available"
+        }
+      },
+      "clarification_inventory": {
+        "1": [
+          {
+            "color": "red",
+            "a_noise": "same",
+            "z_need": "left"
+          },
+          {
+            "color": "blue",
+            "a_noise": "other",
+            "z_need": "left"
+          },
+          {
+            "color": "red",
+            "a_noise": "same",
+            "z_need": "right"
+          }
+        ]
+      },
+      "clarifications": [
+        {
+          "id": "observed:1:z_need",
+          "item": "1",
+          "field": "z_need",
+          "item_label": "",
+          "field_label": "z need",
+          "coverage": 3,
+          "distinct": 2,
+          "hinted": false,
+          "comparison_related": false,
+          "attempts": 1,
+          "status": "no_preference",
+          "response_source": "5",
+          "retry_authorized": false
+        },
+        {
+          "id": "observed:1:a_noise",
+          "item": "1",
+          "field": "a_noise",
+          "item_label": "",
+          "field_label": "a noise",
+          "coverage": 3,
+          "distinct": 2,
+          "hinted": false,
+          "comparison_related": false,
+          "attempts": 0,
+          "status": "unasked",
+          "response_source": "",
+          "retry_authorized": false
+        }
+      ],
+      "opened": [
+        {
+          "id": "a",
+          "title": "red item a",
+          "category": "",
+          "attributes": {
+            "color": "red",
+            "a_noise": "same",
+            "z_need": "left"
+          }
+        },
+        {
+          "id": "c",
+          "title": "blue item c",
+          "category": "",
+          "attributes": {
+            "color": "blue",
+            "a_noise": "other",
+            "z_need": "left"
+          }
+        },
+        {
+          "id": "b",
+          "title": "red item b",
+          "category": "",
+          "attributes": {
+            "color": "red",
+            "a_noise": "same",
+            "z_need": "right"
+          }
+        }
+      ],
+      "steps_left": 21,
+      "seconds_left": 269.9240014394745,
+      "family": "mixed_adaptive",
+      "work_order": [
+        "refresh",
+        "question",
+        "verify",
+        "compare",
+        "retrieve"
+      ],
+      "initial_sample_target": 5,
+      "sampling_now": true,
+      "finish_reserve": 10,
+      "phase": "develop",
+      "terminal_blocked_until_refresh": false,
+      "decision_evidence": {
+        "item_intents": {
+          "1": {
+            "item": "1",
+            "kind": "item",
+            "generic": true,
+            "source_id": "query",
+            "quote": "item"
+          }
+        },
+        "discovered": {
+          "a": [
+            "1",
+            "2"
+          ],
+          "c": [
+            "1",
+            "3"
+          ],
+          "b": [
+            "1",
+            "4"
+          ]
+        },
+        "objective": null,
+        "pending_opening_claims": {}
+      },
+      "unresolved": {
+        "requirements": {},
+        "request_rules": {},
+        "store_changes": {},
+        "reply_conditions": {},
+        "source_ownership": {},
+        "field_bindings": []
+      },
+      "business_failures": [],
+      "action_outcomes": [
+        {
+          "source_id": "1",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "FindItems",
+            "args": {
+              "query": ""
+            }
+          },
+          "kind": "search",
+          "refusal": null
+        },
+        {
+          "source_id": "2",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          "kind": "detail",
+          "refusal": null
+        },
+        {
+          "source_id": "3",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "ReadItem",
+            "args": {
+              "id": "c"
+            }
+          },
+          "kind": "detail",
+          "refusal": null
+        },
+        {
+          "source_id": "4",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "ReadItem",
+            "args": {
+              "id": "b"
+            }
+          },
+          "kind": "detail",
+          "refusal": null
+        },
+        {
+          "source_id": "5",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "AskShopper",
+            "args": {
+              "message": "For the requested item, do you have a requirement for z need? Please give the value or limit, or say you have no preference."
+            }
+          },
+          "kind": "message",
+          "refusal": null
+        },
+        {
+          "source_id": "6",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "AddToCart",
+            "args": {
+              "id": "a",
+              "quantity": 1
+            }
+          },
+          "kind": "cart_add",
+          "refusal": null
+        },
+        {
+          "source_id": "7",
+          "delivery": "confirmed",
+          "effect": "unknown",
+          "finished": false,
+          "action": {
+            "name": "ReadCart",
+            "args": {}
+          },
+          "kind": "cart_view",
+          "refusal": null
+        }
+      ],
+      "recovery": {
+        "stage": "idle",
+        "reserve": {
+          "steps": 4,
+          "questions": 1,
+          "stages": [
+            "commit",
+            "quote",
+            "approve",
+            "refresh"
+          ]
+        },
+        "unknown_effects": [],
+        "accepted_effects": []
+      },
+      "search_capabilities": {
+        "FindItems": {
+          "query_field": "query",
+          "modes": [],
+          "bounded_fields": {},
+          "observational_hypothesis": {
+            "mode": "unknown",
+            "confidence": "unobserved",
+            "pairs": 0
+          },
+          "inferred_operator": "unknown"
+        }
+      },
+      "semantic_intent": {
+        "eligibility_by_item": {},
+        "choice_groups": [],
+        "fallbacks": [],
+        "relations": [],
+        "clauses": []
+      },
+      "omitted_source_ids": []
+    }
+  ]
+}

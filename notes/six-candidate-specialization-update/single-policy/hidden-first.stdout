@@ -1,0 +1,13 @@
+.........................................F                               [100%]
+=================================== FAILURES ===================================
+_ test_s1_native_decision_bottleneck_improves_scarce_questions_without_boolean_or_consent_loss[hidden_hint_no_preference] _
+tests/test_single_specialization_policy.py:284: in test_s1_native_decision_bottleneck_improves_scarce_questions_without_boolean_or_consent_loss
+    assert baseline["purchases"] == trial["purchases"], (baseline, trial)
+E   AssertionError: ({'case': 'hidden_hint_no_preference', 'family': 'S1', 'source_sha256': '9d4fc8ebe77b576e8a15b1b0e35799d7393aa2c6e3f7a...get within 100 credits. Ask for approval before buying. Use at most 3 questions. I care about the shade choice.', ...})
+E   assert [] == [{'mode': 'bu...antity': 1}]}]
+E     
+E     Right contains one more item: {'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED tests/test_single_specialization_policy.py::test_s1_native_decision_bottleneck_improves_scarce_questions_without_boolean_or_consent_loss[hidden_hint_no_preference]
+1 failed, 41 passed in 6.14s

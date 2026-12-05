@@ -1,7 +1,7 @@
 """Private ORO submission. Runtime-derived evidence; no archived agent imports."""
 from __future__ import annotations
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v12'
+IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v13'
 import json
 import math
 import re
@@ -3991,37 +3991,92 @@ class LivePlan:
         return True
 
     def schedule_observed_question(self):
-        """Use revisable store evidence to choose one useful optional property."""
+        """Reassess optional questions against the current, nonfailed domain.
+
+        Variation estimates the consequence of an answer, never its hidden
+        content. Uniform and unknown properties remain question candidates.
+        Only unasked property work is replaced; process and semantic recovery
+        questions retain their independent bindings and priority.
+        """
         if len(self.profile.opened) < 2 or self.pending_reply_conditions or self.pending_revisions or self.pending_rule_revisions or self.unbound_requirements or self.decision_evidence().opening_claims:
             return
-        if any(task.get('kind') == 'question' for task in self.work):
+        queued = []
+        for task in self.work:
+            identifier = self.question_actions.get(_stable((task.get('tool_name'), task.get('args'))))
+            question = self.clarifications.questions.get(identifier)
+            if task.get('kind') == 'question' and (not question or task.get('required') or question.attempts):
+                # This includes a bounded semantic/money reask and a retry.
+                return
+            if question and not question.attempts and not task.get('required'):
+                queued.append(task)
+        inventory = self.question_inventory()
+        quantities = self.plan.get('expected_quantities', {})
+        live, witnesses = {}, {}
+        for item, quantity in quantities.items():
+            if type(quantity) is not int or quantity < 1:
+                continue
+            assessments = self.item_assessments(str(item), quantity, include_cost=False)
+            keys = {key for key, assessment in assessments.items() if assessment.status != 'fail'}
+            witnesses[str(item)] = [{'key': list(key), 'status': assessments[key].status} for key in sorted(keys)]
+            opened = {product.identifier for product in self.profile.opened}
+            for key in sorted(keys):
+                # Product profiles have no SKU. Use the same exact, fresh
+                # candidate evidence as eligibility; a rejected sibling SKU
+                # cannot contribute values to the retained SKU's partition.
+                if key[0] in opened:
+                    record = {}
+                    for field in self.engine.candidates[key].attributes:
+                        value, unit = self.engine._field(key, field)
+                        if value is not _ABSENT:
+                            record[field] = {'value': value, 'unit': unit} if unit else value
+                    live.setdefault(str(item), []).append(record)
+        if not inventory:
             return
         proposals = []
-        inventory = self.question_inventory()
-        explicit = {(str(row.get('item', '1')), row['field']) for row in self.requirements.values()}
-        registered = {(q.item, q.field) for q in self.clarifications.questions.values()}
+        explicit = {(str(row.get('item', '1')), _label(row['field'])) for row in self.requirements.values()}
+        registered = {(q.item, q.field): q for q in self.clarifications.questions.values()}
         for item, records in sorted(inventory.items()):
             fields = sorted({field for record in records for field in record})
             for field in fields:
-                if (str(item), field) in explicit or (str(item), field) in registered or field.startswith('@') or _key(field) in _ID_KEYS | {'seller', 'vendor', 'currency', 'price'}:
+                question = registered.get((str(item), field))
+                if question and (question.attempts or not self.clarifications.can_ask(question.identifier)):
+                    continue
+                if (str(item), _label(field)) in explicit or not question and (field.startswith('@') or _key(field) in _ID_KEYS | {'seller', 'vendor', 'currency', 'price'}):
                     continue
                 values = [record[field] for record in records if field in record and record[field] is not None]
-                distinct = len({_stable(value) for value in values})
-                hint = bool(set(_words(field)) & set(_words(self.sources['query']['value'])))
-                profiled = sum(field in product.profile_evidence_fields for product in self.profile.opened if self.plan.get('candidate_items', {}).get(product.identifier) == str(item) or len(self.plan.get('expected_quantities', {})) == 1)
+                eligible_values = [_stable(record[field]) for record in live.get(str(item), []) if field in record and record[field] is not None]
+                distinct = len(set(eligible_values))
+                unequal_pairs = sum(left != right for index, left in enumerate(eligible_values) for right in eligible_values[index + 1:])
+                hint = bool(question and question.hinted) or bool(set(_words(field)) & set(_words(self.sources['query']['value'])))
                 relation_impact = sum(any(endpoint.get('field') == field and str(endpoint.get('item')) == str(item) for endpoint in (row.get('left', {}), row.get('right', {}))) for row in self.relations)
-                if not values or distinct < 2 and not hint:
+                if not values:
                     continue
-                proposals.append((-relation_impact, -int(hint), -profiled, -distinct, -len(values), str(item), field))
-        for _, _, _, _, _, item, field in sorted(proposals):
+                # No catalogue-type inference or hidden-value prediction. A
+                # constant field can still reveal a genuinely binding need.
+                proposals.append((-relation_impact, -int(hint), self.clarifications.asked_per_item.get(str(item), 0),
+                    -unequal_pairs, -len(eligible_values), -distinct, str(item), field,
+                    question.identifier if question else 'observed:' + str(item) + ':' + field))
+        if not proposals:
+            for task in queued:
+                self.work.remove(task)
+            return
+        for task in queued:
+            self.work.remove(task)
+        for _, _, _, pairs, coverage, distinct, item, field, identifier in sorted(proposals):
             action = self.message_action('placeholder')
             if not action:
+                self.work.extend(queued)
                 break
             name, args, path = action
-            self.compile_clarifications({'clarification_candidates': [{'id': 'observed:' + item + ':' + field,
+            self.compile_clarifications({'clarification_candidates': [{'id': identifier,
                 'item': item, 'field': field, 'tool_name': name, 'args': args, 'message_path': path}]})
-            if any(task.get('kind') == 'question' for task in self.work):
+            if any(self.question_actions.get(_stable((task.get('tool_name'), task.get('args')))) == identifier for task in self.work):
+                self.observed_question_choice = {'owner': 'runtime_live_domain', 'item': item, 'field': field,
+                    'unequal_pairs': -pairs, 'live_coverage': -coverage, 'live_distinct': -distinct,
+                    'domain': witnesses.get(item, []), 'step': self.current_step, 'advisory_only': True}
                 break
+        else:
+            self.work.extend(queued)
 
     def observe_revision_answer(self, source_id, name, args, observation):
         question = self.revision_questions.get(_stable((name, args)))
@@ -6328,6 +6383,10 @@ def run_episode(problem_data: dict[str, Any], family: str=BUILD_FAMILY, *, telem
         except RuntimeError:
             return dialogue
         step += 1
+        question = state.clarifications.questions.get(state.question_actions.get(_stable((name, args))))
+        witness = getattr(state, 'observed_question_choice', {})
+        if question and (question.item, question.field) == (witness.get('item'), witness.get('field')):
+            record_event('observed_question', step=step, question_id=question.identifier, **{key: value for key, value in witness.items() if key != 'step'})
         state.observe(result['observation'], name, args, step, role, catalog, finished=result['finished'])
         dialogue.append({'role': 'assistant', 'content': '', 'tool_call': chosen, 'environment_result': result})
         if result['finished']:

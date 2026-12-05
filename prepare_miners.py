@@ -18,9 +18,9 @@ APPROVED_MODEL_ROLES = {
     "FALLBACK": "openai/gpt-6-luna",
 }
 IMPLEMENTATIONS = {
-    "single_precision": {"id": "single_precision.verification_fsm.v12", "kind": "independent", "sources": ["implementations/single_precision/agent.py"]},
-    "multi_optimizer": {"id": "multi_optimizer.constraint_table.v12", "kind": "independent", "sources": ["implementations/multi_optimizer/agent.py"]},
-    "mixed_adaptive": {"id": "mixed_adaptive.orchestrator.v12", "kind": "orchestration", "sources": ["implementations/mixed_adaptive/agent.py"], "manifest": "miners/refactor-control.json"},
+    "single_precision": {"id": "single_precision.verification_fsm.v13", "kind": "independent", "sources": ["implementations/single_precision/agent.py"]},
+    "multi_optimizer": {"id": "multi_optimizer.constraint_table.v13", "kind": "independent", "sources": ["implementations/multi_optimizer/agent.py"]},
+    "mixed_adaptive": {"id": "mixed_adaptive.orchestrator.v13", "kind": "orchestration", "sources": ["implementations/mixed_adaptive/agent.py"], "manifest": "miners/refactor-control.json"},
 }
 LEGACY_MODULES = ("profile_support.py", "strategy_engine.py", "clarification.py", "decision_support.py", "mining_runtime.py")
 FAMILIES = {

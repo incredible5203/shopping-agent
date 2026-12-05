@@ -19,7 +19,7 @@ import time
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = 'multi_optimizer'
-IMPLEMENTATION_ID = 'multi_optimizer.basket_frontier.v10'
+IMPLEMENTATION_ID = 'multi_optimizer.basket_frontier.v11'
 MISSING = object()
 
 
@@ -1265,7 +1265,15 @@ class FrontierLedger:
         if not b or not b['ready']:return 0
         av,au=self.value(a,left['field']);bv,bu=self.value(b,right['field'] if right else ref['field'])
         key=stable((row,a['key'],a['stamp'],b['key'],b['stamp'],self.epoch))
-        return self.answers.get(key,atomic(av,bv,row['op'],au,bu,row.get('exact') is True))
+        if key in self.answers:return self.answers[key]
+        cache=getattr(self,'_frontier_pairs',None)
+        if cache is not None and key in cache:
+            self._frontier_support['relation_cache_hits']+=1
+            return cache[key]
+        verdict=atomic(av,bv,row['op'],au,bu,row.get('exact') is True)
+        if cache is not None:
+            cache[key]=verdict;self._frontier_support['relation_evaluations']+=1
+        return verdict
 
     def basket(self,lines,step,partial=False):
         selected={str(line['item']) for line in lines};votes=[];reasons=[]
@@ -1376,8 +1384,67 @@ class FrontierLedger:
 
     def frontier(self,step,limit=20000):
         self._frontier_unary={}
-        try:return self._expand(step,limit)
-        finally:self._frontier_unary=None
+        self._frontier_pairs={}
+        self._frontier_support={'work':0,'arcs':0,'probes':0,'evaluations':0,'cache_hits':0,'relation_evaluations':0,'relation_cache_hits':0,'pruned':0,'truncated':False}
+        try:
+            result=self._expand(step,limit)
+            result['support']=deepcopy(self._frontier_support)
+            result['work']=result.get('visited',0)+self._frontier_support['work']
+            return result
+        finally:self._frontier_unary=None;self._frontier_support=None;self._frontier_pairs=None
+
+    def support_domains(self,domains,step,limit):
+        """Propagate proved incompatibility from forced live domains.
+
+        A pair uses the native partial-basket contract, including real seller,
+        stock and selected-component relations. Unknown and absent optional
+        choices remain support. The cache exists for this invocation only;
+        payable/voucher bounds are deliberately left to the final basket gate.
+        """
+        neighbours={item:set() for item in domains}
+        pairs=set()
+        for row in self.relations:
+            if row.get('hard',True) and row.get('right'):
+                a,b=str(row['left']['item']),str(row['right']['item'])
+                if a!=b:pairs.add(tuple(sorted((a,b))))
+        keys={item:{(line['id'],line['sku']) for line in values if line is not None} for item,values in domains.items()}
+        items=list(domains)
+        for i,a in enumerate(items):
+            for b in items[i+1:]:
+                if self.seller and self.seller.get('value') or keys[a]&keys[b]:pairs.add(tuple(sorted((a,b))))
+        for a,b in sorted(pairs):neighbours[a].add(b);neighbours[b].add(a)
+        queue=[];serial=0;pending=set();cache={};stats=self._frontier_support
+        def enqueue(a,b):
+            nonlocal serial
+            # A forced component supplies a sound decisive support witness.
+            # General wide-pair consistency can cost more than an existing
+            # cheap optimum proof, so it remains the native heap's work.
+            if len(domains[b])!=1 or len(domains[a])<=1 or (a,b) in pending:return
+            serial+=1;heappush(queue,(len(domains[b]),serial,a,b));pending.add((a,b))
+        for a,b in sorted(pairs):enqueue(a,b);enqueue(b,a)
+        while queue:
+            if stats['work']>=limit:stats['truncated']=True;return False
+            _,_,a,b=heappop(queue);pending.discard((a,b));stats['arcs']+=1;stats['work']+=1
+            kept=[]
+            for left in domains[a]:
+                supported=False
+                for right in domains[b]:
+                    if stats['work']>=limit:stats['truncated']=True;return False
+                    stats['probes']+=1;stats['work']+=1
+                    key=stable((a,left,b,right))
+                    if key in cache:stats['cache_hits']+=1;verdict=cache[key]
+                    else:
+                        reverse=stable((b,right,a,left))
+                        if reverse in cache:stats['cache_hits']+=1;verdict=cache[reverse]
+                        else:
+                            verdict=self.basket([line for line in (left,right) if line is not None],step,partial=True)[0]
+                            cache[key]=verdict;stats['evaluations']+=1
+                    if verdict!=-1:supported=True;break
+                if supported:kept.append(left)
+            if len(kept)!=len(domains[a]):
+                stats['pruned']+=len(domains[a])-len(kept);domains[a]=kept
+                for other in sorted(neighbours[a]):enqueue(other,a)
+        return True
 
     def _expand(self,step,limit):
         if self.pending:return {'state':'unknown','lines':[],'reason':'unresolved shopper update','pending':[]}
@@ -1385,10 +1452,11 @@ class FrontierLedger:
         for item in self.items:
             options=[{'item':item,'id':key[0],'sku':key[1],'quantity':self.items[item]['quantity']} for key,offer in self.offers.items() if not offer['parent'] and self.unary(item,key)[0]!=-1]
             domains[item]=([None] if item in self.optional else [])+sorted(options,key=lambda l:(self.offers[(l['id'],l['sku'])]['price'] is None,self.offers[(l['id'],l['sku'])]['price'] or Decimal(0),l['id'],l['sku']))
+        if not self.support_domains(domains,step,limit):return {'state':'unknown','lines':[],'pending':[],'reason':'joint support proof work bound','visited':0}
         order=sorted(domains,key=lambda item:(len(domains[item]),item));queue=[];serial=0;heappush(queue,(0,Decimal(0),serial,0,[]));ready=[];unknown=[];declined=[];visited=0;incumbent=None
         criteria=self.objective.get('criteria',[])
         bounded=self.objective['mode']=='lexicographic' and len(criteria)==1 and criteria[0].get('field') in ('@price','@payable_total') and criteria[0].get('direction','min')=='min' and not self.fallback and not self.voucher and not self.plan.get('requires_quote') and not any(a['role']=='quote' or a.get('payable') for a in self.actions) and not any(r.get('hard',True) is False for r in self.rules.values()) and all(domains[item] and all(line is not None and self.offers[(line['id'],line['sku'])]['price'] is not None for line in domains[item]) for item in order)
-        while queue and visited<limit:
+        while queue and visited+self._frontier_support['work']<limit:
             _,_,_,depth,lines=heappop(queue);visited+=1
             if self.basket(lines,step,partial=True)[0]==-1:continue
             if bounded and incumbent is not None:

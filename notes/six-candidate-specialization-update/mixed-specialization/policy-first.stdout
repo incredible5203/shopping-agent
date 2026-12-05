@@ -1,0 +1,174 @@
+FFFF...........FF.F......................F..F.                           [100%]
+=================================== FAILURES ===================================
+_ test_x0_native_current_domain_priority_is_field_order_independent[False-a_noise-z_need] _
+
+modules = {('common', 'agent.py'): <module 'mixed_policy_common_agent_py' from '/tmp/pytest-of-root/pytest-1954/mixed_common_con...e 'mixed_policy_target_alternate_py' from '/work/_tensor/oro/private/oro/implementations/mixed_adaptive/alternate.py'>}
+noise = 'a_noise', need = 'z_need', unknown = False
+
+    @pytest.mark.parametrize('noise,need',[('a_noise','z_need'),('z_noise','a_need'),('unusedAxis','wantedAxis'),('Property 17','Property 42')])
+    @pytest.mark.parametrize('unknown',[False,True])
+    def test_x0_native_current_domain_priority_is_field_order_independent(modules,noise,need,unknown):
+        state,_=observed_state(modules['target','agent.py'],noise,need,unknown=unknown)
+        state.work=[];state.schedule_observed_question()
+        assert actual_question_fields(state)==[need]
+        witness=state.observed_question_choice
+        assert witness['owner']=='runtime_live_domain' and witness['live_distinct']==2
+        assert {row['key'][0] for row in witness['domain']}=={'a','b'}
+>       assert all(row['status']=='unknown' for row in witness['domain']) if unknown else all(row['status']=='pass' for row in witness['domain'])
+E       assert False
+
+tests/test_mixed_specialization_policy.py:96: AssertionError
+_ test_x0_native_current_domain_priority_is_field_order_independent[False-z_noise-a_need] _
+
+modules = {('common', 'agent.py'): <module 'mixed_policy_common_agent_py' from '/tmp/pytest-of-root/pytest-1954/mixed_common_con...e 'mixed_policy_target_alternate_py' from '/work/_tensor/oro/private/oro/implementations/mixed_adaptive/alternate.py'>}
+noise = 'z_noise', need = 'a_need', unknown = False
+
+    @pytest.mark.parametrize('noise,need',[('a_noise','z_need'),('z_noise','a_need'),('unusedAxis','wantedAxis'),('Property 17','Property 42')])
+    @pytest.mark.parametrize('unknown',[False,True])
+    def test_x0_native_current_domain_priority_is_field_order_independent(modules,noise,need,unknown):
+        state,_=observed_state(modules['target','agent.py'],noise,need,unknown=unknown)
+        state.work=[];state.schedule_observed_question()
+        assert actual_question_fields(state)==[need]
+        witness=state.observed_question_choice
+        assert witness['owner']=='runtime_live_domain' and witness['live_distinct']==2
+        assert {row['key'][0] for row in witness['domain']}=={'a','b'}
+>       assert all(row['status']=='unknown' for row in witness['domain']) if unknown else all(row['status']=='pass' for row in witness['domain'])
+E       assert False
+
+tests/test_mixed_specialization_policy.py:96: AssertionError
+_ test_x0_native_current_domain_priority_is_field_order_independent[False-unusedAxis-wantedAxis] _
+
+modules = {('common', 'agent.py'): <module 'mixed_policy_common_agent_py' from '/tmp/pytest-of-root/pytest-1954/mixed_common_con...e 'mixed_policy_target_alternate_py' from '/work/_tensor/oro/private/oro/implementations/mixed_adaptive/alternate.py'>}
+noise = 'unusedAxis', need = 'wantedAxis', unknown = False
+
+    @pytest.mark.parametrize('noise,need',[('a_noise','z_need'),('z_noise','a_need'),('unusedAxis','wantedAxis'),('Property 17','Property 42')])
+    @pytest.mark.parametrize('unknown',[False,True])
+    def test_x0_native_current_domain_priority_is_field_order_independent(modules,noise,need,unknown):
+        state,_=observed_state(modules['target','agent.py'],noise,need,unknown=unknown)
+        state.work=[];state.schedule_observed_question()
+        assert actual_question_fields(state)==[need]
+        witness=state.observed_question_choice
+        assert witness['owner']=='runtime_live_domain' and witness['live_distinct']==2
+        assert {row['key'][0] for row in witness['domain']}=={'a','b'}
+>       assert all(row['status']=='unknown' for row in witness['domain']) if unknown else all(row['status']=='pass' for row in witness['domain'])
+E       assert False
+
+tests/test_mixed_specialization_policy.py:96: AssertionError
+_ test_x0_native_current_domain_priority_is_field_order_independent[False-Property 17-Property 42] _
+
+modules = {('common', 'agent.py'): <module 'mixed_policy_common_agent_py' from '/tmp/pytest-of-root/pytest-1954/mixed_common_con...e 'mixed_policy_target_alternate_py' from '/work/_tensor/oro/private/oro/implementations/mixed_adaptive/alternate.py'>}
+noise = 'Property 17', need = 'Property 42', unknown = False
+
+    @pytest.mark.parametrize('noise,need',[('a_noise','z_need'),('z_noise','a_need'),('unusedAxis','wantedAxis'),('Property 17','Property 42')])
+    @pytest.mark.parametrize('unknown',[False,True])
+    def test_x0_native_current_domain_priority_is_field_order_independent(modules,noise,need,unknown):
+        state,_=observed_state(modules['target','agent.py'],noise,need,unknown=unknown)
+        state.work=[];state.schedule_observed_question()
+        assert actual_question_fields(state)==[need]
+        witness=state.observed_question_choice
+        assert witness['owner']=='runtime_live_domain' and witness['live_distinct']==2
+        assert {row['key'][0] for row in witness['domain']}=={'a','b'}
+>       assert all(row['status']=='unknown' for row in witness['domain']) if unknown else all(row['status']=='pass' for row in witness['domain'])
+E       assert False
+
+tests/test_mixed_specialization_policy.py:96: AssertionError
+_ test_x0_real_entrypoint_native_question_improves_target_under_message_limit[a_noise-z_need] _
+
+modules = {('common', 'agent.py'): <module 'mixed_policy_common_agent_py' from '/tmp/pytest-of-root/pytest-1954/mixed_common_con...e 'mixed_policy_target_alternate_py' from '/work/_tensor/oro/private/oro/implementations/mixed_adaptive/alternate.py'>}
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x738a2990c290>
+noise = 'a_noise', need = 'z_need'
+
+    @pytest.mark.parametrize('noise,need',[('a_noise','z_need'),('z_noise','a_need')])
+    def test_x0_real_entrypoint_native_question_improves_target_under_message_limit(modules,monkeypatch,noise,need):
+        common,_=question_episode(modules['common','agent.py'],monkeypatch,noise=noise,need=need)
+        candidate,events=question_episode(modules['target','agent.py'],monkeypatch,noise=noise,need=need)
+>       assert candidate.finished and candidate.hidden_score()==1,(candidate.calls,events[-8:])
+E       AssertionError: ([{'name': 'FindItems', 'args': {'query': ''}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args'..., 'phase': 'develop', ...}, {'event': 'context', 'family': 'mixed_adaptive', 'step': 7, 'phase': 'develop', ...}, ...])
+E       assert (False)
+E        +  where False = <test_mixed_specialization_policy.QuestionWorld object at 0x738a2af228a0>.finished
+
+tests/test_mixed_specialization_policy.py:208: AssertionError
+_ test_x0_real_entrypoint_native_question_improves_target_under_message_limit[z_noise-a_need] _
+
+modules = {('common', 'agent.py'): <module 'mixed_policy_common_agent_py' from '/tmp/pytest-of-root/pytest-1954/mixed_common_con...e 'mixed_policy_target_alternate_py' from '/work/_tensor/oro/private/oro/implementations/mixed_adaptive/alternate.py'>}
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x738a29760500>
+noise = 'z_noise', need = 'a_need'
+
+    @pytest.mark.parametrize('noise,need',[('a_noise','z_need'),('z_noise','a_need')])
+    def test_x0_real_entrypoint_native_question_improves_target_under_message_limit(modules,monkeypatch,noise,need):
+        common,_=question_episode(modules['common','agent.py'],monkeypatch,noise=noise,need=need)
+        candidate,events=question_episode(modules['target','agent.py'],monkeypatch,noise=noise,need=need)
+>       assert candidate.finished and candidate.hidden_score()==1,(candidate.calls,events[-8:])
+E       AssertionError: ([{'name': 'FindItems', 'args': {'query': ''}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args'..., 'phase': 'develop', ...}, {'event': 'context', 'family': 'mixed_adaptive', 'step': 7, 'phase': 'develop', ...}, ...])
+E       assert (False)
+E        +  where False = <test_mixed_specialization_policy.QuestionWorld object at 0x738a2a3beb70>.finished
+
+tests/test_mixed_specialization_policy.py:208: AssertionError
+_____ test_x0_scarce_message_adverse_twin_records_the_uninferable_tradeoff _____
+
+modules = {('common', 'agent.py'): <module 'mixed_policy_common_agent_py' from '/tmp/pytest-of-root/pytest-1954/mixed_common_con...e 'mixed_policy_target_alternate_py' from '/work/_tensor/oro/private/oro/implementations/mixed_adaptive/alternate.py'>}
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x738a298ec650>
+
+    def test_x0_scarce_message_adverse_twin_records_the_uninferable_tradeoff(modules,monkeypatch):
+        common,_=question_episode(modules['common','agent.py'],monkeypatch,hidden='constant',questions=2)
+        candidate,_=question_episode(modules['target','agent.py'],monkeypatch,hidden='constant',questions=2)
+        assert common.hidden_score()==1 and candidate.hidden_score()==0
+        assert candidate.property_replies==[('z_need','No preference.',5)]
+>       assert candidate.bought==['a']  # Actual disclosed limitation, not universal gain.
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert [] == ['a']
+E         
+E         Right contains one more item: 'a'
+E         Use -v to get more diff
+
+tests/test_mixed_specialization_policy.py:229: AssertionError
+_ test_x1_menu_rejects_unbound_or_invalid_alternatives_without_poisoning_legacy[bad1] _
+
+modules = {('common', 'agent.py'): <module 'mixed_policy_common_agent_py' from '/tmp/pytest-of-root/pytest-1954/mixed_common_con...e 'mixed_policy_target_alternate_py' from '/work/_tensor/oro/private/oro/implementations/mixed_adaptive/alternate.py'>}
+bad = {'tool': 'ReadItem', 'args': {'id': 'not-observed'}}
+
+    @pytest.mark.parametrize('bad',[{'tool':'Missing','args':{}}, {'tool':'ReadItem','args':{'id':'not-observed'}},
+        {'tool':'ReadItem','args':{'id':'a','extra':1}}, {'tool':'Finish','args':{'mode':'buy','id':'b','quantity':1},'lines':[{'id':'a','sku':'','quantity':1,'item':'1'}]}])
+    def test_x1_menu_rejects_unbound_or_invalid_alternatives_without_poisoning_legacy(modules,bad):
+        module=modules['target','alternate.py'];_,state,finish=ready(module)
+        before=copy.deepcopy(state.__dict__)
+        action,decision=state.choose_action({'next':finish,'next_candidates':[bad]})
+        assert action==finish and state.__dict__==before
+>       assert decision['owner']=='model_next' and decision['valid_candidates']==1
+E       AssertionError: assert ('model_next' == 'model_next'
+E         
+E           model_next and 2 == 1)
+
+tests/test_mixed_specialization_policy.py:313: AssertionError
+____ test_x1_budgeted_initial_observation_and_unknown_preserve_small_sample ____
+
+modules = {('common', 'agent.py'): <module 'mixed_policy_common_agent_py' from '/tmp/pytest-of-root/pytest-1954/mixed_common_con...e 'mixed_policy_target_alternate_py' from '/work/_tensor/oro/private/oro/implementations/mixed_adaptive/alternate.py'>}
+
+    def test_x1_budgeted_initial_observation_and_unknown_preserve_small_sample(modules):
+        module=modules['target','alternate.py'];_,state,finish=ready(module)
+        state.listings['b','']['opened']=False
+        read={'tool':'ReadItem','args':{'id':'b'},'optional':True}
+        action,decision=state.choose_action({'next':finish,'next_candidates':[read]})
+>       assert action==read and decision['reason']=='budgeted_initial_observation'
+E       AssertionError: assert ({'tool': 'Fin...'item': '1'}]} == {'tool': 'Rea...tional': True}
+E         
+E         Differing items:
+E         {'optional': False} != {'optional': True}
+E         {'args': {'mode': 'buy', 'id': 'a', 'quantity': 1}} != {'args': {'id': 'b'}}
+E         {'tool': 'Finish'} != {'tool': 'ReadItem'}
+E         Left contains 1 more item:
+E         {'lines': [{'id': 'a', 'item': '1', 'quantity': 1, 'sku': ''}]}
+E         Use -v to get more diff)
+
+tests/test_mixed_specialization_policy.py:321: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_mixed_specialization_policy.py::test_x0_native_current_domain_priority_is_field_order_independent[False-a_noise-z_need]
+FAILED tests/test_mixed_specialization_policy.py::test_x0_native_current_domain_priority_is_field_order_independent[False-z_noise-a_need]
+FAILED tests/test_mixed_specialization_policy.py::test_x0_native_current_domain_priority_is_field_order_independent[False-unusedAxis-wantedAxis]
+FAILED tests/test_mixed_specialization_policy.py::test_x0_native_current_domain_priority_is_field_order_independent[False-Property 17-Property 42]
+FAILED tests/test_mixed_specialization_policy.py::test_x0_real_entrypoint_native_question_improves_target_under_message_limit[a_noise-z_need]
+FAILED tests/test_mixed_specialization_policy.py::test_x0_real_entrypoint_native_question_improves_target_under_message_limit[z_noise-a_need]
+FAILED tests/test_mixed_specialization_policy.py::test_x0_scarce_message_adverse_twin_records_the_uninferable_tradeoff
+FAILED tests/test_mixed_specialization_policy.py::test_x1_menu_rejects_unbound_or_invalid_alternatives_without_poisoning_legacy[bad1]
+FAILED tests/test_mixed_specialization_policy.py::test_x1_budgeted_initial_observation_and_unknown_preserve_small_sample
+9 failed, 37 passed in 2.28s

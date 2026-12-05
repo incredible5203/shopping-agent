@@ -1,0 +1,88 @@
+{
+  "common_source_checkpoint": "d90ceede6513bab0a37c72b6f77636b3f3343eef",
+  "source_test_recorder_inputs_stable": true,
+  "bound_inputs": 25,
+  "pytest": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "805",
+    "time": "57.616",
+    "timestamp": "2026-12-05T11:31:38.509148+01:00",
+    "hostname": "136-243-149-53.ptr"
+  },
+  "deselected_other_family": 210,
+  "native_pairs": 42,
+  "native_episodes": 84,
+  "aggregate": {
+    "S0": {
+      "pairs": 11,
+      "episodes": 22,
+      "before_completed": 10,
+      "after_completed": 10,
+      "gained_completion": 0,
+      "lost_completion": 0,
+      "wrong_purchases_before": 0,
+      "wrong_purchases_after": 0,
+      "jointly_completed_pairs": 10,
+      "joint_dispatches_before": 102,
+      "joint_dispatches_after": 94,
+      "joint_tool_calls_before": 76,
+      "joint_tool_calls_after": 76
+    },
+    "S1": {
+      "pairs": 31,
+      "episodes": 62,
+      "before_completed": 12,
+      "after_completed": 17,
+      "gained_completion": 5,
+      "lost_completion": 0,
+      "wrong_purchases_before": 2,
+      "wrong_purchases_after": 0,
+      "jointly_completed_pairs": 12,
+      "joint_dispatches_before": 103,
+      "joint_dispatches_after": 103,
+      "joint_tool_calls_before": 88,
+      "joint_tool_calls_after": 88
+    }
+  },
+  "model_policy_ast_unchanged": true,
+  "sources": [
+    {
+      "path": "implementations/single_precision/agent.py",
+      "bytes": 326311,
+      "sha256": "b2f7bc3b6e6ef881e88ac466a0709546ee28133bdfae7a8d55b959dbef58cba9"
+    },
+    {
+      "path": "implementations/single_precision/alternate.py",
+      "bytes": 256235,
+      "sha256": "12292353c70194d518d1e6a947eb0a605c9f1a86a139a927cd1de906abf2a752"
+    }
+  ],
+  "preserved_probe_bytes": [
+    {
+      "path": "root-numeric-unit-regression.json",
+      "sha256": "c1153472a33620d8c35a6f9a1767cf03d33ef4b2dbfc18ecb57f9ffabc77fb13",
+      "bytes": 23073,
+      "origin_bytes_preserved": true
+    },
+    {
+      "path": "root-boolean-guard-overreach.json",
+      "sha256": "e22685cba316ab0488fcf883b3795c887bdb4074c9ea26593b0d0094379dedcb",
+      "bytes": 24239,
+      "origin_bytes_preserved": true
+    },
+    {
+      "path": "hidden-priority-regression.json",
+      "sha256": "734ef81702b260cea37cd170da82013b66677f58f575d309c26ce738b3843307",
+      "bytes": 96318,
+      "origin_bytes_preserved": true
+    }
+  ],
+  "limits": [
+    "Offline scripted native scheduling and proof controls, not a race-score or paid-cost result.",
+    "Unit-unknown baseline orders are unsupported by conversion proof; their actual physical relation is unknown.",
+    "All-source coordinated and whole-artifact regression gates remain with the root coordinator."
+  ]
+}
