@@ -1,7 +1,7 @@
 """Private ORO submission. Runtime-derived evidence; no archived agent imports."""
 from __future__ import annotations
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v13'
+IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v14'
 import json
 import math
 import re
@@ -2501,6 +2501,7 @@ class LivePlan:
         self.reply_revision_dispositions = {}
         self.reply_interpretations = {}
         self.reply_source_debts = {}
+        self.reply_independent_obligations = {}
         self.reply_semantic_unknowns = {}
         self.reply_role_proposals = {}
         self.reply_explicit_unknowns = set()
@@ -2550,6 +2551,33 @@ class LivePlan:
             original=[{'value':value,'unit':unit,'strict':False,'lower':side,'unresolved':False} for side in (False,True)] if equality else []
             self.money_uncertainties.setdefault(key,{'source_id':source_id,'source_text':text,'quote':quote,'value':value,'unit':unit,'span':span,
                 'original_rules':original,'approximate_target':approximate})
+
+    def stage_unverified_budget(self):
+        """An otherwise compiled scalar still needs source-relation proof.
+
+        Only an exact, isolated clause with the actual compiled operand enters
+        the existing question protocol. Neither a missing metadata list nor a
+        verifier failure excuses incomplete requirements or malformed records.
+        The scalar remains a conservative plan restriction, not source proof.
+        """
+        if not self.request_compiled or self.constraint_diagnostics:return
+        value=_decimal(self.plan.get('budget'));unit=self.plan.get('money_unit')
+        source_id=str(self.protected_rule_evidence.get('budget',{}).get('source_id','query'))
+        source=self.sources.get(source_id,{});text=_shopper_text(source.get('value'))
+        if value is None or not isinstance(unit,str) or not unit or source.get('role')!='shopper' or not isinstance(text,str):return
+        document=self.owned_budget_source(text,unit)
+        if self.foreign_payable_unit(document,unit,normalized=source_id=='query'):return
+        for row in _source_money_comparisons(document,unit,normalize_unit=source_id=='query'):
+            if not row.get('unresolved') or _decimal(row['value'])!=value:continue
+            start,end=row['span'];left=max((match.end() for match in re.finditer(r'[.!?;,](?!\d)',text[:start])),default=0)
+            boundary=re.search(r'[.!?;,](?!\d)',text[end:]);right=end+boundary.start() if boundary else len(text)
+            quote=text[left:right].strip()
+            # Keep source units/duties and other numeric operands independent.
+            if not quote or len(re.findall(r'(?<![\w.])\d+(?:\.\d+)?',quote))!=1:continue
+            if re.search(r"\b(?:buy|order|purchase|item|product|ask|approval|cart|deliver\w*|ship\w*|include|attach|require|needs?)\b|\b(?:unless|if)\b",quote,re.I):continue
+            before=set(self.money_uncertainties)
+            self.stage_money_uncertainty({'money_uncertainties':[{'source_id':source_id,'quote':quote,'value':row['value'],'unit':unit}]})
+            for key in set(self.money_uncertainties)-before:self.money_uncertainties[key]['native_verification']=True
 
     def resolved_money_rows(self, source_id, rows):
         output=[]
@@ -3195,6 +3223,59 @@ class LivePlan:
                 'attempt':self.question_attempt_sources.get(field_question.identifier),
                 'revision':self.engine.requirement_revision,'proposal':self.proposal_context([]),'current':current}
 
+    def retain_reply_arguments(self, source_id, text, claimed):
+        """Keep detached selection arguments independent of an act's meaning.
+
+        This ledger does not guess the field or hard/soft interpretation of a
+        free value. It preserves its exact source span until represented or
+        explicitly withdrawn. Catalog absence and a model's act label cannot
+        make it transaction discourse.
+        """
+        _,_,_,lines=self.reply_proposition(source_id)
+        items={str(line.item) for line in lines}
+        def entailed(fragment):
+            if not items:return False
+            for item in items:
+                found=False
+                tree=self.eligibility_by_item.get(item)
+                for identifier,row in self.requirements.items():
+                    if str(row.get('item','1'))!=item or row.get('hard',True) is not True:continue
+                    if tree and identifier in self.semantic_ids(tree) and identifier not in self.reply_positive_atoms(tree):continue
+                    if any(identifier in tier['conditions'] for fallback in self.fallbacks for tier in fallback['tiers']):continue
+                    value=str(row.get('value','')).casefold()
+                    if row.get('op','eq')=='eq' and fragment==value:found=True
+                    if row.get('op') in {'ne','not_contains'} and fragment=='not '+value:found=True
+                if not found:return False
+            return True
+        retained=[];members=list(re.finditer(r'[^.!?;,—–]+',text));earlier_vote=False
+        material=set().union(*(set(_words(field))|set(_words(str(value))) for product in self.profile.opened for field,value in product.attributes.items())) if self.profile.opened else set()
+        for index,match in enumerate(members):
+            literal=match[0].strip();part=' '.join(literal.casefold().replace('’',"'").split())
+            if not part:continue
+            direction=_bound_speech_act(part)
+            if direction in {'yes','no'} and claimed is None:
+                earlier_vote=True;continue
+            if direction in {'yes','no'} and claimed is not None and (direction=='yes') is not claimed:
+                retained.append({'span':list(match.span()),'quote':match[0],'kind':'source_direction','direction':direction});continue
+            if self.permission_source_ownership(source_id,part,claimed) is not None or entailed(part):
+                earlier_vote=earlier_vote or direction in {'yes','no'}
+                continue
+            # A vocal hesitation before a complete act is not a named value.
+            if re.fullmatch(r'(?:h+m+|m{2,}h*)',part):continue
+            detached=re.sub(r'^(?:yes|yeah|yep|sure|okay|ok|no|nope|nah)\s+','',part)
+            tokens=set(_words(detached))
+            grammatical={'i','me','my','we','us','you','your','it','this','that','they','those','these','is','are','be','was','were','will','would','can','may','do','go','buy','order','purchase','proceed','approve','authorize','consent','permission','refuse','reject','decline','looks','sounds','look','sound'}
+            nominal=bool(tokens and not tokens&grammatical and re.fullmatch(r"[\w\s'’/&()+:-]+",detached))
+            # An introductory appraisal before a deictic transaction predicate
+            # remains act uncertainty. This is not permission to drop a later
+            # detached value, an observed property, or an opposed source vote.
+            later_predicate=any(re.search(r"\b(?:buy|order|purchase|get|go|let|looks?|sounds?)\b.*\b(?:it|this|that|one)\b",member[0],re.I) for member in members[index+1:])
+            if nominal and later_predicate and not earlier_vote and not tokens&material:continue
+            if nominal:
+                retained.append({'span':list(match.span()),'quote':match[0],'kind':'unbound_selection','direction':'unresolved'})
+        if retained:self.reply_independent_obligations[source_id]={'text':text,'units':retained}
+        else:self.reply_independent_obligations.pop(source_id,None)
+
     def propose_reply_role(self, source_id, record, text, patch):
         """Store uncertainty about an act separately from established conditions.
 
@@ -3205,6 +3286,7 @@ class LivePlan:
         parts=record['parts'];votes=[part['kind']=='accept' for part in parts if part['kind'] in {'accept','reject'}]
         if any(isinstance(part.get('meaning'),dict) and (part['meaning'].get('unknown') is True or part['meaning'].get('conditional') is True or part['meaning'].get('residuals') or part['meaning'].get('residual_spans')) for part in parts):return
         if votes and len(set(votes))==1 and all(part['kind'] in {'accept','reject','neutral'} for part in parts):
+            self.retain_reply_arguments(source_id,text,votes[0])
             scope=self.sources[source_id].get('reply_scope')
             if not scope or record.get('proposition')!=scope:return
             if votes[0] and re.search(r"\b(?:not|never|cannot|refuse|reject|decline)\b|n't\b",text,re.I):return
@@ -3478,7 +3560,7 @@ class LivePlan:
             if field is None:return True
             masked=normalized
             for value in values:masked=re.sub(r'(?<!\w)'+re.escape(str(value).casefold())+r'(?!\w)','',masked)
-            masked=re.sub(r"\b(?:it must be|i (?:need|want|require)|make (?:it|this|that))\b",'',masked)
+            masked=re.sub(r"\b(?:it must be|i(?:(?:'ll| will|'d| would))? (?:need|want|require)|make (?:it|this|that))\b",'',masked)
             if re.search(r'\b(?:must|needs?|requires?|required|should|ensure|assuming|unless|provided|except|arriv\w*|deliver\w*|ship\w*|wrapp?\w*|engrav\w*|receipt|warranty|seller|include|attach|insurance|add|spare|front desk)\b',masked):return True
         if re.search(r'\d|\b(?:two|three|four|five|six|seven|eight|nine|ten)\b',normalized):
             if field is None and self.permission_outline(source_id,text) is not None:return False
@@ -3561,6 +3643,13 @@ class LivePlan:
                     # Even a field value cannot own a second adjectival/factual
                     # predicate or an independent coordinated noun phrase.
                     if re.search(r'\b(?:and|but|with)\b',clause,re.I):return False
+                    if not self.property_reply_accounted(source_id,clause.replace(',', ' ')):
+                        # Only the actual first bound value occurrence is owned;
+                        # a repeated amount, unit/quantity or secondary scope
+                        # cannot inherit an answer label from that value.
+                        match=next((hit for value in values if (hit:=re.search(r'(?<!\w)'+re.escape(str(value))+r'(?!\w)',clause,re.I))),None)
+                        remainder=clause[:match.start()]+' '+clause[match.end():] if match else clause
+                        if re.search(r'\d|\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten)\b|\b(?:at|from|before|after|until|by|in|to|for|with|without|under|over|above|below|between)\s+\S',remainder,re.I):return False
                     continue
                 if re.search("\\b(?:i|we)(?:(?:'d| would)|(?:'m| am| are))?\\s+(?:(?:really|also|still)\\s+)?(?:want|need|require|like|prefer|expect|request|insist|after)\\b",clause,re.I):return False
                 if _property_rationale(clause) or _bound_speech_act(clause)=='context':continue
@@ -3636,7 +3725,7 @@ class LivePlan:
                     # not a product-kind/property lookup or an arbitrary tail.
                     field_words=set(_words(question.field))|{'type','kind','one'}
                     noun=r'(?: '+r'| '.join(re.escape(word) for word in sorted(field_words))+r')'
-                    lead=r"(?:please |kindly )?(?:(?:definitely|preferably|ideally) |(?:make (?:it|this|that)|it must be|(?:i(?:'d| would)? )?(?:go with|choose|pick|like|prefer|want|need|require)) )?(?:an? )?"
+                    lead=r"(?:please |kindly )?(?:(?:definitely|preferably|ideally) |(?:make (?:it|this|that)|it must be|(?:i(?:'d| would|'ll| will)? )?(?:go with|choose|pick|like|prefer|want|need|require)) )?(?:an? )?"
                     tail=r'(?:(?:'+noun+r')+)?(?: only| please| for sure| definitely)?(?: if (?:you can|possible|available))?'
                     matched=bool(re.fullmatch(lead+value+tail,part))
                 else:matched=bool(re.fullmatch(r"(?:i (?:do not|don't) want |not |without )"+value,part))
@@ -3685,6 +3774,8 @@ class LivePlan:
                 self.reply_semantic_unknowns[source_id]=text
                 self.reply_explicit_unknowns.add(source_id)
                 continue
+            if source.get('reply_scope') and source['reply_scope'].get('kind')!='meaning':
+                self.retain_reply_arguments(source_id,text,vote_claims[0] if vote_claims and len(set(vote_claims))==1 else None)
             if source.get('reply_scope',{}).get('kind')=='meaning':
                 self.consume_meaning_record(source_id,record,text,vote_claims)
                 continue
@@ -3749,8 +3840,9 @@ class LivePlan:
         if votes[0] and re.search(r"\b(?:not|never|cannot|no)\b|n't\b",normalized):return
         if votes[0]:
             self.reply_semantic_unknowns.pop(original,None);self.reply_source_debts.pop(original,None)
-            self.reply_action_ambiguities.pop(original,None);self.pending_reply_conditions.pop(original,None)
-            self.reply_resolutions.add(original)
+            self.reply_action_ambiguities.pop(original,None)
+            if original not in self.reply_independent_obligations:
+                self.pending_reply_conditions.pop(original,None);self.reply_resolutions.add(original)
             if proposal['kind']=='refusal':
                 _,_,procedure,_=self.reply_proposition(original)
                 if procedure:self.approval_refusals[procedure]=self.procedure_attempt_snapshots.get(procedure)
@@ -3792,6 +3884,10 @@ class LivePlan:
         grammar = set('i me my it its is be a an the to for of do does must need want require required please only also would like d should has have that this with in at now actually make can spend pay afford limit budget keep within still current no other requirements preference thanks thank you fine any nothing else not without don t'.split())
         for source_id, source in self.sources.items():
             if source_id == 'query' or source.get('role') != 'shopper' or source_id in self.reply_resolutions:
+                continue
+            if source_id in self.reply_independent_obligations:
+                debt=self.reply_independent_obligations[source_id]
+                self.pending_reply_conditions[source_id]={'text':debt['text'],'units':deepcopy(debt['units']),'reason':'Independent source arguments are not discharged by an act meaning vote.'}
                 continue
             text = _shopper_text(source.get('value'), typed=any(row.get('source_id')==source_id for row in self.runtime_authorities.values()))
             if text is None:
@@ -5068,6 +5164,7 @@ class LivePlan:
         self.condition_recovery()
         self.schedule_observed_question()
         self.stage_money_uncertainty(patch)
+        self.stage_unverified_budget()
         self.money_recovery()
         for reconciliation in patch.get('effect_reconciliations', []):
             source = self.sources.get(str(reconciliation.get('source_id')), {})
@@ -5475,7 +5572,7 @@ class LivePlan:
         self.normalize_result(observation, name, args, role, step, finished=finished)
         if kind == 'message':
             self.questions_used += 1
-            self.observe_money_answer(str(step),name,args,observation)
+            money_answered=self.observe_money_answer(str(step),name,args,observation)
             signature = _stable((name,args))
             withdrawal = self.reply_condition_questions.get(signature)
             polarity = _reply_polarity(observation)
@@ -5493,8 +5590,11 @@ class LivePlan:
                     valid=current==proposal['scope'] and not any(str(row.get('source_id'))==original for row in self.requirements.values())
                 if polarity is True and valid:
                     self.reply_semantic_unknowns.pop(original,None);self.reply_source_debts.pop(original,None)
-                    self.reply_action_ambiguities.pop(original,None);self.pending_reply_conditions.pop(original,None)
-                    self.reply_resolutions.add(original)
+                    self.reply_action_ambiguities.pop(original,None)
+                    if not withdrawal.get('semantic'):
+                        self.reply_independent_obligations.pop(original,None)
+                    if original not in self.reply_independent_obligations:
+                        self.pending_reply_conditions.pop(original,None);self.reply_resolutions.add(original)
                     if proposal and proposal['kind']=='refusal':
                         _,_,procedure,_=self.reply_proposition(original)
                         if procedure:self.approval_refusals[procedure]=self.procedure_attempt_snapshots.get(procedure)
@@ -5503,7 +5603,7 @@ class LivePlan:
                 # A clean answer to the registered role question has no second
                 # shopper duty; compound answers must be reconciled normally.
                 if polarity is not None:self.reply_resolutions.add(str(step))
-            elif signature not in self.revision_questions:
+            elif signature not in self.revision_questions and not money_answered:
                 approval_context = bool(role.get('procedure_id')) or any(binding[0] == signature for binding in self.procedure_actions.values())
                 if polarity is None and not _neutral_approval_attempt(observation) and (approval_context or _conditional_statement(observation)):
                     self.pending_reply_conditions[str(step)] = {'text':_reply_value(observation),'source_id':str(step)}

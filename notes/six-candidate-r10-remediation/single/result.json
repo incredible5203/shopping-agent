@@ -1,0 +1,119 @@
+{
+  "status": "SINGLE source and new test frozen; coordinated build/full artifact gate delegated to root",
+  "control_commit": "91307180f1887677429de67a94ae1bb53b814b59",
+  "focused_gate": {
+    "exit_code": 0,
+    "passed": 1525,
+    "deselected_other_family": 217,
+    "seconds": 124.67,
+    "new_cases_included": 130,
+    "stdout": "focused-source.stdout",
+    "stderr": "focused-source.stderr"
+  },
+  "native_runs": 72,
+  "literal_original_world_runs": 8,
+  "input_count": 85,
+  "stable_hashes": true,
+  "model_policy": {
+    "implementations/single_precision/agent.py": {
+      "equal_control": true,
+      "ast_sha256": "a0dd28322d93f4b8f9907b9ea79ad9aebf1ec36ebe4c14ac7e5ae36694fa1854"
+    },
+    "implementations/single_precision/alternate.py": {
+      "equal_control": true,
+      "ast_sha256": "e3c0cdebd9ee05f6951f675c0f8fa097869381f00d1ee858fa4227a28ed2b108"
+    }
+  },
+  "sources": {
+    "agent.py": {
+      "current_sha256": "deca9ab42e688bbf816ffe71a6c4b66136ce238ad361464cbf887e5d909f7093",
+      "control_sha256": "b2f7bc3b6e6ef881e88ac466a0709546ee28133bdfae7a8d55b959dbef58cba9",
+      "bytes": 329766,
+      "approved_model_policy_ast_equal": true
+    },
+    "alternate.py": {
+      "current_sha256": "d5ebb77cbe1951e74c6aaf9949d6979a0dde26bdb326c32a0bba25ade3af88a0",
+      "control_sha256": "12292353c70194d518d1e6a947eb0a605c9f1a86a139a927cd1de906abf2a752",
+      "bytes": 259341,
+      "approved_model_policy_ast_equal": true
+    }
+  },
+  "declaration_delta_against_control": {
+    "agent.py": {
+      "changed_declarations": [
+        "VerificationFSM",
+        "VerificationFSM.compile_checked",
+        "VerificationFSM.meaning_registration",
+        "VerificationFSM.reply",
+        "VerificationFSM.speech_clause_owner"
+      ],
+      "new_declarations": [
+        "VerificationFSM.scoped_withdrawal_answer"
+      ],
+      "removed_declarations": []
+    },
+    "alternate.py": {
+      "changed_declarations": [
+        "PrecisionProofs",
+        "PrecisionProofs.ask",
+        "PrecisionProofs.configure",
+        "PrecisionProofs.semantic_obligation",
+        "PrecisionProofs.speech_proof"
+      ],
+      "new_declarations": [
+        "PrecisionProofs.withdrawal_response"
+      ],
+      "removed_declarations": []
+    }
+  },
+  "protected_single_changes": [],
+  "authorized_external_shared_changes": [
+    "prepare_miners.py",
+    "prepare_six_miners.py",
+    "tests/test_mixed_alternate_contracts.py"
+  ],
+  "developmental_exclusions": [
+    "new-first: misplaced S0 diagnostic NameError; fixed before successful gate",
+    "new-second: two missing rich-context proofs and two invalid baseline no-completion expectations; repaired/corrected before successful gate",
+    "initial source-freeze: global assertion detected root/MIXED-authorized edits; corrected scope preserves own protected history",
+    "old assessment property_controls_v2 later rich positives: invalid shared-style input reuse; original bytes preserved and explicit retraction in new single.md"
+  ],
+  "limits": [
+    "offline scripted protocol evidence only; no model accuracy/live score or measured paid-token claim",
+    "fixed ordinary fake-complete decoders that ignore native diagnostic still stop",
+    "meaning recovery uses existing finite reserves and root limits",
+    "generated file size and complete rebuilt suite still require root gate"
+  ],
+  "evidence_sha256": {
+    "commands.md": "7d79cb0861ecbbde7fffdb2e7c9dc1364e293def3ef9b772284fef89b6bda65c",
+    "focused-source.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "focused-source.stdout": "174646707b96772f1207bba0335e0219c03d2cfdaff38f6716db5613cb350ed1",
+    "fresh-literal-property-v2.json": "3c51e7687432945b3dba000ab69c153653ebf8ef5269e9884d59e76f9b28157c",
+    "fresh-literal-property-v2.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fresh-literal-property-v2.stdout": "f045d4e3f0f8e368a8ff2eeaba7489cec8dff75888e5b6f1ec20006e49628c7f",
+    "fresh-literal-property.json": "a5a05ff563ad5d190e7945499ca01567f5f885d2a0fc09c3000badfb88cf443e",
+    "fresh-literal-property.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fresh-literal-property.stdout": "f045d4e3f0f8e368a8ff2eeaba7489cec8dff75888e5b6f1ec20006e49628c7f",
+    "fresh_property.py": "fc8cb4a5aeb49c404d1ef3dd52961ad11224095bd748ccff2936b8b9d982305f",
+    "native-comparison.json": "2a53b4572ba047bd361edc48d2e214af0d5dd581842911dd1c65ed6ffe28c079",
+    "native-comparison.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native-comparison.stdout": "d3c20051b0bbfa15bc1d889d1f36cc91cdce61e29f6ac851daca4d407c6bfffa",
+    "new-first.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "new-first.stdout": "63276e563d55fdf9584ea593269fef425263c47f72cbb6831d5cebbb3d47e66a",
+    "new-second.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "new-second.stdout": "091b8594dad28bfca8a2f1a4c38e85cc7cfcac17867c5e517d6ca29a155d9d97",
+    "new-third.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "new-third.stdout": "0b3231152ee9b727599dcea3e23ca764ce2da681734d55be2f9b025e480b2122",
+    "replay.py": "1c3e084710c254ab1a6755a2b2fb41eefe1700b5b2eaa5ece0422d74c7ad5d27",
+    "seal.py": "07561a8af3022c76888055f3ec40590eda4c715e4a128d41566f3160cf0f2d5c",
+    "source-after.json": "56dc2d0e4ba6107b5aea14851abc5637d8d14d5a15f7c730e5e498e0f954bd85",
+    "source-after.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source-after.stdout": "4f9e62c80a078d33421f66ebb47d4e837e29d8b8e0c184e54f7060308ec94ba9",
+    "source-freeze-v2.json": "56dc2d0e4ba6107b5aea14851abc5637d8d14d5a15f7c730e5e498e0f954bd85",
+    "source-freeze-v2.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source-freeze-v2.stdout": "5ba267f6409f99237aed0e621472a7b3c67147349ea71b6a05cc46d204535716",
+    "source-freeze.stderr": "b51b992a47f166b3708ebbe80556ec57caa47b6f2cb8a5a6171d7d13e1f67c1f",
+    "source-freeze.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verify.py": "57df894748ed3239af7aa76e83a8e3087508559077db776cd8a5e78c0aacb6b6"
+  }
+}

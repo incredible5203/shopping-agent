@@ -1,0 +1,10 @@
+Initial read-only inventory attempted to assert that every tracked test was
+unchanged. It correctly detected the coordinator-owned permitted MIXED
+alternative identity selector update, outside this worker's edit scope:
+
+Traceback (most recent call last):
+  File "<stdin>", line 10, in <module>
+AssertionError: ['tests/test_mixed_alternate_contracts.py']
+
+The final scoped inventory records this coordinator-owned exception explicitly;
+it does not weaken the MULTI tests or silently treat it as an unchanged file.

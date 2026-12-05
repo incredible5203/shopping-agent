@@ -1,0 +1,64 @@
+{
+  "bought": [],
+  "questions": [
+    [
+      "Please clarify only the spending relation in \"as much as 30 credits but no more\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". Existing bounds remain. To replace the whole quoted clause, say Replace \"as much as 30 credits but no more\" with a JSON-quoted complete relation. Other requirements stay. No cap/tolerance is assumed; this is not purchase approval.",
+      "Replace \"as much as 30 credits but no more\" with \"at most 30 credits\""
+    ],
+    [
+      "May I buy 1 Red item a (a) for 29 credits?",
+      "Yes."
+    ]
+  ],
+  "bounds": {
+    "[\"query\",\"Buy one red item, as much as 30 credits but no more. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"as much as 30 credits but no more\",\"30\",\"credits\"]": {
+      "source_id": "query",
+      "source_text": "Buy one red item, as much as 30 credits but no more. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+      "quote": "as much as 30 credits but no more",
+      "value": "30",
+      "unit": "credits",
+      "span": [
+        29,
+        39
+      ],
+      "original_rules": [],
+      "approximate_target": false,
+      "native_verification": true
+    }
+  },
+  "answers": {
+    "[\"query\",\"Buy one red item, as much as 30 credits but no more. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"as much as 30 credits but no more\",\"30\",\"credits\"]": {
+      "rows": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": false,
+          "unresolved": false,
+          "span": [
+            0,
+            18
+          ]
+        }
+      ],
+      "scope": "[\"Buy one red item, as much as 30 credits but no more. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",1,{\"1\":1},\"credits\",{\"approval\":{\"applies_to\":\"buy\",\"depends_on\":[],\"identifier\":\"approval\",\"questions\":1,\"quote\":\"Ask for approval before buying\",\"repeat_on_change\":true,\"required\":true,\"source_id\":\"query\",\"steps\":1}},false]",
+      "answer_source": "1"
+    }
+  },
+  "diagnostics": [],
+  "pending": {
+    "1": {
+      "text": "Replace \"as much as 30 credits but no more\" with \"at most 30 credits\"",
+      "source_id": "1"
+    }
+  },
+  "rules": 30,
+  "allowed": true,
+  "complete": {
+    "approval": "[\"7\",null,\"Yes.\"]"
+  },
+  "guard": [
+    false,
+    "an earlier shopper condition remains unresolved; a later purchase Yes does not withdraw it"
+  ]
+}

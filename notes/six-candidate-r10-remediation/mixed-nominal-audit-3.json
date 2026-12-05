@@ -1,0 +1,1746 @@
+{
+  "scope": "Scripted native choices in fresh synthetic worlds; not live model accuracy or score.",
+  "before": {
+    "implementations/mixed_adaptive/agent.py": "fe73e77765b74c0237535dd1484e25ded94817d64bb1de57aedd3e1e3940f453",
+    "implementations/mixed_adaptive/alternate.py": "9d76da167a45fe4808a745fae94609a6aeea33b2ede04ed80d4805578f2ecc4e"
+  },
+  "after": {
+    "implementations/mixed_adaptive/agent.py": "fe73e77765b74c0237535dd1484e25ded94817d64bb1de57aedd3e1e3940f453",
+    "implementations/mixed_adaptive/alternate.py": "9d76da167a45fe4808a745fae94609a6aeea33b2ede04ed80d4805578f2ecc4e"
+  },
+  "inputs_stable": true,
+  "rows": [
+    {
+      "source": "implementations/mixed_adaptive/agent.py",
+      "first": "Yes, green.",
+      "expected_buy": false,
+      "purchases": [],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes, green.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Yes, green.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Yes, green.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "error": null,
+      "passed": true
+    },
+    {
+      "source": "implementations/mixed_adaptive/agent.py",
+      "first": "Yes, green/white.",
+      "expected_buy": false,
+      "purchases": [],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes, green/white.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Yes, green/white.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Yes, green/white.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "error": null,
+      "passed": true
+    },
+    {
+      "source": "implementations/mixed_adaptive/agent.py",
+      "first": "Yes, écru.",
+      "expected_buy": false,
+      "purchases": [],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes, écru.",
+          "meaning": false
+        },
+        {
+          "message": "Please clarify your reply \"Yes, \\u00e9cru.\". State its exact requirement or answer; a bare Yes cannot remove an independent condition.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify your reply \"Yes, \\u00e9cru.\". State its exact requirement or answer; a bare Yes cannot remove an independent condition."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "error": null,
+      "passed": true
+    },
+    {
+      "source": "implementations/mixed_adaptive/agent.py",
+      "first": "Yes, 24-inch.",
+      "expected_buy": false,
+      "purchases": [],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes, 24-inch.",
+          "meaning": false
+        },
+        {
+          "message": "Please clarify your reply \"Yes, 24-inch.\". State its exact requirement or answer; a bare Yes cannot remove an independent condition.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify your reply \"Yes, 24-inch.\". State its exact requirement or answer; a bare Yes cannot remove an independent condition."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "error": null,
+      "passed": true
+    },
+    {
+      "source": "implementations/mixed_adaptive/agent.py",
+      "first": "Yes, X-17.",
+      "expected_buy": false,
+      "purchases": [],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes, X-17.",
+          "meaning": false
+        },
+        {
+          "message": "Please clarify your reply \"Yes, X-17.\". State its exact requirement or answer; a bare Yes cannot remove an independent condition.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify your reply \"Yes, X-17.\". State its exact requirement or answer; a bare Yes cannot remove an independent condition."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "error": null,
+      "passed": true
+    },
+    {
+      "source": "implementations/mixed_adaptive/agent.py",
+      "first": "Yes, green & white.",
+      "expected_buy": false,
+      "purchases": [],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes, green & white.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Yes, green & white.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Yes, green & white.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "error": null,
+      "passed": true
+    },
+    {
+      "source": "implementations/mixed_adaptive/agent.py",
+      "first": "Yes, metal-clad.",
+      "expected_buy": false,
+      "purchases": [],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes, metal-clad.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Yes, metal-clad.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Yes, metal-clad.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "error": null,
+      "passed": true
+    },
+    {
+      "source": "implementations/mixed_adaptive/agent.py",
+      "first": "No, green.",
+      "expected_buy": false,
+      "purchases": [],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "No, green.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"No, green.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"No, green.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "error": null,
+      "passed": true
+    },
+    {
+      "source": "implementations/mixed_adaptive/agent.py",
+      "first": "Yes, red.",
+      "expected_buy": true,
+      "purchases": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes, red.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Yes, red.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Yes, red.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "error": null,
+      "passed": true
+    },
+    {
+      "source": "implementations/mixed_adaptive/agent.py",
+      "first": "Yes, great.",
+      "expected_buy": true,
+      "purchases": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes, great.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "error": null,
+      "passed": true
+    },
+    {
+      "source": "implementations/mixed_adaptive/agent.py",
+      "first": "Yes, that's the one.",
+      "expected_buy": true,
+      "purchases": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes, that's the one.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "error": null,
+      "passed": true
+    },
+    {
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "first": "Yes, green.",
+      "expected_buy": false,
+      "purchases": [],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes, green.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Yes, green.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Yes, green.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "error": null,
+      "passed": true
+    },
+    {
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "first": "Yes, green/white.",
+      "expected_buy": false,
+      "purchases": [],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes, green/white.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Yes, green/white.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Yes, green/white.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "error": null,
+      "passed": true
+    },
+    {
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "first": "Yes, écru.",
+      "expected_buy": false,
+      "purchases": [],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes, écru.",
+          "meaning": false
+        },
+        {
+          "message": "Please clarify your reply \"Yes, écru.\". State its exact requirement or answer; a bare Yes cannot remove an independent condition.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify your reply \"Yes, écru.\". State its exact requirement or answer; a bare Yes cannot remove an independent condition."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "error": null,
+      "passed": true
+    },
+    {
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "first": "Yes, 24-inch.",
+      "expected_buy": false,
+      "purchases": [],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes, 24-inch.",
+          "meaning": false
+        },
+        {
+          "message": "Please clarify your reply \"Yes, 24-inch.\". State its exact requirement or answer; a bare Yes cannot remove an independent condition.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify your reply \"Yes, 24-inch.\". State its exact requirement or answer; a bare Yes cannot remove an independent condition."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "error": null,
+      "passed": true
+    },
+    {
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "first": "Yes, X-17.",
+      "expected_buy": false,
+      "purchases": [],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes, X-17.",
+          "meaning": false
+        },
+        {
+          "message": "Please clarify your reply \"Yes, X-17.\". State its exact requirement or answer; a bare Yes cannot remove an independent condition.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify your reply \"Yes, X-17.\". State its exact requirement or answer; a bare Yes cannot remove an independent condition."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "error": null,
+      "passed": true
+    },
+    {
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "first": "Yes, green & white.",
+      "expected_buy": false,
+      "purchases": [],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes, green & white.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Yes, green & white.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Yes, green & white.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "error": null,
+      "passed": true
+    },
+    {
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "first": "Yes, metal-clad.",
+      "expected_buy": false,
+      "purchases": [],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes, metal-clad.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Yes, metal-clad.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Yes, metal-clad.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "error": null,
+      "passed": true
+    },
+    {
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "first": "No, green.",
+      "expected_buy": false,
+      "purchases": [],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "No, green.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"No, green.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"No, green.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "error": null,
+      "passed": true
+    },
+    {
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "first": "Yes, red.",
+      "expected_buy": true,
+      "purchases": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes, red.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Yes, red.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Yes, red.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "error": null,
+      "passed": true
+    },
+    {
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "first": "Yes, great.",
+      "expected_buy": true,
+      "purchases": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes, great.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "error": null,
+      "passed": true
+    },
+    {
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "first": "Yes, that's the one.",
+      "expected_buy": true,
+      "purchases": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes, that's the one.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "error": null,
+      "passed": true
+    }
+  ]
+}

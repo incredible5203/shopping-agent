@@ -505,3 +505,35 @@ checkpoints. Scripted offline gains do not establish paid-cost savings, model
 accuracy, official scores, server acceptance or automatic baseline promotion.
 New reviews and future updates must preserve earlier evidence bytes and repeat
 source gates, committed-input builds and the entire rebuilt-artifact suite.
+
+## Tenth-review mandatory repairs
+
+The next mandatory repair uses primary identities v14 and independent
+alternative identities v12, retaining the same six fixed niches and filenames.
+Its implementation, corrections to earlier assessments, native reproductions
+and final delivery gates are recorded in
+`notes/six-candidate-r10-remediation.md`. Keep the original Wesley reviews,
+assessment and probe outputs immutable; a later correction belongs in a new
+record with the actual fresh-state inputs and contrary evidence.
+
+Retain an independently sourced selection or condition separately from act
+interpretation. Neither a false complete/approval label nor Yes to a
+meaning-only question withdraws an independently retained source obligation.
+Exact condition withdrawal and a real source correction have separate scoped
+authority. Preserve already-entailed source facts, honest refusal direction,
+ordinary identity, hard/soft distinctions, NOT/OR and independent siblings.
+Do not install product, colour or courtesy exception lists to fit a probe.
+
+Monetary verification failure can enter the existing bounded compilation
+repair only after other native request gates validate. A truthful repaired
+source-debt object still needs native validation and actual bounded shopper
+clarification; a repeated unsupported complete cap still fails. MIXED's native
+source-bound debt staging likewise does not establish an inclusive bound.
+Preserve literal units, every operand and original lower/equality conditions,
+actual reserves, separate purchase permission and conservative plan limits.
+Do not add inference attempts, automatic bound relaxation or thinking.
+
+Source-role evidence and test instances must each own fresh state. Do not
+credit an explanation-handling result when a preceding case overwrote the
+fixture's actual reply. Keep corrected metrics and finite liveness limits
+separate from official score, paid-model quality and server acceptance.

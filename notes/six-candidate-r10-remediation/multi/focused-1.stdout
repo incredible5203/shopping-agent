@@ -1,0 +1,46 @@
+........................................................................ [ 37%]
+................................................F.......F............... [ 75%]
+................................................                         [100%]
+=================================== FAILURES ===================================
+_ test_closed_deictic_permission_and_independent_tail[agent.py--Yes \u2014 that's the one for me, go ahead.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "Yes — that's the one for me, go ahead.", tail = ''
+
+    @pytest.mark.parametrize('first',["Yes — that's the one for me, go ahead.",
+        "Sure, you're good to go.","Yes, I'll go with your pick.",'Lovely, yes please.'])
+    @pytest.mark.parametrize('tail',['',' Include an adapter.'])
+    def test_closed_deictic_permission_and_independent_tail(target,first,tail):
+        world=h.World([h.product('a','Widget A',30)],QUERY,
+            shopper=lambda q,w:first+tail if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert bool(world.purchases) is (not tail),world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Your requirement "Yes — that\'s the one for me, go ahead... unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.']
+E       assert False is not ''
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x796a6dc93770>.purchases
+
+tests/test_multi_r10_remediation.py:59: AssertionError
+_ test_closed_deictic_permission_and_independent_tail[alternate.py--Yes \u2014 that's the one for me, go ahead.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "Yes — that's the one for me, go ahead.", tail = ''
+
+    @pytest.mark.parametrize('first',["Yes — that's the one for me, go ahead.",
+        "Sure, you're good to go.","Yes, I'll go with your pick.",'Lovely, yes please.'])
+    @pytest.mark.parametrize('tail',['',' Include an adapter.'])
+    def test_closed_deictic_permission_and_independent_tail(target,first,tail):
+        world=h.World([h.product('a','Widget A',30)],QUERY,
+            shopper=lambda q,w:first+tail if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert bool(world.purchases) is (not tail),world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'I still cannot establish unrepresented shopper clause fr... exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.']
+E       assert False is not ''
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x796a6ea508f0>.purchases
+
+tests/test_multi_r10_remediation.py:59: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_r10_remediation.py::test_closed_deictic_permission_and_independent_tail[agent.py--Yes \u2014 that's the one for me, go ahead.]
+FAILED tests/test_multi_r10_remediation.py::test_closed_deictic_permission_and_independent_tail[alternate.py--Yes \u2014 that's the one for me, go ahead.]
+2 failed, 190 passed in 12.68s

@@ -1,0 +1,1444 @@
+{
+  "scope": "Scripted native choices in fresh synthetic worlds; not live model accuracy or score.",
+  "before": {
+    "implementations/multi_optimizer/agent.py": "eb6788bdfb29e0ee9fa0ceeeab00a52cdca6f7b798987c34f280e4d5fcf504bb",
+    "implementations/multi_optimizer/alternate.py": "3d3001d73a82a6efd16bc9e1c95174736c4f1b3e537a6cb0d4bfc233f87d11ea"
+  },
+  "after": {
+    "implementations/multi_optimizer/agent.py": "eb6788bdfb29e0ee9fa0ceeeab00a52cdca6f7b798987c34f280e4d5fcf504bb",
+    "implementations/multi_optimizer/alternate.py": "3d3001d73a82a6efd16bc9e1c95174736c4f1b3e537a6cb0d4bfc233f87d11ea"
+  },
+  "inputs_stable": true,
+  "rows": [
+    {
+      "source": "implementations/multi_optimizer/agent.py",
+      "first": "Order it, but the green one.",
+      "expected_buy": false,
+      "purchases": [],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Order it, but the green one."
+        ],
+        [
+          "Your requirement \"the green one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Your requirement \"the green one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "passed": true
+    },
+    {
+      "source": "implementations/multi_optimizer/agent.py",
+      "first": "Order it, but the green/white one.",
+      "expected_buy": false,
+      "purchases": [],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Order it, but the green/white one."
+        ],
+        [
+          "Your requirement \"the green/white one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Your requirement \"the green/white one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "passed": true
+    },
+    {
+      "source": "implementations/multi_optimizer/agent.py",
+      "first": "Order it, but the écru one.",
+      "expected_buy": false,
+      "purchases": [],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Order it, but the écru one."
+        ],
+        [
+          "Your requirement \"the écru one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Your requirement \"the écru one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "passed": true
+    },
+    {
+      "source": "implementations/multi_optimizer/agent.py",
+      "first": "Order it, but the 24-inch one.",
+      "expected_buy": false,
+      "purchases": [],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Order it, but the 24-inch one."
+        ],
+        [
+          "Your requirement \"the 24-inch one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Your requirement \"the 24-inch one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "passed": true
+    },
+    {
+      "source": "implementations/multi_optimizer/agent.py",
+      "first": "Order it, but the X-17 one.",
+      "expected_buy": false,
+      "purchases": [],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Order it, but the X-17 one."
+        ],
+        [
+          "Your requirement \"the X-17 one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Your requirement \"the X-17 one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "passed": true
+    },
+    {
+      "source": "implementations/multi_optimizer/agent.py",
+      "first": "Order it, but the green & white one.",
+      "expected_buy": false,
+      "purchases": [],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Order it, but the green & white one."
+        ],
+        [
+          "Your requirement \"the green & white one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Your requirement \"the green & white one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "passed": true
+    },
+    {
+      "source": "implementations/multi_optimizer/agent.py",
+      "first": "Order it, but the metal-clad one.",
+      "expected_buy": false,
+      "purchases": [],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Order it, but the metal-clad one."
+        ],
+        [
+          "Your requirement \"the metal-clad one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Your requirement \"the metal-clad one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "passed": true
+    },
+    {
+      "source": "implementations/multi_optimizer/agent.py",
+      "first": "Yes, green.",
+      "expected_buy": false,
+      "purchases": [],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Yes, green."
+        ],
+        [
+          "Your requirement \"Yes, green\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Your requirement \"Yes, green\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "passed": true
+    },
+    {
+      "source": "implementations/multi_optimizer/agent.py",
+      "first": "No, the green one.",
+      "expected_buy": false,
+      "purchases": [],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "No, the green one."
+        ],
+        [
+          "Your requirement \"No, the green one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Your requirement \"No, the green one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "passed": true
+    },
+    {
+      "source": "implementations/multi_optimizer/agent.py",
+      "first": "Yes — that's the one for me, go ahead.",
+      "expected_buy": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Yes — that's the one for me, go ahead."
+        ],
+        [
+          "Does \"Yes — that's the one for me, go ahead\" mean only your acceptance of the exact proposal in \"May I buy 1 x Widget A (ID a); final payable 30 credits?\", with no additional request? This meaning clarification does not authorize an order.",
+          "Yes."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Does \"Yes — that's the one for me, go ahead\" mean only your acceptance of the exact proposal in \"May I buy 1 x Widget A (ID a); final payable 30 credits?\", with no additional request? This meaning clarification does not authorize an order."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "buy",
+          "args": {
+            "product_id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "passed": true
+    },
+    {
+      "source": "implementations/multi_optimizer/agent.py",
+      "first": "Lovely, yes please.",
+      "expected_buy": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Lovely, yes please."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "buy",
+          "args": {
+            "product_id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "passed": true
+    },
+    {
+      "source": "implementations/multi_optimizer/agent.py",
+      "first": "Sure, you're good to go.",
+      "expected_buy": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Sure, you're good to go."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "buy",
+          "args": {
+            "product_id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "passed": true
+    },
+    {
+      "source": "implementations/multi_optimizer/agent.py",
+      "first": "Yes, I'll go with your pick.",
+      "expected_buy": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Yes, I'll go with your pick."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "buy",
+          "args": {
+            "product_id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "passed": true
+    },
+    {
+      "source": "implementations/multi_optimizer/alternate.py",
+      "first": "Order it, but the green one.",
+      "expected_buy": false,
+      "purchases": [],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Order it, but the green one."
+        ],
+        [
+          "I still cannot establish unrepresented shopper clause from \"the green one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "I still cannot establish unrepresented shopper clause from \"the green one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "passed": true
+    },
+    {
+      "source": "implementations/multi_optimizer/alternate.py",
+      "first": "Order it, but the green/white one.",
+      "expected_buy": false,
+      "purchases": [],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Order it, but the green/white one."
+        ],
+        [
+          "I still cannot establish unrepresented shopper clause from \"the green/white one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "I still cannot establish unrepresented shopper clause from \"the green/white one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "passed": true
+    },
+    {
+      "source": "implementations/multi_optimizer/alternate.py",
+      "first": "Order it, but the écru one.",
+      "expected_buy": false,
+      "purchases": [],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Order it, but the écru one."
+        ],
+        [
+          "I still cannot establish unrepresented shopper clause from \"the écru one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "I still cannot establish unrepresented shopper clause from \"the écru one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "passed": true
+    },
+    {
+      "source": "implementations/multi_optimizer/alternate.py",
+      "first": "Order it, but the 24-inch one.",
+      "expected_buy": false,
+      "purchases": [],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Order it, but the 24-inch one."
+        ],
+        [
+          "I still cannot establish unrepresented shopper clause from \"the 24-inch one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "I still cannot establish unrepresented shopper clause from \"the 24-inch one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "passed": true
+    },
+    {
+      "source": "implementations/multi_optimizer/alternate.py",
+      "first": "Order it, but the X-17 one.",
+      "expected_buy": false,
+      "purchases": [],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Order it, but the X-17 one."
+        ],
+        [
+          "I still cannot establish unrepresented shopper clause from \"the X-17 one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "I still cannot establish unrepresented shopper clause from \"the X-17 one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "passed": true
+    },
+    {
+      "source": "implementations/multi_optimizer/alternate.py",
+      "first": "Order it, but the green & white one.",
+      "expected_buy": false,
+      "purchases": [],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Order it, but the green & white one."
+        ],
+        [
+          "I still cannot establish unrepresented shopper clause from \"the green & white one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "I still cannot establish unrepresented shopper clause from \"the green & white one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "passed": true
+    },
+    {
+      "source": "implementations/multi_optimizer/alternate.py",
+      "first": "Order it, but the metal-clad one.",
+      "expected_buy": false,
+      "purchases": [],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Order it, but the metal-clad one."
+        ],
+        [
+          "I still cannot establish unrepresented shopper clause from \"the metal-clad one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "I still cannot establish unrepresented shopper clause from \"the metal-clad one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "passed": true
+    },
+    {
+      "source": "implementations/multi_optimizer/alternate.py",
+      "first": "Yes, green.",
+      "expected_buy": false,
+      "purchases": [],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Yes, green."
+        ],
+        [
+          "I still cannot establish unrepresented shopper clause from \"Yes, green\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "I still cannot establish unrepresented shopper clause from \"Yes, green\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "passed": true
+    },
+    {
+      "source": "implementations/multi_optimizer/alternate.py",
+      "first": "No, the green one.",
+      "expected_buy": false,
+      "purchases": [],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "No, the green one."
+        ],
+        [
+          "I still cannot establish unrepresented shopper clause from \"No, the green one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "I still cannot establish unrepresented shopper clause from \"No, the green one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "passed": true
+    },
+    {
+      "source": "implementations/multi_optimizer/alternate.py",
+      "first": "Yes — that's the one for me, go ahead.",
+      "expected_buy": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Yes — that's the one for me, go ahead."
+        ],
+        [
+          "Does \"Yes — that's the one for me, go ahead\" give only your decision of acceptance about the exact selection in \"May I buy 1 x Widget A (ID a); final payable 30 credits?\", with no additional request? This meaning answer is not permission to place an order.",
+          "Yes."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Does \"Yes — that's the one for me, go ahead\" give only your decision of acceptance about the exact selection in \"May I buy 1 x Widget A (ID a); final payable 30 credits?\", with no additional request? This meaning answer is not permission to place an order."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "buy",
+          "args": {
+            "product_id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "passed": true
+    },
+    {
+      "source": "implementations/multi_optimizer/alternate.py",
+      "first": "Lovely, yes please.",
+      "expected_buy": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Lovely, yes please."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "buy",
+          "args": {
+            "product_id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "passed": true
+    },
+    {
+      "source": "implementations/multi_optimizer/alternate.py",
+      "first": "Sure, you're good to go.",
+      "expected_buy": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Sure, you're good to go."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "buy",
+          "args": {
+            "product_id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "passed": true
+    },
+    {
+      "source": "implementations/multi_optimizer/alternate.py",
+      "first": "Yes, I'll go with your pick.",
+      "expected_buy": true,
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Yes, I'll go with your pick."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "buy",
+          "args": {
+            "product_id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "passed": true
+    }
+  ]
+}

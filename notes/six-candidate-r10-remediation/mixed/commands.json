@@ -1,0 +1,257 @@
+{
+  "mode": "offline scripted actual entrypoints; no network or paid calls",
+  "final_sources": "final-source-freeze.json",
+  "intermediate_source_hashes": "Not all intermediate edit checkpoints were separately hashed; only explicitly bound final/control snapshots are authoritative. No missing intermediate hash is inferred.",
+  "commands": [
+    {
+      "label": "initial-focused",
+      "cwd": "private/oro",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0 python3 -m pytest -q -p no:cacheprovider tests/test_mixed_r10_remediation.py",
+      "exit_code": 1,
+      "result": "4 failed, 88 passed",
+      "interpretation": "Prior development: coordinated financial clause registration was too narrow.",
+      "outputs": {
+        "stdout": {
+          "path": "notes/six-candidate-r10-remediation/mixed/initial-focused.stdout",
+          "sha256": "39f5b9f9b6d90c8192d4036d720791cd3c5db711d53fc64cf2cf84b12e3e8295",
+          "bytes": 45532
+        },
+        "stderr": {
+          "path": "notes/six-candidate-r10-remediation/mixed/initial-focused.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "label": "second-focused",
+      "cwd": "private/oro",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0 python3 -m pytest -q -p no:cacheprovider tests/test_mixed_r10_remediation.py tests/test_mixed_specialization_common.py tests/test_mixed_r8_remediation.py",
+      "exit_code": 1,
+      "result": "29 failed, 1105 passed",
+      "interpretation": "Prior development only: 28 initial-appraisal compatibility failures plus duplicate X0 money-answer pending debt. A small source-ledger assignment changed during this run; it is not a stable checkpoint.",
+      "outputs": {
+        "stdout": {
+          "path": "notes/six-candidate-r10-remediation/mixed/second-focused.stdout",
+          "sha256": "08774f3c521f8cd916c87fa5bfddf73baea95ff2ff8ec36c8089891a5cef43c3",
+          "bytes": 369336
+        },
+        "stderr": {
+          "path": "notes/six-candidate-r10-remediation/mixed/second-focused.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "label": "third-focused",
+      "cwd": "private/oro",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0 python3 -m pytest -q -p no:cacheprovider tests/test_mixed_r10_remediation.py tests/test_mixed_specialization_common.py -k 'nominal or entailed or withdrawal or ordinary_compiled or native_money or contracted or fresh_runtime_meaning or generic_meaning'",
+      "exit_code": 0,
+      "result": "186 passed, 190 deselected",
+      "interpretation": "Prior source checkpoint; finite detached-value and ordinary financial fixes pass.",
+      "outputs": {
+        "stdout": {
+          "path": "notes/six-candidate-r10-remediation/mixed/third-focused.stdout",
+          "sha256": "ac713cdb12fdd93c6a0c0f9eda2448bd174f691daac8295367f420f59b7e7441",
+          "bytes": 277
+        },
+        "stderr": {
+          "path": "notes/six-candidate-r10-remediation/mixed/third-focused.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "label": "fourth-focused",
+      "cwd": "private/oro",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0 python3 -m pytest -q -p no:cacheprovider tests/test_mixed_r10_remediation.py",
+      "exit_code": 0,
+      "result": "120 passed",
+      "interpretation": "Prior source checkpoint and earlier new-test bytes.",
+      "outputs": {
+        "stdout": {
+          "path": "notes/six-candidate-r10-remediation/mixed/fourth-focused.stdout",
+          "sha256": "fd61f2b6a7170057882be85a6dc1366b2b9bb16837a9f0d426252e2af357f5b6",
+          "bytes": 181
+        },
+        "stderr": {
+          "path": "notes/six-candidate-r10-remediation/mixed/fourth-focused.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "label": "affected-source-gate",
+      "cwd": "private/oro",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0 python3 -m pytest -q -p no:cacheprovider tests/test_mixed_r10_remediation.py tests/test_mixed_r6_remediation.py tests/test_mixed_r7_remediation.py tests/test_mixed_specialization_policy.py tests/test_mixed_alternate_contracts.py",
+      "exit_code": 1,
+      "result": "3 failed, 1084 passed",
+      "interpretation": "Two real neutral-No accounting regressions repaired. One NEW fixture dropped requirements_complete when translating X1 goals; repaired only the new fixture.",
+      "outputs": {
+        "stdout": {
+          "path": "notes/six-candidate-r10-remediation/mixed/affected-source-gate.stdout",
+          "sha256": "0ab80d3fb874a51db613315ab0923291f9d128e5d580532d06918a13a41c8a63",
+          "bytes": 28406
+        },
+        "stderr": {
+          "path": "notes/six-candidate-r10-remediation/mixed/affected-source-gate.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "label": "final-focused",
+      "cwd": "private/oro",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0 python3 -m pytest -q -p no:cacheprovider tests/test_mixed_r10_remediation.py tests/test_mixed_r6_remediation.py -k 'r10 or literal_monetary_unit'",
+      "exit_code": 0,
+      "result": "142 passed, 230 deselected",
+      "interpretation": "Prior source checkpoint after bare-act correction; before generic reconstruction and complement guard.",
+      "outputs": {
+        "stdout": {
+          "path": "notes/six-candidate-r10-remediation/mixed/final-focused.stdout",
+          "sha256": "e45f516c7e0d30fd4dbd39e7d0c1c5a5a6e156f6b89f6ea0d6ab55f9162dbba2",
+          "bytes": 197
+        },
+        "stderr": {
+          "path": "notes/six-candidate-r10-remediation/mixed/final-focused.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "label": "final-source-gate",
+      "cwd": "private/oro",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0 python3 -m pytest -q -p no:cacheprovider tests/test_mixed_r10_remediation.py tests/test_mixed_r6_remediation.py tests/test_mixed_specialization_common.py tests/test_mixed_specialization_policy.py tests/test_mixed_alternate_contracts.py",
+      "exit_code": 0,
+      "result": "743 passed",
+      "interpretation": "Stable prior-source gate. Later changed-path property-price defect prevents treating it as final.",
+      "outputs": {
+        "stdout": {
+          "path": "notes/six-candidate-r10-remediation/mixed/final-source-gate.stdout",
+          "sha256": "677150ee6d71221abe33b42c73156e6e2719ba6bf3da56da3a65a4416eac6fbc",
+          "bytes": 911
+        },
+        "stderr": {
+          "path": "notes/six-candidate-r10-remediation/mixed/final-source-gate.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "label": "complement-focused",
+      "cwd": "private/oro",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0 python3 -m pytest -q -p no:cacheprovider tests/test_mixed_r10_remediation.py tests/test_mixed_r5_remediation.py tests/test_mixed_r6_remediation.py -k 'r10 or property or hidden'",
+      "exit_code": 130,
+      "result": null,
+      "interpretation": "Interrupted at 62 dots after a patch-script assertion left only X0 guard applied. No pass/failure summary and no acceptance claim.",
+      "outputs": {
+        "stdout": {
+          "path": "notes/six-candidate-r10-remediation/mixed/complement-focused.stdout",
+          "sha256": "4f51aa88a338ce8b5e2b5f579a6ec35c68528a3bb6f52cf8c4ceef8aca844fd2",
+          "bytes": 62
+        },
+        "stderr": {
+          "path": "notes/six-candidate-r10-remediation/mixed/complement-focused.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "label": "complement-focused-2",
+      "cwd": "private/oro",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0 python3 -m pytest -q -p no:cacheprovider tests/test_mixed_r10_remediation.py tests/test_mixed_r5_remediation.py tests/test_mixed_r6_remediation.py -k 'r10 or property or hidden'",
+      "exit_code": 0,
+      "result": "272 passed, 348 deselected",
+      "interpretation": "Stable complement repair checkpoint before adding spelled one to the fallback count grammar.",
+      "outputs": {
+        "stdout": {
+          "path": "notes/six-candidate-r10-remediation/mixed/complement-focused-2.stdout",
+          "sha256": "d149ee100b3dcfdd19dd40e88d2b66ae3565edda1b321cb9bbd7a18ac6e5dea6",
+          "bytes": 357
+        },
+        "stderr": {
+          "path": "notes/six-candidate-r10-remediation/mixed/complement-focused-2.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "label": "final-complement-source-gate",
+      "cwd": "private/oro",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0 python3 -m pytest -q -p no:cacheprovider tests/test_mixed_r10_remediation.py tests/test_mixed_specialization_policy.py tests/test_mixed_r6_remediation.py -k 'r10 or policy or literal_monetary_unit or property or hidden'",
+      "exit_code": 0,
+      "result": "321 passed, 150 deselected",
+      "interpretation": "Final source bytes; new-test bytes before last one-additional-unit twin only.",
+      "outputs": {
+        "stdout": {
+          "path": "notes/six-candidate-r10-remediation/mixed/final-complement-source-gate.stdout",
+          "sha256": "4efe8fa52f12c55fb1a4c47f8fcdc2cde3d1a15c23a5e10f3dfc24851d09790c",
+          "bytes": 437
+        },
+        "stderr": {
+          "path": "notes/six-candidate-r10-remediation/mixed/final-complement-source-gate.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "label": "final-extra-quantity",
+      "cwd": "private/oro",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0 python3 -m pytest -q -p no:cacheprovider tests/test_mixed_r10_remediation.py -k 'bound_value_does_not_own or actual_numeric_bound'",
+      "exit_code": 0,
+      "result": "32 passed, 138 deselected",
+      "interpretation": "Final source and final full new-test bytes; remaining 138 tests were covered by the immediately preceding unchanged-source gate.",
+      "outputs": {
+        "stdout": {
+          "path": "notes/six-candidate-r10-remediation/mixed/final-extra-quantity.stdout",
+          "sha256": "c9b5f4caa846dcfb3328080214cf8717e460b4b86656bb8777e721c100d01e72",
+          "bytes": 115
+        },
+        "stderr": {
+          "path": "notes/six-candidate-r10-remediation/mixed/final-extra-quantity.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    }
+  ],
+  "additional_evidence": [
+    {
+      "script": "record_boundary.py",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0 python3 notes/six-candidate-r10-remediation/mixed/record_boundary.py",
+      "stdout": "boundary.stdout",
+      "stderr": "boundary.stderr",
+      "result": "24 actual episodes; prior source boundary comparison retained."
+    },
+    {
+      "script": "record_boundary.py",
+      "command": "Import record_boundary.py with importlib.util; set module.HERE to notes/six-candidate-r10-remediation/mixed/final-boundary; call module.main() with the same offline environment. ROOT remains the actual private repository.",
+      "stdout": "final-boundary/stdout",
+      "stderr": "final-boundary/stderr",
+      "result": "24 actual episodes on exact final source/control hashes; full calls and questions in final-boundary/boundary-results.json."
+    },
+    {
+      "script": null,
+      "command": "Python inline actual P.hidden entrypoints for each candidate and replies \"I'll need LED at 1 US cents.\" / \"I'll need LED with a battery.\"",
+      "stdout": "property-money-boundary.stdout",
+      "stderr": "property-money-boundary.stderr",
+      "result": "Changed-path reproduction: both bought L02 at2400US cents despite extra source price1. Battery siblings blocked. This was repaired, not discarded."
+    },
+    {
+      "script": null,
+      "command": "Python inline money_episode(agent.py,X0, exact Replace of as much as30credits but no more, price29, claim=False, cap30); record native debt/answer/pending/guard state.",
+      "stdout": "money-failure-trace.json",
+      "stderr": "money-failure-trace.stderr",
+      "result": "Actual correction succeeded but was erroneously re-added pending by X0 observer; repaired source-local accounting."
+    }
+  ]
+}

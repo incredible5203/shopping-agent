@@ -22,7 +22,7 @@ from typing import Any
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = 'multi_optimizer'
-IMPLEMENTATION_ID = 'multi_optimizer.constraint_table.v13'
+IMPLEMENTATION_ID = 'multi_optimizer.constraint_table.v14'
 ABSENT = object()
 
 
@@ -301,10 +301,16 @@ def source_obligation(clause,ledger,claims,offers=()):
         surface=re.sub(r"\b(that|this|it)'s\b",r'\1 is',surface)
         # A copular identity modifier belongs to the closed deictic noun
         # phrase; it is not an unbound manner of carrying out a purchase.
-        if re.fullmatch(r'(?:this|that|it)(?: one)? is (?:[a-z]+ly )?(?:the )?one',surface):continue
+        if re.fullmatch(r'(?:this|that|it)(?: one)? is (?:[a-z]+ly )?(?:not )?(?:the )?one(?: for (?:me|us))?',surface):continue
+        # A modified nominal identifies a different required selection, even
+        # before its modifier can bind to an observed field. The bare closed
+        # deictic identity above has no such physical modifier.
+        if re.search(r'\b(?:the|my|our|this|that)\s+(?!(?:one|ones)\b)[^.!?;\n]+?\s+(?:one|ones)\b',surface):return True
+        if re.search(r'\b(?:the|this|that)\s+ones?\s+(?:that|which)\s+(?:is|are|has|have)\b',surface):return True
         if command_present and re.match(r'^(?:this|that|it)(?: one)? is [a-z]',surface):return True
         if re.search(r'\b[a-z]+ly\b',surface):return True
         if re.search(r'\b[a-z]+ing\s+(?:this|that|it)(?:\s+(?:one|selection|order|proposal))?\b',surface):return True
+    if roles and all(role is not None for role in roles) and not any(term and re.search(r'(?<!\w)'+re.escape(term)+r'(?!\w)',clause,re.I) for offer in offers for field,value in offer.values.items() if not field.startswith('@') for term in [field.replace('_',' '),value if isinstance(value,str) else '']):return False
     prep_scope=re.sub(r'\bto (?:buy|order|purchase|acquire|obtain|get|take|pick|choose|select) (?:this|that|it)(?: one| selection| order| proposal)?\b','',text)
     imperative=re.match(r'^please\s+([a-z]+)\b',text)
     if imperative and imperative[1] not in {'buy','order','purchase','acquire','obtain','get','take','pick','choose','select','go','proceed'}:return True
@@ -504,6 +510,10 @@ def proposal_unit_role(literal,vote):
     permission=re.fullmatch(r'(?:(?:you (?:can|may)|i will|let us) )?'+command+r'(?: '+deictic+r')?|(?:you (?:can|may) )?place (?:the|this|that) order|(?:please )?proceed(?: with '+deictic+r')?|go (?:ahead|on|for)(?: then)?(?: (?:with )?'+deictic+r')?|go for that one',core)
     if re.fullmatch(r'let us do '+deictic,core):permission=True
     if permission:return {'role':'authorization','arguments':['current_proposal']} if vote else None
+    recipient=re.fullmatch(r"you(?: are|'re) ([a-z]+) to (?:go|proceed)",core)
+    if recipient and proposal_orientation(recipient[1]) is True:return {'role':'recipient_permission','arguments':['current_proposal']} if vote else None
+    if re.fullmatch(r'i (?:will|would) go with (?:your|the|this|that) (?:pick|choice|selection|proposal)',core):return {'role':'selection_adoption','arguments':['current_proposal']} if vote else None
+    if re.fullmatch(r'(?:i (?:will|would) )?(?:decline|reject) '+deictic,core):return {'role':'selection_refusal','arguments':['current_proposal']} if not vote else None
     if re.fullmatch(r'let us (?:calmly )?(?:go with|proceed(?: with)?) '+deictic+r'|let us (?:calmly )?proceed|i give (?:my )?(?:permission|consent|authorization|approval) (?:for|to) '+deictic,core):
         return {'role':'speaker_authorization','arguments':['shopper','current_proposal']} if vote else None
     if re.fullmatch(r'count (?:me|us) in on '+deictic+r'|(?:that|this|it) will do (?:just )?fine|(?:i am )?(?:glad|happy|ready|content) to proceed',core):
@@ -683,6 +693,7 @@ def represented_clause(clause,literals,field='',item=''):
     if re.fullmatch(r"VALUE\s+is\s+what\s+I(?: am|'m)\s+after[ .!]*",text.strip(),re.I):return True
     if re.fullmatch(r'(?:the\s+)?VALUE\s+(?:version|variant|option|one)\s+is\s+what\s+I\s+need[ .!]*|I\s+am\s+looking\s+for\s+VALUE[ .!]*',text.strip(),re.I):return True
     if re.fullmatch(r"(?:I(?: would|'d) rather (?:have|choose|pick)|go for|go with)\s+(?:the\s+)?VALUE(?:\s+one)?(?:\s+instead)?[ .!]*",text.strip(),re.I):return True
+    if re.fullmatch(r'(?:get|find|choose|select|bring)\s+(?:me|us)\s+(?:the\s+)?VALUE(?:\s+(?:one|version|variant|option))?[ .!]*',text.strip(),re.I):return True
     text=re.sub(r"\b(?:yes|no|please|thanks|thank you|sure|okay|ok|oh|actually|exactly|really|still|only|though|instead|new|a|an|the|my|your|our|I|we|it|its|this|that|one|SUBJECT|is|are|be|has|have|does|do|to|must|should|needs?|wants?|require[sd]?|would like|would prefer|would want|as long as|provided|assuming|make sure|if|unless|in|of|for|not|without|different from|rather than|from|at or|never|at least|at most|less than|more than|no more than|no less than|short of|mark|under|below|up to|within|and|but|also|remains|stays|keep|prefer|optional|required|essential|drop|withdraw|remove|anymore|no longer|matter|change|replace|set|make|buy|order|budget|price|total|now|made|costs?|requirements?|say|buying|soft|hard|nonessential|alternative)\b",' ',text,flags=re.I)
     return not re.sub(r'VALUE|[\s,.;!:\-—–]+','',text)
 
@@ -2942,7 +2953,9 @@ class OptimizerEpisode:
                 failure=type(error).__name__
                 # The next bounded attempt repairs the same sourced operation;
                 # do not accept malformed semantic JSON or fabricate quote text.
-                payload['messages'][-1]['content']=json.dumps({**data,'repair':{'error_class':type(error).__name__,'detail':str(error)[:1600],'instruction':'Repair this exact failed obligation from source. Unique quote spans are computed locally. Preserve explicit incomplete coverage, unresolved needs and required actions.'}},ensure_ascii=False,default=str)
+                repair={'error_class':type(error).__name__,'detail':str(error)[:1600],'instruction':'Repair this exact failed obligation from source. Unique quote spans are computed locally. Preserve explicit incomplete coverage, unresolved needs and required actions.'}
+                if purpose=='compile' and hasattr(error,'monetary_diagnostic'):repair['monetary_diagnostic']=error.monetary_diagnostic
+                payload['messages'][-1]['content']=json.dumps({**data,'repair':repair},ensure_ascii=False,default=str)
             finally:
                 accounting=self.model.account(result,outcome)
                 self.emit('inference',purpose=purpose,model=model,thinking_requested=False,shape=shape,status=status if type(status) is int else None,outcome=outcome,payload_bytes=size,output_budget=request['max_tokens'],elapsed_seconds=max(0,time.monotonic()-started),specialist_attempts=self.model.specialist_attempts,**budget,**accounting)
@@ -3838,9 +3851,39 @@ class OptimizerEpisode:
         self.table.approved=None
         return False
 
+    def validate_compilation(self, value):
+        """Use an existing bounded retry to expose a monetary-only proof gap.
+
+        The tentative object never becomes episode state or authorization.
+        Every other native validation must pass before asking the compiler
+        for an exact monetary source object. An unchanged false complete
+        record cannot turn this diagnostic into a cap or environment call.
+        """
+        original=getattr(self,'money_compile_original',None)
+        if original is not None:
+            untouched=deepcopy(value);untouched.pop('money_uncertainty',None)
+            if untouched!=original:raise ValueError('monetary repair changed an independently validated request field')
+            return CandidateTable(self.query,self.tools,value,recover_money=True)
+        try:return CandidateTable(self.query,self.tools,value,recover_money=True)
+        except ValueError as initial:
+            if not isinstance(value,dict) or value.get('money_uncertainty') is not None or not value.get('budget'):raise
+            # A full-source placeholder is used only for validation. It is not
+            # emitted as a shopper question or accepted as the repaired quote.
+            tentative=deepcopy(value);tentative['money_uncertainty']={'quote':self.query}
+            try:
+                checked=CandidateTable(self.query,self.tools,tentative,recover_money=True)
+                if not any(row.get('money_debt') for row in checked.pending):raise initial
+            except (ValueError,TypeError,KeyError,AttributeError):raise initial
+            self.money_compile_original=deepcopy(value)
+            diagnostic=ValueError('the sourced money relation lacks native proof; only its exact source-debt record may be added')
+            diagnostic.monetary_diagnostic={'source':self.query,'budget':deepcopy(value['budget']),
+                'preserve_contract':hashlib.sha256(canonical(value).encode()).hexdigest(),
+                'instruction':'Keep every original field unchanged. Add money_uncertainty:{quote:the complete verbatim monetary clause, containing all literal monetary operands}. Do not invent a cap or omit independent duties. This source object will require a separate bounded shopper clarification.'}
+            raise diagnostic
+
     def run(self):
         self.emit('inference_policy',thinking_requested=False,reference_model_ignored=bool(getenv('SANDBOX_MODEL')),pin=bool(self.model.pin))
-        contract=self.infer('compile',{'request':self.query,'tools':self.tools,'opening':self.policy.get('opening'),'protocol':'candidate_table.v2'},validator=lambda value:CandidateTable(self.query,self.tools,value,recover_money=True))
+        contract=self.infer('compile',{'request':self.query,'tools':self.tools,'opening':self.policy.get('opening'),'protocol':'candidate_table.v2'},validator=self.validate_compilation)
         self.table=CandidateTable(self.query,self.tools,contract,recover_money=True)
         # An opening is evidence, never automatic shopper authority.
         if self.policy.get('opening') is not None:

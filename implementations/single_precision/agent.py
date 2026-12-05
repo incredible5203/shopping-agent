@@ -22,7 +22,7 @@ from typing import Any
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = "single_precision"
-IMPLEMENTATION_ID = "single_precision.verification_fsm.v13"
+IMPLEMENTATION_ID = "single_precision.verification_fsm.v14"
 MISSING = object()
 
 
@@ -575,8 +575,7 @@ class VerificationFSM:
         if self.uncovered_financial_unit(self.query):
             self.compile_error = {"reason": "unowned_financial_unit", "source": self.query}
             return False
-        if not self.money_debts and self.unresolved_money_comparison(self.query):
-            return False
+        monetary_verification_failed = not self.money_debts and self.unresolved_money_comparison(self.query)
         known_bounds = self.money_operators(self.query)
         if known_bounds:
             minimum = min(amount for amount, _, _ in known_bounds)
@@ -640,6 +639,13 @@ class VerificationFSM:
         if objective.get("mode", "none") != "none" and (not objective.get("quote") or objective["quote"] not in self.query):
             return False
         if not self.compile_semantics(raw):
+            return False
+        if monetary_verification_failed:
+            # Only after the independent request gates passed may the existing
+            # compile repair ask for source structure that the model omitted.
+            # A repeated fake-complete cap still fails; no shopper act occurs
+            # until a repaired partial ledger validates from the actual source.
+            self.compile_error = {"reason": "monetary_relation_verification", "money_debts": [{"quote": row["quote"], "amount": str(row["amount"]), "unit": row["unit"]} for row in discovered_debts], "instruction": "The native verifier cannot prove these exact monetary relations. Preserve the entire request and every other bound/duty. If money alone is unresolved, return the existing complete:false, coverage_complete:true, partial_reason:monetary_relation protocol with matching money_debts and a complete exact source ledger; only those debt clauses target budget as unresolved. Do not invent a cap or omit any source operand."}
             return False
         self.emit("compiled_request", items=len(self.items), conditions=len(seen_conditions), procedures=len(raw.get("procedures", [])), content_hash=fingerprint(raw))
         return True
@@ -2671,6 +2677,13 @@ class VerificationFSM:
                     background = r"(?:my|our|the)\s+(?:old|previous|former|last)\s+[a-z]+(?:\s+[a-z]+)?\s+[a-z]+ed(?:\s+(?:me|us|it|them|again|sometimes|often|always|[a-z]+ly))*"
                     if re.fullmatch(background, body, re.I):
                         return True
+                    # A present personal locative adjunct may explain this
+                    # exact committed value. The source-owned edge is required;
+                    # an arbitrary causal prefix or a new requested object is
+                    # not a proof. Entire extra predicates remain in the ledger.
+                    personal_location = r"(?:as|because|since)\s+(?:I|we)\s+[a-z]+\s+(?:from|at)\s+(?:(?:my|our|the)\s+)?[a-z]+(?:\s+[a-z]+)?"
+                    if re.fullmatch(personal_location, body, re.I) and not self.material_clause(body):
+                        return True
             targets = disposition.get("targets", [])
             if disposition.get("kind") == "answer" and targets and question.get("id") not in targets:
                 return False
@@ -3052,6 +3065,10 @@ class VerificationFSM:
             abstract |= bool(re.fullmatch(r"(?:this|that)(?:'s| is)\s+(?:exactly\s+)?the one", core, re.I))
             abstract |= bool(re.fullmatch(r"(?:buy|purchase|order)\s+(?:away|on|ahead)", core, re.I) and not re.search(r"ly$", core, re.I))
             abstract |= bool(re.fullmatch(r"sounds\s+[a-z]+\s+to\s+(?:me|us)", core, re.I))
+            # An agent-addressed state with a deictic continuation can be an
+            # uncertain permission act. Register it for a separate scoped
+            # answer; this never certifies approval from the model's label.
+            abstract |= bool(re.fullmatch(r"you(?:'re| are)\s+[a-z]+\s+to\s+(?:go|proceed)", core, re.I))
             abstract |= self.proposal_appraisal(core) or self.bound_purchase_act(core, question) or self.proposal_refusal(core, question, reading)
             if not abstract and not explanation:
                 if re.search(r"\b(?:it|this|that|one|they)(?:\x27s| is| are| has| have| looks| seems)\s+", core, re.I):
@@ -3073,7 +3090,7 @@ class VerificationFSM:
             if explanation:
                 if re.search(r"\b(?:insist|depends?|dependence|condition|requirement|obligation|expect|request|necessary|mandatory)\b",core,re.I):
                     return None
-                if not re.match(r"(?:because\s+)?(?:I|we|my|our)\b", core, re.I) or re.search(r"\b(?:will|shall|with|without|in|by|before|after|including|includes?|contains?|supports?|requires?)\b|\d", core, re.I):
+                if not re.match(r"(?:(?:because|since|as)\s+)?(?:I|we|my|our)\b", core, re.I) or re.search(r"\b(?:will|shall|with|without|in|by|before|after|including|includes?|contains?|supports?|requires?)\b|\d", core, re.I):
                     return None
         return {"kind": "explanation" if explanation else "decision", "fragments": list(residual), "text": text, "source": self.step, "question": copy.deepcopy(question), "revision": self.request_revision, "request": self.meaning_request(), "proposal": self.meaning_scope(question), "decision": next(iter(votes)) if len(votes) == 1 else None, "changes": copy.deepcopy(changes)}
 
@@ -3124,6 +3141,21 @@ class VerificationFSM:
             claims |= bool(roles)
         return True if claims else None
 
+    def scoped_withdrawal_answer(self, text, question):
+        if question.get("propositions") != ["revision_confirmation"] or question.get("root_kind") != "condition" or not str(question.get("id", "")).startswith("recover:condition:"):
+            return None
+        original = self.pending.get(question["id"][len("recover:"):], {})
+        if not original.get("retried") or original.get("root") != question.get("root") or self.recovery_attempts[question["root"]] != 1:
+            return None
+        if not original.get("quote") or original["quote"] not in str(question.get("message", "")):
+            return None
+        clauses = [re.sub(r"^(?:yes|sure|okay|ok)\b[ ,:]*", "", clause, flags=re.I).strip() for clause in self.reply_clauses(text)]
+        acts = [clause for clause in clauses if re.fullmatch(r"(?:please\s+)?withdraw\s+(?:it|that|this|that condition|this condition)", clause, re.I)]
+        context = r"(?:it|that|this)\s+(?:was|is)\s+(?:(?:just|only|merely)\s+)?(?:context|background|an? explanation|an? aside)"
+        if len(acts) == 1 and all(not clause or clause in acts or re.fullmatch(context, clause, re.I) for clause in clauses):
+            return True
+        return None
+
     def reply(self, response, question):
         def pend(key, reason, **values):
             kind = "condition" if key.startswith("condition:") else "revision" if key.startswith("revision:") else "reply"
@@ -3156,6 +3188,10 @@ class VerificationFSM:
             self.question_history[question["id"]] = {"answer": answer, "source": self.step}
             self.pending.pop(question["id"], None)
             return answer
+        withdrawal_answer = self.scoped_withdrawal_answer(text, question)
+        if withdrawal_answer is not None:
+            self.question_history[question["id"]] = {"answer": withdrawal_answer, "source": self.step, "proposition": "scoped_withdrawal"}
+            return withdrawal_answer
         meaning_answer = self.meaning_source_answer(text, question)
         if meaning_answer is not None:
             self.question_history[question["id"]] = {"answer": meaning_answer, "source": self.step, "proposition": "meaning_only"}

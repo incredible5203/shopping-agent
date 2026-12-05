@@ -1,0 +1,86 @@
+"""Seal or verify final R10 delivery records after every mandatory gate passes."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+OUTPUT = HERE / "records-manifest.json"
+
+
+def git(*args):
+    return subprocess.check_output(["git", "-C", str(ROOT), *args])
+
+
+def validate():
+    initial = json.loads((HERE / "before.json").read_text())
+    authority = json.loads((HERE / "delivery-gates.json").read_text())
+    required = {"source", "artifact-suite", "delivery", "structure", "history", "build", "matrix"}
+    assert set(authority) == required
+    checks = {}
+    for role, name in authority.items():
+        record = json.loads((HERE / name).read_text())
+        assert record["returncode"] == 0 and record["before"] == record["after"], role
+        checks[role] = record
+    suite_folder = (ROOT / checks["artifact-suite"]["command"][-1]).resolve()
+    assert suite_folder.is_relative_to(HERE)
+    suite = json.loads((suite_folder / "suite.json").read_text())
+    assert suite["file_disjoint"] and suite["exact_node_union"]
+    assert suite["counts"]["executed"] >= 12854
+    assert all(suite["counts"][key] == 0 for key in ("failures", "errors", "skipped"))
+    comparison = json.loads((HERE / "matrix-comparison.json").read_text())
+    assert len(comparison["cells"]) == 36
+    old = ROOT / initial["control_matrix"]["path"]
+    assert hashlib.sha256(old.read_bytes()).hexdigest() == initial["control_matrix"]["sha256"]
+    matrix_path = (ROOT / checks["matrix"]["command"][-1]).resolve()
+    assert matrix_path.is_relative_to(HERE)
+    current = json.loads(matrix_path.read_text())
+    assert len(current["results"]) == 576
+    assert current["source_sha256"] == initial["control_matrix"]["adapter_sha256"]
+    subprocess.check_call(["python3", str(HERE / "checkpoint.py"), "final"], cwd=ROOT)
+
+
+def files():
+    old = {row["path"]: row["git_blob"] for row in json.loads((HERE / "before.json").read_text())["original_files"]}
+    names = set(git("ls-files", "-z").decode().split("\0"))
+    names.update(git("ls-files", "--others", "--exclude-standard", "-z").decode().split("\0"))
+    result = []
+    for name in sorted(names - {"", str(OUTPUT.relative_to(ROOT))}):
+        data = (ROOT / name).read_bytes()
+        blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+        if name not in old or blob != old[name]:
+            result.append({"path": name, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()})
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--verify-only", action="store_true")
+    parser.add_argument("--committed", action="store_true")
+    args = parser.parse_args()
+    validate()
+    rows = files()
+    if args.verify_only:
+        record = json.loads(OUTPUT.read_text())
+        assert record["files"] == rows, "New or changed records after final seal"
+    else:
+        record = {"starting_commit": json.loads((HERE / "before.json").read_text())["starting_commit"],
+                  "build_input_commit": json.loads((ROOT / "miners/six-candidates.json").read_text())["source_commit"],
+                  "scope": "All new tracked/unignored task files and authorized changed originals. Git binds this manifest itself.",
+                  "files": rows}
+        with OUTPUT.open("x") as handle:
+            json.dump(record, handle, indent=2)
+            handle.write("\n")
+    if args.committed:
+        for row in rows + [{"path": str(OUTPUT.relative_to(ROOT))}]:
+            assert git("show", "HEAD:" + row["path"]) == (ROOT / row["path"]).read_bytes(), row["path"]
+        assert not git("status", "--porcelain").strip(), "Working tree is not clean"
+    print(json.dumps({"records_checked": len(rows), "committed": args.committed, "six_candidates": True}))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,29 @@
+........................................................................ [ 69%]
+...................F.F........FF                                         [100%]
+=================================== FAILURES ===================================
+_ test_causal_explanation_preserves_committed_value_via_source_owner_or_bounded_meaning[primary-True] _
+tests/test_single_r10_remediation.py:154: in test_causal_explanation_preserves_committed_value_via_source_owner_or_bounded_meaning
+    assert world.reply_count == (2 if rich else 3)
+E   assert 3 == 2
+E    +  where 3 = <test_independent_family_contracts.World object at 0x7975726b4ef0>.reply_count
+_ test_causal_explanation_preserves_committed_value_via_source_owner_or_bounded_meaning[alternate-True] _
+tests/test_single_r10_remediation.py:154: in test_causal_explanation_preserves_committed_value_via_source_owner_or_bounded_meaning
+    assert world.reply_count == (2 if rich else 3)
+E   assert 3 == 2
+E    +  where 3 = <test_independent_family_contracts.World object at 0x79757233b680>.reply_count
+_ test_r10_positive_effect_is_native_against_exact_delivered_control[primary] __
+tests/test_single_r10_remediation.py:172: in test_r10_positive_effect_is_native_against_exact_delivered_control
+    assert not before.purchases and after.purchases
+E   AssertionError: assert (not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x797571de5d60>.purchases
+_ test_r10_positive_effect_is_native_against_exact_delivered_control[alternate] _
+tests/test_single_r10_remediation.py:172: in test_r10_positive_effect_is_native_against_exact_delivered_control
+    assert not before.purchases and after.purchases
+E   AssertionError: assert (not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x79757276f7a0>.purchases
+=========================== short test summary info ============================
+FAILED tests/test_single_r10_remediation.py::test_causal_explanation_preserves_committed_value_via_source_owner_or_bounded_meaning[primary-True]
+FAILED tests/test_single_r10_remediation.py::test_causal_explanation_preserves_committed_value_via_source_owner_or_bounded_meaning[alternate-True]
+FAILED tests/test_single_r10_remediation.py::test_r10_positive_effect_is_native_against_exact_delivered_control[primary]
+FAILED tests/test_single_r10_remediation.py::test_r10_positive_effect_is_native_against_exact_delivered_control[alternate]
+4 failed, 100 passed in 7.68s

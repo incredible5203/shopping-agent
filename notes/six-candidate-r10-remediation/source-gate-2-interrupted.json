@@ -1,0 +1,31 @@
+{
+  "status": "interrupted; not an acceptance gate",
+  "returncode": 130,
+  "command": [
+    "python3",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "tests/test_single_r10_remediation.py",
+    "tests/test_multi_r10_remediation.py",
+    "tests/test_mixed_r10_remediation.py",
+    "tests/test_single_specialization_policy.py",
+    "tests/test_multi_specialization_policy.py",
+    "tests/test_mixed_specialization_policy.py",
+    "tests/test_single_specialization_common.py",
+    "tests/test_multi_specialization_common.py",
+    "tests/test_mixed_specialization_common.py",
+    "tests/test_single_partial_money_direction.py",
+    "tests/test_specialist_candidate_parity.py",
+    "tests/test_mixed_candidate_parity.py",
+    "tests/test_mixed_r8_remediation.py"
+  ],
+  "runner": "notes/six-candidate-r10-remediation/run_check.py source-gate-2",
+  "reason": "Worker independently reproduced an introduced mixed contracted-property answer swallowing a separate monetary complement; coordinator interrupted before authorizing that source/test fix.",
+  "interrupted_utc": "2026-12-05T12:03:30.766372+00:00",
+  "raw_log": "source-gate-2.log",
+  "raw_sha256": "3b666a54010808b0d5516171df8a15c56012dcf5c00457b01031c7d6ec0caad4",
+  "input_binding_limitation": "Runner was interrupted before its normal final JSON emission. This record does not reconstruct or claim a full before/after input inventory or final test count."
+}

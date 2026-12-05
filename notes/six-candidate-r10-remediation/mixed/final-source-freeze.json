@@ -1,0 +1,35 @@
+{
+  "implementations/mixed_adaptive/agent.py": {
+    "sha256": "03387e67fe941a86ca79cc26399c6bba30b31d4c1d002cf62614b81ab65f9e35",
+    "bytes": 500929,
+    "model_policy_ast": "fa8347835f564f6b16f2a3a5ddc2655ebe9c640a617d6310af4f1dd9011161f8",
+    "policy_matches_9130718": true,
+    "native_policy_methods": {
+      "schedule_observed_question": true
+    },
+    "identity": "mixed_adaptive.orchestrator.v14",
+    "below_900000_bytes": true
+  },
+  "implementations/mixed_adaptive/alternate.py": {
+    "sha256": "d789f69747492dac78bde79036da4aa307ed9d1f9c9977397bde0c79909a1ee6",
+    "bytes": 228350,
+    "model_policy_ast": "ef25d998260a1fac2329de825b2d7b45137722fd5d84d2ea3d5b8ae13421a9cf",
+    "policy_matches_9130718": true,
+    "native_policy_methods": {
+      "choose_action": true,
+      "progress": true
+    },
+    "identity": "mixed_adaptive.transaction_workflow.v12",
+    "below_900000_bytes": true
+  },
+  "tests/test_mixed_r10_remediation.py": {
+    "sha256": "eb309189a01c3c0f955c6ccba25354a42e73c14bce0f6ba35d45e52ca97bde11",
+    "bytes": 16171,
+    "model_policy_ast": null
+  },
+  "tests/test_mixed_alternate_contracts.py": {
+    "sha256": "2caafe17652d80ded5da43d0835c3aa13e6026b51d9165cdfe45a4bbed7a01ec",
+    "bytes": 21926,
+    "model_policy_ast": null
+  }
+}

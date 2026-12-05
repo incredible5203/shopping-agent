@@ -1,0 +1,213 @@
+FFFFFFFF
+=================================== FAILURES ===================================
+_ test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent[primary-False-99-100 credits is my limit] _
+tests/test_single_r10_remediation.py:70: in test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent
+    world, client, events = money_case(candidate, monkeypatch, source=source, price=price, strict=strict)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_single_r10_remediation.py:62: in money_case
+    client, events = run(module, monkeypatch, world, mutate, Proxy)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_single_six_remediation.py:43: in run
+    candidate.run_episode(episode, telemetry=events)
+implementations/single_precision/agent.py:4592: in run_episode
+    return machine.run()
+           ^^^^^^^^^^^^^
+implementations/single_precision/agent.py:4477: in run
+    if not self.compile():
+           ^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:517: in compile
+    return self.compile_checked(candidate=candidate)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:641: in compile_checked
+    if not self.compile_semantics(raw):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:726: in compile_semantics
+    if monetary_verification_failed:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'monetary_verification_failed' is not defined
+_ test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent[primary-False-99-A maximum spend of 100 credits] _
+tests/test_single_r10_remediation.py:70: in test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent
+    world, client, events = money_case(candidate, monkeypatch, source=source, price=price, strict=strict)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_single_r10_remediation.py:62: in money_case
+    client, events = run(module, monkeypatch, world, mutate, Proxy)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_single_six_remediation.py:43: in run
+    candidate.run_episode(episode, telemetry=events)
+implementations/single_precision/agent.py:4592: in run_episode
+    return machine.run()
+           ^^^^^^^^^^^^^
+implementations/single_precision/agent.py:4477: in run
+    if not self.compile():
+           ^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:517: in compile
+    return self.compile_checked(candidate=candidate)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:641: in compile_checked
+    if not self.compile_semantics(raw):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:726: in compile_semantics
+    if monetary_verification_failed:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'monetary_verification_failed' is not defined
+_ test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent[primary-False-99-A 100 credits ceiling] _
+tests/test_single_r10_remediation.py:70: in test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent
+    world, client, events = money_case(candidate, monkeypatch, source=source, price=price, strict=strict)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_single_r10_remediation.py:62: in money_case
+    client, events = run(module, monkeypatch, world, mutate, Proxy)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_single_six_remediation.py:43: in run
+    candidate.run_episode(episode, telemetry=events)
+implementations/single_precision/agent.py:4592: in run_episode
+    return machine.run()
+           ^^^^^^^^^^^^^
+implementations/single_precision/agent.py:4477: in run
+    if not self.compile():
+           ^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:517: in compile
+    return self.compile_checked(candidate=candidate)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:641: in compile_checked
+    if not self.compile_semantics(raw):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:726: in compile_semantics
+    if monetary_verification_failed:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'monetary_verification_failed' is not defined
+_ test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent[primary-False-99-My budget is around 100 credits] _
+tests/test_single_r10_remediation.py:70: in test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent
+    world, client, events = money_case(candidate, monkeypatch, source=source, price=price, strict=strict)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_single_r10_remediation.py:62: in money_case
+    client, events = run(module, monkeypatch, world, mutate, Proxy)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_single_six_remediation.py:43: in run
+    candidate.run_episode(episode, telemetry=events)
+implementations/single_precision/agent.py:4592: in run_episode
+    return machine.run()
+           ^^^^^^^^^^^^^
+implementations/single_precision/agent.py:4477: in run
+    if not self.compile():
+           ^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:517: in compile
+    return self.compile_checked(candidate=candidate)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:641: in compile_checked
+    if not self.compile_semantics(raw):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:726: in compile_semantics
+    if monetary_verification_failed:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'monetary_verification_failed' is not defined
+_ test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent[primary-False-100-100 credits is my limit] _
+tests/test_single_r10_remediation.py:70: in test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent
+    world, client, events = money_case(candidate, monkeypatch, source=source, price=price, strict=strict)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_single_r10_remediation.py:62: in money_case
+    client, events = run(module, monkeypatch, world, mutate, Proxy)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_single_six_remediation.py:43: in run
+    candidate.run_episode(episode, telemetry=events)
+implementations/single_precision/agent.py:4592: in run_episode
+    return machine.run()
+           ^^^^^^^^^^^^^
+implementations/single_precision/agent.py:4477: in run
+    if not self.compile():
+           ^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:517: in compile
+    return self.compile_checked(candidate=candidate)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:641: in compile_checked
+    if not self.compile_semantics(raw):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:726: in compile_semantics
+    if monetary_verification_failed:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'monetary_verification_failed' is not defined
+_ test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent[primary-False-100-A maximum spend of 100 credits] _
+tests/test_single_r10_remediation.py:70: in test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent
+    world, client, events = money_case(candidate, monkeypatch, source=source, price=price, strict=strict)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_single_r10_remediation.py:62: in money_case
+    client, events = run(module, monkeypatch, world, mutate, Proxy)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_single_six_remediation.py:43: in run
+    candidate.run_episode(episode, telemetry=events)
+implementations/single_precision/agent.py:4592: in run_episode
+    return machine.run()
+           ^^^^^^^^^^^^^
+implementations/single_precision/agent.py:4477: in run
+    if not self.compile():
+           ^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:517: in compile
+    return self.compile_checked(candidate=candidate)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:641: in compile_checked
+    if not self.compile_semantics(raw):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:726: in compile_semantics
+    if monetary_verification_failed:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'monetary_verification_failed' is not defined
+_ test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent[primary-False-100-A 100 credits ceiling] _
+tests/test_single_r10_remediation.py:70: in test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent
+    world, client, events = money_case(candidate, monkeypatch, source=source, price=price, strict=strict)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_single_r10_remediation.py:62: in money_case
+    client, events = run(module, monkeypatch, world, mutate, Proxy)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_single_six_remediation.py:43: in run
+    candidate.run_episode(episode, telemetry=events)
+implementations/single_precision/agent.py:4592: in run_episode
+    return machine.run()
+           ^^^^^^^^^^^^^
+implementations/single_precision/agent.py:4477: in run
+    if not self.compile():
+           ^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:517: in compile
+    return self.compile_checked(candidate=candidate)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:641: in compile_checked
+    if not self.compile_semantics(raw):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:726: in compile_semantics
+    if monetary_verification_failed:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'monetary_verification_failed' is not defined
+_ test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent[primary-False-100-My budget is around 100 credits] _
+tests/test_single_r10_remediation.py:70: in test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent
+    world, client, events = money_case(candidate, monkeypatch, source=source, price=price, strict=strict)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_single_r10_remediation.py:62: in money_case
+    client, events = run(module, monkeypatch, world, mutate, Proxy)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_single_six_remediation.py:43: in run
+    candidate.run_episode(episode, telemetry=events)
+implementations/single_precision/agent.py:4592: in run_episode
+    return machine.run()
+           ^^^^^^^^^^^^^
+implementations/single_precision/agent.py:4477: in run
+    if not self.compile():
+           ^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:517: in compile
+    return self.compile_checked(candidate=candidate)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:641: in compile_checked
+    if not self.compile_semantics(raw):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/single_precision/agent.py:726: in compile_semantics
+    if monetary_verification_failed:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NameError: name 'monetary_verification_failed' is not defined
+=========================== short test summary info ============================
+FAILED tests/test_single_r10_remediation.py::test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent[primary-False-99-100 credits is my limit]
+FAILED tests/test_single_r10_remediation.py::test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent[primary-False-99-A maximum spend of 100 credits]
+FAILED tests/test_single_r10_remediation.py::test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent[primary-False-99-A 100 credits ceiling]
+FAILED tests/test_single_r10_remediation.py::test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent[primary-False-99-My budget is around 100 credits]
+FAILED tests/test_single_r10_remediation.py::test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent[primary-False-100-100 credits is my limit]
+FAILED tests/test_single_r10_remediation.py::test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent[primary-False-100-A maximum spend of 100 credits]
+FAILED tests/test_single_r10_remediation.py::test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent[primary-False-100-A 100 credits ceiling]
+FAILED tests/test_single_r10_remediation.py::test_ordinary_contract_native_diagnostic_reaches_validated_partial_money_then_fresh_consent[primary-False-100-My budget is around 100 credits]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 8 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+8 failed in 2.45s
