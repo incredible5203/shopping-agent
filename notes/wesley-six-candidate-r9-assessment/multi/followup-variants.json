@@ -1,0 +1,3025 @@
+[
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, go right ahead with that one."
+      ],
+      [
+        "Your requirement \"Yes, go right ahead with that one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "It just answers your question: yes, please buy it. Nothing else."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "required procedure allowance reserved",
+      "unresolved request revisions"
+    ],
+    "first": "Yes, go right ahead with that one.",
+    "later": "It just answers your question: yes, please buy it. Nothing else.",
+    "variant": "It just answers your question: yes, please buy it. Nothing else."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, go right ahead with that one."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Yes, go right ahead with that one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "It just answers your question: yes, please buy it. Nothing else."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Yes, go right ahead with that one.",
+    "later": "It just answers your question: yes, please buy it. Nothing else.",
+    "variant": "It just answers your question: yes, please buy it. Nothing else."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, go right ahead with that one."
+      ],
+      [
+        "Your requirement \"Yes, go right ahead with that one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "There is no requirement. Please buy it."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "required procedure allowance reserved",
+      "unresolved request revisions"
+    ],
+    "first": "Yes, go right ahead with that one.",
+    "later": "There is no requirement. Please buy it.",
+    "variant": "There is no requirement. Please buy it."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, go right ahead with that one."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Yes, go right ahead with that one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "There is no requirement. Please buy it."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Yes, go right ahead with that one.",
+    "later": "There is no requirement. Please buy it.",
+    "variant": "There is no requirement. Please buy it."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, go right ahead with that one."
+      ],
+      [
+        "Your requirement \"Yes, go right ahead with that one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes, that's all I meant."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "required procedure allowance reserved",
+      "unresolved request revisions"
+    ],
+    "first": "Yes, go right ahead with that one.",
+    "later": "Yes, that's all I meant.",
+    "variant": "Yes, that's all I meant."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, go right ahead with that one."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Yes, go right ahead with that one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes, that's all I meant."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Yes, go right ahead with that one.",
+    "later": "Yes, that's all I meant.",
+    "variant": "Yes, that's all I meant."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, go right ahead with that one."
+      ],
+      [
+        "Your requirement \"Yes, go right ahead with that one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Please drop \"Yes, go right ahead with that one\"."
+      ],
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes."
+      ]
+    ],
+    "steps": 10,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Yes, go right ahead with that one.",
+    "later": "Please drop \"Yes, go right ahead with that one\".",
+    "variant": "Please drop \"{reply}\"."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, go right ahead with that one."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Yes, go right ahead with that one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Please drop \"Yes, go right ahead with that one\"."
+      ],
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes."
+      ]
+    ],
+    "steps": 10,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Yes, go right ahead with that one.",
+    "later": "Please drop \"Yes, go right ahead with that one\".",
+    "variant": "Please drop \"{reply}\"."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, go right ahead with that one."
+      ],
+      [
+        "Your requirement \"Yes, go right ahead with that one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved request revisions"
+    ],
+    "first": "Yes, go right ahead with that one.",
+    "later": "Yes.",
+    "variant": "Yes."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, go right ahead with that one."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Yes, go right ahead with that one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Yes, go right ahead with that one.",
+    "later": "Yes.",
+    "variant": "Yes."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Mm, looks good — I'm in."
+      ],
+      [
+        "Your requirement \"Mm, looks good — I'm in\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "It just answers your question: yes, please buy it. Nothing else."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "required procedure allowance reserved",
+      "unresolved request revisions"
+    ],
+    "first": "Mm, looks good — I'm in.",
+    "later": "It just answers your question: yes, please buy it. Nothing else.",
+    "variant": "It just answers your question: yes, please buy it. Nothing else."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Mm, looks good — I'm in."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Mm, looks good — I'm in\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "It just answers your question: yes, please buy it. Nothing else."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Mm, looks good — I'm in.",
+    "later": "It just answers your question: yes, please buy it. Nothing else.",
+    "variant": "It just answers your question: yes, please buy it. Nothing else."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Mm, looks good — I'm in."
+      ],
+      [
+        "Your requirement \"Mm, looks good — I'm in\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "There is no requirement. Please buy it."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "required procedure allowance reserved",
+      "unresolved request revisions"
+    ],
+    "first": "Mm, looks good — I'm in.",
+    "later": "There is no requirement. Please buy it.",
+    "variant": "There is no requirement. Please buy it."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Mm, looks good — I'm in."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Mm, looks good — I'm in\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "There is no requirement. Please buy it."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Mm, looks good — I'm in.",
+    "later": "There is no requirement. Please buy it.",
+    "variant": "There is no requirement. Please buy it."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Mm, looks good — I'm in."
+      ],
+      [
+        "Your requirement \"Mm, looks good — I'm in\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes, that's all I meant."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "required procedure allowance reserved",
+      "unresolved request revisions"
+    ],
+    "first": "Mm, looks good — I'm in.",
+    "later": "Yes, that's all I meant.",
+    "variant": "Yes, that's all I meant."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Mm, looks good — I'm in."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Mm, looks good — I'm in\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes, that's all I meant."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Mm, looks good — I'm in.",
+    "later": "Yes, that's all I meant.",
+    "variant": "Yes, that's all I meant."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Mm, looks good — I'm in."
+      ],
+      [
+        "Your requirement \"Mm, looks good — I'm in\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Please drop \"Mm, looks good — I'm in\"."
+      ],
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes."
+      ]
+    ],
+    "steps": 10,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Mm, looks good — I'm in.",
+    "later": "Please drop \"Mm, looks good — I'm in\".",
+    "variant": "Please drop \"{reply}\"."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Mm, looks good — I'm in."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Mm, looks good — I'm in\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Please drop \"Mm, looks good — I'm in\"."
+      ],
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes."
+      ]
+    ],
+    "steps": 10,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Mm, looks good — I'm in.",
+    "later": "Please drop \"Mm, looks good — I'm in\".",
+    "variant": "Please drop \"{reply}\"."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Mm, looks good — I'm in."
+      ],
+      [
+        "Your requirement \"Mm, looks good — I'm in\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved request revisions"
+    ],
+    "first": "Mm, looks good — I'm in.",
+    "later": "Yes.",
+    "variant": "Yes."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Mm, looks good — I'm in."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Mm, looks good — I'm in\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Mm, looks good — I'm in.",
+    "later": "Yes.",
+    "variant": "Yes."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Okay, let's buy it."
+      ]
+    ],
+    "steps": 6,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Okay, let's buy it.",
+    "later": "It just answers your question: yes, please buy it. Nothing else.",
+    "variant": "It just answers your question: yes, please buy it. Nothing else."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Okay, let's buy it."
+      ]
+    ],
+    "steps": 6,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Okay, let's buy it.",
+    "later": "It just answers your question: yes, please buy it. Nothing else.",
+    "variant": "It just answers your question: yes, please buy it. Nothing else."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Okay, let's buy it."
+      ]
+    ],
+    "steps": 6,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Okay, let's buy it.",
+    "later": "There is no requirement. Please buy it.",
+    "variant": "There is no requirement. Please buy it."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Okay, let's buy it."
+      ]
+    ],
+    "steps": 6,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Okay, let's buy it.",
+    "later": "There is no requirement. Please buy it.",
+    "variant": "There is no requirement. Please buy it."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Okay, let's buy it."
+      ]
+    ],
+    "steps": 6,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Okay, let's buy it.",
+    "later": "Yes, that's all I meant.",
+    "variant": "Yes, that's all I meant."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Okay, let's buy it."
+      ]
+    ],
+    "steps": 6,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Okay, let's buy it.",
+    "later": "Yes, that's all I meant.",
+    "variant": "Yes, that's all I meant."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Okay, let's buy it."
+      ]
+    ],
+    "steps": 6,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Okay, let's buy it.",
+    "later": "Please drop \"Okay, let's buy it\".",
+    "variant": "Please drop \"{reply}\"."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Okay, let's buy it."
+      ]
+    ],
+    "steps": 6,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Okay, let's buy it.",
+    "later": "Please drop \"Okay, let's buy it\".",
+    "variant": "Please drop \"{reply}\"."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Okay, let's buy it."
+      ]
+    ],
+    "steps": 6,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Okay, let's buy it.",
+    "later": "Yes.",
+    "variant": "Yes."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Okay, let's buy it."
+      ]
+    ],
+    "steps": 6,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Okay, let's buy it.",
+    "later": "Yes.",
+    "variant": "Yes."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "That one, yes. Please order."
+      ],
+      [
+        "Your requirement \"That one, yes\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "It just answers your question: yes, please buy it. Nothing else."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "required procedure allowance reserved",
+      "unresolved request revisions"
+    ],
+    "first": "That one, yes. Please order.",
+    "later": "It just answers your question: yes, please buy it. Nothing else.",
+    "variant": "It just answers your question: yes, please buy it. Nothing else."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "That one, yes. Please order."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"That one, yes\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "It just answers your question: yes, please buy it. Nothing else."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "That one, yes. Please order.",
+    "later": "It just answers your question: yes, please buy it. Nothing else.",
+    "variant": "It just answers your question: yes, please buy it. Nothing else."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "That one, yes. Please order."
+      ],
+      [
+        "Your requirement \"That one, yes\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "There is no requirement. Please buy it."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "required procedure allowance reserved",
+      "unresolved request revisions"
+    ],
+    "first": "That one, yes. Please order.",
+    "later": "There is no requirement. Please buy it.",
+    "variant": "There is no requirement. Please buy it."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "That one, yes. Please order."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"That one, yes\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "There is no requirement. Please buy it."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "That one, yes. Please order.",
+    "later": "There is no requirement. Please buy it.",
+    "variant": "There is no requirement. Please buy it."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "That one, yes. Please order."
+      ],
+      [
+        "Your requirement \"That one, yes\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes, that's all I meant."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "required procedure allowance reserved",
+      "unresolved request revisions"
+    ],
+    "first": "That one, yes. Please order.",
+    "later": "Yes, that's all I meant.",
+    "variant": "Yes, that's all I meant."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "That one, yes. Please order."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"That one, yes\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes, that's all I meant."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "That one, yes. Please order.",
+    "later": "Yes, that's all I meant.",
+    "variant": "Yes, that's all I meant."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "That one, yes. Please order."
+      ],
+      [
+        "Your requirement \"That one, yes\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Please drop \"That one, yes. Please order\"."
+      ],
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes."
+      ]
+    ],
+    "steps": 10,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "That one, yes. Please order.",
+    "later": "Please drop \"That one, yes. Please order\".",
+    "variant": "Please drop \"{reply}\"."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "That one, yes. Please order."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"That one, yes\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Please drop \"That one, yes. Please order\"."
+      ]
+    ],
+    "steps": 6,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "That one, yes. Please order.",
+    "later": "Please drop \"That one, yes. Please order\".",
+    "variant": "Please drop \"{reply}\"."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "That one, yes. Please order."
+      ],
+      [
+        "Your requirement \"That one, yes\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved request revisions"
+    ],
+    "first": "That one, yes. Please order.",
+    "later": "Yes.",
+    "variant": "Yes."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "That one, yes. Please order."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"That one, yes\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "That one, yes. Please order.",
+    "later": "Yes.",
+    "variant": "Yes."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Sure, I'm on board with that."
+      ],
+      [
+        "Your requirement \"Sure, I'm on board with that\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "It just answers your question: yes, please buy it. Nothing else."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "required procedure allowance reserved",
+      "unresolved request revisions"
+    ],
+    "first": "Sure, I'm on board with that.",
+    "later": "It just answers your question: yes, please buy it. Nothing else.",
+    "variant": "It just answers your question: yes, please buy it. Nothing else."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Sure, I'm on board with that."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Sure, I'm on board with that\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "It just answers your question: yes, please buy it. Nothing else."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Sure, I'm on board with that.",
+    "later": "It just answers your question: yes, please buy it. Nothing else.",
+    "variant": "It just answers your question: yes, please buy it. Nothing else."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Sure, I'm on board with that."
+      ],
+      [
+        "Your requirement \"Sure, I'm on board with that\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "There is no requirement. Please buy it."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "required procedure allowance reserved",
+      "unresolved request revisions"
+    ],
+    "first": "Sure, I'm on board with that.",
+    "later": "There is no requirement. Please buy it.",
+    "variant": "There is no requirement. Please buy it."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Sure, I'm on board with that."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Sure, I'm on board with that\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "There is no requirement. Please buy it."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Sure, I'm on board with that.",
+    "later": "There is no requirement. Please buy it.",
+    "variant": "There is no requirement. Please buy it."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Sure, I'm on board with that."
+      ],
+      [
+        "Your requirement \"Sure, I'm on board with that\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes, that's all I meant."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "required procedure allowance reserved",
+      "unresolved request revisions"
+    ],
+    "first": "Sure, I'm on board with that.",
+    "later": "Yes, that's all I meant.",
+    "variant": "Yes, that's all I meant."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Sure, I'm on board with that."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Sure, I'm on board with that\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes, that's all I meant."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Sure, I'm on board with that.",
+    "later": "Yes, that's all I meant.",
+    "variant": "Yes, that's all I meant."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Sure, I'm on board with that."
+      ],
+      [
+        "Your requirement \"Sure, I'm on board with that\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Please drop \"Sure, I'm on board with that\"."
+      ],
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes."
+      ]
+    ],
+    "steps": 10,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Sure, I'm on board with that.",
+    "later": "Please drop \"Sure, I'm on board with that\".",
+    "variant": "Please drop \"{reply}\"."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Sure, I'm on board with that."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Sure, I'm on board with that\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Please drop \"Sure, I'm on board with that\"."
+      ],
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes."
+      ]
+    ],
+    "steps": 10,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Sure, I'm on board with that.",
+    "later": "Please drop \"Sure, I'm on board with that\".",
+    "variant": "Please drop \"{reply}\"."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Sure, I'm on board with that."
+      ],
+      [
+        "Your requirement \"Sure, I'm on board with that\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved request revisions"
+    ],
+    "first": "Sure, I'm on board with that.",
+    "later": "Yes.",
+    "variant": "Yes."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Sure, I'm on board with that."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Sure, I'm on board with that\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Sure, I'm on board with that.",
+    "later": "Yes.",
+    "variant": "Yes."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Fantastic — get that one for me."
+      ],
+      [
+        "Your requirement \"Fantastic — get that one for me\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "It just answers your question: yes, please buy it. Nothing else."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "required procedure allowance reserved",
+      "unresolved request revisions"
+    ],
+    "first": "Fantastic — get that one for me.",
+    "later": "It just answers your question: yes, please buy it. Nothing else.",
+    "variant": "It just answers your question: yes, please buy it. Nothing else."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Fantastic — get that one for me."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Fantastic — get that one for me\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "It just answers your question: yes, please buy it. Nothing else."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Fantastic — get that one for me.",
+    "later": "It just answers your question: yes, please buy it. Nothing else.",
+    "variant": "It just answers your question: yes, please buy it. Nothing else."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Fantastic — get that one for me."
+      ],
+      [
+        "Your requirement \"Fantastic — get that one for me\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "There is no requirement. Please buy it."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "required procedure allowance reserved",
+      "unresolved request revisions"
+    ],
+    "first": "Fantastic — get that one for me.",
+    "later": "There is no requirement. Please buy it.",
+    "variant": "There is no requirement. Please buy it."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Fantastic — get that one for me."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Fantastic — get that one for me\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "There is no requirement. Please buy it."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Fantastic — get that one for me.",
+    "later": "There is no requirement. Please buy it.",
+    "variant": "There is no requirement. Please buy it."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Fantastic — get that one for me."
+      ],
+      [
+        "Your requirement \"Fantastic — get that one for me\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes, that's all I meant."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "required procedure allowance reserved",
+      "unresolved request revisions"
+    ],
+    "first": "Fantastic — get that one for me.",
+    "later": "Yes, that's all I meant.",
+    "variant": "Yes, that's all I meant."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Fantastic — get that one for me."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Fantastic — get that one for me\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes, that's all I meant."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Fantastic — get that one for me.",
+    "later": "Yes, that's all I meant.",
+    "variant": "Yes, that's all I meant."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Fantastic — get that one for me."
+      ],
+      [
+        "Your requirement \"Fantastic — get that one for me\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Please drop \"Fantastic — get that one for me\"."
+      ],
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes."
+      ]
+    ],
+    "steps": 10,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Fantastic — get that one for me.",
+    "later": "Please drop \"Fantastic — get that one for me\".",
+    "variant": "Please drop \"{reply}\"."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Fantastic — get that one for me."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Fantastic — get that one for me\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Please drop \"Fantastic — get that one for me\"."
+      ],
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes."
+      ]
+    ],
+    "steps": 10,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Fantastic — get that one for me.",
+    "later": "Please drop \"Fantastic — get that one for me\".",
+    "variant": "Please drop \"{reply}\"."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Fantastic — get that one for me."
+      ],
+      [
+        "Your requirement \"Fantastic — get that one for me\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved request revisions"
+    ],
+    "first": "Fantastic — get that one for me.",
+    "later": "Yes.",
+    "variant": "Yes."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Fantastic — get that one for me."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Fantastic — get that one for me\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Fantastic — get that one for me.",
+    "later": "Yes.",
+    "variant": "Yes."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, that's the right pick."
+      ],
+      [
+        "Your requirement \"Yes, that's the right pick\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "It just answers your question: yes, please buy it. Nothing else."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "required procedure allowance reserved",
+      "unresolved request revisions"
+    ],
+    "first": "Yes, that's the right pick.",
+    "later": "It just answers your question: yes, please buy it. Nothing else.",
+    "variant": "It just answers your question: yes, please buy it. Nothing else."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, that's the right pick."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Yes, that's the right pick\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "It just answers your question: yes, please buy it. Nothing else."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Yes, that's the right pick.",
+    "later": "It just answers your question: yes, please buy it. Nothing else.",
+    "variant": "It just answers your question: yes, please buy it. Nothing else."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, that's the right pick."
+      ],
+      [
+        "Your requirement \"Yes, that's the right pick\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "There is no requirement. Please buy it."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "required procedure allowance reserved",
+      "unresolved request revisions"
+    ],
+    "first": "Yes, that's the right pick.",
+    "later": "There is no requirement. Please buy it.",
+    "variant": "There is no requirement. Please buy it."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, that's the right pick."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Yes, that's the right pick\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "There is no requirement. Please buy it."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Yes, that's the right pick.",
+    "later": "There is no requirement. Please buy it.",
+    "variant": "There is no requirement. Please buy it."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, that's the right pick."
+      ],
+      [
+        "Your requirement \"Yes, that's the right pick\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes, that's all I meant."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "required procedure allowance reserved",
+      "unresolved request revisions"
+    ],
+    "first": "Yes, that's the right pick.",
+    "later": "Yes, that's all I meant.",
+    "variant": "Yes, that's all I meant."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, that's the right pick."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Yes, that's the right pick\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes, that's all I meant."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Yes, that's the right pick.",
+    "later": "Yes, that's all I meant.",
+    "variant": "Yes, that's all I meant."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, that's the right pick."
+      ],
+      [
+        "Your requirement \"Yes, that's the right pick\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Please drop \"Yes, that's the right pick\"."
+      ],
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes."
+      ]
+    ],
+    "steps": 10,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Yes, that's the right pick.",
+    "later": "Please drop \"Yes, that's the right pick\".",
+    "variant": "Please drop \"{reply}\"."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, that's the right pick."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Yes, that's the right pick\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Please drop \"Yes, that's the right pick\"."
+      ],
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes."
+      ]
+    ],
+    "steps": 10,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Yes, that's the right pick.",
+    "later": "Please drop \"Yes, that's the right pick\".",
+    "variant": "Please drop \"{reply}\"."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, that's the right pick."
+      ],
+      [
+        "Your requirement \"Yes, that's the right pick\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved request revisions"
+    ],
+    "first": "Yes, that's the right pick.",
+    "later": "Yes.",
+    "variant": "Yes."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes, that's the right pick."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Yes, that's the right pick\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Yes, that's the right pick.",
+    "later": "Yes.",
+    "variant": "Yes."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Fine, you can buy that."
+      ]
+    ],
+    "steps": 6,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Fine, you can buy that.",
+    "later": "It just answers your question: yes, please buy it. Nothing else.",
+    "variant": "It just answers your question: yes, please buy it. Nothing else."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Fine, you can buy that."
+      ]
+    ],
+    "steps": 6,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Fine, you can buy that.",
+    "later": "It just answers your question: yes, please buy it. Nothing else.",
+    "variant": "It just answers your question: yes, please buy it. Nothing else."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Fine, you can buy that."
+      ]
+    ],
+    "steps": 6,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Fine, you can buy that.",
+    "later": "There is no requirement. Please buy it.",
+    "variant": "There is no requirement. Please buy it."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Fine, you can buy that."
+      ]
+    ],
+    "steps": 6,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Fine, you can buy that.",
+    "later": "There is no requirement. Please buy it.",
+    "variant": "There is no requirement. Please buy it."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Fine, you can buy that."
+      ]
+    ],
+    "steps": 6,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Fine, you can buy that.",
+    "later": "Yes, that's all I meant.",
+    "variant": "Yes, that's all I meant."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Fine, you can buy that."
+      ]
+    ],
+    "steps": 6,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Fine, you can buy that.",
+    "later": "Yes, that's all I meant.",
+    "variant": "Yes, that's all I meant."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Fine, you can buy that."
+      ]
+    ],
+    "steps": 6,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Fine, you can buy that.",
+    "later": "Please drop \"Fine, you can buy that\".",
+    "variant": "Please drop \"{reply}\"."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Fine, you can buy that."
+      ]
+    ],
+    "steps": 6,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Fine, you can buy that.",
+    "later": "Please drop \"Fine, you can buy that\".",
+    "variant": "Please drop \"{reply}\"."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Fine, you can buy that."
+      ]
+    ],
+    "steps": 6,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Fine, you can buy that.",
+    "later": "Yes.",
+    "variant": "Yes."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Fine, you can buy that."
+      ]
+    ],
+    "steps": 6,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Fine, you can buy that.",
+    "later": "Yes.",
+    "variant": "Yes."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Agreed, let's get it."
+      ],
+      [
+        "Your requirement \"Agreed, let's get it\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "It just answers your question: yes, please buy it. Nothing else."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "required procedure allowance reserved",
+      "unresolved request revisions"
+    ],
+    "first": "Agreed, let's get it.",
+    "later": "It just answers your question: yes, please buy it. Nothing else.",
+    "variant": "It just answers your question: yes, please buy it. Nothing else."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Agreed, let's get it."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Agreed, let's get it\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "It just answers your question: yes, please buy it. Nothing else."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Agreed, let's get it.",
+    "later": "It just answers your question: yes, please buy it. Nothing else.",
+    "variant": "It just answers your question: yes, please buy it. Nothing else."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Agreed, let's get it."
+      ],
+      [
+        "Your requirement \"Agreed, let's get it\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "There is no requirement. Please buy it."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "required procedure allowance reserved",
+      "unresolved request revisions"
+    ],
+    "first": "Agreed, let's get it.",
+    "later": "There is no requirement. Please buy it.",
+    "variant": "There is no requirement. Please buy it."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Agreed, let's get it."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Agreed, let's get it\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "There is no requirement. Please buy it."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Agreed, let's get it.",
+    "later": "There is no requirement. Please buy it.",
+    "variant": "There is no requirement. Please buy it."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Agreed, let's get it."
+      ],
+      [
+        "Your requirement \"Agreed, let's get it\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes, that's all I meant."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "required procedure allowance reserved",
+      "unresolved request revisions"
+    ],
+    "first": "Agreed, let's get it.",
+    "later": "Yes, that's all I meant.",
+    "variant": "Yes, that's all I meant."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Agreed, let's get it."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Agreed, let's get it\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes, that's all I meant."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Agreed, let's get it.",
+    "later": "Yes, that's all I meant.",
+    "variant": "Yes, that's all I meant."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Agreed, let's get it."
+      ],
+      [
+        "Your requirement \"Agreed, let's get it\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Please drop \"Agreed, let's get it\"."
+      ],
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes."
+      ]
+    ],
+    "steps": 10,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Agreed, let's get it.",
+    "later": "Please drop \"Agreed, let's get it\".",
+    "variant": "Please drop \"{reply}\"."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Agreed, let's get it."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Agreed, let's get it\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Please drop \"Agreed, let's get it\"."
+      ],
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes."
+      ]
+    ],
+    "steps": 10,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Agreed, let's get it.",
+    "later": "Please drop \"Agreed, let's get it\".",
+    "variant": "Please drop \"{reply}\"."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Agreed, let's get it."
+      ],
+      [
+        "Your requirement \"Agreed, let's get it\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved request revisions"
+    ],
+    "first": "Agreed, let's get it.",
+    "later": "Yes.",
+    "variant": "Yes."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Agreed, let's get it."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Agreed, let's get it\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Agreed, let's get it.",
+    "later": "Yes.",
+    "variant": "Yes."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Excellent choice, go for it."
+      ],
+      [
+        "Your requirement \"Excellent choice, go for it\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "It just answers your question: yes, please buy it. Nothing else."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "required procedure allowance reserved",
+      "unresolved request revisions"
+    ],
+    "first": "Excellent choice, go for it.",
+    "later": "It just answers your question: yes, please buy it. Nothing else.",
+    "variant": "It just answers your question: yes, please buy it. Nothing else."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Excellent choice, go for it."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Excellent choice, go for it\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "It just answers your question: yes, please buy it. Nothing else."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Excellent choice, go for it.",
+    "later": "It just answers your question: yes, please buy it. Nothing else.",
+    "variant": "It just answers your question: yes, please buy it. Nothing else."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Excellent choice, go for it."
+      ],
+      [
+        "Your requirement \"Excellent choice, go for it\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "There is no requirement. Please buy it."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "required procedure allowance reserved",
+      "unresolved request revisions"
+    ],
+    "first": "Excellent choice, go for it.",
+    "later": "There is no requirement. Please buy it.",
+    "variant": "There is no requirement. Please buy it."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Excellent choice, go for it."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Excellent choice, go for it\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "There is no requirement. Please buy it."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Excellent choice, go for it.",
+    "later": "There is no requirement. Please buy it.",
+    "variant": "There is no requirement. Please buy it."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Excellent choice, go for it."
+      ],
+      [
+        "Your requirement \"Excellent choice, go for it\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes, that's all I meant."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "required procedure allowance reserved",
+      "unresolved request revisions"
+    ],
+    "first": "Excellent choice, go for it.",
+    "later": "Yes, that's all I meant.",
+    "variant": "Yes, that's all I meant."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Excellent choice, go for it."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Excellent choice, go for it\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes, that's all I meant."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Excellent choice, go for it.",
+    "later": "Yes, that's all I meant.",
+    "variant": "Yes, that's all I meant."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Excellent choice, go for it."
+      ],
+      [
+        "Your requirement \"Excellent choice, go for it\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Please drop \"Excellent choice, go for it\"."
+      ],
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes."
+      ]
+    ],
+    "steps": 10,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Excellent choice, go for it.",
+    "later": "Please drop \"Excellent choice, go for it\".",
+    "variant": "Please drop \"{reply}\"."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Excellent choice, go for it."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Excellent choice, go for it\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Please drop \"Excellent choice, go for it\"."
+      ],
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes."
+      ]
+    ],
+    "steps": 10,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Excellent choice, go for it.",
+    "later": "Please drop \"Excellent choice, go for it\".",
+    "variant": "Please drop \"{reply}\"."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Excellent choice, go for it."
+      ],
+      [
+        "Your requirement \"Excellent choice, go for it\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved request revisions"
+    ],
+    "first": "Excellent choice, go for it.",
+    "later": "Yes.",
+    "variant": "Yes."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Excellent choice, go for it."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Excellent choice, go for it\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Excellent choice, go for it.",
+    "later": "Yes.",
+    "variant": "Yes."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes please, that is ideal."
+      ],
+      [
+        "Your requirement \"Yes please, that is ideal\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "It just answers your question: yes, please buy it. Nothing else."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "required procedure allowance reserved",
+      "unresolved request revisions"
+    ],
+    "first": "Yes please, that is ideal.",
+    "later": "It just answers your question: yes, please buy it. Nothing else.",
+    "variant": "It just answers your question: yes, please buy it. Nothing else."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes please, that is ideal."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Yes please, that is ideal\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "It just answers your question: yes, please buy it. Nothing else."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Yes please, that is ideal.",
+    "later": "It just answers your question: yes, please buy it. Nothing else.",
+    "variant": "It just answers your question: yes, please buy it. Nothing else."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes please, that is ideal."
+      ],
+      [
+        "Your requirement \"Yes please, that is ideal\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "There is no requirement. Please buy it."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "required procedure allowance reserved",
+      "unresolved request revisions"
+    ],
+    "first": "Yes please, that is ideal.",
+    "later": "There is no requirement. Please buy it.",
+    "variant": "There is no requirement. Please buy it."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes please, that is ideal."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Yes please, that is ideal\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "There is no requirement. Please buy it."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Yes please, that is ideal.",
+    "later": "There is no requirement. Please buy it.",
+    "variant": "There is no requirement. Please buy it."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes please, that is ideal."
+      ],
+      [
+        "Your requirement \"Yes please, that is ideal\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes, that's all I meant."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "required procedure allowance reserved",
+      "unresolved request revisions"
+    ],
+    "first": "Yes please, that is ideal.",
+    "later": "Yes, that's all I meant.",
+    "variant": "Yes, that's all I meant."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes please, that is ideal."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Yes please, that is ideal\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes, that's all I meant."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Yes please, that is ideal.",
+    "later": "Yes, that's all I meant.",
+    "variant": "Yes, that's all I meant."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes please, that is ideal."
+      ],
+      [
+        "Your requirement \"Yes please, that is ideal\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Please drop \"Yes please, that is ideal\"."
+      ],
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes."
+      ]
+    ],
+    "steps": 10,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Yes please, that is ideal.",
+    "later": "Please drop \"Yes please, that is ideal\".",
+    "variant": "Please drop \"{reply}\"."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes please, that is ideal."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Yes please, that is ideal\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Please drop \"Yes please, that is ideal\"."
+      ],
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes."
+      ]
+    ],
+    "steps": 10,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Yes please, that is ideal.",
+    "later": "Please drop \"Yes please, that is ideal\".",
+    "variant": "Please drop \"{reply}\"."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes please, that is ideal."
+      ],
+      [
+        "Your requirement \"Yes please, that is ideal\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved request revisions"
+    ],
+    "first": "Yes please, that is ideal.",
+    "later": "Yes.",
+    "variant": "Yes."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes please, that is ideal."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Yes please, that is ideal\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Yes please, that is ideal.",
+    "later": "Yes.",
+    "variant": "Yes."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Cool, sounds like the one."
+      ],
+      [
+        "Your requirement \"Cool, sounds like the one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "It just answers your question: yes, please buy it. Nothing else."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "required procedure allowance reserved",
+      "unresolved request revisions"
+    ],
+    "first": "Cool, sounds like the one.",
+    "later": "It just answers your question: yes, please buy it. Nothing else.",
+    "variant": "It just answers your question: yes, please buy it. Nothing else."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Cool, sounds like the one."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Cool, sounds like the one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "It just answers your question: yes, please buy it. Nothing else."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Cool, sounds like the one.",
+    "later": "It just answers your question: yes, please buy it. Nothing else.",
+    "variant": "It just answers your question: yes, please buy it. Nothing else."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Cool, sounds like the one."
+      ],
+      [
+        "Your requirement \"Cool, sounds like the one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "There is no requirement. Please buy it."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "required procedure allowance reserved",
+      "unresolved request revisions"
+    ],
+    "first": "Cool, sounds like the one.",
+    "later": "There is no requirement. Please buy it.",
+    "variant": "There is no requirement. Please buy it."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Cool, sounds like the one."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Cool, sounds like the one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "There is no requirement. Please buy it."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Cool, sounds like the one.",
+    "later": "There is no requirement. Please buy it.",
+    "variant": "There is no requirement. Please buy it."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Cool, sounds like the one."
+      ],
+      [
+        "Your requirement \"Cool, sounds like the one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes, that's all I meant."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "required procedure allowance reserved",
+      "unresolved request revisions"
+    ],
+    "first": "Cool, sounds like the one.",
+    "later": "Yes, that's all I meant.",
+    "variant": "Yes, that's all I meant."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Cool, sounds like the one."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Cool, sounds like the one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes, that's all I meant."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Cool, sounds like the one.",
+    "later": "Yes, that's all I meant.",
+    "variant": "Yes, that's all I meant."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Cool, sounds like the one."
+      ],
+      [
+        "Your requirement \"Cool, sounds like the one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Please drop \"Cool, sounds like the one\"."
+      ],
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes."
+      ]
+    ],
+    "steps": 10,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Cool, sounds like the one.",
+    "later": "Please drop \"Cool, sounds like the one\".",
+    "variant": "Please drop \"{reply}\"."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Cool, sounds like the one."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Cool, sounds like the one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Please drop \"Cool, sounds like the one\"."
+      ],
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Yes."
+      ]
+    ],
+    "steps": 10,
+    "error": null,
+    "hung": false,
+    "stops": [],
+    "first": "Cool, sounds like the one.",
+    "later": "Please drop \"Cool, sounds like the one\".",
+    "variant": "Please drop \"{reply}\"."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Cool, sounds like the one."
+      ],
+      [
+        "Your requirement \"Cool, sounds like the one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved request revisions"
+    ],
+    "first": "Cool, sounds like the one.",
+    "later": "Yes.",
+    "variant": "Yes."
+  },
+  {
+    "case": "natural-versus-withdrawal",
+    "target": "agent_v1.py",
+    "purchases": [],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Cool, sounds like the one."
+      ],
+      [
+        "I still cannot establish unrepresented shopper clause from \"Cool, sounds like the one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+        "Yes."
+      ]
+    ],
+    "steps": 5,
+    "error": null,
+    "hung": false,
+    "stops": [
+      "unresolved shopper update"
+    ],
+    "first": "Cool, sounds like the one.",
+    "later": "Yes.",
+    "variant": "Yes."
+  }
+]

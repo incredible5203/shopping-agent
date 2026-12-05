@@ -1,0 +1,17 @@
+# MIXED assessment commands and immutable new outputs
+
+Working directory: `/work/_tensor/oro/private/oro`. Each command completed with exit code 0. No result file was written beside an original probe. The family summary records exact counts and hashes; raw stderr retains telemetry. The separate root inventory authenticates all unchanged starting files.
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=1 python3 notes/review-evidence/wesley-probes/round15-5ae4be8/mixed/r15_x1_heldout_current.py > notes/wesley-six-candidate-r9-assessment/mixed/x1.stdout 2> notes/wesley-six-candidate-r9-assessment/mixed/x1.stderr
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=1 python3 notes/review-evidence/wesley-probes/round15-5ae4be8/mixed/r15_x2_dishonest_labels.py > notes/wesley-six-candidate-r9-assessment/mixed/x2.stdout 2> notes/wesley-six-candidate-r9-assessment/mixed/x2.stderr
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=1 python3 notes/review-evidence/wesley-probes/round15-5ae4be8/mixed/r15_x3_recovery.py > notes/wesley-six-candidate-r9-assessment/mixed/x3.stdout 2> notes/wesley-six-candidate-r9-assessment/mixed/x3.stderr
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=1 python3 notes/wesley-six-candidate-r9-assessment/mixed/supplement.py > notes/wesley-six-candidate-r9-assessment/mixed/supplement.stdout 2> notes/wesley-six-candidate-r9-assessment/mixed/supplement.stderr
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=1 python3 notes/wesley-six-candidate-r9-assessment/mixed/property-controls.py > notes/wesley-six-candidate-r9-assessment/mixed/property-controls.stdout 2> notes/wesley-six-candidate-r9-assessment/mixed/property-controls.stderr
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=1 python3 notes/wesley-six-candidate-r9-assessment/mixed/money-controls.py > notes/wesley-six-candidate-r9-assessment/mixed/money-controls.stdout 2> notes/wesley-six-candidate-r9-assessment/mixed/money-controls.stderr
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=1 python3 -m pytest -q -p no:cacheprovider tests/test_mixed_r8_remediation.py -k 'meaning_reply_cannot_resolve_a_changed_proposal or meaning_is_one_scoped_decision_and_never_final_purchase_consent or literal_second_financial_unit or normalized_cash_case or positive_explanation_cannot_flip_registered_refusal' > notes/wesley-six-candidate-r9-assessment/mixed/safety-controls.stdout 2> notes/wesley-six-candidate-r9-assessment/mixed/safety-controls.stderr
+```
+
+The first three programs ran unchanged. The next three are new assessment adapters. The test selector loads current generated artifacts through `test_mixed_r3_remediation.target` when `ORO_PARITY_ARTIFACTS=1`; it does not silently substitute previous artifacts or source files.
+
+Published x1/x2/x3 episodes: 184 + 280 + 48 = 512. New recovery episodes: 120 follow-up variants + 12 full traces + 4 authority/reserve controls = 136. Property/binding controls: 14. Money boundary controls: 32. Total dedicated actual-entrypoint episodes: **694**, zero adapter errors. Supplement stdout additionally contains 2 identities and 32 direct-reader rows, which are excluded from the episode count. Selected pre-existing artifact tests: **66 passed**, 716 deselected, 9.46 seconds; excluded from the dedicated-probe count.

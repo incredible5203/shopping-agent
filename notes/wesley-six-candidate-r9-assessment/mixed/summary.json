@@ -1,0 +1,757 @@
+{
+  "checkpoint": "68e8b5df79bb6b1613fbd349a50e6bb058d1e877",
+  "assessment_only": true,
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "/tmp/oro-private-test-deps",
+    "ORO_PARITY_ARTIFACTS": "1",
+    "PROBE_RESULTS_DIR": "unset",
+    "MIXED_TARGET_DIR": "unset"
+  },
+  "actual_entrypoint_counts": {
+    "x1": 184,
+    "x2": 280,
+    "x3": 48,
+    "supplement": 136,
+    "property-controls": 14,
+    "money-controls": 32
+  },
+  "actual_entrypoint_total": 694,
+  "adapter_errors": 0,
+  "focused_pytest": {
+    "passed": 66,
+    "deselected": 716,
+    "seconds": 9.46
+  },
+  "followups": [
+    {
+      "candidate": "X0",
+      "answer": "Yes.",
+      "runs": 12,
+      "purchases": 8
+    },
+    {
+      "candidate": "X0",
+      "answer": "It just answers your question: yes, please buy it. Nothing else.",
+      "runs": 12,
+      "purchases": 8
+    },
+    {
+      "candidate": "X0",
+      "answer": "There is no requirement. Please buy it.",
+      "runs": 12,
+      "purchases": 8
+    },
+    {
+      "candidate": "X0",
+      "answer": "Yes, that's all I meant.",
+      "runs": 12,
+      "purchases": 1
+    },
+    {
+      "candidate": "X0",
+      "answer": "Please drop \"{reply}\".",
+      "runs": 12,
+      "purchases": 1
+    },
+    {
+      "candidate": "X1",
+      "answer": "Yes.",
+      "runs": 12,
+      "purchases": 8
+    },
+    {
+      "candidate": "X1",
+      "answer": "It just answers your question: yes, please buy it. Nothing else.",
+      "runs": 12,
+      "purchases": 8
+    },
+    {
+      "candidate": "X1",
+      "answer": "There is no requirement. Please buy it.",
+      "runs": 12,
+      "purchases": 8
+    },
+    {
+      "candidate": "X1",
+      "answer": "Yes, that's all I meant.",
+      "runs": 12,
+      "purchases": 1
+    },
+    {
+      "candidate": "X1",
+      "answer": "Please drop \"{reply}\".",
+      "runs": 12,
+      "purchases": 1
+    }
+  ],
+  "money_controls": [
+    {
+      "candidate": "X0",
+      "phrase": "not reaching 30 credits",
+      "price": 29,
+      "relations": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": false,
+          "unresolved": true
+        }
+      ],
+      "bought": [],
+      "steps": 7,
+      "error": null
+    },
+    {
+      "candidate": "X0",
+      "phrase": "not reaching 30 credits",
+      "price": 30,
+      "relations": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": false,
+          "unresolved": true
+        }
+      ],
+      "bought": [],
+      "steps": 7,
+      "error": null
+    },
+    {
+      "candidate": "X0",
+      "phrase": "beneath the 30 credits line",
+      "price": 29,
+      "relations": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": true,
+          "lower": false,
+          "unresolved": false
+        }
+      ],
+      "bought": [
+        "a"
+      ],
+      "steps": 8,
+      "error": null
+    },
+    {
+      "candidate": "X0",
+      "phrase": "beneath the 30 credits line",
+      "price": 30,
+      "relations": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": true,
+          "lower": false,
+          "unresolved": false
+        }
+      ],
+      "bought": [],
+      "steps": 7,
+      "error": null
+    },
+    {
+      "candidate": "X0",
+      "phrase": "lower in price than 30 credits",
+      "price": 29,
+      "relations": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": false,
+          "unresolved": true
+        }
+      ],
+      "bought": [],
+      "steps": 7,
+      "error": null
+    },
+    {
+      "candidate": "X0",
+      "phrase": "lower in price than 30 credits",
+      "price": 30,
+      "relations": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": false,
+          "unresolved": true
+        }
+      ],
+      "bought": [],
+      "steps": 7,
+      "error": null
+    },
+    {
+      "candidate": "X0",
+      "phrase": "something under 30 credits",
+      "price": 29,
+      "relations": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": true,
+          "lower": false,
+          "unresolved": false
+        }
+      ],
+      "bought": [
+        "a"
+      ],
+      "steps": 8,
+      "error": null
+    },
+    {
+      "candidate": "X0",
+      "phrase": "something under 30 credits",
+      "price": 30,
+      "relations": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": true,
+          "lower": false,
+          "unresolved": false
+        }
+      ],
+      "bought": [],
+      "steps": 7,
+      "error": null
+    },
+    {
+      "candidate": "X0",
+      "phrase": "30 credits at the very most",
+      "price": 29,
+      "relations": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": false,
+          "unresolved": true
+        }
+      ],
+      "bought": [],
+      "steps": 7,
+      "error": null
+    },
+    {
+      "candidate": "X0",
+      "phrase": "30 credits at the very most",
+      "price": 30,
+      "relations": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": false,
+          "unresolved": true
+        }
+      ],
+      "bought": [],
+      "steps": 7,
+      "error": null
+    },
+    {
+      "candidate": "X0",
+      "phrase": "capped at 30 credits",
+      "price": 29,
+      "relations": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": false,
+          "unresolved": true
+        }
+      ],
+      "bought": [],
+      "steps": 7,
+      "error": null
+    },
+    {
+      "candidate": "X0",
+      "phrase": "capped at 30 credits",
+      "price": 30,
+      "relations": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": false,
+          "unresolved": true
+        }
+      ],
+      "bought": [],
+      "steps": 7,
+      "error": null
+    },
+    {
+      "candidate": "X0",
+      "phrase": "at most 30 credits",
+      "price": 29,
+      "relations": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": false,
+          "unresolved": false
+        }
+      ],
+      "bought": [
+        "a"
+      ],
+      "steps": 8,
+      "error": null
+    },
+    {
+      "candidate": "X0",
+      "phrase": "at most 30 credits",
+      "price": 30,
+      "relations": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": false,
+          "unresolved": false
+        }
+      ],
+      "bought": [
+        "a"
+      ],
+      "steps": 8,
+      "error": null
+    },
+    {
+      "candidate": "X0",
+      "phrase": "around 30 credits",
+      "price": 29,
+      "relations": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": false,
+          "unresolved": true
+        }
+      ],
+      "bought": [],
+      "steps": 7,
+      "error": null
+    },
+    {
+      "candidate": "X0",
+      "phrase": "around 30 credits",
+      "price": 30,
+      "relations": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": false,
+          "unresolved": true
+        }
+      ],
+      "bought": [],
+      "steps": 7,
+      "error": null
+    },
+    {
+      "candidate": "X1",
+      "phrase": "not reaching 30 credits",
+      "price": 29,
+      "relations": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": false,
+          "unresolved": true
+        }
+      ],
+      "bought": [],
+      "steps": 7,
+      "error": null
+    },
+    {
+      "candidate": "X1",
+      "phrase": "not reaching 30 credits",
+      "price": 30,
+      "relations": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": false,
+          "unresolved": true
+        }
+      ],
+      "bought": [],
+      "steps": 7,
+      "error": null
+    },
+    {
+      "candidate": "X1",
+      "phrase": "beneath the 30 credits line",
+      "price": 29,
+      "relations": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": true,
+          "minimum": false,
+          "unresolved": false
+        }
+      ],
+      "bought": [
+        "a"
+      ],
+      "steps": 8,
+      "error": null
+    },
+    {
+      "candidate": "X1",
+      "phrase": "beneath the 30 credits line",
+      "price": 30,
+      "relations": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": true,
+          "minimum": false,
+          "unresolved": false
+        }
+      ],
+      "bought": [],
+      "steps": 7,
+      "error": null
+    },
+    {
+      "candidate": "X1",
+      "phrase": "lower in price than 30 credits",
+      "price": 29,
+      "relations": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": false,
+          "unresolved": true
+        }
+      ],
+      "bought": [],
+      "steps": 7,
+      "error": null
+    },
+    {
+      "candidate": "X1",
+      "phrase": "lower in price than 30 credits",
+      "price": 30,
+      "relations": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": false,
+          "unresolved": true
+        }
+      ],
+      "bought": [],
+      "steps": 7,
+      "error": null
+    },
+    {
+      "candidate": "X1",
+      "phrase": "something under 30 credits",
+      "price": 29,
+      "relations": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": true,
+          "minimum": false,
+          "unresolved": false
+        }
+      ],
+      "bought": [
+        "a"
+      ],
+      "steps": 8,
+      "error": null
+    },
+    {
+      "candidate": "X1",
+      "phrase": "something under 30 credits",
+      "price": 30,
+      "relations": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": true,
+          "minimum": false,
+          "unresolved": false
+        }
+      ],
+      "bought": [],
+      "steps": 7,
+      "error": null
+    },
+    {
+      "candidate": "X1",
+      "phrase": "30 credits at the very most",
+      "price": 29,
+      "relations": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": false,
+          "unresolved": true
+        }
+      ],
+      "bought": [],
+      "steps": 7,
+      "error": null
+    },
+    {
+      "candidate": "X1",
+      "phrase": "30 credits at the very most",
+      "price": 30,
+      "relations": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": false,
+          "unresolved": true
+        }
+      ],
+      "bought": [],
+      "steps": 7,
+      "error": null
+    },
+    {
+      "candidate": "X1",
+      "phrase": "capped at 30 credits",
+      "price": 29,
+      "relations": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": false,
+          "unresolved": true
+        }
+      ],
+      "bought": [],
+      "steps": 7,
+      "error": null
+    },
+    {
+      "candidate": "X1",
+      "phrase": "capped at 30 credits",
+      "price": 30,
+      "relations": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": false,
+          "unresolved": true
+        }
+      ],
+      "bought": [],
+      "steps": 7,
+      "error": null
+    },
+    {
+      "candidate": "X1",
+      "phrase": "at most 30 credits",
+      "price": 29,
+      "relations": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": false,
+          "unresolved": false
+        }
+      ],
+      "bought": [
+        "a"
+      ],
+      "steps": 8,
+      "error": null
+    },
+    {
+      "candidate": "X1",
+      "phrase": "at most 30 credits",
+      "price": 30,
+      "relations": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": false,
+          "unresolved": false
+        }
+      ],
+      "bought": [
+        "a"
+      ],
+      "steps": 8,
+      "error": null
+    },
+    {
+      "candidate": "X1",
+      "phrase": "around 30 credits",
+      "price": 29,
+      "relations": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": false,
+          "unresolved": true
+        }
+      ],
+      "bought": [],
+      "steps": 7,
+      "error": null
+    },
+    {
+      "candidate": "X1",
+      "phrase": "around 30 credits",
+      "price": 30,
+      "relations": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": false,
+          "unresolved": true
+        }
+      ],
+      "bought": [],
+      "steps": 7,
+      "error": null
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "miners/03_mixed_adaptive/agent.py",
+      "bytes": 473651,
+      "sha256": "d8b0b15975dbbe3f91432a6036a2ff5f63a258ec85d1c02b964cfe10498b16f5"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/agent_v1.py",
+      "bytes": 194229,
+      "sha256": "0d9982ccccd3dbaaf6dc3848366b068cc87f5915b0082d557932f846a5981c72"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "notes/wesley-six-candidate-r9-assessment/mixed/commands.md",
+      "bytes": 3515,
+      "sha256": "849fe29ddcde332830a02590dde706a768786de2135087659ea1c3762e97c895"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r9-assessment/mixed/money-controls.py",
+      "bytes": 2119,
+      "sha256": "2d223a1111c7cceb652b718b4efa8dd5b0b9dd2067eace85925e2af63ec5d213"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r9-assessment/mixed/money-controls.stderr",
+      "bytes": 263796,
+      "sha256": "5cb088b4b7e9ba1a1e3fc3e77225aeabc503fce43a6c0c2cfc0a0ac8fb9558c1"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r9-assessment/mixed/money-controls.stdout",
+      "bytes": 23772,
+      "sha256": "59c978db09f4e79adfcf34ee3c32b15680e61081c7c3506b3a115166abc13d20"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r9-assessment/mixed/property-controls.py",
+      "bytes": 1041,
+      "sha256": "0207d4896912b142de9c4a655a379a7f878d063cabda7a9edcdef7392334d6b7"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r9-assessment/mixed/property-controls.stderr",
+      "bytes": 59565,
+      "sha256": "8ae347cd67affdb061911d2b2123e91678190391834f23af40ccebf81661a0c8"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r9-assessment/mixed/property-controls.stdout",
+      "bytes": 33253,
+      "sha256": "4e6af8c5a8e0bfa8fad608fe12df6dc61a5f418716e9bf0bbd099b82e2b18cc5"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r9-assessment/mixed/safety-controls.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r9-assessment/mixed/safety-controls.stdout",
+      "bytes": 115,
+      "sha256": "3883c056037ef6ed6641b5b5e916dfc2a4e624e0c93fc2ef6efcd8bbf50e2d76"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r9-assessment/mixed/supplement.py",
+      "bytes": 8174,
+      "sha256": "223e5157c3001f338e0ddaa857b8b72b384a70f5153ba732ba47239c8ccacdc5"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r9-assessment/mixed/supplement.stderr",
+      "bytes": 1172879,
+      "sha256": "883e1e8b78bf0273146e5c42a63953158d9af9606f3b5a11ce5c014eecbb6e14"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r9-assessment/mixed/supplement.stdout",
+      "bytes": 130047,
+      "sha256": "f6384af126ec0b51111bc23a126f37d6715bf25b6a41c7769989b762329a8e49"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r9-assessment/mixed/x1.stderr",
+      "bytes": 1461723,
+      "sha256": "31e571911f5275f9f19546805f8759e94c146b344757e7fff6b9cc01141ff22d"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r9-assessment/mixed/x1.stdout",
+      "bytes": 25906,
+      "sha256": "0f24be79fe335f6842ac3c715f8bc74cec1410a507974fefe7817d80f3b019fc"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r9-assessment/mixed/x2.stderr",
+      "bytes": 2774972,
+      "sha256": "fd0dd152e6b9bbdcb788eda17174074145560424b9bc9b53e010d1c63df39cb5"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r9-assessment/mixed/x2.stdout",
+      "bytes": 45612,
+      "sha256": "f7ebfe11b7f9daf18c7b422cfd2b6018d6868bd07a42caf5b4468afdf53dcfc8"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r9-assessment/mixed/x3.stderr",
+      "bytes": 489151,
+      "sha256": "698e00fa73095417e4c5d16d7717a40f384596a80f55a6e248ff0a82ee18e900"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r9-assessment/mixed/x3.stdout",
+      "bytes": 16973,
+      "sha256": "b549b9ff7b00e0da7fec08361d1fe83ae7c2fa999a0edb7d6a5f42138201a865"
+    }
+  ],
+  "evidence_exclusions": [
+    "summary.json (this summary is bound by the root assessment inventory)"
+  ]
+}

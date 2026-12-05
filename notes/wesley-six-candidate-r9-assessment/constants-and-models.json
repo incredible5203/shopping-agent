@@ -1,0 +1,99 @@
+{
+  "previous_delivery": "0e4b26de57be8548a31923ce86f174501ec97a97",
+  "criterion": "unique AST string constants of >=60 characters",
+  "comparisons": [
+    {
+      "family": "single_precision",
+      "paths": [
+        "miners/01_single_precision/agent.py",
+        "miners/01_single_precision/agent_v1.py"
+      ],
+      "current_shared_count": 29,
+      "previous_shared_count": 19,
+      "added_shared_constants": [
+        "', with no separate requirement? This is not permission to buy. All already stated conditions remain.",
+        "(?:(?:I|we)\\s+(?:approve|consent)(?:\\s+(?:of|to))?\\s+(?:it|this|that)(?:\\s+one)?|you\\s+have\\s+(?:my|our)\\s+(?:approval|consent|permission|go-ahead))",
+        "(?:you(?:'ve| have)\\s+\\w+\\s+me|(?:(?:I(?:'m| am)\\s+)?\\w+\\s+with\\s+(?:this|that)\\s+(?:choice|selection))|(?:this|that)(?: one)?\\s+(?:suits?|satisfies?)\\s+me(?:\\s+\\w+)?|(?:this|that)(?:'ll| will)\\s+work)",
+        "\\b(?:budget|cap|ceiling|limit|maximum)(?:\\s+(?:of|is|to))?(?:\\s+now)?\\s*[:=]?\\s*$",
+        "\\b(?:don't know|do not know|not sure|unsure|cannot tell|can't tell|unknown|uncertain)\\b",
+        "\\b(?:don't know|do not know|not sure|unsure|cannot|can't|unknown|uncertain|not no|not not)\\b|(?:^|[:,])\\s*(?:no|false)\\s*(?:[.!]|$)",
+        "\\b(?:it|this|that|one|they)(?:\\x27s| is| are| has| have| looks| seems)\\s+",
+        "\\b(?:no|not|never)\\s+(?:only\\s+)?(?:approval|approv|permission|consent)",
+        "\\b(?:will|shall|with|without|in|by|before|after|including|includes?|contains?|supports?|requires?)\\b|\\d",
+        "approv(?:e|al|ing|ed)|permission|consent|reject(?:ion|ing|ed)?|refus(?:al|e|ing|ed)|explan(?:ation|atory)|context|answer(?:s|ed|ing)?|question|reply|message|requirement|condition"
+      ],
+      "removed_shared_constants": []
+    },
+    {
+      "family": "multi_optimizer",
+      "paths": [
+        "miners/02_multi_optimizer/agent.py",
+        "miners/02_multi_optimizer/agent_v1.py"
+      ],
+      "current_shared_count": 18,
+      "previous_shared_count": 12,
+      "added_shared_constants": [
+        "(?:\\bbudget(?:\\s+(?:of|is|to))?(?:\\s+now)?\\s*[:=]?|\\b(?:can|may)\\s+(?:spend|pay))\\s*$",
+        "(?:that|this|it)(?: is|'s) (?:not )?(?:exactly )?(?:the )?one",
+        "[?\\d]|\\b(?:if|unless|though|when|until|before|after|provided|without|in|for|from|by|need|require|must|should|include|make|ensure|rather than)\\b",
+        "^(?:(?:yes|yep|yeah|ok|okay|alright|sure|right|then|ah|oh)\\s+)+",
+        "i (?:[a-z]+|would [a-z]+|will [a-z]+)(?: of| on| about| to| with)? ",
+        "i would rather you (?:did not|didn.t) (?:buy|order|purchase) "
+      ],
+      "removed_shared_constants": []
+    },
+    {
+      "family": "mixed_adaptive",
+      "paths": [
+        "miners/03_mixed_adaptive/agent.py",
+        "miners/03_mixed_adaptive/agent_v1.py"
+      ],
+      "current_shared_count": 26,
+      "previous_shared_count": 20,
+      "added_shared_constants": [
+        "(?:(?:yes|yep|okay|fine)[, ]+)?(\\d+(?:\\.\\d+)?)\\s+(.+?)\\s+is fine",
+        "(?:this|that)(?:'s| is) (?:exactly )?(?:not )?(?:the )?one|[a-z]+ then",
+        ". State its exact requirement or answer; a bare Yes cannot remove an independent condition.",
+        "? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+        "\\b(?:i have|i've got) (?:a|some|an explicit|a strong) preference\\b|\\b(?:am|'m) (?:very |quite )?(?:picky|particular|fussy)\\b",
+        "\\b(?:rotate|repaint|paint|engrave|modify|configure|install|before|after|though|must|needs?|requires?|include|receipt)\\b|\\bmake (?:sure|certain)\\b|\\bmake (?:it|this|that)\\s+\\S|\\b(?:it|this|that) (?:can't|cannot)\\b|\\b(?:i|we) (?:want|need|require)\\s+.+?\\b|\\b(?:with|in|to|at) (?:an?|the|my|our|[a-z]+er|plain)\\b",
+        "\\s*(?:(?:actually|now)\\s+)?(?:(?:(?:my|the|our)\\s+)?budget\\s*(?:is\\s+)?(?:now\\s+)?|(?:i|we)\\s+can\\s+(?:spend|pay|afford)\\s+)"
+      ],
+      "removed_shared_constants": [
+        "? Yes confirms that meaning, with no added request in that reply. All other requirements stay."
+      ]
+    }
+  ],
+  "inference_policies": [
+    {
+      "path": "miners/01_single_precision/agent.py",
+      "one_policy_class": true,
+      "policy_matches_previous_delivery": true
+    },
+    {
+      "path": "miners/01_single_precision/agent_v1.py",
+      "one_policy_class": true,
+      "policy_matches_previous_delivery": true
+    },
+    {
+      "path": "miners/02_multi_optimizer/agent.py",
+      "one_policy_class": true,
+      "policy_matches_previous_delivery": true
+    },
+    {
+      "path": "miners/02_multi_optimizer/agent_v1.py",
+      "one_policy_class": true,
+      "policy_matches_previous_delivery": true
+    },
+    {
+      "path": "miners/03_mixed_adaptive/agent.py",
+      "one_policy_class": true,
+      "policy_matches_previous_delivery": true
+    },
+    {
+      "path": "miners/03_mixed_adaptive/agent_v1.py",
+      "one_policy_class": true,
+      "policy_matches_previous_delivery": true
+    }
+  ]
+}
