@@ -1,0 +1,74 @@
+{
+  "commands": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0 python3 -m pytest -q -p no:cacheprovider tests/test_mixed_r3_remediation.py -k matched_suite_money_and_incompatible_unit_control",
+      "cwd": "private/oro",
+      "exit_code": 1,
+      "outcome": "2 failed, 2 passed, 184 deselected; prior source",
+      "outputs": {
+        "stdout": {
+          "path": "notes/six-candidate-r10-remediation/mixed-post-build/source-test.stdout",
+          "sha256": "a64b98fb7a794d503cd01fb40f1dcff6c5bc6b11e50aa8e139263155b7698658",
+          "bytes": 3313
+        },
+        "stderr": {
+          "path": "notes/six-candidate-r10-remediation/mixed-post-build/source-test.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=1 python3 -m pytest -q -p no:cacheprovider tests/test_mixed_r3_remediation.py -k matched_suite_money_and_incompatible_unit_control",
+      "cwd": "private/oro",
+      "exit_code": 1,
+      "outcome": "2 failed, 2 passed, 184 deselected; prior artifact",
+      "outputs": {
+        "stdout": {
+          "path": "notes/six-candidate-r10-remediation/mixed-post-build/artifact-test.stdout",
+          "sha256": "14649754ffa1cb850bf0ce6ef3205b154798acf8943427e5d69302450b70a824",
+          "bytes": 3313
+        },
+        "stderr": {
+          "path": "notes/six-candidate-r10-remediation/mixed-post-build/artifact-test.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0 python3 -m pytest -q -p no:cacheprovider tests/test_mixed_r3_remediation.py tests/test_mixed_r10_remediation.py tests/test_mixed_r10_post_build.py tests/test_mixed_specialization_common.py tests/test_mixed_r6_remediation.py",
+      "cwd": "private/oro",
+      "exit_code": 0,
+      "outcome": "876 passed in 129.78s; corrected stable source",
+      "outputs": {
+        "stdout": {
+          "path": "notes/six-candidate-r10-remediation/mixed-post-build/affected-source-gate.stdout",
+          "sha256": "52f38fe783a8aecb36f8a4cb29accc05ada1928383b398170094e4b809a5cf9a",
+          "bytes": 1072
+        },
+        "stderr": {
+          "path": "notes/six-candidate-r10-remediation/mixed-post-build/affected-source-gate.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0 python3 notes/six-candidate-r10-remediation/mixed-post-build/probe_payable.py",
+      "exit_code": 0,
+      "result": "8 prior source/artifact fresh native-state episodes; probe.stdout/probe.stderr/payable-state.json"
+    },
+    {
+      "command": "Same offline environment; import probe_payable.py using importlib.util, set module.HERE to mixed-post-build/after and call module.main(). ROOT remains the private repository.",
+      "exit_code": 0,
+      "result": "8 corrected-source/still-old-artifact fresh native-state episodes in after/"
+    },
+    {
+      "command": "Same offline environment; import sealed mixed/record_boundary.py read-only, set module.HERE to mixed-post-build/boundary and call module.main(). ROOT remains the private repository.",
+      "exit_code": 0,
+      "result": "24 exact Git-9130718/current boundary episodes; final source hashes in boundary/boundary-results.json"
+    }
+  ],
+  "preservation": "Earlier family records and old tests are preserved. Frozen affected inputs and model/optional AST comparisons are in freeze-after.json."
+}

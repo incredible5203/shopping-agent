@@ -537,3 +537,9 @@ Source-role evidence and test instances must each own fresh state. Do not
 credit an explanation-handling result when a preceding case overwrote the
 fixture's actual reply. Keep corrected metrics and finite liveness limits
 separate from official score, paid-model quality and server acceptance.
+
+MIXED still has a documented unsafe ambiguity for an unobserved preposed value
+such as `Green, get that one.` under false act-only interpretation and a later
+meaning Yes. Preserve the final boundary witnesses. A future conservative
+protocol needs informative property evidence or actual exact withdrawal;
+passing the finite suite does not establish that this safety defect is closed.

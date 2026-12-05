@@ -1,0 +1,29 @@
+diff --git a/implementations/mixed_adaptive/agent.py b/implementations/mixed_adaptive/agent.py
+index aab3f6f..c4599e2 100644
+--- a/implementations/mixed_adaptive/agent.py
++++ b/implementations/mixed_adaptive/agent.py
+@@ -3286,9 +3286,9 @@ class LivePlan:
+         parts=record['parts'];votes=[part['kind']=='accept' for part in parts if part['kind'] in {'accept','reject'}]
+         if any(isinstance(part.get('meaning'),dict) and (part['meaning'].get('unknown') is True or part['meaning'].get('conditional') is True or part['meaning'].get('residuals') or part['meaning'].get('residual_spans')) for part in parts):return
+         if votes and len(set(votes))==1 and all(part['kind'] in {'accept','reject','neutral'} for part in parts):
+-            self.retain_reply_arguments(source_id,text,votes[0])
+             scope=self.sources[source_id].get('reply_scope')
+             if not scope or record.get('proposition')!=scope:return
++            self.retain_reply_arguments(source_id,text,votes[0])
+             if votes[0] and re.search(r"\b(?:not|never|cannot|refuse|reject|decline)\b|n't\b",text,re.I):return
+             # Material diagnostics veto a binary role proposal. The existing
+             # narrow deictic imperative ambiguity remains a recoverable case.
+diff --git a/implementations/mixed_adaptive/alternate.py b/implementations/mixed_adaptive/alternate.py
+index 51e8944..4b42c24 100644
+--- a/implementations/mixed_adaptive/alternate.py
++++ b/implementations/mixed_adaptive/alternate.py
+@@ -2123,8 +2123,8 @@ class TransactionWorkflow:
+         if any(isinstance(piece.get('meaning'),dict) and (piece['meaning'].get('unknown') is True or piece['meaning'].get('conditional') is True or piece['meaning'].get('residuals') or piece['meaning'].get('residual_ranges')) for piece in pieces):return
+         document=self.documents[source];question=document.get('action',{}).get('question',{})
+         if votes and len(set(votes))==1 and all(piece['type'] in {'yes','no','context'} for piece in pieces):
+-            self.remember_selection_units(source,text,votes[0])
+             if not document.get('response_proposition') or entry.get('proposition')!=document['response_proposition']:return
++            self.remember_selection_units(source,text,votes[0])
+             if votes[0] and re.search(r"\b(?:not|never|cannot|refuse|reject|decline)\b|n't\b",text,re.I):return
+             safe=self.semantic_piece_safe(source,text,votes[0])
+             scoped_reference=all(self.transaction_obligations(source,fragment,votes[0]) is not None or

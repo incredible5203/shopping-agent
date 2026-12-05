@@ -14,20 +14,24 @@ earlier filesystem snapshot. Public ORO remains the unchanged pinned reference.
 
 ## Six retained specializations
 
-| Slot | Final filename in its existing family | Identity | Optional priority retained |
-| --- | --- | --- | --- |
-| S0 | `01_single_precision/agent.py` | `single_precision.verification_fsm.v14` | Direct decisive-proof economy |
-| S1 | `01_single_precision/agent_v1.py` | `single_precision.obligation_graph.v12` | Live decisive-question/proof bottlenecks |
-| M0 | `02_multi_optimizer/agent.py` | `multi_optimizer.constraint_table.v14` | Ordered multi-coordinate acquisition and table proof |
-| M1 | `02_multi_optimizer/agent_v1.py` | `multi_optimizer.basket_frontier.v12` | Forced joint support domains and bounded frontier work |
-| X0 | `03_mixed_adaptive/agent.py` | `mixed_adaptive.orchestrator.v14` | Interacting observed-field questions and dialogue dependencies |
-| X1 | `03_mixed_adaptive/agent_v1.py` | `mixed_adaptive.transaction_workflow.v12` | Compact transaction progress and scoped recovery |
+| Slot | Final filename in its existing family | Identity | Bytes | Optional priority retained |
+| --- | --- | --- | ---: | --- |
+| S0 | [01_single_precision/agent.py](../miners/01_single_precision/agent.py) | `single_precision.verification_fsm.v14` | 329766 | Direct decisive-proof economy |
+| S1 | [01_single_precision/agent_v1.py](../miners/01_single_precision/agent_v1.py) | `single_precision.obligation_graph.v12` | 259341 | Live decisive-question/proof bottlenecks |
+| M0 | [02_multi_optimizer/agent.py](../miners/02_multi_optimizer/agent.py) | `multi_optimizer.constraint_table.v14` | 311218 | Ordered multi-coordinate acquisition and table proof |
+| M1 | [02_multi_optimizer/agent_v1.py](../miners/02_multi_optimizer/agent_v1.py) | `multi_optimizer.basket_frontier.v12` | 227061 | Forced joint support domains and bounded frontier work |
+| X0 | [03_mixed_adaptive/agent.py](../miners/03_mixed_adaptive/agent.py) | `mixed_adaptive.orchestrator.v14` | 500929 | Interacting observed-field questions and dialogue dependencies |
+| X1 | [03_mixed_adaptive/agent_v1.py](../miners/03_mixed_adaptive/agent_v1.py) | `mixed_adaptive.transaction_workflow.v12` | 228350 | Compact transaction progress and scoped recovery |
 
 All six live under `miners/`. This repair concerns mandatory behavior through
 the independent native engines; it does not replace these niches with a common
 optional scheduler. Frozen development bases and historical winner agents are
 preserved. The approved OpenRouter `InferenceModelPolicy` ASTs, non-thinking
 controls, dispatch caps, pins and billing guards remain unchanged.
+All six artifacts are byte-identical to their authored source. Exact SHA-256,
+raw UTF-8 bytes, size headroom and committed provenance are in
+[the six-candidate manifest](../miners/six-candidates.json). Each file remains
+strictly below 900000 bytes without encoding, compression or dynamic execution.
 
 ## Implemented repair boundaries
 
@@ -55,7 +59,7 @@ same failure. This is a remaining **safety defect**, not a correct no-order or
 a harmless liveness limit. Observed preposed values and detached post-vote
 values are protected by this repair. The initial unknown-appraisal recovery
 boundary remains open; P0 is not claimed universally closed. See the immutable
-[boundary comparison](six-candidate-r10-remediation/mixed/final-boundary/boundary-results.json).
+[boundary comparison](six-candidate-r10-remediation/mixed-post-build/boundary/boundary-results.json).
 The current source/proposition contracts do not distinguish an unobserved
 preposed value from an unknown introductory appraisal with the same syntax
 and false labels. A new semantic flag alone would not prove that distinction.
@@ -121,10 +125,91 @@ Native family records and their exact source freezes:
 [MULTI](six-candidate-r10-remediation/multi.md),
 [MIXED](six-candidate-r10-remediation/mixed.md).
 
-Final source gates, exact committed build inputs, the new complete artifact
-suite, fixed diagnostic comparison, final preservation checkpoint and sealed
-record inventory will be recorded here after completion. Developmental failed
-or unstable runs remain evidence of intermediate inputs, not acceptance gates.
+The initial coordinated [source gate](six-candidate-r10-remediation/source-gate-3.json)
+passed **2,992 tests** on stable input hashes, including all new R10 cases,
+the six native specialization policies, common safeguards, monetary direction,
+parity and the prior MIXED source/meaning controls. Family source gates add
+1,525 SINGLE and 2,727 MULTI passes plus the MIXED focused records above; these
+overlap and must not be summed as unique coverage.
+
+Source commit: `d54d033ad348a389dbf5990f59ba7e03327edcd9`.
+The [primary build](six-candidate-r10-remediation/primary-build.json) was then
+committed as `1651eff6755c1ac2460ef4ca8aa3268dfb0ff0dc`.
+The [six-candidate build](six-candidate-r10-remediation/six-build.json) uses that
+exact committed input. Builds intentionally change artifact bindings; their
+`inputs_stable:false` is expected and they are not read-only test gates.
+
+Read-only gates passed with stable input hashes:
+[delivery/model/size](six-candidate-r10-remediation/delivery-gate.json),
+[15 structural pairs](six-candidate-r10-remediation/structure-gate.json),
+[preserved review history](six-candidate-r10-remediation/history-gate.json), and
+[reproducible six-candidate check](six-candidate-r10-remediation/build-check.json).
+All six normalized architectures are distinct. These local comparisons are
+not the server's integrity decision; its threshold is unknown.
+
+The first entire `tests` run executed **13,478 artifact-mode cases**, including
+624 new R10 cases: **13,476 passed and two failed**, with zero errors/skips and
+authenticated disjoint coverage. The failed
+[first whole-suite record](six-candidate-r10-remediation/artifact-suite-tests.json)
+is retained and is not accepted as a final gate. Both failures were old MIXED
+matched-payable-approval controls. The price and unit were correctly verified;
+the new argument capture ran before checking the source's actual transaction
+proposition, turning a valid property answer into a transaction debt. A scoped
+capture-order correction and a new complete artifact rerun are required.
+The exact first artifact checkpoint is committed as
+`a0aec24eb8a8e58829b4831ad4c07e17ae085dc0`.
+
+The native correction moves argument capture **after** matching the actual
+non-null transaction proposition. A property reply cannot acquire transaction
+debt from a misleading act label. No money grammar, amount, unit, model or
+optional priority changes were needed. The
+[post-build diagnosis](six-candidate-r10-remediation/mixed-post-build/assessment.md)
+contains independent source/artifact traces and the exact two-line moves.
+Its affected source gate passed **876 tests**. The final coordinated
+[source gate](six-candidate-r10-remediation/source-gate-4.json) passed
+**2,422 tests** on stable hashes, including the whole prior MIXED R3 file and
+the new post-build regressions. Rebuilt artifact acceptance is still pending.
+
+### Frozen development diagnostic
+
+The unchanged prior adapter/scorer ran **576 cases**: six candidates on the
+same 96 instances, compared across all 36 candidate/cohort cells. There were
+no exceptions, no completion gains/losses and no jointly-correct changes in
+steps, questions, reads, quotes or inference calls.
+
+| Candidate | Reviewed `9130718` correct / 96 | Repaired correct / 96 |
+| --- | ---: | ---: |
+| S0 | 88 | 88 |
+| S1 | 88 | 88 |
+| M0 | 86 | 86 |
+| M1 | 87 | 87 |
+| X0 | 88 | 88 |
+| X1 | 88 | 88 |
+
+[Matrix execution](six-candidate-r10-remediation/matrix-gate.json),
+[36-cell comparison](six-candidate-r10-remediation/matrix-comparison.json),
+[CSV](six-candidate-r10-remediation/matrix-comparison.csv).
+The copied comparison schema retains `common_*` field names; here they mean
+the **reviewed `9130718` specialization control**, not the earlier C-common
+checkpoint. Both exact input paths and hashes are recorded. The fixed matrix
+does not exercise all the new repair boundaries; native R10 cases establish
+those finite gains separately. MIXED actions remain conditioned by the adapter,
+so this matrix is not a native six-way strategy leaderboard. Existing scarce
+hidden-need and incomplete-retrieval limits remain unchanged.
+
+### Non-acceptance and preservation records
+
+Developmental failed, interrupted or unstable runs remain preserved and are
+not acceptance gates. The first root source launch named a nonexistent prior
+test path and ran zero tests. The second was interrupted (exit 130) after the
+independent price-complement counterexample; it has no final before/after
+certificate. [Its interruption record](six-candidate-r10-remediation/source-gate-2-interrupted.json)
+states that limitation. The runner was then improved to persist starting
+inventories before execution, and its original bytes were retained separately.
+The passing third launch used the final repaired sources and stable test bytes.
+
+The final original-file checkpoint and sealed delivery inventory will be
+recorded after the complete artifact suite finishes.
 
 No paid/live inference, practice race, wallet operation, registration,
 submission, push or external communication is part of this update. Offline

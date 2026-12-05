@@ -1,0 +1,54 @@
+FF..                                                                     [100%]
+=================================== FAILURES ===================================
+_ test_matched_suite_money_and_incompatible_unit_control[Yes, 2400 US cents is fine.-agent.py] _
+
+filename = 'agent.py', reply = 'Yes, 2400 US cents is fine.'
+
+    @pytest.mark.parametrize('filename',['agent.py','alternate.py'])
+    @pytest.mark.parametrize('reply',['Yes, 2400 US cents is fine.','Yes, 30 credits is fine.'])
+    def test_matched_suite_money_and_incompatible_unit_control(filename,reply):
+        if filename=='agent.py':
+            class World(A.SuiteWorld):
+                def compile(self,snapshot):
+                    proposal=super().compile(snapshot);attach(proposal,snapshot,filename);return proposal
+            world=World(shopper=A.Shopper(revise_budget=False,approve=reply))
+            A.run(world,path=target(filename))
+        else:
+            world=B.SuiteWorld(generic=True,shopper=B.Shopper(approve=reply),hooks=[lambda w,s,p:attach(p,s,filename)])
+            B.run(world,path=target(filename))
+>       assert bool(world.bought)==(reply=='Yes, 2400 US cents is fine.')
+E       AssertionError: assert False == ('Yes, 2400 US cents is fine.' == 'Yes, 2400 US cents is fine.'
+E        +  where False = bool([])
+E        +    where [] = <test_mixed_r3_remediation.test_matched_suite_money_and_incompatible_unit_control.<locals>.World object at 0x71e8915f7440>.bought
+E         
+E           Yes, 2400 US cents is fine.)
+
+tests/test_mixed_r3_remediation.py:402: AssertionError
+_ test_matched_suite_money_and_incompatible_unit_control[Yes, 2400 US cents is fine.-alternate.py] _
+
+filename = 'alternate.py', reply = 'Yes, 2400 US cents is fine.'
+
+    @pytest.mark.parametrize('filename',['agent.py','alternate.py'])
+    @pytest.mark.parametrize('reply',['Yes, 2400 US cents is fine.','Yes, 30 credits is fine.'])
+    def test_matched_suite_money_and_incompatible_unit_control(filename,reply):
+        if filename=='agent.py':
+            class World(A.SuiteWorld):
+                def compile(self,snapshot):
+                    proposal=super().compile(snapshot);attach(proposal,snapshot,filename);return proposal
+            world=World(shopper=A.Shopper(revise_budget=False,approve=reply))
+            A.run(world,path=target(filename))
+        else:
+            world=B.SuiteWorld(generic=True,shopper=B.Shopper(approve=reply),hooks=[lambda w,s,p:attach(p,s,filename)])
+            B.run(world,path=target(filename))
+>       assert bool(world.bought)==(reply=='Yes, 2400 US cents is fine.')
+E       AssertionError: assert False == ('Yes, 2400 US cents is fine.' == 'Yes, 2400 US cents is fine.'
+E        +  where False = bool([])
+E        +    where [] = <x1world.SuiteWorld object at 0x71e8915f1430>.bought
+E         
+E           Yes, 2400 US cents is fine.)
+
+tests/test_mixed_r3_remediation.py:402: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_mixed_r3_remediation.py::test_matched_suite_money_and_incompatible_unit_control[Yes, 2400 US cents is fine.-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_matched_suite_money_and_incompatible_unit_control[Yes, 2400 US cents is fine.-alternate.py]
+2 failed, 2 passed, 184 deselected in 1.05s

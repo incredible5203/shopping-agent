@@ -19,6 +19,8 @@ def git(*args):
 def validate():
     initial = json.loads((HERE / "before.json").read_text())
     authority = json.loads((HERE / "delivery-gates.json").read_text())
+    comparison_path = (HERE / authority.pop("matrix_comparison")).resolve()
+    assert comparison_path.is_relative_to(HERE)
     required = {"source", "artifact-suite", "delivery", "structure", "history", "build", "matrix"}
     assert set(authority) == required
     checks = {}
@@ -30,9 +32,9 @@ def validate():
     assert suite_folder.is_relative_to(HERE)
     suite = json.loads((suite_folder / "suite.json").read_text())
     assert suite["file_disjoint"] and suite["exact_node_union"]
-    assert suite["counts"]["executed"] >= 12854
+    assert suite["counts"]["executed"] >= 13478
     assert all(suite["counts"][key] == 0 for key in ("failures", "errors", "skipped"))
-    comparison = json.loads((HERE / "matrix-comparison.json").read_text())
+    comparison = json.loads(comparison_path.read_text())
     assert len(comparison["cells"]) == 36
     old = ROOT / initial["control_matrix"]["path"]
     assert hashlib.sha256(old.read_bytes()).hexdigest() == initial["control_matrix"]["sha256"]
@@ -41,6 +43,9 @@ def validate():
     current = json.loads(matrix_path.read_text())
     assert len(current["results"]) == 576
     assert current["source_sha256"] == initial["control_matrix"]["adapter_sha256"]
+    assert [(ROOT / row["path"]).resolve() for row in comparison["inputs"]] == [old.resolve(), matrix_path]
+    assert [row["sha256"] for row in comparison["inputs"]] == [
+        hashlib.sha256(path.read_bytes()).hexdigest() for path in (old, matrix_path)]
     subprocess.check_call(["python3", str(HERE / "checkpoint.py"), "final"], cwd=ROOT)
 
 

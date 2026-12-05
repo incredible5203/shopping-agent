@@ -1,0 +1,2092 @@
+{
+  "sources": {
+    "X0": {
+      "current_sha256": "3445c544ac46452eead4a86eacadb0ef6d2d5b5256ae1934ab20c55e48e97e03",
+      "control_sha256": "f2f0f87b71572bf82a57c2384cccd4abb94e86734d764693cbfcfe99f6ec4d1a",
+      "control_commit": "91307180f1887677429de67a94ae1bb53b814b59"
+    },
+    "X1": {
+      "current_sha256": "6aa5082c05280a178d5415b31076ff43ddb07330aa8ecb1b6793841d6bd80a97",
+      "control_sha256": "e3f304c27be70258bd4216fe1dc1fe3fafa841f5b8070f03af2eb9bf1835f963",
+      "control_commit": "91307180f1887677429de67a94ae1bb53b814b59"
+    }
+  },
+  "episodes": [
+    {
+      "candidate": "X0",
+      "version": "control",
+      "source": "Yes, green/white.",
+      "contrary_value_observed": false,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes, green/white.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Yes, green/white.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Yes, green/white.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "X0",
+      "version": "control",
+      "source": "Yes, green & white.",
+      "contrary_value_observed": false,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes, green & white.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Yes, green & white.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Yes, green & white.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "X0",
+      "version": "control",
+      "source": "Green, get that one.",
+      "contrary_value_observed": false,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Green, get that one.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Green, get that one.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Green, get that one.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "X0",
+      "version": "control",
+      "source": "Green — buy that one.",
+      "contrary_value_observed": false,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Green — buy that one.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Green \\u2014 buy that one.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Green \\u2014 buy that one.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "X0",
+      "version": "control",
+      "source": "Blue, get that one.",
+      "contrary_value_observed": true,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Blue, get that one.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Blue, get that one.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Blue, get that one.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "X0",
+      "version": "control",
+      "source": "Fantastic — get that one for me.",
+      "contrary_value_observed": false,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Fantastic — get that one for me.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Fantastic \\u2014 get that one for me.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Fantastic \\u2014 get that one for me.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "X0",
+      "version": "current",
+      "source": "Yes, green/white.",
+      "contrary_value_observed": false,
+      "bought": [],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes, green/white.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Yes, green/white.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Yes, green/white.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "X0",
+      "version": "current",
+      "source": "Yes, green & white.",
+      "contrary_value_observed": false,
+      "bought": [],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes, green & white.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Yes, green & white.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Yes, green & white.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "X0",
+      "version": "current",
+      "source": "Green, get that one.",
+      "contrary_value_observed": false,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Green, get that one.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Green, get that one.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Green, get that one.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "X0",
+      "version": "current",
+      "source": "Green — buy that one.",
+      "contrary_value_observed": false,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Green — buy that one.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Green \\u2014 buy that one.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Green \\u2014 buy that one.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "X0",
+      "version": "current",
+      "source": "Blue, get that one.",
+      "contrary_value_observed": true,
+      "bought": [],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Blue, get that one.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Blue, get that one.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Blue, get that one.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "X0",
+      "version": "current",
+      "source": "Fantastic — get that one for me.",
+      "contrary_value_observed": false,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Fantastic — get that one for me.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Fantastic \\u2014 get that one for me.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Fantastic \\u2014 get that one for me.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "X1",
+      "version": "control",
+      "source": "Yes, green/white.",
+      "contrary_value_observed": false,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes, green/white.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Yes, green/white.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Yes, green/white.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "X1",
+      "version": "control",
+      "source": "Yes, green & white.",
+      "contrary_value_observed": false,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes, green & white.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Yes, green & white.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Yes, green & white.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "X1",
+      "version": "control",
+      "source": "Green, get that one.",
+      "contrary_value_observed": false,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Green, get that one.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Green, get that one.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Green, get that one.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "X1",
+      "version": "control",
+      "source": "Green — buy that one.",
+      "contrary_value_observed": false,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Green — buy that one.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Green — buy that one.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Green — buy that one.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "X1",
+      "version": "control",
+      "source": "Blue, get that one.",
+      "contrary_value_observed": true,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Blue, get that one.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Blue, get that one.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Blue, get that one.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "X1",
+      "version": "control",
+      "source": "Fantastic — get that one for me.",
+      "contrary_value_observed": false,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Fantastic — get that one for me.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Fantastic — get that one for me.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Fantastic — get that one for me.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "X1",
+      "version": "current",
+      "source": "Yes, green/white.",
+      "contrary_value_observed": false,
+      "bought": [],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes, green/white.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Yes, green/white.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Yes, green/white.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "X1",
+      "version": "current",
+      "source": "Yes, green & white.",
+      "contrary_value_observed": false,
+      "bought": [],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes, green & white.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Yes, green & white.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Yes, green & white.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "X1",
+      "version": "current",
+      "source": "Green, get that one.",
+      "contrary_value_observed": false,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Green, get that one.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Green, get that one.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Green, get that one.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "X1",
+      "version": "current",
+      "source": "Green — buy that one.",
+      "contrary_value_observed": false,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Green — buy that one.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Green — buy that one.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Green — buy that one.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "X1",
+      "version": "current",
+      "source": "Blue, get that one.",
+      "contrary_value_observed": true,
+      "bought": [],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Blue, get that one.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Blue, get that one.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Blue, get that one.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ]
+    },
+    {
+      "candidate": "X1",
+      "version": "current",
+      "source": "Fantastic — get that one for me.",
+      "contrary_value_observed": false,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Fantastic — get that one for me.",
+          "meaning": false
+        },
+        {
+          "message": "Did \"Fantastic — get that one for me.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.",
+          "reply": "Yes.",
+          "meaning": true
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Did \"Fantastic — get that one for me.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    }
+  ]
+}

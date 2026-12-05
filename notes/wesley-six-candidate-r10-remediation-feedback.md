@@ -34,6 +34,15 @@ whole-field ownership gap for an added price complement. That defect was
 repaired with exact-value and residual-complement checks, with numeric field
 values as positive controls.
 
+The first whole artifact suite then exposed two old matched-payable controls.
+Their actual payable verification was already correct. Argument capture ran
+before checking that the source had a matching actual transaction proposition,
+so a valid property answer with a misleading act label acquired transaction
+debt. Moving capture after that native scope check restores the normal purchase
+without changing monetary grammar or relaxing wrong-unit protection. The
+failed first checkpoint and all traces are preserved; final rebuilt acceptance
+is recorded separately in the implementation record.
+
 One correction concerns **our earlier assessment**, not a mistaken claim by
 you. Its R10-08 rich-explanation positive used a shared fixture after a previous
 case mutated the actual reply. That supposed two-message result did not test

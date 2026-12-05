@@ -20,9 +20,11 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("common", type=Path)
     parser.add_argument("final", type=Path)
+    parser.add_argument("--output-name", default="matrix-comparison")
     args = parser.parse_args()
-    output = HERE / "matrix-comparison.json"
-    table = HERE / "matrix-comparison.csv"
+    assert args.output_name.replace("-", "").replace("_", "").isalnum()
+    output = HERE / (args.output_name + ".json")
+    table = HERE / (args.output_name + ".csv")
     if output.exists() or table.exists():
         raise SystemExit("Refusing to overwrite an existing comparison")
     common = json.loads(args.common.read_text())["results"]
