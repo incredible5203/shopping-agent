@@ -7,7 +7,7 @@ These are the offline probe scripts behind Wesley's miner reviews (`miners/*/REV
 - They drive the generated agents through stubbed or scripted proxies and synthetic worlds.
 - They make no network calls, no real inference, no practice runs and no submissions.
 - `round4-1211214/independence/winners_scan.py` only parses archived winner sources with `ast`. Nothing under `winners/` is imported or executed.
-- Scripts print to stdout and never write into the repository.
+- Most scripts only print to stdout. The exceptions are the multi and mixed `*_heldout_current.py` scripts of rounds 11–13. They write `<script>.results.json` beside themselves, overwriting the published copy, so run copies of them from outside the repository. From round 14 they write that file only when `PROBE_RESULTS_DIR` names a directory.
 
 ## Running them
 
@@ -55,6 +55,7 @@ Round 4 runs against an extracted `1211214`; the agents have changed since. Roun
 | `round11-bc55fe9/` | `bc55fe9` (sources `cc54c5b`) | `miners/0X/REVIEW_Wesley_six_candidates_r5.md`, `notes/wesley-six-candidate-r4-feedback-reply.md` | `heldout11.py`, written after the source freeze; `single/r11_s1`–`r11_s5` and `single/v6/run_v6.sh` (the corpus on `06c1461`); `multi/r11_m1` and `mixed/r11_x1*`, through Kevin's current-protocol adapters in `notes/wesley-six-candidate-r4-assessment/`; `rerun-round10/`; `independence/` |
 | `round12-6a2e845/` | `6a2e845` (sources `947c82f`) | `miners/0X/REVIEW_Wesley_six_candidates_r6.md`, `notes/wesley-six-candidate-r5-feedback-reply.md` | `heldout12.py`, written after the source freeze; `single/r12_s1`–`r12_s3` (with direct-versus-recovered message counts); `multi/r12_m1` and `mixed/r12_x1` through Kevin's current-protocol adapters; `mixed/r12_x2_minimal_pairs` (method-level one-word variants of round-11 sentences for X0, M0 and M1); `rerun-round11/`; `independence/` |
 | `round13-ec62c34/` | `ec62c34` (sources `02b008e`) | `miners/0X/REVIEW_Wesley_six_candidates_r7.md`, `notes/wesley-six-candidate-r6-feedback-reply.md` | `heldout13.py`, written after the source freeze, with both repeat scans; `single/r13_s1`–`r13_s5` (`r13_s4`: whole-reply label; `r13_s5`: one-reply-at-a-time isolation of the cheapest-task blocker); `multi/r13_m1`, `mixed/r13_x1` through Kevin's current-protocol adapters; `multi/r13_m2`, `mixed/r13_x2`: whole-reply approval label, with `.v8.out` runs on the `6a2e845` files; `multi/r13_m3`, `mixed/r13_x3`: one-word minimal pairs for the reply audits; `rerun-round12/`; `independence/` (adds `consts.py`, shared 60+-character constants per family pair) |
+| `round14-0e4b26d/` | `0e4b26d` (sources `1a7e250`) | `miners/0X/REVIEW_Wesley_six_candidates_r8.md`, `notes/wesley-six-candidate-r7-feedback-reply.md` | `heldout14.py`, written after the source freeze, with `overlap_scan.py` and both scans; `corpora.py` (rounds 10–14 requirement replies); `single/r14_s1`–`r14_s5`, `multi/r14_m1`–`r14_m4`, `mixed/r14_x1`–`r14_x3`: held-out runs, dishonest-label sweeps (58 replies, whole and split), recovery after a missed approval, and follow-up-answer variants; `.v9.out` runs on the `ec62c34` files; `tally.py`; `rerun-round13/`; `independence/` |
 
 To recreate the pre-rebuild calibration file for `structure.py`:
 
@@ -102,6 +103,13 @@ python3 notes/review-evidence/wesley-probes/round4-1211214/independence/structur
   - **v8 comparison.** For the `.v8.out` files, set `MULTI_TARGET_DIR` or `MIXED_TARGET_DIR` to a directory holding `agent.py` and `agent_v1.py` from `git show 6a2e845:miners/0X_<family>/<file>`.
   - **Telemetry.** Telemetry lines were removed from the `mixed/r13_x2*` and `mixed/r13_x3` outputs; nothing else was edited.
   - **Single copies.** The single folder holds the round-12 harness copies with `base7.py` pinning the v9/v7 hashes.
+
+- **Round 14.** These are the scripts and outputs from the review of `0e4b26d`, run on 2026-12-05.
+  - **The corpus.** `heldout14.py` was written after the source freeze. Before any run, `overlap_scan.py` checked its full texts, case-insensitively, against every tracked file at `0e4b26d`. `heldout14_overlap_first_scan.txt` lists the ten repeats found and replaced; `heldout14_overlap.txt` is the clean second scan.
+  - **v9 comparison.** For the `.v9.out` files, set `SINGLE_TARGET_DIR`, `MULTI_TARGET_DIR` or `MIXED_TARGET_DIR` to a directory holding `agent.py` and `agent_v1.py` from `git show ec62c34:miners/0X_<family>/<file>`. For single, `base7.py` then pins the v9/v7 hashes.
+  - **Post-hoc rows.** `single/r14_s5` has two styles added after the first results, marked in its docstring: `heldout_wd` and `heldout_wd_approve`.
+  - **Changed after the run.** `r14_m1` and `r14_x1` were changed only so that their results file is written to `PROBE_RESULTS_DIR`, and were then run again in that form. `r14_x3` gained a `__main__` guard so that `r14_m4` can import its `cart()`; it was run again after the change.
+  - **Telemetry.** Telemetry lines are stripped from every saved output.
 
 ## Limits
 

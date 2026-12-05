@@ -1,0 +1,53 @@
+01_single_precision: 18 shared
+    "(?:I|we)\\s+(?:[a-z]+ly\\s+)*(?:approve|agree|accept|trust|appreciate)\\b|(?:it|that|this)(?:'s| is| on"
+    "(?:I|we)\\s+(?:cannot|can't|can not)\\s+(?:tell|say)|(?:I|we)\\s+(?:don't|do not)\\s+know"
+    "(?:do not|don't|never) (lower|reduce|decrease|raise|increase|change|replace) (?:(?:my|the|our) )?bud"
+    "(?:it (?:must|has to) be |(?:as long as|only if|if) (?:it is|it's) )?"
+    '(?:keep|retain) (?:that|this) (?:additional |arrival )?(?:condition|requirement)'
+    "(?:not\\s+(?:this|that)\\s+one|I(?:'ll| will)\\s+pass\\s+on\\s+(?:this|that)\\s+one)"
+    '(?:not|no)\\s+(?:(?:a|any)\\s+)?(?:problem|issue|objection|concern)'
+    "(?:only if|if|as long as|provided(?: that)?) (?:it is|it's|they are|they're) (?:still )?in stock"
+    "(?:please\\s+)?show\\s+me\\s+(?:something\\s+else|another\\s+one)|let's\\s+not\\s+buy\\s+that\\s+one"
+    '(?:yes|no|yep|yeah|nah|nope|sure|okay|ok|absolutely|certainly|hmm)(?:\\s+(?:please|sure|thing|thanks|'
+    '(?:yes|no|yep|yeah|nah|nope|sure|please|thanks|thank you|sorry|okay|ok|absolutely|certainly)(?:\\s+(?'
+    '\\b(?:is|are|remains?)\\s+(?:(?:a|the|my|our)\\s+)?(?:requirement|condition|obligation|necessity)\\b'
+    '\\b(?:not|no|never|without|except|excluding|rather than|anything but|avoid)\\s+(?:(?!only\\b)\\w+\\s+){0,'
+    '\\b(?:replace|change|switch|instead|no longer|withdraw|drop)\\b'
+    '\\brefusal\\b.{0,100}\\bno order\\b|\\bno order\\b.{0,100}\\brefusal\\b'
+    "\\s*(?:\\?\\s*(?:no|not|never)\\b|(?:is|was|would be)\\s+not\\b|isn't\\b)"
+    "\\s+(?:doesn't matter|does not matter|is not important|is irrelevant)"
+    '^(?:as long as|on condition that|only when|provided(?: that)?|only if|if)\\s+'
+02_multi_optimizer: 12 shared
+    '(?:,\\s*(?:the\\s+)?reported\\s+local\\s+environment\\s+step\\s+deadline)?'
+    '(?:that|this|it)(?: one)? (?:is )?(?:great|perfect|fine|lovely|brilliant)(?: for me)?'
+    "I (?:am not sure(?: what you mean)?|do not know|don't know|am unsure)"
+    '\\b(?:invalid\\w*|void\\w*|revok\\w*|expir\\w*|unless|except|provided|only while|no longer valid|valid on'
+    '\\b(?:just|only)\\s+(?:a\\s+)?reminder\\b|\\bno (?:new|additional) (?:requirement|condition)\\b'
+    '\\b(?:no orders?|no purchases?|not placed|not accepted|not applied)\\b'
+    '\\b(?:not|no|out of|unavailable|sold out|backorder|preorder|unknown|may|pending|usually|normally|poss'
+    '\\b(?:prefer|optional|soft|back burner|not essential|not required|nonessential)\\b'
+    '\\b(?:variant|products?|items?)\\b[^.]*\\bin (?:the |your )?cart\\b'
+    '\\b(under|below|less than|at most|no more than)\\s+(\\d+(?:\\.\\d+)?)\\s+([^.!?;,]+)'
+    '\\bafter\\s+(?:exactly\\s+|at most\\s+)?(\\d+)\\s+(?:searches|queries)\\b'
+    '^\\s*(?:(?:actually|hmm)\\s+)?(?:no|not that one)(?:\\s*[-:.,]\\s*|\\s+(?=(?:it|I|we|the)\\b))'
+03_mixed_adaptive: 20 shared
+    '(?:^|[.!?;]\\s*)(?:please|kindly)\\s+(?!(?:go|do|get|buy|order|purchase|proceed|place|submit|approve|a'
+    '(?:i have )?no (?:strong )?(?:preference|feelings)(?: either way| on that| on this)?|(?:it )?(?:does'
+    "(?:it|this|that)(?:'s| is| has| supports| offers| includes)\\b"
+    "(?:no|no thanks|no thank you)[,. ]+i (?:don't|do not) (?:want|approve) (?:it|that|this)(?: (?:one|pr"
+    '(?:please )?(?:keep|stay|remain) (?:it )?(?:within|under) (?:my|the|our) (?:current )?budget|(?:it )'
+    '(?:please|thanks|thank you|no preference(?: on that)?|i have no (?:other |additional )?requirements|'
+    '(?:thanks|thank you)(?: a lot| very much| so much| for (?:asking|checking|your help|your patience))?'
+    '? Yes confirms that meaning, with no added request in that reply. All other requirements stay.'
+    '? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.'
+    "\\b(?:i have|i've got) (?:a|some|an explicit|a strong) preference\\b"
+    '\\b(?:if (?:you can|possible|available)|preferably|ideally)\\b'
+    '\\b(?:it must be|i (?:need|want|require)|make (?:it|this|that))\\b'
+    "\\b(?:i|we)(?:(?:'d| would)|(?:'m| am| are))?\\s+(?:(?:really|also|still)\\s+)?(?:want|need|require|lik"
+    '\\b(?:no|not|never|cannot|unhappy|dissatisfied|uncomfortable|displeased|refuse|reject|decline|skip|de'
+    '\\b(?:something else|elsewhere|give (?:it|that|this) a miss)\\b'
+    "\\s*(?:i(?: am|'m) (?:uncertain|unsure)|i (?:do not|don't) know|not sure|uncertain|unsure|maybe|perha"
+    '^(?:(?:and|but) )?(?:an? |only (?!it\\b|that\\b|this\\b)|with |without |the (?!order\\b|purchase\\b|trans'
+    "^(?:if |only if )?(?:it(?:'s| is) |the total is |it stays )?"
+    "i(?:'m| am) trying to (?:save|conserve|reduce) [a-z]+(?: [a-z]+)?"
+    'this that it one purchase order transaction selection selected proposed fine good'
