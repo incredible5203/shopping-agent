@@ -32,10 +32,13 @@ def test_unknown_role_recovers_through_fresh_meaning_then_order(target,first,pie
         assert 'meaning' in world.messages[1].lower()
         assert world.messages[-1].startswith('May I buy')
 
-@pytest.mark.parametrize('bad',['none','wrong_source','wrong_question','wrong_direction','new_duty','detached_nominal'])
+@pytest.mark.parametrize('bad',['none','wrong_source','wrong_question','wrong_direction','new_duty','detached_nominal','opposite_natural','positive_natural','independent_natural'])
 def test_fresh_typed_meaning_supports_new_language_without_erasing_source(target,bad):
     first='Sure, I concur with that selection.'
     natural='That was simply my affirmative response to the proposal you gave.'
+    if bad=='opposite_natural':natural='No, that was a new request.'
+    if bad=='positive_natural':natural='Yes, that was merely my answer to your proposal.'
+    if bad=='independent_natural':natural='Yes, that was merely my answer to your proposal. I want another cable.'
     if bad=='new_duty':natural+=' Include an adapter.'
     if bad=='detached_nominal':natural+=' Blue.'
     world=h.World([h.product('a','Widget A',30)],QUERY,
@@ -51,7 +54,7 @@ def test_fresh_typed_meaning_supports_new_language_without_erasing_source(target
             out['meaning_answer']=row
         return out
     execute(target,world,compiled(),interpret=interpret)
-    assert bool(world.purchases) is (bad=='none'),world.messages
+    assert bool(world.purchases) is (bad in {'none','positive_natural'}),world.messages
     if world.purchases:assert len(world.messages)==3
 
 @pytest.mark.parametrize('first',[
@@ -149,6 +152,44 @@ def test_partial_debt_cannot_omit_another_monetary_operand(target,source,quote):
     world=h.World([h.product('a','Widget A',30)],QUERY.replace('within 100 credits',source),shopper=lambda q,w:'At most 30 credits.')
     execute(target,world,c)
     assert not world.purchases and not world.calls
+
+@pytest.mark.parametrize('source',[
+    'no less than 30 credits','not lower than 30 credits','equal to 30 credits',
+    'never less than 30 credits','not capped at 30 credits',
+    'not 30 credits as my upper bound','unclassified relation to 30 credits',
+    'between 30 credits and 40 credits',
+])
+@pytest.mark.parametrize('correction',[False,True])
+def test_plain_upper_readback_needs_original_upper_direction_proof(target,source,correction):
+    c=compiled();c['budget']={'value':30,'unit':'credits','quote':'30 credits'};c['money_uncertainty']={'quote':source}
+    response='Replace "'+source+'" with at most 30 credits.' if correction else 'At most 30 credits.'
+    world=h.World([h.product('a','Widget A',29)],QUERY.replace('within 100 credits',source),
+        shopper=lambda q,w:response if len(w.messages)==1 else 'Yes.')
+    execute(target,world,c)
+    assert bool(world.purchases) is correction,world.messages
+    assert 'relation' in world.messages[0].lower() or 'direction' in world.messages[0].lower()
+
+@pytest.mark.parametrize('source',[
+    'capped at 30 credits','within a 30 credits limit','not to exceed 30 credits',
+    'at the very most 30 credits','nothing beyond 30 credits',
+    'a budget topping out at 30 credits','30 credits as my upper bound',
+])
+def test_complete_upper_direction_proof_permits_scoped_readback(target,source):
+    c=compiled();c['budget']={'value':30,'unit':'credits','quote':'30 credits'};c['money_uncertainty']={'quote':source}
+    world=h.World([h.product('a','Widget A',30)],QUERY.replace('within 100 credits',source),
+        shopper=lambda q,w:'At most 30 credits.' if len(w.messages)==1 else 'Yes.')
+    execute(target,world,c)
+    assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+
+@pytest.mark.parametrize('source',[
+    'no less than 30 credits and at most 40 credits',
+    'equal to 30 credits; the total is 5 TOKENS',
+])
+def test_nonupper_compound_or_foreign_operand_is_not_lost(target,source):
+    c=compiled();c['budget']={'value':30,'unit':'credits','quote':'30 credits'};c['money_uncertainty']={'quote':source}
+    world=h.World([h.product('a','Widget A',29)],QUERY.replace('within 100 credits',source),shopper=lambda q,w:'At most 30 credits.')
+    execute(target,world,c)
+    assert not world.purchases
 
 @pytest.mark.parametrize('first,pieces',H['REJECT'])
 def test_unknown_rejection_excludes_original_after_meaning_recovery(target,first,pieces):

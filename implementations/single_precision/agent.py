@@ -2136,7 +2136,7 @@ class VerificationFSM:
         bound = number(self.rules.get("budget"))
         if bound is not None and (amount > bound or self.rules.get("budget_strict") is True and amount == bound):
             return True
-        return any(not {"ge": amount >= row["value"], "gt": amount > row["value"], "eq": amount == row["value"]}[row["op"]] for row in getattr(self, "money_predicates", []))
+        return any(not {"ge": amount >= row["value"], "gt": amount > row["value"], "le": amount <= row["value"], "lt": amount < row["value"], "eq": amount == row["value"], "ne": amount != row["value"]}[row["op"]] for row in getattr(self, "money_predicates", []))
 
     def source_form(self, value):
         """Presentation comparison, never a product synonym or unit conversion."""
@@ -2254,14 +2254,30 @@ class VerificationFSM:
             # mixed-number sentences cannot be narrowed to one convenient cap.
             operands = list(re.finditer(r"(?<![\w.+-])\d+(?:\.\d+)?", quote))
             prefix = self.query[start:match.start()]
-            fixed = None
-            for operation, pattern in (("ge", r"\b(?:at\s+least|not\s+(?:under|below)|minimum(?:\s+of)?)\s*$"), ("gt", r"\b(?:more\s+than|above|over)\s*$"), ("eq", r"\b(?:exactly|equal\s+to)\s*$")):
-                found = re.search(pattern, prefix, re.I)
-                if found and not re.search(r"\b(?:not|no|never)\s*$", prefix[:found.start()], re.I):
-                    fixed = {"op": operation, "value": number(match.group(1)), "unit": unit, "quote": quote}
-                    break
-            debts.append({"quote": quote, "span": [match.start(), match.end()], "amount": number(match.group(1)), "unit": unit, "single_operand": len(operands) == 1, "resolved": False, "retained": fixed})
+            fixed = self.debt_source_relation(prefix, number(match.group(1)), unit, quote)
+            approximate = re.search(r"\b(?:around|about|roughly|approximately|near|(?:low|high)ish(?:\s+at)?)\s*$", prefix, re.I)
+            precision = bool(approximate) and not re.search(r"\b(?:not|no|never)\s*$", prefix[:approximate.start()], re.I)
+            debts.append({"quote": quote, "span": [match.start(), match.end()], "amount": number(match.group(1)), "unit": unit, "single_operand": len(operands) == 1, "resolved": False, "retained": fixed, "precision": precision})
         return debts
+
+    def debt_source_relation(self, prefix, value, unit, quote):
+        """Retain a complete original relation, including outer negation."""
+        patterns = {
+            "ge": r"at\s+least|(?:no|not|never)\s+(?:less|lower|cheaper)\s+than|not\s+(?:under|below|beneath)|minimum(?:\s+of)?",
+            "gt": r"(?:more|greater)\s+than|above|over|not\s+(?:less|lower|cheaper)\s+than\s+or\s+equal\s+to|not\s+(?:at\s+most|at\s+or\s+(?:below|under))",
+            "le": r"at\s+most|(?:no|not|never)\s+(?:more|higher|greater)\s+than|not\s+(?:above|over)",
+            "lt": r"(?:less|lower|cheaper)\s+than|under|below|beneath|not\s+at\s+least",
+            "eq": r"exactly|equal\s+to|the\s+same\s+as",
+        }
+        owners = [(match.start(), operation, match) for operation, pattern in patterns.items() for match in [re.search(r"\b(?:"+pattern+r")\s*$", prefix, re.I)] if match]
+        if not owners:
+            return None
+        _, operation, match = min(owners, key=lambda row: row[0])
+        exterior = prefix[:match.start()]
+        negators = re.search(r"(?:(?:not|no|never)\s+)+$", exterior, re.I)
+        if negators and len(re.findall(r"\b(?:not|no|never)\b", negators.group(), re.I)) % 2:
+            operation = {"ge": "lt", "gt": "le", "le": "gt", "lt": "ge", "eq": "ne"}[operation]
+        return {"op": operation, "value": value, "unit": unit, "quote": quote}
 
     def clarify_initial_money(self):
         """A registered budget interpretation is never purchase authority."""
@@ -2278,7 +2294,7 @@ class VerificationFSM:
         steps, messages = self.reserve()
         if tool is None or self.remaining() <= steps+1 or self.questions >= self.question_limit()-messages:
             return False
-        message = "Budget meaning only. Please restate the exact allowed total with the literal amount and unit for '"+debt["quote"]+"'. State the complete comparison, not Yes. All other bounds and duties remain. This is not permission to buy."
+        message = "Budget meaning only. Please restate the exact allowed total with the literal amount and unit for '"+debt["quote"]+"'. State the complete comparison, not Yes. To replace an unparsed relation, say Replace "+encoded(debt["quote"])+" with followed by the complete comparison. All other bounds and duties remain. This is not permission to buy."
         try:
             args = self.fit_message(tool, [message])
         except ValueError:
@@ -2292,14 +2308,27 @@ class VerificationFSM:
         text = self.answer_text(response)
         if actual.get("tool") != registration["tool"] or actual.get("args") != registration["args"] or self.step != registration["step"] or self.request_revision != registration["revision"] or self.meaning_request() != stamp or not isinstance(text, str):
             return False
-        comparisons = self.money_operators(text)
-        if len(comparisons) != 1 or comparisons[0][0] != debt["amount"] or self.unresolved_money_comparison(text) or not self.budget_clause_owner(text):
+        comparison, replacement = text, False
+        explicit = re.match(r"\s*Replace\s+", text, re.I)
+        if explicit:
+            try:
+                target, end = json.JSONDecoder().raw_decode(text[explicit.end():])
+            except (ValueError, TypeError):
+                target, end = None, 0
+            tail = text[explicit.end()+end:]
+            relation = re.fullmatch(r"\s+with\s+(.+)", tail, re.I | re.S)
+            if target == debt["quote"] and self.query.count(debt["quote"]) == 1 and relation:
+                comparison, replacement = relation[1], True
+        comparisons = self.money_operators(comparison)
+        if len(comparisons) != 1 or comparisons[0][0] != debt["amount"] or self.unresolved_money_comparison(comparison) or not self.budget_clause_owner(comparison) or not (debt.get("retained") or debt.get("precision") or replacement):
             self.emit("blocked", reason="monetary_clarification_unresolved", source=debt["quote"], reply=text)
             return False
         # A narrower comparison supplied freshly by the shopper is an exact
         # interpretation of only this operand. Neighbouring duties never pass
         # through this dedicated channel or become consent.
         value, strict, _ = comparisons[0]
+        if replacement and debt.get("retained"):
+            self.money_predicates = [row for row in self.money_predicates if row != debt["retained"]]
         current = number(self.rules.get("budget"))
         self.rules["budget"] = value if current is None else min(current, value)
         if current is None or value < current:

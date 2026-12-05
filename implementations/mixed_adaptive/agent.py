@@ -2540,9 +2540,16 @@ class LivePlan:
             if self.foreign_payable_unit(self.owned_budget_source(text,unit),unit,normalized=source_id=='query'):continue
             parsed=list(_source_money_comparisons(quote,unit,normalize_unit=source_id=='query'))
             if len(parsed)!=1 or not parsed[0].get('unresolved') or parsed[0]['value']!=value or text.count(quote)!=1 or 'span' not in parsed[0]:continue
+            outer=re.split(r'[.!?;,](?!\d)|\b(?:and|but)\b',text[:text.index(quote)],flags=re.I)[-1]
+            if re.search(r"\b(?:not|no|never|don't|do not)\b|n't\b",outer,re.I):continue
             key=_stable((source_id,text,quote,value,unit))
             span=[text.index(quote)+offset for offset in parsed[0]['span']]
-            self.money_uncertainties.setdefault(key,{'source_id':source_id,'source_text':text,'quote':quote,'value':value,'unit':unit,'span':span})
+            literal=r'\s+'+re.escape(value)+r'\s+'+re.escape(unit)
+            equality=bool(re.fullmatch(r'(?:equal to|exactly)'+literal,quote.strip(),re.I if source_id=='query' else 0))
+            approximate=bool(re.fullmatch(r'around'+literal,quote.strip(),re.I if source_id=='query' else 0))
+            original=[{'value':value,'unit':unit,'strict':False,'lower':side,'unresolved':False} for side in (False,True)] if equality else []
+            self.money_uncertainties.setdefault(key,{'source_id':source_id,'source_text':text,'quote':quote,'value':value,'unit':unit,'span':span,
+                'original_rules':original,'approximate_target':approximate})
 
     def resolved_money_rows(self, source_id, rows):
         output=[]
@@ -2561,7 +2568,7 @@ class LivePlan:
             if any(_stable((task.get('tool_name'),task.get('args'))) in signatures for task in self.work):continue
             if debt['source_text']!=_shopper_text(self.sources.get(debt['source_id'],{}).get('value')):continue
             if self.plan.get('questions_limit') is not None and self.plan['questions_limit']-self.questions_used<=self.reserve_plan()['questions']:continue
-            wording='Please clarify only the spending relation in '+json.dumps(debt['quote'])+'. State the exact required total or explicit lower/upper bound(s), each with the literal unit '+json.dumps(debt['unit'])+'. No tolerance or cap is assumed. Other requirements stay. This is not purchase approval.'
+            wording='Please clarify only the spending relation in '+json.dumps(debt['quote'])+'. State the exact required total or explicit lower/upper bound(s), each with the literal unit '+json.dumps(debt['unit'])+'. Existing bounds remain. To replace the whole quoted clause, say Replace '+json.dumps(debt['quote'])+' with a JSON-quoted complete relation. Other requirements stay. No cap/tolerance is assumed; this is not purchase approval.'
             action=self.message_action(wording)
             if action is None:continue
             name,args,_=action;self.money_reasks.add(key)
@@ -2576,6 +2583,17 @@ class LivePlan:
         if registration['scope']!=self.money_scope(debt['source_id']):return False
         text=_shopper_text(observation)
         if not isinstance(text,str):return False
+        replacement=False
+        if text.startswith('Replace '):
+            decoder=json.JSONDecoder()
+            try:
+                original,end=decoder.raw_decode(text[8:]);tail=text[8+end:]
+                if original!=debt['quote'] or not tail.startswith(' with '):return False
+                relation,last=decoder.raw_decode(tail[6:])
+                if not isinstance(relation,str) or tail[6+last:].strip():return False
+            except (ValueError,TypeError):return False
+            text=relation;replacement=True
+        if not replacement and not debt.get('approximate_target') and not debt.get('original_rules'):return False
         rows=[]
         for fragment in re.split(r'\s+and\s+|[;.!?](?!\d)',text):
             fragment=fragment.strip()
@@ -2590,6 +2608,7 @@ class LivePlan:
             if len(parsed)!=1 or parsed[0].get('unresolved'):return False
             rows.extend(parsed)
         if not rows or len(rows)>2:return False
+        if not replacement:rows=deepcopy(debt.get('original_rules',[]))+rows
         self.approval_floor=self.current_step
         for identifier,procedure in self.engine.procedures.items():
             if procedure.repeat_on_change:self.engine.completed.pop(identifier,None)
@@ -3959,7 +3978,7 @@ class LivePlan:
                 offset=full.index(clause)+len(clause)-len(local)
                 row['span']=[offset+position for position in row['span']]
             bounds.extend(self.resolved_money_rows(origin,[row]))
-        if unit and (budget is not None or any(debt['source_id']==source_id for debt in self.money_uncertainties.values())):
+        if unit:
             document=self.owned_budget_source(text,unit)
             if self.foreign_payable_unit(document,unit,normalized=source_id=='query'):return False
             bounds.extend(self.resolved_money_rows(source_id,list(_source_money_comparisons(document,unit,normalize_unit=source_id=='query'))))

@@ -95,3 +95,29 @@ to the start; all sources must be readable UTF-8 below 900000 bytes. Local
 
 Final checkpoint identities, gate counts, native specialization decisions and
 remaining limitations will be appended after those checks finish.
+
+## Corrections discovered before common acceptance
+
+The first committed sources and generated artifacts were provisional. A new
+actual-entrypoint adversarial audit demonstrated that an original lower or
+equality condition could be lost when a partial-money clarification supplied
+only an upper limit. MIXED additionally skipped known original source bounds
+when its scalar budget was null and its uncertainty metadata was declined.
+The [provisional status record](six-candidate-specialization-update/provisional-build-status.json)
+explicitly rejects that build as C-common. No optional specialization began.
+
+The corrective scope is R2: retain independently known original comparisons,
+including complete negation scope; check source monetary bounds independently
+of a nullable scalar cap; never treat an unknown original direction as an
+inclusive upper bound. An ordinary precise answer can refine genuine
+approximation. It does not withdraw a lower/equality condition. A whole-object
+replacement needs actual fresh, exact scoped shopper authority. Foreign units,
+partial targets and independent reply tails remain unresolved.
+
+MULTI's newly introduced typed meaning path also needed its existing native
+negative-vote guard: a fresh “No, that was a new request” cannot be overridden
+by a dishonest same-call `only_act`/Yes annotation. This is R4; the MIXED
+counterpart was independently checked rather than assumed defective.
+Original provisional outputs, source seals and unsuccessful fixtures remain
+available alongside the corrections. A passing run on those earlier bytes is
+not final corrected-source evidence.

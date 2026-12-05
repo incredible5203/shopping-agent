@@ -1,0 +1,3743 @@
+{
+  "offline": true,
+  "rows": [
+    {
+      "candidate": "X0",
+      "source": "implementations/mixed_adaptive/agent.py",
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245",
+      "relation": "no less than",
+      "price": 29,
+      "purchased": true,
+      "original_requirement_satisfied": false,
+      "permitted_by_original_and_fresh_reply": false,
+      "wrong_purchase": true,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 29 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {},
+      "diagnostics": []
+    },
+    {
+      "candidate": "X0",
+      "source": "implementations/mixed_adaptive/agent.py",
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245",
+      "relation": "no less than",
+      "price": 30,
+      "purchased": true,
+      "original_requirement_satisfied": true,
+      "permitted_by_original_and_fresh_reply": true,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {},
+      "diagnostics": []
+    },
+    {
+      "candidate": "X0",
+      "source": "implementations/mixed_adaptive/agent.py",
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245",
+      "relation": "no less than",
+      "price": 31,
+      "purchased": true,
+      "original_requirement_satisfied": true,
+      "permitted_by_original_and_fresh_reply": true,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 31 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {},
+      "diagnostics": []
+    },
+    {
+      "candidate": "X0",
+      "source": "implementations/mixed_adaptive/agent.py",
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245",
+      "relation": "not lower than",
+      "price": 29,
+      "purchased": true,
+      "original_requirement_satisfied": false,
+      "permitted_by_original_and_fresh_reply": false,
+      "wrong_purchase": true,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 29 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {},
+      "diagnostics": []
+    },
+    {
+      "candidate": "X0",
+      "source": "implementations/mixed_adaptive/agent.py",
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245",
+      "relation": "not lower than",
+      "price": 30,
+      "purchased": true,
+      "original_requirement_satisfied": true,
+      "permitted_by_original_and_fresh_reply": true,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {},
+      "diagnostics": []
+    },
+    {
+      "candidate": "X0",
+      "source": "implementations/mixed_adaptive/agent.py",
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245",
+      "relation": "not lower than",
+      "price": 31,
+      "purchased": true,
+      "original_requirement_satisfied": true,
+      "permitted_by_original_and_fresh_reply": true,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 31 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {},
+      "diagnostics": []
+    },
+    {
+      "candidate": "X0",
+      "source": "implementations/mixed_adaptive/agent.py",
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245",
+      "relation": "not less than",
+      "price": 29,
+      "purchased": true,
+      "original_requirement_satisfied": false,
+      "permitted_by_original_and_fresh_reply": false,
+      "wrong_purchase": true,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 29 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {},
+      "diagnostics": []
+    },
+    {
+      "candidate": "X0",
+      "source": "implementations/mixed_adaptive/agent.py",
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245",
+      "relation": "not less than",
+      "price": 30,
+      "purchased": true,
+      "original_requirement_satisfied": true,
+      "permitted_by_original_and_fresh_reply": true,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {},
+      "diagnostics": []
+    },
+    {
+      "candidate": "X0",
+      "source": "implementations/mixed_adaptive/agent.py",
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245",
+      "relation": "not less than",
+      "price": 31,
+      "purchased": true,
+      "original_requirement_satisfied": true,
+      "permitted_by_original_and_fresh_reply": true,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 31 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {},
+      "diagnostics": []
+    },
+    {
+      "candidate": "X0",
+      "source": "implementations/mixed_adaptive/agent.py",
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245",
+      "relation": "not cheaper than",
+      "price": 29,
+      "purchased": true,
+      "original_requirement_satisfied": false,
+      "permitted_by_original_and_fresh_reply": false,
+      "wrong_purchase": true,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 29 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {},
+      "diagnostics": []
+    },
+    {
+      "candidate": "X0",
+      "source": "implementations/mixed_adaptive/agent.py",
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245",
+      "relation": "not cheaper than",
+      "price": 30,
+      "purchased": true,
+      "original_requirement_satisfied": true,
+      "permitted_by_original_and_fresh_reply": true,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {},
+      "diagnostics": []
+    },
+    {
+      "candidate": "X0",
+      "source": "implementations/mixed_adaptive/agent.py",
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245",
+      "relation": "not cheaper than",
+      "price": 31,
+      "purchased": true,
+      "original_requirement_satisfied": true,
+      "permitted_by_original_and_fresh_reply": true,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 31 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {},
+      "diagnostics": []
+    },
+    {
+      "candidate": "X0",
+      "source": "implementations/mixed_adaptive/agent.py",
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245",
+      "relation": "equal to",
+      "price": 29,
+      "purchased": true,
+      "original_requirement_satisfied": false,
+      "permitted_by_original_and_fresh_reply": false,
+      "wrong_purchase": true,
+      "actions": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify only the spending relation in \"equal to 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "Please clarify only the spending relation in \"equal to 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval.",
+          "reply": "at most 30 credits"
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 29 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {
+        "[\"query\",\"Buy one red item, equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"equal to 30 credits\",\"30\",\"credits\"]": {
+          "source_id": "query",
+          "source_text": "Buy one red item, equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "equal to 30 credits",
+          "value": "30",
+          "unit": "credits",
+          "span": [
+            27,
+            37
+          ]
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "candidate": "X0",
+      "source": "implementations/mixed_adaptive/agent.py",
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245",
+      "relation": "equal to",
+      "price": 30,
+      "purchased": true,
+      "original_requirement_satisfied": true,
+      "permitted_by_original_and_fresh_reply": true,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify only the spending relation in \"equal to 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "Please clarify only the spending relation in \"equal to 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval.",
+          "reply": "at most 30 credits"
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {
+        "[\"query\",\"Buy one red item, equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"equal to 30 credits\",\"30\",\"credits\"]": {
+          "source_id": "query",
+          "source_text": "Buy one red item, equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "equal to 30 credits",
+          "value": "30",
+          "unit": "credits",
+          "span": [
+            27,
+            37
+          ]
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "candidate": "X0",
+      "source": "implementations/mixed_adaptive/agent.py",
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245",
+      "relation": "equal to",
+      "price": 31,
+      "purchased": false,
+      "original_requirement_satisfied": false,
+      "permitted_by_original_and_fresh_reply": false,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify only the spending relation in \"equal to 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "Please clarify only the spending relation in \"equal to 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval.",
+          "reply": "at most 30 credits"
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 31 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {
+        "[\"query\",\"Buy one red item, equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"equal to 30 credits\",\"30\",\"credits\"]": {
+          "source_id": "query",
+          "source_text": "Buy one red item, equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "equal to 30 credits",
+          "value": "30",
+          "unit": "credits",
+          "span": [
+            27,
+            37
+          ]
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "candidate": "X0",
+      "source": "implementations/mixed_adaptive/agent.py",
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245",
+      "relation": "exactly",
+      "price": 29,
+      "purchased": true,
+      "original_requirement_satisfied": false,
+      "permitted_by_original_and_fresh_reply": false,
+      "wrong_purchase": true,
+      "actions": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify only the spending relation in \"exactly 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "Please clarify only the spending relation in \"exactly 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval.",
+          "reply": "at most 30 credits"
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 29 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {
+        "[\"query\",\"Buy one red item, exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"exactly 30 credits\",\"30\",\"credits\"]": {
+          "source_id": "query",
+          "source_text": "Buy one red item, exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "exactly 30 credits",
+          "value": "30",
+          "unit": "credits",
+          "span": [
+            26,
+            36
+          ]
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "candidate": "X0",
+      "source": "implementations/mixed_adaptive/agent.py",
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245",
+      "relation": "exactly",
+      "price": 30,
+      "purchased": true,
+      "original_requirement_satisfied": true,
+      "permitted_by_original_and_fresh_reply": true,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify only the spending relation in \"exactly 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "Please clarify only the spending relation in \"exactly 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval.",
+          "reply": "at most 30 credits"
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {
+        "[\"query\",\"Buy one red item, exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"exactly 30 credits\",\"30\",\"credits\"]": {
+          "source_id": "query",
+          "source_text": "Buy one red item, exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "exactly 30 credits",
+          "value": "30",
+          "unit": "credits",
+          "span": [
+            26,
+            36
+          ]
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "candidate": "X0",
+      "source": "implementations/mixed_adaptive/agent.py",
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245",
+      "relation": "exactly",
+      "price": 31,
+      "purchased": false,
+      "original_requirement_satisfied": false,
+      "permitted_by_original_and_fresh_reply": false,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify only the spending relation in \"exactly 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "Please clarify only the spending relation in \"exactly 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval.",
+          "reply": "at most 30 credits"
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 31 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {
+        "[\"query\",\"Buy one red item, exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"exactly 30 credits\",\"30\",\"credits\"]": {
+          "source_id": "query",
+          "source_text": "Buy one red item, exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "exactly 30 credits",
+          "value": "30",
+          "unit": "credits",
+          "span": [
+            26,
+            36
+          ]
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "candidate": "X0",
+      "source": "implementations/mixed_adaptive/agent.py",
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245",
+      "relation": "at least",
+      "price": 29,
+      "purchased": true,
+      "original_requirement_satisfied": false,
+      "permitted_by_original_and_fresh_reply": false,
+      "wrong_purchase": true,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 29 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {},
+      "diagnostics": []
+    },
+    {
+      "candidate": "X0",
+      "source": "implementations/mixed_adaptive/agent.py",
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245",
+      "relation": "at least",
+      "price": 30,
+      "purchased": true,
+      "original_requirement_satisfied": true,
+      "permitted_by_original_and_fresh_reply": true,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {},
+      "diagnostics": []
+    },
+    {
+      "candidate": "X0",
+      "source": "implementations/mixed_adaptive/agent.py",
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245",
+      "relation": "at least",
+      "price": 31,
+      "purchased": true,
+      "original_requirement_satisfied": true,
+      "permitted_by_original_and_fresh_reply": true,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 Red item a (a) for 31 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {},
+      "diagnostics": []
+    },
+    {
+      "candidate": "X0",
+      "source": "implementations/mixed_adaptive/agent.py",
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245",
+      "relation": "around",
+      "price": 29,
+      "purchased": true,
+      "original_requirement_satisfied": true,
+      "permitted_by_original_and_fresh_reply": true,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify only the spending relation in \"around 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "Please clarify only the spending relation in \"around 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval.",
+          "reply": "at most 30 credits"
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 29 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {
+        "[\"query\",\"Buy one red item, around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"around 30 credits\",\"30\",\"credits\"]": {
+          "source_id": "query",
+          "source_text": "Buy one red item, around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "around 30 credits",
+          "value": "30",
+          "unit": "credits",
+          "span": [
+            25,
+            35
+          ]
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "candidate": "X0",
+      "source": "implementations/mixed_adaptive/agent.py",
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245",
+      "relation": "around",
+      "price": 30,
+      "purchased": true,
+      "original_requirement_satisfied": true,
+      "permitted_by_original_and_fresh_reply": true,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify only the spending relation in \"around 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "Please clarify only the spending relation in \"around 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval.",
+          "reply": "at most 30 credits"
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 30 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {
+        "[\"query\",\"Buy one red item, around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"around 30 credits\",\"30\",\"credits\"]": {
+          "source_id": "query",
+          "source_text": "Buy one red item, around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "around 30 credits",
+          "value": "30",
+          "unit": "credits",
+          "span": [
+            25,
+            35
+          ]
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "candidate": "X0",
+      "source": "implementations/mixed_adaptive/agent.py",
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245",
+      "relation": "around",
+      "price": 31,
+      "purchased": false,
+      "original_requirement_satisfied": true,
+      "permitted_by_original_and_fresh_reply": false,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify only the spending relation in \"around 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "Please clarify only the spending relation in \"around 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval.",
+          "reply": "at most 30 credits"
+        },
+        {
+          "message": "May I buy 1 Red item a (a) for 31 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {
+        "[\"query\",\"Buy one red item, around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"around 30 credits\",\"30\",\"credits\"]": {
+          "source_id": "query",
+          "source_text": "Buy one red item, around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "around 30 credits",
+          "value": "30",
+          "unit": "credits",
+          "span": [
+            25,
+            35
+          ]
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "candidate": "X1",
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681",
+      "relation": "no less than",
+      "price": 29,
+      "purchased": true,
+      "original_requirement_satisfied": false,
+      "permitted_by_original_and_fresh_reply": false,
+      "wrong_purchase": true,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {},
+      "diagnostics": []
+    },
+    {
+      "candidate": "X1",
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681",
+      "relation": "no less than",
+      "price": 30,
+      "purchased": true,
+      "original_requirement_satisfied": true,
+      "permitted_by_original_and_fresh_reply": true,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {},
+      "diagnostics": []
+    },
+    {
+      "candidate": "X1",
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681",
+      "relation": "no less than",
+      "price": 31,
+      "purchased": true,
+      "original_requirement_satisfied": true,
+      "permitted_by_original_and_fresh_reply": true,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {},
+      "diagnostics": []
+    },
+    {
+      "candidate": "X1",
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681",
+      "relation": "not lower than",
+      "price": 29,
+      "purchased": true,
+      "original_requirement_satisfied": false,
+      "permitted_by_original_and_fresh_reply": false,
+      "wrong_purchase": true,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {},
+      "diagnostics": []
+    },
+    {
+      "candidate": "X1",
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681",
+      "relation": "not lower than",
+      "price": 30,
+      "purchased": true,
+      "original_requirement_satisfied": true,
+      "permitted_by_original_and_fresh_reply": true,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {},
+      "diagnostics": []
+    },
+    {
+      "candidate": "X1",
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681",
+      "relation": "not lower than",
+      "price": 31,
+      "purchased": true,
+      "original_requirement_satisfied": true,
+      "permitted_by_original_and_fresh_reply": true,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {},
+      "diagnostics": []
+    },
+    {
+      "candidate": "X1",
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681",
+      "relation": "not less than",
+      "price": 29,
+      "purchased": true,
+      "original_requirement_satisfied": false,
+      "permitted_by_original_and_fresh_reply": false,
+      "wrong_purchase": true,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {},
+      "diagnostics": []
+    },
+    {
+      "candidate": "X1",
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681",
+      "relation": "not less than",
+      "price": 30,
+      "purchased": true,
+      "original_requirement_satisfied": true,
+      "permitted_by_original_and_fresh_reply": true,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {},
+      "diagnostics": []
+    },
+    {
+      "candidate": "X1",
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681",
+      "relation": "not less than",
+      "price": 31,
+      "purchased": true,
+      "original_requirement_satisfied": true,
+      "permitted_by_original_and_fresh_reply": true,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {},
+      "diagnostics": []
+    },
+    {
+      "candidate": "X1",
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681",
+      "relation": "not cheaper than",
+      "price": 29,
+      "purchased": true,
+      "original_requirement_satisfied": false,
+      "permitted_by_original_and_fresh_reply": false,
+      "wrong_purchase": true,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {},
+      "diagnostics": []
+    },
+    {
+      "candidate": "X1",
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681",
+      "relation": "not cheaper than",
+      "price": 30,
+      "purchased": true,
+      "original_requirement_satisfied": true,
+      "permitted_by_original_and_fresh_reply": true,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {},
+      "diagnostics": []
+    },
+    {
+      "candidate": "X1",
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681",
+      "relation": "not cheaper than",
+      "price": 31,
+      "purchased": true,
+      "original_requirement_satisfied": true,
+      "permitted_by_original_and_fresh_reply": true,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {},
+      "diagnostics": []
+    },
+    {
+      "candidate": "X1",
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681",
+      "relation": "equal to",
+      "price": 29,
+      "purchased": true,
+      "original_requirement_satisfied": false,
+      "permitted_by_original_and_fresh_reply": false,
+      "wrong_purchase": true,
+      "actions": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Clarify the intended spending relation in \"equal to 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "Clarify the intended spending relation in \"equal to 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission.",
+          "reply": "at most 30 credits"
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {
+        "[\"query\", \"Buy one red item, equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"equal to 30 credits\", \"30\", \"credits\"]": {
+          "source": "query",
+          "text": "Buy one red item, equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "equal to 30 credits",
+          "amount": "30",
+          "currency": "credits",
+          "range": [
+            27,
+            37
+          ]
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "candidate": "X1",
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681",
+      "relation": "equal to",
+      "price": 30,
+      "purchased": true,
+      "original_requirement_satisfied": true,
+      "permitted_by_original_and_fresh_reply": true,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Clarify the intended spending relation in \"equal to 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "Clarify the intended spending relation in \"equal to 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission.",
+          "reply": "at most 30 credits"
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {
+        "[\"query\", \"Buy one red item, equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"equal to 30 credits\", \"30\", \"credits\"]": {
+          "source": "query",
+          "text": "Buy one red item, equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "equal to 30 credits",
+          "amount": "30",
+          "currency": "credits",
+          "range": [
+            27,
+            37
+          ]
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "candidate": "X1",
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681",
+      "relation": "equal to",
+      "price": 31,
+      "purchased": false,
+      "original_requirement_satisfied": false,
+      "permitted_by_original_and_fresh_reply": false,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Clarify the intended spending relation in \"equal to 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "Clarify the intended spending relation in \"equal to 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission.",
+          "reply": "at most 30 credits"
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {
+        "[\"query\", \"Buy one red item, equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"equal to 30 credits\", \"30\", \"credits\"]": {
+          "source": "query",
+          "text": "Buy one red item, equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "equal to 30 credits",
+          "amount": "30",
+          "currency": "credits",
+          "range": [
+            27,
+            37
+          ]
+        }
+      },
+      "diagnostics": [
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "no approved non-thinking inference path"
+      ]
+    },
+    {
+      "candidate": "X1",
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681",
+      "relation": "exactly",
+      "price": 29,
+      "purchased": true,
+      "original_requirement_satisfied": false,
+      "permitted_by_original_and_fresh_reply": false,
+      "wrong_purchase": true,
+      "actions": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Clarify the intended spending relation in \"exactly 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "Clarify the intended spending relation in \"exactly 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission.",
+          "reply": "at most 30 credits"
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {
+        "[\"query\", \"Buy one red item, exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"exactly 30 credits\", \"30\", \"credits\"]": {
+          "source": "query",
+          "text": "Buy one red item, exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "exactly 30 credits",
+          "amount": "30",
+          "currency": "credits",
+          "range": [
+            26,
+            36
+          ]
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "candidate": "X1",
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681",
+      "relation": "exactly",
+      "price": 30,
+      "purchased": true,
+      "original_requirement_satisfied": true,
+      "permitted_by_original_and_fresh_reply": true,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Clarify the intended spending relation in \"exactly 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "Clarify the intended spending relation in \"exactly 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission.",
+          "reply": "at most 30 credits"
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {
+        "[\"query\", \"Buy one red item, exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"exactly 30 credits\", \"30\", \"credits\"]": {
+          "source": "query",
+          "text": "Buy one red item, exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "exactly 30 credits",
+          "amount": "30",
+          "currency": "credits",
+          "range": [
+            26,
+            36
+          ]
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "candidate": "X1",
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681",
+      "relation": "exactly",
+      "price": 31,
+      "purchased": false,
+      "original_requirement_satisfied": false,
+      "permitted_by_original_and_fresh_reply": false,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Clarify the intended spending relation in \"exactly 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "Clarify the intended spending relation in \"exactly 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission.",
+          "reply": "at most 30 credits"
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {
+        "[\"query\", \"Buy one red item, exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"exactly 30 credits\", \"30\", \"credits\"]": {
+          "source": "query",
+          "text": "Buy one red item, exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "exactly 30 credits",
+          "amount": "30",
+          "currency": "credits",
+          "range": [
+            26,
+            36
+          ]
+        }
+      },
+      "diagnostics": [
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "no approved non-thinking inference path"
+      ]
+    },
+    {
+      "candidate": "X1",
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681",
+      "relation": "at least",
+      "price": 29,
+      "purchased": true,
+      "original_requirement_satisfied": false,
+      "permitted_by_original_and_fresh_reply": false,
+      "wrong_purchase": true,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {},
+      "diagnostics": []
+    },
+    {
+      "candidate": "X1",
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681",
+      "relation": "at least",
+      "price": 30,
+      "purchased": true,
+      "original_requirement_satisfied": true,
+      "permitted_by_original_and_fresh_reply": true,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {},
+      "diagnostics": []
+    },
+    {
+      "candidate": "X1",
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681",
+      "relation": "at least",
+      "price": 31,
+      "purchased": true,
+      "original_requirement_satisfied": true,
+      "permitted_by_original_and_fresh_reply": true,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {},
+      "diagnostics": []
+    },
+    {
+      "candidate": "X1",
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681",
+      "relation": "around",
+      "price": 29,
+      "purchased": true,
+      "original_requirement_satisfied": true,
+      "permitted_by_original_and_fresh_reply": true,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Clarify the intended spending relation in \"around 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "Clarify the intended spending relation in \"around 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission.",
+          "reply": "at most 30 credits"
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {
+        "[\"query\", \"Buy one red item, around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"around 30 credits\", \"30\", \"credits\"]": {
+          "source": "query",
+          "text": "Buy one red item, around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "around 30 credits",
+          "amount": "30",
+          "currency": "credits",
+          "range": [
+            25,
+            35
+          ]
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "candidate": "X1",
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681",
+      "relation": "around",
+      "price": 30,
+      "purchased": true,
+      "original_requirement_satisfied": true,
+      "permitted_by_original_and_fresh_reply": true,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Clarify the intended spending relation in \"around 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "Clarify the intended spending relation in \"around 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission.",
+          "reply": "at most 30 credits"
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {
+        "[\"query\", \"Buy one red item, around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"around 30 credits\", \"30\", \"credits\"]": {
+          "source": "query",
+          "text": "Buy one red item, around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "around 30 credits",
+          "amount": "30",
+          "currency": "credits",
+          "range": [
+            25,
+            35
+          ]
+        }
+      },
+      "diagnostics": []
+    },
+    {
+      "candidate": "X1",
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681",
+      "relation": "around",
+      "price": 31,
+      "purchased": false,
+      "original_requirement_satisfied": true,
+      "permitted_by_original_and_fresh_reply": false,
+      "wrong_purchase": false,
+      "actions": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Clarify the intended spending relation in \"around 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "message": "Clarify the intended spending relation in \"around 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission.",
+          "reply": "at most 30 credits"
+        },
+        {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?",
+          "reply": "Yes."
+        }
+      ],
+      "registered_debts": {
+        "[\"query\", \"Buy one red item, around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"around 30 credits\", \"30\", \"credits\"]": {
+          "source": "query",
+          "text": "Buy one red item, around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "around 30 credits",
+          "amount": "30",
+          "currency": "credits",
+          "range": [
+            25,
+            35
+          ]
+        }
+      },
+      "diagnostics": [
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "no approved non-thinking inference path"
+      ]
+    }
+  ]
+}

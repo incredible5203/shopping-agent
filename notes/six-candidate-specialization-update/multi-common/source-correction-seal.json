@@ -1,0 +1,30 @@
+{
+  "records": [
+    {
+      "path": "implementations/multi_optimizer/agent.py",
+      "sha256": "54ea70156a6d0c02dea43aaf467c0d007e3105946c34a087b13afc55bda4a3be",
+      "bytes": 303042,
+      "model_policy_ast_unchanged": true,
+      "implementation_id": "multi_optimizer.constraint_table.v12"
+    },
+    {
+      "path": "implementations/multi_optimizer/alternate.py",
+      "sha256": "16f2e34444224124f6e4beb3f557aaf5fec6d80d354ddf04709c7b1f9dbe0ea4",
+      "bytes": 217160,
+      "model_policy_ast_unchanged": true,
+      "implementation_id": "multi_optimizer.basket_frontier.v10"
+    },
+    {
+      "path": "tests/test_multi_specialization_common.py",
+      "sha256": "335fbbe08e66b1a24e3ea78978114a0294475ef09a7efcbf1af1eb2cad14a5af",
+      "bytes": 15435
+    }
+  ],
+  "command": "PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=0 PYTHONPATH=/tmp/oro-private-test-deps python3 -m pytest -q tests/test_multi_specialization_common.py tests/test_multi_r6_remediation.py tests/test_specialist_candidate_parity.py tests/test_r3_recorded_tf6.py --tb=short",
+  "outputs": [
+    "correction-final-23.out",
+    "correction-final-23.err"
+  ],
+  "supersedes": "source-final-seal.json",
+  "reason": "Read-only lower-direction audit found partial-money lower/equality erasure. Common inputs require this repair before completion."
+}

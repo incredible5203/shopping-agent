@@ -58,31 +58,32 @@ def test_generic_meaning_question_registers_and_consumes_exact_fresh_explanation
     assert result['questions'][1]['meaning'],result
 
 
-def money_episode(filename,name,monkeypatch,answer,*,price=30,messages=2,claim=True,mutate=None,later=False):
+def money_episode(filename,name,monkeypatch,answer,*,price=30,messages=2,claim=True,mutate=None,later=False,phrase='around 30 credits',cap=None,metadata_quote=None):
     questions=[];states=[]
-    quote='around 30 credits'
+    quote=metadata_quote or phrase
+    first_reply='Only if '+phrase+'.'
     class World(P.CartWorld):
         def __init__(self):super().__init__();self.rows['a']['price']=price
         def episode(self):
-            value=super().episode();value['environment']['policy_view']['query']='Buy one red item, '+quote+'. Ask for approval before buying. Add it to the cart and inspect the resulting cart.'
+            value=super().episode();value['environment']['policy_view']['query']='Buy one red item, '+phrase+'. Ask for approval before buying. Add it to the cart and inspect the resulting cart.'
             if later:value['environment']['policy_view']['query']='Buy one red item, spend at most 100 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.'
             return value
         def compile(self,snapshot):
-            value=super().compile(snapshot);value['budget']=100 if later else None;value['questions_limit']=messages
-            origin=next((key for key,document in snapshot.get('sources',{}).items() if document.get('value')=='Only if around 30 credits.'),None) if later else 'query'
+            value=super().compile(snapshot);value['budget']=100 if later else cap;value['questions_limit']=messages
+            origin=next((key for key,document in snapshot.get('sources',{}).items() if document.get('value')==first_reply),None) if later else 'query'
             if claim and origin:value['money_uncertainties']=[{'source_id':origin,'quote':quote,'value':'30','unit':'credits'}]
             return value
         def respond(self,envelope):
             action=envelope['action']
             if action['name']=='AskShopper':
                 semantic=not action['args']['message'].startswith('May I buy')
-                self.reply='Only if around 30 credits.' if later and not questions else answer if semantic else 'Yes.';questions.append((action['args']['message'],self.reply))
+                self.reply=first_reply if later and not questions else answer if semantic else 'Yes.';questions.append((action['args']['message'],self.reply))
             result=super().respond(envelope)
             if action['name']=='AskShopper' and not action['args']['message'].startswith('May I buy'):self.approved=None
             return result
     class Proxy(P.TransactionProxy):
         def adapt(self,proposal,snapshot):
-            origin=next((key for key,document in snapshot.get('sources',{}).items() if document.get('value')=='Only if around 30 credits.'),None) if later else 'query'
+            origin=next((key for key,document in snapshot.get('sources',{}).items() if document.get('value')==first_reply),None) if later else 'query'
             if claim and origin:proposal['financial_unknown']=[{'source':origin,'quote':quote,'amount':'30','currency':'credits'}]
             if later:
                 # The honest scripted planner reads the public source history,
@@ -164,6 +165,52 @@ def test_later_money_answer_keeps_changed_scope_unresolved(filename,name,change,
             else:state.goals['currency']='CREDITS'
     world,questions,state=money_episode(filename,name,monkeypatch,'at most 30 credits',messages=3,later=True,mutate=mutate)
     assert not world.bought,(world.calls,questions)
+
+
+@pytest.mark.parametrize('filename,name',PAIRS)
+@pytest.mark.parametrize('later',[False,True])
+@pytest.mark.parametrize('phrase,expected_prices',[
+    ('no less than 30 credits',{30,31}),('not lower than 30 credits',{30,31}),('at least 30 credits',{30,31}),
+    ('equal to 30 credits',{30}),('exactly 30 credits',{30}),
+    ('at most 30 credits',{29,30}),('under 30 credits',{29}),
+])
+@pytest.mark.parametrize('price',[29,30,31])
+def test_original_source_direction_survives_null_cap_and_a_weaker_plain_answer(filename,name,later,phrase,expected_prices,price,monkeypatch):
+    world,questions,state=money_episode(filename,name,monkeypatch,'at most 30 credits',price=price,messages=3 if later else 2,later=later,phrase=phrase)
+    assert bool(world.bought) is (price in expected_prices),(world.calls,questions,state.diagnostics if name=='X1' else state.advisory_diagnostics)
+
+
+@pytest.mark.parametrize('filename,name',PAIRS)
+@pytest.mark.parametrize('later',[False,True])
+@pytest.mark.parametrize('answer,expected',[
+    ('Replace "equal to 30 credits" with "at most 30 credits"',True),
+    ('Replace "equal to 30 credits" with "at least 30 credits"',False),
+    ('Replace "equal to 30 credits" with "at most 30 CREDITS"',False),
+    ('Replace "equal to 31 credits" with "at most 30 credits"',False),
+    ('Replace "30 credits" with "at most 30 credits"',False),
+    ('Replace "equal to 30 credits" with "at most 30 credits". Include a cable.',False),
+])
+def test_only_exact_whole_object_correction_replaces_original_equality(filename,name,later,answer,expected,monkeypatch):
+    world,questions,_=money_episode(filename,name,monkeypatch,answer,price=29,messages=3 if later else 2,later=later,phrase='equal to 30 credits')
+    assert bool(world.bought) is expected,(world.calls,questions)
+
+
+@pytest.mark.parametrize('filename,name',PAIRS)
+@pytest.mark.parametrize('phrase,quote,price',[
+    ('not equal to 30 credits','equal to 30 credits',30),
+    ('not around 30 credits','around 30 credits',30),
+    ('not under 30 credits','under 30 credits',29),
+])
+def test_partial_metadata_cannot_exclude_an_original_outer_negation(filename,name,phrase,quote,price,monkeypatch):
+    world,questions,_=money_episode(filename,name,monkeypatch,'at most 30 credits',price=price,phrase=phrase,metadata_quote=quote)
+    assert not world.bought,(world.calls,questions)
+
+
+@pytest.mark.parametrize('filename,name',PAIRS)
+@pytest.mark.parametrize('meaning',['No, that was a new request.','No, that is a separate condition.','Not at all; I meant a requirement.'])
+def test_forged_meaning_accept_cannot_reverse_actual_negative_answer(filename,name,meaning,monkeypatch):
+    result=episode(filename,name,'Yes, I approve of that one.',monkeypatch,meaning=meaning,complete=True)
+    assert not result['bought'],result
 
 
 @pytest.mark.parametrize('text',['Go with an LED bulb.','Go with an LED bulb. Include a cable.'])

@@ -2082,7 +2082,7 @@ class TransactionWorkflow:
             rules.extend(self.financial_rows(origin,[rule]))
         budget=self.goals.get('budget');unit=self.goals.get('currency','')
         source=self.goals.get('budget_source','query');record=self.documents.get(source,{}).get('value','')
-        if unit and isinstance(record,str) and (budget is not None or any(debt['source']==source for debt in self.financial_unknown.values())):
+        if unit and isinstance(record,str):
             financial_record=self.payable_document(record,unit)
             if self.has_unrepresented_currency(financial_record,unit):return False
             rules.extend(self.financial_rows(source,list(monetary_restrictions(financial_record,unit))))
@@ -2108,9 +2108,15 @@ class TransactionWorkflow:
             if self.has_unrepresented_currency(self.payable_document(text,currency),currency):continue
             possibilities=list(monetary_restrictions(quote,currency))
             if len(possibilities)!=1 or not possibilities[0].get('unresolved') or possibilities[0]['amount']!=amount or text.count(quote)!=1 or 'range' not in possibilities[0]:continue
+            outer=re.split(r'[.!?;,](?!\d)|\b(?:and|but)\b',text[:text.index(quote)],flags=re.I)[-1]
+            if re.search(r"\b(?:not|no|never|don't|do not)\b|n't\b",outer,re.I):continue
             identifier=encoded((source,text,quote,amount,currency))
             interval=[text.index(quote)+offset for offset in possibilities[0]['range']]
-            self.financial_unknown.setdefault(identifier,{'source':source,'text':text,'quote':quote,'amount':amount,'currency':currency,'range':interval})
+            equality=re.fullmatch(r'(?:equal to|exactly)\s+'+re.escape(amount)+r'\s+'+re.escape(currency),quote.strip())
+            approximate=re.fullmatch(r'around\s+'+re.escape(amount)+r'\s+'+re.escape(currency),quote.strip())
+            original=[{'amount':amount,'currency':currency,'exclusive':False,'minimum':minimum,'unresolved':False} for minimum in (False,True)] if equality else []
+            self.financial_unknown.setdefault(identifier,{'source':source,'text':text,'quote':quote,'amount':amount,'currency':currency,'range':interval,
+                'original_rules':original,'approximate_target':bool(approximate)})
 
     def financial_rows(self, source, rules):
         result=[]
@@ -2132,7 +2138,7 @@ class TransactionWorkflow:
             if interface is None:continue
             if any(duty.get('required',True) and duty['id'] not in self.duties_done and 'ask' in duty.get('before',[]) for duty in self.goals.get('duties',[])):continue
             action={'tool':interface['tool'],'args':copy.deepcopy(interface.get('when',{})),'question':{'kind':'financial_relation','debt':identifier}}
-            message='Clarify the intended spending relation in '+encoded(debt['quote'])+'. Give an exact total or explicit lower/upper bound(s), each in literal '+encoded(debt['currency'])+'. No cap or tolerance is assumed. Other requirements stay; this is not purchase permission.'
+            message='Clarify the intended spending relation in '+encoded(debt['quote'])+'. Give an exact total or explicit lower/upper bound(s), each in literal '+encoded(debt['currency'])+'. Existing bounds remain. For an actual whole-clause correction say Replace '+encoded(debt['quote'])+' with a JSON-quoted complete relation. Other requirements stay; no cap/tolerance or purchase permission is assumed.'
             try:self.assign(action['args'],interface.get('slots',{}).get('message'),message)
             except (ContractError,TypeError,KeyError):continue
             if not accepts(action['args'],self.tools[action['tool']].get('parameters',{})):continue
@@ -2145,6 +2151,17 @@ class TransactionWorkflow:
         registration=self.financial_dispatches.get(encoded((action['tool'],action['args'])))
         debt=self.financial_unknown.get(action.get('question',{}).get('debt'))
         if not registration or not debt or registration['action']!=action or self.step<=registration['step'] or registration['stamp']!=self.financial_stamp(debt['source']) or not isinstance(data,str):return False
+        replacement=False
+        if data.startswith('Replace '):
+            decoder=json.JSONDecoder()
+            try:
+                quoted,stop=decoder.raw_decode(data[len('Replace '):]);suffix=data[len('Replace ')+stop:]
+                if quoted!=debt['quote'] or not suffix.startswith(' with '):return False
+                relation,stop=decoder.raw_decode(suffix[len(' with '):])
+                if not isinstance(relation,str) or suffix[len(' with ')+stop:].strip():return False
+            except (ValueError,TypeError):return False
+            data=relation;replacement=True
+        if not replacement and not debt.get('approximate_target') and not debt.get('original_rules'):return False
         rules=[]
         for part in re.split(r'[;.!?](?!\d)|\s+and\s+',data):
             part=part.strip()
@@ -2158,6 +2175,7 @@ class TransactionWorkflow:
             if len(parsed)!=1 or parsed[0].get('unresolved'):return False
             rules.extend(parsed)
         if not rules or len(rules)>2:return False
+        if not replacement:rules=copy.deepcopy(debt.get('original_rules',[]))+rules
         self.approved=None;self.offer_quotes.clear()
         for duty in self.goals.get('duties',[]):
             if duty.get('repeat'):self.duties_done.pop(duty['id'],None)

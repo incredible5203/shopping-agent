@@ -4,7 +4,7 @@ Working directory: `/work/_tensor/oro/private/oro`.
 All inference/store behavior is scripted offline. No network, paid inference,
 build, commit, registration or submission was performed by this family worker.
 
-The final exact-input commands are recorded with input hashes in
+The provisional commands below are retained with their original input hashes in
 [`source-final-seal.json`](source-final-seal.json):
 
 ```bash
@@ -43,3 +43,23 @@ Earlier uniquely named raw runs retain stdout/stderr without normalization:
 Developmental processes overlapped edits and therefore do not bind one complete
 final source state. Their causal failures are retained; they are not added to
 final pass totals. The final two commands ran after the last source repair.
+
+The later lower-direction audit discovered an unsafe new partial-money path
+before C-common completion; therefore that provisional seal is superseded by
+[`source-correction-seal.json`](source-correction-seal.json). The corrective
+50-case expansion and neutral direction question are tested with:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=0 PYTHONPATH=/tmp/oro-private-test-deps python3 -m pytest -q tests/test_multi_specialization_common.py --tb=short
+PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=0 PYTHONPATH=/tmp/oro-private-test-deps python3 -m pytest -q tests/test_multi_specialization_common.py tests/test_multi_r6_remediation.py tests/test_specialist_candidate_parity.py tests/test_r3_recorded_tf6.py --tb=short
+```
+
+Outputs: `correction-22.{out,err}` and `correction-final-23.{out,err}`.
+The read-only audit output `lower-direction-audit.json` remains unchanged.
+
+The final narrow typed-meaning negative-direction repair is sealed in
+[`source-final-24-seal.json`](source-final-24-seal.json). It runs the same
+second command against 278 new common cases plus unchanged R6/parity/TF6 tests.
+Outputs are `correction-final-24.{out,err}`. The two read-only scope controls in
+`meaning-negative-audit.json` and the two natural negative reproductions in
+`meaning-negative-natural-audit.json` retain their original bytes.

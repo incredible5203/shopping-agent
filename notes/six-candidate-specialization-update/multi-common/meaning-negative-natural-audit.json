@@ -1,0 +1,42 @@
+[
+  {
+    "target": "agent.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "Does \"Sure, I concur with that selection\" mean only your acceptance of the exact proposal in \"May I buy 1 x Widget A (ID a); final payable 30 credits?\", with no additional request? This meaning clarification does not authorize an order.",
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "replies": [
+      "Sure, I concur with that selection.",
+      "No, that was a new request.",
+      "Yes."
+    ],
+    "error": null
+  },
+  {
+    "target": "alternate.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "Does \"Sure, I concur with that selection\" give only your decision of acceptance about the exact selection in \"May I buy 1 x Widget A (ID a); final payable 30 credits?\", with no additional request? This meaning answer is not permission to place an order.",
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "replies": [
+      "Sure, I concur with that selection.",
+      "No, that was a new request.",
+      "Yes."
+    ],
+    "error": null
+  }
+]

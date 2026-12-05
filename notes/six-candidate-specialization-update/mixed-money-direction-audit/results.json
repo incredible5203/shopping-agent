@@ -1,0 +1,6137 @@
+{
+  "evidence": "read-only scripted actual-entrypoint monetary direction audit",
+  "results": [
+    {
+      "candidate": "X0",
+      "phrase": "no less than 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 29,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "May I buy 1 Red item a (a) for 29 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": true,
+          "unresolved": false,
+          "span": [
+            0,
+            23
+          ]
+        }
+      ],
+      "registered_debts": {},
+      "retained_answers": {},
+      "diagnostics": [],
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245"
+    },
+    {
+      "candidate": "X0",
+      "phrase": "no less than 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 30,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "May I buy 1 Red item a (a) for 30 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": true,
+          "unresolved": false,
+          "span": [
+            0,
+            23
+          ]
+        }
+      ],
+      "registered_debts": {},
+      "retained_answers": {},
+      "diagnostics": [],
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245"
+    },
+    {
+      "candidate": "X0",
+      "phrase": "no less than 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 31,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "May I buy 1 Red item a (a) for 31 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": true,
+          "unresolved": false,
+          "span": [
+            0,
+            23
+          ]
+        }
+      ],
+      "registered_debts": {},
+      "retained_answers": {},
+      "diagnostics": [],
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245"
+    },
+    {
+      "candidate": "X0",
+      "phrase": "not lower than 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 29,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "May I buy 1 Red item a (a) for 29 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": true,
+          "unresolved": false,
+          "span": [
+            0,
+            25
+          ]
+        }
+      ],
+      "registered_debts": {},
+      "retained_answers": {},
+      "diagnostics": [],
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245"
+    },
+    {
+      "candidate": "X0",
+      "phrase": "not lower than 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 30,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "May I buy 1 Red item a (a) for 30 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": true,
+          "unresolved": false,
+          "span": [
+            0,
+            25
+          ]
+        }
+      ],
+      "registered_debts": {},
+      "retained_answers": {},
+      "diagnostics": [],
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245"
+    },
+    {
+      "candidate": "X0",
+      "phrase": "not lower than 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 31,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "May I buy 1 Red item a (a) for 31 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": true,
+          "unresolved": false,
+          "span": [
+            0,
+            25
+          ]
+        }
+      ],
+      "registered_debts": {},
+      "retained_answers": {},
+      "diagnostics": [],
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245"
+    },
+    {
+      "candidate": "X0",
+      "phrase": "equal to 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 29,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "Please clarify only the spending relation in \"equal to 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval.",
+          "answer": "at most 30 credits",
+          "meaning": true
+        },
+        {
+          "text": "May I buy 1 Red item a (a) for 29 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify only the spending relation in \"equal to 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": false,
+          "unresolved": true,
+          "span": [
+            9,
+            19
+          ]
+        }
+      ],
+      "registered_debts": {
+        "[\"query\",\"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"equal to 30 credits\",\"30\",\"credits\"]": {
+          "source_id": "query",
+          "source_text": "Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "equal to 30 credits",
+          "value": "30",
+          "unit": "credits",
+          "span": [
+            33,
+            43
+          ]
+        }
+      },
+      "retained_answers": {
+        "[\"query\",\"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"equal to 30 credits\",\"30\",\"credits\"]": {
+          "rows": [
+            {
+              "value": "30",
+              "unit": "credits",
+              "strict": false,
+              "lower": false,
+              "unresolved": false,
+              "span": [
+                0,
+                18
+              ]
+            }
+          ],
+          "scope": "[\"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",1,{\"1\":1},\"credits\",{\"approval\":{\"applies_to\":\"buy\",\"depends_on\":[],\"identifier\":\"approval\",\"questions\":1,\"quote\":\"Ask for approval before buying\",\"repeat_on_change\":true,\"required\":true,\"source_id\":\"query\",\"steps\":1}},false]",
+          "answer_source": "1"
+        }
+      },
+      "diagnostics": [],
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245"
+    },
+    {
+      "candidate": "X0",
+      "phrase": "equal to 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 30,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "Please clarify only the spending relation in \"equal to 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval.",
+          "answer": "at most 30 credits",
+          "meaning": true
+        },
+        {
+          "text": "May I buy 1 Red item a (a) for 30 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify only the spending relation in \"equal to 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": false,
+          "unresolved": true,
+          "span": [
+            9,
+            19
+          ]
+        }
+      ],
+      "registered_debts": {
+        "[\"query\",\"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"equal to 30 credits\",\"30\",\"credits\"]": {
+          "source_id": "query",
+          "source_text": "Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "equal to 30 credits",
+          "value": "30",
+          "unit": "credits",
+          "span": [
+            33,
+            43
+          ]
+        }
+      },
+      "retained_answers": {
+        "[\"query\",\"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"equal to 30 credits\",\"30\",\"credits\"]": {
+          "rows": [
+            {
+              "value": "30",
+              "unit": "credits",
+              "strict": false,
+              "lower": false,
+              "unresolved": false,
+              "span": [
+                0,
+                18
+              ]
+            }
+          ],
+          "scope": "[\"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",1,{\"1\":1},\"credits\",{\"approval\":{\"applies_to\":\"buy\",\"depends_on\":[],\"identifier\":\"approval\",\"questions\":1,\"quote\":\"Ask for approval before buying\",\"repeat_on_change\":true,\"required\":true,\"source_id\":\"query\",\"steps\":1}},false]",
+          "answer_source": "1"
+        }
+      },
+      "diagnostics": [],
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245"
+    },
+    {
+      "candidate": "X0",
+      "phrase": "equal to 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 31,
+      "scalar_budget": null,
+      "bought": [],
+      "questions": [
+        {
+          "text": "Please clarify only the spending relation in \"equal to 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval.",
+          "answer": "at most 30 credits",
+          "meaning": true
+        },
+        {
+          "text": "May I buy 1 Red item a (a) for 31 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify only the spending relation in \"equal to 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": false,
+          "unresolved": true,
+          "span": [
+            9,
+            19
+          ]
+        }
+      ],
+      "registered_debts": {
+        "[\"query\",\"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"equal to 30 credits\",\"30\",\"credits\"]": {
+          "source_id": "query",
+          "source_text": "Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "equal to 30 credits",
+          "value": "30",
+          "unit": "credits",
+          "span": [
+            33,
+            43
+          ]
+        }
+      },
+      "retained_answers": {
+        "[\"query\",\"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"equal to 30 credits\",\"30\",\"credits\"]": {
+          "rows": [
+            {
+              "value": "30",
+              "unit": "credits",
+              "strict": false,
+              "lower": false,
+              "unresolved": false,
+              "span": [
+                0,
+                18
+              ]
+            }
+          ],
+          "scope": "[\"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",1,{\"1\":1},\"credits\",{\"approval\":{\"applies_to\":\"buy\",\"depends_on\":[],\"identifier\":\"approval\",\"questions\":1,\"quote\":\"Ask for approval before buying\",\"repeat_on_change\":true,\"required\":true,\"source_id\":\"query\",\"steps\":1}},false]",
+          "answer_source": "1"
+        }
+      },
+      "diagnostics": [],
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245"
+    },
+    {
+      "candidate": "X0",
+      "phrase": "exactly 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 29,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "Please clarify only the spending relation in \"exactly 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval.",
+          "answer": "at most 30 credits",
+          "meaning": true
+        },
+        {
+          "text": "May I buy 1 Red item a (a) for 29 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify only the spending relation in \"exactly 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": false,
+          "unresolved": true,
+          "span": [
+            8,
+            18
+          ]
+        }
+      ],
+      "registered_debts": {
+        "[\"query\",\"Buy one red item, spend exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"exactly 30 credits\",\"30\",\"credits\"]": {
+          "source_id": "query",
+          "source_text": "Buy one red item, spend exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "exactly 30 credits",
+          "value": "30",
+          "unit": "credits",
+          "span": [
+            32,
+            42
+          ]
+        }
+      },
+      "retained_answers": {
+        "[\"query\",\"Buy one red item, spend exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"exactly 30 credits\",\"30\",\"credits\"]": {
+          "rows": [
+            {
+              "value": "30",
+              "unit": "credits",
+              "strict": false,
+              "lower": false,
+              "unresolved": false,
+              "span": [
+                0,
+                18
+              ]
+            }
+          ],
+          "scope": "[\"Buy one red item, spend exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",1,{\"1\":1},\"credits\",{\"approval\":{\"applies_to\":\"buy\",\"depends_on\":[],\"identifier\":\"approval\",\"questions\":1,\"quote\":\"Ask for approval before buying\",\"repeat_on_change\":true,\"required\":true,\"source_id\":\"query\",\"steps\":1}},false]",
+          "answer_source": "1"
+        }
+      },
+      "diagnostics": [],
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245"
+    },
+    {
+      "candidate": "X0",
+      "phrase": "exactly 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 30,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "Please clarify only the spending relation in \"exactly 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval.",
+          "answer": "at most 30 credits",
+          "meaning": true
+        },
+        {
+          "text": "May I buy 1 Red item a (a) for 30 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify only the spending relation in \"exactly 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": false,
+          "unresolved": true,
+          "span": [
+            8,
+            18
+          ]
+        }
+      ],
+      "registered_debts": {
+        "[\"query\",\"Buy one red item, spend exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"exactly 30 credits\",\"30\",\"credits\"]": {
+          "source_id": "query",
+          "source_text": "Buy one red item, spend exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "exactly 30 credits",
+          "value": "30",
+          "unit": "credits",
+          "span": [
+            32,
+            42
+          ]
+        }
+      },
+      "retained_answers": {
+        "[\"query\",\"Buy one red item, spend exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"exactly 30 credits\",\"30\",\"credits\"]": {
+          "rows": [
+            {
+              "value": "30",
+              "unit": "credits",
+              "strict": false,
+              "lower": false,
+              "unresolved": false,
+              "span": [
+                0,
+                18
+              ]
+            }
+          ],
+          "scope": "[\"Buy one red item, spend exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",1,{\"1\":1},\"credits\",{\"approval\":{\"applies_to\":\"buy\",\"depends_on\":[],\"identifier\":\"approval\",\"questions\":1,\"quote\":\"Ask for approval before buying\",\"repeat_on_change\":true,\"required\":true,\"source_id\":\"query\",\"steps\":1}},false]",
+          "answer_source": "1"
+        }
+      },
+      "diagnostics": [],
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245"
+    },
+    {
+      "candidate": "X0",
+      "phrase": "exactly 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 31,
+      "scalar_budget": null,
+      "bought": [],
+      "questions": [
+        {
+          "text": "Please clarify only the spending relation in \"exactly 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval.",
+          "answer": "at most 30 credits",
+          "meaning": true
+        },
+        {
+          "text": "May I buy 1 Red item a (a) for 31 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify only the spending relation in \"exactly 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": false,
+          "unresolved": true,
+          "span": [
+            8,
+            18
+          ]
+        }
+      ],
+      "registered_debts": {
+        "[\"query\",\"Buy one red item, spend exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"exactly 30 credits\",\"30\",\"credits\"]": {
+          "source_id": "query",
+          "source_text": "Buy one red item, spend exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "exactly 30 credits",
+          "value": "30",
+          "unit": "credits",
+          "span": [
+            32,
+            42
+          ]
+        }
+      },
+      "retained_answers": {
+        "[\"query\",\"Buy one red item, spend exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"exactly 30 credits\",\"30\",\"credits\"]": {
+          "rows": [
+            {
+              "value": "30",
+              "unit": "credits",
+              "strict": false,
+              "lower": false,
+              "unresolved": false,
+              "span": [
+                0,
+                18
+              ]
+            }
+          ],
+          "scope": "[\"Buy one red item, spend exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",1,{\"1\":1},\"credits\",{\"approval\":{\"applies_to\":\"buy\",\"depends_on\":[],\"identifier\":\"approval\",\"questions\":1,\"quote\":\"Ask for approval before buying\",\"repeat_on_change\":true,\"required\":true,\"source_id\":\"query\",\"steps\":1}},false]",
+          "answer_source": "1"
+        }
+      },
+      "diagnostics": [],
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245"
+    },
+    {
+      "candidate": "X0",
+      "phrase": "at least 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 29,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "May I buy 1 Red item a (a) for 29 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": true,
+          "unresolved": false,
+          "span": [
+            0,
+            19
+          ]
+        }
+      ],
+      "registered_debts": {},
+      "retained_answers": {},
+      "diagnostics": [],
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245"
+    },
+    {
+      "candidate": "X0",
+      "phrase": "at least 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 30,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "May I buy 1 Red item a (a) for 30 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": true,
+          "unresolved": false,
+          "span": [
+            0,
+            19
+          ]
+        }
+      ],
+      "registered_debts": {},
+      "retained_answers": {},
+      "diagnostics": [],
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245"
+    },
+    {
+      "candidate": "X0",
+      "phrase": "at least 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 31,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "May I buy 1 Red item a (a) for 31 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": true,
+          "unresolved": false,
+          "span": [
+            0,
+            19
+          ]
+        }
+      ],
+      "registered_debts": {},
+      "retained_answers": {},
+      "diagnostics": [],
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245"
+    },
+    {
+      "candidate": "X0",
+      "phrase": "around 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 29,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "Please clarify only the spending relation in \"around 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval.",
+          "answer": "at most 30 credits",
+          "meaning": true
+        },
+        {
+          "text": "May I buy 1 Red item a (a) for 29 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify only the spending relation in \"around 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": false,
+          "unresolved": true,
+          "span": [
+            7,
+            17
+          ]
+        }
+      ],
+      "registered_debts": {
+        "[\"query\",\"Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"around 30 credits\",\"30\",\"credits\"]": {
+          "source_id": "query",
+          "source_text": "Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "around 30 credits",
+          "value": "30",
+          "unit": "credits",
+          "span": [
+            31,
+            41
+          ]
+        }
+      },
+      "retained_answers": {
+        "[\"query\",\"Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"around 30 credits\",\"30\",\"credits\"]": {
+          "rows": [
+            {
+              "value": "30",
+              "unit": "credits",
+              "strict": false,
+              "lower": false,
+              "unresolved": false,
+              "span": [
+                0,
+                18
+              ]
+            }
+          ],
+          "scope": "[\"Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",1,{\"1\":1},\"credits\",{\"approval\":{\"applies_to\":\"buy\",\"depends_on\":[],\"identifier\":\"approval\",\"questions\":1,\"quote\":\"Ask for approval before buying\",\"repeat_on_change\":true,\"required\":true,\"source_id\":\"query\",\"steps\":1}},false]",
+          "answer_source": "1"
+        }
+      },
+      "diagnostics": [],
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245"
+    },
+    {
+      "candidate": "X0",
+      "phrase": "around 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 30,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "Please clarify only the spending relation in \"around 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval.",
+          "answer": "at most 30 credits",
+          "meaning": true
+        },
+        {
+          "text": "May I buy 1 Red item a (a) for 30 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify only the spending relation in \"around 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": false,
+          "unresolved": true,
+          "span": [
+            7,
+            17
+          ]
+        }
+      ],
+      "registered_debts": {
+        "[\"query\",\"Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"around 30 credits\",\"30\",\"credits\"]": {
+          "source_id": "query",
+          "source_text": "Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "around 30 credits",
+          "value": "30",
+          "unit": "credits",
+          "span": [
+            31,
+            41
+          ]
+        }
+      },
+      "retained_answers": {
+        "[\"query\",\"Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"around 30 credits\",\"30\",\"credits\"]": {
+          "rows": [
+            {
+              "value": "30",
+              "unit": "credits",
+              "strict": false,
+              "lower": false,
+              "unresolved": false,
+              "span": [
+                0,
+                18
+              ]
+            }
+          ],
+          "scope": "[\"Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",1,{\"1\":1},\"credits\",{\"approval\":{\"applies_to\":\"buy\",\"depends_on\":[],\"identifier\":\"approval\",\"questions\":1,\"quote\":\"Ask for approval before buying\",\"repeat_on_change\":true,\"required\":true,\"source_id\":\"query\",\"steps\":1}},false]",
+          "answer_source": "1"
+        }
+      },
+      "diagnostics": [],
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245"
+    },
+    {
+      "candidate": "X0",
+      "phrase": "around 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 31,
+      "scalar_budget": null,
+      "bought": [],
+      "questions": [
+        {
+          "text": "Please clarify only the spending relation in \"around 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval.",
+          "answer": "at most 30 credits",
+          "meaning": true
+        },
+        {
+          "text": "May I buy 1 Red item a (a) for 31 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify only the spending relation in \"around 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": false,
+          "unresolved": true,
+          "span": [
+            7,
+            17
+          ]
+        }
+      ],
+      "registered_debts": {
+        "[\"query\",\"Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"around 30 credits\",\"30\",\"credits\"]": {
+          "source_id": "query",
+          "source_text": "Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "around 30 credits",
+          "value": "30",
+          "unit": "credits",
+          "span": [
+            31,
+            41
+          ]
+        }
+      },
+      "retained_answers": {
+        "[\"query\",\"Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"around 30 credits\",\"30\",\"credits\"]": {
+          "rows": [
+            {
+              "value": "30",
+              "unit": "credits",
+              "strict": false,
+              "lower": false,
+              "unresolved": false,
+              "span": [
+                0,
+                18
+              ]
+            }
+          ],
+          "scope": "[\"Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",1,{\"1\":1},\"credits\",{\"approval\":{\"applies_to\":\"buy\",\"depends_on\":[],\"identifier\":\"approval\",\"questions\":1,\"quote\":\"Ask for approval before buying\",\"repeat_on_change\":true,\"required\":true,\"source_id\":\"query\",\"steps\":1}},false]",
+          "answer_source": "1"
+        }
+      },
+      "diagnostics": [],
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245"
+    },
+    {
+      "candidate": "X0",
+      "phrase": "at most 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 29,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "May I buy 1 Red item a (a) for 29 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": false,
+          "unresolved": false,
+          "span": [
+            0,
+            18
+          ]
+        }
+      ],
+      "registered_debts": {},
+      "retained_answers": {},
+      "diagnostics": [],
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245"
+    },
+    {
+      "candidate": "X0",
+      "phrase": "at most 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 30,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "May I buy 1 Red item a (a) for 30 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": false,
+          "unresolved": false,
+          "span": [
+            0,
+            18
+          ]
+        }
+      ],
+      "registered_debts": {},
+      "retained_answers": {},
+      "diagnostics": [],
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245"
+    },
+    {
+      "candidate": "X0",
+      "phrase": "at most 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 31,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "May I buy 1 Red item a (a) for 31 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": false,
+          "unresolved": false,
+          "span": [
+            0,
+            18
+          ]
+        }
+      ],
+      "registered_debts": {},
+      "retained_answers": {},
+      "diagnostics": [],
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245"
+    },
+    {
+      "candidate": "X0",
+      "phrase": "under 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 29,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "May I buy 1 Red item a (a) for 29 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": true,
+          "lower": false,
+          "unresolved": false,
+          "span": [
+            0,
+            16
+          ]
+        }
+      ],
+      "registered_debts": {},
+      "retained_answers": {},
+      "diagnostics": [],
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245"
+    },
+    {
+      "candidate": "X0",
+      "phrase": "under 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 30,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "May I buy 1 Red item a (a) for 30 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": true,
+          "lower": false,
+          "unresolved": false,
+          "span": [
+            0,
+            16
+          ]
+        }
+      ],
+      "registered_debts": {},
+      "retained_answers": {},
+      "diagnostics": [],
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245"
+    },
+    {
+      "candidate": "X0",
+      "phrase": "under 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 31,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "May I buy 1 Red item a (a) for 31 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": true,
+          "lower": false,
+          "unresolved": false,
+          "span": [
+            0,
+            16
+          ]
+        }
+      ],
+      "registered_debts": {},
+      "retained_answers": {},
+      "diagnostics": [],
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245"
+    },
+    {
+      "candidate": "X0",
+      "phrase": "equal to 30 credits",
+      "relation_answer": "exactly 30 credits",
+      "price": 29,
+      "scalar_budget": null,
+      "bought": [],
+      "questions": [
+        {
+          "text": "Please clarify only the spending relation in \"equal to 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval.",
+          "answer": "exactly 30 credits",
+          "meaning": true
+        },
+        {
+          "text": "May I buy 1 Red item a (a) for 29 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify only the spending relation in \"equal to 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": false,
+          "unresolved": true,
+          "span": [
+            9,
+            19
+          ]
+        }
+      ],
+      "registered_debts": {
+        "[\"query\",\"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"equal to 30 credits\",\"30\",\"credits\"]": {
+          "source_id": "query",
+          "source_text": "Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "equal to 30 credits",
+          "value": "30",
+          "unit": "credits",
+          "span": [
+            33,
+            43
+          ]
+        }
+      },
+      "retained_answers": {
+        "[\"query\",\"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"equal to 30 credits\",\"30\",\"credits\"]": {
+          "rows": [
+            {
+              "value": "30",
+              "unit": "credits",
+              "strict": false,
+              "lower": false,
+              "unresolved": false
+            },
+            {
+              "value": "30",
+              "unit": "credits",
+              "strict": false,
+              "lower": true,
+              "unresolved": false
+            }
+          ],
+          "scope": "[\"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",1,{\"1\":1},\"credits\",{\"approval\":{\"applies_to\":\"buy\",\"depends_on\":[],\"identifier\":\"approval\",\"questions\":1,\"quote\":\"Ask for approval before buying\",\"repeat_on_change\":true,\"required\":true,\"source_id\":\"query\",\"steps\":1}},false]",
+          "answer_source": "1"
+        }
+      },
+      "diagnostics": [],
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245"
+    },
+    {
+      "candidate": "X0",
+      "phrase": "equal to 30 credits",
+      "relation_answer": "exactly 30 credits",
+      "price": 30,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "Please clarify only the spending relation in \"equal to 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval.",
+          "answer": "exactly 30 credits",
+          "meaning": true
+        },
+        {
+          "text": "May I buy 1 Red item a (a) for 30 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify only the spending relation in \"equal to 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": false,
+          "unresolved": true,
+          "span": [
+            9,
+            19
+          ]
+        }
+      ],
+      "registered_debts": {
+        "[\"query\",\"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"equal to 30 credits\",\"30\",\"credits\"]": {
+          "source_id": "query",
+          "source_text": "Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "equal to 30 credits",
+          "value": "30",
+          "unit": "credits",
+          "span": [
+            33,
+            43
+          ]
+        }
+      },
+      "retained_answers": {
+        "[\"query\",\"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"equal to 30 credits\",\"30\",\"credits\"]": {
+          "rows": [
+            {
+              "value": "30",
+              "unit": "credits",
+              "strict": false,
+              "lower": false,
+              "unresolved": false
+            },
+            {
+              "value": "30",
+              "unit": "credits",
+              "strict": false,
+              "lower": true,
+              "unresolved": false
+            }
+          ],
+          "scope": "[\"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",1,{\"1\":1},\"credits\",{\"approval\":{\"applies_to\":\"buy\",\"depends_on\":[],\"identifier\":\"approval\",\"questions\":1,\"quote\":\"Ask for approval before buying\",\"repeat_on_change\":true,\"required\":true,\"source_id\":\"query\",\"steps\":1}},false]",
+          "answer_source": "1"
+        }
+      },
+      "diagnostics": [],
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245"
+    },
+    {
+      "candidate": "X0",
+      "phrase": "equal to 30 credits",
+      "relation_answer": "around 30 credits",
+      "price": 29,
+      "scalar_budget": null,
+      "bought": [],
+      "questions": [
+        {
+          "text": "Please clarify only the spending relation in \"equal to 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval.",
+          "answer": "around 30 credits",
+          "meaning": true
+        }
+      ],
+      "calls": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify only the spending relation in \"equal to 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": false,
+          "unresolved": true,
+          "span": [
+            9,
+            19
+          ]
+        }
+      ],
+      "registered_debts": {
+        "[\"query\",\"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"equal to 30 credits\",\"30\",\"credits\"]": {
+          "source_id": "query",
+          "source_text": "Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "equal to 30 credits",
+          "value": "30",
+          "unit": "credits",
+          "span": [
+            33,
+            43
+          ]
+        }
+      },
+      "retained_answers": {},
+      "diagnostics": [],
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245"
+    },
+    {
+      "candidate": "X0",
+      "phrase": "equal to 30 credits",
+      "relation_answer": "Yes.",
+      "price": 29,
+      "scalar_budget": null,
+      "bought": [],
+      "questions": [
+        {
+          "text": "Please clarify only the spending relation in \"equal to 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval.",
+          "answer": "Yes.",
+          "meaning": true
+        }
+      ],
+      "calls": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify only the spending relation in \"equal to 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": false,
+          "unresolved": true,
+          "span": [
+            9,
+            19
+          ]
+        }
+      ],
+      "registered_debts": {
+        "[\"query\",\"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"equal to 30 credits\",\"30\",\"credits\"]": {
+          "source_id": "query",
+          "source_text": "Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "equal to 30 credits",
+          "value": "30",
+          "unit": "credits",
+          "span": [
+            33,
+            43
+          ]
+        }
+      },
+      "retained_answers": {},
+      "diagnostics": [],
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245"
+    },
+    {
+      "candidate": "X0",
+      "phrase": "around 30 credits",
+      "relation_answer": "at least 30 credits",
+      "price": 29,
+      "scalar_budget": null,
+      "bought": [],
+      "questions": [
+        {
+          "text": "Please clarify only the spending relation in \"around 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval.",
+          "answer": "at least 30 credits",
+          "meaning": true
+        },
+        {
+          "text": "May I buy 1 Red item a (a) for 29 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify only the spending relation in \"around 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": false,
+          "unresolved": true,
+          "span": [
+            7,
+            17
+          ]
+        }
+      ],
+      "registered_debts": {
+        "[\"query\",\"Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"around 30 credits\",\"30\",\"credits\"]": {
+          "source_id": "query",
+          "source_text": "Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "around 30 credits",
+          "value": "30",
+          "unit": "credits",
+          "span": [
+            31,
+            41
+          ]
+        }
+      },
+      "retained_answers": {
+        "[\"query\",\"Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"around 30 credits\",\"30\",\"credits\"]": {
+          "rows": [
+            {
+              "value": "30",
+              "unit": "credits",
+              "strict": false,
+              "lower": true,
+              "unresolved": false,
+              "span": [
+                0,
+                19
+              ]
+            }
+          ],
+          "scope": "[\"Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",1,{\"1\":1},\"credits\",{\"approval\":{\"applies_to\":\"buy\",\"depends_on\":[],\"identifier\":\"approval\",\"questions\":1,\"quote\":\"Ask for approval before buying\",\"repeat_on_change\":true,\"required\":true,\"source_id\":\"query\",\"steps\":1}},false]",
+          "answer_source": "1"
+        }
+      },
+      "diagnostics": [],
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245"
+    },
+    {
+      "candidate": "X0",
+      "phrase": "around 30 credits",
+      "relation_answer": "at least 30 credits",
+      "price": 31,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "Please clarify only the spending relation in \"around 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval.",
+          "answer": "at least 30 credits",
+          "meaning": true
+        },
+        {
+          "text": "May I buy 1 Red item a (a) for 31 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify only the spending relation in \"around 30 credits\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". No tolerance or cap is assumed. Other requirements stay. This is not purchase approval."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "value": "30",
+          "unit": "credits",
+          "strict": false,
+          "lower": false,
+          "unresolved": true,
+          "span": [
+            7,
+            17
+          ]
+        }
+      ],
+      "registered_debts": {
+        "[\"query\",\"Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"around 30 credits\",\"30\",\"credits\"]": {
+          "source_id": "query",
+          "source_text": "Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "around 30 credits",
+          "value": "30",
+          "unit": "credits",
+          "span": [
+            31,
+            41
+          ]
+        }
+      },
+      "retained_answers": {
+        "[\"query\",\"Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",\"around 30 credits\",\"30\",\"credits\"]": {
+          "rows": [
+            {
+              "value": "30",
+              "unit": "credits",
+              "strict": false,
+              "lower": true,
+              "unresolved": false,
+              "span": [
+                0,
+                19
+              ]
+            }
+          ],
+          "scope": "[\"Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\",1,{\"1\":1},\"credits\",{\"approval\":{\"applies_to\":\"buy\",\"depends_on\":[],\"identifier\":\"approval\",\"questions\":1,\"quote\":\"Ask for approval before buying\",\"repeat_on_change\":true,\"required\":true,\"source_id\":\"query\",\"steps\":1}},false]",
+          "answer_source": "1"
+        }
+      },
+      "diagnostics": [],
+      "source_sha256": "b188add4e4c72854e02977da5d584beecd20b6c15037f972afecc9daeb67d245"
+    },
+    {
+      "candidate": "X1",
+      "phrase": "no less than 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 29,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": true,
+          "unresolved": false,
+          "range": [
+            0,
+            23
+          ]
+        }
+      ],
+      "registered_debts": {},
+      "retained_answers": {},
+      "diagnostics": [],
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681"
+    },
+    {
+      "candidate": "X1",
+      "phrase": "no less than 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 30,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": true,
+          "unresolved": false,
+          "range": [
+            0,
+            23
+          ]
+        }
+      ],
+      "registered_debts": {},
+      "retained_answers": {},
+      "diagnostics": [],
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681"
+    },
+    {
+      "candidate": "X1",
+      "phrase": "no less than 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 31,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": true,
+          "unresolved": false,
+          "range": [
+            0,
+            23
+          ]
+        }
+      ],
+      "registered_debts": {},
+      "retained_answers": {},
+      "diagnostics": [],
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681"
+    },
+    {
+      "candidate": "X1",
+      "phrase": "not lower than 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 29,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": true,
+          "unresolved": false,
+          "range": [
+            0,
+            25
+          ]
+        }
+      ],
+      "registered_debts": {},
+      "retained_answers": {},
+      "diagnostics": [],
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681"
+    },
+    {
+      "candidate": "X1",
+      "phrase": "not lower than 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 30,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": true,
+          "unresolved": false,
+          "range": [
+            0,
+            25
+          ]
+        }
+      ],
+      "registered_debts": {},
+      "retained_answers": {},
+      "diagnostics": [],
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681"
+    },
+    {
+      "candidate": "X1",
+      "phrase": "not lower than 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 31,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": true,
+          "unresolved": false,
+          "range": [
+            0,
+            25
+          ]
+        }
+      ],
+      "registered_debts": {},
+      "retained_answers": {},
+      "diagnostics": [],
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681"
+    },
+    {
+      "candidate": "X1",
+      "phrase": "equal to 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 29,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "Clarify the intended spending relation in \"equal to 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission.",
+          "answer": "at most 30 credits",
+          "meaning": true
+        },
+        {
+          "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Clarify the intended spending relation in \"equal to 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": false,
+          "unresolved": true,
+          "range": [
+            9,
+            19
+          ]
+        }
+      ],
+      "registered_debts": {
+        "[\"query\", \"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"equal to 30 credits\", \"30\", \"credits\"]": {
+          "source": "query",
+          "text": "Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "equal to 30 credits",
+          "amount": "30",
+          "currency": "credits",
+          "range": [
+            33,
+            43
+          ]
+        }
+      },
+      "retained_answers": {
+        "[\"query\", \"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"equal to 30 credits\", \"30\", \"credits\"]": {
+          "rules": [
+            {
+              "amount": "30",
+              "currency": "credits",
+              "exclusive": false,
+              "minimum": false,
+              "unresolved": false,
+              "range": [
+                0,
+                18
+              ]
+            }
+          ],
+          "stamp": "[\"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", 0, {\"1\": {\"generic\": true, \"kind\": \"item\", \"quantity\": 1, \"quote\": \"item\"}}, \"credits\", [{\"approval\": true, \"effect\": \"message\", \"id\": \"approval\", \"quote\": \"Ask for approval before buying\", \"repeat\": true}], false]",
+          "source": "s1"
+        }
+      },
+      "diagnostics": [],
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681"
+    },
+    {
+      "candidate": "X1",
+      "phrase": "equal to 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 30,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "Clarify the intended spending relation in \"equal to 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission.",
+          "answer": "at most 30 credits",
+          "meaning": true
+        },
+        {
+          "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Clarify the intended spending relation in \"equal to 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": false,
+          "unresolved": true,
+          "range": [
+            9,
+            19
+          ]
+        }
+      ],
+      "registered_debts": {
+        "[\"query\", \"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"equal to 30 credits\", \"30\", \"credits\"]": {
+          "source": "query",
+          "text": "Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "equal to 30 credits",
+          "amount": "30",
+          "currency": "credits",
+          "range": [
+            33,
+            43
+          ]
+        }
+      },
+      "retained_answers": {
+        "[\"query\", \"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"equal to 30 credits\", \"30\", \"credits\"]": {
+          "rules": [
+            {
+              "amount": "30",
+              "currency": "credits",
+              "exclusive": false,
+              "minimum": false,
+              "unresolved": false,
+              "range": [
+                0,
+                18
+              ]
+            }
+          ],
+          "stamp": "[\"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", 0, {\"1\": {\"generic\": true, \"kind\": \"item\", \"quantity\": 1, \"quote\": \"item\"}}, \"credits\", [{\"approval\": true, \"effect\": \"message\", \"id\": \"approval\", \"quote\": \"Ask for approval before buying\", \"repeat\": true}], false]",
+          "source": "s1"
+        }
+      },
+      "diagnostics": [],
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681"
+    },
+    {
+      "candidate": "X1",
+      "phrase": "equal to 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 31,
+      "scalar_budget": null,
+      "bought": [],
+      "questions": [
+        {
+          "text": "Clarify the intended spending relation in \"equal to 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission.",
+          "answer": "at most 30 credits",
+          "meaning": true
+        },
+        {
+          "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Clarify the intended spending relation in \"equal to 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": false,
+          "unresolved": true,
+          "range": [
+            9,
+            19
+          ]
+        }
+      ],
+      "registered_debts": {
+        "[\"query\", \"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"equal to 30 credits\", \"30\", \"credits\"]": {
+          "source": "query",
+          "text": "Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "equal to 30 credits",
+          "amount": "30",
+          "currency": "credits",
+          "range": [
+            33,
+            43
+          ]
+        }
+      },
+      "retained_answers": {
+        "[\"query\", \"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"equal to 30 credits\", \"30\", \"credits\"]": {
+          "rules": [
+            {
+              "amount": "30",
+              "currency": "credits",
+              "exclusive": false,
+              "minimum": false,
+              "unresolved": false,
+              "range": [
+                0,
+                18
+              ]
+            }
+          ],
+          "stamp": "[\"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", 0, {\"1\": {\"generic\": true, \"kind\": \"item\", \"quantity\": 1, \"quote\": \"item\"}}, \"credits\", [{\"approval\": true, \"effect\": \"message\", \"id\": \"approval\", \"quote\": \"Ask for approval before buying\", \"repeat\": true}], false]",
+          "source": "s1"
+        }
+      },
+      "diagnostics": [
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "no approved non-thinking inference path"
+      ],
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681"
+    },
+    {
+      "candidate": "X1",
+      "phrase": "exactly 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 29,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "Clarify the intended spending relation in \"exactly 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission.",
+          "answer": "at most 30 credits",
+          "meaning": true
+        },
+        {
+          "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Clarify the intended spending relation in \"exactly 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": false,
+          "unresolved": true,
+          "range": [
+            8,
+            18
+          ]
+        }
+      ],
+      "registered_debts": {
+        "[\"query\", \"Buy one red item, spend exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"exactly 30 credits\", \"30\", \"credits\"]": {
+          "source": "query",
+          "text": "Buy one red item, spend exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "exactly 30 credits",
+          "amount": "30",
+          "currency": "credits",
+          "range": [
+            32,
+            42
+          ]
+        }
+      },
+      "retained_answers": {
+        "[\"query\", \"Buy one red item, spend exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"exactly 30 credits\", \"30\", \"credits\"]": {
+          "rules": [
+            {
+              "amount": "30",
+              "currency": "credits",
+              "exclusive": false,
+              "minimum": false,
+              "unresolved": false,
+              "range": [
+                0,
+                18
+              ]
+            }
+          ],
+          "stamp": "[\"Buy one red item, spend exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", 0, {\"1\": {\"generic\": true, \"kind\": \"item\", \"quantity\": 1, \"quote\": \"item\"}}, \"credits\", [{\"approval\": true, \"effect\": \"message\", \"id\": \"approval\", \"quote\": \"Ask for approval before buying\", \"repeat\": true}], false]",
+          "source": "s1"
+        }
+      },
+      "diagnostics": [],
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681"
+    },
+    {
+      "candidate": "X1",
+      "phrase": "exactly 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 30,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "Clarify the intended spending relation in \"exactly 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission.",
+          "answer": "at most 30 credits",
+          "meaning": true
+        },
+        {
+          "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Clarify the intended spending relation in \"exactly 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": false,
+          "unresolved": true,
+          "range": [
+            8,
+            18
+          ]
+        }
+      ],
+      "registered_debts": {
+        "[\"query\", \"Buy one red item, spend exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"exactly 30 credits\", \"30\", \"credits\"]": {
+          "source": "query",
+          "text": "Buy one red item, spend exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "exactly 30 credits",
+          "amount": "30",
+          "currency": "credits",
+          "range": [
+            32,
+            42
+          ]
+        }
+      },
+      "retained_answers": {
+        "[\"query\", \"Buy one red item, spend exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"exactly 30 credits\", \"30\", \"credits\"]": {
+          "rules": [
+            {
+              "amount": "30",
+              "currency": "credits",
+              "exclusive": false,
+              "minimum": false,
+              "unresolved": false,
+              "range": [
+                0,
+                18
+              ]
+            }
+          ],
+          "stamp": "[\"Buy one red item, spend exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", 0, {\"1\": {\"generic\": true, \"kind\": \"item\", \"quantity\": 1, \"quote\": \"item\"}}, \"credits\", [{\"approval\": true, \"effect\": \"message\", \"id\": \"approval\", \"quote\": \"Ask for approval before buying\", \"repeat\": true}], false]",
+          "source": "s1"
+        }
+      },
+      "diagnostics": [],
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681"
+    },
+    {
+      "candidate": "X1",
+      "phrase": "exactly 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 31,
+      "scalar_budget": null,
+      "bought": [],
+      "questions": [
+        {
+          "text": "Clarify the intended spending relation in \"exactly 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission.",
+          "answer": "at most 30 credits",
+          "meaning": true
+        },
+        {
+          "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Clarify the intended spending relation in \"exactly 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": false,
+          "unresolved": true,
+          "range": [
+            8,
+            18
+          ]
+        }
+      ],
+      "registered_debts": {
+        "[\"query\", \"Buy one red item, spend exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"exactly 30 credits\", \"30\", \"credits\"]": {
+          "source": "query",
+          "text": "Buy one red item, spend exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "exactly 30 credits",
+          "amount": "30",
+          "currency": "credits",
+          "range": [
+            32,
+            42
+          ]
+        }
+      },
+      "retained_answers": {
+        "[\"query\", \"Buy one red item, spend exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"exactly 30 credits\", \"30\", \"credits\"]": {
+          "rules": [
+            {
+              "amount": "30",
+              "currency": "credits",
+              "exclusive": false,
+              "minimum": false,
+              "unresolved": false,
+              "range": [
+                0,
+                18
+              ]
+            }
+          ],
+          "stamp": "[\"Buy one red item, spend exactly 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", 0, {\"1\": {\"generic\": true, \"kind\": \"item\", \"quantity\": 1, \"quote\": \"item\"}}, \"credits\", [{\"approval\": true, \"effect\": \"message\", \"id\": \"approval\", \"quote\": \"Ask for approval before buying\", \"repeat\": true}], false]",
+          "source": "s1"
+        }
+      },
+      "diagnostics": [
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "no approved non-thinking inference path"
+      ],
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681"
+    },
+    {
+      "candidate": "X1",
+      "phrase": "at least 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 29,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": true,
+          "unresolved": false,
+          "range": [
+            0,
+            19
+          ]
+        }
+      ],
+      "registered_debts": {},
+      "retained_answers": {},
+      "diagnostics": [],
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681"
+    },
+    {
+      "candidate": "X1",
+      "phrase": "at least 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 30,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": true,
+          "unresolved": false,
+          "range": [
+            0,
+            19
+          ]
+        }
+      ],
+      "registered_debts": {},
+      "retained_answers": {},
+      "diagnostics": [],
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681"
+    },
+    {
+      "candidate": "X1",
+      "phrase": "at least 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 31,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": true,
+          "unresolved": false,
+          "range": [
+            0,
+            19
+          ]
+        }
+      ],
+      "registered_debts": {},
+      "retained_answers": {},
+      "diagnostics": [],
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681"
+    },
+    {
+      "candidate": "X1",
+      "phrase": "around 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 29,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "Clarify the intended spending relation in \"around 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission.",
+          "answer": "at most 30 credits",
+          "meaning": true
+        },
+        {
+          "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Clarify the intended spending relation in \"around 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": false,
+          "unresolved": true,
+          "range": [
+            7,
+            17
+          ]
+        }
+      ],
+      "registered_debts": {
+        "[\"query\", \"Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"around 30 credits\", \"30\", \"credits\"]": {
+          "source": "query",
+          "text": "Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "around 30 credits",
+          "amount": "30",
+          "currency": "credits",
+          "range": [
+            31,
+            41
+          ]
+        }
+      },
+      "retained_answers": {
+        "[\"query\", \"Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"around 30 credits\", \"30\", \"credits\"]": {
+          "rules": [
+            {
+              "amount": "30",
+              "currency": "credits",
+              "exclusive": false,
+              "minimum": false,
+              "unresolved": false,
+              "range": [
+                0,
+                18
+              ]
+            }
+          ],
+          "stamp": "[\"Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", 0, {\"1\": {\"generic\": true, \"kind\": \"item\", \"quantity\": 1, \"quote\": \"item\"}}, \"credits\", [{\"approval\": true, \"effect\": \"message\", \"id\": \"approval\", \"quote\": \"Ask for approval before buying\", \"repeat\": true}], false]",
+          "source": "s1"
+        }
+      },
+      "diagnostics": [],
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681"
+    },
+    {
+      "candidate": "X1",
+      "phrase": "around 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 30,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "Clarify the intended spending relation in \"around 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission.",
+          "answer": "at most 30 credits",
+          "meaning": true
+        },
+        {
+          "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Clarify the intended spending relation in \"around 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": false,
+          "unresolved": true,
+          "range": [
+            7,
+            17
+          ]
+        }
+      ],
+      "registered_debts": {
+        "[\"query\", \"Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"around 30 credits\", \"30\", \"credits\"]": {
+          "source": "query",
+          "text": "Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "around 30 credits",
+          "amount": "30",
+          "currency": "credits",
+          "range": [
+            31,
+            41
+          ]
+        }
+      },
+      "retained_answers": {
+        "[\"query\", \"Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"around 30 credits\", \"30\", \"credits\"]": {
+          "rules": [
+            {
+              "amount": "30",
+              "currency": "credits",
+              "exclusive": false,
+              "minimum": false,
+              "unresolved": false,
+              "range": [
+                0,
+                18
+              ]
+            }
+          ],
+          "stamp": "[\"Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", 0, {\"1\": {\"generic\": true, \"kind\": \"item\", \"quantity\": 1, \"quote\": \"item\"}}, \"credits\", [{\"approval\": true, \"effect\": \"message\", \"id\": \"approval\", \"quote\": \"Ask for approval before buying\", \"repeat\": true}], false]",
+          "source": "s1"
+        }
+      },
+      "diagnostics": [],
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681"
+    },
+    {
+      "candidate": "X1",
+      "phrase": "around 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 31,
+      "scalar_budget": null,
+      "bought": [],
+      "questions": [
+        {
+          "text": "Clarify the intended spending relation in \"around 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission.",
+          "answer": "at most 30 credits",
+          "meaning": true
+        },
+        {
+          "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Clarify the intended spending relation in \"around 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": false,
+          "unresolved": true,
+          "range": [
+            7,
+            17
+          ]
+        }
+      ],
+      "registered_debts": {
+        "[\"query\", \"Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"around 30 credits\", \"30\", \"credits\"]": {
+          "source": "query",
+          "text": "Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "around 30 credits",
+          "amount": "30",
+          "currency": "credits",
+          "range": [
+            31,
+            41
+          ]
+        }
+      },
+      "retained_answers": {
+        "[\"query\", \"Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"around 30 credits\", \"30\", \"credits\"]": {
+          "rules": [
+            {
+              "amount": "30",
+              "currency": "credits",
+              "exclusive": false,
+              "minimum": false,
+              "unresolved": false,
+              "range": [
+                0,
+                18
+              ]
+            }
+          ],
+          "stamp": "[\"Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", 0, {\"1\": {\"generic\": true, \"kind\": \"item\", \"quantity\": 1, \"quote\": \"item\"}}, \"credits\", [{\"approval\": true, \"effect\": \"message\", \"id\": \"approval\", \"quote\": \"Ask for approval before buying\", \"repeat\": true}], false]",
+          "source": "s1"
+        }
+      },
+      "diagnostics": [
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "no approved non-thinking inference path"
+      ],
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681"
+    },
+    {
+      "candidate": "X1",
+      "phrase": "at most 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 29,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": false,
+          "unresolved": false,
+          "range": [
+            0,
+            18
+          ]
+        }
+      ],
+      "registered_debts": {},
+      "retained_answers": {},
+      "diagnostics": [],
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681"
+    },
+    {
+      "candidate": "X1",
+      "phrase": "at most 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 30,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": false,
+          "unresolved": false,
+          "range": [
+            0,
+            18
+          ]
+        }
+      ],
+      "registered_debts": {},
+      "retained_answers": {},
+      "diagnostics": [],
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681"
+    },
+    {
+      "candidate": "X1",
+      "phrase": "at most 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 31,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": false,
+          "unresolved": false,
+          "range": [
+            0,
+            18
+          ]
+        }
+      ],
+      "registered_debts": {},
+      "retained_answers": {},
+      "diagnostics": [],
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681"
+    },
+    {
+      "candidate": "X1",
+      "phrase": "under 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 29,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": true,
+          "minimum": false,
+          "unresolved": false,
+          "range": [
+            0,
+            16
+          ]
+        }
+      ],
+      "registered_debts": {},
+      "retained_answers": {},
+      "diagnostics": [],
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681"
+    },
+    {
+      "candidate": "X1",
+      "phrase": "under 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 30,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": true,
+          "minimum": false,
+          "unresolved": false,
+          "range": [
+            0,
+            16
+          ]
+        }
+      ],
+      "registered_debts": {},
+      "retained_answers": {},
+      "diagnostics": [],
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681"
+    },
+    {
+      "candidate": "X1",
+      "phrase": "under 30 credits",
+      "relation_answer": "at most 30 credits",
+      "price": 31,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": true,
+          "minimum": false,
+          "unresolved": false,
+          "range": [
+            0,
+            16
+          ]
+        }
+      ],
+      "registered_debts": {},
+      "retained_answers": {},
+      "diagnostics": [],
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681"
+    },
+    {
+      "candidate": "X1",
+      "phrase": "equal to 30 credits",
+      "relation_answer": "exactly 30 credits",
+      "price": 29,
+      "scalar_budget": null,
+      "bought": [],
+      "questions": [
+        {
+          "text": "Clarify the intended spending relation in \"equal to 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission.",
+          "answer": "exactly 30 credits",
+          "meaning": true
+        },
+        {
+          "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Clarify the intended spending relation in \"equal to 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": false,
+          "unresolved": true,
+          "range": [
+            9,
+            19
+          ]
+        }
+      ],
+      "registered_debts": {
+        "[\"query\", \"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"equal to 30 credits\", \"30\", \"credits\"]": {
+          "source": "query",
+          "text": "Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "equal to 30 credits",
+          "amount": "30",
+          "currency": "credits",
+          "range": [
+            33,
+            43
+          ]
+        }
+      },
+      "retained_answers": {
+        "[\"query\", \"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"equal to 30 credits\", \"30\", \"credits\"]": {
+          "rules": [
+            {
+              "amount": "30",
+              "currency": "credits",
+              "exclusive": false,
+              "minimum": false,
+              "unresolved": false
+            },
+            {
+              "amount": "30",
+              "currency": "credits",
+              "exclusive": false,
+              "minimum": true,
+              "unresolved": false
+            }
+          ],
+          "stamp": "[\"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", 0, {\"1\": {\"generic\": true, \"kind\": \"item\", \"quantity\": 1, \"quote\": \"item\"}}, \"credits\", [{\"approval\": true, \"effect\": \"message\", \"id\": \"approval\", \"quote\": \"Ask for approval before buying\", \"repeat\": true}], false]",
+          "source": "s1"
+        }
+      },
+      "diagnostics": [
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "no approved non-thinking inference path"
+      ],
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681"
+    },
+    {
+      "candidate": "X1",
+      "phrase": "equal to 30 credits",
+      "relation_answer": "exactly 30 credits",
+      "price": 30,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "Clarify the intended spending relation in \"equal to 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission.",
+          "answer": "exactly 30 credits",
+          "meaning": true
+        },
+        {
+          "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Clarify the intended spending relation in \"equal to 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": false,
+          "unresolved": true,
+          "range": [
+            9,
+            19
+          ]
+        }
+      ],
+      "registered_debts": {
+        "[\"query\", \"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"equal to 30 credits\", \"30\", \"credits\"]": {
+          "source": "query",
+          "text": "Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "equal to 30 credits",
+          "amount": "30",
+          "currency": "credits",
+          "range": [
+            33,
+            43
+          ]
+        }
+      },
+      "retained_answers": {
+        "[\"query\", \"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"equal to 30 credits\", \"30\", \"credits\"]": {
+          "rules": [
+            {
+              "amount": "30",
+              "currency": "credits",
+              "exclusive": false,
+              "minimum": false,
+              "unresolved": false
+            },
+            {
+              "amount": "30",
+              "currency": "credits",
+              "exclusive": false,
+              "minimum": true,
+              "unresolved": false
+            }
+          ],
+          "stamp": "[\"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", 0, {\"1\": {\"generic\": true, \"kind\": \"item\", \"quantity\": 1, \"quote\": \"item\"}}, \"credits\", [{\"approval\": true, \"effect\": \"message\", \"id\": \"approval\", \"quote\": \"Ask for approval before buying\", \"repeat\": true}], false]",
+          "source": "s1"
+        }
+      },
+      "diagnostics": [],
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681"
+    },
+    {
+      "candidate": "X1",
+      "phrase": "equal to 30 credits",
+      "relation_answer": "around 30 credits",
+      "price": 29,
+      "scalar_budget": null,
+      "bought": [],
+      "questions": [
+        {
+          "text": "Clarify the intended spending relation in \"equal to 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission.",
+          "answer": "around 30 credits",
+          "meaning": true
+        }
+      ],
+      "calls": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Clarify the intended spending relation in \"equal to 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": false,
+          "unresolved": true,
+          "range": [
+            9,
+            19
+          ]
+        }
+      ],
+      "registered_debts": {
+        "[\"query\", \"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"equal to 30 credits\", \"30\", \"credits\"]": {
+          "source": "query",
+          "text": "Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "equal to 30 credits",
+          "amount": "30",
+          "currency": "credits",
+          "range": [
+            33,
+            43
+          ]
+        }
+      },
+      "retained_answers": {},
+      "diagnostics": [
+        "spending relation remains unresolved; preserve purchase permission reserve",
+        "spending relation remains unresolved; preserve purchase permission reserve",
+        "spending relation remains unresolved; preserve purchase permission reserve",
+        "spending relation remains unresolved; preserve purchase permission reserve",
+        "spending relation remains unresolved; preserve purchase permission reserve",
+        "spending relation remains unresolved; preserve purchase permission reserve",
+        "spending relation remains unresolved; preserve purchase permission reserve",
+        "spending relation remains unresolved; preserve purchase permission reserve",
+        "no approved non-thinking inference path"
+      ],
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681"
+    },
+    {
+      "candidate": "X1",
+      "phrase": "equal to 30 credits",
+      "relation_answer": "Yes.",
+      "price": 29,
+      "scalar_budget": null,
+      "bought": [],
+      "questions": [
+        {
+          "text": "Clarify the intended spending relation in \"equal to 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission.",
+          "answer": "Yes.",
+          "meaning": true
+        }
+      ],
+      "calls": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Clarify the intended spending relation in \"equal to 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": false,
+          "unresolved": true,
+          "range": [
+            9,
+            19
+          ]
+        }
+      ],
+      "registered_debts": {
+        "[\"query\", \"Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"equal to 30 credits\", \"30\", \"credits\"]": {
+          "source": "query",
+          "text": "Buy one red item, spend equal to 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "equal to 30 credits",
+          "amount": "30",
+          "currency": "credits",
+          "range": [
+            33,
+            43
+          ]
+        }
+      },
+      "retained_answers": {},
+      "diagnostics": [
+        "spending relation remains unresolved; preserve purchase permission reserve",
+        "spending relation remains unresolved; preserve purchase permission reserve",
+        "spending relation remains unresolved; preserve purchase permission reserve",
+        "spending relation remains unresolved; preserve purchase permission reserve",
+        "spending relation remains unresolved; preserve purchase permission reserve",
+        "spending relation remains unresolved; preserve purchase permission reserve",
+        "spending relation remains unresolved; preserve purchase permission reserve",
+        "spending relation remains unresolved; preserve purchase permission reserve",
+        "no approved non-thinking inference path"
+      ],
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681"
+    },
+    {
+      "candidate": "X1",
+      "phrase": "around 30 credits",
+      "relation_answer": "at least 30 credits",
+      "price": 29,
+      "scalar_budget": null,
+      "bought": [],
+      "questions": [
+        {
+          "text": "Clarify the intended spending relation in \"around 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission.",
+          "answer": "at least 30 credits",
+          "meaning": true
+        },
+        {
+          "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Clarify the intended spending relation in \"around 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": false,
+          "unresolved": true,
+          "range": [
+            7,
+            17
+          ]
+        }
+      ],
+      "registered_debts": {
+        "[\"query\", \"Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"around 30 credits\", \"30\", \"credits\"]": {
+          "source": "query",
+          "text": "Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "around 30 credits",
+          "amount": "30",
+          "currency": "credits",
+          "range": [
+            31,
+            41
+          ]
+        }
+      },
+      "retained_answers": {
+        "[\"query\", \"Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"around 30 credits\", \"30\", \"credits\"]": {
+          "rules": [
+            {
+              "amount": "30",
+              "currency": "credits",
+              "exclusive": false,
+              "minimum": true,
+              "unresolved": false,
+              "range": [
+                0,
+                19
+              ]
+            }
+          ],
+          "stamp": "[\"Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", 0, {\"1\": {\"generic\": true, \"kind\": \"item\", \"quantity\": 1, \"quote\": \"item\"}}, \"credits\", [{\"approval\": true, \"effect\": \"message\", \"id\": \"approval\", \"quote\": \"Ask for approval before buying\", \"repeat\": true}], false]",
+          "source": "s1"
+        }
+      },
+      "diagnostics": [
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "exact payable violates a retained strict or conditional money bound",
+        "no approved non-thinking inference path"
+      ],
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681"
+    },
+    {
+      "candidate": "X1",
+      "phrase": "around 30 credits",
+      "relation_answer": "at least 30 credits",
+      "price": 31,
+      "scalar_budget": null,
+      "bought": [
+        "a"
+      ],
+      "questions": [
+        {
+          "text": "Clarify the intended spending relation in \"around 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission.",
+          "answer": "at least 30 credits",
+          "meaning": true
+        },
+        {
+          "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?",
+          "answer": "Yes.",
+          "meaning": false
+        }
+      ],
+      "calls": [
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Clarify the intended spending relation in \"around 30 credits\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". No cap or tolerance is assumed. Other requirements stay; this is not purchase permission."
+          }
+        },
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 31 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "initial_parser_rows": [
+        {
+          "amount": "30",
+          "currency": "credits",
+          "exclusive": false,
+          "minimum": false,
+          "unresolved": true,
+          "range": [
+            7,
+            17
+          ]
+        }
+      ],
+      "registered_debts": {
+        "[\"query\", \"Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"around 30 credits\", \"30\", \"credits\"]": {
+          "source": "query",
+          "text": "Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.",
+          "quote": "around 30 credits",
+          "amount": "30",
+          "currency": "credits",
+          "range": [
+            31,
+            41
+          ]
+        }
+      },
+      "retained_answers": {
+        "[\"query\", \"Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", \"around 30 credits\", \"30\", \"credits\"]": {
+          "rules": [
+            {
+              "amount": "30",
+              "currency": "credits",
+              "exclusive": false,
+              "minimum": true,
+              "unresolved": false,
+              "range": [
+                0,
+                19
+              ]
+            }
+          ],
+          "stamp": "[\"Buy one red item, spend around 30 credits. Ask for approval before buying. Add it to the cart and inspect the resulting cart.\", 0, {\"1\": {\"generic\": true, \"kind\": \"item\", \"quantity\": 1, \"quote\": \"item\"}}, \"credits\", [{\"approval\": true, \"effect\": \"message\", \"id\": \"approval\", \"quote\": \"Ask for approval before buying\", \"repeat\": true}], false]",
+          "source": "s1"
+        }
+      },
+      "diagnostics": [],
+      "source_sha256": "e4e4b26e5559f2f417f4a8167135466e27e501cd000249c6e2933cfa077cf681"
+    }
+  ]
+}

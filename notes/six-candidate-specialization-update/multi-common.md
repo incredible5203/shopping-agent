@@ -95,20 +95,21 @@ network use, registration or submission is part of this checkpoint.
 
 | Source | Identity | UTF-8 bytes | SHA-256 |
 | --- | --- | ---: | --- |
-| `implementations/multi_optimizer/agent.py` | `multi_optimizer.constraint_table.v12` | 301668 | `35151fe2b47478dd3523b6cf86935b1a338bd01ff73a61e54c18341394862bdc` |
-| `implementations/multi_optimizer/alternate.py` | `multi_optimizer.basket_frontier.v10` | 215980 | `b2df686ca21783fe7ad28722d9766bac23d67debb256d15a01ec7c2ff5f2807f` |
+| `implementations/multi_optimizer/agent.py` | `multi_optimizer.constraint_table.v12` | 303089 | `5e0f285c9d2f01e592dc5a3924c67e39b0b4657662650bdd108fac223ec02e1e` |
+| `implementations/multi_optimizer/alternate.py` | `multi_optimizer.basket_frontier.v10` | 217218 | `610615bd31668f5751e24220ee4c08ffaf4f2e92cd3f30c9fdc0de5accd4ff9d` |
 
-The immutable [final source seal](multi-common/source-final-seal.json) records
-the exact test hash, commands and unchanged inference-policy AST witnesses.
-[Post-gate verification](multi-common/source-final-verification.json) confirms
-all three sealed source/test files still match. The earlier
-`source-seal.json` is an intermediate diagnostic and is not the final input.
+The immutable [final source seal](multi-common/source-final-24-seal.json)
+records the current exact test hash, command and unchanged inference-policy AST
+witnesses. It supersedes the monetary-only `source-correction-seal.json` and
+the retained provisional `source-final-seal.json` and
+`source-final-verification.json`, which authenticated earlier common inputs.
+The earlier `source-seal.json` is another intermediate diagnostic.
 
-- [Final common/parity/TF6 gate](multi-common/source-final-21.out): **660 passed**
+- [Provisional common/parity/TF6 gate](multi-common/source-final-21.out): **660 passed**
   in 49.38 seconds: 222 new MULTI entrypoint cases, 420 unchanged specialist
   parity cases across both specialist families and 18 unchanged recorded-TF6
   cases across all six sources. Zero skips or failures.
-- [Final affected R6 gate](multi-common/r6-twentieth.out): **458 passed** in
+- [Provisional affected R6 gate](multi-common/r6-twentieth.out): **458 passed** in
   33.29 seconds. This includes source-negative direction under dishonest labels,
   unknown heads, same-call forged records, typed scope, NOT/OR facts and reserves.
 
@@ -125,3 +126,55 @@ ownership, and original negative response direction. A temporary recursive
 direction experiment was rejected and removed; its failed outputs remain in
 `material-seventeenth.*` and the changing-input broad run. None of those
 intermediate runs is an accepted delivery gate. Old assertions were preserved.
+
+## Corrective audit before declaring C-common complete
+
+The read-only [lower-direction audit](multi-common/lower-direction-audit.json)
+found six unsafe completions in the provisional newly added partial-money
+path: `no less than 30 credits`, `not lower than 30 credits` and
+`equal to 30 credits`, in both candidates, were replaced by an ordinary
+`At most 30 credits` readback and then approved at 29 credits. The earlier
+coarse lower/equality shape test had omitted these source constructions.
+Existing legacy complete-contract rejections were unaffected, but the new
+partial representation was not ready. The root retained its provisional
+commits/build outputs and did not declare C-common complete.
+
+The corrected runtime now asks for direction and complete monetary semantics
+without presupposing an upper limit. An ordinary upper readback requires
+positive original-source upper-direction evidence: the native complete
+comparison parser, or a separately grounded upper comparison adjoining the
+exact operand. A native rejection of a lower or conflicting relation cannot
+fall through to an upper substring. Unknown direction, equality, approximate
+targets, ranges and additional bounds require an exact whole-object explicit
+correction; they never become an inclusive cap by default.
+
+Fifty additional entrypoint controls cover all six reproductions, negated
+upper wording, lower/equality/unknown relations, multiple and foreign operands,
+and seven affirmative upper-direction constructions. The
+[272-case new common suite](multi-common/correction-22.out) passes on corrected
+sources. The monetary-only affected/new/parity/TF6 gate
+[`correction-final-23.out`](multi-common/correction-final-23.out) passed **1168**
+cases in 77.11 seconds on its sealed prior inputs. The final combined guard
+gate is recorded separately as `correction-final-24.*` under the final seal.
+Earlier provisional pass counts do not validate later source changes.
+
+A separate actual-entrypoint audit verified that bare meaning `No.` already
+stops safely in both candidates
+([safe controls](multi-common/meaning-negative-audit.json)). Its natural
+counterpart `No, that was a new request.` exposed a new typed-role handoff gap:
+a dishonest same-call `only_act` record could override the actual fresh
+negative answer and lead to purchase after another generic Yes
+([two reproductions](multi-common/meaning-negative-natural-audit.json)).
+The final narrow fix reuses each candidate's existing source-negative response
+function before consuming a typed meaning witness. No new courtesy grammar or
+semantic-engine rewrite was introduced. Six additional entrypoint cases cover
+both unsafe reproductions, a positive natural equivalent and an independent
+new cable request. The final common acceptance file contains **278** cases.
+
+The final exact-input [combined gate](multi-common/correction-final-24.out)
+passed **1174 cases** in 77.67 seconds: 278 new common, 458 unchanged MULTI R6,
+420 unchanged specialist parity and 18 unchanged recorded-TF6 cases. There
+were zero failures, skips or errors. [Post-gate hash verification](multi-common/source-final-24-verification.json)
+confirms both sources and the new acceptance file still match the final seal.
+No additional parser work or optional specialization follows this freeze until
+the root completes the rebuilt-artifact C-common gate.

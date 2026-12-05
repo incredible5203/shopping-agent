@@ -1,0 +1,30 @@
+{
+  "records": [
+    {
+      "path": "implementations/multi_optimizer/agent.py",
+      "sha256": "5e0f285c9d2f01e592dc5a3924c67e39b0b4657662650bdd108fac223ec02e1e",
+      "bytes": 303089,
+      "model_policy_ast_unchanged": true,
+      "implementation_id": "multi_optimizer.constraint_table.v12"
+    },
+    {
+      "path": "implementations/multi_optimizer/alternate.py",
+      "sha256": "610615bd31668f5751e24220ee4c08ffaf4f2e92cd3f30c9fdc0de5accd4ff9d",
+      "bytes": 217218,
+      "model_policy_ast_unchanged": true,
+      "implementation_id": "multi_optimizer.basket_frontier.v10"
+    },
+    {
+      "path": "tests/test_multi_specialization_common.py",
+      "sha256": "ee1c37258cad39eac7859f8e4dce0800592e917f2f3c97d9a0f378ea102f539f",
+      "bytes": 15792
+    }
+  ],
+  "command": "PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=0 PYTHONPATH=/tmp/oro-private-test-deps python3 -m pytest -q tests/test_multi_specialization_common.py tests/test_multi_r6_remediation.py tests/test_specialist_candidate_parity.py tests/test_r3_recorded_tf6.py --tb=short",
+  "outputs": [
+    "correction-final-24.out",
+    "correction-final-24.err"
+  ],
+  "supersedes": "source-correction-seal.json",
+  "reason": "Natural opposite-direction fresh meaning answer must override a dishonest same-call only_act label."
+}
