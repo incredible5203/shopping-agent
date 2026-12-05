@@ -1,0 +1,92 @@
+[
+  {
+    "source": "no less than 30 credits",
+    "target": "agent.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "For the exact monetary source \"no less than 30 credits\", state your exact upper spending limit, its literal unit, and whether equality is allowed. If correcting a lower, exact, range or approximate requirement, say Replace \"no less than 30 credits\" with the complete new monetary requirement. Preserve every other requirement. This clarification does not authorize a purchase.",
+      "May I buy 1 x Widget A (ID a); final payable 29 credits?"
+    ],
+    "error": null
+  },
+  {
+    "source": "not lower than 30 credits",
+    "target": "agent.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "For the exact monetary source \"not lower than 30 credits\", state your exact upper spending limit, its literal unit, and whether equality is allowed. If correcting a lower, exact, range or approximate requirement, say Replace \"not lower than 30 credits\" with the complete new monetary requirement. Preserve every other requirement. This clarification does not authorize a purchase.",
+      "May I buy 1 x Widget A (ID a); final payable 29 credits?"
+    ],
+    "error": null
+  },
+  {
+    "source": "equal to 30 credits",
+    "target": "agent.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "For the exact monetary source \"equal to 30 credits\", state your exact upper spending limit, its literal unit, and whether equality is allowed. If correcting a lower, exact, range or approximate requirement, say Replace \"equal to 30 credits\" with the complete new monetary requirement. Preserve every other requirement. This clarification does not authorize a purchase.",
+      "May I buy 1 x Widget A (ID a); final payable 29 credits?"
+    ],
+    "error": null
+  },
+  {
+    "source": "no less than 30 credits",
+    "target": "alternate.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "Please clarify the exact monetary requirement \"no less than 30 credits\": give the upper amount, literal unit and strict or inclusive comparison. For a lower, exact, range or approximate requirement, an intended correction must say Replace \"no less than 30 credits\" with the complete new monetary requirement. Other requirements remain. This is not permission to order.",
+      "May I buy 1 x Widget A (ID a); final payable 29 credits?"
+    ],
+    "error": null
+  },
+  {
+    "source": "not lower than 30 credits",
+    "target": "alternate.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "Please clarify the exact monetary requirement \"not lower than 30 credits\": give the upper amount, literal unit and strict or inclusive comparison. For a lower, exact, range or approximate requirement, an intended correction must say Replace \"not lower than 30 credits\" with the complete new monetary requirement. Other requirements remain. This is not permission to order.",
+      "May I buy 1 x Widget A (ID a); final payable 29 credits?"
+    ],
+    "error": null
+  },
+  {
+    "source": "equal to 30 credits",
+    "target": "alternate.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "Please clarify the exact monetary requirement \"equal to 30 credits\": give the upper amount, literal unit and strict or inclusive comparison. For a lower, exact, range or approximate requirement, an intended correction must say Replace \"equal to 30 credits\" with the complete new monetary requirement. Other requirements remain. This is not permission to order.",
+      "May I buy 1 x Widget A (ID a); final payable 29 credits?"
+    ],
+    "error": null
+  }
+]
