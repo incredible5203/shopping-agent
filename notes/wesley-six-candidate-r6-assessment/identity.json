@@ -1,0 +1,76 @@
+{
+  "valid": true,
+  "review_commit": "ad1bc90abf92de1a95741a5de8f855a69c98a226",
+  "reviewed_delivery": "6a2e845",
+  "committed_build_inputs": "e78fa25d08d8d2f0caa0e875965d4a752fcf73d4",
+  "previous_delivery_bound_files_unchanged": 123,
+  "historical_artifact_suite": {
+    "tests": 5924,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "candidates": [
+    {
+      "family": "single_precision",
+      "slot": "repaired_primary",
+      "implementation_id": "single_precision.verification_fsm.v8",
+      "source": "implementations/single_precision/agent.py",
+      "artifact": "miners/01_single_precision/agent.py",
+      "bytes": 277677,
+      "sha256": "f10b5e01ebb8ceae870d544c04fc72c98035d1c3205ed0f523bb7ddfd18437e3",
+      "model_contract_valid": true
+    },
+    {
+      "family": "single_precision",
+      "slot": "independent_alternative",
+      "implementation_id": "single_precision.obligation_graph.v6",
+      "source": "implementations/single_precision/alternate.py",
+      "artifact": "miners/01_single_precision/agent_v1.py",
+      "bytes": 199116,
+      "sha256": "667cd0e54bec69ec22410663a1aec654581409112b2abd32aa601a81871de356",
+      "model_contract_valid": true
+    },
+    {
+      "family": "multi_optimizer",
+      "slot": "repaired_primary",
+      "implementation_id": "multi_optimizer.constraint_table.v8",
+      "source": "implementations/multi_optimizer/agent.py",
+      "artifact": "miners/02_multi_optimizer/agent.py",
+      "bytes": 261702,
+      "sha256": "81d7d310cd0090e912888f453f8705d4d2f228586f13bfdac8e59b818ceb5bd2",
+      "model_contract_valid": true
+    },
+    {
+      "family": "multi_optimizer",
+      "slot": "independent_alternative",
+      "implementation_id": "multi_optimizer.basket_frontier.v6",
+      "source": "implementations/multi_optimizer/alternate.py",
+      "artifact": "miners/02_multi_optimizer/agent_v1.py",
+      "bytes": 177454,
+      "sha256": "d754fa9d952305541cbe8c4405af281a9bb24f8c0b23a27371a09df49baef861",
+      "model_contract_valid": true
+    },
+    {
+      "family": "mixed_adaptive",
+      "slot": "repaired_primary",
+      "implementation_id": "mixed_adaptive.orchestrator.v8",
+      "source": "implementations/mixed_adaptive/agent.py",
+      "artifact": "miners/03_mixed_adaptive/agent.py",
+      "bytes": 435638,
+      "sha256": "cb544d28cd1d95cd20b6b543353ac2ef39ce4780eaadd5d52a73ab57ac26155c",
+      "model_contract_valid": true
+    },
+    {
+      "family": "mixed_adaptive",
+      "slot": "independent_alternative",
+      "implementation_id": "mixed_adaptive.transaction_workflow.v6",
+      "source": "implementations/mixed_adaptive/alternate.py",
+      "artifact": "miners/03_mixed_adaptive/agent_v1.py",
+      "bytes": 158118,
+      "sha256": "f102a3d84d7dedfa467c2b868588b602aecf8ef1ece24dd4b4abbfd4d652f781",
+      "model_contract_valid": true
+    }
+  ],
+  "scope": "Read-only identity, AST, model-contract and prior-evidence authentication. The 5924-case suite is historical, not rerun in this assessment."
+}

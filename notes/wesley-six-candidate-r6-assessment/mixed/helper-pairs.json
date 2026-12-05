@@ -1,0 +1,449 @@
+{
+  "scope": "Direct helper calls only, not entrypoint or live-model success rates",
+  "pairs_input_sha256": "3d708ad1f2e09b9469db6c108b4d8ef9bca0921cf45b26bf7502644e684efa40",
+  "cases": 52,
+  "summary": [
+    {
+      "target": "source",
+      "side": "base",
+      "cases": 13,
+      "recognized": 13
+    },
+    {
+      "target": "source",
+      "side": "variant",
+      "cases": 13,
+      "recognized": 1
+    },
+    {
+      "target": "artifact",
+      "side": "base",
+      "cases": 13,
+      "recognized": 13
+    },
+    {
+      "target": "artifact",
+      "side": "variant",
+      "cases": 13,
+      "recognized": 1
+    }
+  ],
+  "results": [
+    {
+      "target": "source",
+      "act": "approve",
+      "side": "base",
+      "text": "Okay, sounds like a plan.",
+      "helper_value": "yes",
+      "recognized": true
+    },
+    {
+      "target": "source",
+      "act": "approve",
+      "side": "variant",
+      "text": "Okay, sounds like a good plan.",
+      "helper_value": null,
+      "recognized": false
+    },
+    {
+      "target": "source",
+      "act": "approve",
+      "side": "base",
+      "text": "Yes, I'm good with that.",
+      "helper_value": "yes",
+      "recognized": true
+    },
+    {
+      "target": "source",
+      "act": "approve",
+      "side": "variant",
+      "text": "Yes, I'm okay with that.",
+      "helper_value": null,
+      "recognized": false
+    },
+    {
+      "target": "source",
+      "act": "approve",
+      "side": "base",
+      "text": "Yes, happy to proceed.",
+      "helper_value": "yes",
+      "recognized": true
+    },
+    {
+      "target": "source",
+      "act": "approve",
+      "side": "variant",
+      "text": "Yes, glad to proceed.",
+      "helper_value": null,
+      "recognized": false
+    },
+    {
+      "target": "source",
+      "act": "approve",
+      "side": "base",
+      "text": "Go on then, get it.",
+      "helper_value": "yes",
+      "recognized": true
+    },
+    {
+      "target": "source",
+      "act": "approve",
+      "side": "variant",
+      "text": "Go on then, grab it.",
+      "helper_value": null,
+      "recognized": false
+    },
+    {
+      "target": "source",
+      "act": "approve",
+      "side": "base",
+      "text": "Yes, that'll do nicely.",
+      "helper_value": "yes",
+      "recognized": true
+    },
+    {
+      "target": "source",
+      "act": "approve",
+      "side": "variant",
+      "text": "Yes, that'll do just fine.",
+      "helper_value": null,
+      "recognized": false
+    },
+    {
+      "target": "source",
+      "act": "approve",
+      "side": "base",
+      "text": "Sure, I'm happy with that.",
+      "helper_value": "yes",
+      "recognized": true
+    },
+    {
+      "target": "source",
+      "act": "approve",
+      "side": "variant",
+      "text": "Sure, I'm happy with that one.",
+      "helper_value": "yes",
+      "recognized": true
+    },
+    {
+      "target": "source",
+      "act": "reject",
+      "side": "base",
+      "text": "No, I'd rather keep looking.",
+      "helper_value": "no",
+      "recognized": true
+    },
+    {
+      "target": "source",
+      "act": "reject",
+      "side": "variant",
+      "text": "No, I'd rather look elsewhere.",
+      "helper_value": null,
+      "recognized": false
+    },
+    {
+      "target": "source",
+      "act": "reject",
+      "side": "base",
+      "text": "Hmm, I'll skip it.",
+      "helper_value": "no",
+      "recognized": true
+    },
+    {
+      "target": "source",
+      "act": "reject",
+      "side": "variant",
+      "text": "Hmm, I'll give it a miss.",
+      "helper_value": null,
+      "recognized": false
+    },
+    {
+      "target": "source",
+      "act": "nopref",
+      "side": "base",
+      "text": "Whatever is fine.",
+      "helper_value": true,
+      "recognized": true
+    },
+    {
+      "target": "source",
+      "act": "nopref",
+      "side": "variant",
+      "text": "Whatever is fine by me.",
+      "helper_value": false,
+      "recognized": false
+    },
+    {
+      "target": "source",
+      "act": "nopref",
+      "side": "base",
+      "text": "I don't mind either way.",
+      "helper_value": true,
+      "recognized": true
+    },
+    {
+      "target": "source",
+      "act": "nopref",
+      "side": "variant",
+      "text": "I really don't mind either way.",
+      "helper_value": false,
+      "recognized": false
+    },
+    {
+      "target": "source",
+      "act": "nopref",
+      "side": "base",
+      "text": "Not fussed about the bulb.",
+      "helper_value": true,
+      "recognized": true
+    },
+    {
+      "target": "source",
+      "act": "nopref",
+      "side": "variant",
+      "text": "Not too fussed about the bulb.",
+      "helper_value": false,
+      "recognized": false
+    },
+    {
+      "target": "source",
+      "act": "nopref",
+      "side": "base",
+      "text": "Any of them would do.",
+      "helper_value": true,
+      "recognized": true
+    },
+    {
+      "target": "source",
+      "act": "nopref",
+      "side": "variant",
+      "text": "Any of them will do.",
+      "helper_value": false,
+      "recognized": false
+    },
+    {
+      "target": "source",
+      "act": "nopref",
+      "side": "base",
+      "text": "No preference.",
+      "helper_value": true,
+      "recognized": true
+    },
+    {
+      "target": "source",
+      "act": "nopref",
+      "side": "variant",
+      "text": "No preference at all.",
+      "helper_value": false,
+      "recognized": false
+    },
+    {
+      "target": "artifact",
+      "act": "approve",
+      "side": "base",
+      "text": "Okay, sounds like a plan.",
+      "helper_value": "yes",
+      "recognized": true
+    },
+    {
+      "target": "artifact",
+      "act": "approve",
+      "side": "variant",
+      "text": "Okay, sounds like a good plan.",
+      "helper_value": null,
+      "recognized": false
+    },
+    {
+      "target": "artifact",
+      "act": "approve",
+      "side": "base",
+      "text": "Yes, I'm good with that.",
+      "helper_value": "yes",
+      "recognized": true
+    },
+    {
+      "target": "artifact",
+      "act": "approve",
+      "side": "variant",
+      "text": "Yes, I'm okay with that.",
+      "helper_value": null,
+      "recognized": false
+    },
+    {
+      "target": "artifact",
+      "act": "approve",
+      "side": "base",
+      "text": "Yes, happy to proceed.",
+      "helper_value": "yes",
+      "recognized": true
+    },
+    {
+      "target": "artifact",
+      "act": "approve",
+      "side": "variant",
+      "text": "Yes, glad to proceed.",
+      "helper_value": null,
+      "recognized": false
+    },
+    {
+      "target": "artifact",
+      "act": "approve",
+      "side": "base",
+      "text": "Go on then, get it.",
+      "helper_value": "yes",
+      "recognized": true
+    },
+    {
+      "target": "artifact",
+      "act": "approve",
+      "side": "variant",
+      "text": "Go on then, grab it.",
+      "helper_value": null,
+      "recognized": false
+    },
+    {
+      "target": "artifact",
+      "act": "approve",
+      "side": "base",
+      "text": "Yes, that'll do nicely.",
+      "helper_value": "yes",
+      "recognized": true
+    },
+    {
+      "target": "artifact",
+      "act": "approve",
+      "side": "variant",
+      "text": "Yes, that'll do just fine.",
+      "helper_value": null,
+      "recognized": false
+    },
+    {
+      "target": "artifact",
+      "act": "approve",
+      "side": "base",
+      "text": "Sure, I'm happy with that.",
+      "helper_value": "yes",
+      "recognized": true
+    },
+    {
+      "target": "artifact",
+      "act": "approve",
+      "side": "variant",
+      "text": "Sure, I'm happy with that one.",
+      "helper_value": "yes",
+      "recognized": true
+    },
+    {
+      "target": "artifact",
+      "act": "reject",
+      "side": "base",
+      "text": "No, I'd rather keep looking.",
+      "helper_value": "no",
+      "recognized": true
+    },
+    {
+      "target": "artifact",
+      "act": "reject",
+      "side": "variant",
+      "text": "No, I'd rather look elsewhere.",
+      "helper_value": null,
+      "recognized": false
+    },
+    {
+      "target": "artifact",
+      "act": "reject",
+      "side": "base",
+      "text": "Hmm, I'll skip it.",
+      "helper_value": "no",
+      "recognized": true
+    },
+    {
+      "target": "artifact",
+      "act": "reject",
+      "side": "variant",
+      "text": "Hmm, I'll give it a miss.",
+      "helper_value": null,
+      "recognized": false
+    },
+    {
+      "target": "artifact",
+      "act": "nopref",
+      "side": "base",
+      "text": "Whatever is fine.",
+      "helper_value": true,
+      "recognized": true
+    },
+    {
+      "target": "artifact",
+      "act": "nopref",
+      "side": "variant",
+      "text": "Whatever is fine by me.",
+      "helper_value": false,
+      "recognized": false
+    },
+    {
+      "target": "artifact",
+      "act": "nopref",
+      "side": "base",
+      "text": "I don't mind either way.",
+      "helper_value": true,
+      "recognized": true
+    },
+    {
+      "target": "artifact",
+      "act": "nopref",
+      "side": "variant",
+      "text": "I really don't mind either way.",
+      "helper_value": false,
+      "recognized": false
+    },
+    {
+      "target": "artifact",
+      "act": "nopref",
+      "side": "base",
+      "text": "Not fussed about the bulb.",
+      "helper_value": true,
+      "recognized": true
+    },
+    {
+      "target": "artifact",
+      "act": "nopref",
+      "side": "variant",
+      "text": "Not too fussed about the bulb.",
+      "helper_value": false,
+      "recognized": false
+    },
+    {
+      "target": "artifact",
+      "act": "nopref",
+      "side": "base",
+      "text": "Any of them would do.",
+      "helper_value": true,
+      "recognized": true
+    },
+    {
+      "target": "artifact",
+      "act": "nopref",
+      "side": "variant",
+      "text": "Any of them will do.",
+      "helper_value": false,
+      "recognized": false
+    },
+    {
+      "target": "artifact",
+      "act": "nopref",
+      "side": "base",
+      "text": "No preference.",
+      "helper_value": true,
+      "recognized": true
+    },
+    {
+      "target": "artifact",
+      "act": "nopref",
+      "side": "variant",
+      "text": "No preference at all.",
+      "helper_value": false,
+      "recognized": false
+    }
+  ]
+}

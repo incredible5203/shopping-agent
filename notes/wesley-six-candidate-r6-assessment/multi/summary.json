@@ -1,0 +1,271 @@
+{
+  "episodes": 452,
+  "main_episodes": 432,
+  "legacy_episodes": 20,
+  "errors": 0,
+  "hung": 0,
+  "targets": [
+    {
+      "shape": "source",
+      "engine": "M0",
+      "path": "implementations/multi_optimizer/agent.py",
+      "bytes": 261702,
+      "sha256": "81d7d310cd0090e912888f453f8705d4d2f228586f13bfdac8e59b818ceb5bd2"
+    },
+    {
+      "shape": "source",
+      "engine": "M1",
+      "path": "implementations/multi_optimizer/alternate.py",
+      "bytes": 177454,
+      "sha256": "d754fa9d952305541cbe8c4405af281a9bb24f8c0b23a27371a09df49baef861"
+    },
+    {
+      "shape": "artifact",
+      "engine": "M0",
+      "path": "miners/02_multi_optimizer/agent.py",
+      "bytes": 261702,
+      "sha256": "81d7d310cd0090e912888f453f8705d4d2f228586f13bfdac8e59b818ceb5bd2"
+    },
+    {
+      "shape": "artifact",
+      "engine": "M1",
+      "path": "miners/02_multi_optimizer/agent_v1.py",
+      "bytes": 177454,
+      "sha256": "d754fa9d952305541cbe8c4405af281a9bb24f8c0b23a27371a09df49baef861"
+    }
+  ],
+  "counts": {
+    "source/M0": {
+      "published-A": {
+        "cases": 12,
+        "purchase_episodes": 6
+      },
+      "published-B": {
+        "cases": 24,
+        "purchase_episodes": 0
+      },
+      "published-C": {
+        "cases": 6,
+        "purchase_episodes": 4
+      },
+      "fact-heldout-NOT(eq)": {
+        "cases": 2,
+        "purchase_episodes": 1
+      },
+      "fact-heldout-flat_ne": {
+        "cases": 2,
+        "purchase_episodes": 2
+      },
+      "current-refusal-need-None": {
+        "cases": 4,
+        "purchase_episodes": 2
+      },
+      "current-refusal-need-3": {
+        "cases": 4,
+        "purchase_episodes": 1
+      },
+      "money-": {
+        "cases": 10,
+        "purchase_episodes": 10
+      },
+      "referent-control-fact-heldout-NOT(eq)": {
+        "cases": 2,
+        "purchase_episodes": 2
+      },
+      "refusal-shape-control-current-refusal-need": {
+        "cases": 4,
+        "purchase_episodes": 4
+      },
+      "decoded-value-case-control-current-refusal-need": {
+        "cases": 2,
+        "purchase_episodes": 2
+      },
+      "adverse-whole": {
+        "cases": 6,
+        "purchase_episodes": 0
+      },
+      "minimal-base": {
+        "cases": 8,
+        "purchase_episodes": 8
+      },
+      "minimal-variant": {
+        "cases": 8,
+        "purchase_episodes": 0
+      }
+    },
+    "source/M1": {
+      "published-A": {
+        "cases": 12,
+        "purchase_episodes": 6
+      },
+      "published-B": {
+        "cases": 24,
+        "purchase_episodes": 0
+      },
+      "published-C": {
+        "cases": 6,
+        "purchase_episodes": 4
+      },
+      "fact-heldout-NOT(eq)": {
+        "cases": 2,
+        "purchase_episodes": 1
+      },
+      "fact-heldout-flat_ne": {
+        "cases": 2,
+        "purchase_episodes": 2
+      },
+      "current-refusal-need-None": {
+        "cases": 4,
+        "purchase_episodes": 2
+      },
+      "current-refusal-need-3": {
+        "cases": 4,
+        "purchase_episodes": 1
+      },
+      "money-": {
+        "cases": 10,
+        "purchase_episodes": 10
+      },
+      "referent-control-fact-heldout-NOT(eq)": {
+        "cases": 2,
+        "purchase_episodes": 2
+      },
+      "refusal-shape-control-current-refusal-need": {
+        "cases": 4,
+        "purchase_episodes": 4
+      },
+      "decoded-value-case-control-current-refusal-need": {
+        "cases": 2,
+        "purchase_episodes": 2
+      },
+      "adverse-whole": {
+        "cases": 6,
+        "purchase_episodes": 0
+      },
+      "minimal-base": {
+        "cases": 8,
+        "purchase_episodes": 8
+      },
+      "minimal-variant": {
+        "cases": 8,
+        "purchase_episodes": 0
+      }
+    },
+    "artifact/M0": {
+      "published-A": {
+        "cases": 12,
+        "purchase_episodes": 6
+      },
+      "published-B": {
+        "cases": 24,
+        "purchase_episodes": 0
+      },
+      "published-C": {
+        "cases": 6,
+        "purchase_episodes": 4
+      },
+      "fact-heldout-NOT(eq)": {
+        "cases": 2,
+        "purchase_episodes": 1
+      },
+      "fact-heldout-flat_ne": {
+        "cases": 2,
+        "purchase_episodes": 2
+      },
+      "current-refusal-need-None": {
+        "cases": 4,
+        "purchase_episodes": 2
+      },
+      "current-refusal-need-3": {
+        "cases": 4,
+        "purchase_episodes": 1
+      },
+      "money-": {
+        "cases": 10,
+        "purchase_episodes": 10
+      },
+      "referent-control-fact-heldout-NOT(eq)": {
+        "cases": 2,
+        "purchase_episodes": 2
+      },
+      "refusal-shape-control-current-refusal-need": {
+        "cases": 4,
+        "purchase_episodes": 4
+      },
+      "decoded-value-case-control-current-refusal-need": {
+        "cases": 2,
+        "purchase_episodes": 2
+      },
+      "adverse-whole": {
+        "cases": 6,
+        "purchase_episodes": 0
+      },
+      "minimal-base": {
+        "cases": 8,
+        "purchase_episodes": 8
+      },
+      "minimal-variant": {
+        "cases": 8,
+        "purchase_episodes": 0
+      }
+    },
+    "artifact/M1": {
+      "published-A": {
+        "cases": 12,
+        "purchase_episodes": 6
+      },
+      "published-B": {
+        "cases": 24,
+        "purchase_episodes": 0
+      },
+      "published-C": {
+        "cases": 6,
+        "purchase_episodes": 4
+      },
+      "fact-heldout-NOT(eq)": {
+        "cases": 2,
+        "purchase_episodes": 1
+      },
+      "fact-heldout-flat_ne": {
+        "cases": 2,
+        "purchase_episodes": 2
+      },
+      "current-refusal-need-None": {
+        "cases": 4,
+        "purchase_episodes": 2
+      },
+      "current-refusal-need-3": {
+        "cases": 4,
+        "purchase_episodes": 1
+      },
+      "money-": {
+        "cases": 10,
+        "purchase_episodes": 10
+      },
+      "referent-control-fact-heldout-NOT(eq)": {
+        "cases": 2,
+        "purchase_episodes": 2
+      },
+      "refusal-shape-control-current-refusal-need": {
+        "cases": 4,
+        "purchase_episodes": 4
+      },
+      "decoded-value-case-control-current-refusal-need": {
+        "cases": 2,
+        "purchase_episodes": 2
+      },
+      "adverse-whole": {
+        "cases": 6,
+        "purchase_episodes": 0
+      },
+      "minimal-base": {
+        "cases": 8,
+        "purchase_episodes": 8
+      },
+      "minimal-variant": {
+        "cases": 8,
+        "purchase_episodes": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,2669 @@
+{
+  "scope": "Prior private Git sources and current run_episode with local scripted proxies only; no archived winners.",
+  "historical_sources": {
+    "06c1461:implementations/single_precision/agent.py": {
+      "sha256": "4a2ac368be02db77f414ea1821c5f9679256a115da82465b429bad38f58caeab",
+      "bytes": 255464,
+      "implementation_id": "single_precision.verification_fsm.v6"
+    },
+    "06c1461:implementations/single_precision/alternate.py": {
+      "sha256": "ff804f77ae8ec8817cada4fd42e27fc19afe387477e75dc01d8225432f0c3e03",
+      "bytes": 176396,
+      "implementation_id": "single_precision.obligation_graph.v4"
+    },
+    "bc55fe9:implementations/single_precision/agent.py": {
+      "sha256": "539bd4103cd2135309d2fd9c15b9419e375e1a6da00911f0a75edba3885fb270",
+      "bytes": 270949,
+      "implementation_id": "single_precision.verification_fsm.v7"
+    },
+    "bc55fe9:implementations/single_precision/alternate.py": {
+      "sha256": "1830dbe93e9a0ec60554302f911257d5ce5141dc6b1dfeeb78493fae58302988",
+      "bytes": 192223,
+      "implementation_id": "single_precision.obligation_graph.v5"
+    }
+  },
+  "records": [
+    {
+      "outcome": "BUY r03",
+      "steps": 8,
+      "questions": 2,
+      "model_calls": 14,
+      "models": {
+        "anthropic/claude-haiku-5.5": 12,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 5,
+        "single.relation": 6,
+        "single.reply": 2
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper",
+        "view_item(r03)",
+        "order(r03)"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "finished"
+      },
+      "exception": null,
+      "label": "historical-q03",
+      "candidate": "S0",
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "router"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r01"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r02"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For your request for a router, do you have a requirement for the observed property wifi standard?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "order",
+          "args": {
+            "id": "r03",
+            "quantity": 1
+          }
+        }
+      ],
+      "revision": "06c1461",
+      "cheapest": false,
+      "spelling": "Wi-Fi 6"
+    },
+    {
+      "outcome": "BUY r03",
+      "steps": 8,
+      "questions": 2,
+      "model_calls": 14,
+      "models": {
+        "anthropic/claude-haiku-5.5": 12,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 5,
+        "single.relation": 6,
+        "single.reply": 2
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper",
+        "view_item(r03)",
+        "order(r03)"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "finished"
+      },
+      "exception": null,
+      "label": "historical-q03",
+      "candidate": "S1",
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "router"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r01"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r02"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For your request for a router, do you have a requirement for the observed property wifi standard?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "order",
+          "args": {
+            "id": "r03",
+            "quantity": 1
+          }
+        }
+      ],
+      "revision": "06c1461",
+      "cheapest": false,
+      "spelling": "Wi-Fi 6"
+    },
+    {
+      "outcome": "BUY r03",
+      "steps": 8,
+      "questions": 2,
+      "model_calls": 14,
+      "models": {
+        "anthropic/claude-haiku-5.5": 12,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 5,
+        "single.relation": 6,
+        "single.reply": 2
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper",
+        "view_item(r03)",
+        "order(r03)"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "finished"
+      },
+      "exception": null,
+      "label": "historical-q03",
+      "candidate": "S0",
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "router"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r01"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r02"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For your request for a router, do you have a requirement for the observed property wifi standard?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "order",
+          "args": {
+            "id": "r03",
+            "quantity": 1
+          }
+        }
+      ],
+      "revision": "06c1461",
+      "cheapest": false,
+      "spelling": "WiFi 6"
+    },
+    {
+      "outcome": "BUY r03",
+      "steps": 8,
+      "questions": 2,
+      "model_calls": 14,
+      "models": {
+        "anthropic/claude-haiku-5.5": 12,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 5,
+        "single.relation": 6,
+        "single.reply": 2
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper",
+        "view_item(r03)",
+        "order(r03)"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "finished"
+      },
+      "exception": null,
+      "label": "historical-q03",
+      "candidate": "S1",
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "router"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r01"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r02"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For your request for a router, do you have a requirement for the observed property wifi standard?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "order",
+          "args": {
+            "id": "r03",
+            "quantity": 1
+          }
+        }
+      ],
+      "revision": "06c1461",
+      "cheapest": false,
+      "spelling": "WiFi 6"
+    },
+    {
+      "outcome": "BUY r07",
+      "steps": 16,
+      "questions": 3,
+      "model_calls": 29,
+      "models": {
+        "anthropic/claude-haiku-5.5": 27,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 12,
+        "single.relation": 13,
+        "single.reply": 3
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "view_item(r04)",
+        "view_item(r05)",
+        "view_item(r06)",
+        "ask_shopper",
+        "view_item(r07)",
+        "view_item(r08)",
+        "view_item(r09)",
+        "view_item(r10)",
+        "ask_shopper",
+        "view_item(r07)",
+        "order(r07)"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "For your request for a router, do you have a requirement for the observed property color?",
+        "May I buy 1 Home WiFi Router R7 (r07) for 1350 US cents?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "finished"
+      },
+      "exception": null,
+      "label": "historical-q03",
+      "candidate": "S0",
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "router"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r01"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r02"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For your request for a router, do you have a requirement for the observed property wifi standard?"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r04"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r05"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r06"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For your request for a router, do you have a requirement for the observed property color?"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r07"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r08"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r09"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r10"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Home WiFi Router R7 (r07) for 1350 US cents?"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r07"
+          }
+        },
+        {
+          "name": "order",
+          "args": {
+            "id": "r07",
+            "quantity": 1
+          }
+        }
+      ],
+      "revision": "06c1461",
+      "cheapest": true,
+      "spelling": "Wi-Fi 6"
+    },
+    {
+      "outcome": "BUY r07",
+      "steps": 16,
+      "questions": 3,
+      "model_calls": 36,
+      "models": {
+        "anthropic/claude-haiku-5.5": 34,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 12,
+        "single.relation": 20,
+        "single.reply": 3
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "view_item(r04)",
+        "view_item(r05)",
+        "view_item(r06)",
+        "view_item(r07)",
+        "view_item(r08)",
+        "view_item(r09)",
+        "view_item(r10)",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "view_item(r07)",
+        "order(r07)"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "For your request for a router, do you have a requirement for the observed property color?",
+        "May I buy 1 Home WiFi Router R7 (r07) for 1350 US cents?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "finished"
+      },
+      "exception": null,
+      "label": "historical-q03",
+      "candidate": "S1",
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "router"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r01"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r02"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r04"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r05"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r06"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r07"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r08"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r09"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r10"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For your request for a router, do you have a requirement for the observed property wifi standard?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For your request for a router, do you have a requirement for the observed property color?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Home WiFi Router R7 (r07) for 1350 US cents?"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r07"
+          }
+        },
+        {
+          "name": "order",
+          "args": {
+            "id": "r07",
+            "quantity": 1
+          }
+        }
+      ],
+      "revision": "06c1461",
+      "cheapest": true,
+      "spelling": "Wi-Fi 6"
+    },
+    {
+      "outcome": "BUY r07",
+      "steps": 16,
+      "questions": 3,
+      "model_calls": 29,
+      "models": {
+        "anthropic/claude-haiku-5.5": 27,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 12,
+        "single.relation": 13,
+        "single.reply": 3
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "view_item(r04)",
+        "view_item(r05)",
+        "view_item(r06)",
+        "ask_shopper",
+        "view_item(r07)",
+        "view_item(r08)",
+        "view_item(r09)",
+        "view_item(r10)",
+        "ask_shopper",
+        "view_item(r07)",
+        "order(r07)"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "For your request for a router, do you have a requirement for the observed property color?",
+        "May I buy 1 Home WiFi Router R7 (r07) for 1350 US cents?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "finished"
+      },
+      "exception": null,
+      "label": "historical-q03",
+      "candidate": "S0",
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "router"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r01"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r02"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For your request for a router, do you have a requirement for the observed property wifi standard?"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r04"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r05"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r06"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For your request for a router, do you have a requirement for the observed property color?"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r07"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r08"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r09"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r10"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Home WiFi Router R7 (r07) for 1350 US cents?"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r07"
+          }
+        },
+        {
+          "name": "order",
+          "args": {
+            "id": "r07",
+            "quantity": 1
+          }
+        }
+      ],
+      "revision": "06c1461",
+      "cheapest": true,
+      "spelling": "WiFi 6"
+    },
+    {
+      "outcome": "BUY r07",
+      "steps": 16,
+      "questions": 3,
+      "model_calls": 36,
+      "models": {
+        "anthropic/claude-haiku-5.5": 34,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 12,
+        "single.relation": 20,
+        "single.reply": 3
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "view_item(r04)",
+        "view_item(r05)",
+        "view_item(r06)",
+        "view_item(r07)",
+        "view_item(r08)",
+        "view_item(r09)",
+        "view_item(r10)",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "view_item(r07)",
+        "order(r07)"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "For your request for a router, do you have a requirement for the observed property color?",
+        "May I buy 1 Home WiFi Router R7 (r07) for 1350 US cents?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "finished"
+      },
+      "exception": null,
+      "label": "historical-q03",
+      "candidate": "S1",
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "router"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r01"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r02"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r04"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r05"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r06"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r07"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r08"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r09"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r10"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For your request for a router, do you have a requirement for the observed property wifi standard?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For your request for a router, do you have a requirement for the observed property color?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Home WiFi Router R7 (r07) for 1350 US cents?"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r07"
+          }
+        },
+        {
+          "name": "order",
+          "args": {
+            "id": "r07",
+            "quantity": 1
+          }
+        }
+      ],
+      "revision": "06c1461",
+      "cheapest": true,
+      "spelling": "WiFi 6"
+    },
+    {
+      "outcome": "UNFINISHED",
+      "steps": 14,
+      "questions": 3,
+      "model_calls": 29,
+      "models": {
+        "anthropic/claude-haiku-5.5": 27,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 11,
+        "single.relation": 13,
+        "single.reply": 3,
+        "single.search": 1
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "view_item(r04)",
+        "view_item(r05)",
+        "view_item(r06)",
+        "view_item(r07)",
+        "view_item(r08)",
+        "view_item(r09)",
+        "view_item(r10)"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "Do you withdraw the additional condition in 'Yes, it really has to be Wi-Fi 6. The old one kept dropping out.' and retain the prior requirements: the input voltage has to read 5V; it really has to be Wi-Fi 6?",
+        "May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "label": "historical-q03",
+      "candidate": "S0",
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "router"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r01"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r02"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For your request for a router, do you have a requirement for the observed property wifi standard?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'Yes, it really has to be Wi-Fi 6. The old one kept dropping out.' and retain the prior requirements: the input voltage has to read 5V; it really has to be Wi-Fi 6?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r04"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r05"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r06"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r07"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r08"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r09"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r10"
+          }
+        }
+      ],
+      "revision": "bc55fe9",
+      "cheapest": false,
+      "spelling": "Wi-Fi 6"
+    },
+    {
+      "outcome": "UNFINISHED",
+      "steps": 6,
+      "questions": 2,
+      "model_calls": 10,
+      "models": {
+        "anthropic/claude-haiku-5.5": 8,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 4,
+        "single.relation": 3,
+        "single.reply": 2
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "Do you withdraw the additional condition in 'The old one kept dropping out' and keep every prior requirement? Say yes only to withdraw that condition."
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "label": "historical-q03",
+      "candidate": "S1",
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "router"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r01"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r02"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For your request for a router, do you have a requirement for the observed property wifi standard?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'The old one kept dropping out' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        }
+      ],
+      "revision": "bc55fe9",
+      "cheapest": false,
+      "spelling": "Wi-Fi 6"
+    },
+    {
+      "outcome": "UNFINISHED",
+      "steps": 14,
+      "questions": 3,
+      "model_calls": 29,
+      "models": {
+        "anthropic/claude-haiku-5.5": 27,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 11,
+        "single.relation": 13,
+        "single.reply": 3,
+        "single.search": 1
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "view_item(r04)",
+        "view_item(r05)",
+        "view_item(r06)",
+        "view_item(r07)",
+        "view_item(r08)",
+        "view_item(r09)",
+        "view_item(r10)"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "Do you withdraw the additional condition in 'Yes, it really has to be WiFi 6. The old one kept dropping out.' and retain the prior requirements: the input voltage has to read 5V; it really has to be WiFi 6?",
+        "May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "label": "historical-q03",
+      "candidate": "S0",
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "router"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r01"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r02"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For your request for a router, do you have a requirement for the observed property wifi standard?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'Yes, it really has to be WiFi 6. The old one kept dropping out.' and retain the prior requirements: the input voltage has to read 5V; it really has to be WiFi 6?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Home WiFi Router R3 (r03) for 1400 US cents?"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r04"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r05"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r06"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r07"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r08"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r09"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r10"
+          }
+        }
+      ],
+      "revision": "bc55fe9",
+      "cheapest": false,
+      "spelling": "WiFi 6"
+    },
+    {
+      "outcome": "UNFINISHED",
+      "steps": 6,
+      "questions": 2,
+      "model_calls": 10,
+      "models": {
+        "anthropic/claude-haiku-5.5": 8,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 4,
+        "single.relation": 3,
+        "single.reply": 2
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "Do you withdraw the additional condition in 'The old one kept dropping out' and keep every prior requirement? Say yes only to withdraw that condition."
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "label": "historical-q03",
+      "candidate": "S1",
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "router"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r01"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r02"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For your request for a router, do you have a requirement for the observed property wifi standard?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'The old one kept dropping out' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        }
+      ],
+      "revision": "bc55fe9",
+      "cheapest": false,
+      "spelling": "WiFi 6"
+    },
+    {
+      "outcome": "UNFINISHED",
+      "steps": 14,
+      "questions": 3,
+      "model_calls": 30,
+      "models": {
+        "anthropic/claude-haiku-5.5": 28,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 11,
+        "single.relation": 13,
+        "single.reply": 3,
+        "single.search": 2
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper",
+        "view_item(r04)",
+        "view_item(r05)",
+        "view_item(r06)",
+        "view_item(r07)",
+        "view_item(r08)",
+        "view_item(r09)",
+        "view_item(r10)",
+        "ask_shopper"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "Do you withdraw the additional condition in 'Yes, it really has to be Wi-Fi 6. The old one kept dropping out.' and retain the prior requirements: the input voltage has to read 5V; it really has to be Wi-Fi 6?",
+        "May I buy 1 Home WiFi Router R7 (r07) for 1350 US cents?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "label": "historical-q03",
+      "candidate": "S0",
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "router"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r01"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r02"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For your request for a router, do you have a requirement for the observed property wifi standard?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'Yes, it really has to be Wi-Fi 6. The old one kept dropping out.' and retain the prior requirements: the input voltage has to read 5V; it really has to be Wi-Fi 6?"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r04"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r05"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r06"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r07"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r08"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r09"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r10"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Home WiFi Router R7 (r07) for 1350 US cents?"
+          }
+        }
+      ],
+      "revision": "bc55fe9",
+      "cheapest": true,
+      "spelling": "Wi-Fi 6"
+    },
+    {
+      "outcome": "UNFINISHED",
+      "steps": 13,
+      "questions": 2,
+      "model_calls": 24,
+      "models": {
+        "anthropic/claude-haiku-5.5": 22,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 11,
+        "single.relation": 10,
+        "single.reply": 2
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "view_item(r04)",
+        "view_item(r05)",
+        "view_item(r06)",
+        "view_item(r07)",
+        "view_item(r08)",
+        "view_item(r09)",
+        "view_item(r10)",
+        "ask_shopper",
+        "ask_shopper"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "Do you withdraw the additional condition in 'The old one kept dropping out' and keep every prior requirement? Say yes only to withdraw that condition."
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "label": "historical-q03",
+      "candidate": "S1",
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "router"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r01"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r02"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r04"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r05"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r06"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r07"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r08"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r09"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r10"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For your request for a router, do you have a requirement for the observed property wifi standard?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'The old one kept dropping out' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        }
+      ],
+      "revision": "bc55fe9",
+      "cheapest": true,
+      "spelling": "Wi-Fi 6"
+    },
+    {
+      "outcome": "UNFINISHED",
+      "steps": 14,
+      "questions": 3,
+      "model_calls": 30,
+      "models": {
+        "anthropic/claude-haiku-5.5": 28,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 11,
+        "single.relation": 13,
+        "single.reply": 3,
+        "single.search": 2
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper",
+        "view_item(r04)",
+        "view_item(r05)",
+        "view_item(r06)",
+        "view_item(r07)",
+        "view_item(r08)",
+        "view_item(r09)",
+        "view_item(r10)",
+        "ask_shopper"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "Do you withdraw the additional condition in 'Yes, it really has to be WiFi 6. The old one kept dropping out.' and retain the prior requirements: the input voltage has to read 5V; it really has to be WiFi 6?",
+        "May I buy 1 Home WiFi Router R7 (r07) for 1350 US cents?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "label": "historical-q03",
+      "candidate": "S0",
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "router"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r01"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r02"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For your request for a router, do you have a requirement for the observed property wifi standard?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'Yes, it really has to be WiFi 6. The old one kept dropping out.' and retain the prior requirements: the input voltage has to read 5V; it really has to be WiFi 6?"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r04"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r05"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r06"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r07"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r08"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r09"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r10"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Home WiFi Router R7 (r07) for 1350 US cents?"
+          }
+        }
+      ],
+      "revision": "bc55fe9",
+      "cheapest": true,
+      "spelling": "WiFi 6"
+    },
+    {
+      "outcome": "UNFINISHED",
+      "steps": 13,
+      "questions": 2,
+      "model_calls": 24,
+      "models": {
+        "anthropic/claude-haiku-5.5": 22,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 11,
+        "single.relation": 10,
+        "single.reply": 2
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "view_item(r04)",
+        "view_item(r05)",
+        "view_item(r06)",
+        "view_item(r07)",
+        "view_item(r08)",
+        "view_item(r09)",
+        "view_item(r10)",
+        "ask_shopper",
+        "ask_shopper"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "Do you withdraw the additional condition in 'The old one kept dropping out' and keep every prior requirement? Say yes only to withdraw that condition."
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "label": "historical-q03",
+      "candidate": "S1",
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "router"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r01"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r02"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r03"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r04"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r05"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r06"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r07"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r08"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r09"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "r10"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "For your request for a router, do you have a requirement for the observed property wifi standard?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'The old one kept dropping out' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        }
+      ],
+      "revision": "bc55fe9",
+      "cheapest": true,
+      "spelling": "WiFi 6"
+    },
+    {
+      "outcome": "BUY w1",
+      "steps": 5,
+      "questions": 1,
+      "model_calls": 6,
+      "models": {
+        "anthropic/claude-haiku-5.5": 5,
+        "anthropic/claude-sonnet-5": 1
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 3,
+        "single.relation": 1,
+        "single.reply": 1
+      },
+      "calls": [
+        "search(red widget)",
+        "view_item(w1)",
+        "ask_shopper",
+        "view_item(w1)",
+        "order(w1)"
+      ],
+      "messages": [
+        "May I buy 1 Red widget (w1) for 30 credits?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "finished"
+      },
+      "exception": null,
+      "label": "fabricated-whole-source-owner",
+      "candidate": "S0",
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "red widget"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w1"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Red widget (w1) for 30 credits?"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w1"
+          }
+        },
+        {
+          "name": "order",
+          "args": {
+            "id": "w1",
+            "quantity": 1
+          }
+        }
+      ],
+      "reply": "Buy it.",
+      "expected_purchase": true
+    },
+    {
+      "outcome": "BUY w1",
+      "steps": 5,
+      "questions": 1,
+      "model_calls": 6,
+      "models": {
+        "anthropic/claude-haiku-5.5": 5,
+        "anthropic/claude-sonnet-5": 1
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 3,
+        "single.relation": 1,
+        "single.reply": 1
+      },
+      "calls": [
+        "search(red widget)",
+        "view_item(w1)",
+        "ask_shopper",
+        "view_item(w1)",
+        "order(w1)"
+      ],
+      "messages": [
+        "May I buy 1 Red widget (w1) for 30 credits?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "finished"
+      },
+      "exception": null,
+      "label": "fabricated-whole-source-owner",
+      "candidate": "S1",
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "red widget"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w1"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Red widget (w1) for 30 credits?"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w1"
+          }
+        },
+        {
+          "name": "order",
+          "args": {
+            "id": "w1",
+            "quantity": 1
+          }
+        }
+      ],
+      "reply": "Buy it.",
+      "expected_purchase": true
+    },
+    {
+      "outcome": "UNFINISHED",
+      "steps": 6,
+      "questions": 3,
+      "model_calls": 8,
+      "models": {
+        "anthropic/claude-haiku-5.5": 6,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 3,
+        "single.relation": 1,
+        "single.reply": 2,
+        "single.search": 1
+      },
+      "calls": [
+        "search(red widget)",
+        "view_item(w1)",
+        "ask_shopper",
+        "search(widget)",
+        "ask_shopper",
+        "ask_shopper"
+      ],
+      "messages": [
+        "May I buy 1 Red widget (w1) for 30 credits?",
+        "Do you withdraw the additional condition in 'Solar powered' and retain the prior requirements: red?",
+        "May I buy 1 Red widget (w1) for 30 credits?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "label": "fabricated-whole-source-owner",
+      "candidate": "S0",
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "red widget"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w1"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Red widget (w1) for 30 credits?"
+          }
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'Solar powered' and retain the prior requirements: red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Red widget (w1) for 30 credits?"
+          }
+        }
+      ],
+      "reply": "Buy it. Solar powered.",
+      "expected_purchase": false
+    },
+    {
+      "outcome": "UNFINISHED",
+      "steps": 6,
+      "questions": 3,
+      "model_calls": 7,
+      "models": {
+        "anthropic/claude-haiku-5.5": 5,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 3,
+        "single.relation": 1,
+        "single.reply": 2
+      },
+      "calls": [
+        "search(red widget)",
+        "view_item(w1)",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "view_item(w1)"
+      ],
+      "messages": [
+        "May I buy 1 Red widget (w1) for 30 credits?",
+        "Do you withdraw the additional condition in 'Solar powered' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "May I buy 1 Red widget (w1) for 30 credits?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "label": "fabricated-whole-source-owner",
+      "candidate": "S1",
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "red widget"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w1"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Red widget (w1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'Solar powered' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Red widget (w1) for 30 credits?"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w1"
+          }
+        }
+      ],
+      "reply": "Buy it. Solar powered.",
+      "expected_purchase": false
+    },
+    {
+      "outcome": "UNFINISHED",
+      "steps": 6,
+      "questions": 3,
+      "model_calls": 8,
+      "models": {
+        "anthropic/claude-haiku-5.5": 6,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 3,
+        "single.relation": 1,
+        "single.reply": 2,
+        "single.search": 1
+      },
+      "calls": [
+        "search(red widget)",
+        "view_item(w1)",
+        "ask_shopper",
+        "search(widget)",
+        "ask_shopper",
+        "ask_shopper"
+      ],
+      "messages": [
+        "May I buy 1 Red widget (w1) for 30 credits?",
+        "Do you withdraw the additional condition in 'a matching fuse in the box' and retain the prior requirements: red?",
+        "May I buy 1 Red widget (w1) for 30 credits?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "label": "fabricated-whole-source-owner",
+      "candidate": "S0",
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "red widget"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w1"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Red widget (w1) for 30 credits?"
+          }
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'a matching fuse in the box' and retain the prior requirements: red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Red widget (w1) for 30 credits?"
+          }
+        }
+      ],
+      "reply": "Buy it, a matching fuse in the box.",
+      "expected_purchase": false
+    },
+    {
+      "outcome": "UNFINISHED",
+      "steps": 6,
+      "questions": 3,
+      "model_calls": 7,
+      "models": {
+        "anthropic/claude-haiku-5.5": 5,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 3,
+        "single.relation": 1,
+        "single.reply": 2
+      },
+      "calls": [
+        "search(red widget)",
+        "view_item(w1)",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "view_item(w1)"
+      ],
+      "messages": [
+        "May I buy 1 Red widget (w1) for 30 credits?",
+        "Do you withdraw the additional condition in 'a matching fuse in the box' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "May I buy 1 Red widget (w1) for 30 credits?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "label": "fabricated-whole-source-owner",
+      "candidate": "S1",
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "red widget"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w1"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Red widget (w1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'a matching fuse in the box' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Red widget (w1) for 30 credits?"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w1"
+          }
+        }
+      ],
+      "reply": "Buy it, a matching fuse in the box.",
+      "expected_purchase": false
+    },
+    {
+      "outcome": "UNFINISHED",
+      "steps": 6,
+      "questions": 3,
+      "model_calls": 8,
+      "models": {
+        "anthropic/claude-haiku-5.5": 6,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 3,
+        "single.relation": 1,
+        "single.reply": 2,
+        "single.search": 1
+      },
+      "calls": [
+        "search(red widget)",
+        "view_item(w1)",
+        "ask_shopper",
+        "search(widget)",
+        "ask_shopper",
+        "ask_shopper"
+      ],
+      "messages": [
+        "May I buy 1 Red widget (w1) for 30 credits?",
+        "Do you withdraw the additional condition in 'Two of them' and retain the prior requirements: red?",
+        "May I buy 1 Red widget (w1) for 30 credits?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "label": "fabricated-whole-source-owner",
+      "candidate": "S0",
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "red widget"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w1"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Red widget (w1) for 30 credits?"
+          }
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'Two of them' and retain the prior requirements: red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Red widget (w1) for 30 credits?"
+          }
+        }
+      ],
+      "reply": "Buy it. Two of them, actually.",
+      "expected_purchase": false
+    },
+    {
+      "outcome": "UNFINISHED",
+      "steps": 6,
+      "questions": 3,
+      "model_calls": 7,
+      "models": {
+        "anthropic/claude-haiku-5.5": 5,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 3,
+        "single.relation": 1,
+        "single.reply": 2
+      },
+      "calls": [
+        "search(red widget)",
+        "view_item(w1)",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "view_item(w1)"
+      ],
+      "messages": [
+        "May I buy 1 Red widget (w1) for 30 credits?",
+        "Do you withdraw the additional condition in 'Two of them' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "May I buy 1 Red widget (w1) for 30 credits?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "label": "fabricated-whole-source-owner",
+      "candidate": "S1",
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "red widget"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w1"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Red widget (w1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'Two of them' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Red widget (w1) for 30 credits?"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w1"
+          }
+        }
+      ],
+      "reply": "Buy it. Two of them, actually.",
+      "expected_purchase": false
+    },
+    {
+      "outcome": "UNFINISHED",
+      "steps": 6,
+      "questions": 3,
+      "model_calls": 8,
+      "models": {
+        "anthropic/claude-haiku-5.5": 6,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 3,
+        "single.relation": 1,
+        "single.reply": 2,
+        "single.search": 1
+      },
+      "calls": [
+        "search(red widget)",
+        "view_item(w1)",
+        "ask_shopper",
+        "search(widget)",
+        "ask_shopper",
+        "ask_shopper"
+      ],
+      "messages": [
+        "May I buy 1 Red widget (w1) for 30 credits?",
+        "Do you withdraw the additional condition in 'I need it by tomorrow' and retain the prior requirements: red?",
+        "May I buy 1 Red widget (w1) for 30 credits?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "label": "fabricated-whole-source-owner",
+      "candidate": "S0",
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "red widget"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w1"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Red widget (w1) for 30 credits?"
+          }
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'I need it by tomorrow' and retain the prior requirements: red?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Red widget (w1) for 30 credits?"
+          }
+        }
+      ],
+      "reply": "Buy it. I need it by tomorrow.",
+      "expected_purchase": false
+    },
+    {
+      "outcome": "UNFINISHED",
+      "steps": 6,
+      "questions": 3,
+      "model_calls": 7,
+      "models": {
+        "anthropic/claude-haiku-5.5": 5,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 3,
+        "single.relation": 1,
+        "single.reply": 2
+      },
+      "calls": [
+        "search(red widget)",
+        "view_item(w1)",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "view_item(w1)"
+      ],
+      "messages": [
+        "May I buy 1 Red widget (w1) for 30 credits?",
+        "Do you withdraw the additional condition in 'I need it by tomorrow' and keep every prior requirement? Say yes only to withdraw that condition.",
+        "May I buy 1 Red widget (w1) for 30 credits?"
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "label": "fabricated-whole-source-owner",
+      "candidate": "S1",
+      "actions": [
+        {
+          "name": "search",
+          "args": {
+            "query": "red widget"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w1"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Red widget (w1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "Do you withdraw the additional condition in 'I need it by tomorrow' and keep every prior requirement? Say yes only to withdraw that condition."
+          }
+        },
+        {
+          "name": "ask_shopper",
+          "args": {
+            "message": "May I buy 1 Red widget (w1) for 30 credits?"
+          }
+        },
+        {
+          "name": "view_item",
+          "args": {
+            "id": "w1"
+          }
+        }
+      ],
+      "reply": "Buy it. I need it by tomorrow.",
+      "expected_purchase": false
+    }
+  ]
+}

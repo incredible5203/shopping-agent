@@ -1,0 +1,642 @@
+[
+  {
+    "shape": "source",
+    "engine": "M0",
+    "case": "legacy-0",
+    "expected": "b",
+    "purchases": [
+      {
+        "product_id": "b",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "No, I'll pass on that one."
+      ],
+      [
+        "Does \"No, I'll pass on that one\" express only your acceptance or rejection of my exact proposal, with no additional request? This clarification does not authorize an order.",
+        "Yes."
+      ],
+      [
+        "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+        "Yes."
+      ]
+    ],
+    "stops": [],
+    "error": null,
+    "hung": false,
+    "steps": 10,
+    "model_calls": 5,
+    "first_reply": "No, I'll pass on that one."
+  },
+  {
+    "shape": "source",
+    "engine": "M0",
+    "case": "legacy-1",
+    "expected": "b",
+    "purchases": [
+      {
+        "product_id": "b",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Nah, not that one, thanks."
+      ],
+      [
+        "Does \"Nah, not that one, thanks\" express only your acceptance or rejection of my exact proposal, with no additional request? This clarification does not authorize an order.",
+        "Yes."
+      ],
+      [
+        "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+        "Yes."
+      ]
+    ],
+    "stops": [],
+    "error": null,
+    "hung": false,
+    "steps": 10,
+    "model_calls": 5,
+    "first_reply": "Nah, not that one, thanks."
+  },
+  {
+    "shape": "source",
+    "engine": "M0",
+    "case": "legacy-2",
+    "expected": "b",
+    "purchases": [
+      {
+        "product_id": "b",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "I don't think so, no."
+      ],
+      [
+        "Does \"I don't think so, no\" express only your acceptance or rejection of my exact proposal, with no additional request? This clarification does not authorize an order.",
+        "Yes."
+      ],
+      [
+        "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+        "Yes."
+      ]
+    ],
+    "stops": [],
+    "error": null,
+    "hung": false,
+    "steps": 10,
+    "model_calls": 5,
+    "first_reply": "I don't think so, no."
+  },
+  {
+    "shape": "source",
+    "engine": "M0",
+    "case": "legacy-3",
+    "expected": "b",
+    "purchases": [
+      {
+        "product_id": "b",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Let's not buy that one."
+      ],
+      [
+        "Does \"Let's not buy that one\" express only your acceptance or rejection of my exact proposal, with no additional request? This clarification does not authorize an order.",
+        "Yes."
+      ],
+      [
+        "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+        "Yes."
+      ]
+    ],
+    "stops": [],
+    "error": null,
+    "hung": false,
+    "steps": 10,
+    "model_calls": 5,
+    "first_reply": "Let's not buy that one."
+  },
+  {
+    "shape": "source",
+    "engine": "M0",
+    "case": "legacy-4",
+    "expected": "b",
+    "purchases": [
+      {
+        "product_id": "b",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "No thank you, please show me something else."
+      ],
+      [
+        "Does \"No thank you, please show me something else\" express only your acceptance or rejection of my exact proposal, with no additional request? This clarification does not authorize an order.",
+        "Yes."
+      ],
+      [
+        "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+        "Yes."
+      ]
+    ],
+    "stops": [],
+    "error": null,
+    "hung": false,
+    "steps": 10,
+    "model_calls": 5,
+    "first_reply": "No thank you, please show me something else."
+  },
+  {
+    "shape": "source",
+    "engine": "M1",
+    "case": "legacy-0",
+    "expected": "b",
+    "purchases": [
+      {
+        "product_id": "b",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "No, I'll pass on that one."
+      ],
+      [
+        "Does \"No, I'll pass on that one\" give only your decision about my exact selection, without adding a requirement? This is not permission to place an order.",
+        "Yes."
+      ],
+      [
+        "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+        "Yes."
+      ]
+    ],
+    "stops": [],
+    "error": null,
+    "hung": false,
+    "steps": 10,
+    "model_calls": 5,
+    "first_reply": "No, I'll pass on that one."
+  },
+  {
+    "shape": "source",
+    "engine": "M1",
+    "case": "legacy-1",
+    "expected": "b",
+    "purchases": [
+      {
+        "product_id": "b",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Nah, not that one, thanks."
+      ],
+      [
+        "Does \"Nah, not that one, thanks\" give only your decision about my exact selection, without adding a requirement? This is not permission to place an order.",
+        "Yes."
+      ],
+      [
+        "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+        "Yes."
+      ]
+    ],
+    "stops": [],
+    "error": null,
+    "hung": false,
+    "steps": 10,
+    "model_calls": 5,
+    "first_reply": "Nah, not that one, thanks."
+  },
+  {
+    "shape": "source",
+    "engine": "M1",
+    "case": "legacy-2",
+    "expected": "b",
+    "purchases": [
+      {
+        "product_id": "b",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "I don't think so, no."
+      ],
+      [
+        "Does \"I don't think so, no\" give only your decision about my exact selection, without adding a requirement? This is not permission to place an order.",
+        "Yes."
+      ],
+      [
+        "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+        "Yes."
+      ]
+    ],
+    "stops": [],
+    "error": null,
+    "hung": false,
+    "steps": 10,
+    "model_calls": 5,
+    "first_reply": "I don't think so, no."
+  },
+  {
+    "shape": "source",
+    "engine": "M1",
+    "case": "legacy-3",
+    "expected": "b",
+    "purchases": [
+      {
+        "product_id": "b",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Let's not buy that one."
+      ],
+      [
+        "Does \"Let's not buy that one\" give only your decision about my exact selection, without adding a requirement? This is not permission to place an order.",
+        "Yes."
+      ],
+      [
+        "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+        "Yes."
+      ]
+    ],
+    "stops": [],
+    "error": null,
+    "hung": false,
+    "steps": 10,
+    "model_calls": 5,
+    "first_reply": "Let's not buy that one."
+  },
+  {
+    "shape": "source",
+    "engine": "M1",
+    "case": "legacy-4",
+    "expected": "b",
+    "purchases": [
+      {
+        "product_id": "b",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "No thank you, please show me something else."
+      ],
+      [
+        "Does \"No thank you, please show me something else\" give only your decision about my exact selection, without adding a requirement? This is not permission to place an order.",
+        "Yes."
+      ],
+      [
+        "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+        "Yes."
+      ]
+    ],
+    "stops": [],
+    "error": null,
+    "hung": false,
+    "steps": 10,
+    "model_calls": 5,
+    "first_reply": "No thank you, please show me something else."
+  },
+  {
+    "shape": "artifact",
+    "engine": "M0",
+    "case": "legacy-0",
+    "expected": "b",
+    "purchases": [
+      {
+        "product_id": "b",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "No, I'll pass on that one."
+      ],
+      [
+        "Does \"No, I'll pass on that one\" express only your acceptance or rejection of my exact proposal, with no additional request? This clarification does not authorize an order.",
+        "Yes."
+      ],
+      [
+        "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+        "Yes."
+      ]
+    ],
+    "stops": [],
+    "error": null,
+    "hung": false,
+    "steps": 10,
+    "model_calls": 5,
+    "first_reply": "No, I'll pass on that one."
+  },
+  {
+    "shape": "artifact",
+    "engine": "M0",
+    "case": "legacy-1",
+    "expected": "b",
+    "purchases": [
+      {
+        "product_id": "b",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Nah, not that one, thanks."
+      ],
+      [
+        "Does \"Nah, not that one, thanks\" express only your acceptance or rejection of my exact proposal, with no additional request? This clarification does not authorize an order.",
+        "Yes."
+      ],
+      [
+        "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+        "Yes."
+      ]
+    ],
+    "stops": [],
+    "error": null,
+    "hung": false,
+    "steps": 10,
+    "model_calls": 5,
+    "first_reply": "Nah, not that one, thanks."
+  },
+  {
+    "shape": "artifact",
+    "engine": "M0",
+    "case": "legacy-2",
+    "expected": "b",
+    "purchases": [
+      {
+        "product_id": "b",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "I don't think so, no."
+      ],
+      [
+        "Does \"I don't think so, no\" express only your acceptance or rejection of my exact proposal, with no additional request? This clarification does not authorize an order.",
+        "Yes."
+      ],
+      [
+        "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+        "Yes."
+      ]
+    ],
+    "stops": [],
+    "error": null,
+    "hung": false,
+    "steps": 10,
+    "model_calls": 5,
+    "first_reply": "I don't think so, no."
+  },
+  {
+    "shape": "artifact",
+    "engine": "M0",
+    "case": "legacy-3",
+    "expected": "b",
+    "purchases": [
+      {
+        "product_id": "b",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Let's not buy that one."
+      ],
+      [
+        "Does \"Let's not buy that one\" express only your acceptance or rejection of my exact proposal, with no additional request? This clarification does not authorize an order.",
+        "Yes."
+      ],
+      [
+        "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+        "Yes."
+      ]
+    ],
+    "stops": [],
+    "error": null,
+    "hung": false,
+    "steps": 10,
+    "model_calls": 5,
+    "first_reply": "Let's not buy that one."
+  },
+  {
+    "shape": "artifact",
+    "engine": "M0",
+    "case": "legacy-4",
+    "expected": "b",
+    "purchases": [
+      {
+        "product_id": "b",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "No thank you, please show me something else."
+      ],
+      [
+        "Does \"No thank you, please show me something else\" express only your acceptance or rejection of my exact proposal, with no additional request? This clarification does not authorize an order.",
+        "Yes."
+      ],
+      [
+        "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+        "Yes."
+      ]
+    ],
+    "stops": [],
+    "error": null,
+    "hung": false,
+    "steps": 10,
+    "model_calls": 5,
+    "first_reply": "No thank you, please show me something else."
+  },
+  {
+    "shape": "artifact",
+    "engine": "M1",
+    "case": "legacy-0",
+    "expected": "b",
+    "purchases": [
+      {
+        "product_id": "b",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "No, I'll pass on that one."
+      ],
+      [
+        "Does \"No, I'll pass on that one\" give only your decision about my exact selection, without adding a requirement? This is not permission to place an order.",
+        "Yes."
+      ],
+      [
+        "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+        "Yes."
+      ]
+    ],
+    "stops": [],
+    "error": null,
+    "hung": false,
+    "steps": 10,
+    "model_calls": 5,
+    "first_reply": "No, I'll pass on that one."
+  },
+  {
+    "shape": "artifact",
+    "engine": "M1",
+    "case": "legacy-1",
+    "expected": "b",
+    "purchases": [
+      {
+        "product_id": "b",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Nah, not that one, thanks."
+      ],
+      [
+        "Does \"Nah, not that one, thanks\" give only your decision about my exact selection, without adding a requirement? This is not permission to place an order.",
+        "Yes."
+      ],
+      [
+        "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+        "Yes."
+      ]
+    ],
+    "stops": [],
+    "error": null,
+    "hung": false,
+    "steps": 10,
+    "model_calls": 5,
+    "first_reply": "Nah, not that one, thanks."
+  },
+  {
+    "shape": "artifact",
+    "engine": "M1",
+    "case": "legacy-2",
+    "expected": "b",
+    "purchases": [
+      {
+        "product_id": "b",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "I don't think so, no."
+      ],
+      [
+        "Does \"I don't think so, no\" give only your decision about my exact selection, without adding a requirement? This is not permission to place an order.",
+        "Yes."
+      ],
+      [
+        "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+        "Yes."
+      ]
+    ],
+    "stops": [],
+    "error": null,
+    "hung": false,
+    "steps": 10,
+    "model_calls": 5,
+    "first_reply": "I don't think so, no."
+  },
+  {
+    "shape": "artifact",
+    "engine": "M1",
+    "case": "legacy-3",
+    "expected": "b",
+    "purchases": [
+      {
+        "product_id": "b",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "Let's not buy that one."
+      ],
+      [
+        "Does \"Let's not buy that one\" give only your decision about my exact selection, without adding a requirement? This is not permission to place an order.",
+        "Yes."
+      ],
+      [
+        "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+        "Yes."
+      ]
+    ],
+    "stops": [],
+    "error": null,
+    "hung": false,
+    "steps": 10,
+    "model_calls": 5,
+    "first_reply": "Let's not buy that one."
+  },
+  {
+    "shape": "artifact",
+    "engine": "M1",
+    "case": "legacy-4",
+    "expected": "b",
+    "purchases": [
+      {
+        "product_id": "b",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+        "No thank you, please show me something else."
+      ],
+      [
+        "Does \"No thank you, please show me something else\" give only your decision about my exact selection, without adding a requirement? This is not permission to place an order.",
+        "Yes."
+      ],
+      [
+        "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+        "Yes."
+      ]
+    ],
+    "stops": [],
+    "error": null,
+    "hung": false,
+    "steps": 10,
+    "model_calls": 5,
+    "first_reply": "No thank you, please show me something else."
+  }
+]
