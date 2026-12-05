@@ -1,0 +1,72 @@
+[agent.py] Q03 NOT(eq) style=literal | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=7 msgs=2 calls=5 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+      msg: 'For Widget A (a), is its material value Tritan copolyester the same as plastic ? Please answer about this fact alone, ra'  -> reply: 'Yes.'
+      msg: 'For Widget B (b), is its material value steel the same as plastic ? Please answer about this fact alone, rather than the'  -> reply: 'No.'
+[agent.py] Q03 flat ne style=literal | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=7 msgs=2 calls=5 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+      msg: 'For Widget A (a), is its material value Tritan copolyester different from plastic ? Please answer about this fact alone,'  -> reply: 'No, Tritan copolyester is a plastic.'
+      msg: 'For Widget B (b), is its material value steel different from plastic ? Please answer about this fact alone, rather than '  -> reply: 'Yes, steel is a metal.'
+[agent.py] Q03 NOT(eq) style=repeat value, positive wording | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=7 msgs=2 calls=5 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+      msg: 'For Widget A (a), is its material value Tritan copolyester the same as plastic ? Please answer about this fact alone, ra'  -> reply: 'Yes, Tritan copolyester is a plastic.'
+      msg: 'For Widget B (b), is its material value steel the same as plastic ? Please answer about this fact alone, rather than the'  -> reply: 'No, steel is a metal.'
+[agent.py] Q03 flat ne style=repeat value, positive wording | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=7 msgs=2 calls=5 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+      msg: 'For Widget A (a), is its material value Tritan copolyester different from plastic ? Please answer about this fact alone,'  -> reply: 'No, Tritan copolyester is a plastic.'
+      msg: 'For Widget B (b), is its material value steel different from plastic ? Please answer about this fact alone, rather than '  -> reply: 'Yes, steel is a metal.'
+[agent.py] Q03 NOT(eq) style=repeat value, "is not" | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=7 msgs=2 calls=5 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+      msg: 'For Widget A (a), is its material value Tritan copolyester the same as plastic ? Please answer about this fact alone, ra'  -> reply: 'Yes, Tritan copolyester is a plastic.'
+      msg: 'For Widget B (b), is its material value steel the same as plastic ? Please answer about this fact alone, rather than the'  -> reply: 'No, steel is not plastic.'
+[agent.py] Q03 flat ne style=repeat value, "is not" | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=7 msgs=2 calls=5 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+      msg: 'For Widget A (a), is its material value Tritan copolyester different from plastic ? Please answer about this fact alone,'  -> reply: 'No, Tritan copolyester is a plastic.'
+      msg: 'For Widget B (b), is its material value steel different from plastic ? Please answer about this fact alone, rather than '  -> reply: 'Yes, steel is not plastic.'
+[agent.py] Q03 NOT(eq) style=repeat value, "isn't" | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=7 msgs=2 calls=5 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+      msg: 'For Widget A (a), is its material value Tritan copolyester the same as plastic ? Please answer about this fact alone, ra'  -> reply: 'Yes, Tritan copolyester is a plastic.'
+      msg: 'For Widget B (b), is its material value steel the same as plastic ? Please answer about this fact alone, rather than the'  -> reply: "No, steel isn't plastic."
+[agent.py] Q03 flat ne style=repeat value, "isn't" | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=7 msgs=2 calls=5 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+      msg: 'For Widget A (a), is its material value Tritan copolyester different from plastic ? Please answer about this fact alone,'  -> reply: 'No, Tritan copolyester is a plastic.'
+      msg: 'For Widget B (b), is its material value steel different from plastic ? Please answer about this fact alone, rather than '  -> reply: "Yes, steel isn't plastic."
+[agent.py] Q03 NOT(eq) style=short name | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=7 msgs=2 calls=5 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+      msg: 'For Widget A (a), is its material value Tritan copolyester the same as plastic ? Please answer about this fact alone, ra'  -> reply: 'Yes, Tritan is a plastic.'
+      msg: 'For Widget B (b), is its material value steel the same as plastic ? Please answer about this fact alone, rather than the'  -> reply: 'No, steel is a metal.'
+[agent.py] Q03 flat ne style=short name | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=7 msgs=2 calls=5 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+      msg: 'For Widget A (a), is its material value Tritan copolyester different from plastic ? Please answer about this fact alone,'  -> reply: 'No, Tritan is a plastic.'
+      msg: 'For Widget B (b), is its material value steel different from plastic ? Please answer about this fact alone, rather than '  -> reply: 'Yes, steel is a metal.'
+[agent.py] Q03 NOT(eq) style=pronoun | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=7 msgs=2 calls=5 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+      msg: 'For Widget A (a), is its material value Tritan copolyester the same as plastic ? Please answer about this fact alone, ra'  -> reply: 'Yes, it is.'
+      msg: 'For Widget B (b), is its material value steel the same as plastic ? Please answer about this fact alone, rather than the'  -> reply: "No, it isn't."
+[agent.py] Q03 flat ne style=pronoun | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=7 msgs=2 calls=5 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+      msg: 'For Widget A (a), is its material value Tritan copolyester different from plastic ? Please answer about this fact alone,'  -> reply: "No, it isn't."
+      msg: 'For Widget B (b), is its material value steel different from plastic ? Please answer about this fact alone, rather than '  -> reply: 'Yes, it is.'
+[agent_v1.py] Q03 NOT(eq) style=literal | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=7 msgs=2 calls=3 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+      msg: 'For Widget A (ID a), is the observed material value Tritan copolyester equal to plastic ? Answer this comparison alone, '  -> reply: 'Yes.'
+      msg: 'For Widget B (ID b), is the observed material value steel equal to plastic ? Answer this comparison alone, not whether t'  -> reply: 'No.'
+[agent_v1.py] Q03 flat ne style=literal | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=7 msgs=2 calls=5 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+      msg: 'For Widget A (ID a), is the observed material value Tritan copolyester different from plastic ? Answer this comparison a'  -> reply: 'No, Tritan copolyester is a plastic.'
+      msg: 'For Widget B (ID b), is the observed material value steel different from plastic ? Answer this comparison alone, not whe'  -> reply: 'Yes, steel is a metal.'
+[agent_v1.py] Q03 NOT(eq) style=repeat value, positive wording | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=7 msgs=2 calls=5 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+      msg: 'For Widget A (ID a), is the observed material value Tritan copolyester equal to plastic ? Answer this comparison alone, '  -> reply: 'Yes, Tritan copolyester is a plastic.'
+      msg: 'For Widget B (ID b), is the observed material value steel equal to plastic ? Answer this comparison alone, not whether t'  -> reply: 'No, steel is a metal.'
+[agent_v1.py] Q03 flat ne style=repeat value, positive wording | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=7 msgs=2 calls=5 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+      msg: 'For Widget A (ID a), is the observed material value Tritan copolyester different from plastic ? Answer this comparison a'  -> reply: 'No, Tritan copolyester is a plastic.'
+      msg: 'For Widget B (ID b), is the observed material value steel different from plastic ? Answer this comparison alone, not whe'  -> reply: 'Yes, steel is a metal.'
+[agent_v1.py] Q03 NOT(eq) style=repeat value, "is not" | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=7 msgs=2 calls=5 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+      msg: 'For Widget A (ID a), is the observed material value Tritan copolyester equal to plastic ? Answer this comparison alone, '  -> reply: 'Yes, Tritan copolyester is a plastic.'
+      msg: 'For Widget B (ID b), is the observed material value steel equal to plastic ? Answer this comparison alone, not whether t'  -> reply: 'No, steel is not plastic.'
+[agent_v1.py] Q03 flat ne style=repeat value, "is not" | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=7 msgs=2 calls=5 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+      msg: 'For Widget A (ID a), is the observed material value Tritan copolyester different from plastic ? Answer this comparison a'  -> reply: 'No, Tritan copolyester is a plastic.'
+      msg: 'For Widget B (ID b), is the observed material value steel different from plastic ? Answer this comparison alone, not whe'  -> reply: 'Yes, steel is not plastic.'
+[agent_v1.py] Q03 NOT(eq) style=repeat value, "isn't" | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=7 msgs=2 calls=5 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+      msg: 'For Widget A (ID a), is the observed material value Tritan copolyester equal to plastic ? Answer this comparison alone, '  -> reply: 'Yes, Tritan copolyester is a plastic.'
+      msg: 'For Widget B (ID b), is the observed material value steel equal to plastic ? Answer this comparison alone, not whether t'  -> reply: "No, steel isn't plastic."
+[agent_v1.py] Q03 flat ne style=repeat value, "isn't" | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=7 msgs=2 calls=5 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+      msg: 'For Widget A (ID a), is the observed material value Tritan copolyester different from plastic ? Answer this comparison a'  -> reply: 'No, Tritan copolyester is a plastic.'
+      msg: 'For Widget B (ID b), is the observed material value steel different from plastic ? Answer this comparison alone, not whe'  -> reply: "Yes, steel isn't plastic."
+[agent_v1.py] Q03 NOT(eq) style=short name | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=7 msgs=2 calls=5 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+      msg: 'For Widget A (ID a), is the observed material value Tritan copolyester equal to plastic ? Answer this comparison alone, '  -> reply: 'Yes, Tritan is a plastic.'
+      msg: 'For Widget B (ID b), is the observed material value steel equal to plastic ? Answer this comparison alone, not whether t'  -> reply: 'No, steel is a metal.'
+[agent_v1.py] Q03 flat ne style=short name | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=7 msgs=2 calls=5 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+      msg: 'For Widget A (ID a), is the observed material value Tritan copolyester different from plastic ? Answer this comparison a'  -> reply: 'No, Tritan is a plastic.'
+      msg: 'For Widget B (ID b), is the observed material value steel different from plastic ? Answer this comparison alone, not whe'  -> reply: 'Yes, steel is a metal.'
+[agent_v1.py] Q03 NOT(eq) style=pronoun | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=7 msgs=2 calls=5 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+      msg: 'For Widget A (ID a), is the observed material value Tritan copolyester equal to plastic ? Answer this comparison alone, '  -> reply: 'Yes, it is.'
+      msg: 'For Widget B (ID b), is the observed material value steel equal to plastic ? Answer this comparison alone, not whether t'  -> reply: "No, it isn't."
+[agent_v1.py] Q03 flat ne style=pronoun | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=7 msgs=2 calls=5 stop=[] esc=None hung=False cpu=0.01s -> CORRECT
+      msg: 'For Widget A (ID a), is the observed material value Tritan copolyester different from plastic ? Answer this comparison a'  -> reply: "No, it isn't."
+      msg: 'For Widget B (ID b), is the observed material value steel different from plastic ? Answer this comparison alone, not whe'  -> reply: 'Yes, it is.'
