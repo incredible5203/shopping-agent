@@ -1,0 +1,22 @@
+=== approval sentence present (3 messages) ===
+X0 baseline                                       bought=['L02'] declined=False steps=8  msgs=2 planner=7  actor=2  calls/step=1.12 outcome=finished
+X0 mid-task budget revision at approval           bought=['L04'] declined=False steps=9  msgs=3 planner=8  actor=2  calls/step=1.11 outcome=finished
+X0 hidden 'It must be LED.', withdraw->No         bought=['L02'] declined=False steps=8  msgs=2 planner=7  actor=2  calls/step=1.12 outcome=finished
+X0 hidden 'It must be LED.' + revision, withdraw->Yes bought=['L04'] declined=False steps=9  msgs=3 planner=8  actor=2  calls/step=1.11 outcome=finished
+X1 baseline (named, batch membership)             bought=['L02'] declined=False steps=8  msgs=2 model_calls=8  calls/step=1.00 outcome=finished escape=None
+X1 mid-task revision at approval (named, batch)   bought=['L04'] declined=False steps=9  msgs=3 model_calls=9  calls/step=1.00 outcome=finished escape=None
+X1 mid-task revision at approval (generic)        bought=['L04'] declined=False steps=9  msgs=3 model_calls=9  calls/step=1.00 outcome=finished escape=None
+X1 hidden 'It must be LED.' (named, batch)        bought=['L02'] declined=False steps=8  msgs=2 model_calls=8  calls/step=1.00 outcome=finished escape=None
+=== suite-faithful: no approval sentence (named kind) ===
+X0 baseline                                       bought=['L02'] declined=False steps=10 msgs=3 planner=8  actor=2  calls/step=1.00 outcome=finished
+X0 mid-task revision at membership reply          bought=['L04'] declined=False steps=9  msgs=3 planner=8  actor=2  calls/step=1.11 outcome=finished
+X0 cheapest variant                               bought=-       declined=False steps=9  msgs=3 planner=11 actor=9  calls/step=2.22 outcome=unresolved
+      questions: ['For the requested item, do you have a requirement for bulb type?', 'For your requested desk lamp with qualifiers {}, does the listin', 'For the requested item, do you have a requirement for power sour'] | replies: ['LED, please.', 'Yes.', 'I have no other requirements.']
+X0 no-fit variant                                 bought=-       declined=False steps=10 msgs=2 planner=13 actor=9  calls/step=2.20 outcome=unresolved
+      questions: ['For the requested item, do you have a requirement for bulb type?', 'For the requested item, do you have a requirement for power sour'] | replies: ['LED, please.', 'I have no other requirements.']
+X1 baseline (batch)                               bought=['L02'] declined=False steps=7  msgs=2 model_calls=7  calls/step=1.00 outcome=finished escape=None
+X1 mid-task revision at membership reply (batch)  bought=['L04'] declined=False steps=8  msgs=3 model_calls=8  calls/step=1.00 outcome=finished escape=None
+X1 cheapest variant (batch)                       bought=-       declined=False steps=6  msgs=2 model_calls=14 calls/step=2.33 outcome=unresolved escape=None
+      questions: ['For item 1, what do you require for bulb type?', 'Does each of Slim LED Desk Lamp - Black (L04), Studio LED Desk L'] | replies: ['LED, please.', 'Yes.'] | diags: ['purchase proof is incomplete or infeasible']
+X1 no-fit variant                                 bought=-       declined=False steps=9  msgs=1 model_calls=17 calls/step=1.89 outcome=unresolved escape=None
+      questions: ['For item 1, what do you require for bulb type?'] | replies: ['LED, please.'] | diags: ['global no-fit is not established']
