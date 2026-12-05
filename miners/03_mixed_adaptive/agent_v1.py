@@ -2123,8 +2123,8 @@ class TransactionWorkflow:
         if any(isinstance(piece.get('meaning'),dict) and (piece['meaning'].get('unknown') is True or piece['meaning'].get('conditional') is True or piece['meaning'].get('residuals') or piece['meaning'].get('residual_ranges')) for piece in pieces):return
         document=self.documents[source];question=document.get('action',{}).get('question',{})
         if votes and len(set(votes))==1 and all(piece['type'] in {'yes','no','context'} for piece in pieces):
-            self.remember_selection_units(source,text,votes[0])
             if not document.get('response_proposition') or entry.get('proposition')!=document['response_proposition']:return
+            self.remember_selection_units(source,text,votes[0])
             if votes[0] and re.search(r"\b(?:not|never|cannot|refuse|reject|decline)\b|n't\b",text,re.I):return
             safe=self.semantic_piece_safe(source,text,votes[0])
             scoped_reference=all(self.transaction_obligations(source,fragment,votes[0]) is not None or

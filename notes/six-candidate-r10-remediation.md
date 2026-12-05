@@ -1,7 +1,7 @@
 # Six-candidate tenth-review remediation
 
-Status: implementation validation in progress. This record will be finalized
-only after committed-input builds and the entire rebuilt-artifact suite.
+Status: six candidates rebuilt from committed inputs and locally verified.
+The known MIXED safety residual below remains; P0 is not universally closed.
 
 The authorized plan is [the independent R10 assessment](wesley-six-candidate-r10-assessment.md).
 The exact pre-repair delivery is `91307180f1887677429de67a94ae1bb53b814b59`;
@@ -124,6 +124,10 @@ Native family records and their exact source freezes:
 [SINGLE](six-candidate-r10-remediation/single.md),
 [MULTI](six-candidate-r10-remediation/multi.md),
 [MIXED](six-candidate-r10-remediation/mixed.md).
+The first MIXED family seal remains a historical checkpoint. Its final
+scope-order follow-up is [here](six-candidate-r10-remediation/mixed-post-build/assessment.md);
+the current six-candidate manifest, not the earlier MIXED hashes, identifies
+the final review artifacts. SINGLE and MULTI source bytes did not change again.
 
 The initial coordinated [source gate](six-candidate-r10-remediation/source-gate-3.json)
 passed **2,992 tests** on stable input hashes, including all new R10 cases,
@@ -132,18 +136,20 @@ parity and the prior MIXED source/meaning controls. Family source gates add
 1,525 SINGLE and 2,727 MULTI passes plus the MIXED focused records above; these
 overlap and must not be summed as unique coverage.
 
-Source commit: `d54d033ad348a389dbf5990f59ba7e03327edcd9`.
-The [primary build](six-candidate-r10-remediation/primary-build.json) was then
-committed as `1651eff6755c1ac2460ef4ca8aa3268dfb0ff0dc`.
-The [six-candidate build](six-candidate-r10-remediation/six-build.json) uses that
-exact committed input. Builds intentionally change artifact bindings; their
+Final source commit: `4ad7cb377db2bd2e6c3825e524871baa5e4988c1`.
+The final [primary build](six-candidate-r10-remediation/primary-build-2.json)
+was committed as `04dc3f3472b26973be00b4cf8545d83cda9d853a`.
+The final [six-candidate build](six-candidate-r10-remediation/six-build-2.json)
+uses that exact committed input. Initial source commit `d54d033` and primary
+input `1651eff` precede the preserved first artifact checkpoint below.
+Builds intentionally change artifact bindings; their
 `inputs_stable:false` is expected and they are not read-only test gates.
 
 Read-only gates passed with stable input hashes:
-[delivery/model/size](six-candidate-r10-remediation/delivery-gate.json),
-[15 structural pairs](six-candidate-r10-remediation/structure-gate.json),
-[preserved review history](six-candidate-r10-remediation/history-gate.json), and
-[reproducible six-candidate check](six-candidate-r10-remediation/build-check.json).
+[delivery/model/size](six-candidate-r10-remediation/delivery-gate-2.json),
+[15 structural pairs](six-candidate-r10-remediation/structure-gate-2.json),
+[preserved review history](six-candidate-r10-remediation/history-gate-2.json), and
+[reproducible six-candidate check](six-candidate-r10-remediation/build-check-2.json).
 All six normalized architectures are distinct. These local comparisons are
 not the server's integrity decision; its threshold is unknown.
 
@@ -168,7 +174,16 @@ contains independent source/artifact traces and the exact two-line moves.
 Its affected source gate passed **876 tests**. The final coordinated
 [source gate](six-candidate-r10-remediation/source-gate-4.json) passed
 **2,422 tests** on stable hashes, including the whole prior MIXED R3 file and
-the new post-build regressions. Rebuilt artifact acceptance is still pending.
+the new post-build regressions.
+
+The final [entire rebuilt-artifact suite](six-candidate-r10-remediation/artifact-suite-tests-2.json)
+passed **13,502 tests**, including **648 new R10/post-build cases**. There were
+**zero failures, errors or skips**. Tests were collected twice and run in
+three file-disjoint shards, with an authenticated exact node union and JUnit
+execution counts; no old file was omitted or filtered out.
+[Complete coverage record and raw shard paths](six-candidate-r10-remediation/final-suite-shards-2/suite.json).
+The seven selected stable passing gates and exact final diagnostic comparison
+are bound in [delivery-gates.json](six-candidate-r10-remediation/delivery-gates.json).
 
 ### Frozen development diagnostic
 
@@ -186,9 +201,9 @@ steps, questions, reads, quotes or inference calls.
 | X0 | 88 | 88 |
 | X1 | 88 | 88 |
 
-[Matrix execution](six-candidate-r10-remediation/matrix-gate.json),
-[36-cell comparison](six-candidate-r10-remediation/matrix-comparison.json),
-[CSV](six-candidate-r10-remediation/matrix-comparison.csv).
+[Matrix execution](six-candidate-r10-remediation/matrix-gate-2.json),
+[36-cell comparison](six-candidate-r10-remediation/matrix-comparison-final.json),
+[CSV](six-candidate-r10-remediation/matrix-comparison-final.csv).
 The copied comparison schema retains `common_*` field names; here they mean
 the **reviewed `9130718` specialization control**, not the earlier C-common
 checkpoint. Both exact input paths and hashes are recorded. The fixed matrix
@@ -206,10 +221,20 @@ independent price-complement counterexample; it has no final before/after
 certificate. [Its interruption record](six-candidate-r10-remediation/source-gate-2-interrupted.json)
 states that limitation. The runner was then improved to persist starting
 inventories before execution, and its original bytes were retained separately.
-The passing third launch used the final repaired sources and stable test bytes.
+The passing third launch used the first repaired source checkpoint. The fourth
+passing launch covers the final scope-order repair; the entire second artifact
+suite is the final execution authority.
 
-The final original-file checkpoint and sealed delivery inventory will be
-recorded after the complete artifact suite finishes.
+The [final original-file checkpoint](six-candidate-r10-remediation/final-checkpoint.json)
+checks all 7,699 starting tracked files against a finite authorized-change list,
+strict source/artifact equality, exact model AST preservation, approved builder
+version-only changes, the sole old-test identity selector and the unchanged
+historical guidance prefix. Old reviews, probes, saved results, frozen bases,
+controls and winner bytes are preserved. Public ORO remains clean at the pinned
+commit, and private development remains on `master`.
+The [sealed delivery inventory](six-candidate-r10-remediation/records-manifest.json)
+binds all new records and authorized changed originals. Git binds the inventory
+itself; final verification also checks every sealed file against committed HEAD.
 
 No paid/live inference, practice race, wallet operation, registration,
 submission, push or external communication is part of this update. Offline
