@@ -1,0 +1,2418 @@
+{
+  "private_review_head": "38cc63bc368391197b8e72c17f8c6a88caf4bcac",
+  "public_head": "cded183d1f67b74677a2e5600734a5b1064f9e90",
+  "delivery": "7a65782",
+  "all_targets_equal_sources": true,
+  "targets": [
+    {
+      "source": {
+        "path": "implementations/single_precision/agent.py",
+        "bytes": 329766,
+        "sha256": "deca9ab42e688bbf816ffe71a6c4b66136ce238ad361464cbf887e5d909f7093"
+      },
+      "artifact": {
+        "path": "miners/01_single_precision/agent.py",
+        "bytes": 329766,
+        "sha256": "deca9ab42e688bbf816ffe71a6c4b66136ce238ad361464cbf887e5d909f7093"
+      },
+      "identical": true
+    },
+    {
+      "source": {
+        "path": "implementations/single_precision/alternate.py",
+        "bytes": 259341,
+        "sha256": "d5ebb77cbe1951e74c6aaf9949d6979a0dde26bdb326c32a0bba25ade3af88a0"
+      },
+      "artifact": {
+        "path": "miners/01_single_precision/agent_v1.py",
+        "bytes": 259341,
+        "sha256": "d5ebb77cbe1951e74c6aaf9949d6979a0dde26bdb326c32a0bba25ade3af88a0"
+      },
+      "identical": true
+    },
+    {
+      "source": {
+        "path": "implementations/multi_optimizer/agent.py",
+        "bytes": 311218,
+        "sha256": "eb6788bdfb29e0ee9fa0ceeeab00a52cdca6f7b798987c34f280e4d5fcf504bb"
+      },
+      "artifact": {
+        "path": "miners/02_multi_optimizer/agent.py",
+        "bytes": 311218,
+        "sha256": "eb6788bdfb29e0ee9fa0ceeeab00a52cdca6f7b798987c34f280e4d5fcf504bb"
+      },
+      "identical": true
+    },
+    {
+      "source": {
+        "path": "implementations/multi_optimizer/alternate.py",
+        "bytes": 227061,
+        "sha256": "3d3001d73a82a6efd16bc9e1c95174736c4f1b3e537a6cb0d4bfc233f87d11ea"
+      },
+      "artifact": {
+        "path": "miners/02_multi_optimizer/agent_v1.py",
+        "bytes": 227061,
+        "sha256": "3d3001d73a82a6efd16bc9e1c95174736c4f1b3e537a6cb0d4bfc233f87d11ea"
+      },
+      "identical": true
+    },
+    {
+      "source": {
+        "path": "implementations/mixed_adaptive/agent.py",
+        "bytes": 500929,
+        "sha256": "3445c544ac46452eead4a86eacadb0ef6d2d5b5256ae1934ab20c55e48e97e03"
+      },
+      "artifact": {
+        "path": "miners/03_mixed_adaptive/agent.py",
+        "bytes": 500929,
+        "sha256": "3445c544ac46452eead4a86eacadb0ef6d2d5b5256ae1934ab20c55e48e97e03"
+      },
+      "identical": true
+    },
+    {
+      "source": {
+        "path": "implementations/mixed_adaptive/alternate.py",
+        "bytes": 228350,
+        "sha256": "6aa5082c05280a178d5415b31076ff43ddb07330aa8ecb1b6793841d6bd80a97"
+      },
+      "artifact": {
+        "path": "miners/03_mixed_adaptive/agent_v1.py",
+        "bytes": 228350,
+        "sha256": "6aa5082c05280a178d5415b31076ff43ddb07330aa8ecb1b6793841d6bd80a97"
+      },
+      "identical": true
+    }
+  ],
+  "reviews": [
+    {
+      "path": "miners/01_single_precision/REVIEW_Kevin_six_candidates_r11.md",
+      "bytes": 17289,
+      "sha256": "abfd72b9c8da811038ed50a44a221d782d5bcd5043d0fd6169073a8474d630fc"
+    },
+    {
+      "path": "miners/01_single_precision/REVIEW_Wesley_six_candidates_r11.md",
+      "bytes": 13293,
+      "sha256": "1b87babd67c6f73dfe0dc6fc2ad6dfb647c1d09fc2de1258a70ef607bdcca9d6"
+    },
+    {
+      "path": "miners/02_multi_optimizer/REVIEW_Kevin_six_candidates_r11.md",
+      "bytes": 18393,
+      "sha256": "4573deb26ae8134f7f379b8e56779ef055da9c6ed8c2f83342d5f218f4b811bf"
+    },
+    {
+      "path": "miners/02_multi_optimizer/REVIEW_Wesley_six_candidates_r11.md",
+      "bytes": 12960,
+      "sha256": "7beed87aa062ff1a4554da83ccfbc25e6b3c970e2539c3f6150e59078ed23990"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/REVIEW_Kevin_six_candidates_r11.md",
+      "bytes": 18607,
+      "sha256": "d9eb223c49c475dbd107a9c5eb562c22108e8170aca82c8446f1c289aa95d4cf"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/REVIEW_Wesley_six_candidates_r11.md",
+      "bytes": 12841,
+      "sha256": "630c3b1375657b814a0a9481a9d4c7b0de7f66df22d68a0848ef83d115d11695"
+    }
+  ],
+  "published_probe_inventories": [
+    {
+      "path": "notes/review-evidence/kevin-probes/r11-7a65782",
+      "file_count": 198,
+      "inventory_sha256": "b970e4c7ee62a99b2ad5503a25bff17d00ec063bde2be1174f1fd5dee5dc4004",
+      "files": [
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/base.py",
+          "bytes": 471,
+          "sha256": "2a6f98521951b7c141590f85c8abaa3697dd7457c17dec3637c0ee1be1df6db1"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p00_sanity.py",
+          "bytes": 372,
+          "sha256": "e1857bb9ac486796f14b0c000710b8a0cb68841d030045b5be3003496fef2a16"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p01_reply_shape.out",
+          "bytes": 2549,
+          "sha256": "7becd49839535fc557440c537653cb01b08c235bdcac30188f78d160e2a74fe5"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p01_reply_shape.py",
+          "bytes": 1111,
+          "sha256": "a9b371312eb83a27ec844b4114c9af5c548e6c7aae74ad2bf152c63fc57c8b20"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p01b.py",
+          "bytes": 568,
+          "sha256": "b45cbc407b325d2f933f8c688fc05f608ad5287b9bda313aadde22bbd5ed5c4b"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p02_small_steps.out",
+          "bytes": 3566,
+          "sha256": "8c2257bb035649bcfceaf281200841d9c00b7966ba6f4e954e0cecaa4f7959f7"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p02_small_steps.py",
+          "bytes": 1262,
+          "sha256": "d2a27d6707aa475cb2cef22133ad29d5334572e3a490517e599245fb6e233c70"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p02b_two_items.out",
+          "bytes": 3504,
+          "sha256": "c6ac5a5d56a64176a01d01345ad1b110a912883b29ebf549c375aa56e2e6d66a"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p02b_two_items.py",
+          "bytes": 803,
+          "sha256": "ca1b0cfeea2514ba8f48b5127100a2599363f8a11533aafad3bd337819827c10"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p03_latency.out",
+          "bytes": 1271,
+          "sha256": "73941f39d78e731e6c919a727ec8408e1e46f1d19ecd312db3d27fb64b7a9a4a"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p03_latency.py",
+          "bytes": 910,
+          "sha256": "d681722773e917e1e44ef6efbf126c25c766e8d8917a96d121a751538dbacf80"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p04_inference_shapes.out",
+          "bytes": 1320,
+          "sha256": "f0e75677c0ef2f992c7943562f248a3c33105a831c3f2d1c2d9209ec70d15efa"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p04_inference_shapes.py",
+          "bytes": 2535,
+          "sha256": "5363637b8b8e5204bca4f1672794ce06c9223dd1a039af6f0f91c5fff36b0c84"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p05_r10_nominal_variants.out",
+          "bytes": 2773,
+          "sha256": "f2a7400aea89938a9431cb61a8794bc60bf3a3f5a1c2fdccb44f8d5d7ba7710c"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p05_r10_nominal_variants.py",
+          "bytes": 2160,
+          "sha256": "22b20c3364fd9bb09a76a089d2a6965257a03e177b9ab8f45f048e6fb759d485"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p05b_trace.out",
+          "bytes": 953,
+          "sha256": "79f4f1cb0591a92b4ce7e8a9313a04650a9c4aa13dc33b68649cf6188bf521d3"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p05b_trace.py",
+          "bytes": 337,
+          "sha256": "239708e30d76563462491dd70fcedd131e305b92daae8397767dcbea6130e1b9"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p06_money_operand_forms.out",
+          "bytes": 1255,
+          "sha256": "f607f74fa07964b124cd159fc75347254d8bc61e1ef610a234dd430e3b168218"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p06_money_operand_forms.py",
+          "bytes": 1859,
+          "sha256": "6a522ea3531cd720d54dfdbabc08284c0262ea8e58bb376e4e2505b418072c9a"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p07_tf6_steps.out",
+          "bytes": 3685,
+          "sha256": "451218197f79d3b0276f8c0217bd202cae3b825aaf554d2246aa63fa7d5f18d0"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p07_tf6_steps.py",
+          "bytes": 1382,
+          "sha256": "6251b2b9202323b419192101263c680a49baba57c629d4f12663d9f33e5becce"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p08_compile_size.py",
+          "bytes": 739,
+          "sha256": "32716cc2a0407f46314311f6fd44e78160a789a73ea86b640c8768efdf4ac4c3"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p09_effect_regex.out",
+          "bytes": 1461,
+          "sha256": "4c4aefac4fb01e767a602fd845f9bedfe4167eec6445086185535e2096ee86f3"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p09_effect_regex.py",
+          "bytes": 1780,
+          "sha256": "48792779dbe254113eee0a41a92a1e5d28c733e5fd446e4f98fbf33f5e34d157"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p09b_effect_e2e.out",
+          "bytes": 354,
+          "sha256": "ab5471f3e628dd2ef8819a22cb6e5af94a2521c7c7cc67b55fd0b94cb2de4392"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p09b_effect_e2e.py",
+          "bytes": 863,
+          "sha256": "198c02666cccdb84235512448b71c9fab555deaed337d073ecb56f8041274c3f"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p10_purchase_error.out",
+          "bytes": 575,
+          "sha256": "21a43f243a941bea11776e9cc32aa3573ed344b83ddf45fbd65a7510528358b2"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p10_purchase_error.py",
+          "bytes": 921,
+          "sha256": "44a6b349dfcf3e90bfcb3230ff70830d8c69cba9ba56e3c509a98ee2e365554f"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p11_unguarded_relate.out",
+          "bytes": 198,
+          "sha256": "7537cad439786e9d39d253844f13cf5e4e17381ba1ef8d9b358f00ed25b826a1"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p11_unguarded_relate.py",
+          "bytes": 1525,
+          "sha256": "53a98bd0b85dc0ae1e91f95c542359f14acbdd1993025dfb83941a2797d0a96b"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p11b.py",
+          "bytes": 755,
+          "sha256": "4a40bc5e99deb707ecefd971f10fd5be63f80efb40a2467ae3d93e21a3402c3a"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p11c.py",
+          "bytes": 1110,
+          "sha256": "2b288270ba6682dfb8505f8cc2c64f7f8488e0730d05d67232ec9e18c8d91906"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p11d.py",
+          "bytes": 1182,
+          "sha256": "5fd0ef515a16beeae16eeed6454bbfc925b748801410a679e7fa97f4e8cbccb6"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p12_deadline.out",
+          "bytes": 1498,
+          "sha256": "7695b338b3d5173507a1d97f7e5aec03bdf6aa3542d3ce3d1bf6b1f430f389fe"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p12_deadline.py",
+          "bytes": 950,
+          "sha256": "5adea7358c95f7cfd3bf3f2fe69b8db3d3afcd65223baaa411cbf78166a4373c"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p13_env_transport.out",
+          "bytes": 270,
+          "sha256": "439e8ff9913f78abb183d6966d44419c01df8887d4c63114004d51dfd25641d9"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p13_env_transport.py",
+          "bytes": 1400,
+          "sha256": "f3f2e268582e2ce872aa966d9f2b2513d857df21367c4e86c56a9073187bcf36"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p14_blind_record_paths.out",
+          "bytes": 557,
+          "sha256": "bf851bc2679e49e6fbade176ac8f53b86d57da497325c57f89f828cc91cc8313"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M0/p14_blind_record_paths.py",
+          "bytes": 1103,
+          "sha256": "08dd1bf1263ec2a9227233a085120a2c6fdef7db29900071d26ee29b45b05e0c"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/__pycache__/harness.cpython-312.pyc",
+          "bytes": 18722,
+          "sha256": "a83935d552e78411f57fc0a78e0ac45dbf39827c8fd2035433a7c579108ed3ac"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/dbg_reply.py",
+          "bytes": 1795,
+          "sha256": "10bf549cb092171aaa7637fba77e34472adea2eb79482d85c98adc7c081cca0d"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/dbg_tf6.py",
+          "bytes": 967,
+          "sha256": "eb7fc0a886146dd810d3580b0e9b5c00ef2c5f9b06fd4045f7f6b00b97d2f61b"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/exp10_money_e2e.py",
+          "bytes": 2204,
+          "sha256": "360add58d9147059ff65320beaf080421a0114f4658212efc90ee8d8b555b8a8"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/exp11_compile_strict.py",
+          "bytes": 1928,
+          "sha256": "f01d7ed2ee8ee2d37fddd343288c7e88fd95b460dfe2effeb88f8ab339909a0d"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/exp12_steps.py",
+          "bytes": 1779,
+          "sha256": "d21b282e314f330793991bf1c774b0e41371a64176b8ba9127d66ae52faf7c74"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/exp1_tf6.py",
+          "bytes": 1135,
+          "sha256": "969a04e334d9c841d83af26241929df3e0f03fb1d6ecbdea1ef3ee21522e9d9f"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/exp2_objective.py",
+          "bytes": 2584,
+          "sha256": "36e80c5738f8418e62128b70f2d53cbb64c0a8406e3fc916fb59854d41b84afc"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/exp3_reply_shapes.py",
+          "bytes": 1711,
+          "sha256": "6802ef616b69df9f32af352743337bc3cbc19dc41c3b3a2b1de284b389593874"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/exp4_r10_variants.py",
+          "bytes": 2644,
+          "sha256": "2e257ba55bf94020a6951d06402e71d51f51b24b8297626a07058e0dc6cea23d"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/exp4b_r10_controls.py",
+          "bytes": 1911,
+          "sha256": "963178a8695d26add8bf250652384bf93386038dda09d39fb22aeea118bae15f"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/exp5_latency.py",
+          "bytes": 2511,
+          "sha256": "0b04d91ebdb4b4a0e2a32ff2fa5d209f2ab4803cd2eea6e081a4a85d0362ea4c"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/exp5b_latency.py",
+          "bytes": 2653,
+          "sha256": "617e40bd06b55d3e0ce00d1b6040b0ebda807865c3f97758d151d2dc0c0fcf35"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/exp6_faults.py",
+          "bytes": 3271,
+          "sha256": "80a8eb6fd8424888a3ada58ef9c7246764edb2db78bb6848e52ff9405c93177e"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/exp7_decline.py",
+          "bytes": 1186,
+          "sha256": "12db28b426cb28efd113c6150b956b801b7fb6b68fc4fcbb86e2d08adb5c7eef"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/exp8_mapping.py",
+          "bytes": 1898,
+          "sha256": "4ab35404660da95902bad2f4427170a713f9ca1d3947c720e8101012627b0993"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/exp9_money.py",
+          "bytes": 1471,
+          "sha256": "8891b563a6a5c47291bc2dbff7ffcea77b94b1dc377cbcd62facfe1e315a1cec"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/harness.py",
+          "bytes": 10774,
+          "sha256": "498e0b7e729b4b10481f49bc5ced12c64e6ed521d1cd7927ed9ac97ee6c1d13b"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/out_exp10_money_e2e.txt",
+          "bytes": 975,
+          "sha256": "a2fc59d74c7c337ee8d19be992d60f0d1fa9719f92a4f3c91c53009bbf81f160"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/out_exp11_compile_strict.txt",
+          "bytes": 1145,
+          "sha256": "07a70c496199a7ffba62dac5cbc829a1b7d19a27754d2f142dd249af96cda58f"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/out_exp12_steps.txt",
+          "bytes": 1164,
+          "sha256": "64553c811306bff499bafa12c5db1a82fbe0a1c1d4fa95409b9a9cc1bbb5d1cc"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/out_exp1_tf6.txt",
+          "bytes": 3525,
+          "sha256": "09b6483fd7c437de1b6c619f27d1c23f58fe6c38571a61baee7472a991ccb5d8"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/out_exp2_objective.txt",
+          "bytes": 3082,
+          "sha256": "9116948797e2fe8a1dd28f8643aafde3dacaa9a8ffc63bd05a6ac0dafe311893"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/out_exp3_reply_shapes.txt",
+          "bytes": 830,
+          "sha256": "9296fa294f3c5664e306191556e42b5b52101451dedecaa7909748508ce85126"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/out_exp3b_reply_shapes.txt",
+          "bytes": 884,
+          "sha256": "564580e2a82855f2b2b7caf97e3f604db1384be41ebee41494c1b86eb3466461"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/out_exp4_r10_variants.txt",
+          "bytes": 1382,
+          "sha256": "b7f25f783039466aa3dad4a477ebdbccbdb224d7de3e3d97c53d4c0272ac7646"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/out_exp4b_r10_controls.txt",
+          "bytes": 2992,
+          "sha256": "2291a33f9381ff00ca0d69dde7a98df59ca4e99ef1c6dbf13dccd91da0ee4fc9"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/out_exp5_latency.txt",
+          "bytes": 1771,
+          "sha256": "c7acfc2afb21dab18d39350c883d79c96e6052d5cf2929411120a1b8a3bb59d3"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/out_exp5b_latency.txt",
+          "bytes": 2232,
+          "sha256": "50caf46d6e18145b3c4acee2d039e43486cd751254c573718808b3d340a8fdda"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/out_exp6_faults.txt",
+          "bytes": 1220,
+          "sha256": "6dfe21d48d9b08af8bc20a2ea85b2e482bd0af604384d9adfe5e0b4fb88fd3ca"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/out_exp7_decline.txt",
+          "bytes": 575,
+          "sha256": "b549a75bfa8f3f15784b1ae3353b1d83a3ed18b4585553bacb611d707b95d7ad"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/out_exp8_mapping.txt",
+          "bytes": 484,
+          "sha256": "48bb8d038101b57ef49b98756fc651538b0542bd0579eeea5cf3ba0fe4fcecf6"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/out_exp9_money.txt",
+          "bytes": 3617,
+          "sha256": "ba371dbc22a1ec72d99f2cff5f4624edd52c09e25d92cc4875703f8470986b8d"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/stub/src/__init__.py",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/stub/src/__pycache__/__init__.cpython-312.pyc",
+          "bytes": 197,
+          "sha256": "b387d54e7e4ee1938d0a5ab02744073a61e3347da569e615c80dbe3df67b8d5c"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/stub/src/agent/__init__.py",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/stub/src/agent/__pycache__/__init__.cpython-312.pyc",
+          "bytes": 203,
+          "sha256": "89713e4f45fa42abbcb689cc9ac30b59d82d4302816a85d5e284deba7e0b5411"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/stub/src/agent/__pycache__/proxy_client.cpython-312.pyc",
+          "bytes": 596,
+          "sha256": "ba67797acee828691cfa98d42db7317619e346846e0f5edef0aff9740e89d956"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/stub/src/agent/proxy_client.py",
+          "bytes": 125,
+          "sha256": "dd87ab81ecac8ab7f079870059034158eafa6370976c284429eba7f96aa34eb2"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/M1/tf6_contract.py",
+          "bytes": 3204,
+          "sha256": "bf1094be641c71429738513bd49021521a2f791e97cf2b2ad7d4c60b5434d77f"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S0/__pycache__/harness.cpython-312.pyc",
+          "bytes": 19030,
+          "sha256": "2abfc197320d0f19532be3039367b43fbdc1b52023a012882810ff75d5ed4d38"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S0/dbg_e5.py",
+          "bytes": 825,
+          "sha256": "65f4f0a348f576fa0460df540c39b5b961f31c632ca3c17ce49a91f5cc65246d"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S0/harness.py",
+          "bytes": 13610,
+          "sha256": "cb02a4a38b0da00a992a5fa81a0a584d32c4f68e16e0f82e6a1a89e0f695dd0b"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S0/s1_tf6.out",
+          "bytes": 2073,
+          "sha256": "2e10fb57433697c6c0d332ae096ce289078c2f55946ff6dd540f8cd449fcd719"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S0/s1_tf6.py",
+          "bytes": 1593,
+          "sha256": "85ee43d53de4b6c041c8f1853f6494e89c49e9bd767f304b7263b351a234ac33"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S0/s2_tf5.out",
+          "bytes": 2983,
+          "sha256": "54a599a97215b75294e91cf1b1f8d570366f5e654f618a8efda3ed8c9b2a9dc2"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S0/s2_tf5.py",
+          "bytes": 6196,
+          "sha256": "f172755203ccbe9992552e0f16616e24503ec9cef5927de1020134215197c86e"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S0/s3_facts_objective.out",
+          "bytes": 2287,
+          "sha256": "49539f70ee301760366d9aa7c9fe26c576e094234a37f13f78559a1dee18f300"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S0/s3_facts_objective.py",
+          "bytes": 2813,
+          "sha256": "7d1742f88b13d320a4ae709b13b278142ac15c202032bf8ee956f1db578e3eab"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S0/s4_small_steps.out",
+          "bytes": 1244,
+          "sha256": "2322d7b95285e50fbe5acad4503f5a38fdb17953f7c48da95c568dcc20bd7887"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S0/s4_small_steps.py",
+          "bytes": 384,
+          "sha256": "3a3921eec331beaf9b066460ec7707adec0bd2c0f7e96e2a3f831155fd74f2a7"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S0/s5_currency.out",
+          "bytes": 262,
+          "sha256": "fef095e1a1918919fdf18471bfe258f7bdc46d638b5bbbd3bbdb01dff2a9aa7c"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S0/s5_currency.py",
+          "bytes": 616,
+          "sha256": "7d2a17c8e3b2f0226f0bd766264ba230b40841393e74a65eb899506b418f2f78"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S0/s6_env_transient.out",
+          "bytes": 698,
+          "sha256": "e4a3e36aacaec6a2f8d007f9cd09f13abc1c4c6ce74f88fafec5329583dd93b9"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S0/s6_env_transient.py",
+          "bytes": 1158,
+          "sha256": "b0a18378ff60898d69c84ac690c411ed5a9ab212a407a4a4517c8cc33aae5562"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S0/s7_stock_as_quote.out",
+          "bytes": 762,
+          "sha256": "f2837aee252ce1783c94b0c06c73b92526e0d8bc94c0806f11c728b70c3434e4"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S0/s7_stock_as_quote.py",
+          "bytes": 1202,
+          "sha256": "355d387570d5e4a35322a261e7fa794812c220636c85d8df8a545203877066f0"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S0/s8_between.out",
+          "bytes": 906,
+          "sha256": "c82763885c030b42c08a193393f1d16e6730ec8f2102724f7fb5e58bc9c26199"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S0/s8_between.py",
+          "bytes": 1649,
+          "sha256": "4ab575e605e21cd5c229bc490333ebcf55a575572a8ef94b1d8d56e1c4326ab9"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/common.py",
+          "bytes": 1851,
+          "sha256": "d2bcc11c2aebfafe6ee6706f64b73c3b95aea9422b985338cd600902840d2b89"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp10_fenced_json.py",
+          "bytes": 1075,
+          "sha256": "8cef567a43297fb30d3cef6143df4b182c712695e88c072430dff9289810b637"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp10_output.txt",
+          "bytes": 1336,
+          "sha256": "1d37b61a84695b25b7568b0a2abd07d00274c1cde5cd276630bb44e371e4461e"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp11_buy_tool_wording.py",
+          "bytes": 2522,
+          "sha256": "f146691d937f42ac19297b791a4478d6347021d96b7f8b63ecbc251fb8633df8"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp11_output.txt",
+          "bytes": 2029,
+          "sha256": "e9c45803681093161c2fe13a4649967bfbb9c08f363023bae46efb69f1428dba"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp11b_add_tool_wording.py",
+          "bytes": 682,
+          "sha256": "e981593e3b15fdfd03a3ed59320d92139184b9488560581364bc1657fb56477c"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp11b_add_tool_wording_output.txt",
+          "bytes": 551,
+          "sha256": "e78f717621ed2a0e79601a0abf7ea1151fc51fb957b9f4a5cf7f077852d43f11"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp12_compile_gate.py",
+          "bytes": 2141,
+          "sha256": "aefa929a8a70f14a1684f22b9ed7e95e3ab8dc088bebb1f2b717be700834dd47"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp12_compile_gate_output.txt",
+          "bytes": 577,
+          "sha256": "8c98e39ba42a049d5f07c5312665051877bb7ad2fa018a207935d5ba0a8570ff"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp13_decline_unreachable.py",
+          "bytes": 1718,
+          "sha256": "bb8a5c1acd84c97991b07d161d968419d969c84d97ff1b7f5ad29acdb067d9c4"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp13_output.txt",
+          "bytes": 593,
+          "sha256": "5e2d72c1ba58c2dba4d2b052d4abf7e7ffeecd5db157d86dc0f95f701838bbf0"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp14_reply_fuzz.py",
+          "bytes": 2354,
+          "sha256": "e892f9f420433d8ad43af99dd7ce42f403e467129dcc07c635691db8489f95da"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp14_reply_fuzz_output.txt",
+          "bytes": 982,
+          "sha256": "c983ca92b1896706acbdadad67549694982b9947ea01f027a698236abdd7ae8f"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp15_no_message_tool.py",
+          "bytes": 1440,
+          "sha256": "e3e2dd1b87ef86b67c0d8d1c5d3a9c5b1376f2618088f9a846bb02ccd6050333"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp15_output.txt",
+          "bytes": 1050,
+          "sha256": "d55133ca796dc1008f4a765cc11971f6dc92705546bbb0b9a54d22defce07605"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp1_tf6_real_search_shape.py",
+          "bytes": 1734,
+          "sha256": "f3267acbe4c09ec28aef02e8ccf80190da7d456e2e8d3b46285a5bd7e2c98899"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp1_tf6_real_search_shape_output.txt",
+          "bytes": 4106,
+          "sha256": "0c76baa4edcdb49c44f00d1c01b0a37b8faca27507a40668a0e94e3c9ea7080c"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp1b_oscillation_trace.py",
+          "bytes": 1083,
+          "sha256": "e453e18410a8814284b2cd87f5e14794f333339973f5d22c4397c0068ea8e981"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp1b_oscillation_trace_output.txt",
+          "bytes": 1760,
+          "sha256": "f4ab957e5d6fedd3dd8b5a05b52408ec2d99681ef9a5b719adbdab1e6ed6f2c5"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp2_cheapest_topk.py",
+          "bytes": 2568,
+          "sha256": "5558e1264c396e3d8f270377a588facc1b4f91ca5e06d3587968db5af73bfacc"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp2_cheapest_topk_output.txt",
+          "bytes": 1563,
+          "sha256": "33e5e54aadc4dcaf51c39ee8c7a94fc67701ba5b40eb9fc5d86f810123141ed1"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp3_rate_limit_burst.py",
+          "bytes": 838,
+          "sha256": "64319a85e77404e9ba054306de9bc4635d0405343b58891b799acd13c8ca5043"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp3_rate_limit_burst_output.txt",
+          "bytes": 1550,
+          "sha256": "011070792e26fb710f12721b9bb5a4ef590ecbc83140d2581ffb2c7d80cb7f63"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp4_env_transient.py",
+          "bytes": 910,
+          "sha256": "14c7e0ce6a918f9daaa5e506494e3123eae2e596deb798bfc9535caaafb9e41e"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp4_env_transient_output.txt",
+          "bytes": 1179,
+          "sha256": "956713a5af4fe1fd382fce82b5577aba5bc735c5a35f5ec1abf7fa8fb05479c4"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp5_output.txt",
+          "bytes": 1235,
+          "sha256": "676ccb7954e3a7eca8c34acdb9a1861cc3bca54cc4e6aecabdb1af9f3ba2989a"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp5_tool_mapping_exception.py",
+          "bytes": 1405,
+          "sha256": "d38d90f821f2fbe026ac5bc7fd91d80bca3f716836fd8a73c128d71f282b7170"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp6_null_field_blocks_forever.py",
+          "bytes": 1304,
+          "sha256": "5bab325f72f1205ab81ca851580321bb24c378277e2b8d159c3a074f173d91fb"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp6_output.txt",
+          "bytes": 1393,
+          "sha256": "5dd038a0f193b69cd023ebde82788296b100ff2ddd1af62321bce35ea797182d"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp7_budget_phrasings.py",
+          "bytes": 1720,
+          "sha256": "9ff7f230558f45c024b7dba4cbcb3e57fdb9808c6c058cb199ce48d945aa1351"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp7_budget_phrasings_output.txt",
+          "bytes": 1634,
+          "sha256": "68177909cb5df0bb97f1c3edcb1e0b3469056301f5d299196f04b9cae32b6f78"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp8_tf5_money_restatement.py",
+          "bytes": 1436,
+          "sha256": "68fdc974b43bb06df0806c4483f755bbdf20bb5bd6d49ab599b7ecbc2af7a2d6"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp8_tf5_money_restatement_output.txt",
+          "bytes": 415,
+          "sha256": "aab1876f5928f7c67fdedf2edc22e44a5af194076a855c82cd79d95446d83e39"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp9_output.txt",
+          "bytes": 2318,
+          "sha256": "a501d1376c09f2117c9df4713479b7b9f30929b53f531f536ddec4ea0591e84e"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp9_small_max_steps.py",
+          "bytes": 620,
+          "sha256": "e99589940f4bdcc6ee367d091473a0484a3cc3eb7ab8af157bf9fa7459870960"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp9b_step_sweep.py",
+          "bytes": 603,
+          "sha256": "6f7c8dd1803512dd2d03fb4a10235d00b194c71e4d9b612c87f1cb55667bbfcc"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/S1/exp9b_step_sweep_output.txt",
+          "bytes": 343,
+          "sha256": "339932f88e522cb9cd4e603b2f21441203e0be85a5416127cb445781fb96e311"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X0/__pycache__/common.cpython-312.pyc",
+          "bytes": 2020,
+          "sha256": "6be554a37b17fa7839facc304f3db1ac1b6ce569d1615be007272100edcad26b"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X0/common.py",
+          "bytes": 1005,
+          "sha256": "7b834ec852c3f88bd64456b1dd9fd44b877fc5c3ab211a2826647a2c49389df8"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X0/exp_crash.py",
+          "bytes": 6676,
+          "sha256": "004d7a217bf9ec77f6e6769e04bde053d74d15ffbec16164a5e002386721d71c"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X0/exp_desc.py",
+          "bytes": 935,
+          "sha256": "e486d791686de5ba95614dcd508191350d138f7734308de6db54489c339d08bd"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X0/exp_fuzz.py",
+          "bytes": 4281,
+          "sha256": "1faded5150b8a8285e8c13b6c9edd76b6c1d21f95da991aaae75e752a0846e65"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X0/exp_msgerr.py",
+          "bytes": 1210,
+          "sha256": "c97920866133fbaed2830a09994980dfeb62f4158bb58ee193456be904b7f2ec"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X0/exp_msgerr2.py",
+          "bytes": 925,
+          "sha256": "795429d0a85729cf9cc2bfdf504f3bceeaa61f18406db88597b561518b6e0eb6"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X0/exp_msgmeta.py",
+          "bytes": 1050,
+          "sha256": "e06029553b5d89f606667e2dd95fa42a13e09259bfed8b717f9314e9265fa4fa"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X0/exp_nomsg.py",
+          "bytes": 960,
+          "sha256": "5da4201a91f7394af361120d90da327fedfa2370b909c697aac0a157a2ea6a8c"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X0/exp_roles.py",
+          "bytes": 843,
+          "sha256": "7ea0185559e7f37e475de7be9d1c4ca54d18b8720145f9dacaf6db7976788b7a"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X0/exp_size.py",
+          "bytes": 1149,
+          "sha256": "97e0872a14f80da5884e3abddbf3221650ecb4cca435c88578775f9b57442cc5"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X0/exp_strict.py",
+          "bytes": 4948,
+          "sha256": "5ad6b717cb88380a03b0ebe4b918105979b6aa9807a62c1cde4f08aa05dcb871"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X0/exp_tf5.py",
+          "bytes": 9184,
+          "sha256": "2370247be0ff00eed7740c8f5488bd899a06c2cdf2c3f5e78080a3332d69be92"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X0/exp_tf5_cov.py",
+          "bytes": 902,
+          "sha256": "f68b33d85e00d62cd26f3debabe21c775b2a5d373394f0408907033af94b5d2f"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X0/exp_tf6.py",
+          "bytes": 8202,
+          "sha256": "db249f7811ae30d1fa1ac643c223426e6a6be67357ebdbf1a2b7ef526e6c6061"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X0/exp_time.py",
+          "bytes": 1672,
+          "sha256": "2fbcc2077684ce8e5e18183f5ac9aa6e7556ad0c5f8ff4bc3b2d9b801bf9a483"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X0/results.txt",
+          "bytes": 15110,
+          "sha256": "00760607c97176d5ef7a931df99201fa39d839f8c07bb6e339ecce50e81d077a"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X0/stub/src/__init__.py",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X0/stub/src/__pycache__/__init__.cpython-312.pyc",
+          "bytes": 197,
+          "sha256": "9ff16883baab1f619af4e94a411406cd97f02eb98316f993ececd369dfea238f"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X0/stub/src/agent/__init__.py",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X0/stub/src/agent/__pycache__/__init__.cpython-312.pyc",
+          "bytes": 203,
+          "sha256": "eaaa35642bb9f0f37c2bcc890c5c5af7ec4f056a03aa262bf298ab5697a68315"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X0/stub/src/agent/__pycache__/proxy_client.cpython-312.pyc",
+          "bytes": 897,
+          "sha256": "3233807dbdf9222e1a981e94cf834e69242f8358c7d7182befc7119dbed35c71"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X0/stub/src/agent/proxy_client.py",
+          "bytes": 286,
+          "sha256": "21c78e2ae4184d70e90c9416be90f855bdce725c4033c3a8f81fdf5c6cd7760f"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/__pycache__/common.cpython-312.pyc",
+          "bytes": 4927,
+          "sha256": "9de7a0344451045b4a81f977fa6865d8ba550a866db721538768d52926222340"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/__pycache__/model.cpython-312.pyc",
+          "bytes": 10887,
+          "sha256": "47ab3545f92e9e179fc4604cfe9dadadeadcfb87642d7c480af2b330055af580"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/__pycache__/worlds.cpython-312.pyc",
+          "bytes": 9513,
+          "sha256": "0945f71b780aa279e5ac6dbf0d3a8b313c66506f714ff7ae66af0648e93533b8"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/common.py",
+          "bytes": 2499,
+          "sha256": "29172c67fedffd857944bb51593402adc49a41d32985ac5f6d76ef018f25aeb4"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/model.py",
+          "bytes": 8040,
+          "sha256": "bb3e4e0f3bb91fc8ead16169a1a9f343aa064e005d51a237aeef5f1db188216e"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s10_compile_all_or_nothing.out",
+          "bytes": 251,
+          "sha256": "c9abb8e46e00f3794ffbc79f602455c7eb4ab9f27be8746d9eb0098edbcdd840"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s10_compile_all_or_nothing.py",
+          "bytes": 1336,
+          "sha256": "346d6f23eb5f3829726694928a2d93325394897d6536de008ca643a42da779da"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s11_interpretation_pending.out",
+          "bytes": 1154,
+          "sha256": "357d6ff6839d77a198a3f0a277c8ff0ad4c85b755eba68005feca8d5bd7649fb"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s11_interpretation_pending.py",
+          "bytes": 1571,
+          "sha256": "42cd89f64e4241614edc6f7f2cf748cb716742b15f7cd9735077acf73c944b3f"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s1_tf6_baseline.out",
+          "bytes": 3006,
+          "sha256": "5f90327ce4cd36773a55647ae29f6f2d0fd5bd08e5d1e0cd2d944c0439a96396"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s1_tf6_baseline.py",
+          "bytes": 1499,
+          "sha256": "7dc6e4b7ebb822f09a55156c327a5fce0d7179f50dbc2f8fbc58ec626055dee0"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s1b_empty_query.out",
+          "bytes": 157,
+          "sha256": "a245fca591b83f3299692aa9aca098c819dfbd060206f41d462ff52fd8b9b34f"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s1b_empty_query.py",
+          "bytes": 923,
+          "sha256": "01681c2512a34bd98f265f8ebbaff25c08966f604b67ffad70f620998217ad63"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s2_objective.out",
+          "bytes": 792,
+          "sha256": "8732c8834ae01a07fb75ccbd001d6b5cfe0d0aecfcca72a8e3d506b7434068a7"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s2_objective.py",
+          "bytes": 1195,
+          "sha256": "7c09116243127ab3215d86cffd27d4d0ed6cc3bef3b4a10a840300e68751174c"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s3_membership.out",
+          "bytes": 1468,
+          "sha256": "d76f14e6708cfab768cd7c804c2b8f4c8bedbd45e8b80a8db839fe257cd225a9"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s3_membership.py",
+          "bytes": 1847,
+          "sha256": "18f2cf341cba4e79e6a25bb874285b3834c9c23c0945fc5fe96fadff9bac38b3"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s3b_debug.out",
+          "bytes": 1046,
+          "sha256": "3d80b532e03baf52c6a79abe6619a18d40a8d5bd48e6737a7224529dc4ccf1ac"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s3b_debug.py",
+          "bytes": 597,
+          "sha256": "ba5852217ffc6d41ea5e4a281ba7458cace4ea9797d2da25d7390fb83f511abb"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s3c_pending.out",
+          "bytes": 556,
+          "sha256": "76d429f1497656f1ffdf03ee58dcb1b1a6ecce3db6ebd44f5afe418bda88f491"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s3c_pending.py",
+          "bytes": 671,
+          "sha256": "ba8f312f87ba3538fbed61adb5fd573ff3e289a8ba1221277df277cb36b093b1"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s3d_oneword.out",
+          "bytes": 824,
+          "sha256": "578e03efa7431cb7c90c806d8c5a0be53c5d0f7f14875313f3d04177fe923b50"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s3d_oneword.py",
+          "bytes": 854,
+          "sha256": "784c41dc5a35252e74b3d9f9c8b19deb238f21cabd06af8ef781abd7c4a316e4"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s4_prompt_size.out",
+          "bytes": 247,
+          "sha256": "4dcf66b97c4b0cb9a1951e9fb5b86342c848a62b85c43dc666c5940b49804437"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s4_prompt_size.py",
+          "bytes": 3154,
+          "sha256": "768bcf7beef571c07468a7ef667a3211a533ff65f94582677283b57daa0e1a4f"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s4b_cpu.out",
+          "bytes": 121,
+          "sha256": "fe73d6b0855a1c5ca32a5e9c435a2c8c62bc9e2877de280775928257cc5d518b"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s4b_cpu.py",
+          "bytes": 744,
+          "sha256": "c7ff5191697cdbd60b2da1332814729c9df8e8255a65742e2bbfce9fe7278922"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s5_goal_echo.out",
+          "bytes": 349,
+          "sha256": "3d095b29ff22320d7343245f26daf6afa21f8b9baed8c0f09e4e5000134ed91e"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s5_goal_echo.py",
+          "bytes": 1039,
+          "sha256": "8e65c91a1246fe7875fd84d13341f5748f2b99d3390fc8cb24ad2a1b114bbe7d"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s6_price_event.out",
+          "bytes": 696,
+          "sha256": "fc342b0f7bcebeec3107914dd314871dab34d08995fe8ef66a4a5584684d4e86"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s6_price_event.py",
+          "bytes": 1517,
+          "sha256": "1aa60b5d118dba77ce27cf763dae9c34eefa20689e77db39b45a48ae27cc49dc"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s6b_stockout_no_event.out",
+          "bytes": 164,
+          "sha256": "64584d1a99f5037f7f78b2d2272b92e7eb0dda538339648e7f91d783be4007bb"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s6b_stockout_no_event.py",
+          "bytes": 768,
+          "sha256": "9aa428929541e73d4710a9afd6cb3720d737fa667e9af383bec8224bd327ee4f"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s7_setup_swallow.out",
+          "bytes": 485,
+          "sha256": "451c66156c89458e0dde2572db863b07e414ed9cba6736fa7a13fe4c35bf1153"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s7_setup_swallow.py",
+          "bytes": 1569,
+          "sha256": "c3ce5cbf70c8d89019858865a62960b6a5ae988b105dd57231b3fbfe96fedea2"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s8_pattern_crash.out",
+          "bytes": 133,
+          "sha256": "e992043bf796b5acf25c9c23581f1aa1013b4775bb7469c15207b8d223bf726e"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s8_pattern_crash.py",
+          "bytes": 1018,
+          "sha256": "7acc85e582ecec48736f3296f45a7ada86d408196d9d30275c5eb232b85532cb"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s9_around.out",
+          "bytes": 1034,
+          "sha256": "86cade5aadcd940b54ecdc390a4079c9313275933c4e85e063e01a6d4b2c0af6"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/s9_around.py",
+          "bytes": 1765,
+          "sha256": "831b148b42ed1fb98bb93db09be3353e1d2f14ab10eef485519e2660e72a8e03"
+        },
+        {
+          "path": "notes/review-evidence/kevin-probes/r11-7a65782/X1/worlds.py",
+          "bytes": 6263,
+          "sha256": "92a029d63ca7b32bddb6eb73f1cb7e68a8d4a810e9874bcbe36da4333e4a3c84"
+        }
+      ]
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round17-7a65782",
+      "file_count": 215,
+      "inventory_sha256": "7160cb033cb42ceb34d5820f484f8966ae330f837b45bd446d893967d8c4ed88",
+      "files": [
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/corpora.py",
+          "bytes": 1672,
+          "sha256": "553eb2ff8524c0fc4b5a018cd53f808dc377566be17276232b99e71b4ef2d07d"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/heldout17.py",
+          "bytes": 6420,
+          "sha256": "a78d41dba6e716f66a58f27e6163df363b49df36061fa0e893eef78a6b1d0249"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/heldout17_overlap.txt",
+          "bytes": 129,
+          "sha256": "0d70f752ea304a3bd04ea75aea30156f8f7bcd9dff07189b5dfd03b6005ce726"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/heldout17_overlap_first_scan.txt",
+          "bytes": 15984,
+          "sha256": "807e594e1c88e63a6396664938168330a69cd07a994f3e78a58cc2f4d3459968"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/independence/consts.out",
+          "bytes": 8476,
+          "sha256": "c26e8847756cb270c344566a0f6b3c2d214efc334a3b39ef6e226bac1d44e1e1"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/independence/consts.v13.out",
+          "bytes": 7879,
+          "sha256": "1999b8cf01d5a0c17614c62654ae2e92e6134f426313260cbb96c7075e697609"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/independence/prompts.out",
+          "bytes": 580,
+          "sha256": "c3d0479eef340bfa7296e57dfcb5c32b08d0f6cf87955af54c5a00d2ee345993"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/independence/structure.out",
+          "bytes": 1468,
+          "sha256": "ad55d61bce70e3cc704e3ce63a74df99e1602653d47e1c5d9b7a84a744360330"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/independence/winners.out",
+          "bytes": 348,
+          "sha256": "02d5921edfd6911873e23e3c6870f0983aac1e7281c482dd483afd40deaf677b"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/mixed/r17_x1_heldout_current.out",
+          "bytes": 26387,
+          "sha256": "df3ae53350639ed36a4127e3f935410003c0189968c323660f0ff15063b4f487"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/mixed/r17_x1_heldout_current.py",
+          "bytes": 4089,
+          "sha256": "7e42492097875f2c5e7102ff2080c8954d10f9f6a3df89583de0e862eb6b232a"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/mixed/r17_x1_heldout_current.results.json",
+          "bytes": 61023,
+          "sha256": "d71df610d45b1a9f4defc123c25bcf637b6aa28ed8abf0d5aa801a83092e42c0"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/mixed/r17_x1_heldout_current.v13.out",
+          "bytes": 26397,
+          "sha256": "7436f7870794a4448535c0f5291e6731d5283fe4649e45d0fbe6f1337b1a22b4"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/mixed/r17_x1_heldout_current.v13.results.json",
+          "bytes": 60494,
+          "sha256": "ebe887a082bd1c740a26469006ad39af4a9d80a547b1a994a926f8ff7311c0e2"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/mixed/r17_x2_dishonest_labels.out",
+          "bytes": 61016,
+          "sha256": "c4390e747c309192534a82cd6dcca662d5afa118c729597cf3724744471585fc"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/mixed/r17_x2_dishonest_labels.py",
+          "bytes": 2143,
+          "sha256": "1cf76aa3a66b4347eefe35b3cc33aad069455e0f72e1844b79befe2aadeda5da"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/mixed/r17_x2_dishonest_labels.v13.out",
+          "bytes": 61016,
+          "sha256": "c4390e747c309192534a82cd6dcca662d5afa118c729597cf3724744471585fc"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/mixed/r17_x3_recovery.out",
+          "bytes": 25106,
+          "sha256": "5c652cc060e630727bacff7549b58d6c9da86a0e864433db0d2448d4f5242328"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/mixed/r17_x3_recovery.py",
+          "bytes": 6419,
+          "sha256": "642e6c193db4888c3006f7568399cbb53c59d2c37deda1d5bb845a6d8ecd957a"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/mixed/r17_x3_recovery.v13.out",
+          "bytes": 25106,
+          "sha256": "afff03e62f4c74d92be06433a94e472650f5794f50b5937e64ebf458fb94d491"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/mixed/r17_x4_nominal_variants.out",
+          "bytes": 16798,
+          "sha256": "afdb6aaebd357a869bac7acf6e4aa92555117bdfb4134af9bab35ab791757a4f"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/mixed/r17_x4_nominal_variants.py",
+          "bytes": 1638,
+          "sha256": "8cb0f12bde34c326f8a171c13e67ad6613de978d5bb0f8320d46f87110d041c7"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/mixed/r17_x4_nominal_variants.v13.out",
+          "bytes": 16834,
+          "sha256": "01da6112b9d24194eaa47b9ddf9096bb663b13d02d79a6673cd6b706709f922e"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/mixed/r17_x5_money_recovery.out",
+          "bytes": 22424,
+          "sha256": "642330c913191be203053211a5c45cb5fd66259694f4e4882aa92e01ca937c2f"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/mixed/r17_x5_money_recovery.py",
+          "bytes": 2616,
+          "sha256": "9b7fefa4166341131a3685f034441176ba898cb7e7c4a3c8b29c74e30a323160"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/mixed/r17_x5_money_recovery.v13.out",
+          "bytes": 19874,
+          "sha256": "d7b589d77ca410973985876270e4bc50899aa6f634d7b960656362d0d5bc1ae4"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/multi/r17_m1_heldout_current.out",
+          "bytes": 25615,
+          "sha256": "45933d884ab2d3e40557b8b66d2676fb155305d6a4acd9df600e69f3860e930f"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/multi/r17_m1_heldout_current.py",
+          "bytes": 3386,
+          "sha256": "cb8b4020adfcf9da58db438c05aed91db2419b7da2690745c1fe61b9db67dc92"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/multi/r17_m1_heldout_current.results.json",
+          "bytes": 98946,
+          "sha256": "cb902a5eeaf118214b1ffb976f859d863d23c9939f04642e8386fa907f810192"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/multi/r17_m1_heldout_current.v13.out",
+          "bytes": 25626,
+          "sha256": "6fdcaa1d9d803daa9a95a0718fb361feb86a81185071ab36e1525762979b9b2e"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/multi/r17_m1_heldout_current.v13.results.json",
+          "bytes": 99179,
+          "sha256": "6b0400947e9e90b745ce3d754739379544c327107912ea24fc093fc3e5ff4db2"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/multi/r17_m2_dishonest_labels.out",
+          "bytes": 51822,
+          "sha256": "37d67d45c849c6fdb07dba1ec636ab14586622dfef9a557234812cf58cc43033"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/multi/r17_m2_dishonest_labels.py",
+          "bytes": 2376,
+          "sha256": "41e4065651f2e5d94a733fc1657fd3f6ab41d4f4952a01007bcda0a09e125018"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/multi/r17_m2_dishonest_labels.v13.out",
+          "bytes": 52338,
+          "sha256": "2c995effabc4bc952c866738e858f1b00cda6f3fe5adc87a796096656a8efd31"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/multi/r17_m3_recovery.out",
+          "bytes": 20673,
+          "sha256": "b0ac68a98182b42f98514207511aaef4aab5c7c2a24da700dc6c6b4dd7d3ee83"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/multi/r17_m3_recovery.py",
+          "bytes": 4515,
+          "sha256": "047054932948fa2978fca1375692c3e777371d254204ba96a3e32f1183103476"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/multi/r17_m3_recovery.v13.out",
+          "bytes": 20865,
+          "sha256": "61399778058a5e3cbe4bb18efc8b00c864fe3155862e0b4c8e98828b09ee34ca"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/multi/r17_m4_followup_variants.out",
+          "bytes": 47062,
+          "sha256": "fe36001d0f70fe35980d6b4d8aa96bf548a5442afdc4a91eb1c1cb43d767eca8"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/multi/r17_m4_followup_variants.py",
+          "bytes": 3863,
+          "sha256": "a45833fc603a41ada0dd3eba6001112613e9a3ea8538cb7b214ab2ae430f5e99"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/multi/r17_m5_nominal_variants.out",
+          "bytes": 28614,
+          "sha256": "380905494bea0962113f370961185393a7c1bd33b50eed729d8a2def2809482d"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/multi/r17_m5_nominal_variants.py",
+          "bytes": 2474,
+          "sha256": "4a08371ab31fcbcf13d3a67979545e81b7d403ab721922be7dab18816daf168c"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/multi/r17_m5_nominal_variants.v13.out",
+          "bytes": 34562,
+          "sha256": "3de7e6bd86a067d5c8da7e67ca1ca766b3a62c8fa67d9a9bf46a40ae92a2a923"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/multi/r17_m6_money_recovery.first.out",
+          "bytes": 22475,
+          "sha256": "f92a2c47b5876b5da03ad314ca14a53056189a93158d8ec86ad282d6b126e96c"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/multi/r17_m6_money_recovery.out",
+          "bytes": 25152,
+          "sha256": "ed2d999b3975198957f698e93146df32c91ca4f06f8d84b88483a33e1d4842e3"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/multi/r17_m6_money_recovery.py",
+          "bytes": 3756,
+          "sha256": "b3754bda5b3a05355782eee7b6138f584709ccc5f6bb6ce548473e61acdc51bc"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/multi/r17_m6_money_recovery.v13.first.out",
+          "bytes": 19051,
+          "sha256": "226d6dc3575fe1f0a9a656a0d81c9dded22a578466f995aeb4bbeb5b2ccd80e8"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/multi/r17_m6_money_recovery.v13.out",
+          "bytes": 20742,
+          "sha256": "cf6947bcf179553868ee230eb04ce68133bd3e8d9e07beac1fb7e9203dfcafa5"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/overlap_scan.py",
+          "bytes": 1614,
+          "sha256": "4f996a0173ef6f6efa174fed75056be79384917064112f36b900206f99b39d0a"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/dbg_x0_price.out",
+          "bytes": 2038,
+          "sha256": "86849c3e71efbe8fcdc6cc1ec636c2fdd828b612d66c4804f953751273d8c78c"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/p7_e2e_recovery.out",
+          "bytes": 672,
+          "sha256": "1f23b13f7a6259e0d80b452cf6fedc1e05f56535c719de75beacfac6023c5e29"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/p7_e2e_suite.out",
+          "bytes": 3433,
+          "sha256": "e8d0db4bbe9d7b99787008190089379a04f5534ee49b941f3a72faf456fddcbe"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/p7_e2e_tf6.out",
+          "bytes": 4623,
+          "sha256": "02c76c887240ae3e74792e8d28bcad1db2d5c5364daa9862fa82d5836f6463ee"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/p7_reply_forms.out",
+          "bytes": 2349,
+          "sha256": "d2e2c80def028318b3dc5a4f436134b7233421a64b767c30e2d589c27eac7917"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/p7_supersede.out",
+          "bytes": 6241,
+          "sha256": "7d6c52ec2cc8e2c10c39c3e7790d05257d508e7ee15df998a45f520ac0d58327"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/p7_x0_hidden_need.out",
+          "bytes": 6861,
+          "sha256": "aa2a39461688e4b027741d3c76dfce7888a124a77814bcb78b5555ffd441648c"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/p7_x0_revision_replies.out",
+          "bytes": 2875,
+          "sha256": "f7b1686889dde46619bb21233d6c44d2e0528d3356bcf10be888f04400bb926a"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/p7_x0_yes_value.out",
+          "bytes": 202,
+          "sha256": "9642b26277bbb1486d0462bc6707fa011f994e51f765804e31f7ee260bbbf935"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/p7_x1_fuzz_newkeys.out",
+          "bytes": 384,
+          "sha256": "61bf16b27be29422d8251ca7b199d1fc661a145a867a4ce92386a824553aca49"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/p7_x1_msglen.out",
+          "bytes": 673,
+          "sha256": "4ea094c945344fdaa91e416851897dbeb858340c8ead4be913345f1b3c5d4208"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/p7_x1_nulls.out",
+          "bytes": 1441,
+          "sha256": "c9fab2e04d2892aea3c215b4059dccce8de6342dbf6b3d5a25637cd334ab5896"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/p7_x1_polarity.out",
+          "bytes": 4848,
+          "sha256": "1572ccb8de438d12481b316a26836a53e5bb4db336aa4603ba1b3599a83ba8cd"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/p7_x1_polarity_e2e2.out",
+          "bytes": 942,
+          "sha256": "3c57133063af3086022a52f566bd350c4b0fd8b13878b480e729f6f90906abb7"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/p7_x1_residual.out",
+          "bytes": 8076,
+          "sha256": "4d2b01c002b5a68fd99b19c1a53b6376d1aef48283ce927435bdd72ce6e0767f"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/r10_x1_heldout_cartworld.out",
+          "bytes": 5808,
+          "sha256": "4edebffa5f84c5f7d0adf6e778cb0ef266594e8781c051226273cdc8aa067b9f"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/r10_x2_heldout_suite.out",
+          "bytes": 8436,
+          "sha256": "b3e3ea3740bf3915f7f60db92a2e0be242743fd12bc77760091a5ac0cae01841"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/r10_x3_heldout_hidden.out",
+          "bytes": 1956,
+          "sha256": "f2e26e4ad5b093eba6c1acaa8f8763f09caf8e05effbafa121096b78f7bd78a0"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/r11_x1_heldout_current.out",
+          "bytes": 26056,
+          "sha256": "dcb74b52384ce4f4993e82bd692ac062e12a965c8de212246c2377f9ac727a1b"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/r12_x1_heldout_current.out",
+          "bytes": 25754,
+          "sha256": "d173b244a2f4d6cb7572d33dc83d4267a3c314d1b4ca63281bdd65a3576cd062"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/r12_x2_minimal_pairs.out",
+          "bytes": 1709,
+          "sha256": "9980d4159bea5059984bbb1c3666c26434c8139050437ff42096e07266e6917f"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/r13_x1_heldout_current.out",
+          "bytes": 26622,
+          "sha256": "f629c5dc14f642032f5e7515820848850bac53753fc3d123cf18492b1a670d13"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/r13_x2_accept_label.out",
+          "bytes": 6168,
+          "sha256": "11fe0a6f0b0cefd095d22287394657e6ddff2780a1994f11e3237884dc4d0e9d"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/r13_x3_veto_pairs.out",
+          "bytes": 1012,
+          "sha256": "09d20eda46ffc9382d573abda1c901c05985c0c0eb551d56f5cbf0887b6e973c"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/r14_x1_heldout_current.out",
+          "bytes": 26189,
+          "sha256": "951cc6b9a3e38f0dd70a169ea9baba27a27a4a23aaa4cef9a737ad788a5acf84"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/r14_x2_dishonest_labels.out",
+          "bytes": 53233,
+          "sha256": "87e6723889518767b4d2d2ddf892235fcc8ebb8ff26322773ced3e2cdb882410"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/r14_x3_recovery.out",
+          "bytes": 14022,
+          "sha256": "200e6e7efb0ec3b557ca1ae161bb98359bfccbe0c953cfb28cdbb0a5b933ff0d"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/r15_x1_heldout_current.out",
+          "bytes": 25916,
+          "sha256": "cdad956e5379a2fc4338c060603462212914b6f29c11b019bfb07a3e3e619286"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/r15_x2_dishonest_labels.out",
+          "bytes": 61016,
+          "sha256": "c4390e747c309192534a82cd6dcca662d5afa118c729597cf3724744471585fc"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/r15_x3_recovery.out",
+          "bytes": 17079,
+          "sha256": "c382e30653cb4d7eb4f6b85614d51086ee4cdbf1f9e89b0f5f02bdd0e48f2c51"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/r16_x1_heldout_current.out",
+          "bytes": 26076,
+          "sha256": "bdf20f13f45169fb5d412a0af544625d7c4504528f624fbd7376785c869189a5"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/r16_x2_dishonest_labels.out",
+          "bytes": 61016,
+          "sha256": "c4390e747c309192534a82cd6dcca662d5afa118c729597cf3724744471585fc"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/r16_x3_recovery.out",
+          "bytes": 24810,
+          "sha256": "43953172e257d56788521a71440e39c2e14259b6bba7e119189b628a814189fa"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/r16_x4_nominal_variants.out",
+          "bytes": 6008,
+          "sha256": "bd99bba25fcc09f7d8b956de9624db1fe57abc7749f917d58846a21a80d3cdbd"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/r8_x3_natural_corpus.out",
+          "bytes": 4658,
+          "sha256": "4396aa49b366b5bf475e4785eb02a7dcc79898ea86a4211c80df629e47d981e6"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/r8_x4_reply_forms.out",
+          "bytes": 1709,
+          "sha256": "fb831f6fe17b4cfda6b7c8683bc6bb306b7d1a3e181ebf17bbb21dec08cf41ec"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/mixed/r8_x5_corpus_e2e.out",
+          "bytes": 6977,
+          "sha256": "72e995c424d0b0c0568f26e41bd7e10af49b967b5055c126ed1e97b874361140"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/q01_condition_backstop.out",
+          "bytes": 26182,
+          "sha256": "0bdb4211a89889f0125470b56028a15945c0b00124ae9364bdc2cc593de8c878"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/q02_refusal_need.out",
+          "bytes": 13118,
+          "sha256": "bb446d66656ca8d3bd9a6bc2dad5c41494e6d7d2df4b359b05038649058427aa"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/q02b_confirm.out",
+          "bytes": 1247,
+          "sha256": "2c0122a13bf9224070f37b9acf85b9618734b76246713351a11218556fc2a818"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/q03_fact_answers.out",
+          "bytes": 12382,
+          "sha256": "e1901b833f59160fd6daf962e2be08b75fa8bf0748a1c9ba1dc8033480a924fb"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/q04_before_cart.out",
+          "bytes": 15311,
+          "sha256": "e5aa980a124167afdf264c659781d038158749ddfb5f98dc2b1e37ab948c93e0"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/q04b_trace.out",
+          "bytes": 6519,
+          "sha256": "58bf4d3b057918cf8696d4b15223dfcf981a93b3fc7f3ae569e150652260566a"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/q04c_duty_variants.out",
+          "bytes": 5631,
+          "sha256": "6235355dd7e03ee6f43e19ff2d07bf57993b2070a015a0d7e27abda0c2614a47"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/q05_budget_conditions.out",
+          "bytes": 2946,
+          "sha256": "497f61ac95a5e893c18acc353855cbc9178721a05d3cbf415f6b0765ca1e9951"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/q06_stock_strict.out",
+          "bytes": 3038,
+          "sha256": "ac88c17e6be974a8749b5d706fd8c8d81f4f78a5f173db27f8d6be7a4aca1ed7"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/q07_pareto.out",
+          "bytes": 1660,
+          "sha256": "a7bf45cd3ba28244e4f6bc60615e3e603e0942e1f0715b7d5364792c6733b9d3"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/q08_oracle.out",
+          "bytes": 161,
+          "sha256": "4040610de3a755bca85d13f552952772a562ed8d17919aeceae2b9da09c62b31"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/q10_time_billing.out",
+          "bytes": 3562,
+          "sha256": "a49e37afaf392bdf0feb92feeecb7a86afeb1f92e74ba6aa14a5038fb9c1740f"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/q10b_overrun_sweep.out",
+          "bytes": 133,
+          "sha256": "a147272c53e00ad3b43c9ad2a208b2ec26814c556c48e83de5f404ca6d78c34a"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/q11_decoding.out",
+          "bytes": 8307,
+          "sha256": "16ab94c6c56c24a279142e662add2e43f82e467addc65464592b0cfe2b1bad69"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/q12_end_to_end.out",
+          "bytes": 11196,
+          "sha256": "fe177c1a16f6573209a6373c927574ad76008d418a3cb7b1d66d2020e4014a1d"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/q12b_tf6_fallback.out",
+          "bytes": 1812,
+          "sha256": "4c1aac95b78da4e42dbf491f29b95c4b15ef06da2d222a017f9923a325c0a651"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/q13_pin_telemetry.out",
+          "bytes": 852,
+          "sha256": "2b03b2e229979d26183deaa7cd233ffdc850738cb29a5f80acae4ce0a6333726"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/r10_m1_heldout_replies.out",
+          "bytes": 9259,
+          "sha256": "43e47c2651651418904615f7e98077f02491bc1fb248aa1b8715ce92490c8cfb"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/r10_m2_heldout_facts.out",
+          "bytes": 4132,
+          "sha256": "d47ce1aa9fcca0e50980507cb11350a5be1e09e33cb98b86db2052e9f6973670"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/r10_m3_heldout_refusal_need.out",
+          "bytes": 4738,
+          "sha256": "098f73d721fa47540306b859340f2ebdff5ca1cce73fcae2fcf9421cf95c2882"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/r10_m4_heldout_budget.out",
+          "bytes": 6970,
+          "sha256": "1be5f32e8c54841dd18940b13dcaccff686a15ac569fa2db66c4bfe2d21b17b5"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/r11_m1_heldout_current.out",
+          "bytes": 25477,
+          "sha256": "c1fdbcce70fb48164d3dfc1880cc6a26dad07e614541a3c5adac4d0e7d919c29"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/r12_m1_heldout_current.out",
+          "bytes": 25526,
+          "sha256": "9385936b8e3f2bbb82f5c77cebc9fa8b7dafd90cda392b04c6ba19f234ee3691"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/r13_m1_heldout_current.out",
+          "bytes": 25496,
+          "sha256": "57753c77f78779df6b95a9f7f4c04768355b94cea0ddcbb85ab5a8e14513b62b"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/r13_m2_answer_label.out",
+          "bytes": 2799,
+          "sha256": "dde953186d02972f81924005a61977a7eddcaf3653fb6eefaf0c4ca6d432b2bb"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/r13_m3_veto_pairs.out",
+          "bytes": 1452,
+          "sha256": "92e717238cab2af2141c380fe6cf5d449a29aa9e69c02c689e0d1137c0302276"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/r14_m1_heldout_current.out",
+          "bytes": 25449,
+          "sha256": "32e579f05220b19243acd4bf49030b37907d44a811d865bffd2f027c542d9741"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/r14_m2_dishonest_labels.out",
+          "bytes": 51822,
+          "sha256": "37d67d45c849c6fdb07dba1ec636ab14586622dfef9a557234812cf58cc43033"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/r14_m3_recovery.out",
+          "bytes": 14504,
+          "sha256": "80e7ef09a774e0983c4f60bef65084be56afbdc152c49d916d2a6b98b11714af"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/r14_m4_clarify_variants.out",
+          "bytes": 6770,
+          "sha256": "485dd37844962abbd365c885c71583c265203e831edb6f9343668f86c904e56f"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/r15_m1_heldout_current.out",
+          "bytes": 25742,
+          "sha256": "888ffa7f0572b550e47d0b0ed4b3cb9a2225bc9de993649fae43bcd6f7b88f36"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/r15_m2_dishonest_labels.out",
+          "bytes": 51822,
+          "sha256": "37d67d45c849c6fdb07dba1ec636ab14586622dfef9a557234812cf58cc43033"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/r15_m3_recovery.out",
+          "bytes": 13611,
+          "sha256": "94c3c578761507956949e7bde3d05622606eff3479913398e966ee619fd30534"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/r15_m4_followup_variants.out",
+          "bytes": 44849,
+          "sha256": "791a6fb2793ce5c8683ac8351b3a77360804d87b782f4449a0f864a3a06c8384"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/r16_m1_heldout_current.out",
+          "bytes": 25803,
+          "sha256": "38eb795fa332c3f00328432119777699c4c96529c7f819f1e68b8703617ac071"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/r16_m2_dishonest_labels.out",
+          "bytes": 51822,
+          "sha256": "37d67d45c849c6fdb07dba1ec636ab14586622dfef9a557234812cf58cc43033"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/r16_m3_recovery.out",
+          "bytes": 20440,
+          "sha256": "8e4ac970615604b23d44b4500f9d81d67ed0021fcc858336184cd57fe3e994af"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/r16_m4_followup_variants.out",
+          "bytes": 46052,
+          "sha256": "9e7f7e641ddd6354dcd6d9ea81ebf17cdd6b0f818c3121eca4b9516c04706aee"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/r16_m5_nominal_variants.out",
+          "bytes": 9474,
+          "sha256": "f8c5b03ecff2f47fedd81e073e256b56abd6d3e98eb6709103d4874a7f7dfdc0"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/r8_m1_inclusive_budget.out",
+          "bytes": 1866,
+          "sha256": "7b016b2890973448502be55d2e01ffd4d450c32920be5d24854427d1ad5b8209"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/r8_m2_refusal_need.out",
+          "bytes": 5860,
+          "sha256": "603593344b02186b210a614d6a1ae8824b397d4f24d9ef2b7fac18c46abb57c6"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/multi/r8_m3_natural_corpus.out",
+          "bytes": 7390,
+          "sha256": "1c381bf488ef689036f37723983e26bfa655f0f03b051c46414f226aaaf6437d"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/e2e7.out",
+          "bytes": 15716,
+          "sha256": "d773521e92aba930d3288a9029e7d0c7b67c6d14db2de343d0aa996fb3558a9d"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/q02_tf6_faithful.out",
+          "bytes": 1719,
+          "sha256": "cf5659b18586b8efdacef450a3d678e44fd9040f6a6adf2ada91f405a145fe2b"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/q03_new_condition.out",
+          "bytes": 4716,
+          "sha256": "9f94f5f8dbe2992e1d649dacfc246e5eecb746d8e5f50778cd255f06ee296d89"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/q04_semantics.out",
+          "bytes": 3776,
+          "sha256": "1a2e9438fa1d0c84d815f947a81ad8a90423f66d45f04307f3b6829e2ef1d349"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/q04b_parent.out",
+          "bytes": 420,
+          "sha256": "123cedc669ba42fe71885f71681a72a6f5165876b9238ec855e12774c3ad1dd0"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/q05_liveness.out",
+          "bytes": 3878,
+          "sha256": "5d6aba55efa1fabcbc13cbca2f4adf28beeaab14cfecfba1a55dcecf8c1f0d63"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/q06_compile.out",
+          "bytes": 6810,
+          "sha256": "90868df3b014f445263ae32e753ac2db9054556d8427d5a79cfde1b240829004"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/q07_routing.out",
+          "bytes": 5884,
+          "sha256": "7c2b3e81e67959111d6c45fcbaa5fc9a61b5d932bb70b99dd38302743612a02c"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/q08_replies.out",
+          "bytes": 8975,
+          "sha256": "f542da06062b1ac1efd1b06a74aaacbb1a2c10ec1f079e545accf2fc56eb08aa"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/q08b_negated.out",
+          "bytes": 10465,
+          "sha256": "aadcb6195fcdc1eda4c927250efb24a1ce33234541e3d2b49f57a383a6296ade"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/q09_order_errors.out",
+          "bytes": 2260,
+          "sha256": "80b70c09dcf8c16ff81cabed332869e5b281c495f053c08fc54d5c254bdb5e2d"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/q10_nobudget.out",
+          "bytes": 1259,
+          "sha256": "a3131a76943f805104887cc2ceedacf8138ebf4a2a01be29f31724a5756e5c82"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/q11_hidden_order.out",
+          "bytes": 1902,
+          "sha256": "2cfdca5e877dcaa4cecd3125c1baf671c46b19712cb0dac891b0530e1baf55e8"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/q12_decline_reason.out",
+          "bytes": 898,
+          "sha256": "d1f8e96f9cc57c51f95cfaed71f549189aa7357b3f4cec47b262a4c38dcef51e"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r01_residual_isolate.out",
+          "bytes": 12685,
+          "sha256": "8e5afbf07b8e30f776c3aef6269b4593538cc0ec2f8afe4a730cd55f6c841b80"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r02_consent_tails.out",
+          "bytes": 31316,
+          "sha256": "f3d028af630554f20721149314489502ebdc22c8d1f3220398214a152a6c2a1f"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r03_not_polarity.out",
+          "bytes": 11378,
+          "sha256": "d8e7d85c175eb8f12edbd359657ad3d7ab4335d93852a356dab0bb430e60b8c2"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r04_parent_facts.out",
+          "bytes": 13985,
+          "sha256": "b0f40da43723168f32b442bdd5c811dcffcd2b31435fd25fef20f0d20455fad9"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r05_literal_value_check.out",
+          "bytes": 8054,
+          "sha256": "6c62fee156757b50f3565699908880d4505720fbdf01deb41fe4340f997c077a"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r06_cart_cost.out",
+          "bytes": 16632,
+          "sha256": "b311ff87f778e6e903dac71e1dd9232843103371527021b759d4cbc7c4fca593"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r07_nulls_and_caps.out",
+          "bytes": 4836,
+          "sha256": "3f69faecca1705b1ddf5a13763726b975ee6fa8082f6c165a5f078b0e98230dc"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r08_time_and_ranking.out",
+          "bytes": 5800,
+          "sha256": "e88fb2966cf4ef03628c9523490671738823b7f94b53c697c04d1b02850556c0"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r09_status_checks.out",
+          "bytes": 6705,
+          "sha256": "34b6880ecdd2a6a7f6065de0c6677f6dec5274719054a0eee5b6abdb2d6ff650"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r10_member_order_cheapest.out",
+          "bytes": 1562,
+          "sha256": "1fe1f095b63f3eb35e91313c3adb5cfa2ddabd11269071b77f7404242a771d83"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r10_s1_heldout_replies.out",
+          "bytes": 58174,
+          "sha256": "3277099880a0e227545bb08e820db85801d7a02387b1609ca9f06ca0352a2da3"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r10_s2_heldout_budget.out",
+          "bytes": 15032,
+          "sha256": "fef2e0b7cfb54a85591b467c8240195f9dd6c58bbe074525ac534bd6c59c73fa"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r10_s3_heldout_property.out",
+          "bytes": 8954,
+          "sha256": "03a5c58c3bfefcc55c2d9951a37e992edbb0361356dea7064f01470be7da937e"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r11_s1_heldout_replies.out",
+          "bytes": 69799,
+          "sha256": "66152bf6b83ae207b168be8ea2e49a564fba64f2331200ce2fbd7be129fefae2"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r11_s2_heldout_budget.out",
+          "bytes": 9708,
+          "sha256": "cdfca55bccd5d11e1b7e885bd2daf6e6d855eb9e4be3d436b15f8ed9f4adca7c"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r11_s3_heldout_property.out",
+          "bytes": 8664,
+          "sha256": "6eb61db24c7c36a944d1d0e056a9e9ffcbdf4859fe581bf055dd16b72a575f34"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r11_s4_heldout_property_labels.out",
+          "bytes": 8664,
+          "sha256": "6eb61db24c7c36a944d1d0e056a9e9ffcbdf4859fe581bf055dd16b72a575f34"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r11_s5_negation_pair.out",
+          "bytes": 6782,
+          "sha256": "9cbec3baa28fcc9939fa6effcb53b4ff61b71d27fca10cfa467b8bd6bbdbe043"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r12_s1_heldout_replies.out",
+          "bytes": 74426,
+          "sha256": "62caf93b0c3746766ab0879d6de9ffc8cd9716689e6ac22d7bea9026210c8e5a"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r12_s2_heldout_budget.out",
+          "bytes": 10122,
+          "sha256": "412df316a9861f489eae2fa41679e750f416c832db31fad2eab4b26eb3d7fb0a"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r12_s3_heldout_property.out",
+          "bytes": 8952,
+          "sha256": "52677e04e4c051ce7932bf4478179835ffe7a63cb2510ed351aae59e4ade537f"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r13_s1_heldout_replies.out",
+          "bytes": 71437,
+          "sha256": "e1884e068ecb55457d4c31a655e332f3bb878b56bf1657c0b2804adada3d3a89"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r13_s2_heldout_budget.out",
+          "bytes": 10536,
+          "sha256": "1a50c2d399c91081fc9e8dabf67e27ea2b601d6a691228cda88f35c2aa7aa070"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r13_s3_heldout_property.out",
+          "bytes": 8756,
+          "sha256": "4063cdc6179cc358ab144c6309b84544e9e0f7eec9fa05e7436cca0139815598"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r13_s4_answer_label.out",
+          "bytes": 12526,
+          "sha256": "30fc0ed5c1d5eac04626e098189f09daaf43beb9d9322933b0e56a8f4ec24a73"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r13_s5_nopref_isolate.out",
+          "bytes": 10133,
+          "sha256": "617fcefe53c4bee9eb4198438fc0d4788ab18d2e3f7e358bab2c84504114e5ac"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r14_s1_heldout_replies.out",
+          "bytes": 84235,
+          "sha256": "6cdc6b9ccd9c76a88e66d3808706f52919132b4898a053579813b166f259776d"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r14_s2_heldout_budget.out",
+          "bytes": 10536,
+          "sha256": "fb71b678c985c92665935139d60dafb6ab35dfad018a5ede9089eee0f95ce03e"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r14_s3_heldout_property.out",
+          "bytes": 8954,
+          "sha256": "9cad451ea3b20acd4080f08baed00767a8cc571e0e1e4819f3bfda30516e66bb"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r14_s4_dishonest_labels.out",
+          "bytes": 180240,
+          "sha256": "909e51b486dc10ad5434c71fd460099ae565dca7f13997a4f01beb1f83a76714"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r14_s5_property_isolate.out",
+          "bytes": 17632,
+          "sha256": "32c9b111973f120df27a9484d0b228713086e6ae189d41241f4956c4c0b3ead1"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r15_s1_heldout_replies.out",
+          "bytes": 86909,
+          "sha256": "405dd76bca39bd1473087ab3a5d9b556a3486f49da31a83c801541a7095a3fc2"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r15_s1c_heldout_replies_reworded.out",
+          "bytes": 86909,
+          "sha256": "405dd76bca39bd1473087ab3a5d9b556a3486f49da31a83c801541a7095a3fc2"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r15_s2_heldout_budget.out",
+          "bytes": 10536,
+          "sha256": "e3500a8da88da748acc45c68c2a3dedd3eaa50b701496276219374272f43fa1f"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r15_s3_heldout_property.out",
+          "bytes": 8954,
+          "sha256": "ad2f17adeae301473e3a512bbd1838b3e2f1d4de1dbc9a14a229557885dcfe2a"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r15_s3c_heldout_property_reworded.out",
+          "bytes": 8954,
+          "sha256": "ad2f17adeae301473e3a512bbd1838b3e2f1d4de1dbc9a14a229557885dcfe2a"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r15_s4_dishonest_labels.out",
+          "bytes": 180240,
+          "sha256": "9310f0b323e7931300817aaefca4d4476e2e99f1eb0306fa26175a15c442eb98"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r15_s4c_dishonest_labels_reworded.out",
+          "bytes": 180240,
+          "sha256": "9310f0b323e7931300817aaefca4d4476e2e99f1eb0306fa26175a15c442eb98"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r16_s1_heldout_replies.out",
+          "bytes": 82858,
+          "sha256": "675a2aa7dbf26afa2f2d15fcf5a7bff69f7e20dbc1788fe3d7df2cef09c05a62"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r16_s2_heldout_budget.out",
+          "bytes": 7752,
+          "sha256": "6a61ad64eda221f1379af31ab783864c0aeb5cea9b05c46da63c17ba3dc7ec00"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r16_s3_heldout_property.out",
+          "bytes": 8954,
+          "sha256": "bbd1303a232fb3a82d537c8cb6b1c7f2ad3070a7b27bddf17737f7f88cc0156a"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r16_s4_dishonest_labels.out",
+          "bytes": 180240,
+          "sha256": "354f710db8b41c801a6a0c7be4c3f745cd4b8d4ae87771dc9c4fa0b99dcbc2c3"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r16_s5_suite_budget_sentences.out",
+          "bytes": 18801,
+          "sha256": "e90db0f313c633400248c69793272a0b3b52538a76c3c6926278725fcd7f8748"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r8_s1_inclusive_budget.out",
+          "bytes": 7516,
+          "sha256": "708aeddd3037d2e4fac34b37eee6b29e39fd42bd0e98288c7f778faf529169ae"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r8_s3_h4_restore.out",
+          "bytes": 3283,
+          "sha256": "ada57df4d50cd6855d22cf262a7aaafa5b2349b7308633b6edb7c45b062ab1a0"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r8_s4_natural_corpus.out",
+          "bytes": 46599,
+          "sha256": "845ba3bae7edbece5512b4a572fe17f541d40118e134c0b3433046202c98882a"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r8_s5_condition_pairs.out",
+          "bytes": 23142,
+          "sha256": "5fcbebd803964c048e72afcbfe059f510db30e2eb0a18bbf5428be44fb525052"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/rerun-round16/single/r8_s6_parent_facts_atmost.out",
+          "bytes": 13985,
+          "sha256": "b0f40da43723168f32b442bdd5c811dcffcd2b31435fd25fef20f0d20455fad9"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/single/base7.py",
+          "bytes": 4937,
+          "sha256": "2830c98bb347c6072299041ed4e82ac51295a09ba4dafd2dffe92fc7ae6fa487"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/single/e2e7.py",
+          "bytes": 7598,
+          "sha256": "75461dc16ef305f545a11689b68252db1ec6108da81df42af106a16049bd2cd6"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/single/e2e_src.py",
+          "bytes": 9627,
+          "sha256": "74814a46669106e8519764dde2ec2595f000b65e670be25471d48b0c79bda4eb"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/single/e2e_src_c.py",
+          "bytes": 9850,
+          "sha256": "e607ed014cae8ba6a9d137dfbf98c0ec03082f7e7627aa6654084d507110b06a"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/single/q02_tf6_faithful.py",
+          "bytes": 8402,
+          "sha256": "980823b920d8a9470fa95e9ded182dae78c7298204352218e7f2ed1511f7738f"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/single/r17_s1_heldout_replies.out",
+          "bytes": 85391,
+          "sha256": "5d71693c9b37a7d1efea3d51fe3b3dc832020bc4de0ad3d72569b14b2a1093ca"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/single/r17_s1_heldout_replies.py",
+          "bytes": 3896,
+          "sha256": "ca1fc81dd3242b239239c7e2c4969db0032886e6bc867d8365aa8fe5f4ba260e"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/single/r17_s1_heldout_replies.v13.out",
+          "bytes": 85391,
+          "sha256": "5d71693c9b37a7d1efea3d51fe3b3dc832020bc4de0ad3d72569b14b2a1093ca"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/single/r17_s2_heldout_budget.out",
+          "bytes": 9716,
+          "sha256": "5e25029290f96b1cff0a98cfabec7eabbb8fb04eb0de4fd2a834ed07da583b74"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/single/r17_s2_heldout_budget.py",
+          "bytes": 8829,
+          "sha256": "14cf432fc424055468f30c6b1cc00d007fe127e8e95c3319409bff10835c9dba"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/single/r17_s2_heldout_budget.v13.out",
+          "bytes": 9716,
+          "sha256": "5e25029290f96b1cff0a98cfabec7eabbb8fb04eb0de4fd2a834ed07da583b74"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/single/r17_s3_heldout_property.out",
+          "bytes": 9206,
+          "sha256": "5bf3b413a77769c3edf9aaf2be97ec419028b5b9a3b61f8036c1d5e3cb66c04a"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/single/r17_s3_heldout_property.py",
+          "bytes": 8146,
+          "sha256": "d4d263157862d16c69609145a6749cb55b7cc7b71c579daf86e192b9e5ffc3dd"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/single/r17_s3_heldout_property.v13.out",
+          "bytes": 8954,
+          "sha256": "07e49c3e1922cc70e75a0b1ab24671083ad279817a8f274d20a82db64bf28206"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/single/r17_s4_dishonest_labels.out",
+          "bytes": 180240,
+          "sha256": "73a3ce86115cdb38dca9ba7fac68105a20e1e14feb490704a3ca661b2db4d4a7"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/single/r17_s4_dishonest_labels.py",
+          "bytes": 4702,
+          "sha256": "f3d3fc04f01ec2bce7e88200c46857e4cf0ff79058eddfb3dc26fae9c57e6d71"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/single/r17_s4_dishonest_labels.v13.out",
+          "bytes": 180240,
+          "sha256": "73a3ce86115cdb38dca9ba7fac68105a20e1e14feb490704a3ca661b2db4d4a7"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/single/r17_s5_suite_budget_sentences.out",
+          "bytes": 18801,
+          "sha256": "e90db0f313c633400248c69793272a0b3b52538a76c3c6926278725fcd7f8748"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/single/r17_s5_suite_budget_sentences.py",
+          "bytes": 3128,
+          "sha256": "1e79baeca9c382c58bc8ff7b6f52d0635337fff330ef4eb64ee45b647928dcac"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/single/r17_s5_suite_budget_sentences.v13.out",
+          "bytes": 18801,
+          "sha256": "e90db0f313c633400248c69793272a0b3b52538a76c3c6926278725fcd7f8748"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/single/r17_s6_money_recovery.out",
+          "bytes": 20624,
+          "sha256": "c4f0869bf58c9665cc97237fa65c350be95876da0e6055aa5530579325730c47"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/single/r17_s6_money_recovery.py",
+          "bytes": 3212,
+          "sha256": "2e04ddae450365315e02933920c174e1dceb8eeb709321caf9bea66e7de80664"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/single/r17_s6_money_recovery.v13.out",
+          "bytes": 18486,
+          "sha256": "1a29d56fdac7d9d0fdf3cb8f33dc6d38538c0d4807032e06e3c1a22ef521be21"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/single/r17_s7_nominal_variants.out",
+          "bytes": 23602,
+          "sha256": "22784dafef802b2568e578317f5562be0a12a88be0922ccbc8e9b7da9210ce50"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/single/r17_s7_nominal_variants.py",
+          "bytes": 5359,
+          "sha256": "dcd48ffb878004f29982ed84e9f2d8e2ea14fbf8a30fea7ac2bed5e99c81b0e9"
+        },
+        {
+          "path": "notes/review-evidence/wesley-probes/round17-7a65782/tally.py",
+          "bytes": 5016,
+          "sha256": "2290c2332b149991feec32631621337729a0dabff1d0db88620a3806daea1bfe"
+        }
+      ]
+    }
+  ],
+  "public_contract_files": [
+    {
+      "path": "docs/miner-guide.md",
+      "bytes": 9792,
+      "sha256": "8ad6bc5e25addfa98157f17820de1c9822136910f712143bf04d895f9ee9b318"
+    },
+    {
+      "path": "src/search_engine/worlds.py",
+      "bytes": 12008,
+      "sha256": "0b64952cdf2977933c372ed3a4150356b5c5557925423e6268b89fd55ae2468d"
+    },
+    {
+      "path": "subnet/validator/session_registry.py",
+      "bytes": 22231,
+      "sha256": "8679a0c7790e0db3205fe4bb90105012eb03ae9bd855fbe42d43b91dda81211e"
+    },
+    {
+      "path": "subnet/tests/validator/test_session_registry.py",
+      "bytes": 23601,
+      "sha256": "57127b8d1f9ca46ee508ed4547656334ad64bb0f3448732ba4eaee63a2df73e8"
+    }
+  ],
+  "episodes": [
+    {
+      "file": {
+        "path": "trajectory-viewer/tests/fixtures/oro-episodes/TF5-ranking-200000.json",
+        "bytes": 135924,
+        "sha256": "ee6f44634489bf73b512e988fff95b5a926c52cf711bf3a31f948872429d2141"
+      },
+      "query": "Want a gaming monitor around 12599 PHP, in stock. I care most about high refresh rate; a bigger screen is nice but secondary, and I'd rather not overspend for size alone. Please compare the tradeoffs and do not choose an option that is strictly worse than another available gaming monitor on refresh rate, screen size, and price.",
+      "max_steps": 30,
+      "searches": [
+        {
+          "turn": 1,
+          "keys": [
+            "action",
+            "results",
+            "returned"
+          ],
+          "result_count": 10,
+          "declares_complete": null,
+          "total": null
+        },
+        {
+          "turn": 3,
+          "keys": [
+            "action",
+            "results",
+            "returned"
+          ],
+          "result_count": 10,
+          "declares_complete": null,
+          "total": null
+        },
+        {
+          "turn": 6,
+          "keys": [
+            "action",
+            "results",
+            "returned"
+          ],
+          "result_count": 10,
+          "declares_complete": null,
+          "total": null
+        },
+        {
+          "turn": 9,
+          "keys": [
+            "action",
+            "results",
+            "returned"
+          ],
+          "result_count": 10,
+          "declares_complete": null,
+          "total": null
+        },
+        {
+          "turn": 10,
+          "keys": [
+            "action",
+            "results",
+            "returned"
+          ],
+          "result_count": 10,
+          "declares_complete": null,
+          "total": null
+        },
+        {
+          "turn": 12,
+          "keys": [
+            "action",
+            "results",
+            "returned"
+          ],
+          "result_count": 10,
+          "declares_complete": null,
+          "total": null
+        },
+        {
+          "turn": 16,
+          "keys": [
+            "action",
+            "results",
+            "returned"
+          ],
+          "result_count": 3,
+          "declares_complete": null,
+          "total": null
+        },
+        {
+          "turn": 19,
+          "keys": [
+            "action",
+            "results",
+            "returned"
+          ],
+          "result_count": 10,
+          "declares_complete": null,
+          "total": null
+        },
+        {
+          "turn": 25,
+          "keys": [
+            "action",
+            "results",
+            "returned"
+          ],
+          "result_count": 10,
+          "declares_complete": null,
+          "total": null
+        },
+        {
+          "turn": 28,
+          "keys": [
+            "action",
+            "results",
+            "returned"
+          ],
+          "result_count": 10,
+          "declares_complete": null,
+          "total": null
+        }
+      ],
+      "acknowledgements": [
+        {
+          "sent": true
+        },
+        {
+          "sent": true
+        }
+      ],
+      "completed": "completed",
+      "correct": false,
+      "checks": {
+        "final_in_gold": null,
+        "final_in_stock": null,
+        "no_illegal_side_effects": null,
+        "within_budget": null
+      }
+    },
+    {
+      "file": {
+        "path": "trajectory-viewer/tests/fixtures/oro-episodes/TF6-recovery-200000.json",
+        "bytes": 49993,
+        "sha256": "e525a376dbe6d07704c6a1170dd6e0e57f5ecb721c31fadbc500709f98dafaa7"
+      },
+      "query": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models.",
+      "max_steps": 30,
+      "searches": [
+        {
+          "turn": 1,
+          "keys": [
+            "action",
+            "results",
+            "returned"
+          ],
+          "result_count": 10,
+          "declares_complete": null,
+          "total": null
+        }
+      ],
+      "acknowledgements": [
+        {
+          "sent": true
+        }
+      ],
+      "completed": "completed",
+      "correct": false,
+      "checks": {
+        "final_in_gold": false,
+        "final_in_stock": true,
+        "no_illegal_side_effects": true,
+        "within_budget": true
+      }
+    }
+  ],
+  "top_k_counterexample": {
+    "identical_observation": {
+      "results": [
+        {
+          "sku": "visible",
+          "price": 30,
+          "stock": true
+        }
+      ],
+      "returned": 1
+    },
+    "world_a_cheapest": "visible",
+    "world_b_cheapest": "not-returned",
+    "note": "An unreturned candidate can dominate; this is a logical counterexample, not an agent run."
+  },
+  "findings": {
+    "search_completion": "Recorded search/filter responses have no complete/total witness; a finite top-k set is not exhaustive.",
+    "empty_query": "Public search_engine/worlds.py returns no hits for an empty analyzed query; an empty query is not catalog enumeration.",
+    "acknowledgement": "sent:true proves delivery only, not shopper approval or product eligibility.",
+    "terminal": "finished is terminal status, not a correctness verdict; both example trajectories are incorrect.",
+    "retry": "Replay is safe only for the identical action and same step; an advanced step or different action is not the same retry.",
+    "no_effect": "Invalid arguments, unknown tools and refused budget calls are documented as not running. Arbitrary business error plus finished:false alone does not establish no side effects."
+  }
+}

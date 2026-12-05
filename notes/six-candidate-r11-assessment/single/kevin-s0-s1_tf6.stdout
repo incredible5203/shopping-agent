@@ -1,0 +1,20 @@
+[A baseline real-shape normal] outcome=BUY h1-r env_steps=9 inference_calls=12
+    calls: ['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'place_test_order']
+    blocked: []
+    episode: [{'event': 'episode', 'family': 'single_precision', 'step': 9, 'stage': 'commit', 'outcome': 'finished', 'calls': 12, 'request_revision': 0}]
+[B real-shape stockout] outcome=UNFINISHED (no order/decline) env_steps=12 inference_calls=17
+    calls: ['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'search']
+    blocked: []
+    episode: [{'event': 'episode', 'family': 'single_precision', 'step': 12, 'stage': 'resolve', 'outcome': 'unresolved', 'calls': 17, 'request_revision': 0}]
+[B' declared-complete stockout (team fixture shape)] outcome=BUY h2-b env_steps=14 inference_calls=17
+    calls: ['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'view', 'remove_from_cart', 'add_to_cart', 'inspect_cart', 'search', 'view', 'place_test_order']
+    blocked: []
+    episode: [{'event': 'episode', 'family': 'single_precision', 'step': 14, 'stage': 'commit', 'outcome': 'finished', 'calls': 17, 'request_revision': 0}]
+[C empty-cart cost omitted] outcome=UNFINISHED (no order/decline) env_steps=6 inference_calls=12
+    calls: ['search', 'view', 'view', 'view', 'inspect_cart', 'inspect_cart']
+    blocked: ['cart_identity_acquisition_exhausted']
+    episode: [{'event': 'episode', 'family': 'single_precision', 'step': 6, 'stage': 'resolve', 'outcome': 'unresolved', 'calls': 12, 'request_revision': 0}]
+[D one failed side-extraction (h3 relation)] outcome=UNFINISHED (no order/decline) env_steps=8 inference_calls=15
+    calls: ['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'inspect_cart', 'message']
+    blocked: ['typed_extraction_unresolved']
+    episode: [{'event': 'episode', 'family': 'single_precision', 'step': 8, 'stage': 'resolve', 'outcome': 'unresolved', 'calls': 15, 'request_revision': 0}]

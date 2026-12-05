@@ -1,0 +1,7 @@
+cart_add without sku path: outcome=UNFINISHED steps=5 inference_requests=9 calls=['search', 'view', 'view', 'view', 'inspect_cart']
+   tail: [('inference', 'success'), ('inference', 'success'), ('obligation', 'cart_view'), ('inference', 'success'), ('obligation', 'cart_add:h1:h1-r'), ('episode', 'unresolved')]
+   episode error events: [{'event': 'episode', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v12', 'step': 5, 'outcome': 'unresolved', 'error_class': 'ValueError'}]
+cart_view paths=list: outcome=BUY h1-r steps=10 inference_requests=13 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'view', 'inspect_cart', 'view', 'place_test_order']
+   tail: [('obligation', 'reconcile_actual_cart'), ('inference', 'success'), ('obligation', 'refresh:e2c01d4dc2d5ab629375542bb6bdf92e69cdd569f13c18741a28319d3c33a882'), ('inference', 'success'), ('obligation', 'goal'), ('episode', 'finished')]
+   episode error events: []
+objective criteria as string : team adapter assertion tripped; final event: {'event': 'episode', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v12', 'step': 4, 'outcome': 'unresolved', 'error_class': 'AttributeError'}

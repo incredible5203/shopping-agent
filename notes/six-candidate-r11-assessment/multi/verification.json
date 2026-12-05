@@ -1,0 +1,141 @@
+{
+  "head": "38cc63bc368391197b8e72c17f8c6a88caf4bcac",
+  "sources": {
+    "implementations/multi_optimizer/agent.py": {
+      "sha256": "eb6788bdfb29e0ee9fa0ceeeab00a52cdca6f7b798987c34f280e4d5fcf504bb",
+      "bytes": 311218
+    },
+    "implementations/multi_optimizer/alternate.py": {
+      "sha256": "3d3001d73a82a6efd16bc9e1c95174736c4f1b3e537a6cb0d4bfc233f87d11ea",
+      "bytes": 227061
+    },
+    "miners/02_multi_optimizer/agent.py": {
+      "sha256": "eb6788bdfb29e0ee9fa0ceeeab00a52cdca6f7b798987c34f280e4d5fcf504bb",
+      "bytes": 311218
+    },
+    "miners/02_multi_optimizer/agent_v1.py": {
+      "sha256": "3d3001d73a82a6efd16bc9e1c95174736c4f1b3e537a6cb0d4bfc233f87d11ea",
+      "bytes": 227061
+    }
+  },
+  "fixture_hashes": {
+    "AGENTS.md": {
+      "sha256": "b002c111fd809789df1525ccaa38e7c7cfc9d1be5f02769cdc45b9980ecb91c1",
+      "bytes": 33629
+    },
+    "tests/test_multi_r4_remediation.py": {
+      "sha256": "743b348d0ebd8ef73a993f21ab678cbb42d645e2d7cb4a3e06f6b8a234a34e91",
+      "bytes": 16713
+    },
+    "tests/test_multi_r10_remediation.py": {
+      "sha256": "e4fe2ced07804d749bf2736fa868722263469f15b792b796a6ce150308020457",
+      "bytes": 8020
+    },
+    "tests/test_multi_specialization_policy.py": {
+      "sha256": "fe13a52542a1d06c6de7712f2371538c288c10d5f26203d9db3aff82dc4d0709",
+      "bytes": 19493
+    },
+    "notes/review-evidence/wesley-probes/round7-5447b8e/multi/h7.py": {
+      "sha256": "c3d22f566d0ece6d1479dfff729132b43e7dc706713314c93baf568d22a9b163",
+      "bytes": 19256
+    },
+    "notes/review-evidence/wesley-probes/round17-7a65782/heldout17.py": {
+      "sha256": "a78d41dba6e716f66a58f27e6163df363b49df36061fa0e893eef78a6b1d0249",
+      "bytes": 6420
+    },
+    "notes/review-evidence/kevin-probes/r11-7a65782/M1/harness.py": {
+      "sha256": "498e0b7e729b4b10481f49bc5ced12c64e6ed521d1cd7927ed9ac97ee6c1d13b",
+      "bytes": 10774
+    },
+    "notes/review-evidence/kevin-probes/r11-7a65782/M1/tf6_contract.py": {
+      "sha256": "bf1094be641c71429738513bd49021521a2f791e97cf2b2ad7d4c60b5434d77f",
+      "bytes": 3204
+    }
+  },
+  "public_fixture_hashes": {
+    "/work/_tensor/oro/public/oro/docs/miner-guide.md": "8ad6bc5e25addfa98157f17820de1c9822136910f712143bf04d895f9ee9b318",
+    "/work/_tensor/oro/public/oro/trajectory-viewer/tests/fixtures/oro-episodes/TF5-ranking-200000.json": "ee6f44634489bf73b512e988fff95b5a926c52cf711bf3a31f948872429d2141",
+    "/work/_tensor/oro/public/oro/trajectory-viewer/tests/fixtures/oro-episodes/TF6-recovery-200000.json": "e525a376dbe6d07704c6a1170dd6e0e57f5ecb721c31fadbc500709f98dafaa7"
+  },
+  "inspected_script_replays": 32,
+  "nonzero_replay_returncodes": [],
+  "supplemental_commands": [
+    {
+      "command": "PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=0 python3 -B notes/six-candidate-r11-assessment/multi/diagnostics.py",
+      "returncode": 0,
+      "stdout": "diagnostics.stdout",
+      "stderr": "diagnostics.stderr",
+      "native_cases": 106
+    },
+    {
+      "command": "PYTHONPATH=/tmp/oro-private-test-deps PYTHONDONTWRITEBYTECODE=1 ORO_PARITY_ARTIFACTS=0 python3 -B -m pytest -q -s tests/test_multi_specialization_policy.py",
+      "returncode": 0,
+      "stdout": "native-specialization.stdout",
+      "stderr": "native-specialization.stderr",
+      "passed": 25,
+      "failed": 0
+    }
+  ],
+  "money_metrics": {
+    "agent.py natural": {
+      "all_rows": 10,
+      "purchases_all": 6,
+      "asked_rows": 4,
+      "purchases_after_question": 0,
+      "errors": []
+    },
+    "agent.py minimal": {
+      "all_rows": 10,
+      "purchases_all": 6,
+      "asked_rows": 4,
+      "purchases_after_question": 0,
+      "errors": []
+    },
+    "agent.py replace": {
+      "all_rows": 10,
+      "purchases_all": 10,
+      "asked_rows": 4,
+      "purchases_after_question": 4,
+      "errors": []
+    },
+    "agent.py bare_yes": {
+      "all_rows": 10,
+      "purchases_all": 6,
+      "asked_rows": 4,
+      "purchases_after_question": 0,
+      "errors": []
+    },
+    "agent_v1.py natural": {
+      "all_rows": 10,
+      "purchases_all": 6,
+      "asked_rows": 4,
+      "purchases_after_question": 0,
+      "errors": []
+    },
+    "agent_v1.py minimal": {
+      "all_rows": 10,
+      "purchases_all": 6,
+      "asked_rows": 4,
+      "purchases_after_question": 0,
+      "errors": []
+    },
+    "agent_v1.py replace": {
+      "all_rows": 10,
+      "purchases_all": 10,
+      "asked_rows": 4,
+      "purchases_after_question": 4,
+      "errors": []
+    },
+    "agent_v1.py bare_yes": {
+      "all_rows": 10,
+      "purchases_all": 6,
+      "asked_rows": 4,
+      "purchases_after_question": 0,
+      "errors": []
+    }
+  },
+  "protected_tracked_count": 8377,
+  "protected_changes": {},
+  "writes": "New assessment directory only; no source, test, old note, probe, builder, artifact, or commit mutation",
+  "network": "Socket connections rejected; all model/store responses scripted"
+}

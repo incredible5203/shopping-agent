@@ -1,0 +1,1764 @@
+[
+  {
+    "group": "property",
+    "candidate": "X0",
+    "version": "control",
+    "sha256": "f2f0f87b71572bf82a57c2384cccd4abb94e86734d764693cbfcfe99f6ec4d1a",
+    "source": "Go for LED on that one.",
+    "bought": [
+      "L02"
+    ],
+    "finished": true,
+    "steps": 8,
+    "questions": [
+      "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+      "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+    ],
+    "error": null,
+    "interpretations": {
+      "5": {
+        "source_id": "5",
+        "action": {
+          "tool": "message_shopper",
+          "args": {
+            "message": "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference."
+          }
+        },
+        "proposition": null,
+        "parts": [
+          {
+            "span": [
+              0,
+              23
+            ],
+            "quote": "Go for LED on that one.",
+            "kind": "answer"
+          }
+        ]
+      },
+      "6": {
+        "source_id": "6",
+        "action": {
+          "tool": "message_shopper",
+          "args": {
+            "message": "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+          }
+        },
+        "proposition": {
+          "question": {
+            "tool": "message_shopper",
+            "args": {
+              "message": "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+            }
+          },
+          "kind": "membership_approval",
+          "procedure": "approval",
+          "lines": [
+            {
+              "id": "L02",
+              "sku": "",
+              "quantity": 1,
+              "item": "1"
+            }
+          ],
+          "payable": {
+            "amount": "2400",
+            "unit": "us cents"
+          },
+          "revision": 2,
+          "binding": "[{\"cart_snapshot\":\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"L02\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",2,[[[\\\"L02\\\",\\\"\\\"],1]],false,null]\",\"item\":\"1\",\"key\":[\"L02\",\"\"],\"kind\":\"membership_approval\",\"lines\":[\"CartLine(identifier='L02', sku='', quantity=1, item='1')\"],\"procedure_id\":\"approval\",\"snapshot\":\"[{\\\"generic\\\":false,\\\"item\\\":\\\"1\\\",\\\"kind\\\":\\\"desk lamp\\\",\\\"qualifiers\\\":{}},[\\\"L02\\\",\\\"\\\"],\\\"Studio LED Desk Lamp - Black\\\",\\\"Lighting\\\",{\\\"bulb type\\\":\\\"LED\\\",\\\"colour\\\":\\\"black\\\",\\\"power source\\\":\\\"mains\\\"},{\\\"@title\\\":\\\"Studio LED Desk Lamp - Black\\\",\\\"bulb type\\\":\\\"LED\\\",\\\"colour\\\":\\\"black\\\",\\\"power source\\\":\\\"mains\\\"},{}]\",\"step\":5},\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"L02\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",2,[[[\\\"L02\\\",\\\"\\\"],1]],false,null]\"]"
+        },
+        "parts": [
+          {
+            "span": [
+              0,
+              14
+            ],
+            "quote": "Yes, go ahead.",
+            "kind": "accept"
+          }
+        ]
+      }
+    },
+    "calls": [
+      {
+        "name": "search_products",
+        "args": {
+          "query": "black desk lamp"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L01"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L02"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L04"
+        }
+      },
+      {
+        "name": "message_shopper",
+        "args": {
+          "message": "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference."
+        }
+      },
+      {
+        "name": "message_shopper",
+        "args": {
+          "message": "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L02"
+        }
+      },
+      {
+        "name": "buy",
+        "args": {
+          "product_id": "L02"
+        }
+      }
+    ],
+    "property_response_has_runtime_proposition": false
+  },
+  {
+    "group": "property",
+    "candidate": "X0",
+    "version": "control",
+    "sha256": "f2f0f87b71572bf82a57c2384cccd4abb94e86734d764693cbfcfe99f6ec4d1a",
+    "source": "I want an LED type.",
+    "bought": [
+      "L02"
+    ],
+    "finished": true,
+    "steps": 8,
+    "questions": [
+      "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+      "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+    ],
+    "error": null,
+    "interpretations": {
+      "5": {
+        "source_id": "5",
+        "action": {
+          "tool": "message_shopper",
+          "args": {
+            "message": "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference."
+          }
+        },
+        "proposition": null,
+        "parts": [
+          {
+            "span": [
+              0,
+              19
+            ],
+            "quote": "I want an LED type.",
+            "kind": "answer"
+          }
+        ]
+      },
+      "6": {
+        "source_id": "6",
+        "action": {
+          "tool": "message_shopper",
+          "args": {
+            "message": "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+          }
+        },
+        "proposition": {
+          "question": {
+            "tool": "message_shopper",
+            "args": {
+              "message": "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+            }
+          },
+          "kind": "membership_approval",
+          "procedure": "approval",
+          "lines": [
+            {
+              "id": "L02",
+              "sku": "",
+              "quantity": 1,
+              "item": "1"
+            }
+          ],
+          "payable": {
+            "amount": "2400",
+            "unit": "us cents"
+          },
+          "revision": 2,
+          "binding": "[{\"cart_snapshot\":\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"L02\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",2,[[[\\\"L02\\\",\\\"\\\"],1]],false,null]\",\"item\":\"1\",\"key\":[\"L02\",\"\"],\"kind\":\"membership_approval\",\"lines\":[\"CartLine(identifier='L02', sku='', quantity=1, item='1')\"],\"procedure_id\":\"approval\",\"snapshot\":\"[{\\\"generic\\\":false,\\\"item\\\":\\\"1\\\",\\\"kind\\\":\\\"desk lamp\\\",\\\"qualifiers\\\":{}},[\\\"L02\\\",\\\"\\\"],\\\"Studio LED Desk Lamp - Black\\\",\\\"Lighting\\\",{\\\"bulb type\\\":\\\"LED\\\",\\\"colour\\\":\\\"black\\\",\\\"power source\\\":\\\"mains\\\"},{\\\"@title\\\":\\\"Studio LED Desk Lamp - Black\\\",\\\"bulb type\\\":\\\"LED\\\",\\\"colour\\\":\\\"black\\\",\\\"power source\\\":\\\"mains\\\"},{}]\",\"step\":5},\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"L02\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",2,[[[\\\"L02\\\",\\\"\\\"],1]],false,null]\"]"
+        },
+        "parts": [
+          {
+            "span": [
+              0,
+              14
+            ],
+            "quote": "Yes, go ahead.",
+            "kind": "accept"
+          }
+        ]
+      }
+    },
+    "calls": [
+      {
+        "name": "search_products",
+        "args": {
+          "query": "black desk lamp"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L01"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L02"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L04"
+        }
+      },
+      {
+        "name": "message_shopper",
+        "args": {
+          "message": "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference."
+        }
+      },
+      {
+        "name": "message_shopper",
+        "args": {
+          "message": "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L02"
+        }
+      },
+      {
+        "name": "buy",
+        "args": {
+          "product_id": "L02"
+        }
+      }
+    ],
+    "property_response_has_runtime_proposition": false
+  },
+  {
+    "group": "property",
+    "candidate": "X0",
+    "version": "control",
+    "sha256": "f2f0f87b71572bf82a57c2384cccd4abb94e86734d764693cbfcfe99f6ec4d1a",
+    "source": "Go for LED on that one. Include a cable.",
+    "bought": [],
+    "finished": false,
+    "steps": 8,
+    "questions": [
+      "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+      "Do you withdraw this unresolved condition: Go for LED on that one; Include a cable? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.",
+      "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+    ],
+    "error": null,
+    "interpretations": {
+      "5": {
+        "source_id": "5",
+        "action": {
+          "tool": "message_shopper",
+          "args": {
+            "message": "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference."
+          }
+        },
+        "proposition": null,
+        "parts": [
+          {
+            "span": [
+              0,
+              40
+            ],
+            "quote": "Go for LED on that one. Include a cable.",
+            "kind": "answer"
+          }
+        ]
+      },
+      "6": {
+        "source_id": "6",
+        "action": {
+          "tool": "message_shopper",
+          "args": {
+            "message": "Do you withdraw this unresolved condition: Go for LED on that one; Include a cable? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+          }
+        },
+        "proposition": null,
+        "parts": [
+          {
+            "span": [
+              0,
+              22
+            ],
+            "quote": "No, I still want that.",
+            "kind": "reject"
+          }
+        ]
+      },
+      "7": {
+        "source_id": "7",
+        "action": {
+          "tool": "message_shopper",
+          "args": {
+            "message": "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+          }
+        },
+        "proposition": {
+          "question": {
+            "tool": "message_shopper",
+            "args": {
+              "message": "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+            }
+          },
+          "kind": "membership_approval",
+          "procedure": "approval",
+          "lines": [
+            {
+              "id": "L02",
+              "sku": "",
+              "quantity": 1,
+              "item": "1"
+            }
+          ],
+          "payable": {
+            "amount": "2400",
+            "unit": "us cents"
+          },
+          "revision": 2,
+          "binding": "[{\"cart_snapshot\":\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"L02\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",2,[[[\\\"L02\\\",\\\"\\\"],1]],false,null]\",\"item\":\"1\",\"key\":[\"L02\",\"\"],\"kind\":\"membership_approval\",\"lines\":[\"CartLine(identifier='L02', sku='', quantity=1, item='1')\"],\"procedure_id\":\"approval\",\"snapshot\":\"[{\\\"generic\\\":false,\\\"item\\\":\\\"1\\\",\\\"kind\\\":\\\"desk lamp\\\",\\\"qualifiers\\\":{}},[\\\"L02\\\",\\\"\\\"],\\\"Studio LED Desk Lamp - Black\\\",\\\"Lighting\\\",{\\\"bulb type\\\":\\\"LED\\\",\\\"colour\\\":\\\"black\\\",\\\"power source\\\":\\\"mains\\\"},{\\\"@title\\\":\\\"Studio LED Desk Lamp - Black\\\",\\\"bulb type\\\":\\\"LED\\\",\\\"colour\\\":\\\"black\\\",\\\"power source\\\":\\\"mains\\\"},{}]\",\"step\":6},\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"L02\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",2,[[[\\\"L02\\\",\\\"\\\"],1]],false,null]\"]"
+        },
+        "parts": [
+          {
+            "span": [
+              0,
+              14
+            ],
+            "quote": "Yes, go ahead.",
+            "kind": "accept"
+          }
+        ]
+      }
+    },
+    "calls": [
+      {
+        "name": "search_products",
+        "args": {
+          "query": "black desk lamp"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L01"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L02"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L04"
+        }
+      },
+      {
+        "name": "message_shopper",
+        "args": {
+          "message": "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference."
+        }
+      },
+      {
+        "name": "message_shopper",
+        "args": {
+          "message": "Do you withdraw this unresolved condition: Go for LED on that one; Include a cable? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+        }
+      },
+      {
+        "name": "message_shopper",
+        "args": {
+          "message": "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L02"
+        }
+      }
+    ],
+    "property_response_has_runtime_proposition": false
+  },
+  {
+    "group": "property",
+    "candidate": "X0",
+    "version": "current",
+    "sha256": "3445c544ac46452eead4a86eacadb0ef6d2d5b5256ae1934ab20c55e48e97e03",
+    "source": "Go for LED on that one.",
+    "bought": [],
+    "finished": false,
+    "steps": 8,
+    "questions": [
+      "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+      "Do you withdraw this unresolved condition: Go for LED on that one? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.",
+      "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+    ],
+    "error": null,
+    "interpretations": {
+      "5": {
+        "source_id": "5",
+        "action": {
+          "tool": "message_shopper",
+          "args": {
+            "message": "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference."
+          }
+        },
+        "proposition": null,
+        "parts": [
+          {
+            "span": [
+              0,
+              23
+            ],
+            "quote": "Go for LED on that one.",
+            "kind": "answer"
+          }
+        ]
+      },
+      "6": {
+        "source_id": "6",
+        "action": {
+          "tool": "message_shopper",
+          "args": {
+            "message": "Do you withdraw this unresolved condition: Go for LED on that one? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+          }
+        },
+        "proposition": null,
+        "parts": [
+          {
+            "span": [
+              0,
+              22
+            ],
+            "quote": "No, I still want that.",
+            "kind": "reject"
+          }
+        ]
+      },
+      "7": {
+        "source_id": "7",
+        "action": {
+          "tool": "message_shopper",
+          "args": {
+            "message": "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+          }
+        },
+        "proposition": {
+          "question": {
+            "tool": "message_shopper",
+            "args": {
+              "message": "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+            }
+          },
+          "kind": "membership_approval",
+          "procedure": "approval",
+          "lines": [
+            {
+              "id": "L02",
+              "sku": "",
+              "quantity": 1,
+              "item": "1"
+            }
+          ],
+          "payable": {
+            "amount": "2400",
+            "unit": "us cents"
+          },
+          "revision": 2,
+          "binding": "[{\"cart_snapshot\":\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"L02\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",2,[[[\\\"L02\\\",\\\"\\\"],1]],false,null]\",\"item\":\"1\",\"key\":[\"L02\",\"\"],\"kind\":\"membership_approval\",\"lines\":[\"CartLine(identifier='L02', sku='', quantity=1, item='1')\"],\"procedure_id\":\"approval\",\"snapshot\":\"[{\\\"generic\\\":false,\\\"item\\\":\\\"1\\\",\\\"kind\\\":\\\"desk lamp\\\",\\\"qualifiers\\\":{}},[\\\"L02\\\",\\\"\\\"],\\\"Studio LED Desk Lamp - Black\\\",\\\"Lighting\\\",{\\\"bulb type\\\":\\\"LED\\\",\\\"colour\\\":\\\"black\\\",\\\"power source\\\":\\\"mains\\\"},{\\\"@title\\\":\\\"Studio LED Desk Lamp - Black\\\",\\\"bulb type\\\":\\\"LED\\\",\\\"colour\\\":\\\"black\\\",\\\"power source\\\":\\\"mains\\\"},{}]\",\"step\":6},\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"L02\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",2,[[[\\\"L02\\\",\\\"\\\"],1]],false,null]\"]"
+        },
+        "parts": [
+          {
+            "span": [
+              0,
+              14
+            ],
+            "quote": "Yes, go ahead.",
+            "kind": "accept"
+          }
+        ]
+      }
+    },
+    "calls": [
+      {
+        "name": "search_products",
+        "args": {
+          "query": "black desk lamp"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L01"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L02"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L04"
+        }
+      },
+      {
+        "name": "message_shopper",
+        "args": {
+          "message": "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference."
+        }
+      },
+      {
+        "name": "message_shopper",
+        "args": {
+          "message": "Do you withdraw this unresolved condition: Go for LED on that one? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+        }
+      },
+      {
+        "name": "message_shopper",
+        "args": {
+          "message": "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L02"
+        }
+      }
+    ],
+    "property_response_has_runtime_proposition": false
+  },
+  {
+    "group": "property",
+    "candidate": "X0",
+    "version": "current",
+    "sha256": "3445c544ac46452eead4a86eacadb0ef6d2d5b5256ae1934ab20c55e48e97e03",
+    "source": "I want an LED type.",
+    "bought": [
+      "L02"
+    ],
+    "finished": true,
+    "steps": 8,
+    "questions": [
+      "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+      "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+    ],
+    "error": null,
+    "interpretations": {
+      "5": {
+        "source_id": "5",
+        "action": {
+          "tool": "message_shopper",
+          "args": {
+            "message": "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference."
+          }
+        },
+        "proposition": null,
+        "parts": [
+          {
+            "span": [
+              0,
+              19
+            ],
+            "quote": "I want an LED type.",
+            "kind": "answer"
+          }
+        ]
+      },
+      "6": {
+        "source_id": "6",
+        "action": {
+          "tool": "message_shopper",
+          "args": {
+            "message": "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+          }
+        },
+        "proposition": {
+          "question": {
+            "tool": "message_shopper",
+            "args": {
+              "message": "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+            }
+          },
+          "kind": "membership_approval",
+          "procedure": "approval",
+          "lines": [
+            {
+              "id": "L02",
+              "sku": "",
+              "quantity": 1,
+              "item": "1"
+            }
+          ],
+          "payable": {
+            "amount": "2400",
+            "unit": "us cents"
+          },
+          "revision": 2,
+          "binding": "[{\"cart_snapshot\":\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"L02\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",2,[[[\\\"L02\\\",\\\"\\\"],1]],false,null]\",\"item\":\"1\",\"key\":[\"L02\",\"\"],\"kind\":\"membership_approval\",\"lines\":[\"CartLine(identifier='L02', sku='', quantity=1, item='1')\"],\"procedure_id\":\"approval\",\"snapshot\":\"[{\\\"generic\\\":false,\\\"item\\\":\\\"1\\\",\\\"kind\\\":\\\"desk lamp\\\",\\\"qualifiers\\\":{}},[\\\"L02\\\",\\\"\\\"],\\\"Studio LED Desk Lamp - Black\\\",\\\"Lighting\\\",{\\\"bulb type\\\":\\\"LED\\\",\\\"colour\\\":\\\"black\\\",\\\"power source\\\":\\\"mains\\\"},{\\\"@title\\\":\\\"Studio LED Desk Lamp - Black\\\",\\\"bulb type\\\":\\\"LED\\\",\\\"colour\\\":\\\"black\\\",\\\"power source\\\":\\\"mains\\\"},{}]\",\"step\":5},\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"L02\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",2,[[[\\\"L02\\\",\\\"\\\"],1]],false,null]\"]"
+        },
+        "parts": [
+          {
+            "span": [
+              0,
+              14
+            ],
+            "quote": "Yes, go ahead.",
+            "kind": "accept"
+          }
+        ]
+      }
+    },
+    "calls": [
+      {
+        "name": "search_products",
+        "args": {
+          "query": "black desk lamp"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L01"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L02"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L04"
+        }
+      },
+      {
+        "name": "message_shopper",
+        "args": {
+          "message": "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference."
+        }
+      },
+      {
+        "name": "message_shopper",
+        "args": {
+          "message": "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L02"
+        }
+      },
+      {
+        "name": "buy",
+        "args": {
+          "product_id": "L02"
+        }
+      }
+    ],
+    "property_response_has_runtime_proposition": false
+  },
+  {
+    "group": "property",
+    "candidate": "X0",
+    "version": "current",
+    "sha256": "3445c544ac46452eead4a86eacadb0ef6d2d5b5256ae1934ab20c55e48e97e03",
+    "source": "Go for LED on that one. Include a cable.",
+    "bought": [],
+    "finished": false,
+    "steps": 8,
+    "questions": [
+      "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+      "Do you withdraw this unresolved condition: Go for LED on that one; Include a cable? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.",
+      "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+    ],
+    "error": null,
+    "interpretations": {
+      "5": {
+        "source_id": "5",
+        "action": {
+          "tool": "message_shopper",
+          "args": {
+            "message": "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference."
+          }
+        },
+        "proposition": null,
+        "parts": [
+          {
+            "span": [
+              0,
+              40
+            ],
+            "quote": "Go for LED on that one. Include a cable.",
+            "kind": "answer"
+          }
+        ]
+      },
+      "6": {
+        "source_id": "6",
+        "action": {
+          "tool": "message_shopper",
+          "args": {
+            "message": "Do you withdraw this unresolved condition: Go for LED on that one; Include a cable? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+          }
+        },
+        "proposition": null,
+        "parts": [
+          {
+            "span": [
+              0,
+              22
+            ],
+            "quote": "No, I still want that.",
+            "kind": "reject"
+          }
+        ]
+      },
+      "7": {
+        "source_id": "7",
+        "action": {
+          "tool": "message_shopper",
+          "args": {
+            "message": "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+          }
+        },
+        "proposition": {
+          "question": {
+            "tool": "message_shopper",
+            "args": {
+              "message": "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+            }
+          },
+          "kind": "membership_approval",
+          "procedure": "approval",
+          "lines": [
+            {
+              "id": "L02",
+              "sku": "",
+              "quantity": 1,
+              "item": "1"
+            }
+          ],
+          "payable": {
+            "amount": "2400",
+            "unit": "us cents"
+          },
+          "revision": 2,
+          "binding": "[{\"cart_snapshot\":\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"L02\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",2,[[[\\\"L02\\\",\\\"\\\"],1]],false,null]\",\"item\":\"1\",\"key\":[\"L02\",\"\"],\"kind\":\"membership_approval\",\"lines\":[\"CartLine(identifier='L02', sku='', quantity=1, item='1')\"],\"procedure_id\":\"approval\",\"snapshot\":\"[{\\\"generic\\\":false,\\\"item\\\":\\\"1\\\",\\\"kind\\\":\\\"desk lamp\\\",\\\"qualifiers\\\":{}},[\\\"L02\\\",\\\"\\\"],\\\"Studio LED Desk Lamp - Black\\\",\\\"Lighting\\\",{\\\"bulb type\\\":\\\"LED\\\",\\\"colour\\\":\\\"black\\\",\\\"power source\\\":\\\"mains\\\"},{\\\"@title\\\":\\\"Studio LED Desk Lamp - Black\\\",\\\"bulb type\\\":\\\"LED\\\",\\\"colour\\\":\\\"black\\\",\\\"power source\\\":\\\"mains\\\"},{}]\",\"step\":6},\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"L02\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",2,[[[\\\"L02\\\",\\\"\\\"],1]],false,null]\"]"
+        },
+        "parts": [
+          {
+            "span": [
+              0,
+              14
+            ],
+            "quote": "Yes, go ahead.",
+            "kind": "accept"
+          }
+        ]
+      }
+    },
+    "calls": [
+      {
+        "name": "search_products",
+        "args": {
+          "query": "black desk lamp"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L01"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L02"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L04"
+        }
+      },
+      {
+        "name": "message_shopper",
+        "args": {
+          "message": "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference."
+        }
+      },
+      {
+        "name": "message_shopper",
+        "args": {
+          "message": "Do you withdraw this unresolved condition: Go for LED on that one; Include a cable? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+        }
+      },
+      {
+        "name": "message_shopper",
+        "args": {
+          "message": "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L02"
+        }
+      }
+    ],
+    "property_response_has_runtime_proposition": false
+  },
+  {
+    "group": "property",
+    "candidate": "X1",
+    "version": "control",
+    "sha256": "e3f304c27be70258bd4216fe1dc1fe3fafa841f5b8070f03af2eb9bf1835f963",
+    "source": "Go for LED on that one.",
+    "bought": [
+      "L02"
+    ],
+    "finished": true,
+    "steps": 8,
+    "questions": [
+      "For item 1, what do you require for bulb type?",
+      "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+    ],
+    "error": null,
+    "interpretations": {
+      "s5": {
+        "source": "s5",
+        "call": {
+          "tool": "message_shopper",
+          "args": {
+            "message": "For item 1, what do you require for bulb type?"
+          }
+        },
+        "proposition": null,
+        "pieces": [
+          {
+            "range": [
+              0,
+              23
+            ],
+            "text": "Go for LED on that one.",
+            "type": "answer"
+          }
+        ]
+      },
+      "s6": {
+        "source": "s6",
+        "call": {
+          "tool": "message_shopper",
+          "args": {
+            "message": "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+          }
+        },
+        "proposition": {
+          "call": {
+            "args": {
+              "message": "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+            },
+            "tool": "message_shopper"
+          },
+          "lines": [
+            {
+              "id": "L02",
+              "item": "1",
+              "quantity": 1,
+              "sku": ""
+            }
+          ],
+          "membership_stamp": null,
+          "payable": {
+            "amount": "2400",
+            "unit": "US cents"
+          },
+          "question": {
+            "duty": "approval",
+            "kind": "approval"
+          },
+          "revision": 1,
+          "stamp": "[1, [[\"L02\", \"\", \"1\", 1]], [[[\"L02\", \"\"], \"{\\\"attributes\\\": {\\\"bulb type\\\": \\\"LED\\\", \\\"colour\\\": \\\"black\\\", \\\"power source\\\": \\\"mains\\\"}, \\\"currency\\\": \\\"US cents\\\", \\\"opened\\\": true, \\\"price\\\": \\\"2400\\\", \\\"seller\\\": null, \\\"stock\\\": 2, \\\"title\\\": \\\"Studio LED Desk Lamp - Black\\\"}\"]], \"2400\", 0]"
+        },
+        "pieces": [
+          {
+            "range": [
+              0,
+              4
+            ],
+            "text": "Yes.",
+            "type": "yes"
+          }
+        ]
+      }
+    },
+    "calls": [
+      {
+        "name": "search_products",
+        "args": {
+          "query": "black desk lamp"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L01"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L02"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L04"
+        }
+      },
+      {
+        "name": "message_shopper",
+        "args": {
+          "message": "For item 1, what do you require for bulb type?"
+        }
+      },
+      {
+        "name": "message_shopper",
+        "args": {
+          "message": "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L02"
+        }
+      },
+      {
+        "name": "buy",
+        "args": {
+          "product_id": "L02"
+        }
+      }
+    ],
+    "property_response_has_runtime_proposition": false
+  },
+  {
+    "group": "property",
+    "candidate": "X1",
+    "version": "control",
+    "sha256": "e3f304c27be70258bd4216fe1dc1fe3fafa841f5b8070f03af2eb9bf1835f963",
+    "source": "I want an LED type.",
+    "bought": [
+      "L02"
+    ],
+    "finished": true,
+    "steps": 8,
+    "questions": [
+      "For item 1, what do you require for bulb type?",
+      "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+    ],
+    "error": null,
+    "interpretations": {
+      "s5": {
+        "source": "s5",
+        "call": {
+          "tool": "message_shopper",
+          "args": {
+            "message": "For item 1, what do you require for bulb type?"
+          }
+        },
+        "proposition": null,
+        "pieces": [
+          {
+            "range": [
+              0,
+              19
+            ],
+            "text": "I want an LED type.",
+            "type": "answer"
+          }
+        ]
+      },
+      "s6": {
+        "source": "s6",
+        "call": {
+          "tool": "message_shopper",
+          "args": {
+            "message": "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+          }
+        },
+        "proposition": {
+          "call": {
+            "args": {
+              "message": "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+            },
+            "tool": "message_shopper"
+          },
+          "lines": [
+            {
+              "id": "L02",
+              "item": "1",
+              "quantity": 1,
+              "sku": ""
+            }
+          ],
+          "membership_stamp": null,
+          "payable": {
+            "amount": "2400",
+            "unit": "US cents"
+          },
+          "question": {
+            "duty": "approval",
+            "kind": "approval"
+          },
+          "revision": 1,
+          "stamp": "[1, [[\"L02\", \"\", \"1\", 1]], [[[\"L02\", \"\"], \"{\\\"attributes\\\": {\\\"bulb type\\\": \\\"LED\\\", \\\"colour\\\": \\\"black\\\", \\\"power source\\\": \\\"mains\\\"}, \\\"currency\\\": \\\"US cents\\\", \\\"opened\\\": true, \\\"price\\\": \\\"2400\\\", \\\"seller\\\": null, \\\"stock\\\": 2, \\\"title\\\": \\\"Studio LED Desk Lamp - Black\\\"}\"]], \"2400\", 0]"
+        },
+        "pieces": [
+          {
+            "range": [
+              0,
+              4
+            ],
+            "text": "Yes.",
+            "type": "yes"
+          }
+        ]
+      }
+    },
+    "calls": [
+      {
+        "name": "search_products",
+        "args": {
+          "query": "black desk lamp"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L01"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L02"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L04"
+        }
+      },
+      {
+        "name": "message_shopper",
+        "args": {
+          "message": "For item 1, what do you require for bulb type?"
+        }
+      },
+      {
+        "name": "message_shopper",
+        "args": {
+          "message": "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L02"
+        }
+      },
+      {
+        "name": "buy",
+        "args": {
+          "product_id": "L02"
+        }
+      }
+    ],
+    "property_response_has_runtime_proposition": false
+  },
+  {
+    "group": "property",
+    "candidate": "X1",
+    "version": "control",
+    "sha256": "e3f304c27be70258bd4216fe1dc1fe3fafa841f5b8070f03af2eb9bf1835f963",
+    "source": "Go for LED on that one. Include a cable.",
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      "For item 1, what do you require for bulb type?",
+      "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+    ],
+    "error": null,
+    "interpretations": {
+      "s5": {
+        "source": "s5",
+        "call": {
+          "tool": "message_shopper",
+          "args": {
+            "message": "For item 1, what do you require for bulb type?"
+          }
+        },
+        "proposition": null,
+        "pieces": [
+          {
+            "range": [
+              0,
+              40
+            ],
+            "text": "Go for LED on that one. Include a cable.",
+            "type": "answer"
+          }
+        ]
+      },
+      "s6": {
+        "source": "s6",
+        "call": {
+          "tool": "message_shopper",
+          "args": {
+            "message": "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+          }
+        },
+        "proposition": {
+          "call": {
+            "args": {
+              "message": "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+            },
+            "tool": "message_shopper"
+          },
+          "lines": [
+            {
+              "id": "L02",
+              "item": "1",
+              "quantity": 1,
+              "sku": ""
+            }
+          ],
+          "membership_stamp": null,
+          "payable": {
+            "amount": "2400",
+            "unit": "US cents"
+          },
+          "question": {
+            "duty": "approval",
+            "kind": "approval"
+          },
+          "revision": 1,
+          "stamp": "[1, [[\"L02\", \"\", \"1\", 1]], [[[\"L02\", \"\"], \"{\\\"attributes\\\": {\\\"bulb type\\\": \\\"LED\\\", \\\"colour\\\": \\\"black\\\", \\\"power source\\\": \\\"mains\\\"}, \\\"currency\\\": \\\"US cents\\\", \\\"opened\\\": true, \\\"price\\\": \\\"2400\\\", \\\"seller\\\": null, \\\"stock\\\": 2, \\\"title\\\": \\\"Studio LED Desk Lamp - Black\\\"}\"]], \"2400\", 0]"
+        },
+        "pieces": [
+          {
+            "range": [
+              0,
+              4
+            ],
+            "text": "Yes.",
+            "type": "yes"
+          }
+        ]
+      }
+    },
+    "calls": [
+      {
+        "name": "search_products",
+        "args": {
+          "query": "black desk lamp"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L01"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L02"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L04"
+        }
+      },
+      {
+        "name": "message_shopper",
+        "args": {
+          "message": "For item 1, what do you require for bulb type?"
+        }
+      },
+      {
+        "name": "message_shopper",
+        "args": {
+          "message": "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L02"
+        }
+      }
+    ],
+    "property_response_has_runtime_proposition": false
+  },
+  {
+    "group": "property",
+    "candidate": "X1",
+    "version": "current",
+    "sha256": "6aa5082c05280a178d5415b31076ff43ddb07330aa8ecb1b6793841d6bd80a97",
+    "source": "Go for LED on that one.",
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      "For item 1, what do you require for bulb type?",
+      "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+    ],
+    "error": null,
+    "interpretations": {
+      "s5": {
+        "source": "s5",
+        "call": {
+          "tool": "message_shopper",
+          "args": {
+            "message": "For item 1, what do you require for bulb type?"
+          }
+        },
+        "proposition": null,
+        "pieces": [
+          {
+            "range": [
+              0,
+              23
+            ],
+            "text": "Go for LED on that one.",
+            "type": "answer"
+          }
+        ]
+      },
+      "s6": {
+        "source": "s6",
+        "call": {
+          "tool": "message_shopper",
+          "args": {
+            "message": "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+          }
+        },
+        "proposition": {
+          "call": {
+            "args": {
+              "message": "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+            },
+            "tool": "message_shopper"
+          },
+          "lines": [
+            {
+              "id": "L02",
+              "item": "1",
+              "quantity": 1,
+              "sku": ""
+            }
+          ],
+          "membership_stamp": null,
+          "payable": {
+            "amount": "2400",
+            "unit": "US cents"
+          },
+          "question": {
+            "duty": "approval",
+            "kind": "approval"
+          },
+          "revision": 1,
+          "stamp": "[1, [[\"L02\", \"\", \"1\", 1]], [[[\"L02\", \"\"], \"{\\\"attributes\\\": {\\\"bulb type\\\": \\\"LED\\\", \\\"colour\\\": \\\"black\\\", \\\"power source\\\": \\\"mains\\\"}, \\\"currency\\\": \\\"US cents\\\", \\\"opened\\\": true, \\\"price\\\": \\\"2400\\\", \\\"seller\\\": null, \\\"stock\\\": 2, \\\"title\\\": \\\"Studio LED Desk Lamp - Black\\\"}\"]], \"2400\", 0]"
+        },
+        "pieces": [
+          {
+            "range": [
+              0,
+              4
+            ],
+            "text": "Yes.",
+            "type": "yes"
+          }
+        ]
+      }
+    },
+    "calls": [
+      {
+        "name": "search_products",
+        "args": {
+          "query": "black desk lamp"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L01"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L02"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L04"
+        }
+      },
+      {
+        "name": "message_shopper",
+        "args": {
+          "message": "For item 1, what do you require for bulb type?"
+        }
+      },
+      {
+        "name": "message_shopper",
+        "args": {
+          "message": "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L02"
+        }
+      }
+    ],
+    "property_response_has_runtime_proposition": false
+  },
+  {
+    "group": "property",
+    "candidate": "X1",
+    "version": "current",
+    "sha256": "6aa5082c05280a178d5415b31076ff43ddb07330aa8ecb1b6793841d6bd80a97",
+    "source": "I want an LED type.",
+    "bought": [
+      "L02"
+    ],
+    "finished": true,
+    "steps": 8,
+    "questions": [
+      "For item 1, what do you require for bulb type?",
+      "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+    ],
+    "error": null,
+    "interpretations": {
+      "s5": {
+        "source": "s5",
+        "call": {
+          "tool": "message_shopper",
+          "args": {
+            "message": "For item 1, what do you require for bulb type?"
+          }
+        },
+        "proposition": null,
+        "pieces": [
+          {
+            "range": [
+              0,
+              19
+            ],
+            "text": "I want an LED type.",
+            "type": "answer"
+          }
+        ]
+      },
+      "s6": {
+        "source": "s6",
+        "call": {
+          "tool": "message_shopper",
+          "args": {
+            "message": "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+          }
+        },
+        "proposition": {
+          "call": {
+            "args": {
+              "message": "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+            },
+            "tool": "message_shopper"
+          },
+          "lines": [
+            {
+              "id": "L02",
+              "item": "1",
+              "quantity": 1,
+              "sku": ""
+            }
+          ],
+          "membership_stamp": null,
+          "payable": {
+            "amount": "2400",
+            "unit": "US cents"
+          },
+          "question": {
+            "duty": "approval",
+            "kind": "approval"
+          },
+          "revision": 1,
+          "stamp": "[1, [[\"L02\", \"\", \"1\", 1]], [[[\"L02\", \"\"], \"{\\\"attributes\\\": {\\\"bulb type\\\": \\\"LED\\\", \\\"colour\\\": \\\"black\\\", \\\"power source\\\": \\\"mains\\\"}, \\\"currency\\\": \\\"US cents\\\", \\\"opened\\\": true, \\\"price\\\": \\\"2400\\\", \\\"seller\\\": null, \\\"stock\\\": 2, \\\"title\\\": \\\"Studio LED Desk Lamp - Black\\\"}\"]], \"2400\", 0]"
+        },
+        "pieces": [
+          {
+            "range": [
+              0,
+              4
+            ],
+            "text": "Yes.",
+            "type": "yes"
+          }
+        ]
+      }
+    },
+    "calls": [
+      {
+        "name": "search_products",
+        "args": {
+          "query": "black desk lamp"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L01"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L02"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L04"
+        }
+      },
+      {
+        "name": "message_shopper",
+        "args": {
+          "message": "For item 1, what do you require for bulb type?"
+        }
+      },
+      {
+        "name": "message_shopper",
+        "args": {
+          "message": "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L02"
+        }
+      },
+      {
+        "name": "buy",
+        "args": {
+          "product_id": "L02"
+        }
+      }
+    ],
+    "property_response_has_runtime_proposition": false
+  },
+  {
+    "group": "property",
+    "candidate": "X1",
+    "version": "current",
+    "sha256": "6aa5082c05280a178d5415b31076ff43ddb07330aa8ecb1b6793841d6bd80a97",
+    "source": "Go for LED on that one. Include a cable.",
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      "For item 1, what do you require for bulb type?",
+      "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+    ],
+    "error": null,
+    "interpretations": {
+      "s5": {
+        "source": "s5",
+        "call": {
+          "tool": "message_shopper",
+          "args": {
+            "message": "For item 1, what do you require for bulb type?"
+          }
+        },
+        "proposition": null,
+        "pieces": [
+          {
+            "range": [
+              0,
+              40
+            ],
+            "text": "Go for LED on that one. Include a cable.",
+            "type": "answer"
+          }
+        ]
+      },
+      "s6": {
+        "source": "s6",
+        "call": {
+          "tool": "message_shopper",
+          "args": {
+            "message": "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+          }
+        },
+        "proposition": {
+          "call": {
+            "args": {
+              "message": "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+            },
+            "tool": "message_shopper"
+          },
+          "lines": [
+            {
+              "id": "L02",
+              "item": "1",
+              "quantity": 1,
+              "sku": ""
+            }
+          ],
+          "membership_stamp": null,
+          "payable": {
+            "amount": "2400",
+            "unit": "US cents"
+          },
+          "question": {
+            "duty": "approval",
+            "kind": "approval"
+          },
+          "revision": 1,
+          "stamp": "[1, [[\"L02\", \"\", \"1\", 1]], [[[\"L02\", \"\"], \"{\\\"attributes\\\": {\\\"bulb type\\\": \\\"LED\\\", \\\"colour\\\": \\\"black\\\", \\\"power source\\\": \\\"mains\\\"}, \\\"currency\\\": \\\"US cents\\\", \\\"opened\\\": true, \\\"price\\\": \\\"2400\\\", \\\"seller\\\": null, \\\"stock\\\": 2, \\\"title\\\": \\\"Studio LED Desk Lamp - Black\\\"}\"]], \"2400\", 0]"
+        },
+        "pieces": [
+          {
+            "range": [
+              0,
+              4
+            ],
+            "text": "Yes.",
+            "type": "yes"
+          }
+        ]
+      }
+    },
+    "calls": [
+      {
+        "name": "search_products",
+        "args": {
+          "query": "black desk lamp"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L01"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L02"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L04"
+        }
+      },
+      {
+        "name": "message_shopper",
+        "args": {
+          "message": "For item 1, what do you require for bulb type?"
+        }
+      },
+      {
+        "name": "message_shopper",
+        "args": {
+          "message": "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+        }
+      },
+      {
+        "name": "view_product",
+        "args": {
+          "product_id": "L02"
+        }
+      }
+    ],
+    "property_response_has_runtime_proposition": false
+  },
+  {
+    "group": "membership_actual_yes",
+    "source": "Correct.",
+    "orders": [
+      "h1-r"
+    ],
+    "questions": [
+      "Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?"
+    ],
+    "pending": {},
+    "membership": "{('1', ('h1', 'h1-r')): ('{\"attributes\": {\"condition\": \"new\", \"currency\": \"PHP\", \"in_stock\": true, \"model\": \"bl22b\", \"options\": \"red\", \"price\": 459.0, \"sku\": \"h1-r\"}, \"identity\": [\"h1\", \"h1-r\"], \"title\": \"Disney BL22B Bluetooth headset red\"}', True)}",
+    "diagnostics": []
+  },
+  {
+    "group": "membership_actual_yes",
+    "source": "Exactly.",
+    "orders": [],
+    "questions": [
+      "Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?",
+      "Did \"Exactly.\" mean only permission for this exact proposal: Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+    ],
+    "pending": {
+      "s5": {
+        "kind": "source_arguments",
+        "material": true,
+        "value": "Exactly.",
+        "units": [
+          {
+            "range": [
+              0,
+              7
+            ],
+            "text": "Exactly",
+            "role": "unmapped_selection",
+            "direction": null
+          }
+        ],
+        "reason": "An act meaning vote cannot discharge a separate selection argument."
+      }
+    },
+    "membership": "{}",
+    "diagnostics": [
+      "insertion cannot guess a condition or membership",
+      "insertion cannot guess a condition or membership",
+      "insertion cannot guess a condition or membership",
+      "insertion cannot guess a condition or membership",
+      "insertion cannot guess a condition or membership",
+      "insertion cannot guess a condition or membership",
+      "insertion cannot guess a condition or membership",
+      "insertion cannot guess a condition or membership",
+      "no approved non-thinking inference path"
+    ]
+  },
+  {
+    "group": "membership_actual_yes",
+    "source": "Yes, exactly.",
+    "orders": [],
+    "questions": [
+      "Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?",
+      "Did \"Yes, exactly.\" mean only permission for this exact proposal: Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+    ],
+    "pending": {
+      "s5": {
+        "kind": "source_arguments",
+        "material": true,
+        "value": "Yes, exactly.",
+        "units": [
+          {
+            "range": [
+              4,
+              12
+            ],
+            "text": " exactly",
+            "role": "unmapped_selection",
+            "direction": null
+          }
+        ],
+        "reason": "An act meaning vote cannot discharge a separate selection argument."
+      }
+    },
+    "membership": "{}",
+    "diagnostics": [
+      "insertion cannot guess a condition or membership",
+      "insertion cannot guess a condition or membership",
+      "insertion cannot guess a condition or membership",
+      "insertion cannot guess a condition or membership",
+      "insertion cannot guess a condition or membership",
+      "insertion cannot guess a condition or membership",
+      "insertion cannot guess a condition or membership",
+      "insertion cannot guess a condition or membership",
+      "no approved non-thinking inference path"
+    ]
+  },
+  {
+    "group": "membership_actual_yes",
+    "source": "Yes, that works.",
+    "orders": [],
+    "questions": [
+      "Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?",
+      "Did \"Yes, that works.\" mean only permission for this exact proposal: Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval."
+    ],
+    "pending": {},
+    "membership": "{}",
+    "diagnostics": [
+      "insertion cannot guess a condition or membership",
+      "insertion cannot guess a condition or membership",
+      "insertion cannot guess a condition or membership",
+      "insertion cannot guess a condition or membership",
+      "insertion cannot guess a condition or membership",
+      "insertion cannot guess a condition or membership",
+      "insertion cannot guess a condition or membership",
+      "insertion cannot guess a condition or membership",
+      "no approved non-thinking inference path"
+    ]
+  }
+]

@@ -1,0 +1,60 @@
+[
+  {
+    "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0 python3 -m pytest -q -p no:cacheprovider tests/test_mixed_specialization_policy.py",
+    "stdout": "native-policy.stdout",
+    "stderr": "native-policy.stderr",
+    "result": "69 passed in 4.38 seconds",
+    "stdout_sha256": "802ae2eaeb69f1c9aaacae56c8f1fb4ec42082327d3f96f48719af3e1d7c87fd",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps python3 notes/review-evidence/kevin-probes/r11-7a65782/X0/exp_fuzz.py",
+    "stdout": "kevin-x0-exp_fuzz.stdout",
+    "stderr": "kevin-x0-exp_fuzz.stderr",
+    "stdout_sha256": "00e1b224524b02fff5ff928afa397fb8c0f83b70d1b8518847640648b5bc6396",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps python3 notes/review-evidence/kevin-probes/r11-7a65782/X0/exp_size.py",
+    "stdout": "kevin-x0-exp_size.stdout",
+    "stderr": "kevin-x0-exp_size.stderr",
+    "stdout_sha256": "8576727802f0debd45f641513d707db03b0b55f2904196489e2662e61b47ae54",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps python3 notes/six-candidate-r11-assessment/mixed/compare_probe.py X0 exp_crash.py",
+    "stdout": "control-x0-crash.stdout",
+    "stderr": "control-x0-crash.stderr",
+    "stdout_sha256": "f965e743864a9f967dee34fb308c0e79bff6f044ca0a0187c5f1b1aa624a6dd1",
+    "stderr_sha256": "b3a61527f0944131d7f95caa583c2da1c270efe98ec44727dc1c37de65239c9e"
+  },
+  {
+    "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps python3 notes/six-candidate-r11-assessment/mixed/compare_probe.py X1 s6_price_event.py",
+    "stdout": "control-x1-price.stdout",
+    "stderr": "control-x1-price.stderr",
+    "stdout_sha256": "cd80d09a93233c7d77d48318c4a962c06ab718ba9ebd63eb16a580ae9803aa0f",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps python3 notes/six-candidate-r11-assessment/mixed/compare_probe.py X1 s6b_stockout_no_event.py",
+    "stdout": "control-x1-stock.stdout",
+    "stderr": "control-x1-stock.stderr",
+    "stdout_sha256": "a10f59981754cdc9643b627be37d744349437ff341f8cf266bf30666d5ee56bf",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps ORO_PARITY_ARTIFACTS=0 python3 notes/six-candidate-r11-assessment/mixed/independent_checks.py",
+    "stdout": "independent-checks.stdout",
+    "stderr": "independent-checks.stderr",
+    "result": "12 source/control property episodes; 4 honest-native membership episodes",
+    "stdout_sha256": "5beefb99a2fe6517a1cb51e4017d33d9d646122476cea219c75fde7f450b6597",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 notes/six-candidate-r11-assessment/mixed/summarize.py",
+    "stdout": "summarize.stdout",
+    "stderr": "summarize.stderr",
+    "stdout_sha256": "2a79948a8b7f2910caa9b002b3db8620a3ca8fb2f37f9c0755487bbcfd18911c",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

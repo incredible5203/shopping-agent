@@ -1,0 +1,6 @@
+env failure x1 at step 3: outcome=BUY h1-r steps=10 inference_requests=13 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'view', 'inspect_cart', 'view', 'place_test_order']
+   tail: [('obligation', 'reconcile_actual_cart'), ('inference', 'success'), ('obligation', 'refresh:e2c01d4dc2d5ab629375542bb6bdf92e69cdd569f13c18741a28319d3c33a882'), ('inference', 'success'), ('obligation', 'goal'), ('episode', 'finished')]
+env failure x2 at step 3: outcome=UNFINISHED steps=2 inference_requests=4 calls=['search', 'view']
+   tail: [('obligation', 'inspect:h1'), ('inference', 'success'), ('inference', 'success'), ('obligation', 'inspect:h2'), ('blocked', 'environment_delivery_unresolved'), ('episode', 'unresolved')]
+env failure x2 at step 9: outcome=UNFINISHED steps=8 inference_requests=12 calls=['search', 'view', 'view', 'view', 'inspect_cart', 'add_to_cart', 'view', 'inspect_cart']
+   tail: [('inference', 'success'), ('obligation', 'reconcile_actual_cart'), ('inference', 'success'), ('obligation', 'refresh:e2c01d4dc2d5ab629375542bb6bdf92e69cdd569f13c18741a28319d3c33a882'), ('blocked', 'environment_delivery_unresolved'), ('episode', 'unresolved')]

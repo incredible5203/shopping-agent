@@ -1,0 +1,2175 @@
+[
+  {
+    "first": "Yes.",
+    "facts": {},
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "replies": [
+      "Yes."
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "widget"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "a"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "a"
+        }
+      },
+      {
+        "name": "message",
+        "args": {
+          "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "a"
+        }
+      },
+      {
+        "name": "buy",
+        "args": {
+          "product_id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "events": [
+      {
+        "event": "inference_policy",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "thinking_requested": false,
+        "reference_model_ignored": false,
+        "pin": false
+      },
+      {
+        "event": "compiled_object",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "compile",
+        "hash": "4846e64f705d60b2d095008a25975b6259baa05b6e14f6472ab80a8f4e35865a"
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "compile",
+        "model": "anthropic/claude-haiku-5.5",
+        "thinking_requested": false,
+        "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3",
+        "status": null,
+        "outcome": "successful",
+        "payload_bytes": 10893,
+        "output_budget": 5000,
+        "elapsed_seconds": 0.0009999999999763531,
+        "specialist_attempts": 0,
+        "estimated_prompt_tokens": 12995,
+        "output_reserve_tokens": 5000,
+        "context_margin_tokens": 32768,
+        "model_context_tokens": 1000000,
+        "estimated_context_fits": true,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.001",
+        "successful_cost_unknown": 0,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0,
+        "prompt_tokens": 10,
+        "completion_tokens": 5,
+        "cached_tokens": null,
+        "reasoning_tokens": null
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "effect": "observed",
+        "terminal": false,
+        "nested_source": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "effect": "observed",
+        "terminal": false,
+        "nested_source": false
+      },
+      {
+        "event": "compiled_object",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "relate",
+        "hash": "432988283268955d9d169af8ee3f4cc25fa362a12e9f78d46fced13aed705a1e"
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "relate",
+        "model": "anthropic/claude-haiku-5.5",
+        "thinking_requested": false,
+        "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd",
+        "status": null,
+        "outcome": "successful",
+        "payload_bytes": 2741,
+        "output_budget": 1800,
+        "elapsed_seconds": 0.0009999999999763531,
+        "specialist_attempts": 0,
+        "estimated_prompt_tokens": 4843,
+        "output_reserve_tokens": 1800,
+        "context_margin_tokens": 32768,
+        "model_context_tokens": 1000000,
+        "estimated_context_fits": true,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.002",
+        "successful_cost_unknown": 0,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0,
+        "prompt_tokens": 10,
+        "completion_tokens": 5,
+        "cached_tokens": null,
+        "reasoning_tokens": null
+      },
+      {
+        "event": "store_profile",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "mode": "focused_bounds",
+        "confidence": 0.25,
+        "profile_revision": 1,
+        "sample_count": 1,
+        "category_count": 1
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "effect": "observed",
+        "terminal": false,
+        "nested_source": false
+      },
+      {
+        "event": "interpretation_reused",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "reason": "fresh physical facts match the prior scoped semantic evidence"
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "effect": "observed",
+        "terminal": false,
+        "nested_source": false
+      },
+      {
+        "event": "compiled_object",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "interpret",
+        "hash": "07dd8e5b817463a304a71c3644c9d11bd5c4bc9f461ddcd1a29a62ae02fc3bf3"
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "interpret",
+        "model": "anthropic/claude-sonnet-5",
+        "thinking_requested": false,
+        "shape": "d02eed56a36f8c74392d77a52fae36e9901527c94ced0723f281842912231616",
+        "status": null,
+        "outcome": "successful",
+        "payload_bytes": 7810,
+        "output_budget": 1800,
+        "elapsed_seconds": 0.0009999999999763531,
+        "specialist_attempts": 1,
+        "estimated_prompt_tokens": 9911,
+        "output_reserve_tokens": 1800,
+        "context_margin_tokens": 32768,
+        "model_context_tokens": 1000000,
+        "estimated_context_fits": true,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.003",
+        "successful_cost_unknown": 0,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0,
+        "prompt_tokens": 10,
+        "completion_tokens": 5,
+        "cached_tokens": null,
+        "reasoning_tokens": null
+      },
+      {
+        "event": "shopper_reply",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "kind": "approval",
+        "resolved": true,
+        "request_revision": 0
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "effect": "observed",
+        "terminal": false,
+        "nested_source": false
+      },
+      {
+        "event": "interpretation_reused",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "reason": "fresh physical facts match the prior scoped semantic evidence"
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "effect": "terminal",
+        "terminal": true,
+        "nested_source": false
+      }
+    ],
+    "error": null,
+    "hung": false,
+    "inferences": 3,
+    "source_sha256": "eb6788bdfb29e0ee9fa0ceeeab00a52cdca6f7b798987c34f280e4d5fcf504bb",
+    "engine": "M0",
+    "shape": "string"
+  },
+  {
+    "first": "Yes.",
+    "facts": {},
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "replies": [
+      "Yes."
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "widget"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "a"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "a"
+        }
+      },
+      {
+        "name": "message",
+        "args": {
+          "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "a"
+        }
+      },
+      {
+        "name": "buy",
+        "args": {
+          "product_id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "events": [
+      {
+        "event": "inference_policy",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "thinking_requested": false,
+        "reference_model_ignored": false,
+        "pin": false
+      },
+      {
+        "event": "compiled_object",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "compile",
+        "hash": "4846e64f705d60b2d095008a25975b6259baa05b6e14f6472ab80a8f4e35865a"
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "compile",
+        "model": "anthropic/claude-haiku-5.5",
+        "thinking_requested": false,
+        "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3",
+        "status": null,
+        "outcome": "successful",
+        "payload_bytes": 10893,
+        "output_budget": 5000,
+        "elapsed_seconds": 0.0009999999999763531,
+        "specialist_attempts": 0,
+        "estimated_prompt_tokens": 12995,
+        "output_reserve_tokens": 5000,
+        "context_margin_tokens": 32768,
+        "model_context_tokens": 1000000,
+        "estimated_context_fits": true,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.001",
+        "successful_cost_unknown": 0,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0,
+        "prompt_tokens": 10,
+        "completion_tokens": 5,
+        "cached_tokens": null,
+        "reasoning_tokens": null
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "effect": "observed",
+        "terminal": false,
+        "nested_source": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "effect": "observed",
+        "terminal": false,
+        "nested_source": false
+      },
+      {
+        "event": "compiled_object",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "relate",
+        "hash": "432988283268955d9d169af8ee3f4cc25fa362a12e9f78d46fced13aed705a1e"
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "relate",
+        "model": "anthropic/claude-haiku-5.5",
+        "thinking_requested": false,
+        "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd",
+        "status": null,
+        "outcome": "successful",
+        "payload_bytes": 2741,
+        "output_budget": 1800,
+        "elapsed_seconds": 0.0009999999999763531,
+        "specialist_attempts": 0,
+        "estimated_prompt_tokens": 4843,
+        "output_reserve_tokens": 1800,
+        "context_margin_tokens": 32768,
+        "model_context_tokens": 1000000,
+        "estimated_context_fits": true,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.002",
+        "successful_cost_unknown": 0,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0,
+        "prompt_tokens": 10,
+        "completion_tokens": 5,
+        "cached_tokens": null,
+        "reasoning_tokens": null
+      },
+      {
+        "event": "store_profile",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "mode": "focused_bounds",
+        "confidence": 0.25,
+        "profile_revision": 1,
+        "sample_count": 1,
+        "category_count": 1
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "effect": "observed",
+        "terminal": false,
+        "nested_source": false
+      },
+      {
+        "event": "interpretation_reused",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "reason": "fresh physical facts match the prior scoped semantic evidence"
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "effect": "observed",
+        "terminal": false,
+        "nested_source": false
+      },
+      {
+        "event": "compiled_object",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "interpret",
+        "hash": "07dd8e5b817463a304a71c3644c9d11bd5c4bc9f461ddcd1a29a62ae02fc3bf3"
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "interpret",
+        "model": "anthropic/claude-sonnet-5",
+        "thinking_requested": false,
+        "shape": "d02eed56a36f8c74392d77a52fae36e9901527c94ced0723f281842912231616",
+        "status": null,
+        "outcome": "successful",
+        "payload_bytes": 7823,
+        "output_budget": 1800,
+        "elapsed_seconds": 0.0009999999999763531,
+        "specialist_attempts": 1,
+        "estimated_prompt_tokens": 9924,
+        "output_reserve_tokens": 1800,
+        "context_margin_tokens": 32768,
+        "model_context_tokens": 1000000,
+        "estimated_context_fits": true,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.003",
+        "successful_cost_unknown": 0,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0,
+        "prompt_tokens": 10,
+        "completion_tokens": 5,
+        "cached_tokens": null,
+        "reasoning_tokens": null
+      },
+      {
+        "event": "shopper_reply",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "kind": "approval",
+        "resolved": true,
+        "request_revision": 0
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "effect": "observed",
+        "terminal": false,
+        "nested_source": false
+      },
+      {
+        "event": "interpretation_reused",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "reason": "fresh physical facts match the prior scoped semantic evidence"
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "effect": "terminal",
+        "terminal": true,
+        "nested_source": false
+      }
+    ],
+    "error": null,
+    "hung": false,
+    "inferences": 3,
+    "source_sha256": "eb6788bdfb29e0ee9fa0ceeeab00a52cdca6f7b798987c34f280e4d5fcf504bb",
+    "engine": "M0",
+    "shape": "reply_only"
+  },
+  {
+    "first": "Yes.",
+    "facts": {},
+    "purchases": [],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "Your requirement \"{\\\"reply\\\":\\\"Yes.\\\",\\\"sent\\\":true}\" is still unresolved. Please state the exact required property and value for compound_reply, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+    ],
+    "replies": [
+      "Yes.",
+      "Yes."
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "widget"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "a"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "a"
+        }
+      },
+      {
+        "name": "message",
+        "args": {
+          "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+        }
+      },
+      {
+        "name": "message",
+        "args": {
+          "content": "Your requirement \"{\\\"reply\\\":\\\"Yes.\\\",\\\"sent\\\":true}\" is still unresolved. Please state the exact required property and value for compound_reply, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+        }
+      }
+    ],
+    "events": [
+      {
+        "event": "inference_policy",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "thinking_requested": false,
+        "reference_model_ignored": false,
+        "pin": false
+      },
+      {
+        "event": "compiled_object",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "compile",
+        "hash": "4846e64f705d60b2d095008a25975b6259baa05b6e14f6472ab80a8f4e35865a"
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "compile",
+        "model": "anthropic/claude-haiku-5.5",
+        "thinking_requested": false,
+        "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3",
+        "status": null,
+        "outcome": "successful",
+        "payload_bytes": 10893,
+        "output_budget": 5000,
+        "elapsed_seconds": 0.0009999999999763531,
+        "specialist_attempts": 0,
+        "estimated_prompt_tokens": 12995,
+        "output_reserve_tokens": 5000,
+        "context_margin_tokens": 32768,
+        "model_context_tokens": 1000000,
+        "estimated_context_fits": true,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.001",
+        "successful_cost_unknown": 0,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0,
+        "prompt_tokens": 10,
+        "completion_tokens": 5,
+        "cached_tokens": null,
+        "reasoning_tokens": null
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "effect": "observed",
+        "terminal": false,
+        "nested_source": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "effect": "observed",
+        "terminal": false,
+        "nested_source": false
+      },
+      {
+        "event": "compiled_object",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "relate",
+        "hash": "432988283268955d9d169af8ee3f4cc25fa362a12e9f78d46fced13aed705a1e"
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "relate",
+        "model": "anthropic/claude-haiku-5.5",
+        "thinking_requested": false,
+        "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd",
+        "status": null,
+        "outcome": "successful",
+        "payload_bytes": 2741,
+        "output_budget": 1800,
+        "elapsed_seconds": 0.0009999999999763531,
+        "specialist_attempts": 0,
+        "estimated_prompt_tokens": 4843,
+        "output_reserve_tokens": 1800,
+        "context_margin_tokens": 32768,
+        "model_context_tokens": 1000000,
+        "estimated_context_fits": true,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.002",
+        "successful_cost_unknown": 0,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0,
+        "prompt_tokens": 10,
+        "completion_tokens": 5,
+        "cached_tokens": null,
+        "reasoning_tokens": null
+      },
+      {
+        "event": "store_profile",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "mode": "focused_bounds",
+        "confidence": 0.25,
+        "profile_revision": 1,
+        "sample_count": 1,
+        "category_count": 1
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "effect": "observed",
+        "terminal": false,
+        "nested_source": false
+      },
+      {
+        "event": "interpretation_reused",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "reason": "fresh physical facts match the prior scoped semantic evidence"
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "effect": "observed",
+        "terminal": false,
+        "nested_source": false
+      },
+      {
+        "event": "compiled_object",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "interpret",
+        "hash": "07dd8e5b817463a304a71c3644c9d11bd5c4bc9f461ddcd1a29a62ae02fc3bf3"
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "interpret",
+        "model": "anthropic/claude-sonnet-5",
+        "thinking_requested": false,
+        "shape": "d02eed56a36f8c74392d77a52fae36e9901527c94ced0723f281842912231616",
+        "status": null,
+        "outcome": "successful",
+        "payload_bytes": 7839,
+        "output_budget": 1800,
+        "elapsed_seconds": 0.0009999999999763531,
+        "specialist_attempts": 1,
+        "estimated_prompt_tokens": 9940,
+        "output_reserve_tokens": 1800,
+        "context_margin_tokens": 32768,
+        "model_context_tokens": 1000000,
+        "estimated_context_fits": true,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.003",
+        "successful_cost_unknown": 0,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0,
+        "prompt_tokens": 10,
+        "completion_tokens": 5,
+        "cached_tokens": null,
+        "reasoning_tokens": null
+      },
+      {
+        "event": "shopper_reply",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "kind": "approval",
+        "resolved": false,
+        "request_revision": 0
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "effect": "observed",
+        "terminal": false,
+        "nested_source": false
+      },
+      {
+        "event": "compiled_object",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "interpret",
+        "hash": "ef1506b93183a3e44b61f9868edd3bead566285d51b279468947c4598140ab57"
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "interpret",
+        "model": "anthropic/claude-sonnet-5",
+        "thinking_requested": false,
+        "shape": "d02eed56a36f8c74392d77a52fae36e9901527c94ced0723f281842912231616",
+        "status": null,
+        "outcome": "successful",
+        "payload_bytes": 8230,
+        "output_budget": 1800,
+        "elapsed_seconds": 0.0009999999999763531,
+        "specialist_attempts": 2,
+        "estimated_prompt_tokens": 10331,
+        "output_reserve_tokens": 1800,
+        "context_margin_tokens": 32768,
+        "model_context_tokens": 1000000,
+        "estimated_context_fits": true,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.004",
+        "successful_cost_unknown": 0,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0,
+        "prompt_tokens": 10,
+        "completion_tokens": 5,
+        "cached_tokens": null,
+        "reasoning_tokens": null
+      },
+      {
+        "event": "shopper_reply",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "kind": "need_detail",
+        "resolved": false,
+        "request_revision": 0
+      },
+      {
+        "event": "question_blocked",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "reason": "identical resolved or unresolved proposal already asked"
+      },
+      {
+        "event": "blocked",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "reason": "unresolved request revisions"
+      }
+    ],
+    "error": null,
+    "hung": false,
+    "inferences": 4,
+    "source_sha256": "eb6788bdfb29e0ee9fa0ceeeab00a52cdca6f7b798987c34f280e4d5fcf504bb",
+    "engine": "M0",
+    "shape": "sent_and_reply"
+  },
+  {
+    "first": "Yes.",
+    "facts": {},
+    "purchases": [],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "Your requirement \"{\\\"questions_remaining\\\":2,\\\"reply\\\":\\\"Yes.\\\"}\" is still unresolved. Please state the exact required property and value for compound_reply, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+    ],
+    "replies": [
+      "Yes.",
+      "Yes."
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "widget"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "a"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "a"
+        }
+      },
+      {
+        "name": "message",
+        "args": {
+          "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+        }
+      },
+      {
+        "name": "message",
+        "args": {
+          "content": "Your requirement \"{\\\"questions_remaining\\\":2,\\\"reply\\\":\\\"Yes.\\\"}\" is still unresolved. Please state the exact required property and value for compound_reply, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+        }
+      }
+    ],
+    "events": [
+      {
+        "event": "inference_policy",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "thinking_requested": false,
+        "reference_model_ignored": false,
+        "pin": false
+      },
+      {
+        "event": "compiled_object",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "compile",
+        "hash": "4846e64f705d60b2d095008a25975b6259baa05b6e14f6472ab80a8f4e35865a"
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "compile",
+        "model": "anthropic/claude-haiku-5.5",
+        "thinking_requested": false,
+        "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3",
+        "status": null,
+        "outcome": "successful",
+        "payload_bytes": 10893,
+        "output_budget": 5000,
+        "elapsed_seconds": 0.0009999999999763531,
+        "specialist_attempts": 0,
+        "estimated_prompt_tokens": 12995,
+        "output_reserve_tokens": 5000,
+        "context_margin_tokens": 32768,
+        "model_context_tokens": 1000000,
+        "estimated_context_fits": true,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.001",
+        "successful_cost_unknown": 0,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0,
+        "prompt_tokens": 10,
+        "completion_tokens": 5,
+        "cached_tokens": null,
+        "reasoning_tokens": null
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "effect": "observed",
+        "terminal": false,
+        "nested_source": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "effect": "observed",
+        "terminal": false,
+        "nested_source": false
+      },
+      {
+        "event": "compiled_object",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "relate",
+        "hash": "432988283268955d9d169af8ee3f4cc25fa362a12e9f78d46fced13aed705a1e"
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "relate",
+        "model": "anthropic/claude-haiku-5.5",
+        "thinking_requested": false,
+        "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd",
+        "status": null,
+        "outcome": "successful",
+        "payload_bytes": 2741,
+        "output_budget": 1800,
+        "elapsed_seconds": 0.0009999999999763531,
+        "specialist_attempts": 0,
+        "estimated_prompt_tokens": 4843,
+        "output_reserve_tokens": 1800,
+        "context_margin_tokens": 32768,
+        "model_context_tokens": 1000000,
+        "estimated_context_fits": true,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.002",
+        "successful_cost_unknown": 0,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0,
+        "prompt_tokens": 10,
+        "completion_tokens": 5,
+        "cached_tokens": null,
+        "reasoning_tokens": null
+      },
+      {
+        "event": "store_profile",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "mode": "focused_bounds",
+        "confidence": 0.25,
+        "profile_revision": 1,
+        "sample_count": 1,
+        "category_count": 1
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "effect": "observed",
+        "terminal": false,
+        "nested_source": false
+      },
+      {
+        "event": "interpretation_reused",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "reason": "fresh physical facts match the prior scoped semantic evidence"
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "effect": "observed",
+        "terminal": false,
+        "nested_source": false
+      },
+      {
+        "event": "compiled_object",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "interpret",
+        "hash": "07dd8e5b817463a304a71c3644c9d11bd5c4bc9f461ddcd1a29a62ae02fc3bf3"
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "interpret",
+        "model": "anthropic/claude-sonnet-5",
+        "thinking_requested": false,
+        "shape": "d02eed56a36f8c74392d77a52fae36e9901527c94ced0723f281842912231616",
+        "status": null,
+        "outcome": "successful",
+        "payload_bytes": 7851,
+        "output_budget": 1800,
+        "elapsed_seconds": 0.0009999999999763531,
+        "specialist_attempts": 1,
+        "estimated_prompt_tokens": 9952,
+        "output_reserve_tokens": 1800,
+        "context_margin_tokens": 32768,
+        "model_context_tokens": 1000000,
+        "estimated_context_fits": true,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.003",
+        "successful_cost_unknown": 0,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0,
+        "prompt_tokens": 10,
+        "completion_tokens": 5,
+        "cached_tokens": null,
+        "reasoning_tokens": null
+      },
+      {
+        "event": "shopper_reply",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "kind": "approval",
+        "resolved": false,
+        "request_revision": 0
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "effect": "observed",
+        "terminal": false,
+        "nested_source": false
+      },
+      {
+        "event": "compiled_object",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "interpret",
+        "hash": "17ec6609ec44aa5e92e07b7a62753c4379469e912c4b2acf23ef42d470c83b3e"
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "interpret",
+        "model": "anthropic/claude-sonnet-5",
+        "thinking_requested": false,
+        "shape": "d02eed56a36f8c74392d77a52fae36e9901527c94ced0723f281842912231616",
+        "status": null,
+        "outcome": "successful",
+        "payload_bytes": 8266,
+        "output_budget": 1800,
+        "elapsed_seconds": 0.0009999999999763531,
+        "specialist_attempts": 2,
+        "estimated_prompt_tokens": 10367,
+        "output_reserve_tokens": 1800,
+        "context_margin_tokens": 32768,
+        "model_context_tokens": 1000000,
+        "estimated_context_fits": true,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.004",
+        "successful_cost_unknown": 0,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0,
+        "prompt_tokens": 10,
+        "completion_tokens": 5,
+        "cached_tokens": null,
+        "reasoning_tokens": null
+      },
+      {
+        "event": "shopper_reply",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "kind": "need_detail",
+        "resolved": false,
+        "request_revision": 0
+      },
+      {
+        "event": "question_blocked",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "reason": "identical resolved or unresolved proposal already asked"
+      },
+      {
+        "event": "blocked",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "reason": "unresolved request revisions"
+      }
+    ],
+    "error": null,
+    "hung": false,
+    "inferences": 4,
+    "source_sha256": "eb6788bdfb29e0ee9fa0ceeeab00a52cdca6f7b798987c34f280e4d5fcf504bb",
+    "engine": "M0",
+    "shape": "remaining_and_reply"
+  },
+  {
+    "first": "Yes.",
+    "facts": {},
+    "purchases": [],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "Your requirement \"{\\\"from\\\":\\\"shopper\\\",\\\"text\\\":\\\"Yes.\\\"}\" is still unresolved. Please state the exact required property and value for compound_reply, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+    ],
+    "replies": [
+      "Yes.",
+      "Yes."
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "widget"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "a"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "a"
+        }
+      },
+      {
+        "name": "message",
+        "args": {
+          "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+        }
+      },
+      {
+        "name": "message",
+        "args": {
+          "content": "Your requirement \"{\\\"from\\\":\\\"shopper\\\",\\\"text\\\":\\\"Yes.\\\"}\" is still unresolved. Please state the exact required property and value for compound_reply, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+        }
+      }
+    ],
+    "events": [
+      {
+        "event": "inference_policy",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "thinking_requested": false,
+        "reference_model_ignored": false,
+        "pin": false
+      },
+      {
+        "event": "compiled_object",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "compile",
+        "hash": "4846e64f705d60b2d095008a25975b6259baa05b6e14f6472ab80a8f4e35865a"
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "compile",
+        "model": "anthropic/claude-haiku-5.5",
+        "thinking_requested": false,
+        "shape": "007cdbc0ef08405e5495281df1f132de2626ae1e0eca5a282be1e54bbed085c3",
+        "status": null,
+        "outcome": "successful",
+        "payload_bytes": 10893,
+        "output_budget": 5000,
+        "elapsed_seconds": 0.0009999999999763531,
+        "specialist_attempts": 0,
+        "estimated_prompt_tokens": 12995,
+        "output_reserve_tokens": 5000,
+        "context_margin_tokens": 32768,
+        "model_context_tokens": 1000000,
+        "estimated_context_fits": true,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.001",
+        "successful_cost_unknown": 0,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0,
+        "prompt_tokens": 10,
+        "completion_tokens": 5,
+        "cached_tokens": null,
+        "reasoning_tokens": null
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "effect": "observed",
+        "terminal": false,
+        "nested_source": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "effect": "observed",
+        "terminal": false,
+        "nested_source": false
+      },
+      {
+        "event": "compiled_object",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "relate",
+        "hash": "432988283268955d9d169af8ee3f4cc25fa362a12e9f78d46fced13aed705a1e"
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "relate",
+        "model": "anthropic/claude-haiku-5.5",
+        "thinking_requested": false,
+        "shape": "0feb88703927ee99dc9a9214104841c38e0375496efd3bafe4b1ea6b22154ecd",
+        "status": null,
+        "outcome": "successful",
+        "payload_bytes": 2741,
+        "output_budget": 1800,
+        "elapsed_seconds": 0.0009999999999763531,
+        "specialist_attempts": 0,
+        "estimated_prompt_tokens": 4843,
+        "output_reserve_tokens": 1800,
+        "context_margin_tokens": 32768,
+        "model_context_tokens": 1000000,
+        "estimated_context_fits": true,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.002",
+        "successful_cost_unknown": 0,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0,
+        "prompt_tokens": 10,
+        "completion_tokens": 5,
+        "cached_tokens": null,
+        "reasoning_tokens": null
+      },
+      {
+        "event": "store_profile",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "mode": "focused_bounds",
+        "confidence": 0.25,
+        "profile_revision": 1,
+        "sample_count": 1,
+        "category_count": 1
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "effect": "observed",
+        "terminal": false,
+        "nested_source": false
+      },
+      {
+        "event": "interpretation_reused",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "reason": "fresh physical facts match the prior scoped semantic evidence"
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "effect": "observed",
+        "terminal": false,
+        "nested_source": false
+      },
+      {
+        "event": "compiled_object",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "interpret",
+        "hash": "07dd8e5b817463a304a71c3644c9d11bd5c4bc9f461ddcd1a29a62ae02fc3bf3"
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "interpret",
+        "model": "anthropic/claude-sonnet-5",
+        "thinking_requested": false,
+        "shape": "d02eed56a36f8c74392d77a52fae36e9901527c94ced0723f281842912231616",
+        "status": null,
+        "outcome": "successful",
+        "payload_bytes": 7845,
+        "output_budget": 1800,
+        "elapsed_seconds": 0.0009999999999763531,
+        "specialist_attempts": 1,
+        "estimated_prompt_tokens": 9946,
+        "output_reserve_tokens": 1800,
+        "context_margin_tokens": 32768,
+        "model_context_tokens": 1000000,
+        "estimated_context_fits": true,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.003",
+        "successful_cost_unknown": 0,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0,
+        "prompt_tokens": 10,
+        "completion_tokens": 5,
+        "cached_tokens": null,
+        "reasoning_tokens": null
+      },
+      {
+        "event": "shopper_reply",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "kind": "approval",
+        "resolved": false,
+        "request_revision": 0
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "effect": "observed",
+        "terminal": false,
+        "nested_source": false
+      },
+      {
+        "event": "compiled_object",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "interpret",
+        "hash": "d7295396b9afc9dbdd7bef1b2221479787ba4fcaa378717d6c0e3875cf10f4b5"
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "purpose": "interpret",
+        "model": "anthropic/claude-sonnet-5",
+        "thinking_requested": false,
+        "shape": "d02eed56a36f8c74392d77a52fae36e9901527c94ced0723f281842912231616",
+        "status": null,
+        "outcome": "successful",
+        "payload_bytes": 8288,
+        "output_budget": 1800,
+        "elapsed_seconds": 0.0009999999999763531,
+        "specialist_attempts": 2,
+        "estimated_prompt_tokens": 10389,
+        "output_reserve_tokens": 1800,
+        "context_margin_tokens": 32768,
+        "model_context_tokens": 1000000,
+        "estimated_context_fits": true,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.004",
+        "successful_cost_unknown": 0,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0,
+        "prompt_tokens": 10,
+        "completion_tokens": 5,
+        "cached_tokens": null,
+        "reasoning_tokens": null
+      },
+      {
+        "event": "shopper_reply",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "kind": "need_detail",
+        "resolved": false,
+        "request_revision": 0
+      },
+      {
+        "event": "question_blocked",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "reason": "identical resolved or unresolved proposal already asked"
+      },
+      {
+        "event": "blocked",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.constraint_table.v14",
+        "reason": "unresolved request revisions"
+      }
+    ],
+    "error": null,
+    "hung": false,
+    "inferences": 4,
+    "source_sha256": "eb6788bdfb29e0ee9fa0ceeeab00a52cdca6f7b798987c34f280e4d5fcf504bb",
+    "engine": "M0",
+    "shape": "from_and_text"
+  },
+  {
+    "first": "Yes.",
+    "facts": {},
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "replies": [
+      "Yes."
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "widget"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "a"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "a"
+        }
+      },
+      {
+        "name": "message",
+        "args": {
+          "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "a"
+        }
+      },
+      {
+        "name": "buy",
+        "args": {
+          "product_id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "events": [
+      {
+        "event": "inference_policy",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "thinking_requested": false,
+        "reference_model_ignored": false,
+        "pin": false
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "purpose": "compile",
+        "model": "anthropic/claude-haiku-5.5",
+        "thinking_requested": false,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.001",
+        "cost_unknown": false,
+        "delivered": true,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "effect": "observed",
+        "terminal": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "effect": "observed",
+        "terminal": false
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "purpose": "relate",
+        "model": "anthropic/claude-haiku-5.5",
+        "thinking_requested": false,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.002",
+        "cost_unknown": false,
+        "delivered": true,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0
+      },
+      {
+        "event": "store_profile",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "outcome": "widgets",
+        "confidence": 0.25,
+        "categories": {
+          "widgets": [
+            {
+              "source": "2",
+              "fields": [],
+              "title": "Widget A"
+            }
+          ]
+        },
+        "revision": 1,
+        "provisional": true,
+        "strategy_mode": "observed_constraint_propagation"
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "effect": "observed",
+        "terminal": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "effect": "observed",
+        "terminal": false
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "purpose": "reply",
+        "model": "anthropic/claude-sonnet-5",
+        "thinking_requested": false,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.003",
+        "cost_unknown": false,
+        "delivered": true,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "effect": "observed",
+        "terminal": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "effect": "terminal",
+        "terminal": true
+      }
+    ],
+    "error": null,
+    "hung": false,
+    "inferences": 3,
+    "source_sha256": "3d3001d73a82a6efd16bc9e1c95174736c4f1b3e537a6cb0d4bfc233f87d11ea",
+    "engine": "M1",
+    "shape": "string"
+  },
+  {
+    "first": "Yes.",
+    "facts": {},
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "replies": [
+      "Yes."
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "widget"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "a"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "a"
+        }
+      },
+      {
+        "name": "message",
+        "args": {
+          "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "a"
+        }
+      },
+      {
+        "name": "buy",
+        "args": {
+          "product_id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "events": [
+      {
+        "event": "inference_policy",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "thinking_requested": false,
+        "reference_model_ignored": false,
+        "pin": false
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "purpose": "compile",
+        "model": "anthropic/claude-haiku-5.5",
+        "thinking_requested": false,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.001",
+        "cost_unknown": false,
+        "delivered": true,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "effect": "observed",
+        "terminal": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "effect": "observed",
+        "terminal": false
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "purpose": "relate",
+        "model": "anthropic/claude-haiku-5.5",
+        "thinking_requested": false,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.002",
+        "cost_unknown": false,
+        "delivered": true,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0
+      },
+      {
+        "event": "store_profile",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "outcome": "widgets",
+        "confidence": 0.25,
+        "categories": {
+          "widgets": [
+            {
+              "source": "2",
+              "fields": [],
+              "title": "Widget A"
+            }
+          ]
+        },
+        "revision": 1,
+        "provisional": true,
+        "strategy_mode": "observed_constraint_propagation"
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "effect": "observed",
+        "terminal": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "effect": "observed",
+        "terminal": false
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "purpose": "reply",
+        "model": "anthropic/claude-sonnet-5",
+        "thinking_requested": false,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.003",
+        "cost_unknown": false,
+        "delivered": true,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "effect": "observed",
+        "terminal": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "effect": "terminal",
+        "terminal": true
+      }
+    ],
+    "error": null,
+    "hung": false,
+    "inferences": 3,
+    "source_sha256": "3d3001d73a82a6efd16bc9e1c95174736c4f1b3e537a6cb0d4bfc233f87d11ea",
+    "engine": "M1",
+    "shape": "reply_only"
+  },
+  {
+    "first": "Yes.",
+    "facts": {},
+    "purchases": [],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "replies": [
+      "Yes."
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "widget"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "a"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "a"
+        }
+      },
+      {
+        "name": "message",
+        "args": {
+          "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+        }
+      }
+    ],
+    "events": [
+      {
+        "event": "inference_policy",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "thinking_requested": false,
+        "reference_model_ignored": false,
+        "pin": false
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "purpose": "compile",
+        "model": "anthropic/claude-haiku-5.5",
+        "thinking_requested": false,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.001",
+        "cost_unknown": false,
+        "delivered": true,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "effect": "observed",
+        "terminal": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "effect": "observed",
+        "terminal": false
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "purpose": "relate",
+        "model": "anthropic/claude-haiku-5.5",
+        "thinking_requested": false,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.002",
+        "cost_unknown": false,
+        "delivered": true,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0
+      },
+      {
+        "event": "store_profile",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "outcome": "widgets",
+        "confidence": 0.25,
+        "categories": {
+          "widgets": [
+            {
+              "source": "2",
+              "fields": [],
+              "title": "Widget A"
+            }
+          ]
+        },
+        "revision": 1,
+        "provisional": true,
+        "strategy_mode": "observed_constraint_propagation"
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "effect": "observed",
+        "terminal": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "effect": "observed",
+        "terminal": false
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "purpose": "reply",
+        "model": "anthropic/claude-sonnet-5",
+        "thinking_requested": false,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.003",
+        "cost_unknown": false,
+        "delivered": true,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0
+      },
+      {
+        "event": "blocked",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "reason": "required consent or procedure unresolved"
+      }
+    ],
+    "error": null,
+    "hung": false,
+    "inferences": 3,
+    "source_sha256": "3d3001d73a82a6efd16bc9e1c95174736c4f1b3e537a6cb0d4bfc233f87d11ea",
+    "engine": "M1",
+    "shape": "sent_and_reply"
+  },
+  {
+    "first": "Yes.",
+    "facts": {},
+    "purchases": [],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "replies": [
+      "Yes."
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "widget"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "a"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "a"
+        }
+      },
+      {
+        "name": "message",
+        "args": {
+          "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+        }
+      }
+    ],
+    "events": [
+      {
+        "event": "inference_policy",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "thinking_requested": false,
+        "reference_model_ignored": false,
+        "pin": false
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "purpose": "compile",
+        "model": "anthropic/claude-haiku-5.5",
+        "thinking_requested": false,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.001",
+        "cost_unknown": false,
+        "delivered": true,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "effect": "observed",
+        "terminal": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "effect": "observed",
+        "terminal": false
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "purpose": "relate",
+        "model": "anthropic/claude-haiku-5.5",
+        "thinking_requested": false,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.002",
+        "cost_unknown": false,
+        "delivered": true,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0
+      },
+      {
+        "event": "store_profile",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "outcome": "widgets",
+        "confidence": 0.25,
+        "categories": {
+          "widgets": [
+            {
+              "source": "2",
+              "fields": [],
+              "title": "Widget A"
+            }
+          ]
+        },
+        "revision": 1,
+        "provisional": true,
+        "strategy_mode": "observed_constraint_propagation"
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "effect": "observed",
+        "terminal": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "effect": "observed",
+        "terminal": false
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "purpose": "reply",
+        "model": "anthropic/claude-sonnet-5",
+        "thinking_requested": false,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.003",
+        "cost_unknown": false,
+        "delivered": true,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0
+      },
+      {
+        "event": "blocked",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "reason": "required consent or procedure unresolved"
+      }
+    ],
+    "error": null,
+    "hung": false,
+    "inferences": 3,
+    "source_sha256": "3d3001d73a82a6efd16bc9e1c95174736c4f1b3e537a6cb0d4bfc233f87d11ea",
+    "engine": "M1",
+    "shape": "remaining_and_reply"
+  },
+  {
+    "first": "Yes.",
+    "facts": {},
+    "purchases": [],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "replies": [
+      "Yes."
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "widget"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "a"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "a"
+        }
+      },
+      {
+        "name": "message",
+        "args": {
+          "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+        }
+      }
+    ],
+    "events": [
+      {
+        "event": "inference_policy",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "thinking_requested": false,
+        "reference_model_ignored": false,
+        "pin": false
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "purpose": "compile",
+        "model": "anthropic/claude-haiku-5.5",
+        "thinking_requested": false,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.001",
+        "cost_unknown": false,
+        "delivered": true,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "effect": "observed",
+        "terminal": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "effect": "observed",
+        "terminal": false
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "purpose": "relate",
+        "model": "anthropic/claude-haiku-5.5",
+        "thinking_requested": false,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.002",
+        "cost_unknown": false,
+        "delivered": true,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0
+      },
+      {
+        "event": "store_profile",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "outcome": "widgets",
+        "confidence": 0.25,
+        "categories": {
+          "widgets": [
+            {
+              "source": "2",
+              "fields": [],
+              "title": "Widget A"
+            }
+          ]
+        },
+        "revision": 1,
+        "provisional": true,
+        "strategy_mode": "observed_constraint_propagation"
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "effect": "observed",
+        "terminal": false
+      },
+      {
+        "event": "action_outcome",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "effect": "observed",
+        "terminal": false
+      },
+      {
+        "event": "inference",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "purpose": "reply",
+        "model": "anthropic/claude-sonnet-5",
+        "thinking_requested": false,
+        "cost_usd": "0.001",
+        "reported_cost_usd": "0.003",
+        "cost_unknown": false,
+        "delivered": true,
+        "transport_cost_unknown": 0,
+        "rejected_cost_unknown": 0
+      },
+      {
+        "event": "blocked",
+        "family": "multi_optimizer",
+        "implementation": "multi_optimizer.basket_frontier.v12",
+        "reason": "required consent or procedure unresolved"
+      }
+    ],
+    "error": null,
+    "hung": false,
+    "inferences": 3,
+    "source_sha256": "3d3001d73a82a6efd16bc9e1c95174736c4f1b3e537a6cb0d4bfc233f87d11ea",
+    "engine": "M1",
+    "shape": "from_and_text"
+  }
+]

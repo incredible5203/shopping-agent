@@ -1,0 +1,33 @@
+0 obligation search:56cc0e68dae7eee6fe914ab19afcf473cf076c3d4111dfd2d7c19dac549e7f09
+1 obligation inspect:h1
+2 obligation inspect:h2
+3 obligation inspect:h3
+4 obligation cart_view
+5 obligation cart_add:h1:h1-r
+6 obligation search:56cc0e68dae7eee6fe914ab19afcf473cf076c3d4111dfd2d7c19dac549e7f09
+7 obligation inspect:h1
+8 obligation reconcile_actual_cart
+9 obligation cart_remove:h1:h1-r
+10 obligation cart_add:h2:h2-b
+11 obligation inspect:h2
+12 obligation reconcile_actual_cart
+13 obligation cart_remove:h2:h2-b
+14 obligation cart_add:h2:h2-b
+15 obligation inspect:h2
+16 obligation reconcile_actual_cart
+17 obligation cart_remove:h2:h2-b
+18 obligation cart_add:h2:h2-b
+19 obligation inspect:h2
+20 obligation reconcile_actual_cart
+21 obligation cart_remove:h2:h2-b
+22 obligation cart_add:h2:h2-b
+23 obligation reconcile_actual_cart
+24 obligation cart_remove:h2:h2-b
+25 obligation cart_add:h3:h3-r
+26 obligation inspect:h2
+27 obligation reconcile_actual_cart
+28 obligation cart_remove:h3:h3-r
+29 obligation cart_add:h2:h2-b
+30 episode unresolved
+calls: [('search', None), ('view', None), ('view', None), ('view', None), ('inspect_cart', None), ('add_to_cart', 'h1-r'), ('search', None), ('view', None), ('inspect_cart', None), ('remove_from_cart', 'h1-r'), ('add_to_cart', 'h2-b'), ('view', None), ('inspect_cart', None), ('remove_from_cart', 'h2-b'), ('add_to_cart', 'h2-b'), ('view', None), ('inspect_cart', None), ('remove_from_cart', 'h2-b'), ('add_to_cart', 'h2-b'), ('view', None), ('inspect_cart', None), ('remove_from_cart', 'h2-b'), ('add_to_cart', 'h2-b'), ('inspect_cart', None), ('remove_from_cart', 'h2-b'), ('add_to_cart', 'h3-r'), ('view', None), ('inspect_cart', None), ('remove_from_cart', 'h3-r'), ('add_to_cart', 'h2-b')]
+outcome: UNFINISHED

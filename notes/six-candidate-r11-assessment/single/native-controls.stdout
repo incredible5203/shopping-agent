@@ -1,0 +1,23 @@
+{"revision": "current", "mode": "normal", "step_limit": 9, "search_returned_plus_complete": true, "no_message": false, "outcome": "UNFINISHED"}
+{"revision": "current", "mode": "normal", "step_limit": 14, "search_returned_plus_complete": true, "no_message": false, "outcome": "BUY h1-r"}
+{"revision": "current", "mode": "stockout", "step_limit": 30, "search_returned_plus_complete": true, "no_message": false, "outcome": "BUY h2-b"}
+{"revision": "current", "mode": "stockout", "step_limit": 30, "search_returned_plus_complete": false, "no_message": false, "outcome": "UNFINISHED"}
+{"revision": "current", "mode": "normal", "step_limit": 30, "search_returned_plus_complete": true, "no_message": true, "outcome": "UNFINISHED"}
+{"revision": "specialized", "mode": "normal", "step_limit": 9, "search_returned_plus_complete": true, "no_message": false, "outcome": "UNFINISHED"}
+{"revision": "specialized", "mode": "normal", "step_limit": 14, "search_returned_plus_complete": true, "no_message": false, "outcome": "BUY h1-r"}
+{"revision": "specialized", "mode": "stockout", "step_limit": 30, "search_returned_plus_complete": true, "no_message": false, "outcome": "BUY h2-b"}
+{"revision": "specialized", "mode": "stockout", "step_limit": 30, "search_returned_plus_complete": false, "no_message": false, "outcome": "UNFINISHED"}
+{"revision": "specialized", "mode": "normal", "step_limit": 30, "search_returned_plus_complete": true, "no_message": true, "outcome": "UNFINISHED"}
+{"revision": "common", "mode": "normal", "step_limit": 9, "search_returned_plus_complete": true, "no_message": false, "outcome": "UNFINISHED"}
+{"revision": "common", "mode": "normal", "step_limit": 14, "search_returned_plus_complete": true, "no_message": false, "outcome": "BUY h1-r"}
+{"revision": "common", "mode": "stockout", "step_limit": 30, "search_returned_plus_complete": true, "no_message": false, "outcome": "BUY h2-b"}
+{"revision": "common", "mode": "stockout", "step_limit": 30, "search_returned_plus_complete": false, "no_message": false, "outcome": "UNFINISHED"}
+{"revision": "common", "mode": "normal", "step_limit": 30, "search_returned_plus_complete": true, "no_message": true, "outcome": "UNFINISHED"}
+{"candidate": "agent.py", "case": "money_relation", "source": "My budget is around 100 credits", "answer": "At most 100 credits.", "price": 100, "purchases": [{"mode": "buy", "lines": [{"id": "a", "sku": "", "quantity": 1}]}]}
+{"candidate": "agent.py", "case": "money_relation", "source": "100 credits being my ceiling", "answer": "At most 100 credits.", "price": 100, "purchases": []}
+{"candidate": "agent.py", "case": "money_relation", "source": "no less than 100 credits", "answer": "At most 100 credits.", "price": 99, "purchases": []}
+{"candidate": "alternate.py", "case": "money_relation", "source": "My budget is around 100 credits", "answer": "At most 100 credits.", "price": 100, "purchases": [{"mode": "buy", "lines": [{"id": "a", "sku": "", "quantity": 1}]}]}
+{"candidate": "alternate.py", "case": "money_relation", "source": "100 credits being my ceiling", "answer": "At most 100 credits.", "price": 100, "purchases": []}
+{"candidate": "alternate.py", "case": "money_relation", "source": "no less than 100 credits", "answer": "At most 100 credits.", "price": 99, "purchases": []}
+{"case": "malformed_target_actual_entrypoint", "episode": [{"event": "episode", "family": "single_precision", "implementation": "single_precision.obligation_graph.v12", "step": 3, "outcome": "unresolved", "error_class": "TypeError"}]}
+source_bytes_preserved=true
