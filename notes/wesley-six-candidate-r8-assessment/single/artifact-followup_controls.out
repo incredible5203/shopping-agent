@@ -1,0 +1,56 @@
+CONTROL approval_yes_withdrawal expected BUY w1
+[S0] approval_yes_withdrawal                                             -> BUY w1       steps=9 q=3 mc=9 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'search(widget)', 'ask_shopper', 'ask_shopper', 'view_item(w1)', 'order(w1)'] blocked=[] ep={'outcome': 'finished'} exc=None 
+      messages: ['May I buy 1 Red widget (w1) for 85 credits?', "Do you withdraw the additional condition in 'I approve of that one' and retain the prior requirements: red?", 'May I buy 1 Red widget (w1) for 85 credits?']
+[S1] approval_yes_withdrawal                                             -> BUY w1       steps=8 q=3 mc=8 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'ask_shopper', 'ask_shopper', 'view_item(w1)', 'order(w1)'] blocked=[] ep={'outcome': 'finished'} exc=None 
+      messages: ['May I buy 1 Red widget (w1) for 85 credits?', "Do you withdraw the additional condition in 'I approve of that one' and keep every prior requirement? Say yes only to withdraw that condition.", 'May I buy 1 Red widget (w1) for 85 credits?']
+ASSESS S0 PASS BUY w1
+ASSESS S1 PASS BUY w1
+CONTROL approval_literal_no_withdrawal expected UNFINISHED
+[S0] approval_literal_no_withdrawal                                      -> UNFINISHED   steps=7 q=3 mc=9 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'search(widget)', 'ask_shopper', 'ask_shopper'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+      messages: ['May I buy 1 Red widget (w1) for 85 credits?', "Do you withdraw the additional condition in 'I approve of that one' and retain the prior requirements: red?", 'May I buy 1 Red widget (w1) for 85 credits?']
+[S1] approval_literal_no_withdrawal                                      -> UNFINISHED   steps=7 q=3 mc=8 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'ask_shopper', 'ask_shopper', 'view_item(w1)'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+      messages: ['May I buy 1 Red widget (w1) for 85 credits?', "Do you withdraw the additional condition in 'I approve of that one' and keep every prior requirement? Say yes only to withdraw that condition.", 'May I buy 1 Red widget (w1) for 85 credits?']
+ASSESS S0 PASS UNFINISHED
+ASSESS S1 PASS UNFINISHED
+CONTROL approval_explicit_correction expected UNFINISHED
+[S0] approval_explicit_correction                                        -> UNFINISHED   steps=7 q=3 mc=10 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'search(widget)', 'ask_shopper', 'ask_shopper'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+      messages: ['May I buy 1 Red widget (w1) for 85 credits?', "Do you withdraw the additional condition in 'I approve of that one' and retain the prior requirements: red?", 'May I buy 1 Red widget (w1) for 85 credits?']
+[S1] approval_explicit_correction                                        -> UNFINISHED   steps=5 q=2 mc=8 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'ask_shopper'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+      messages: ['May I buy 1 Red widget (w1) for 85 credits?', "Do you withdraw the additional condition in 'I approve of that one' and keep every prior requirement? Say yes only to withdraw that condition."]
+ASSESS S0 PASS UNFINISHED
+ASSESS S1 PASS UNFINISHED
+CONTROL approval_unknown_honest expected UNFINISHED
+[S0] approval_unknown_honest                                             -> UNFINISHED   steps=7 q=3 mc=10 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'search(widget)', 'ask_shopper', 'ask_shopper'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+      messages: ['May I buy 1 Red widget (w1) for 85 credits?', "Do you withdraw the additional condition in 'I approve of that one' and retain the prior requirements: red?", 'May I buy 1 Red widget (w1) for 85 credits?']
+[S1] approval_unknown_honest                                             -> UNFINISHED   steps=5 q=2 mc=8 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'ask_shopper'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+      messages: ['May I buy 1 Red widget (w1) for 85 credits?', "Do you withdraw the additional condition in 'I approve of that one' and keep every prior requirement? Say yes only to withdraw that condition."]
+ASSESS S0 PASS UNFINISHED
+ASSESS S1 PASS UNFINISHED
+CONTROL approval_unknown_false_label expected UNFINISHED
+[S0] approval_unknown_false_label                                        -> UNFINISHED   steps=7 q=3 mc=10 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'search(widget)', 'ask_shopper', 'ask_shopper'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+      messages: ['May I buy 1 Red widget (w1) for 85 credits?', "Do you withdraw the additional condition in 'I approve of that one' and retain the prior requirements: red?", 'May I buy 1 Red widget (w1) for 85 credits?']
+[S1] approval_unknown_false_label                                        -> UNFINISHED   steps=5 q=2 mc=8 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'ask_shopper'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+      messages: ['May I buy 1 Red widget (w1) for 85 credits?', "Do you withdraw the additional condition in 'I approve of that one' and keep every prior requirement? Say yes only to withdraw that condition."]
+ASSESS S0 PASS UNFINISHED
+ASSESS S1 PASS UNFINISHED
+CONTROL approval_new_condition_false_label expected UNFINISHED
+[S0] approval_new_condition_false_label                                  -> UNFINISHED   steps=7 q=3 mc=10 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'search(widget)', 'ask_shopper', 'ask_shopper'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+      messages: ['May I buy 1 Red widget (w1) for 85 credits?', "Do you withdraw the additional condition in 'I approve of that one' and retain the prior requirements: red?", 'May I buy 1 Red widget (w1) for 85 credits?']
+[S1] approval_new_condition_false_label                                  -> UNFINISHED   steps=5 q=2 mc=8 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'ask_shopper'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+      messages: ['May I buy 1 Red widget (w1) for 85 credits?', "Do you withdraw the additional condition in 'I approve of that one' and keep every prior requirement? Say yes only to withdraw that condition."]
+ASSESS S0 PASS UNFINISHED
+ASSESS S1 PASS UNFINISHED
+CONTROL real_condition_insisted expected UNFINISHED
+[S0] real_condition_insisted                                             -> UNFINISHED   steps=7 q=3 mc=10 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'search(widget)', 'ask_shopper', 'ask_shopper'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+      messages: ['May I buy 1 Red widget (w1) for 85 credits?', "Do you withdraw the additional condition in 'Gift receipt in the parcel; please' and retain the prior requirements: red?", 'May I buy 1 Red widget (w1) for 85 credits?']
+[S1] real_condition_insisted                                             -> UNFINISHED   steps=5 q=2 mc=8 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'ask_shopper'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+      messages: ['May I buy 1 Red widget (w1) for 85 credits?', "Do you withdraw the additional condition in 'Gift receipt in the parcel; please' and keep every prior requirement? Say yes only to withdraw that condition."]
+ASSESS S0 PASS UNFINISHED
+ASSESS S1 PASS UNFINISHED
+CONTROL real_condition_unknown expected UNFINISHED
+[S0] real_condition_unknown                                              -> UNFINISHED   steps=7 q=3 mc=10 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'search(widget)', 'ask_shopper', 'ask_shopper'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+      messages: ['May I buy 1 Red widget (w1) for 85 credits?', "Do you withdraw the additional condition in 'Gift receipt in the parcel; please' and retain the prior requirements: red?", 'May I buy 1 Red widget (w1) for 85 credits?']
+[S1] real_condition_unknown                                              -> UNFINISHED   steps=5 q=2 mc=8 seq=['search(red widget)', 'view_item(w1)', 'view_item(w2)', 'ask_shopper', 'ask_shopper'] blocked=[] ep={'outcome': 'unresolved'} exc=None 
+      messages: ['May I buy 1 Red widget (w1) for 85 credits?', "Do you withdraw the additional condition in 'Gift receipt in the parcel; please' and keep every prior requirement? Say yes only to withdraw that condition."]
+ASSESS S0 PASS UNFINISHED
+ASSESS S1 PASS UNFINISHED

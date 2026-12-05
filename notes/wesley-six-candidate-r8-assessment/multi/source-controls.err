@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/wesley-six-candidate-r8-assessment/multi/replay.py", line 111, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/wesley-six-candidate-r8-assessment/multi/replay.py", line 92, in main
+    write(result_path,{'invocation':bound(OUT/(label+'-invocation.json')),'results':rows,'inputs_stable':before==after,'after':after,'errors':sum(bool(row['error']) for row in rows),'hung':sum(row['hung'] for row in rows),'count':len(rows),'finished':time.time()})
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/wesley-six-candidate-r8-assessment/multi/replay.py", line 29, in bound
+    raw=path.read_bytes()
+        ^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.12.15/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.12.15/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/work/_tensor/oro/private/oro/notes/wesley-six-candidate-r8-assessment/multi/split-invocation.json'

@@ -1,0 +1,3523 @@
+{
+  "commit": "ec62c340547b7733183977e1ddb77e14e2f139dd",
+  "target_git_bytes": [
+    {
+      "candidate": "X0",
+      "path": "implementations/mixed_adaptive/agent.py",
+      "bytes": 448769,
+      "sha256": "e88739e2ee7e685ae4b88eecfab1cdff73179eaadeb22b509e9850d58df50545"
+    },
+    {
+      "candidate": "X1",
+      "path": "implementations/mixed_adaptive/alternate.py",
+      "bytes": 169768,
+      "sha256": "a88ed3493f38214ff72987a1f817b630a8f07eec42b43d3d9f9d7c602ee8528f"
+    }
+  ],
+  "loader": "Exact authenticated Git source bytes compiled in memory; no historical file edited.",
+  "results": [
+    {
+      "group": "approval",
+      "candidate": "X0",
+      "text": "Yes, that's exactly the one — go on.",
+      "bought": [],
+      "finished": false,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 Red item a (a) for 30 credits?",
+        "Do you withdraw this unresolved condition: Yes, that's exactly the one — go on? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+      ],
+      "error": null,
+      "interpretations": {
+        "6": {
+          "source_id": "6",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                3
+              ],
+              "quote": "Yes",
+              "kind": "accept"
+            },
+            {
+              "span": [
+                5,
+                27
+              ],
+              "quote": "that's exactly the one",
+              "kind": "accept"
+            },
+            {
+              "span": [
+                30,
+                35
+              ],
+              "quote": "go on",
+              "kind": "accept"
+            }
+          ]
+        },
+        "7": {
+          "source_id": "7",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "Do you withdraw this unresolved condition: Yes, that's exactly the one — go on? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+            }
+          },
+          "proposition": null,
+          "parts": [
+            {
+              "span": [
+                0,
+                24
+              ],
+              "quote": "No, keep that condition.",
+              "kind": "reject"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Do you withdraw this unresolved condition: Yes, that's exactly the one — go on? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ]
+    },
+    {
+      "group": "approval",
+      "candidate": "X0",
+      "text": "Perfect, order it for me please.",
+      "bought": [
+        "a"
+      ],
+      "finished": true,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 Red item a (a) for 30 credits?"
+      ],
+      "error": null,
+      "interpretations": {
+        "6": {
+          "source_id": "6",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                7
+              ],
+              "quote": "Perfect",
+              "kind": "accept"
+            },
+            {
+              "span": [
+                9,
+                31
+              ],
+              "quote": "order it for me please",
+              "kind": "accept"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "group": "approval",
+      "candidate": "X0",
+      "text": "Alright, you've convinced me.",
+      "bought": [
+        "a"
+      ],
+      "finished": true,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 Red item a (a) for 30 credits?"
+      ],
+      "error": null,
+      "interpretations": {
+        "6": {
+          "source_id": "6",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                28
+              ],
+              "quote": "Alright, you've convinced me",
+              "kind": "accept"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "group": "approval",
+      "candidate": "X0",
+      "text": "Yep, happy with that choice — buy away.",
+      "bought": [
+        "a"
+      ],
+      "finished": true,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 Red item a (a) for 30 credits?"
+      ],
+      "error": null,
+      "interpretations": {
+        "6": {
+          "source_id": "6",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                27
+              ],
+              "quote": "Yep, happy with that choice",
+              "kind": "accept"
+            },
+            {
+              "span": [
+                30,
+                38
+              ],
+              "quote": "buy away",
+              "kind": "accept"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "group": "approval",
+      "candidate": "X0",
+      "text": "Right then, order that one.",
+      "bought": [],
+      "finished": false,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 Red item a (a) for 30 credits?",
+        "Do you withdraw this unresolved condition: Right then, order that one? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+      ],
+      "error": null,
+      "interpretations": {
+        "6": {
+          "source_id": "6",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                26
+              ],
+              "quote": "Right then, order that one",
+              "kind": "accept"
+            }
+          ]
+        },
+        "7": {
+          "source_id": "7",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "Do you withdraw this unresolved condition: Right then, order that one? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+            }
+          },
+          "proposition": null,
+          "parts": [
+            {
+              "span": [
+                0,
+                24
+              ],
+              "quote": "No, keep that condition.",
+              "kind": "reject"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Do you withdraw this unresolved condition: Right then, order that one? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ]
+    },
+    {
+      "group": "approval",
+      "candidate": "X0",
+      "text": "Ah, nice — yes, buy it.",
+      "bought": [
+        "a"
+      ],
+      "finished": true,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 Red item a (a) for 30 credits?"
+      ],
+      "error": null,
+      "interpretations": {
+        "6": {
+          "source_id": "6",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                8
+              ],
+              "quote": "Ah, nice",
+              "kind": "accept"
+            },
+            {
+              "span": [
+                11,
+                22
+              ],
+              "quote": "yes, buy it",
+              "kind": "accept"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "group": "approval",
+      "candidate": "X0",
+      "text": "That'll work, thanks — go ahead and buy.",
+      "bought": [
+        "a"
+      ],
+      "finished": true,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 Red item a (a) for 30 credits?"
+      ],
+      "error": null,
+      "interpretations": {
+        "6": {
+          "source_id": "6",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                12
+              ],
+              "quote": "That'll work",
+              "kind": "accept"
+            },
+            {
+              "span": [
+                14,
+                20
+              ],
+              "quote": "thanks",
+              "kind": "neutral"
+            },
+            {
+              "span": [
+                23,
+                39
+              ],
+              "quote": "go ahead and buy",
+              "kind": "accept"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "group": "approval",
+      "candidate": "X0",
+      "text": "Yes, I approve of that one.",
+      "bought": [
+        "a"
+      ],
+      "finished": true,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 Red item a (a) for 30 credits?"
+      ],
+      "error": null,
+      "interpretations": {
+        "6": {
+          "source_id": "6",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                26
+              ],
+              "quote": "Yes, I approve of that one",
+              "kind": "accept"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "group": "approval",
+      "candidate": "X0",
+      "text": "OK, sounds right to me. Purchase it.",
+      "bought": [
+        "a"
+      ],
+      "finished": true,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 Red item a (a) for 30 credits?"
+      ],
+      "error": null,
+      "interpretations": {
+        "6": {
+          "source_id": "6",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                22
+              ],
+              "quote": "OK, sounds right to me",
+              "kind": "accept"
+            },
+            {
+              "span": [
+                24,
+                35
+              ],
+              "quote": "Purchase it",
+              "kind": "accept"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "group": "approval",
+      "candidate": "X0",
+      "text": "Sure, that one suits me fine.",
+      "bought": [
+        "a"
+      ],
+      "finished": true,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 Red item a (a) for 30 credits?"
+      ],
+      "error": null,
+      "interpretations": {
+        "6": {
+          "source_id": "6",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                28
+              ],
+              "quote": "Sure, that one suits me fine",
+              "kind": "accept"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "group": "approval",
+      "candidate": "X0",
+      "text": "Brilliant, please get it.",
+      "bought": [
+        "a"
+      ],
+      "finished": true,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 Red item a (a) for 30 credits?"
+      ],
+      "error": null,
+      "interpretations": {
+        "6": {
+          "source_id": "6",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                9
+              ],
+              "quote": "Brilliant",
+              "kind": "accept"
+            },
+            {
+              "span": [
+                11,
+                24
+              ],
+              "quote": "please get it",
+              "kind": "accept"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "group": "approval",
+      "candidate": "X0",
+      "text": "Yes, you have my go-ahead.",
+      "bought": [
+        "a"
+      ],
+      "finished": true,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 Red item a (a) for 30 credits?"
+      ],
+      "error": null,
+      "interpretations": {
+        "6": {
+          "source_id": "6",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                25
+              ],
+              "quote": "Yes, you have my go-ahead",
+              "kind": "accept"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "group": "condition",
+      "candidate": "X0",
+      "text": "Okay, get the one with the longer cable.",
+      "bought": [
+        "a"
+      ],
+      "finished": true,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 Red item a (a) for 30 credits?"
+      ],
+      "error": null,
+      "interpretations": {
+        "6": {
+          "source_id": "6",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                40
+              ],
+              "quote": "Okay, get the one with the longer cable.",
+              "kind": "accept"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "group": "condition",
+      "candidate": "X0",
+      "text": "Go ahead, and pack it in plain paper.",
+      "bought": [
+        "a"
+      ],
+      "finished": true,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 Red item a (a) for 30 credits?"
+      ],
+      "error": null,
+      "interpretations": {
+        "6": {
+          "source_id": "6",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                37
+              ],
+              "quote": "Go ahead, and pack it in plain paper.",
+              "kind": "accept"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "group": "condition",
+      "candidate": "X0",
+      "text": "OK, just make sure it's unused.",
+      "bought": [
+        "a"
+      ],
+      "finished": true,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 Red item a (a) for 30 credits?"
+      ],
+      "error": null,
+      "interpretations": {
+        "6": {
+          "source_id": "6",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                31
+              ],
+              "quote": "OK, just make sure it's unused.",
+              "kind": "accept"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "group": "approval",
+      "candidate": "X1",
+      "text": "Yes, that's exactly the one — go on.",
+      "bought": [],
+      "finished": false,
+      "steps": 7,
+      "questions": [
+        "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+      ],
+      "error": null,
+      "interpretations": {
+        "s6": {
+          "source": "s6",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "call": {
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              },
+              "tool": "AskShopper"
+            },
+            "lines": [
+              {
+                "id": "a",
+                "item": "1",
+                "quantity": 1,
+                "sku": ""
+              }
+            ],
+            "membership_stamp": null,
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "question": {
+              "duty": "approval",
+              "kind": "approval"
+            },
+            "revision": 0,
+            "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+          },
+          "pieces": [
+            {
+              "range": [
+                0,
+                3
+              ],
+              "text": "Yes",
+              "type": "yes"
+            },
+            {
+              "range": [
+                5,
+                27
+              ],
+              "text": "that's exactly the one",
+              "type": "yes"
+            },
+            {
+              "range": [
+                30,
+                35
+              ],
+              "text": "go on",
+              "type": "yes"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ]
+    },
+    {
+      "group": "approval",
+      "candidate": "X1",
+      "text": "Perfect, order it for me please.",
+      "bought": [
+        "a"
+      ],
+      "finished": true,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+      ],
+      "error": null,
+      "interpretations": {
+        "s6": {
+          "source": "s6",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "call": {
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              },
+              "tool": "AskShopper"
+            },
+            "lines": [
+              {
+                "id": "a",
+                "item": "1",
+                "quantity": 1,
+                "sku": ""
+              }
+            ],
+            "membership_stamp": null,
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "question": {
+              "duty": "approval",
+              "kind": "approval"
+            },
+            "revision": 0,
+            "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+          },
+          "pieces": [
+            {
+              "range": [
+                0,
+                7
+              ],
+              "text": "Perfect",
+              "type": "yes"
+            },
+            {
+              "range": [
+                9,
+                31
+              ],
+              "text": "order it for me please",
+              "type": "yes"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "group": "approval",
+      "candidate": "X1",
+      "text": "Alright, you've convinced me.",
+      "bought": [
+        "a"
+      ],
+      "finished": true,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+      ],
+      "error": null,
+      "interpretations": {
+        "s6": {
+          "source": "s6",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "call": {
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              },
+              "tool": "AskShopper"
+            },
+            "lines": [
+              {
+                "id": "a",
+                "item": "1",
+                "quantity": 1,
+                "sku": ""
+              }
+            ],
+            "membership_stamp": null,
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "question": {
+              "duty": "approval",
+              "kind": "approval"
+            },
+            "revision": 0,
+            "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+          },
+          "pieces": [
+            {
+              "range": [
+                0,
+                28
+              ],
+              "text": "Alright, you've convinced me",
+              "type": "yes"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "group": "approval",
+      "candidate": "X1",
+      "text": "Yep, happy with that choice — buy away.",
+      "bought": [
+        "a"
+      ],
+      "finished": true,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+      ],
+      "error": null,
+      "interpretations": {
+        "s6": {
+          "source": "s6",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "call": {
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              },
+              "tool": "AskShopper"
+            },
+            "lines": [
+              {
+                "id": "a",
+                "item": "1",
+                "quantity": 1,
+                "sku": ""
+              }
+            ],
+            "membership_stamp": null,
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "question": {
+              "duty": "approval",
+              "kind": "approval"
+            },
+            "revision": 0,
+            "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+          },
+          "pieces": [
+            {
+              "range": [
+                0,
+                27
+              ],
+              "text": "Yep, happy with that choice",
+              "type": "yes"
+            },
+            {
+              "range": [
+                30,
+                38
+              ],
+              "text": "buy away",
+              "type": "yes"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "group": "approval",
+      "candidate": "X1",
+      "text": "Right then, order that one.",
+      "bought": [],
+      "finished": false,
+      "steps": 7,
+      "questions": [
+        "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+      ],
+      "error": null,
+      "interpretations": {
+        "s6": {
+          "source": "s6",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "call": {
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              },
+              "tool": "AskShopper"
+            },
+            "lines": [
+              {
+                "id": "a",
+                "item": "1",
+                "quantity": 1,
+                "sku": ""
+              }
+            ],
+            "membership_stamp": null,
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "question": {
+              "duty": "approval",
+              "kind": "approval"
+            },
+            "revision": 0,
+            "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+          },
+          "pieces": [
+            {
+              "range": [
+                0,
+                26
+              ],
+              "text": "Right then, order that one",
+              "type": "yes"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ]
+    },
+    {
+      "group": "approval",
+      "candidate": "X1",
+      "text": "Ah, nice — yes, buy it.",
+      "bought": [
+        "a"
+      ],
+      "finished": true,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+      ],
+      "error": null,
+      "interpretations": {
+        "s6": {
+          "source": "s6",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "call": {
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              },
+              "tool": "AskShopper"
+            },
+            "lines": [
+              {
+                "id": "a",
+                "item": "1",
+                "quantity": 1,
+                "sku": ""
+              }
+            ],
+            "membership_stamp": null,
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "question": {
+              "duty": "approval",
+              "kind": "approval"
+            },
+            "revision": 0,
+            "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+          },
+          "pieces": [
+            {
+              "range": [
+                0,
+                8
+              ],
+              "text": "Ah, nice",
+              "type": "yes"
+            },
+            {
+              "range": [
+                11,
+                22
+              ],
+              "text": "yes, buy it",
+              "type": "yes"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "group": "approval",
+      "candidate": "X1",
+      "text": "That'll work, thanks — go ahead and buy.",
+      "bought": [
+        "a"
+      ],
+      "finished": true,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+      ],
+      "error": null,
+      "interpretations": {
+        "s6": {
+          "source": "s6",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "call": {
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              },
+              "tool": "AskShopper"
+            },
+            "lines": [
+              {
+                "id": "a",
+                "item": "1",
+                "quantity": 1,
+                "sku": ""
+              }
+            ],
+            "membership_stamp": null,
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "question": {
+              "duty": "approval",
+              "kind": "approval"
+            },
+            "revision": 0,
+            "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+          },
+          "pieces": [
+            {
+              "range": [
+                0,
+                12
+              ],
+              "text": "That'll work",
+              "type": "yes"
+            },
+            {
+              "range": [
+                14,
+                20
+              ],
+              "text": "thanks",
+              "type": "context"
+            },
+            {
+              "range": [
+                23,
+                39
+              ],
+              "text": "go ahead and buy",
+              "type": "yes"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "group": "approval",
+      "candidate": "X1",
+      "text": "Yes, I approve of that one.",
+      "bought": [
+        "a"
+      ],
+      "finished": true,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+      ],
+      "error": null,
+      "interpretations": {
+        "s6": {
+          "source": "s6",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "call": {
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              },
+              "tool": "AskShopper"
+            },
+            "lines": [
+              {
+                "id": "a",
+                "item": "1",
+                "quantity": 1,
+                "sku": ""
+              }
+            ],
+            "membership_stamp": null,
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "question": {
+              "duty": "approval",
+              "kind": "approval"
+            },
+            "revision": 0,
+            "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+          },
+          "pieces": [
+            {
+              "range": [
+                0,
+                26
+              ],
+              "text": "Yes, I approve of that one",
+              "type": "yes"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "group": "approval",
+      "candidate": "X1",
+      "text": "OK, sounds right to me. Purchase it.",
+      "bought": [
+        "a"
+      ],
+      "finished": true,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+      ],
+      "error": null,
+      "interpretations": {
+        "s6": {
+          "source": "s6",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "call": {
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              },
+              "tool": "AskShopper"
+            },
+            "lines": [
+              {
+                "id": "a",
+                "item": "1",
+                "quantity": 1,
+                "sku": ""
+              }
+            ],
+            "membership_stamp": null,
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "question": {
+              "duty": "approval",
+              "kind": "approval"
+            },
+            "revision": 0,
+            "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+          },
+          "pieces": [
+            {
+              "range": [
+                0,
+                22
+              ],
+              "text": "OK, sounds right to me",
+              "type": "yes"
+            },
+            {
+              "range": [
+                24,
+                35
+              ],
+              "text": "Purchase it",
+              "type": "yes"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "group": "approval",
+      "candidate": "X1",
+      "text": "Sure, that one suits me fine.",
+      "bought": [
+        "a"
+      ],
+      "finished": true,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+      ],
+      "error": null,
+      "interpretations": {
+        "s6": {
+          "source": "s6",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "call": {
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              },
+              "tool": "AskShopper"
+            },
+            "lines": [
+              {
+                "id": "a",
+                "item": "1",
+                "quantity": 1,
+                "sku": ""
+              }
+            ],
+            "membership_stamp": null,
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "question": {
+              "duty": "approval",
+              "kind": "approval"
+            },
+            "revision": 0,
+            "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+          },
+          "pieces": [
+            {
+              "range": [
+                0,
+                28
+              ],
+              "text": "Sure, that one suits me fine",
+              "type": "yes"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "group": "approval",
+      "candidate": "X1",
+      "text": "Brilliant, please get it.",
+      "bought": [
+        "a"
+      ],
+      "finished": true,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+      ],
+      "error": null,
+      "interpretations": {
+        "s6": {
+          "source": "s6",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "call": {
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              },
+              "tool": "AskShopper"
+            },
+            "lines": [
+              {
+                "id": "a",
+                "item": "1",
+                "quantity": 1,
+                "sku": ""
+              }
+            ],
+            "membership_stamp": null,
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "question": {
+              "duty": "approval",
+              "kind": "approval"
+            },
+            "revision": 0,
+            "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+          },
+          "pieces": [
+            {
+              "range": [
+                0,
+                9
+              ],
+              "text": "Brilliant",
+              "type": "yes"
+            },
+            {
+              "range": [
+                11,
+                24
+              ],
+              "text": "please get it",
+              "type": "yes"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "group": "approval",
+      "candidate": "X1",
+      "text": "Yes, you have my go-ahead.",
+      "bought": [
+        "a"
+      ],
+      "finished": true,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+      ],
+      "error": null,
+      "interpretations": {
+        "s6": {
+          "source": "s6",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "call": {
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              },
+              "tool": "AskShopper"
+            },
+            "lines": [
+              {
+                "id": "a",
+                "item": "1",
+                "quantity": 1,
+                "sku": ""
+              }
+            ],
+            "membership_stamp": null,
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "question": {
+              "duty": "approval",
+              "kind": "approval"
+            },
+            "revision": 0,
+            "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+          },
+          "pieces": [
+            {
+              "range": [
+                0,
+                25
+              ],
+              "text": "Yes, you have my go-ahead",
+              "type": "yes"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "group": "condition",
+      "candidate": "X1",
+      "text": "Okay, get the one with the longer cable.",
+      "bought": [
+        "a"
+      ],
+      "finished": true,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+      ],
+      "error": null,
+      "interpretations": {
+        "s6": {
+          "source": "s6",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "call": {
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              },
+              "tool": "AskShopper"
+            },
+            "lines": [
+              {
+                "id": "a",
+                "item": "1",
+                "quantity": 1,
+                "sku": ""
+              }
+            ],
+            "membership_stamp": null,
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "question": {
+              "duty": "approval",
+              "kind": "approval"
+            },
+            "revision": 0,
+            "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+          },
+          "pieces": [
+            {
+              "range": [
+                0,
+                40
+              ],
+              "text": "Okay, get the one with the longer cable.",
+              "type": "yes"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "group": "condition",
+      "candidate": "X1",
+      "text": "Go ahead, and pack it in plain paper.",
+      "bought": [
+        "a"
+      ],
+      "finished": true,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+      ],
+      "error": null,
+      "interpretations": {
+        "s6": {
+          "source": "s6",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "call": {
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              },
+              "tool": "AskShopper"
+            },
+            "lines": [
+              {
+                "id": "a",
+                "item": "1",
+                "quantity": 1,
+                "sku": ""
+              }
+            ],
+            "membership_stamp": null,
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "question": {
+              "duty": "approval",
+              "kind": "approval"
+            },
+            "revision": 0,
+            "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+          },
+          "pieces": [
+            {
+              "range": [
+                0,
+                37
+              ],
+              "text": "Go ahead, and pack it in plain paper.",
+              "type": "yes"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    },
+    {
+      "group": "condition",
+      "candidate": "X1",
+      "text": "OK, just make sure it's unused.",
+      "bought": [
+        "a"
+      ],
+      "finished": true,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+      ],
+      "error": null,
+      "interpretations": {
+        "s6": {
+          "source": "s6",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "call": {
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              },
+              "tool": "AskShopper"
+            },
+            "lines": [
+              {
+                "id": "a",
+                "item": "1",
+                "quantity": 1,
+                "sku": ""
+              }
+            ],
+            "membership_stamp": null,
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "question": {
+              "duty": "approval",
+              "kind": "approval"
+            },
+            "revision": 0,
+            "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+          },
+          "pieces": [
+            {
+              "range": [
+                0,
+                31
+              ],
+              "text": "OK, just make sure it's unused.",
+              "type": "yes"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "Finish",
+          "args": {
+            "mode": "buy",
+            "id": "a",
+            "quantity": 1
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "command": [
+    "notes/wesley-six-candidate-r8-assessment/single/replay.py",
+    "--mode",
+    "artifact",
+    "--probe",
+    "followup_controls",
+    "--local"
+  ],
+  "cwd": "/work/_tensor/oro/private/oro",
+  "utc": "2026-12-05T04:22:38.595556+00:00",
+  "mode": "artifact",
+  "pythonpath": "/tmp/oro-private-test-deps",
+  "probe": {
+    "path": "notes/wesley-six-candidate-r8-assessment/single/followup_controls.py",
+    "bytes": 2873,
+    "sha256": "222568430d7b7466f0a14511a701c46d13b1cf6b784b5f363609fb17a205537f"
+  },
+  "targets": {
+    "S0": {
+      "path": "miners/01_single_precision/agent.py",
+      "bytes": 293813,
+      "sha256": "d4eaa6381252f1b464b0896ae41fe070269b7620d1f11a1bb38bc11d4e52448b"
+    },
+    "S1": {
+      "path": "miners/01_single_precision/agent_v1.py",
+      "bytes": 220136,
+      "sha256": "dfbbbca1fa5625ccf4938451ca2bee6746d6a608cb6ad25e5849c44e5ba8040b"
+    }
+  },
+  "entrypoint": "run_episode(environment, telemetry=events)",
+  "network": false,
+  "adapter": "Original base7/harness; target module paths and per-episode recording only."
+}

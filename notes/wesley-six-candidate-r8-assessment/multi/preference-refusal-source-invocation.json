@@ -1,0 +1,61 @@
+{
+  "argv": [
+    "python3",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "tests/test_multi_r7_remediation.py::test_correct_preference_first_refusal_preserves_strength_and_new_permission",
+    "--junitxml=/work/_tensor/oro/private/oro/notes/wesley-six-candidate-r8-assessment/multi/preference-refusal-source.xml"
+  ],
+  "cwd": "/work/_tensor/oro/private/oro",
+  "environment": {
+    "PYTHONPATH": "/tmp/oro-private-test-deps",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "ORO_PARITY_ARTIFACTS": "0"
+  },
+  "inputs": [
+    {
+      "path": "tests/test_multi_r7_remediation.py",
+      "bytes": 12628,
+      "sha256": "0a9e5000cafa54f5ae3041680b1474e10d1025267de27baea53d7c8c75e5e6db"
+    },
+    {
+      "path": "tests/test_multi_r6_remediation.py",
+      "bytes": 16888,
+      "sha256": "ebf48440b03ca140f1ca36d722d5dcb36fca38d3e4859fb4169dfc361201aafe"
+    },
+    {
+      "path": "tests/test_multi_r4_remediation.py",
+      "bytes": 16713,
+      "sha256": "743b348d0ebd8ef73a993f21ab678cbb42d645e2d7cb4a3e06f6b8a234a34e91"
+    },
+    {
+      "path": "tests/test_multi_r2_remediation.py",
+      "bytes": 20081,
+      "sha256": "c37c1c1defd311e9b4b8288fafdba27f86ce3dfa338312d14b99a501f44c9962"
+    },
+    {
+      "path": "implementations/multi_optimizer/agent.py",
+      "bytes": 275129,
+      "sha256": "963bc9372338b5d5853c6e20c71e95f9ecaf1b287bd58cb8f21a4394943ed0bd"
+    },
+    {
+      "path": "implementations/multi_optimizer/alternate.py",
+      "bytes": 190352,
+      "sha256": "73c4f035037334c343b1e7552c95cee6193e320ee2738a08778a2d80f23c399e"
+    },
+    {
+      "path": "miners/02_multi_optimizer/agent.py",
+      "bytes": 275129,
+      "sha256": "963bc9372338b5d5853c6e20c71e95f9ecaf1b287bd58cb8f21a4394943ed0bd"
+    },
+    {
+      "path": "miners/02_multi_optimizer/agent_v1.py",
+      "bytes": 190352,
+      "sha256": "73c4f035037334c343b1e7552c95cee6193e320ee2738a08778a2d80f23c399e"
+    }
+  ],
+  "started": 1796444645.5111632
+}

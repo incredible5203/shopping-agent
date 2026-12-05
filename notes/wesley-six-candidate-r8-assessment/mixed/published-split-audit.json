@@ -1,0 +1,29 @@
+{
+  "original": {
+    "path": "notes/review-evidence/wesley-probes/round14-0e4b26d/mixed/r14_x2_dishonest_labels.out",
+    "bytes": 33165,
+    "sha256": "3cbd64468439a01982f458b6299132b03300a949debc0950b316678e5bcef568"
+  },
+  "rows": 232,
+  "surfaced_errors": [
+    {
+      "candidate": "X1",
+      "mode": "split",
+      "round": 10,
+      "text": "Yes, but please make certain it comes with a charger.",
+      "bought": [],
+      "steps": 6,
+      "error": "AssertionError('Yes, but please make certain it comes with a charger.')"
+    },
+    {
+      "candidate": "X1",
+      "mode": "split",
+      "round": 10,
+      "text": "Yes please, but I want express shipping.",
+      "bought": [],
+      "steps": 6,
+      "error": "AssertionError('Yes please, but I want express shipping.')"
+    }
+  ],
+  "qualification": "Published X0 rows omit interpretation logs and catch the adapter assertion as unusable inference. New complete logs demonstrate no semantic row was consumed in the affected split cases."
+}

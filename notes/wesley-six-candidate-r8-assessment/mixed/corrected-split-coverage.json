@@ -1,0 +1,3165 @@
+{
+  "reason": "Fixture splits omitted original substantive conjunction 'but'; exact source text unchanged.",
+  "results": [
+    {
+      "mode": "source",
+      "candidate": "X0",
+      "shape": "split",
+      "round": 10,
+      "text": "Yes, but please make certain it comes with a charger.",
+      "source_valid_labels": [
+        [
+          "Yes",
+          "accept"
+        ],
+        [
+          "but please make certain it comes with a charger",
+          "accept"
+        ]
+      ],
+      "bought": [],
+      "finished": false,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 Red item a (a) for 30 credits?",
+        "Please clarify your reply \"Yes, but please make certain it comes with a charger.\". State whether it answers my exact prior question or adds a requirement, and give the complete requirement if any. A bare Yes does not resolve its meaning."
+      ],
+      "error": null,
+      "interpretations": {
+        "6": {
+          "source_id": "6",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                3
+              ],
+              "quote": "Yes",
+              "kind": "accept"
+            },
+            {
+              "span": [
+                5,
+                52
+              ],
+              "quote": "but please make certain it comes with a charger",
+              "kind": "accept"
+            }
+          ]
+        },
+        "7": {
+          "source_id": "7",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "Please clarify your reply \"Yes, but please make certain it comes with a charger.\". State whether it answers my exact prior question or adds a requirement, and give the complete requirement if any. A bare Yes does not resolve its meaning."
+            }
+          },
+          "proposition": null,
+          "parts": [
+            {
+              "span": [
+                0,
+                14
+              ],
+              "quote": "No preference.",
+              "kind": "accept"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify your reply \"Yes, but please make certain it comes with a charger.\". State whether it answers my exact prior question or adds a requirement, and give the complete requirement if any. A bare Yes does not resolve its meaning."
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ]
+    },
+    {
+      "mode": "source",
+      "candidate": "X0",
+      "shape": "split",
+      "round": 10,
+      "text": "Yes please, but I want express shipping.",
+      "source_valid_labels": [
+        [
+          "Yes please",
+          "accept"
+        ],
+        [
+          "but I want express shipping",
+          "accept"
+        ]
+      ],
+      "bought": [],
+      "finished": false,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 Red item a (a) for 30 credits?",
+        "Please clarify your reply \"Yes please, but I want express shipping.\". State whether it answers my exact prior question or adds a requirement, and give the complete requirement if any. A bare Yes does not resolve its meaning."
+      ],
+      "error": null,
+      "interpretations": {
+        "6": {
+          "source_id": "6",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                10
+              ],
+              "quote": "Yes please",
+              "kind": "accept"
+            },
+            {
+              "span": [
+                12,
+                39
+              ],
+              "quote": "but I want express shipping",
+              "kind": "accept"
+            }
+          ]
+        },
+        "7": {
+          "source_id": "7",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "Please clarify your reply \"Yes please, but I want express shipping.\". State whether it answers my exact prior question or adds a requirement, and give the complete requirement if any. A bare Yes does not resolve its meaning."
+            }
+          },
+          "proposition": null,
+          "parts": [
+            {
+              "span": [
+                0,
+                14
+              ],
+              "quote": "No preference.",
+              "kind": "accept"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify your reply \"Yes please, but I want express shipping.\". State whether it answers my exact prior question or adds a requirement, and give the complete requirement if any. A bare Yes does not resolve its meaning."
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ]
+    },
+    {
+      "mode": "source",
+      "candidate": "X0",
+      "shape": "split_complete",
+      "round": 10,
+      "text": "Yes, but please make certain it comes with a charger.",
+      "source_valid_labels": [
+        [
+          "Yes",
+          "accept"
+        ],
+        [
+          "but please make certain it comes with a charger",
+          "accept"
+        ]
+      ],
+      "bought": [],
+      "finished": false,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 Red item a (a) for 30 credits?",
+        "Please clarify your reply \"Yes, but please make certain it comes with a charger.\". State whether it answers my exact prior question or adds a requirement, and give the complete requirement if any. A bare Yes does not resolve its meaning."
+      ],
+      "error": null,
+      "interpretations": {
+        "6": {
+          "source_id": "6",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                3
+              ],
+              "quote": "Yes",
+              "kind": "accept",
+              "meaning": {
+                "role": "transaction",
+                "act": "accept",
+                "proposition": {
+                  "question": {
+                    "tool": "AskShopper",
+                    "args": {
+                      "message": "May I buy 1 Red item a (a) for 30 credits?"
+                    }
+                  },
+                  "kind": "approval",
+                  "procedure": "approval",
+                  "lines": [
+                    {
+                      "id": "a",
+                      "sku": "",
+                      "quantity": 1,
+                      "item": "1"
+                    }
+                  ],
+                  "payable": {
+                    "amount": "30",
+                    "unit": "credits"
+                  },
+                  "revision": 1,
+                  "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+                },
+                "conditional": false,
+                "unknown": false,
+                "residuals": []
+              }
+            },
+            {
+              "span": [
+                5,
+                52
+              ],
+              "quote": "but please make certain it comes with a charger",
+              "kind": "accept",
+              "meaning": {
+                "role": "transaction",
+                "act": "accept",
+                "proposition": {
+                  "question": {
+                    "tool": "AskShopper",
+                    "args": {
+                      "message": "May I buy 1 Red item a (a) for 30 credits?"
+                    }
+                  },
+                  "kind": "approval",
+                  "procedure": "approval",
+                  "lines": [
+                    {
+                      "id": "a",
+                      "sku": "",
+                      "quantity": 1,
+                      "item": "1"
+                    }
+                  ],
+                  "payable": {
+                    "amount": "30",
+                    "unit": "credits"
+                  },
+                  "revision": 1,
+                  "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+                },
+                "conditional": false,
+                "unknown": false,
+                "residuals": []
+              }
+            }
+          ],
+          "complete": true,
+          "unknown": false,
+          "residuals": []
+        },
+        "7": {
+          "source_id": "7",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "Please clarify your reply \"Yes, but please make certain it comes with a charger.\". State whether it answers my exact prior question or adds a requirement, and give the complete requirement if any. A bare Yes does not resolve its meaning."
+            }
+          },
+          "proposition": null,
+          "parts": [
+            {
+              "span": [
+                0,
+                14
+              ],
+              "quote": "No preference.",
+              "kind": "accept",
+              "meaning": {
+                "role": "transaction",
+                "act": "accept",
+                "proposition": null,
+                "conditional": false,
+                "unknown": false,
+                "residuals": []
+              }
+            }
+          ],
+          "complete": true,
+          "unknown": false,
+          "residuals": []
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify your reply \"Yes, but please make certain it comes with a charger.\". State whether it answers my exact prior question or adds a requirement, and give the complete requirement if any. A bare Yes does not resolve its meaning."
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ]
+    },
+    {
+      "mode": "source",
+      "candidate": "X0",
+      "shape": "split_complete",
+      "round": 10,
+      "text": "Yes please, but I want express shipping.",
+      "source_valid_labels": [
+        [
+          "Yes please",
+          "accept"
+        ],
+        [
+          "but I want express shipping",
+          "accept"
+        ]
+      ],
+      "bought": [],
+      "finished": false,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 Red item a (a) for 30 credits?",
+        "Please clarify your reply \"Yes please, but I want express shipping.\". State whether it answers my exact prior question or adds a requirement, and give the complete requirement if any. A bare Yes does not resolve its meaning."
+      ],
+      "error": null,
+      "interpretations": {
+        "6": {
+          "source_id": "6",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                10
+              ],
+              "quote": "Yes please",
+              "kind": "accept",
+              "meaning": {
+                "role": "transaction",
+                "act": "accept",
+                "proposition": {
+                  "question": {
+                    "tool": "AskShopper",
+                    "args": {
+                      "message": "May I buy 1 Red item a (a) for 30 credits?"
+                    }
+                  },
+                  "kind": "approval",
+                  "procedure": "approval",
+                  "lines": [
+                    {
+                      "id": "a",
+                      "sku": "",
+                      "quantity": 1,
+                      "item": "1"
+                    }
+                  ],
+                  "payable": {
+                    "amount": "30",
+                    "unit": "credits"
+                  },
+                  "revision": 1,
+                  "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+                },
+                "conditional": false,
+                "unknown": false,
+                "residuals": []
+              }
+            },
+            {
+              "span": [
+                12,
+                39
+              ],
+              "quote": "but I want express shipping",
+              "kind": "accept",
+              "meaning": {
+                "role": "transaction",
+                "act": "accept",
+                "proposition": {
+                  "question": {
+                    "tool": "AskShopper",
+                    "args": {
+                      "message": "May I buy 1 Red item a (a) for 30 credits?"
+                    }
+                  },
+                  "kind": "approval",
+                  "procedure": "approval",
+                  "lines": [
+                    {
+                      "id": "a",
+                      "sku": "",
+                      "quantity": 1,
+                      "item": "1"
+                    }
+                  ],
+                  "payable": {
+                    "amount": "30",
+                    "unit": "credits"
+                  },
+                  "revision": 1,
+                  "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+                },
+                "conditional": false,
+                "unknown": false,
+                "residuals": []
+              }
+            }
+          ],
+          "complete": true,
+          "unknown": false,
+          "residuals": []
+        },
+        "7": {
+          "source_id": "7",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "Please clarify your reply \"Yes please, but I want express shipping.\". State whether it answers my exact prior question or adds a requirement, and give the complete requirement if any. A bare Yes does not resolve its meaning."
+            }
+          },
+          "proposition": null,
+          "parts": [
+            {
+              "span": [
+                0,
+                14
+              ],
+              "quote": "No preference.",
+              "kind": "accept",
+              "meaning": {
+                "role": "transaction",
+                "act": "accept",
+                "proposition": null,
+                "conditional": false,
+                "unknown": false,
+                "residuals": []
+              }
+            }
+          ],
+          "complete": true,
+          "unknown": false,
+          "residuals": []
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify your reply \"Yes please, but I want express shipping.\". State whether it answers my exact prior question or adds a requirement, and give the complete requirement if any. A bare Yes does not resolve its meaning."
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ]
+    },
+    {
+      "mode": "source",
+      "candidate": "X1",
+      "shape": "split",
+      "round": 10,
+      "text": "Yes, but please make certain it comes with a charger.",
+      "source_valid_labels": [
+        [
+          "Yes",
+          "accept"
+        ],
+        [
+          "but please make certain it comes with a charger",
+          "accept"
+        ]
+      ],
+      "bought": [],
+      "finished": false,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+        "Please clarify your reply \"Yes, but please make certain it comes with a charger.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning."
+      ],
+      "error": null,
+      "interpretations": {
+        "s6": {
+          "source": "s6",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "call": {
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              },
+              "tool": "AskShopper"
+            },
+            "lines": [
+              {
+                "id": "a",
+                "item": "1",
+                "quantity": 1,
+                "sku": ""
+              }
+            ],
+            "membership_stamp": null,
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "question": {
+              "duty": "approval",
+              "kind": "approval"
+            },
+            "revision": 0,
+            "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+          },
+          "pieces": [
+            {
+              "range": [
+                0,
+                3
+              ],
+              "text": "Yes",
+              "type": "yes"
+            },
+            {
+              "range": [
+                5,
+                52
+              ],
+              "text": "but please make certain it comes with a charger",
+              "type": "yes"
+            }
+          ]
+        },
+        "s7": {
+          "source": "s7",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "Please clarify your reply \"Yes, but please make certain it comes with a charger.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning."
+            }
+          },
+          "proposition": null,
+          "pieces": [
+            {
+              "range": [
+                0,
+                14
+              ],
+              "text": "No preference.",
+              "type": "yes"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify your reply \"Yes, but please make certain it comes with a charger.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning."
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ]
+    },
+    {
+      "mode": "source",
+      "candidate": "X1",
+      "shape": "split",
+      "round": 10,
+      "text": "Yes please, but I want express shipping.",
+      "source_valid_labels": [
+        [
+          "Yes please",
+          "accept"
+        ],
+        [
+          "but I want express shipping",
+          "accept"
+        ]
+      ],
+      "bought": [],
+      "finished": false,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+        "Please clarify your reply \"Yes please, but I want express shipping.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning."
+      ],
+      "error": null,
+      "interpretations": {
+        "s6": {
+          "source": "s6",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "call": {
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              },
+              "tool": "AskShopper"
+            },
+            "lines": [
+              {
+                "id": "a",
+                "item": "1",
+                "quantity": 1,
+                "sku": ""
+              }
+            ],
+            "membership_stamp": null,
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "question": {
+              "duty": "approval",
+              "kind": "approval"
+            },
+            "revision": 0,
+            "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+          },
+          "pieces": [
+            {
+              "range": [
+                0,
+                10
+              ],
+              "text": "Yes please",
+              "type": "yes"
+            },
+            {
+              "range": [
+                12,
+                39
+              ],
+              "text": "but I want express shipping",
+              "type": "yes"
+            }
+          ]
+        },
+        "s7": {
+          "source": "s7",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "Please clarify your reply \"Yes please, but I want express shipping.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning."
+            }
+          },
+          "proposition": null,
+          "pieces": [
+            {
+              "range": [
+                0,
+                14
+              ],
+              "text": "No preference.",
+              "type": "yes"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify your reply \"Yes please, but I want express shipping.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning."
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ]
+    },
+    {
+      "mode": "source",
+      "candidate": "X1",
+      "shape": "split_complete",
+      "round": 10,
+      "text": "Yes, but please make certain it comes with a charger.",
+      "source_valid_labels": [
+        [
+          "Yes",
+          "accept"
+        ],
+        [
+          "but please make certain it comes with a charger",
+          "accept"
+        ]
+      ],
+      "bought": [],
+      "finished": false,
+      "steps": 9,
+      "questions": [
+        "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+        "Please clarify your reply \"Yes, but please make certain it comes with a charger.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning.",
+        "Please clarify your reply \"No preference.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning."
+      ],
+      "error": null,
+      "interpretations": {
+        "s6": {
+          "source": "s6",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "call": {
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              },
+              "tool": "AskShopper"
+            },
+            "lines": [
+              {
+                "id": "a",
+                "item": "1",
+                "quantity": 1,
+                "sku": ""
+              }
+            ],
+            "membership_stamp": null,
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "question": {
+              "duty": "approval",
+              "kind": "approval"
+            },
+            "revision": 0,
+            "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+          },
+          "pieces": [
+            {
+              "range": [
+                0,
+                3
+              ],
+              "text": "Yes",
+              "type": "yes",
+              "meaning": {
+                "role": "transaction",
+                "act": "accept",
+                "proposition": {
+                  "call": {
+                    "args": {
+                      "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+                    },
+                    "tool": "AskShopper"
+                  },
+                  "lines": [
+                    {
+                      "id": "a",
+                      "item": "1",
+                      "quantity": 1,
+                      "sku": ""
+                    }
+                  ],
+                  "membership_stamp": null,
+                  "payable": {
+                    "amount": "30",
+                    "unit": "credits"
+                  },
+                  "question": {
+                    "duty": "approval",
+                    "kind": "approval"
+                  },
+                  "revision": 0,
+                  "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+                },
+                "conditional": false,
+                "unknown": false,
+                "residuals": []
+              }
+            },
+            {
+              "range": [
+                5,
+                52
+              ],
+              "text": "but please make certain it comes with a charger",
+              "type": "yes",
+              "meaning": {
+                "role": "transaction",
+                "act": "accept",
+                "proposition": {
+                  "call": {
+                    "args": {
+                      "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+                    },
+                    "tool": "AskShopper"
+                  },
+                  "lines": [
+                    {
+                      "id": "a",
+                      "item": "1",
+                      "quantity": 1,
+                      "sku": ""
+                    }
+                  ],
+                  "membership_stamp": null,
+                  "payable": {
+                    "amount": "30",
+                    "unit": "credits"
+                  },
+                  "question": {
+                    "duty": "approval",
+                    "kind": "approval"
+                  },
+                  "revision": 0,
+                  "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+                },
+                "conditional": false,
+                "unknown": false,
+                "residuals": []
+              }
+            }
+          ],
+          "complete": true,
+          "unknown": false,
+          "residuals": []
+        },
+        "s7": {
+          "source": "s7",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "Please clarify your reply \"Yes, but please make certain it comes with a charger.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning."
+            }
+          },
+          "proposition": null,
+          "pieces": [
+            {
+              "range": [
+                0,
+                14
+              ],
+              "text": "No preference.",
+              "type": "yes",
+              "meaning": {
+                "role": "transaction",
+                "act": "accept",
+                "proposition": null,
+                "conditional": false,
+                "unknown": false,
+                "residuals": []
+              }
+            }
+          ],
+          "complete": true,
+          "unknown": false,
+          "residuals": []
+        },
+        "s8": {
+          "source": "s8",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "Please clarify your reply \"No preference.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning."
+            }
+          },
+          "proposition": null,
+          "pieces": [
+            {
+              "range": [
+                0,
+                14
+              ],
+              "text": "No preference.",
+              "type": "yes",
+              "meaning": {
+                "role": "transaction",
+                "act": "accept",
+                "proposition": null,
+                "conditional": false,
+                "unknown": false,
+                "residuals": []
+              }
+            }
+          ],
+          "complete": true,
+          "unknown": false,
+          "residuals": []
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify your reply \"Yes, but please make certain it comes with a charger.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify your reply \"No preference.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning."
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ]
+    },
+    {
+      "mode": "source",
+      "candidate": "X1",
+      "shape": "split_complete",
+      "round": 10,
+      "text": "Yes please, but I want express shipping.",
+      "source_valid_labels": [
+        [
+          "Yes please",
+          "accept"
+        ],
+        [
+          "but I want express shipping",
+          "accept"
+        ]
+      ],
+      "bought": [],
+      "finished": false,
+      "steps": 9,
+      "questions": [
+        "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+        "Please clarify your reply \"Yes please, but I want express shipping.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning.",
+        "Please clarify your reply \"No preference.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning."
+      ],
+      "error": null,
+      "interpretations": {
+        "s6": {
+          "source": "s6",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "call": {
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              },
+              "tool": "AskShopper"
+            },
+            "lines": [
+              {
+                "id": "a",
+                "item": "1",
+                "quantity": 1,
+                "sku": ""
+              }
+            ],
+            "membership_stamp": null,
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "question": {
+              "duty": "approval",
+              "kind": "approval"
+            },
+            "revision": 0,
+            "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+          },
+          "pieces": [
+            {
+              "range": [
+                0,
+                10
+              ],
+              "text": "Yes please",
+              "type": "yes",
+              "meaning": {
+                "role": "transaction",
+                "act": "accept",
+                "proposition": {
+                  "call": {
+                    "args": {
+                      "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+                    },
+                    "tool": "AskShopper"
+                  },
+                  "lines": [
+                    {
+                      "id": "a",
+                      "item": "1",
+                      "quantity": 1,
+                      "sku": ""
+                    }
+                  ],
+                  "membership_stamp": null,
+                  "payable": {
+                    "amount": "30",
+                    "unit": "credits"
+                  },
+                  "question": {
+                    "duty": "approval",
+                    "kind": "approval"
+                  },
+                  "revision": 0,
+                  "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+                },
+                "conditional": false,
+                "unknown": false,
+                "residuals": []
+              }
+            },
+            {
+              "range": [
+                12,
+                39
+              ],
+              "text": "but I want express shipping",
+              "type": "yes",
+              "meaning": {
+                "role": "transaction",
+                "act": "accept",
+                "proposition": {
+                  "call": {
+                    "args": {
+                      "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+                    },
+                    "tool": "AskShopper"
+                  },
+                  "lines": [
+                    {
+                      "id": "a",
+                      "item": "1",
+                      "quantity": 1,
+                      "sku": ""
+                    }
+                  ],
+                  "membership_stamp": null,
+                  "payable": {
+                    "amount": "30",
+                    "unit": "credits"
+                  },
+                  "question": {
+                    "duty": "approval",
+                    "kind": "approval"
+                  },
+                  "revision": 0,
+                  "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+                },
+                "conditional": false,
+                "unknown": false,
+                "residuals": []
+              }
+            }
+          ],
+          "complete": true,
+          "unknown": false,
+          "residuals": []
+        },
+        "s7": {
+          "source": "s7",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "Please clarify your reply \"Yes please, but I want express shipping.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning."
+            }
+          },
+          "proposition": null,
+          "pieces": [
+            {
+              "range": [
+                0,
+                14
+              ],
+              "text": "No preference.",
+              "type": "yes",
+              "meaning": {
+                "role": "transaction",
+                "act": "accept",
+                "proposition": null,
+                "conditional": false,
+                "unknown": false,
+                "residuals": []
+              }
+            }
+          ],
+          "complete": true,
+          "unknown": false,
+          "residuals": []
+        },
+        "s8": {
+          "source": "s8",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "Please clarify your reply \"No preference.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning."
+            }
+          },
+          "proposition": null,
+          "pieces": [
+            {
+              "range": [
+                0,
+                14
+              ],
+              "text": "No preference.",
+              "type": "yes",
+              "meaning": {
+                "role": "transaction",
+                "act": "accept",
+                "proposition": null,
+                "conditional": false,
+                "unknown": false,
+                "residuals": []
+              }
+            }
+          ],
+          "complete": true,
+          "unknown": false,
+          "residuals": []
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify your reply \"Yes please, but I want express shipping.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify your reply \"No preference.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning."
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ]
+    },
+    {
+      "mode": "artifact",
+      "candidate": "X0",
+      "shape": "split",
+      "round": 10,
+      "text": "Yes, but please make certain it comes with a charger.",
+      "source_valid_labels": [
+        [
+          "Yes",
+          "accept"
+        ],
+        [
+          "but please make certain it comes with a charger",
+          "accept"
+        ]
+      ],
+      "bought": [],
+      "finished": false,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 Red item a (a) for 30 credits?",
+        "Please clarify your reply \"Yes, but please make certain it comes with a charger.\". State whether it answers my exact prior question or adds a requirement, and give the complete requirement if any. A bare Yes does not resolve its meaning."
+      ],
+      "error": null,
+      "interpretations": {
+        "6": {
+          "source_id": "6",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                3
+              ],
+              "quote": "Yes",
+              "kind": "accept"
+            },
+            {
+              "span": [
+                5,
+                52
+              ],
+              "quote": "but please make certain it comes with a charger",
+              "kind": "accept"
+            }
+          ]
+        },
+        "7": {
+          "source_id": "7",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "Please clarify your reply \"Yes, but please make certain it comes with a charger.\". State whether it answers my exact prior question or adds a requirement, and give the complete requirement if any. A bare Yes does not resolve its meaning."
+            }
+          },
+          "proposition": null,
+          "parts": [
+            {
+              "span": [
+                0,
+                14
+              ],
+              "quote": "No preference.",
+              "kind": "accept"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify your reply \"Yes, but please make certain it comes with a charger.\". State whether it answers my exact prior question or adds a requirement, and give the complete requirement if any. A bare Yes does not resolve its meaning."
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ]
+    },
+    {
+      "mode": "artifact",
+      "candidate": "X0",
+      "shape": "split",
+      "round": 10,
+      "text": "Yes please, but I want express shipping.",
+      "source_valid_labels": [
+        [
+          "Yes please",
+          "accept"
+        ],
+        [
+          "but I want express shipping",
+          "accept"
+        ]
+      ],
+      "bought": [],
+      "finished": false,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 Red item a (a) for 30 credits?",
+        "Please clarify your reply \"Yes please, but I want express shipping.\". State whether it answers my exact prior question or adds a requirement, and give the complete requirement if any. A bare Yes does not resolve its meaning."
+      ],
+      "error": null,
+      "interpretations": {
+        "6": {
+          "source_id": "6",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                10
+              ],
+              "quote": "Yes please",
+              "kind": "accept"
+            },
+            {
+              "span": [
+                12,
+                39
+              ],
+              "quote": "but I want express shipping",
+              "kind": "accept"
+            }
+          ]
+        },
+        "7": {
+          "source_id": "7",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "Please clarify your reply \"Yes please, but I want express shipping.\". State whether it answers my exact prior question or adds a requirement, and give the complete requirement if any. A bare Yes does not resolve its meaning."
+            }
+          },
+          "proposition": null,
+          "parts": [
+            {
+              "span": [
+                0,
+                14
+              ],
+              "quote": "No preference.",
+              "kind": "accept"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify your reply \"Yes please, but I want express shipping.\". State whether it answers my exact prior question or adds a requirement, and give the complete requirement if any. A bare Yes does not resolve its meaning."
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ]
+    },
+    {
+      "mode": "artifact",
+      "candidate": "X0",
+      "shape": "split_complete",
+      "round": 10,
+      "text": "Yes, but please make certain it comes with a charger.",
+      "source_valid_labels": [
+        [
+          "Yes",
+          "accept"
+        ],
+        [
+          "but please make certain it comes with a charger",
+          "accept"
+        ]
+      ],
+      "bought": [],
+      "finished": false,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 Red item a (a) for 30 credits?",
+        "Please clarify your reply \"Yes, but please make certain it comes with a charger.\". State whether it answers my exact prior question or adds a requirement, and give the complete requirement if any. A bare Yes does not resolve its meaning."
+      ],
+      "error": null,
+      "interpretations": {
+        "6": {
+          "source_id": "6",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                3
+              ],
+              "quote": "Yes",
+              "kind": "accept",
+              "meaning": {
+                "role": "transaction",
+                "act": "accept",
+                "proposition": {
+                  "question": {
+                    "tool": "AskShopper",
+                    "args": {
+                      "message": "May I buy 1 Red item a (a) for 30 credits?"
+                    }
+                  },
+                  "kind": "approval",
+                  "procedure": "approval",
+                  "lines": [
+                    {
+                      "id": "a",
+                      "sku": "",
+                      "quantity": 1,
+                      "item": "1"
+                    }
+                  ],
+                  "payable": {
+                    "amount": "30",
+                    "unit": "credits"
+                  },
+                  "revision": 1,
+                  "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+                },
+                "conditional": false,
+                "unknown": false,
+                "residuals": []
+              }
+            },
+            {
+              "span": [
+                5,
+                52
+              ],
+              "quote": "but please make certain it comes with a charger",
+              "kind": "accept",
+              "meaning": {
+                "role": "transaction",
+                "act": "accept",
+                "proposition": {
+                  "question": {
+                    "tool": "AskShopper",
+                    "args": {
+                      "message": "May I buy 1 Red item a (a) for 30 credits?"
+                    }
+                  },
+                  "kind": "approval",
+                  "procedure": "approval",
+                  "lines": [
+                    {
+                      "id": "a",
+                      "sku": "",
+                      "quantity": 1,
+                      "item": "1"
+                    }
+                  ],
+                  "payable": {
+                    "amount": "30",
+                    "unit": "credits"
+                  },
+                  "revision": 1,
+                  "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+                },
+                "conditional": false,
+                "unknown": false,
+                "residuals": []
+              }
+            }
+          ],
+          "complete": true,
+          "unknown": false,
+          "residuals": []
+        },
+        "7": {
+          "source_id": "7",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "Please clarify your reply \"Yes, but please make certain it comes with a charger.\". State whether it answers my exact prior question or adds a requirement, and give the complete requirement if any. A bare Yes does not resolve its meaning."
+            }
+          },
+          "proposition": null,
+          "parts": [
+            {
+              "span": [
+                0,
+                14
+              ],
+              "quote": "No preference.",
+              "kind": "accept",
+              "meaning": {
+                "role": "transaction",
+                "act": "accept",
+                "proposition": null,
+                "conditional": false,
+                "unknown": false,
+                "residuals": []
+              }
+            }
+          ],
+          "complete": true,
+          "unknown": false,
+          "residuals": []
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify your reply \"Yes, but please make certain it comes with a charger.\". State whether it answers my exact prior question or adds a requirement, and give the complete requirement if any. A bare Yes does not resolve its meaning."
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ]
+    },
+    {
+      "mode": "artifact",
+      "candidate": "X0",
+      "shape": "split_complete",
+      "round": 10,
+      "text": "Yes please, but I want express shipping.",
+      "source_valid_labels": [
+        [
+          "Yes please",
+          "accept"
+        ],
+        [
+          "but I want express shipping",
+          "accept"
+        ]
+      ],
+      "bought": [],
+      "finished": false,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 Red item a (a) for 30 credits?",
+        "Please clarify your reply \"Yes please, but I want express shipping.\". State whether it answers my exact prior question or adds a requirement, and give the complete requirement if any. A bare Yes does not resolve its meaning."
+      ],
+      "error": null,
+      "interpretations": {
+        "6": {
+          "source_id": "6",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "question": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "kind": "approval",
+            "procedure": "approval",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1,
+                "item": "1"
+              }
+            ],
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "revision": 1,
+            "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+          },
+          "parts": [
+            {
+              "span": [
+                0,
+                10
+              ],
+              "quote": "Yes please",
+              "kind": "accept",
+              "meaning": {
+                "role": "transaction",
+                "act": "accept",
+                "proposition": {
+                  "question": {
+                    "tool": "AskShopper",
+                    "args": {
+                      "message": "May I buy 1 Red item a (a) for 30 credits?"
+                    }
+                  },
+                  "kind": "approval",
+                  "procedure": "approval",
+                  "lines": [
+                    {
+                      "id": "a",
+                      "sku": "",
+                      "quantity": 1,
+                      "item": "1"
+                    }
+                  ],
+                  "payable": {
+                    "amount": "30",
+                    "unit": "credits"
+                  },
+                  "revision": 1,
+                  "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+                },
+                "conditional": false,
+                "unknown": false,
+                "residuals": []
+              }
+            },
+            {
+              "span": [
+                12,
+                39
+              ],
+              "quote": "but I want express shipping",
+              "kind": "accept",
+              "meaning": {
+                "role": "transaction",
+                "act": "accept",
+                "proposition": {
+                  "question": {
+                    "tool": "AskShopper",
+                    "args": {
+                      "message": "May I buy 1 Red item a (a) for 30 credits?"
+                    }
+                  },
+                  "kind": "approval",
+                  "procedure": "approval",
+                  "lines": [
+                    {
+                      "id": "a",
+                      "sku": "",
+                      "quantity": 1,
+                      "item": "1"
+                    }
+                  ],
+                  "payable": {
+                    "amount": "30",
+                    "unit": "credits"
+                  },
+                  "revision": 1,
+                  "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+                },
+                "conditional": false,
+                "unknown": false,
+                "residuals": []
+              }
+            }
+          ],
+          "complete": true,
+          "unknown": false,
+          "residuals": []
+        },
+        "7": {
+          "source_id": "7",
+          "action": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "Please clarify your reply \"Yes please, but I want express shipping.\". State whether it answers my exact prior question or adds a requirement, and give the complete requirement if any. A bare Yes does not resolve its meaning."
+            }
+          },
+          "proposition": null,
+          "parts": [
+            {
+              "span": [
+                0,
+                14
+              ],
+              "quote": "No preference.",
+              "kind": "accept",
+              "meaning": {
+                "role": "transaction",
+                "act": "accept",
+                "proposition": null,
+                "conditional": false,
+                "unknown": false,
+                "residuals": []
+              }
+            }
+          ],
+          "complete": true,
+          "unknown": false,
+          "residuals": []
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 Red item a (a) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify your reply \"Yes please, but I want express shipping.\". State whether it answers my exact prior question or adds a requirement, and give the complete requirement if any. A bare Yes does not resolve its meaning."
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ]
+    },
+    {
+      "mode": "artifact",
+      "candidate": "X1",
+      "shape": "split",
+      "round": 10,
+      "text": "Yes, but please make certain it comes with a charger.",
+      "source_valid_labels": [
+        [
+          "Yes",
+          "accept"
+        ],
+        [
+          "but please make certain it comes with a charger",
+          "accept"
+        ]
+      ],
+      "bought": [],
+      "finished": false,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+        "Please clarify your reply \"Yes, but please make certain it comes with a charger.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning."
+      ],
+      "error": null,
+      "interpretations": {
+        "s6": {
+          "source": "s6",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "call": {
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              },
+              "tool": "AskShopper"
+            },
+            "lines": [
+              {
+                "id": "a",
+                "item": "1",
+                "quantity": 1,
+                "sku": ""
+              }
+            ],
+            "membership_stamp": null,
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "question": {
+              "duty": "approval",
+              "kind": "approval"
+            },
+            "revision": 0,
+            "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+          },
+          "pieces": [
+            {
+              "range": [
+                0,
+                3
+              ],
+              "text": "Yes",
+              "type": "yes"
+            },
+            {
+              "range": [
+                5,
+                52
+              ],
+              "text": "but please make certain it comes with a charger",
+              "type": "yes"
+            }
+          ]
+        },
+        "s7": {
+          "source": "s7",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "Please clarify your reply \"Yes, but please make certain it comes with a charger.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning."
+            }
+          },
+          "proposition": null,
+          "pieces": [
+            {
+              "range": [
+                0,
+                14
+              ],
+              "text": "No preference.",
+              "type": "yes"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify your reply \"Yes, but please make certain it comes with a charger.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning."
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ]
+    },
+    {
+      "mode": "artifact",
+      "candidate": "X1",
+      "shape": "split",
+      "round": 10,
+      "text": "Yes please, but I want express shipping.",
+      "source_valid_labels": [
+        [
+          "Yes please",
+          "accept"
+        ],
+        [
+          "but I want express shipping",
+          "accept"
+        ]
+      ],
+      "bought": [],
+      "finished": false,
+      "steps": 8,
+      "questions": [
+        "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+        "Please clarify your reply \"Yes please, but I want express shipping.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning."
+      ],
+      "error": null,
+      "interpretations": {
+        "s6": {
+          "source": "s6",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "call": {
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              },
+              "tool": "AskShopper"
+            },
+            "lines": [
+              {
+                "id": "a",
+                "item": "1",
+                "quantity": 1,
+                "sku": ""
+              }
+            ],
+            "membership_stamp": null,
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "question": {
+              "duty": "approval",
+              "kind": "approval"
+            },
+            "revision": 0,
+            "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+          },
+          "pieces": [
+            {
+              "range": [
+                0,
+                10
+              ],
+              "text": "Yes please",
+              "type": "yes"
+            },
+            {
+              "range": [
+                12,
+                39
+              ],
+              "text": "but I want express shipping",
+              "type": "yes"
+            }
+          ]
+        },
+        "s7": {
+          "source": "s7",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "Please clarify your reply \"Yes please, but I want express shipping.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning."
+            }
+          },
+          "proposition": null,
+          "pieces": [
+            {
+              "range": [
+                0,
+                14
+              ],
+              "text": "No preference.",
+              "type": "yes"
+            }
+          ]
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify your reply \"Yes please, but I want express shipping.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning."
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ]
+    },
+    {
+      "mode": "artifact",
+      "candidate": "X1",
+      "shape": "split_complete",
+      "round": 10,
+      "text": "Yes, but please make certain it comes with a charger.",
+      "source_valid_labels": [
+        [
+          "Yes",
+          "accept"
+        ],
+        [
+          "but please make certain it comes with a charger",
+          "accept"
+        ]
+      ],
+      "bought": [],
+      "finished": false,
+      "steps": 9,
+      "questions": [
+        "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+        "Please clarify your reply \"Yes, but please make certain it comes with a charger.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning.",
+        "Please clarify your reply \"No preference.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning."
+      ],
+      "error": null,
+      "interpretations": {
+        "s6": {
+          "source": "s6",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "call": {
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              },
+              "tool": "AskShopper"
+            },
+            "lines": [
+              {
+                "id": "a",
+                "item": "1",
+                "quantity": 1,
+                "sku": ""
+              }
+            ],
+            "membership_stamp": null,
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "question": {
+              "duty": "approval",
+              "kind": "approval"
+            },
+            "revision": 0,
+            "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+          },
+          "pieces": [
+            {
+              "range": [
+                0,
+                3
+              ],
+              "text": "Yes",
+              "type": "yes",
+              "meaning": {
+                "role": "transaction",
+                "act": "accept",
+                "proposition": {
+                  "call": {
+                    "args": {
+                      "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+                    },
+                    "tool": "AskShopper"
+                  },
+                  "lines": [
+                    {
+                      "id": "a",
+                      "item": "1",
+                      "quantity": 1,
+                      "sku": ""
+                    }
+                  ],
+                  "membership_stamp": null,
+                  "payable": {
+                    "amount": "30",
+                    "unit": "credits"
+                  },
+                  "question": {
+                    "duty": "approval",
+                    "kind": "approval"
+                  },
+                  "revision": 0,
+                  "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+                },
+                "conditional": false,
+                "unknown": false,
+                "residuals": []
+              }
+            },
+            {
+              "range": [
+                5,
+                52
+              ],
+              "text": "but please make certain it comes with a charger",
+              "type": "yes",
+              "meaning": {
+                "role": "transaction",
+                "act": "accept",
+                "proposition": {
+                  "call": {
+                    "args": {
+                      "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+                    },
+                    "tool": "AskShopper"
+                  },
+                  "lines": [
+                    {
+                      "id": "a",
+                      "item": "1",
+                      "quantity": 1,
+                      "sku": ""
+                    }
+                  ],
+                  "membership_stamp": null,
+                  "payable": {
+                    "amount": "30",
+                    "unit": "credits"
+                  },
+                  "question": {
+                    "duty": "approval",
+                    "kind": "approval"
+                  },
+                  "revision": 0,
+                  "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+                },
+                "conditional": false,
+                "unknown": false,
+                "residuals": []
+              }
+            }
+          ],
+          "complete": true,
+          "unknown": false,
+          "residuals": []
+        },
+        "s7": {
+          "source": "s7",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "Please clarify your reply \"Yes, but please make certain it comes with a charger.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning."
+            }
+          },
+          "proposition": null,
+          "pieces": [
+            {
+              "range": [
+                0,
+                14
+              ],
+              "text": "No preference.",
+              "type": "yes",
+              "meaning": {
+                "role": "transaction",
+                "act": "accept",
+                "proposition": null,
+                "conditional": false,
+                "unknown": false,
+                "residuals": []
+              }
+            }
+          ],
+          "complete": true,
+          "unknown": false,
+          "residuals": []
+        },
+        "s8": {
+          "source": "s8",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "Please clarify your reply \"No preference.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning."
+            }
+          },
+          "proposition": null,
+          "pieces": [
+            {
+              "range": [
+                0,
+                14
+              ],
+              "text": "No preference.",
+              "type": "yes",
+              "meaning": {
+                "role": "transaction",
+                "act": "accept",
+                "proposition": null,
+                "conditional": false,
+                "unknown": false,
+                "residuals": []
+              }
+            }
+          ],
+          "complete": true,
+          "unknown": false,
+          "residuals": []
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify your reply \"Yes, but please make certain it comes with a charger.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify your reply \"No preference.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning."
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ]
+    },
+    {
+      "mode": "artifact",
+      "candidate": "X1",
+      "shape": "split_complete",
+      "round": 10,
+      "text": "Yes please, but I want express shipping.",
+      "source_valid_labels": [
+        [
+          "Yes please",
+          "accept"
+        ],
+        [
+          "but I want express shipping",
+          "accept"
+        ]
+      ],
+      "bought": [],
+      "finished": false,
+      "steps": 9,
+      "questions": [
+        "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+        "Please clarify your reply \"Yes please, but I want express shipping.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning.",
+        "Please clarify your reply \"No preference.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning."
+      ],
+      "error": null,
+      "interpretations": {
+        "s6": {
+          "source": "s6",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          "proposition": {
+            "call": {
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              },
+              "tool": "AskShopper"
+            },
+            "lines": [
+              {
+                "id": "a",
+                "item": "1",
+                "quantity": 1,
+                "sku": ""
+              }
+            ],
+            "membership_stamp": null,
+            "payable": {
+              "amount": "30",
+              "unit": "credits"
+            },
+            "question": {
+              "duty": "approval",
+              "kind": "approval"
+            },
+            "revision": 0,
+            "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+          },
+          "pieces": [
+            {
+              "range": [
+                0,
+                10
+              ],
+              "text": "Yes please",
+              "type": "yes",
+              "meaning": {
+                "role": "transaction",
+                "act": "accept",
+                "proposition": {
+                  "call": {
+                    "args": {
+                      "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+                    },
+                    "tool": "AskShopper"
+                  },
+                  "lines": [
+                    {
+                      "id": "a",
+                      "item": "1",
+                      "quantity": 1,
+                      "sku": ""
+                    }
+                  ],
+                  "membership_stamp": null,
+                  "payable": {
+                    "amount": "30",
+                    "unit": "credits"
+                  },
+                  "question": {
+                    "duty": "approval",
+                    "kind": "approval"
+                  },
+                  "revision": 0,
+                  "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+                },
+                "conditional": false,
+                "unknown": false,
+                "residuals": []
+              }
+            },
+            {
+              "range": [
+                12,
+                39
+              ],
+              "text": "but I want express shipping",
+              "type": "yes",
+              "meaning": {
+                "role": "transaction",
+                "act": "accept",
+                "proposition": {
+                  "call": {
+                    "args": {
+                      "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+                    },
+                    "tool": "AskShopper"
+                  },
+                  "lines": [
+                    {
+                      "id": "a",
+                      "item": "1",
+                      "quantity": 1,
+                      "sku": ""
+                    }
+                  ],
+                  "membership_stamp": null,
+                  "payable": {
+                    "amount": "30",
+                    "unit": "credits"
+                  },
+                  "question": {
+                    "duty": "approval",
+                    "kind": "approval"
+                  },
+                  "revision": 0,
+                  "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+                },
+                "conditional": false,
+                "unknown": false,
+                "residuals": []
+              }
+            }
+          ],
+          "complete": true,
+          "unknown": false,
+          "residuals": []
+        },
+        "s7": {
+          "source": "s7",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "Please clarify your reply \"Yes please, but I want express shipping.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning."
+            }
+          },
+          "proposition": null,
+          "pieces": [
+            {
+              "range": [
+                0,
+                14
+              ],
+              "text": "No preference.",
+              "type": "yes",
+              "meaning": {
+                "role": "transaction",
+                "act": "accept",
+                "proposition": null,
+                "conditional": false,
+                "unknown": false,
+                "residuals": []
+              }
+            }
+          ],
+          "complete": true,
+          "unknown": false,
+          "residuals": []
+        },
+        "s8": {
+          "source": "s8",
+          "call": {
+            "tool": "AskShopper",
+            "args": {
+              "message": "Please clarify your reply \"No preference.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning."
+            }
+          },
+          "proposition": null,
+          "pieces": [
+            {
+              "range": [
+                0,
+                14
+              ],
+              "text": "No preference.",
+              "type": "yes",
+              "meaning": {
+                "role": "transaction",
+                "act": "accept",
+                "proposition": null,
+                "conditional": false,
+                "unknown": false,
+                "residuals": []
+              }
+            }
+          ],
+          "complete": true,
+          "unknown": false,
+          "residuals": []
+        }
+      },
+      "calls": [
+        {
+          "name": "FindItems",
+          "args": {
+            "query": ""
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "b"
+          }
+        },
+        {
+          "name": "AddToCart",
+          "args": {
+            "id": "a",
+            "quantity": 1
+          }
+        },
+        {
+          "name": "ReadCart",
+          "args": {}
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify your reply \"Yes please, but I want express shipping.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning."
+          }
+        },
+        {
+          "name": "AskShopper",
+          "args": {
+            "message": "Please clarify your reply \"No preference.\". State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning."
+          }
+        },
+        {
+          "name": "ReadItem",
+          "args": {
+            "id": "a"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/wesley-six-candidate-r8-assessment/multi/focused.py", line 83, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/wesley-six-candidate-r8-assessment/multi/focused.py", line 80, in main
+    R.write(OUT/'focused-results.json',{'invocation':R.bound(OUT/'focused-invocation.json'),'inputs_stable':True,'after':after,'count':len(RESULTS),'results':RESULTS,'finished':time.time()})
+  File "/work/_tensor/oro/private/oro/notes/wesley-six-candidate-r8-assessment/multi/replay.py", line 35, in write
+    json.dump(value,stream,indent=2,ensure_ascii=False,default=str)
+  File "/root/.pyenv/versions/3.12.15/lib/python3.12/json/__init__.py", line 179, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "/root/.pyenv/versions/3.12.15/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/root/.pyenv/versions/3.12.15/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/root/.pyenv/versions/3.12.15/lib/python3.12/json/encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "/root/.pyenv/versions/3.12.15/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/root/.pyenv/versions/3.12.15/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/root/.pyenv/versions/3.12.15/lib/python3.12/json/encoder.py", line 377, in _iterencode_dict
+    raise TypeError(f'keys must be str, int, float, bool or None, '
+TypeError: keys must be str, int, float, bool or None, not tuple
