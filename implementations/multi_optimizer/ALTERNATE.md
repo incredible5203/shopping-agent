@@ -1,8 +1,8 @@
 # Multi optimizer: basket frontier alternative
 
-Current source identity: **`multi_optimizer.basket_frontier.v6`**. The latest changes and checks are
-recorded in [the multi remediation record](../../notes/six-candidate-r5-remediation/multi.md)
-and [the six-candidate delivery record](../../notes/six-candidate-r5-remediation.md).
+Current source identity: **`multi_optimizer.basket_frontier.v7`**. The latest changes and checks are
+recorded in [the multi remediation record](../../notes/six-candidate-r6-remediation/multi.md)
+and [the six-candidate delivery record](../../notes/six-candidate-r6-remediation.md).
 The checkpoint descriptions and test totals below document earlier revisions;
 they do not supersede that current record.
 

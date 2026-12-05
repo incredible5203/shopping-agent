@@ -1,0 +1,43 @@
+..............................FFF.................................FFF... [ 27%]
+........................................................................ [ 55%]
+........................................................................ [ 83%]
+............................................                             [100%]
+=================================== FAILURES ===================================
+_ test_published_current_format_and_richer_approvals_are_direct[primary-Fine with me, purchase it please.-clauses10-current] _
+tests/test_single_r6_remediation.py:41: in test_published_current_format_and_richer_approvals_are_direct
+    assert chosen(world)['id'] == 'a'
+           ^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+_ test_published_current_format_and_richer_approvals_are_direct[primary-Fine with me, purchase it please.-clauses10-owner] _
+tests/test_single_r6_remediation.py:41: in test_published_current_format_and_richer_approvals_are_direct
+    assert chosen(world)['id'] == 'a'
+           ^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+_ test_published_current_format_and_richer_approvals_are_direct[primary-Fine with me, purchase it please.-clauses10-rich] _
+tests/test_single_r6_remediation.py:41: in test_published_current_format_and_richer_approvals_are_direct
+    assert chosen(world)['id'] == 'a'
+           ^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+_ test_published_current_format_and_richer_approvals_are_direct[alternate-Fine with me, purchase it please.-clauses10-current] _
+tests/test_single_r6_remediation.py:41: in test_published_current_format_and_richer_approvals_are_direct
+    assert chosen(world)['id'] == 'a'
+           ^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+_ test_published_current_format_and_richer_approvals_are_direct[alternate-Fine with me, purchase it please.-clauses10-owner] _
+tests/test_single_r6_remediation.py:41: in test_published_current_format_and_richer_approvals_are_direct
+    assert chosen(world)['id'] == 'a'
+           ^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+_ test_published_current_format_and_richer_approvals_are_direct[alternate-Fine with me, purchase it please.-clauses10-rich] _
+tests/test_single_r6_remediation.py:41: in test_published_current_format_and_richer_approvals_are_direct
+    assert chosen(world)['id'] == 'a'
+           ^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+=========================== short test summary info ============================
+FAILED tests/test_single_r6_remediation.py::test_published_current_format_and_richer_approvals_are_direct[primary-Fine with me, purchase it please.-clauses10-current]
+FAILED tests/test_single_r6_remediation.py::test_published_current_format_and_richer_approvals_are_direct[primary-Fine with me, purchase it please.-clauses10-owner]
+FAILED tests/test_single_r6_remediation.py::test_published_current_format_and_richer_approvals_are_direct[primary-Fine with me, purchase it please.-clauses10-rich]
+FAILED tests/test_single_r6_remediation.py::test_published_current_format_and_richer_approvals_are_direct[alternate-Fine with me, purchase it please.-clauses10-current]
+FAILED tests/test_single_r6_remediation.py::test_published_current_format_and_richer_approvals_are_direct[alternate-Fine with me, purchase it please.-clauses10-owner]
+FAILED tests/test_single_r6_remediation.py::test_published_current_format_and_richer_approvals_are_direct[alternate-Fine with me, purchase it please.-clauses10-rich]
+6 failed, 254 passed in 16.86s

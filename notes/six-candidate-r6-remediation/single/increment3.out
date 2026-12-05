@@ -1,0 +1,32 @@
+........................................................................ [ 21%]
+........................................................................ [ 43%]
+........................................................................ [ 65%]
+........................................................................ [ 87%]
+............FFFF..........................                               [100%]
+=================================== FAILURES ===================================
+_ test_unchanged_unowned_root_has_one_recovery_despite_more_steps[primary-30] __
+tests/test_single_r6_remediation.py:233: in test_unchanged_unowned_root_has_one_recovery_despite_more_steps
+    assert world.reply_count == 2
+E   assert 3 == 2
+E    +  where 3 = <test_independent_family_contracts.World object at 0x7b4ef7cff2f0>.reply_count
+_ test_unchanged_unowned_root_has_one_recovery_despite_more_steps[primary-45] __
+tests/test_single_r6_remediation.py:233: in test_unchanged_unowned_root_has_one_recovery_despite_more_steps
+    assert world.reply_count == 2
+E   assert 3 == 2
+E    +  where 3 = <test_independent_family_contracts.World object at 0x7b4ef87bf620>.reply_count
+_ test_unchanged_unowned_root_has_one_recovery_despite_more_steps[alternate-30] _
+tests/test_single_r6_remediation.py:233: in test_unchanged_unowned_root_has_one_recovery_despite_more_steps
+    assert world.reply_count == 2
+E   assert 3 == 2
+E    +  where 3 = <test_independent_family_contracts.World object at 0x7b4ef87bfd40>.reply_count
+_ test_unchanged_unowned_root_has_one_recovery_despite_more_steps[alternate-45] _
+tests/test_single_r6_remediation.py:233: in test_unchanged_unowned_root_has_one_recovery_despite_more_steps
+    assert world.reply_count == 2
+E   assert 3 == 2
+E    +  where 3 = <test_independent_family_contracts.World object at 0x7b4ef7e19970>.reply_count
+=========================== short test summary info ============================
+FAILED tests/test_single_r6_remediation.py::test_unchanged_unowned_root_has_one_recovery_despite_more_steps[primary-30]
+FAILED tests/test_single_r6_remediation.py::test_unchanged_unowned_root_has_one_recovery_despite_more_steps[primary-45]
+FAILED tests/test_single_r6_remediation.py::test_unchanged_unowned_root_has_one_recovery_despite_more_steps[alternate-30]
+FAILED tests/test_single_r6_remediation.py::test_unchanged_unowned_root_has_one_recovery_despite_more_steps[alternate-45]
+4 failed, 326 passed in 21.46s

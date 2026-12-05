@@ -1,7 +1,7 @@
 """Private ORO submission. Runtime-derived evidence; no archived agent imports."""
 from __future__ import annotations
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v8'
+IMPLEMENTATION_ID = 'mixed_adaptive.orchestrator.v9'
 import json
 import math
 import re
@@ -236,7 +236,7 @@ def _source_money_comparisons(text, unit, *, complete=False):
     inclusive=r'at (?:or )?(?:below|under)|at most|up to(?: and including)?|no (?:more|higher|greater) than|not (?:more|higher|greater) than|(?:a )?maximum of|less than or equal to|not exceeding|not (?:above|over)|within'
     strict=r'strictly (?:below|under|less than)|less than|cheaper than|lower than|beneath|under|below'
     lower=r'not (?:less than or equal to|at (?:or )?(?:below|under)|at most|below|under|less than|cheaper than|lower than|beneath)|no (?:less|lower|cheaper) than|at least|more than|greater than|above|over'
-    pattern=r'(?<!\w)(?P<op>'+inclusive+'|'+lower+'|'+strict+r')\s+(?P<n>\d+(?:\.\d+)?)\s+'+re.escape(unit)+r'\b|(?P<post>\d+(?:\.\d+)?)\s+'+re.escape(unit)+r'\s+(?P<tail>or (?:below|under|less)|max(?:imum)?)\b'
+    pattern=r'(?<!\w)(?P<op>'+inclusive+'|'+lower+'|'+strict+r')\s+(?P<n>\d+(?:\.\d+)?)\s+'+r'(?-i:'+re.escape(unit)+r')\b|(?P<post>\d+(?:\.\d+)?)\s+'+r'(?-i:'+re.escape(unit)+r')\s+(?P<tail>or (?:below|under|less)|max(?:imum)?)\b'
     for match in re.finditer(pattern,text,re.I):
         op=' '.join((match['op'] or match['tail']).casefold().split())
         if complete and text.strip()!=match[0].strip():continue
@@ -2416,6 +2416,8 @@ class PlanValidationError(ValueError):
 
 _PLANNER += '\nClause coverage is request_coverage_complete or clause_coverage_complete. coverage_complete describes inventory only. clauses need exact unique source quotes; runtime derives mechanical offsets when unique. Targets may cite actual requirement, duty or item IDs and canonical stock, max_steps/steps, questions_limit/messages/message_limit, finish/no_fit. These aliases never create a new runtime allowance. Explicit incomplete intent stays pending. A blocking revision confirmation is distinct from required purchase approval: do not spend the last reserved approval on it. Complete direct unambiguous same-unit budget statements may update without an extra confirmation. Diagnose incompatible cart-dependent phases instead of inventing a cart. Bind documented quantity-less single-unit operations to actual cart reconciliation; absent quantity alone never implies one.'
 
+_PLANNER += "\nFor each existing reply_interpretations part, let its scoped kind carry semantic meaning rather than copying a sentence template. Optional meaning:{role,proposition,act,conditional,item,field,value,hard,unknown,residual_spans} gives normalized clause ownership: accept/reject target the exact delivered proposition; answer/no_preference target only the delivered item/field; rationale/discourse supply no new product fact, requirement or permission. Keep each independent nominal, imperative or factual clause in its own part. Record unknown:true or residual_spans for any unowned text; a complete quote and role are model claims, not validation. Do not tag an unrelated requirement as neutral or hide a clause inside an answer. Use the same interpreter call; no extra inference or thinking is authorized."
+
 class LivePlan:
 
     def __init__(self, query: str, tools: list[dict[str, Any]], family: str):
@@ -2484,6 +2486,8 @@ class LivePlan:
         self.reply_resolutions, self.reply_budget_bounds = set(), {}
         self.reply_revision_dispositions = {}
         self.reply_interpretations = {}
+        self.reply_semantic_unknowns = {}
+        self.reply_action_ambiguities = {}
         self.reply_neutral_sources = {}
         self.reply_retry_contexts = set()
         self.failed_actions = {}
@@ -3042,6 +3046,22 @@ class LivePlan:
         if self.ambiguous_effects or self.confirmed_terminal_effects:
             return
         for source_id, record in self.pending_reply_conditions.items():
+            if source_id in self.reply_semantic_unknowns:
+                root=('meaning',source_id,record['text'])
+                if root in self.reply_retry_contexts:continue
+                self.reply_retry_contexts.add(root)
+                text='Please clarify your reply '+json.dumps(record['text'])+'. State whether it answers my exact prior question or adds a requirement, and give the complete requirement if any. A bare Yes does not resolve its meaning.'
+                scope=self.reply_action_ambiguities.get(source_id)
+                if scope and scope==self.delivered_reply_scope(source_id):
+                    original=self.sources[source_id]
+                    text='Did '+json.dumps(record['text'])+' mean only permission for this exact proposal: '+_stable(scope['question'])+'? Yes confirms that meaning, with no added request in that reply. All other requirements stay.'
+
+                action=self.message_action(text)
+                if action is not None:
+                    name,args,_=action
+                    if scope and scope==self.delivered_reply_scope(source_id):self.reply_condition_questions[_stable((name,args))]={'source_id':source_id,'registered_step':self.current_step,'semantic':True,'scope':deepcopy(scope)}
+                    self.work.insert(0,{'kind':'question','required':True,'tool_name':name,'args':args,'benefit':11})
+                continue
             if any(row['source_id'] == source_id for row in self.reply_condition_questions.values()):
                 continue
             text = 'Do you withdraw this unresolved condition: '+str(record['text'])+'? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.'
@@ -3082,43 +3102,150 @@ class LivePlan:
         if scope.get('kind')=='membership':
             actual=_reply_polarity(text)
             return {'vote':actual,'ownership':[{'span':[0,len(text)],'meaning':'membership'}]} if actual is claimed else None
-        # Complete typed ownership and the exact delivered proposition are
-        # necessary, but a semantic label alone never clears material text.
-        votes=[];owned=[];fragments=[]
-        for part in sorted(record.get('parts',[]),key=lambda part:part['span'][0]):
-            if part['kind'] not in {'accept','reject','neutral'}:return None
-            for start,end,clause in _reply_segments(part['quote']):
-                fragments.append((part['span'][0]+start,part['span'][0]+end,clause,part['kind']))
-        for start,end,clause,role in fragments:
-            legacy=_bound_speech_act(clause)
-            if legacy=='money':
-                outline=self.permission_outline(source_id,clause)
-                if outline is None:return None
-                votes.append(outline);owned.append({'span':[start,end],'role':role,'meaning':'current_payable','vote':outline});continue
-            if legacy=='context':owned.append({'span':[start,end],'role':role,'meaning':'discourse'});continue
-            if legacy in {'yes','no'}:
-                votes.append(legacy=='yes');owned.append({'span':[start,end],'role':role,'meaning':'bound_act','vote':legacy=='yes'});continue
-            low=' '.join(clause.casefold().replace('’',"'").strip(' ,:').split())
-            if re.search(r"\b(?:if|unless|but|except|provided|assuming|conditional|contingen\w*|subject|pending|depend\w*|constraint|restriction|qualif\w*|only|after|before|until|needs?|must|requires?|required|should|ensure|make|keep|change|instead|without|arriv\w*|deliver\w*|ship\w*|wrapp?\w*|engrav\w*|receipt|warranty|return\w*|seller|preference)\b",low):return None
-            if re.search(r'[,;:]|\b(?:and|because|although|while|with)\b',low):return None
-            if any(ch.isdigit() for ch in low):return None
-            # The interpreter supplies the speech act. These are polarity and
-            # referent checks, not a closed list of permitted sentence frames.
-            referent=re.search(r'\b(?:this|that|it|selected|proposed|purchase|order|transaction|proposal|selection)\b',low)
-            speech=re.search(r'\b(?:consent|assent|approval|approve|authorize|authorization|permission|permit|accept|agree|endorse|endorsement|blessing|proceed|veto|decline|reject|refuse|disapprove)\b',low)
-            if not referent or not speech:return None
-            negative=bool(re.search(r"\b(?:no|not|never|cannot|can t|don t|refuse|refused|reject|rejected|decline|declined|veto|disapprove|denied|deny|withheld|withdrawn|rescinded|disallowed|absent|lack|lacks|unwilling)\b|n't\b",low))
-            if negative==claimed:return None
-            # Observed property words cannot be hidden inside a consent label.
+        return self.scoped_model_reply(source_id,record,text,claimed)
+
+    def scoped_model_reply(self, source_id, record, text, claimed):
+        """Consume a model act after scope, clause and conflict compilation.
+
+        The role is a fallible semantic input, not a certificate. In particular
+        a complete source quote cannot own its independent product/duty tail.
+        Legacy sentence recognition is only a polarity/conflict diagnostic.
+        """
+        if record.get('unknown') is True or record.get('residuals') or record.get('residual_spans'):return None
+        owned=[];votes=[]
+        for part in sorted(record.get('parts',[]),key=lambda row:row['span'][0]):
+            role=part['kind'];quote=part['quote']
+            if role not in {'accept','reject','neutral'} or part.get('unknown') is True or part.get('residuals') or part.get('residual_spans'):return None
+            witness=part.get('meaning')
+            if witness is not None:
+                if not isinstance(witness,dict) or witness.get('unknown') is True or witness.get('residuals') or witness.get('residual_spans'):return None
+                if witness.get('role',role) not in {role,'transaction','discourse'}:return None
+                if witness.get('proposition',record['proposition'])!=record['proposition']:return None
+                if witness.get('act',('accept' if claimed else 'reject'))!=('accept' if claimed else 'reject') or witness.get('conditional',False) is not False:return None
+            if self.reply_material_conflict(source_id,quote,claimed=claimed):return None
+            actual=_bound_speech_act(quote)
+            if actual in {'yes','no'} and (actual=='yes') is not claimed:return None
+            if role=='neutral':
+                if actual is None and not witness:return None
+            else:
+                if (role=='accept') is not claimed:return None
+                votes.append(claimed)
+            owned.append({'span':list(part['span']),'role':role,'meaning':'model_scoped_act' if role!='neutral' else 'scoped_discourse','vote':claimed if role!='neutral' else None})
+        return {'vote':claimed,'ownership':owned} if votes else None
+
+    def reply_material_conflict(self, source_id, text, *, claimed=None, field=None, values=()):
+        """Reject actual residual duties; absence of a match is not authority."""
+        normalized=' '.join(text.casefold().replace('’',"'").split()).strip(' ,.!;:')
+        if not normalized:return True
+        # Complete legacy productions remain useful affirmative/negative
+        # diagnostics; they are not required for a current model decision.
+        diagnosed=_bound_speech_act(text)
+        if diagnosed is None:
+            contrast=[_bound_speech_act(piece) for piece in re.split(r'\bbut\b',text,flags=re.I) if piece.strip()]
+            votes=[vote for vote in contrast if vote in {'yes','no'}]
+            if contrast and None not in contrast and votes and len(set(votes))==1:diagnosed=votes[0]
+        if field is None and diagnosed in {'yes','no'}:return (diagnosed=='yes') is not claimed
+        if field is None and re.search(r'(?:^|[.!?;]\s*)(?:please|kindly)\s+(?!(?:go|do|get|buy|order|purchase|proceed|place|submit|approve|authorize|accept|refuse|reject|decline|take)\b)\w+',normalized):return True
+
+
+        if re.search(r'\b(?:must|needs?|requires?|required|should|ensure|assuming|unless|provided|except|only if|arriv\w*|deliver\w*|ship\w*|wrapp?\w*|engrav\w*|receipt|warranty|seller|include|attach|insurance|add|spare|brand new|front desk)\b',normalized):
+            # A committed field value can use explicit preference/need wording;
+            # all other fragments still have to pass the scoped field ledger.
+            if field is None:return True
+            masked=normalized
+            for value in values:masked=re.sub(r'(?<!\w)'+re.escape(str(value).casefold())+r'(?!\w)','',masked)
+            masked=re.sub(r"\b(?:it must be|i (?:need|want|require)|make (?:it|this|that))\b",'',masked)
+            if re.search(r'\b(?:must|needs?|requires?|required|should|ensure|assuming|unless|provided|except|arriv\w*|deliver\w*|ship\w*|wrapp?\w*|engrav\w*|receipt|warranty|seller|include|attach|insurance|add|spare|front desk)\b',masked):return True
+        if re.search(r'\d|\b(?:two|three|four|five|six|seven|eight|nine|ten)\b',normalized):
+            if field is None and self.permission_outline(source_id,text) is not None:return False
+            if field is None:return True
+        if field is None and re.search(r'\b(?:if|unless|provided|as long as|only when|before|after|until|without)\b',normalized):return True
+        if re.search(r'\b(?:repaint|paint|engrave|modify|customize|calibrate|install|configure|weatherproof|waterproof)\b',normalized):return True
+        if re.search(r'\b(?:and|but|with)\s+(?:an?|the|only)\s+',normalized) and field is not None:return True
+        chunks=[piece.strip(' ,:') for piece in re.split(r'[.!?;](?!\d)|[—–]|,\s*',normalized) if piece.strip(' ,:')]
+        for index,piece in enumerate(chunks):
+            if field is not None and any(re.search(r'(?<!\w)'+re.escape(str(value).casefold())+r'(?!\w)',piece) for value in values):
+                # Literal value ownership does not consume an unrelated command.
+                if re.search(r'\b(?:include|attach|add|engrave|deliver|ship|seller|warranty|insurance)\b',piece):return True
+                remainder=piece
+                for value in values:remainder=re.sub(r'(?<!\w)'+re.escape(str(value).casefold())+r'(?!\w)','',remainder)
+                if re.search(r'\b(?:and|but|with)\s+(?:an?|the|only)\b',remainder):return True
+                continue
+            if _bound_speech_act(piece) is not None:continue
+            if field is not None and _property_rationale(piece):continue
+            if field is None and re.match(r"(?:it|this|that)(?:'s| is| has| supports| offers| includes)\b",piece):return True
+            directive=re.match(r'(?:please |kindly )?([a-z]+) (?:it|this|that)\b',piece)
+            if field is None and directive and directive[1] not in {'go','do','get','buy','order','purchase','proceed','place','submit','approve','authorize','accept','refuse','reject','decline','take'}:
+                self.reply_semantic_unknowns[source_id]=_shopper_text(self.sources.get(source_id,{}).get('value'))
+                self.reply_action_ambiguities[source_id]=deepcopy(self.sources.get(source_id,{}).get('reply_scope'))
+                return True
+
+            if re.match(r'^(?:(?:and|but) )?(?:an? |only (?!it\b|that\b|this\b)|with |without |the (?!order\b|purchase\b|transaction\b))',piece):return True
+            words=set(_words(piece))
+            deictic=bool(words&{'i','me','my','we','us','you','it','this','that','they','those','these'})
+            action=bool(words&{'buy','order','purchase','proceed','get','do','consent','approval','permission','approve','authorize','refuse','reject','decline'})
+            predicate=bool(words&{'like','to','with','for','will','would','is','are','be','do','go','sounds','sound'})
+            if not deictic and not action and not predicate and len(words)>1 and not re.fullmatch(r'(?:sure|okay|ok|yes|no) (?:thing|then|please)',piece) and (field is None or len(chunks)>1 and index>0):return True
+        if field is None:
+            if claimed is True and re.search(r'\b(?:something else|elsewhere|give (?:it|that|this) a miss)\b',normalized):return True
+            if _property_disposition(normalized,'') or re.search(r'\b(?:preference|picky|matter|fussed)\b',normalized):return True
             material=set()
             for product in self.profile.opened:
-                for field,value in product.attributes.items():
-                    material.update(_words(field))
+                for key,value in product.attributes.items():
+                    material.update(_words(key))
                     if isinstance(value,(str,int,float)):material.update(_words(value))
-            safe=set('this that it selected proposed purchase order transaction proposal selection'.split())
-            if (set(_words(low)) & material)-safe:return None
-            votes.append(claimed);owned.append({'span':[start,end],'role':role,'meaning':'semantic_act','vote':claimed})
-        return {'vote':claimed,'ownership':owned} if votes and all(vote==claimed for vote in votes) else None
+            if (set(_words(normalized))&material)-set('this that it one purchase order transaction selection selected proposed fine good'.split()):return True
+            actual=_bound_speech_act(text)
+            if actual is None and re.match(r"(?:it|this|that)(?:'s| is| has| supports| offers| includes)\b",normalized) and not re.search(r"\b(?:do|work|works|fine|good|great|plan)\b",normalized):return True
+            if actual in {'yes','no'} and (actual=='yes') is not claimed:return True
+            if claimed is True and (re.search(r"\b(?:no|not|never|cannot|unhappy|dissatisfied|uncomfortable|displeased|refuse|reject|decline|skip|deny|denied|withhold|withheld|withdrawn|rescinded|disallowed|unwilling|refused|rejected|declined)\b|n't\b",normalized) and actual!='yes' or re.search(r'\bcount (?:me|us) out\b',normalized)):return True
+            if claimed is False and re.search(r'\bcount (?:me|us) in\b',normalized):return True
+        return False
+
+    def model_property_reply(self, source_id, record, text, patch):
+        source=self.sources.get(source_id,{})
+        question=self.clarifications.questions.get(self.question_actions.get(_stable((source.get('tool'),source.get('args')))))
+        if question is None or self.question_attempt_sources.get(question.identifier)!=source_id or record.get('proposition') is not None:return False
+        parts=record['parts']
+        if any(part['kind'] not in {'answer','no_preference','neutral'} or part.get('unknown') is True or part.get('residuals') or part.get('residual_spans') for part in parts):return False
+        results=[row for row in patch.get('clarification_results',[]) if str(row.get('id'))==question.identifier and str(row.get('source_id'))==source_id and self.grounded(row)]
+        no_preference=any(part['kind']=='no_preference' for part in parts)
+        if no_preference and (re.search(r"\b(?:i have|i've got) (?:a|some|an explicit|a strong) preference\b",text,re.I) or re.search(r"\b(?:am|'m) (?:very |quite )?(?:picky|particular|fussy)\b",text,re.I)):return False
+        if no_preference:
+            rows=[]
+            if not any(row.get('status')=='no_preference' for row in results):return False
+            values=[]
+        else:
+            ids={str(identifier) for row in results if row.get('status')=='answered' for identifier in row.get('requirement_ids',[])}
+            rows=[row for identifier,row in self.requirements.items() if identifier in ids and str(row.get('source_id'))==source_id and str(row.get('item','1'))==str(question.item) and row.get('field')==question.field]
+            if not rows:return False
+            values=[row.get('value') for row in rows]
+            if any(row.get('hard',True) is True for row in rows) and re.search(r'\bif (?:you can|possible|available)\b',text,re.I):return False
+            if not all(re.search(r'(?<!\w)'+re.escape(str(value))+r'(?!\w)',text,re.I) for value in values):return False
+        for part in parts:
+            witness=part.get('meaning')
+            if witness is not None:
+                if not isinstance(witness,dict) or witness.get('unknown') is True or witness.get('residuals') or witness.get('residual_spans') or witness.get('field',question.field)!=question.field or str(witness.get('item',question.item))!=str(question.item):return False
+                if witness.get('role',part['kind']) not in {part['kind'],'rationale','discourse'}:return False
+                if 'value' in witness and witness['value'] not in values:return False
+                if 'hard' in witness and (type(witness['hard']) is not bool or not any(row.get('hard',True) is witness['hard'] for row in rows if not no_preference)):return False
+            if self.reply_material_conflict(source_id,part['quote'],field=question.field,values=values):return False
+            for clause in _statement_parts(part['quote']):
+                words=set(_words(clause))
+                contains=any(re.search(r'(?<!\w)'+re.escape(str(value))+r'(?!\w)',clause,re.I) for value in values)
+                if contains:
+                    # Even a field value cannot own a second adjectival/factual
+                    # predicate or an independent coordinated noun phrase.
+                    if re.search(r'\b(?:and|but|with)\b',clause,re.I):return False
+                    continue
+                if re.search("\\b(?:i|we)(?:(?:'d| would)|(?:'m| am| are))?\\s+(?:(?:really|also|still)\\s+)?(?:want|need|require|like|prefer|expect|request|insist|after)\\b",clause,re.I):return False
+                if _property_rationale(clause) or _bound_speech_act(clause)=='context':continue
+                if re.match(r"^(?:they|those|these|it|this|that)(?:\s|')",clause,re.I) and not _property_disposition(clause,question.field):return False
+                if not words&{'i','im','am','no','not','either','any','whatever','anything','is','does','doesnt','dont','mind','matter','preference','picky'}:return False
+                observed=set().union(*(set(_words(key)) for product in self.profile.opened for key in product.attributes))
+                other=(words&observed)-set(_words(question.field))-{'type','kind'}
+                if other:return False
+        return True
 
     def permission_outline(self, source_id, text):
         """Check discourse ownership and exact monetary qualifiers, not a label."""
@@ -3133,7 +3260,7 @@ class LivePlan:
                 payable = self.decision_evidence().payable(self, lines) if lines else None
                 match = re.fullmatch(r'\s*(?:yes|yep|okay|fine)[, ]+(\d+(?:\.\d+)?)\s+(.+?)\s+is fine[.! ]*', clause, re.I)
                 parsed = parse_amount(match[1], payable.unit) if match and payable is not None else None
-                if not match or payable is None or _label(match[2]) != _label(payable.unit) or parsed is None or parsed.amount != payable.amount:
+                if not match or payable is None or match[2] != str(self.plan.get('money_unit') or payable.unit) or parsed is None or parsed.amount != payable.amount:
                     return None
                 frame = 'yes'
             if frame not in {'yes', 'no', 'context'}:
@@ -3225,15 +3352,22 @@ class LivePlan:
                 elif kind not in {'neutral','no_preference','condition','answer','revision'}:valid=False;break
             if not valid or any(ch.isalnum() and not any(a<=i<b for a,b in intervals) for i,ch in enumerate(text)):
                 continue
-            if not vote_claims and record.get('proposition') is None and self.property_reply_accounted(source_id,text):
+            uncertain=record.get('unknown') is True or bool(record.get('residuals') or record.get('residual_spans')) or any(part.get('unknown') is True or part.get('residuals') or part.get('residual_spans') for part in parts)
+            if uncertain:
+                self.reply_semantic_unknowns[source_id]=text
+                continue
+            if not vote_claims and record.get('proposition') is None and self.model_property_reply(source_id,record,text,patch):
                 self.reply_interpretations[source_id]={'property':True,'text':text,'signature':_stable((source.get('tool'),source.get('args')))}
+                self.reply_semantic_unknowns.pop(source_id,None)
                 continue
             meaning = self.semantic_permission(source_id,record,text,vote_claims[0]) if vote_claims and len(set(vote_claims))==1 else None
             if not vote_claims or len(set(vote_claims))!=1 or meaning is None or meaning['vote']!=vote_claims[0]:
+                if any(part.get('meaning') is not None for part in parts):self.reply_semantic_unknowns[source_id]=text
                 continue
             outline=meaning['vote']
             signature, evidence, procedure, lines = self.reply_proposition(source_id)
             self.reply_interpretations[source_id]={'vote':outline,'text':text,'signature':signature,'ownership':meaning['ownership']}
+            self.reply_semantic_unknowns.pop(source_id,None)
             if evidence and evidence.get('kind') in {'membership','membership_approval'} and evidence['snapshot']==self.decision_evidence().membership_snapshot(self,evidence['key'],evidence['item']):
                 self.decision_evidence().confirmations[*evidence['key'],evidence['item']]={'snapshot':evidence['snapshot'],'member':outline,'source_id':source_id}
             if procedure and lines:
@@ -3280,6 +3414,9 @@ class LivePlan:
                 continue
             text = _shopper_text(source.get('value'), typed=any(row.get('source_id')==source_id for row in self.runtime_authorities.values()))
             if text is None:
+                continue
+            if self.reply_semantic_unknowns.get(source_id)==text:
+                self.pending_reply_conditions[source_id]={'text':text,'reason':'The scoped model interpretation retains unresolved meaning.'}
                 continue
             signature = _stable((source.get('tool'), source.get('args')))
             if source.get('bound_revision_span'):
@@ -3365,7 +3502,7 @@ class LivePlan:
                         represented = True
                 # Conditional money bounds are retained separately, and checked
                 # against the final exact payable rather than a sampled price.
-                money_text=re.sub(r"^(?:if |only if )?(?:it(?:'s| is) |the total is |it stays )?",'',low)
+                money_text=re.sub(r"^(?:if |only if )?(?:it(?:'s| is) |the total is |it stays )?",'',clause,flags=re.I)
                 bounds=list(_source_money_comparisons(money_text,str(self.plan.get('money_unit','')),complete=True)) if self.plan.get('money_unit') else []
                 if len(bounds)==1:
                     self.reply_budget_bounds[source_id, clause]=bounds[0]
@@ -4847,7 +4984,9 @@ class LivePlan:
             withdrawal = self.reply_condition_questions.get(signature)
             polarity = _reply_polarity(observation)
             if withdrawal and step > withdrawal['registered_step']:
-                if polarity is True:
+                if polarity is True and (not withdrawal.get('semantic') or withdrawal.get('scope')==self.delivered_reply_scope(withdrawal['source_id'])):
+                    self.reply_semantic_unknowns.pop(withdrawal['source_id'],None)
+                    self.reply_action_ambiguities.pop(withdrawal['source_id'],None)
                     self.pending_reply_conditions.pop(withdrawal['source_id'],None)
                     self.reply_resolutions.add(withdrawal['source_id'])
             elif signature not in self.revision_questions:

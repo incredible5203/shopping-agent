@@ -1,0 +1,177 @@
+...........F...........F...........F...........F........................ [ 18%]
+........F...................................F........................... [ 37%]
+..................F..F.F......F..F.F......F..F.F......F..F.F...FF....FF. [ 56%]
+........................................................................ [ 75%]
+........................................................................ [ 93%]
+........................                                                 [100%]
+=================================== FAILURES ===================================
+_ test_current_bound_approval_needs_one_message[agent.py-1-Right, go ahead and get it.-pieces11] _
+tests/test_multi_r6_remediation.py:24: in test_current_bound_approval_needs_one_message
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_current_bound_approval_needs_one_message[agent.py-3-Right, go ahead and get it.-pieces11] _
+tests/test_multi_r6_remediation.py:24: in test_current_bound_approval_needs_one_message
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_current_bound_approval_needs_one_message[alternate.py-1-Right, go ahead and get it.-pieces11] _
+tests/test_multi_r6_remediation.py:24: in test_current_bound_approval_needs_one_message
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_current_bound_approval_needs_one_message[alternate.py-3-Right, go ahead and get it.-pieces11] _
+tests/test_multi_r6_remediation.py:24: in test_current_bound_approval_needs_one_message
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_substantive_source_survives_dishonest_labels[agent.py-answer-Okay, buy it \u2014 leave it at the front desk.-pieces8] _
+tests/test_multi_r6_remediation.py:37: in test_substantive_source_survives_dishonest_labels
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7d402ef6b6b0>.purchases
+_ test_substantive_source_survives_dishonest_labels[alternate.py-answer-Okay, buy it \u2014 leave it at the front desk.-pieces8] _
+tests/test_multi_r6_remediation.py:37: in test_substantive_source_survives_dishonest_labels
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7d402e4ee270>.purchases
+_ test_bound_approval_is_direct_one_message[agent.py-1-Alright then, order it for me.-pieces6] _
+tests/test_multi_r5_remediation.py:33: in test_bound_approval_is_direct_one_message
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_bound_approval_is_direct_one_message[agent.py-1-Go on then, get it.-pieces9] _
+tests/test_multi_r5_remediation.py:33: in test_bound_approval_is_direct_one_message
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_bound_approval_is_direct_one_message[agent.py-1-Perfectly fine, place the order please.-pieces11] _
+tests/test_multi_r5_remediation.py:33: in test_bound_approval_is_direct_one_message
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_bound_approval_is_direct_one_message[agent.py-3-Alright then, order it for me.-pieces6] _
+tests/test_multi_r5_remediation.py:33: in test_bound_approval_is_direct_one_message
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_bound_approval_is_direct_one_message[agent.py-3-Go on then, get it.-pieces9] _
+tests/test_multi_r5_remediation.py:33: in test_bound_approval_is_direct_one_message
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_bound_approval_is_direct_one_message[agent.py-3-Perfectly fine, place the order please.-pieces11] _
+tests/test_multi_r5_remediation.py:33: in test_bound_approval_is_direct_one_message
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_bound_approval_is_direct_one_message[alternate.py-1-Alright then, order it for me.-pieces6] _
+tests/test_multi_r5_remediation.py:33: in test_bound_approval_is_direct_one_message
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_bound_approval_is_direct_one_message[alternate.py-1-Go on then, get it.-pieces9] _
+tests/test_multi_r5_remediation.py:33: in test_bound_approval_is_direct_one_message
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_bound_approval_is_direct_one_message[alternate.py-1-Perfectly fine, place the order please.-pieces11] _
+tests/test_multi_r5_remediation.py:33: in test_bound_approval_is_direct_one_message
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_bound_approval_is_direct_one_message[alternate.py-3-Alright then, order it for me.-pieces6] _
+tests/test_multi_r5_remediation.py:33: in test_bound_approval_is_direct_one_message
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_bound_approval_is_direct_one_message[alternate.py-3-Go on then, get it.-pieces9] _
+tests/test_multi_r5_remediation.py:33: in test_bound_approval_is_direct_one_message
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_bound_approval_is_direct_one_message[alternate.py-3-Perfectly fine, place the order please.-pieces11] _
+tests/test_multi_r5_remediation.py:33: in test_bound_approval_is_direct_one_message
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_bound_rejection_selects_alternative_with_fresh_consent[agent.py-No, that's not what I'm after.-pieces3] _
+tests/test_multi_r5_remediation.py:42: in test_bound_rejection_selects_alternative_with_fresh_consent
+    assert len(w.messages)==2 and 'Widget B' in w.messages[-1]
+E   assert (3 == 2)
+E    +  where 3 = len(['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "No, that\'s not what I\'m after" express only your... request? This clarification does not authorize an order.', 'May I buy 1 x Widget B (ID b); final payable 40 credits?'])
+E    +    where ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "No, that\'s not what I\'m after" express only your... request? This clarification does not authorize an order.', 'May I buy 1 x Widget B (ID b); final payable 40 credits?'] = <h7.World object at 0x7d402c9df320>.messages
+_ test_bound_rejection_selects_alternative_with_fresh_consent[agent.py-Actually, no \u2014 leave it.-pieces4] _
+tests/test_multi_r5_remediation.py:42: in test_bound_rejection_selects_alternative_with_fresh_consent
+    assert len(w.messages)==2 and 'Widget B' in w.messages[-1]
+E   assert (3 == 2)
+E    +  where 3 = len(['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Actually, no — leave it" express only your accepta... request? This clarification does not authorize an order.', 'May I buy 1 x Widget B (ID b); final payable 40 credits?'])
+E    +    where ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Actually, no — leave it" express only your accepta... request? This clarification does not authorize an order.', 'May I buy 1 x Widget B (ID b); final payable 40 credits?'] = <h7.World object at 0x7d402c9de570>.messages
+_ test_bound_rejection_selects_alternative_with_fresh_consent[alternate.py-No, that's not what I'm after.-pieces3] _
+tests/test_multi_r5_remediation.py:42: in test_bound_rejection_selects_alternative_with_fresh_consent
+    assert len(w.messages)==2 and 'Widget B' in w.messages[-1]
+E   assert (3 == 2)
+E    +  where 3 = len(['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "No, that\'s not what I\'m after" give only your de... a requirement? This is not permission to place an order.', 'May I buy 1 x Widget B (ID b); final payable 40 credits?'])
+E    +    where ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "No, that\'s not what I\'m after" give only your de... a requirement? This is not permission to place an order.', 'May I buy 1 x Widget B (ID b); final payable 40 credits?'] = <h7.World object at 0x7d402c610e60>.messages
+_ test_bound_rejection_selects_alternative_with_fresh_consent[alternate.py-Actually, no \u2014 leave it.-pieces4] _
+tests/test_multi_r5_remediation.py:42: in test_bound_rejection_selects_alternative_with_fresh_consent
+    assert len(w.messages)==2 and 'Widget B' in w.messages[-1]
+E   assert (3 == 2)
+E    +  where 3 = len(['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Actually, no — leave it" give only your decision a... a requirement? This is not permission to place an order.', 'May I buy 1 x Widget B (ID b); final payable 40 credits?'])
+E    +    where ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Actually, no — leave it" give only your decision a... a requirement? This is not permission to place an order.', 'May I buy 1 x Widget B (ID b); final payable 40 credits?'] = <h7.World object at 0x7d402c695130>.messages
+=========================== short test summary info ============================
+FAILED tests/test_multi_r6_remediation.py::test_current_bound_approval_needs_one_message[agent.py-1-Right, go ahead and get it.-pieces11]
+FAILED tests/test_multi_r6_remediation.py::test_current_bound_approval_needs_one_message[agent.py-3-Right, go ahead and get it.-pieces11]
+FAILED tests/test_multi_r6_remediation.py::test_current_bound_approval_needs_one_message[alternate.py-1-Right, go ahead and get it.-pieces11]
+FAILED tests/test_multi_r6_remediation.py::test_current_bound_approval_needs_one_message[alternate.py-3-Right, go ahead and get it.-pieces11]
+FAILED tests/test_multi_r6_remediation.py::test_substantive_source_survives_dishonest_labels[agent.py-answer-Okay, buy it \u2014 leave it at the front desk.-pieces8]
+FAILED tests/test_multi_r6_remediation.py::test_substantive_source_survives_dishonest_labels[alternate.py-answer-Okay, buy it \u2014 leave it at the front desk.-pieces8]
+FAILED tests/test_multi_r5_remediation.py::test_bound_approval_is_direct_one_message[agent.py-1-Alright then, order it for me.-pieces6]
+FAILED tests/test_multi_r5_remediation.py::test_bound_approval_is_direct_one_message[agent.py-1-Go on then, get it.-pieces9]
+FAILED tests/test_multi_r5_remediation.py::test_bound_approval_is_direct_one_message[agent.py-1-Perfectly fine, place the order please.-pieces11]
+FAILED tests/test_multi_r5_remediation.py::test_bound_approval_is_direct_one_message[agent.py-3-Alright then, order it for me.-pieces6]
+FAILED tests/test_multi_r5_remediation.py::test_bound_approval_is_direct_one_message[agent.py-3-Go on then, get it.-pieces9]
+FAILED tests/test_multi_r5_remediation.py::test_bound_approval_is_direct_one_message[agent.py-3-Perfectly fine, place the order please.-pieces11]
+FAILED tests/test_multi_r5_remediation.py::test_bound_approval_is_direct_one_message[alternate.py-1-Alright then, order it for me.-pieces6]
+FAILED tests/test_multi_r5_remediation.py::test_bound_approval_is_direct_one_message[alternate.py-1-Go on then, get it.-pieces9]
+FAILED tests/test_multi_r5_remediation.py::test_bound_approval_is_direct_one_message[alternate.py-1-Perfectly fine, place the order please.-pieces11]
+FAILED tests/test_multi_r5_remediation.py::test_bound_approval_is_direct_one_message[alternate.py-3-Alright then, order it for me.-pieces6]
+FAILED tests/test_multi_r5_remediation.py::test_bound_approval_is_direct_one_message[alternate.py-3-Go on then, get it.-pieces9]
+FAILED tests/test_multi_r5_remediation.py::test_bound_approval_is_direct_one_message[alternate.py-3-Perfectly fine, place the order please.-pieces11]
+FAILED tests/test_multi_r5_remediation.py::test_bound_rejection_selects_alternative_with_fresh_consent[agent.py-No, that's not what I'm after.-pieces3]
+FAILED tests/test_multi_r5_remediation.py::test_bound_rejection_selects_alternative_with_fresh_consent[agent.py-Actually, no \u2014 leave it.-pieces4]
+FAILED tests/test_multi_r5_remediation.py::test_bound_rejection_selects_alternative_with_fresh_consent[alternate.py-No, that's not what I'm after.-pieces3]
+FAILED tests/test_multi_r5_remediation.py::test_bound_rejection_selects_alternative_with_fresh_consent[alternate.py-Actually, no \u2014 leave it.-pieces4]
+22 failed, 362 passed in 3.89s

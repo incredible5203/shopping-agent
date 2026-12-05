@@ -1,0 +1,65 @@
+...................................................F.....F.............. [ 28%]
+.....................................................................F.. [ 57%]
+.F...F...F.............................................................. [ 85%]
+................................F..F                                     [100%]
+=================================== FAILURES ===================================
+_ test_current_rejection_excludes_only_rejected_proposal[agent.py-Nope, not this one.-pieces3] _
+tests/test_multi_r6_remediation.py:31: in test_current_rejection_excludes_only_rejected_proposal
+    assert len(w.messages)==2
+E   assert 3 == 2
+E    +  where 3 = len(['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Nope, not this one" express only your acceptance o... request? This clarification does not authorize an order.', 'May I buy 1 x Widget B (ID b); final payable 40 credits?'])
+E    +    where ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Nope, not this one" express only your acceptance o... request? This clarification does not authorize an order.', 'May I buy 1 x Widget B (ID b); final payable 40 credits?'] = <h7.World object at 0x7847efb93bc0>.messages
+_ test_current_rejection_excludes_only_rejected_proposal[alternate.py-Nope, not this one.-pieces3] _
+tests/test_multi_r6_remediation.py:31: in test_current_rejection_excludes_only_rejected_proposal
+    assert len(w.messages)==2
+E   assert 3 == 2
+E    +  where 3 = len(['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Nope, not this one" give only your decision about ... a requirement? This is not permission to place an order.', 'May I buy 1 x Widget B (ID b); final payable 40 credits?'])
+E    +    where ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Nope, not this one" give only your decision about ... a requirement? This is not permission to place an order.', 'May I buy 1 x Widget B (ID b); final payable 40 credits?'] = <h7.World object at 0x7847efbbac90>.messages
+_ test_refusal_and_committed_need_keep_separate_authority[agent.py-None-Not that; I need steel.-I need steel] _
+tests/test_multi_r6_remediation.py:72: in test_refusal_and_committed_need_keep_separate_authority
+    assert w.purchases==[{'product_id':'b','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E     Use -v to get more diff
+_ test_refusal_and_committed_need_keep_separate_authority[agent.py-3-Not that; I need steel.-I need steel] _
+tests/test_multi_r6_remediation.py:72: in test_refusal_and_committed_need_keep_separate_authority
+    assert w.purchases==[{'product_id':'b','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E     Use -v to get more diff
+_ test_refusal_and_committed_need_keep_separate_authority[alternate.py-None-Not that; I need steel.-I need steel] _
+tests/test_multi_r6_remediation.py:72: in test_refusal_and_committed_need_keep_separate_authority
+    assert w.purchases==[{'product_id':'b','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E     Use -v to get more diff
+_ test_refusal_and_committed_need_keep_separate_authority[alternate.py-3-Not that; I need steel.-I need steel] _
+tests/test_multi_r6_remediation.py:72: in test_refusal_and_committed_need_keep_separate_authority
+    assert w.purchases==[{'product_id':'b','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E     Use -v to get more diff
+_ test_source_case_normalization_is_limited_to_nonexact_semantic_predicate_values[agent.py-literal_money_unit] _
+tests/test_multi_r6_remediation.py:165: in test_source_case_normalization_is_limited_to_nonexact_semantic_predicate_values
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7847ed7674a0>.purchases
+_ test_source_case_normalization_is_limited_to_nonexact_semantic_predicate_values[alternate.py-literal_money_unit] _
+tests/test_multi_r6_remediation.py:165: in test_source_case_normalization_is_limited_to_nonexact_semantic_predicate_values
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7847ed7f51f0>.purchases
+=========================== short test summary info ============================
+FAILED tests/test_multi_r6_remediation.py::test_current_rejection_excludes_only_rejected_proposal[agent.py-Nope, not this one.-pieces3]
+FAILED tests/test_multi_r6_remediation.py::test_current_rejection_excludes_only_rejected_proposal[alternate.py-Nope, not this one.-pieces3]
+FAILED tests/test_multi_r6_remediation.py::test_refusal_and_committed_need_keep_separate_authority[agent.py-None-Not that; I need steel.-I need steel]
+FAILED tests/test_multi_r6_remediation.py::test_refusal_and_committed_need_keep_separate_authority[agent.py-3-Not that; I need steel.-I need steel]
+FAILED tests/test_multi_r6_remediation.py::test_refusal_and_committed_need_keep_separate_authority[alternate.py-None-Not that; I need steel.-I need steel]
+FAILED tests/test_multi_r6_remediation.py::test_refusal_and_committed_need_keep_separate_authority[alternate.py-3-Not that; I need steel.-I need steel]
+FAILED tests/test_multi_r6_remediation.py::test_source_case_normalization_is_limited_to_nonexact_semantic_predicate_values[agent.py-literal_money_unit]
+FAILED tests/test_multi_r6_remediation.py::test_source_case_normalization_is_limited_to_nonexact_semantic_predicate_values[alternate.py-literal_money_unit]
+8 failed, 244 passed in 13.84s

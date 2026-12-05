@@ -22,7 +22,7 @@ from typing import Any
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = "single_precision"
-IMPLEMENTATION_ID = "single_precision.verification_fsm.v8"
+IMPLEMENTATION_ID = "single_precision.verification_fsm.v9"
 MISSING = object()
 
 
@@ -353,6 +353,8 @@ PROTOCOLS["single.reply"] += " On a source clause, optional owner:{question_id,r
 PROTOCOLS["single.request"] += " A tool's declared result_contract may additionally bind accepted_path:[keys] and accepted_quote to an actual true flag explicitly guaranteeing an accepted order; this is separate from finished. An absent ledger preserves legacy flat input, but explicit coverage_complete:false always blocks compilation."
 PROTOCOLS["single.request"] += " Clause targets may be item/condition/duty/choice/relation IDs or reserved budget,objective,questions_limit,stock,steps. Give verbatim unique quotes; runtime may derive their spans. Null is not an empty obligation. Preserve source-bearing null/ambiguous duties as incomplete and repair them."
 PROTOCOLS["single.observe"] += " Optional shared_attributes:{field:{path:[keys],quote}} may expose parent facts to variants ONLY when the actual tool description explicitly declares those fields shared/invariant across variants; quote that declaration. Do not inherit parent price/stock. Events may include event_id_path and freshness_quote only when the actual result explicitly establishes occurrence identity or that the returned row is current AFTER that event. A recurring bare notice is not a new event identity."
+
+PROTOCOLS["single.reply"] += " For each minimal answer/context clause optionally add speech:{question_id,role:decision|indifference|context,value:boolean|null,referent:proposal|asked_field|previous_item,residual:[]}. A decision must bind the live purchase proposal and exact Boolean; indifference binds only the asked optional field; context explains only a committed change and never grants permission. Return every independent or uncertain object, action, attribute, qualifier or condition in conditions, with its own quote; mark an uncertain speech role unknown instead of calling it complete. Current source_clauses/owner is the adapter for the same roles, not a different courtesy-only path. Do not copy the question into the answer or turn an independent predicate into discourse. Present-tense prior-item context can explain a change without asserting a new product fact."
 
 
 @dataclass
@@ -2113,7 +2115,7 @@ class VerificationFSM:
         inclusive = r"(?:less|lower|cheaper)\s+than\s+or\s+equal\s+to|at\s+or\s+(?:below|under)|at\s+most|(?:no|not)\s+(?:more|higher|greater)\s+than|(?:not|never)\s+exceeding|(?:does|do)\s+not\s+exceed|not\s+(?:above|over)|up\s+to(?:\s+and\s+including)?|(?:a\s+)?maximum(?:\s+of)?|within"
         exclusive = r"not\s+at\s+least|(?:strictly\s+)?(?:less\s+than|lower\s+than|cheaper\s+than|under|below|beneath)"
         lead = inclusive+"|"+exclusive
-        pattern = r"(?<![\w.+-])(?:(?P<operator>"+lead+r")\s+)?(?P<amount>\d+(?:\.\d+)?)\s+"+re.escape(unit)+r"(?!\w)(?:\s+(?P<trailing>or\s+(?:less|below|under)|max(?:imum)?))?"
+        pattern = r"(?<![\w.+-])(?:(?P<operator>"+lead+r")\s+)?(?P<amount>\d+(?:\.\d+)?)\s+"+"(?-i:"+re.escape(unit)+")"+r"(?!\w)(?:\s+(?P<trailing>or\s+(?:less|below|under)|max(?:imum)?))?"
         bounds = []
         for match in re.finditer(pattern, text, re.I):
             operation = re.sub(r"\s+", " ", (match.group("operator") or "").casefold())
@@ -2131,7 +2133,7 @@ class VerificationFSM:
         if not unit:
             return False
         proven = [span for _, _, span in self.money_operators(text)]
-        for amount in re.finditer(r"(?<![\w.+-])\d+(?:\.\d+)?\s+"+re.escape(unit)+r"(?!\w)", text, re.I):
+        for amount in re.finditer(r"(?<![\w.+-])\d+(?:\.\d+)?\s+"+"(?-i:"+re.escape(unit)+")"+r"(?!\w)", text, re.I):
             if any(a <= amount.start() and b >= amount.end() for a,b in proven):
                 continue
             prefix = re.split(r"[;!?]|\.(?!\d)", text[:amount.start()])[-1]
@@ -2150,11 +2152,11 @@ class VerificationFSM:
         for start,end,clause in self.reply_segments(text):
             if not any(a < end and b > start for a,b in spans):
                 continue
-            literals = [number(m.group(1)) for m in re.finditer(r"(?<![\w.+-])(\d+(?:\.\d+)?)\s+"+re.escape(unit)+r"(?!\w)", clause, re.I)]
+            literals = [number(m.group(1)) for m in re.finditer(r"(?<![\w.+-])(\d+(?:\.\d+)?)\s+"+"(?-i:"+re.escape(unit)+")"+r"(?!\w)", clause, re.I)]
             if value not in literals:
                 continue
             comparisons = self.money_operators(clause)
-            if not comparisons and not re.search(r"\b(?:budget|cost|price|total|ceiling|cap|limit|spend)\b", clause, re.I) and not re.fullmatch(r"(?:use|keep)\s+\d+(?:\.\d+)?\s+"+re.escape(unit)+r"(?:\s+now)?", clause, re.I):
+            if not comparisons and not re.search(r"\b(?:budget|cost|price|total|ceiling|cap|limit|spend)\b", clause, re.I) and not re.fullmatch(r"(?:use|keep)\s+\d+(?:\.\d+)?\s+"+"(?-i:"+re.escape(unit)+")"+r"(?:\s+now)?", clause, re.I):
                 continue
             owners.append(clause)
         return owners[0] if len(owners) == 1 else None
@@ -2164,7 +2166,7 @@ class VerificationFSM:
         remainder = clause
         for _, _, (a,b) in reversed(self.money_operators(clause)):
             remainder = remainder[:a]+" "+remainder[b:]
-        remainder = re.sub(r"(?<![\w.+-])\d+(?:\.\d+)?\s+"+re.escape(unit)+r"(?!\w)", " ", remainder, flags=re.I)
+        remainder = re.sub(r"(?<![\w.+-])\d+(?:\.\d+)?\s+"+"(?-i:"+re.escape(unit)+")"+r"(?!\w)", " ", remainder, flags=re.I)
         remainder = re.sub(r"^(?:actually|wait)\s+", "", remainder, flags=re.I)
         grammar = {"set","replace","change","make","use","keep","my","the","our","budget","cost","price","total","ceiling","cap","limit","spend","spending","is","to","with","now","please","only","if","as","long","provided","that","when","it","stays","costs","yes","maybe","perhaps","consider","should","be"}
         return all(word in grammar for word in re.findall(r"[a-z]+", remainder.casefold()))
@@ -2224,6 +2226,111 @@ class VerificationFSM:
             return False
         deictic = r"(?:it|this|that|(?:this|that) one)"
         return bool(re.fullmatch(r"(?:I(?:'d| would)\s+rather\s+(?:keep|continue)\s+(?:looking|searching)|I(?:'ll| will)\s+(?:skip|decline|reject|pass on)\s+"+deictic+r"|(?:leave|skip|decline|reject)\s+"+deictic+r"|(?:this|that)(?:'s| is)\s+not\s+what\s+I(?:'m| am)\s+after|I(?:'ll| will)\s+say\s+no\s+to\s+"+deictic+r")", clause, re.I))
+
+    def scoped_reply_handoff(self, body, question, reading, source, offset):
+        """Consume a model's *local role*, not its whole-message completeness.
+
+        The current source_clauses adapter and richer speech records share this
+        gate. A decision needs a live question/Boolean/source edge; context
+        needs a real committed update; indifference needs the actual optional
+        field. These are interpreted claims, not independent semantic proof.
+        Positive role structure and independent object/duty guards both apply.
+        """
+        qid = question.get("id")
+        rows = []
+        for row in reading.get("source_clauses", []):
+            if not isinstance(row, dict) or not isinstance(row.get("quote"), str):
+                continue
+            quote = row["quote"]
+            if quote not in source or body.casefold() not in quote.casefold():
+                continue
+            span = row.get("span")
+            if span is not None and (not isinstance(span, list) or len(span) != 2 or any(type(i) is not int for i in span) or not 0 <= span[0] < span[1] <= len(source) or source[span[0]:span[1]] != quote or not span[0] <= offset < span[1]):
+                return False
+            owner = row.get("owner")
+            if owner is not None:
+                if not isinstance(owner, dict) or owner.get("question_id") != qid or owner.get("role") not in {"response", "explanation", "change"}:
+                    return False
+                committed = {c.get("target") for c in reading.get("_committed_changes", []) if isinstance(c, dict)}
+                if owner.get("target") and (owner.get("role") == "response" or owner["target"] not in committed):
+                    return False
+            if row.get("kind") == "answer" and row.get("targets") and row["targets"] != [qid]:
+                return False
+            # Optional richer same-call semantics make residual/unknown explicit.
+            # They strengthen binding; they do not prove their own truth.
+            speech = row.get("speech")
+            if speech is not None:
+                if not isinstance(speech, dict) or speech.get("question_id") != qid or speech.get("role") not in {"decision", "indifference", "context"} or speech.get("residual") != []:
+                    return False
+                role = speech["role"]
+                if role == "context" and (speech.get("referent") != "previous_item" or speech.get("value") is not None or not reading.get("_committed_changes") or row.get("kind") != "neutral"):
+                    return False
+                if role == "indifference" and (speech.get("referent") != "asked_field" or speech.get("value") is not None or reading.get("no_preference") is not True or not question.get("field") or question.get("propositions") != ["observed_property"]):
+                    return False
+                if role == "decision" and (speech.get("referent") != "proposal" or type(speech.get("value")) is not bool or "approval" not in question.get("propositions", []) or row.get("kind") != "answer"):
+                    return False
+            if any(previous.get("quote") == quote for previous in rows):
+                return False
+            rows.append(row)
+        votes = [a for a in reading.get("answers", []) if isinstance(a, dict) and a.get("id") == qid and type(a.get("answer")) is bool and a.get("quote") == source]
+        if votes and len({a["answer"] for a in votes}) != 1:
+            return False
+        words = re.sub(r"[’]", "'", body.casefold()).strip()
+        tokens = re.findall(r"[a-z]+", words)
+        # Prior-item context is bound to the committed change, never the new
+        # candidate. Present copular states are context too. A new object,
+        # future predicate, modal requirement or appended duty stays residual.
+        changes = reading.get("_committed_changes", [])
+        contextual = bool(changes) and re.fullmatch(r"(?:my|our|the) (?:old|previous|former|last) [a-z]+(?: [a-z]+)? (?:is|are) (?:(?:too|very|quite|really|so|rather) )?[a-z]+", words)
+        if contextual and not self.material_clause(body) and not re.search(r"\b(?:must|needs?|requires?|will|shall|should|with|without|if|by|before|after)\b", words):
+            context_rows = [r for r in rows if r.get("kind") == "neutral"]
+            if not rows or context_rows:
+                if any(r.get("speech") and (r["speech"].get("role") != "context" or r["speech"].get("referent") != "previous_item" or r["speech"].get("value") is not None) for r in context_rows):
+                    return False
+                if all(not r.get("owner") or r["owner"].get("role") == "explanation" and r["owner"].get("target") in {c.get("target") for c in changes} for r in context_rows):
+                    return True
+        preference = reading.get("no_preference") is True and question.get("field") and question.get("propositions") == ["observed_property"]
+        if preference:
+            if rows and not any(r.get("kind") in {"no_preference", "answer", "neutral"} for r in rows):
+                return None
+            if any(r.get("speech") and (r["speech"].get("role") != "indifference" or r["speech"].get("referent") != "asked_field" or r["speech"].get("value") is not None) for r in rows):
+                return False
+            # A personal state ABOUT the asked field is a role relation, not
+            # an adjective allowlist. It owns no requested value/object.
+            state = re.fullmatch(r"(?:i'm|i am|we're|we are) not [a-z]+(?: (?:about|on|with) (?:it|this|that))?", words)
+            if state and not self.material_clause(body) and not re.search(r"\b(?:conditional|conditionally|unless|only|need|want|unhappy|displeased|dissatisfied)\b", words):
+                return True
+        if "approval" not in question.get("propositions", []) or not votes:
+            return None
+        answer_rows = [r for r in rows if r.get("kind") == "answer" and (r.get("targets") == [qid] or isinstance(r.get("owner"), dict) and r["owner"].get("role") == "response")]
+        if not answer_rows:
+            return None
+        for row in answer_rows:
+            speech = row.get("speech")
+            if speech and (speech.get("role") != "decision" or speech.get("value") is not votes[0]["answer"] or speech.get("referent") != "proposal"):
+                return False
+        # Never pass a source obligation merely because it was called answer.
+        if re.search(r"\d|\b(?:two|three|four|five|both|another|each|every|only|unless|assuming|provided|conditional|conditionally|unhappy|displeased|dissatisfied|uncomfortable|without)\b", words):
+            return None
+        positive = votes[0]["answer"]
+        negative = bool(re.search(r"\b(?:no|not|never|don't|cannot|can't|decline|reject|skip)\b", words))
+        if positive and negative:
+            return None
+        # Clause roles have a positive grammatical object: the speaker's
+        # stance, the proposal's deictic object, or an action of the supplied
+        # purchase proposal. No new lexical noun object is consumed.
+        state = re.fullmatch(r"(?:i'm|i am|we're|we are) [a-z]+(?: (?:with|about) (?:it|this|that))?", words)
+        personal = re.fullmatch(r"(?:i'll|i will|we'll|we will|i|we) [a-z]+ (?:it|this|that|this one|that one)", words)
+        addressed = re.fullmatch(r"[a-z]+(?: [a-z]+)? (?:to|with|for|by) (?:me|us)|[a-z]+ (?:me|us) (?:in|on)", words)
+        hortative = re.fullmatch(r"let's [a-z]+ (?:with|for) (?:it|this|that)", words)
+        action_particle = re.fullmatch(r"(?:buy|purchase|order) away", words)
+        if (state or personal or addressed or hortative or action_particle) and not self.material_clause(body):
+            return True
+        # A discourse atom is scoped only beside another actual proposal act;
+        # an isolated unknown adjective/noun cannot become approval this way.
+        if len(tokens) == 1 and tokens[0] in {"right", "indeed", "yes", "yep", "sure", "okay", "ok", "certainly", "absolutely"} and any(self.bound_purchase_act(part, question) for _, _, part in self.reply_segments(source) if part.casefold() != words):
+            return True
+        return None
 
     def speech_clause_owner(self, body, question, reading, text, left):
         """Assign a speech act to this question, never to a sibling tuple."""
@@ -2568,7 +2675,12 @@ class VerificationFSM:
             # Exact semantic condition dispositions may add a new concern even
             # without a syntactic marker. A neutral label cannot hide a must.
             semantic_condition = any(start < right and finish > left for start, finish in concern_spans)
-            if material or semantic_condition:
+            semantic_owner = self.scoped_reply_handoff(body, question, interpretation, text, left)
+            if semantic_owner is False:
+                missing.append(clause)
+            elif semantic_owner is True and not semantic_condition and not (inherited and not independent_speech):
+                continue
+            elif material or semantic_condition:
                 if re.fullmatch(r"let me know if anything comes up", body, re.I) or body.casefold() == "if anything comes up" and re.search(r"let me know\s+if anything comes up", text, re.I):
                     continue
                 if body.casefold() == "if possible" and any(c.get("hard") is False for c in committed):
@@ -2996,7 +3108,7 @@ class VerificationFSM:
             return False
         if target == "budget" and change["action"] == "replace":
             value = number(change.get("value"))
-            if value is None or value < 0 or str(change.get("unit", "")).casefold() != str(self.rules.get("money_unit", "")).casefold():
+            if value is None or value < 0 or str(change.get("unit", "")) != str(self.rules.get("money_unit", "")):
                 return False
             previous = number(self.rules.get("budget"))
             previous_strict = self.rules.get("budget_strict") is True

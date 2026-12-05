@@ -143,7 +143,7 @@ Git paths and an original-manifest witness. The builder verifies these before
 any output changes; replacing expected snapshot hashes cannot bless edits.
 Never rebuild or alter the snapshot or frozen mixed_adaptive.v1. The repaired
 active mixed source is `implementations/mixed_adaptive/agent.py`, identified as
-`mixed_adaptive.orchestrator.v8`. It retains its own broad orchestration design;
+`mixed_adaptive.orchestrator.v9`. It retains its own broad orchestration design;
 do not copy substantial specialist engines or prompts into it. Legacy
 common modules `profile_support.py`, `strategy_engine.py`, `clarification.py`,
 `decision_support.py` and `mining_runtime.py` remain regression inputs for the
@@ -354,8 +354,8 @@ cost and procedure gates remain unchanged.
 The settled scope is in `notes/wesley-six-candidate-r5-assessment.md`, with
 prepared feedback in `notes/wesley-six-candidate-r5-feedback.md`. Implementation
 and new evidence belong in `notes/six-candidate-r5-remediation.md` and its
-evidence directory. Current primary identities are v8 and independent
-alternatives v6; preserve the six requested filenames and separate algorithms.
+evidence directory. That repair used primary v8 and independent
+alternate v6; preserve the six requested filenames and separate algorithms.
 
 Broaden actual question/proposition-bound response and explanation ownership
 without enumerating published sentences or treating absence of known vetoes as
@@ -374,3 +374,34 @@ input builds and a new whole generated-artifact suite. Record direct recognition
 and recovered completion separately. Approved model roles, non-thinking policy,
 actual dispatch caps, budgets, deadlines, stock/cost/procedure gates and strict
 sub-900000-byte source size remain unchanged.
+
+
+## Sixth six-candidate repair
+
+The settled assessment is `notes/wesley-six-candidate-r6-assessment.md`, with
+prepared feedback in `notes/wesley-six-candidate-r6-feedback.md`. Implementation
+and new evidence belong in `notes/six-candidate-r6-remediation.md` and its
+evidence directory. Current primary identities are v9 and independent
+alternatives v7. Preserve the six requested filenames and separate controllers.
+
+Use the existing non-thinking interpretation call for question/proposition-bound
+semantic roles without a second closed courtesy/synonym grammar prerequisite.
+Validate exact source spans, runtime-authored targets, role/direction/value,
+committed dependencies and substantive residuals. Same-call fields are fallible
+model claims, not independent semantic proof. Preserve unknown content,
+independent nominal/imperative/opaque clauses, negative polarity and fabricated
+complete-record controls; no absence-of-known-veto rule can clear a source.
+Optional indifference, prior-item rationale, atomic facts and purchase authority
+remain distinct. Repair deictic facts and source/value case handling locally;
+do not rewrite Boolean NOT, optimizers or proposal freshness. Preserve saved
+refusal payable/unit guards and root-level clarification/message reserves.
+
+Use contextual meaning-preserving metamorphic tests with independent expected
+outcomes and opposite-polarity/new-obligation twins. Record direct recognition,
+recovered completion, messages and actual refusal commitment separately.
+Preserve all old tests except the current MIXED alternate identity selector,
+and every historical review, assessment, probe, saved output, manifest, frozen
+base, control and winner record. Source gates precede committed-input builds
+and a fresh whole generated-artifact suite. Approved model roles, non-thinking
+controls, actual dispatch caps, budgets, deadlines, stock/cost/procedure gates
+and strict UTF-8 size below 900000 bytes remain unchanged.

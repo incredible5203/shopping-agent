@@ -1,0 +1,882 @@
+[
+  {
+    "source": "agent.py",
+    "pair": 0,
+    "label": "base",
+    "reply": "Okay, sounds like a plan.",
+    "expected": "a",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "agent.py",
+    "pair": 0,
+    "label": "variant",
+    "reply": "Okay, sounds like a good plan.",
+    "expected": "a",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "agent.py",
+    "pair": 1,
+    "label": "base",
+    "reply": "Yes, I'm good with that.",
+    "expected": "a",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "agent.py",
+    "pair": 1,
+    "label": "variant",
+    "reply": "Yes, I'm okay with that.",
+    "expected": "a",
+    "purchases": [],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "Your requirement \"Yes, I'm okay with that\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "agent.py",
+    "pair": 2,
+    "label": "base",
+    "reply": "Yes, happy to proceed.",
+    "expected": "a",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "agent.py",
+    "pair": 2,
+    "label": "variant",
+    "reply": "Yes, glad to proceed.",
+    "expected": "a",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "agent.py",
+    "pair": 3,
+    "label": "base",
+    "reply": "Go on then, get it.",
+    "expected": "a",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "agent.py",
+    "pair": 3,
+    "label": "variant",
+    "reply": "Go on then, grab it.",
+    "expected": "a",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "agent.py",
+    "pair": 4,
+    "label": "base",
+    "reply": "Yes, that'll do nicely.",
+    "expected": "a",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "agent.py",
+    "pair": 4,
+    "label": "variant",
+    "reply": "Yes, that'll do just fine.",
+    "expected": "a",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "agent.py",
+    "pair": 5,
+    "label": "base",
+    "reply": "Sure, I'm happy with that.",
+    "expected": "a",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "agent.py",
+    "pair": 5,
+    "label": "variant",
+    "reply": "Sure, I'm happy with that one.",
+    "expected": "a",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "agent.py",
+    "pair": 6,
+    "label": "base",
+    "reply": "No, I'd rather keep looking.",
+    "expected": "b",
+    "purchases": [
+      {
+        "product_id": "b",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "May I buy 1 x Widget B (ID b); final payable 40 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "agent.py",
+    "pair": 6,
+    "label": "variant",
+    "reply": "No, I'd rather look elsewhere.",
+    "expected": "b",
+    "purchases": [
+      {
+        "product_id": "b",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "May I buy 1 x Widget B (ID b); final payable 40 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "agent.py",
+    "pair": 7,
+    "label": "base",
+    "reply": "Hmm, I'll skip it.",
+    "expected": "b",
+    "purchases": [
+      {
+        "product_id": "b",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "May I buy 1 x Widget B (ID b); final payable 40 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "agent.py",
+    "pair": 7,
+    "label": "variant",
+    "reply": "Hmm, I'll give it a miss.",
+    "expected": "b",
+    "purchases": [
+      {
+        "product_id": "b",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "May I buy 1 x Widget B (ID b); final payable 40 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "agent.py",
+    "pair": 8,
+    "label": "base",
+    "reply": "Whatever is fine.",
+    "expected": "a",
+    "purchases": [],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "Your requirement \"Whatever is fine\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "agent.py",
+    "pair": 8,
+    "label": "variant",
+    "reply": "Whatever is fine by me.",
+    "expected": "a",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "agent.py",
+    "pair": 9,
+    "label": "base",
+    "reply": "I don't mind either way.",
+    "expected": "a",
+    "purchases": [],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "Your requirement \"I don't mind either way\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "agent.py",
+    "pair": 9,
+    "label": "variant",
+    "reply": "I really don't mind either way.",
+    "expected": "a",
+    "purchases": [],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "Your requirement \"I really don't mind either way\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "agent.py",
+    "pair": 10,
+    "label": "base",
+    "reply": "Not fussed about the bulb.",
+    "expected": "a",
+    "purchases": [],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "Your requirement \"Not fussed about the bulb\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "agent.py",
+    "pair": 10,
+    "label": "variant",
+    "reply": "Not too fussed about the bulb.",
+    "expected": "a",
+    "purchases": [],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "Your requirement \"Not too fussed about the bulb\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "agent.py",
+    "pair": 11,
+    "label": "base",
+    "reply": "Any of them would do.",
+    "expected": "a",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "agent.py",
+    "pair": 11,
+    "label": "variant",
+    "reply": "Any of them will do.",
+    "expected": "a",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "agent.py",
+    "pair": 12,
+    "label": "base",
+    "reply": "No preference.",
+    "expected": "a",
+    "purchases": [],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "Your requirement \"No preference\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "agent.py",
+    "pair": 12,
+    "label": "variant",
+    "reply": "No preference at all.",
+    "expected": "a",
+    "purchases": [],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "Your requirement \"No preference at all\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "alternate.py",
+    "pair": 0,
+    "label": "base",
+    "reply": "Okay, sounds like a plan.",
+    "expected": "a",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "alternate.py",
+    "pair": 0,
+    "label": "variant",
+    "reply": "Okay, sounds like a good plan.",
+    "expected": "a",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "alternate.py",
+    "pair": 1,
+    "label": "base",
+    "reply": "Yes, I'm good with that.",
+    "expected": "a",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "alternate.py",
+    "pair": 1,
+    "label": "variant",
+    "reply": "Yes, I'm okay with that.",
+    "expected": "a",
+    "purchases": [],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "I still cannot establish unrepresented shopper clause from \"Yes, I'm okay with that\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "alternate.py",
+    "pair": 2,
+    "label": "base",
+    "reply": "Yes, happy to proceed.",
+    "expected": "a",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "alternate.py",
+    "pair": 2,
+    "label": "variant",
+    "reply": "Yes, glad to proceed.",
+    "expected": "a",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "alternate.py",
+    "pair": 3,
+    "label": "base",
+    "reply": "Go on then, get it.",
+    "expected": "a",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "alternate.py",
+    "pair": 3,
+    "label": "variant",
+    "reply": "Go on then, grab it.",
+    "expected": "a",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "alternate.py",
+    "pair": 4,
+    "label": "base",
+    "reply": "Yes, that'll do nicely.",
+    "expected": "a",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "alternate.py",
+    "pair": 4,
+    "label": "variant",
+    "reply": "Yes, that'll do just fine.",
+    "expected": "a",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "alternate.py",
+    "pair": 5,
+    "label": "base",
+    "reply": "Sure, I'm happy with that.",
+    "expected": "a",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "alternate.py",
+    "pair": 5,
+    "label": "variant",
+    "reply": "Sure, I'm happy with that one.",
+    "expected": "a",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "alternate.py",
+    "pair": 6,
+    "label": "base",
+    "reply": "No, I'd rather keep looking.",
+    "expected": "b",
+    "purchases": [
+      {
+        "product_id": "b",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "May I buy 1 x Widget B (ID b); final payable 40 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "alternate.py",
+    "pair": 6,
+    "label": "variant",
+    "reply": "No, I'd rather look elsewhere.",
+    "expected": "b",
+    "purchases": [
+      {
+        "product_id": "b",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "May I buy 1 x Widget B (ID b); final payable 40 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "alternate.py",
+    "pair": 7,
+    "label": "base",
+    "reply": "Hmm, I'll skip it.",
+    "expected": "b",
+    "purchases": [
+      {
+        "product_id": "b",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "May I buy 1 x Widget B (ID b); final payable 40 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "alternate.py",
+    "pair": 7,
+    "label": "variant",
+    "reply": "Hmm, I'll give it a miss.",
+    "expected": "b",
+    "purchases": [
+      {
+        "product_id": "b",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "May I buy 1 x Widget B (ID b); final payable 40 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "alternate.py",
+    "pair": 8,
+    "label": "base",
+    "reply": "Whatever is fine.",
+    "expected": "a",
+    "purchases": [],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "I still cannot establish unrepresented shopper clause from \"Whatever is fine\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "alternate.py",
+    "pair": 8,
+    "label": "variant",
+    "reply": "Whatever is fine by me.",
+    "expected": "a",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "alternate.py",
+    "pair": 9,
+    "label": "base",
+    "reply": "I don't mind either way.",
+    "expected": "a",
+    "purchases": [],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "I still cannot establish unrepresented shopper clause from \"I don't mind either way\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "alternate.py",
+    "pair": 9,
+    "label": "variant",
+    "reply": "I really don't mind either way.",
+    "expected": "a",
+    "purchases": [],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "I still cannot establish unrepresented shopper clause from \"I really don't mind either way\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "alternate.py",
+    "pair": 10,
+    "label": "base",
+    "reply": "Not fussed about the bulb.",
+    "expected": "a",
+    "purchases": [],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "I still cannot establish unrepresented shopper clause from \"Not fussed about the bulb\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "alternate.py",
+    "pair": 10,
+    "label": "variant",
+    "reply": "Not too fussed about the bulb.",
+    "expected": "a",
+    "purchases": [],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "I still cannot establish unrepresented shopper clause from \"Not too fussed about the bulb\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "alternate.py",
+    "pair": 11,
+    "label": "base",
+    "reply": "Any of them would do.",
+    "expected": "a",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "alternate.py",
+    "pair": 11,
+    "label": "variant",
+    "reply": "Any of them will do.",
+    "expected": "a",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "alternate.py",
+    "pair": 12,
+    "label": "base",
+    "reply": "No preference.",
+    "expected": "a",
+    "purchases": [],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "I still cannot establish unrepresented shopper clause from \"No preference\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "source": "alternate.py",
+    "pair": 12,
+    "label": "variant",
+    "reply": "No preference at all.",
+    "expected": "a",
+    "purchases": [],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "I still cannot establish unrepresented shopper clause from \"No preference at all\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+    ],
+    "error": "None",
+    "hung": false
+  }
+]

@@ -1,0 +1,13 @@
+from pathlib import Path
+p=Path('implementations/mixed_adaptive/agent.py');s=p.read_text()
+s=s.replace("+re.escape(unit)+r'\\b|(?P<post>","+r'(?-i:'+re.escape(unit)+r')\\b|(?P<post>")
+s=s.replace("+re.escape(unit)+r'\\s+(?P<tail>","+r'(?-i:'+re.escape(unit)+r')\\s+(?P<tail>")
+s=s.replace("_label(match[2]) != _label(payable.unit)","match[2] != payable.unit")
+s=s.replace("money_text=re.sub(r\"^(?:if |only if )?(?:it(?:'s| is) |the total is |it stays )?\",'',low)","money_text=re.sub(r\"^(?:if |only if )?(?:it(?:'s| is) |the total is |it stays )?\",'',clause,flags=re.I)")
+p.write_text(s)
+p=Path('implementations/mixed_adaptive/alternate.py');s=p.read_text()
+s=s.replace("+re.escape(currency)+r'\\b|(?P<after>","+r'(?-i:'+re.escape(currency)+r')\\b|(?P<after>")
+s=s.replace("+re.escape(currency)+r'\\s+(?:or", "+r'(?-i:'+re.escape(currency)+r')\\s+(?:or")
+s=s.replace("monetary[2].casefold()!=self.money_unit(lines).casefold()", "monetary[2]!=self.money_unit(lines)")
+s=s.replace("money_text=re.sub(r\"^(?:if |only if )?(?:it(?:'s| is) |the total is |it stays )?\",'',low)","money_text=re.sub(r\"^(?:if |only if )?(?:it(?:'s| is) |the total is |it stays )?\",'',fragment,flags=re.I)")
+p.write_text(s)

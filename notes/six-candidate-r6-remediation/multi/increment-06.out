@@ -1,0 +1,83 @@
+F...........F...........F...........F................................... [ 26%]
+........................................................................ [ 53%]
+................FF..........FF.......................................... [ 80%]
+...................................................F.F                   [100%]
+=================================== FAILURES ===================================
+_ test_current_bound_approval_needs_one_message[agent.py-1-Yes, let's go with that.-pieces0] _
+tests/test_multi_r6_remediation.py:24: in test_current_bound_approval_needs_one_message
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_current_bound_approval_needs_one_message[agent.py-3-Yes, let's go with that.-pieces0] _
+tests/test_multi_r6_remediation.py:24: in test_current_bound_approval_needs_one_message
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_current_bound_approval_needs_one_message[alternate.py-1-Yes, let's go with that.-pieces0] _
+tests/test_multi_r6_remediation.py:24: in test_current_bound_approval_needs_one_message
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_current_bound_approval_needs_one_message[alternate.py-3-Yes, let's go with that.-pieces0] _
+tests/test_multi_r6_remediation.py:24: in test_current_bound_approval_needs_one_message
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[agent.py-Yes, let's calmly proceed with that proposal.-False] _
+tests/test_multi_r6_remediation.py:116: in test_model_owned_contextual_acts_do_not_need_old_courtesy_frame
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[agent.py-Yes, let's calmly proceed with that proposal.-True] _
+tests/test_multi_r6_remediation.py:116: in test_model_owned_contextual_acts_do_not_need_old_courtesy_frame
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[alternate.py-Yes, let's calmly proceed with that proposal.-False] _
+tests/test_multi_r6_remediation.py:116: in test_model_owned_contextual_acts_do_not_need_old_courtesy_frame
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[alternate.py-Yes, let's calmly proceed with that proposal.-True] _
+tests/test_multi_r6_remediation.py:116: in test_model_owned_contextual_acts_do_not_need_old_courtesy_frame
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_source_budget_unit_is_literal_without_erasing_its_requirement[agent.py-CREDITS] _
+tests/test_multi_r6_remediation.py:190: in test_source_budget_unit_is_literal_without_erasing_its_requirement
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7947dea1cef0>.purchases
+_ test_source_budget_unit_is_literal_without_erasing_its_requirement[alternate.py-CREDITS] _
+tests/test_multi_r6_remediation.py:190: in test_source_budget_unit_is_literal_without_erasing_its_requirement
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7947dd904440>.purchases
+=========================== short test summary info ============================
+FAILED tests/test_multi_r6_remediation.py::test_current_bound_approval_needs_one_message[agent.py-1-Yes, let's go with that.-pieces0]
+FAILED tests/test_multi_r6_remediation.py::test_current_bound_approval_needs_one_message[agent.py-3-Yes, let's go with that.-pieces0]
+FAILED tests/test_multi_r6_remediation.py::test_current_bound_approval_needs_one_message[alternate.py-1-Yes, let's go with that.-pieces0]
+FAILED tests/test_multi_r6_remediation.py::test_current_bound_approval_needs_one_message[alternate.py-3-Yes, let's go with that.-pieces0]
+FAILED tests/test_multi_r6_remediation.py::test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[agent.py-Yes, let's calmly proceed with that proposal.-False]
+FAILED tests/test_multi_r6_remediation.py::test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[agent.py-Yes, let's calmly proceed with that proposal.-True]
+FAILED tests/test_multi_r6_remediation.py::test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[alternate.py-Yes, let's calmly proceed with that proposal.-False]
+FAILED tests/test_multi_r6_remediation.py::test_model_owned_contextual_acts_do_not_need_old_courtesy_frame[alternate.py-Yes, let's calmly proceed with that proposal.-True]
+FAILED tests/test_multi_r6_remediation.py::test_source_budget_unit_is_literal_without_erasing_its_requirement[agent.py-CREDITS]
+FAILED tests/test_multi_r6_remediation.py::test_source_budget_unit_is_literal_without_erasing_its_requirement[alternate.py-CREDITS]
+10 failed, 260 passed in 16.03s

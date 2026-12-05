@@ -22,7 +22,7 @@ from typing import Any
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = 'multi_optimizer'
-IMPLEMENTATION_ID = 'multi_optimizer.constraint_table.v8'
+IMPLEMENTATION_ID = 'multi_optimizer.constraint_table.v9'
 ABSENT = object()
 
 
@@ -109,9 +109,9 @@ def new_predicate_asserted(text,quote,value):
     return True
 
 
-def positive_revision_asserted(text,quote,value):
+def positive_revision_asserted(text,quote,value,semantic=False):
     """A quoted mention is insufficient when its actual clause rejects it."""
-    if not isinstance(text,str) or not quoted(quote,text) or not quoted(str(value),quote):return False
+    if not isinstance(text,str) or not quoted(quote,text) or not (quoted(str(value),quote) or semantic and re.search(r'(?<!\w)'+re.escape(str(value))+r'(?!\w)',quote,re.I)):return False
     pattern=re.compile(r'(?<!\w)'+re.escape(str(value))+r'(?!\w)',re.I)
     found=False
     for clause in re.finditer(r'[^.!?;,\n]+[.!?;,\n]*',text):
@@ -176,7 +176,7 @@ def explicit_detail_withdrawal(text,detail):
     return bool(text and detail and quoted(detail,text) and re.search(r'\b(?:withdraw|drop|remove|no longer require)\b',text,re.I) and not re.search(r"\?|\b(?:don.t|do not|never|unless|if|maybe)\b",text,re.I))
 
 
-def fact_span(value,proposed,actual,expected,operator,quote,question=''):
+def fact_span(value,proposed,actual,expected,operator,quote,question='',field=''):
     """Own one atomic, question-bound proposition and its explicit polarity.
 
     Deictic subjects resolve only in this atomic question; a new request or
@@ -205,7 +205,7 @@ def fact_span(value,proposed,actual,expected,operator,quote,question=''):
     observed=normalized(str(actual))
     anchored=observed in normalized(question)
     local_short=bool(isinstance(actual,str) and len(actual.split())==2 and re.fullmatch('[A-Z][a-z]+',actual.split()[0]) and re.fullmatch('[a-z]+',actual.split()[1]) and subject==actual.split()[0].casefold() and len(re.findall(r'(?<!\w)'+re.escape(subject)+r'(?!\w)',question,re.I))==1)
-    if subject!=observed and not (anchored and (subject in {'it','that','this'} or local_short)):return None
+    if subject!=observed and not (anchored and (subject in {'it','that','this'} or local_short or field and subject in {'that '+normalized(field.replace('_',' ')),'this '+normalized(field.replace('_',' '))} and normalized(field.replace('_',' ')) in normalized(question))):return None
     if '?' in text[:len(first)+1] or re.search(r"\b(?:if|unless|however|except|violat\w*|i said|i meant|not what|doesn.t satisfy|do not satisfy|unacceptable|acceptable|cannot tell|maybe|perhaps|must|need|require|should|want|avoid|buy|order|wrap|ship|send|ensure|make sure|go ahead|arriv\w*|deliver\w*)\b",body):return None
     # An appositive negation is part of this same proposition, not a new task.
     parts=[p.strip(' ,—–-') for p in re.split(r'[,—–]',predicate) if p.strip(' ,—–-')]
@@ -224,15 +224,15 @@ def fact_span(value,proposed,actual,expected,operator,quote,question=''):
     return first
 
 
-def fact_reply(value,proposed,actual,expected,operator,quote,question=''):
-    return proposed if fact_span(value,proposed,actual,expected,operator,quote,question) is not None else None
+def fact_reply(value,proposed,actual,expected,operator,quote,question='',field=''):
+    return proposed if fact_span(value,proposed,actual,expected,operator,quote,question,field) is not None else None
 
 
 def explicit_proposal_refusal(text):
     """An overt rejection sign/command has its own source authority."""
     if not isinstance(text,str):return False
     surface=normalized(text.replace('’',"'"))
-    return bool(re.match(r'^(?:(?:actually|hmm)[ ,—–]*)?(?:no|nah|nope|not (?:this|that) one)\b',surface) or re.search(r"\b(?:skip|leave) (?:it|this|that)(?: one)?\b|\bpass on (?:this|that) one\b|\bsay no to (?:this|that)(?: one)?\b|\blet's not buy\b",surface))
+    return bool(re.match(r'^(?:(?:actually|hmm)[ ,—–]*)?(?:no|nah|nope|not (?:this|that)(?: one)?)\b',surface) or re.search(r"\b(?:skip|leave) (?:it|this|that)(?: one)?\b|\bpass on (?:this|that) one\b|\bsay no to (?:this|that)(?: one)?\b|\blet's not buy\b",surface))
 
 
 def proposal_orientation(text):
@@ -280,6 +280,61 @@ def proposal_parts(clause):
         return None
     return proofs if proofs else None
 
+def bound_proposal_event(quote,vote,ledger,claims,values):
+    """Consume an already question-bound model act, then audit its source footprint.
+
+    This is not a second language interpreter: the model owns the act. The
+    controller owns the target, independent source clauses and material facts.
+    Extra witness fields are fallible extraction claims, never global coverage.
+    """
+    if type(vote) is not bool or not isinstance(quote,str) or not quote.strip():return None
+    target=ledger.get('response_target')
+    witnesses=[r.get('ownership') for r in claims if isinstance(r,dict) and r.get('quote')==quote and 'ownership' in r]
+    for witness in witnesses:
+        if not isinstance(witness,dict) or witness.get('target')!=target or witness.get('actor')!='shopper' or witness.get('object')!='current_proposal' or witness.get('decision')!=('approve' if vote else 'refuse') or witness.get('residual')!=[] or witness.get('dependencies')!=[]:return None
+        if witness.get('span')!=[ledger['text'].find(quote),ledger['text'].find(quote)+len(quote)]:return None
+    fragments=[p.strip(' .!;:—–-') for p in re.split(r'[.!?;\n,—–]|\b(?:but|also|and)\b',quote,flags=re.I) if p.strip(' .!;:—–-')]
+    for fragment in fragments:
+        t=normalized(fragment.replace('’',"'"))
+        t=re.sub(r"\b(i|that|it)'m\b",r'\1 am',t)
+        t=re.sub(r"\blet's\b",'let us',t)
+        t=re.sub(r"\b(i|we)'ll\b",r'\1 will',t)
+        t=re.sub(r"\b(it|that|this)'s\b",r'\1 is',t)
+        legacy=proposal_parts(fragment) is not None
+        if re.search(r'[^a-z0-9 \'-]',t) or re.search(r'\d|\?|\b(?:if|unless|provided|assuming|must|should|need|require|want|include|deliver|ship|arrive|wrap|ensure|without|within|under|over)\b',t):return None
+        if re.search(r"\b(?:repaint|paint|discard|destroy|cancel|return|exchange)\b",t):return None
+        # A value/property assertion keeps its independent material ownership,
+        # even if a dishonest complete record calls the whole reply an answer.
+        for value in values:
+            if value and re.search(r'(?<!\w)'+re.escape(value)+r'(?!\w)',t,re.I):return None
+        if re.search(r'\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|both|another|additional)\s+(?:of|more|items?|units?|them|ones?)\b',t):return None
+        if re.search(r'\b(?:before|after)\b',t) and not legacy:return None
+        valence=proposal_orientation(re.sub(r'\bnot a problem\b','',t))
+        state=re.fullmatch(r'i am ([a-z]+) (?:with|about|by|at) (?:this|that|it)(?: one)?',t)
+        if valence is None and state and discourse_only(state[1],'approval'):
+            valence=False if speech_vote(state[1]) is False else True
+        participation=False if re.search(r'\b(?:me|us|i am|we are) out\b',t) else None
+        direction=participation if participation is not None else valence if valence is not None else False if re.search(r'\b(?:skip|leave) (?:it|that|this)\b',t) else speech_vote(fragment)
+        if direction is not None and direction is not vote:return None
+        # Unknown nominal tails and ungrounded imperatives do not inherit an act.
+        anchor=re.search(r"\b(?:i|me|my|we|us|you|your|it|them|this|that|proceed|purchase|buy|order|plan|selection|proposal)\b",t)
+        particle=re.fullmatch(r'(?:yes|yeah|yep|yup|no|nah|nope|okay|ok|alright|sure|certainly|absolutely|right|fine|great|perfect|please|thanks|thank you|of course|hmm)(?: thing)?',t)
+        if not anchor and not particle and not legacy:return None
+        if re.match(r'^(?:a|an|the|with)\b',t):return None
+        if not legacy and not re.search(r'\b(?:i|we|you|me|us)\b',t) and re.search(r'\b(?:with|in|on|at|for) (?:it|them|this|that|the)\b',t):return None
+        if re.fullmatch(r'(?:it|this|that)(?: one)? [a-z]+',t) and not legacy:return None
+        # A model cannot turn an unfamiliar physical/personal attribute into
+        # permission just by supplying a complete record. These ambiguous
+        # assertions require a genuine explicit permission clause separately.
+        if re.fullmatch(r'(?:this|that|it) [a-z]+(?: [a-z]+ly)? me(?: [a-z]+ly)?',t) and proposal_orientation(t) is None:return None
+        if re.search(r'\bi am [a-z]+(?: with| about| by| at)\b',t) and valence is None:return None
+        if re.match(r'^(?:this|that|it)(?: one)? is\b',t) and not legacy:return None
+        imperative=re.sub(r'^please\s+','',t)
+        if not legacy and imperative.split()[0] not in {'no','not','nah','nope'} and re.fullmatch(r'[a-z]+ (?:it|this|that|them)(?: one)?(?: please)?',imperative) and imperative.split()[0] not in {'buy','order','purchase','get','take','acquire','obtain','choose','select','pick','grab','skip','leave'}:return None
+        if re.search(r'\b(?:it|that|this)(?: one)? is (?:a|an|the)\b',t) and not re.search(r'\b(?:plan|selection|proposal|one i)\b',t):return None
+    return {'role':'model_proposal_act','decision':vote,'target':deepcopy(target),'clauses':fragments,'ownership':deepcopy(witnesses)}
+
+
 def local_stance(clause):
     """Legacy scope follow-up eligibility; typed events use their own binding."""
     return proposal_parts(clause) is not None
@@ -289,7 +344,7 @@ def speech_vote(text):
     """Keep overt response negation independent of a proposed semantic label."""
     if not isinstance(text,str):return None
     clause=normalized(text.replace('’',"'")).strip(' .!;,—–-')
-    if re.match(r'^(?:no|nah|nope)\b',clause) or re.search(r"\b(?:let's not buy|i (?:don't|do not) think so|pass on (?:this|that) one|not (?:this|that) one)\b",clause):return False
+    if re.match(r'^(?:no|nah|nope)\b',clause) or re.search(r"\b(?:let's not buy|i (?:don't|do not) think so|pass on (?:this|that) one|not (?:this|that)(?: one)?)\b",clause):return False
     if re.match(r'^(?:yes|yep|yeah)\b|^(?:please )?(?:go (?:ahead|for it)|(?:buy|order|purchase) (?:it|this|that))\b',clause):return True
     parts=proposal_parts(text)
     signs={part['decision'] for part in parts or [] if 'decision' in part}
@@ -2010,8 +2065,11 @@ class CandidateTable:
             if not quoted(quote,text) or not isinstance(basis,dict):continue
             expected='approve' if ledger.get('answer') is True else 'refuse' if ledger.get('answer') is False else None
             if ledger.get('question_kind') not in {'approval','combined'} or basis.get('question')!=ledger.get('question') or basis.get('scope')!='current_proposal' or basis.get('items')!=ledger.get('items') or basis.get('act')!=expected or expected is None:continue
-            parts=proposal_parts(quote)
-            if parts is None or any(part.get('decision',ledger['answer']) is not ledger['answer'] for part in parts):continue
+            values=[str(v) for offer in self.offers.values() for f,v in offer.values.items() if not f.startswith('@') and isinstance(v,str)]
+            parts=bound_proposal_event(quote,ledger['answer'],ledger,accounting or [],values)
+            if parts is None:
+                if 'ownership' in row:self.pending.append({'target':'semantic_response_ownership','detail':quote,'quote':quote,'source':source,'source_residual':True,'detail_only':True,'attempted':True})
+                continue
             start=text.find(quote);event={'quote':quote,'span':[start,start+len(quote)],'question':basis['question'],'act':basis['act'],'items':deepcopy(basis['items']),'arguments':parts}
             if event not in ledger.setdefault('answer_events',[]):ledger['answer_events'].append(event)
             event_positions.update(range(start,start+len(quote)))
@@ -2035,16 +2093,6 @@ class CandidateTable:
             if len(parts)>1 and all(content_covered(part) for part in parts):return True
             if discourse_only(clause,role,ledger.get('payable'),ledger.get('unit','')):return True
             if clause in ledger.get('scoped_stances',[]):return True
-            if role in {'approval','combined'}:
-                for proposal in accounting or []:
-                    basis=proposal.get('basis',{}) if isinstance(proposal,dict) else {}
-                    bound=proposal.get('kind')=='answer' and proposal.get('quote','').strip(' .!;,—–-')==clause.strip(' .!;,—–-') and basis.get('question')==ledger.get('question') and basis.get('scope')=='current_proposal' and basis.get('act')==('approve' if ledger.get('answer') is True else 'refuse' if ledger.get('answer') is False else None) and basis.get('items')==ledger.get('items')
-                    if bound:
-                        arguments=proposal_parts(clause)
-                        if arguments is not None and all(part.get('decision',ledger.get('answer')) is ledger.get('answer') for part in arguments):
-                            event={'quote':clause,'question':basis['question'],'act':basis['act'],'items':deepcopy(basis['items']),'arguments':arguments}
-                            if event not in ledger.setdefault('answer_events',[]):ledger['answer_events'].append(event)
-                            return True
             for preference in ledger.get('no_preference',[]):
                 if self.source_item_scope(source,preference['item'],clause) and re.fullmatch(r"(?:I have |there is )?no preference(?: (?:for|about|on) (?:the )?"+re.escape(preference['field'].replace('_',' '))+r")?",clause,re.I):return True
                 if self.source_item_scope(source,preference['item'],clause):
@@ -2057,6 +2105,9 @@ class CandidateTable:
             stock_clause=conditional_tail(re.sub(r"\bit's\b",'it is',clause,flags=re.I)) or clause
             if re.fullmatch(r"(?:yes[ ,]*)?(?:it|they|the items?|the order)\s+(?:is|are|must be|remains?|stays?)\s+(?:still\s+)?(?:in stock|available)(?:,? of course)?",stock_clause,re.I):return True
             money=re.search(r'\b(at or (?:below|under)|under|below|less than|up to|within|at most|no more than)\s+(\d+(?:\.\d+)?)\s+('+re.escape(self.budget['unit'])+r')(?!\w)',clause,re.I) if self.budget else None
+            if money and money[3]!=self.budget['unit']:
+                corrected=ledger.get('confirmed') and any(change.get('target')=='budget' and change.get('unit')==self.budget['unit'] and number(change.get('new'))==number(money[2]) for change in ledger.get('updates',[]))
+                return bool(corrected and represented_clause(clause,[money[2],money[3]],item='total'))
             if money and represented_clause(clause,[money[2],money[3]],item='total'):
                 limit=number(money[2]);strict=bound_strictness(clause,limit,self.budget['unit']) is True
                 old=number(self.budget['value'])
@@ -2136,6 +2187,11 @@ class CandidateTable:
                     raise ValueError('invalid, duplicate or unquoted update')
                 targets.add(target)
                 text=reply_text(self.sources[source])
+                if target=='budget' and isinstance(value,dict) and isinstance(value.get('unit'),str):
+                    literal_unit=value['unit']
+                    if self.budget and literal_unit!=self.budget['unit'] and normalized(literal_unit)==normalized(self.budget['unit']) and not any(offer.currency==literal_unit for offer in self.offers.values() if offer.opened):raise ValueError('case-only currency alias lacks an exact observed unit')
+                    operand=re.search(r'(?<!\w)'+re.escape(literal_unit)+r'(?!\w)',quote,re.I)
+                    if operand and operand[0]!=literal_unit:raise ValueError('decoded budget unit differs from its literal source operand')
                 if not confirmed:
                     asserted=new_predicate_asserted(text,quote,value) if op=='add' or target.startswith('predicate:') and target.split(':',1)[1] not in self.predicates else revision_asserted(text,quote)
                     old=self.predicates.get(target.split(':',1)[1]) if target.startswith('predicate:') else None
@@ -2143,7 +2199,7 @@ class CandidateTable:
                     denied=bool(re.search(r"\b(?:do not|don't|never)\s+(?:drop|withdraw|remove|change|set|add|lower|soften)\b|\b(?:unless|maybe|perhaps|if)\b",quote,re.I))
                     if op=='replace' and old and isinstance(value,(str,int,float,bool)) and not denied:
                         literal=str(value)
-                        asserted=positive_revision_asserted(text,quote,literal) if old.get('op')=='eq' else quoted(literal,quote) and asserted
+                        asserted=positive_revision_asserted(text,quote,literal,semantic=not old.get('exact') and not old.get('field','').startswith('@')) if old.get('op')=='eq' else quoted(literal,quote) and asserted
                     if op=='withdraw':
                         asserted=bool(text and re.search(r"\b(?:drop|withdraw|remove|no longer|let go|back burner|doesn.t matter anymore|does not matter anymore|not needed anymore)\b",quote,re.I)) and scoped and not denied
                     if op in {'set-strength','set_strength'} and scoped and not denied:
@@ -2153,7 +2209,7 @@ class CandidateTable:
                     comparison=value.get('op') if isinstance(value,dict) else (old or {}).get('op')
                     desired=value.get('value') if isinstance(value,dict) else value
                     positives=desired if comparison=='one_of' and isinstance(desired,list) else [desired] if comparison=='eq' else []
-                    if op in {'add','replace'} and any(type(v) is not bool and not positive_revision_asserted(text,quote,v) for v in positives):
+                    if op in {'add','replace'} and any(type(v) is not bool and not positive_revision_asserted(text,quote,v,semantic=target.startswith('predicate:') and not (value if isinstance(value,dict) else old or {}).get('exact') and not (value if isinstance(value,dict) else old or {}).get('field','@').startswith('@')) for v in positives):
                         raise ValueError('positive assignment lacks an affirmative actual source clause')
                 if target.startswith('predicate:') and op in {'withdraw','set-strength','set_strength'}:
                     key=target.split(':',1)[1]; old=self.predicates.get(key)
@@ -2346,7 +2402,7 @@ _INTERPRET += """ Clause accounting uses minimal verbatim clauses, not a whole r
 _INTERPRET += """ Preserve every condition of consent, including 'as long as', 'only when', 'provided', and full negative explanations. A meaning question is an atomic comparison: its enclosing NOT is applied by the table. Do not interpret 'No, that violates my negative requirement' as a contrary atomic fact. Return a precise unresolved proposition rather than guessing missing Boolean scope or missing evidence."""
 
 
-_INTERPRET += ''' Source accounting: clauses:[{quote,kind:neutral|answer|represented|unresolved,targets:[actual IDs]}] partitions the FULL actual reply into minimal propositions. Preserve additional conjuncts/sentences even when a value quote covers the whole reply. A neutral label cannot erase a requirement. Interpret in exact question scope; simple politeness, a represented restatement and an independent new requirement are distinct. Budget strict is true for under/below/less than and false for inclusive limits.'''
+_INTERPRET += ''' Optional ownership on an answer clause is {target:the supplied response_target verbatim,span:[exact start,end],actor:shopper,object:current_proposal,decision:approve|refuse,dependencies:[],residual:[]}. Report substantive dependencies and residuals explicitly instead of claiming empty arrays. It certifies extraction scope only, not truth; never invent consent. Source accounting: clauses:[{quote,kind:neutral|answer|represented|unresolved,targets:[actual IDs]}] partitions the FULL actual reply into minimal propositions. Preserve additional conjuncts/sentences even when a value quote covers the whole reply. A neutral label cannot erase a requirement. Interpret in exact question scope; simple politeness, a represented restatement and an independent new requirement are distinct. Budget strict is true for under/below/less than and false for inclusive limits.'''
 
 
 class OptimizerEpisode:
@@ -2677,7 +2733,9 @@ class OptimizerEpisode:
         if lines:
             context['payable'],context['unit']=self.table.payable(lines)
             context['proposal_witness']={'lines':deepcopy(lines),'basket':self.table.basket_key(lines),'approval':fingerprint,'revision':self.table.request_revision}
+        context['text']=reply_text(result['observation'])
         context['items']=[str(item)] if item is not None else sorted({str(line['item']) for line in lines}) if lines else None
+        context['response_target']=canonical({'question':text,'kind':kind,'items':context['items'],'lines':(context.get('proposal_witness') or {}).get('lines'),'revision':self.table.request_revision,'proposal':hashlib.sha256((fingerprint or '').encode()).hexdigest(),'payable':context.get('payable'),'unit':context.get('unit'),'source':source})
         response=result['observation']
         declaration=action.get('reply_contract')
         if declaration and isinstance(response,dict):
@@ -2694,7 +2752,7 @@ class OptimizerEpisode:
         interpreted=None
         if answer is None or kind in {'approval','combined','preference','meaning','information','task_scope'}:
             try:
-                interpreted=self.infer('interpret',{'question':text,'kind':kind,'reply':response,'current_requirements':self.table.predicates,'budget':self.table.budget,'items':self.table.items,'clarification':clarification},validator=interpretation_valid)
+                interpreted=self.infer('interpret',{'question':text,'kind':kind,'reply':response,'current_requirements':self.table.predicates,'budget':self.table.budget,'items':self.table.items,'clarification':clarification,'response_target':context['response_target']},validator=interpretation_valid)
             except ValueError:
                 self.proposal_replies[proposal]='unknown'
                 if kind=='information':
@@ -2810,12 +2868,12 @@ class OptimizerEpisode:
             if predicate.get('reference'):
                 reference=predicate['reference'];ref=self.table.offers.get((str(reference['id']),str(reference.get('sku',''))))
                 expected=self.table.value(ref,reference['field'])[0] if ref and ref.opened else ABSENT
-            answer=literal_answer if literal_answer is not None else fact_reply(response,answer,self.table.value(offer,predicate['field'])[0],expected,predicate['op'],reply.get('quote'),text)
+            answer=literal_answer if literal_answer is not None else fact_reply(response,answer,self.table.value(offer,predicate['field'])[0],expected,predicate['op'],reply.get('quote'),text,predicate['field'])
             if predicate.get('reference'):
                 reference=predicate['reference'];ref=self.table.offers.get((str(reference['id']),str(reference.get('sku',''))))
                 if not ref or not ref.opened or self.table.value(ref,reference['field'])[0] is ABSENT:answer=None
             if answer is not None:
-                self.table.source_accounting.setdefault(source,{'covered':[],'clauses':[]}).setdefault('facts',[]).append({'actual':self.table.value(offer,predicate['field'])[0],'expected':expected,'predicate':predicate['key'],'quote':actual_text if literal_answer is not None else fact_span(response,answer,self.table.value(offer,predicate['field'])[0],expected,predicate['op'],reply.get('quote'),text)})
+                self.table.source_accounting.setdefault(source,{'covered':[],'clauses':[]}).setdefault('facts',[]).append({'actual':self.table.value(offer,predicate['field'])[0],'expected':expected,'predicate':predicate['key'],'quote':actual_text if literal_answer is not None else fact_span(response,answer,self.table.value(offer,predicate['field'])[0],expected,predicate['op'],reply.get('quote'),text,predicate['field'])})
                 self.table.retain_source_conditions(source,(interpreted or {}).get('clauses'),kind)
                 self.table.condition_answers[(str(item),*key,predicate['key'])]={'verdict':'pass' if answer else 'fail','source':source,'quote':canonical(response),'revision':offer.revision,'request_revision':self.table.request_revision}
                 equal=answer if predicate['op']=='eq' else not answer if predicate['op']=='ne' else None

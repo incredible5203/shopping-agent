@@ -1,0 +1,15 @@
+........................................................................ [ 20%]
+........................................................................ [ 41%]
+........................................................................ [ 62%]
+........................................................................ [ 83%]
+....................................................F.....               [100%]
+=================================== FAILURES ===================================
+_ test_money_revision_preserves_literal_unit_case_at_reply_boundary[primary-credits-CREDITS] _
+tests/test_single_r6_remediation.py:307: in test_money_revision_preserves_literal_unit_case_at_reply_boundary
+    else: assert not world.purchases
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}]
+E    +  where [{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x72e92b6c9400>.purchases
+=========================== short test summary info ============================
+FAILED tests/test_single_r6_remediation.py::test_money_revision_preserves_literal_unit_case_at_reply_boundary[primary-credits-CREDITS]
+1 failed, 345 passed in 22.45s

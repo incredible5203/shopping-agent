@@ -1,0 +1,68 @@
+[
+  {
+    "name": "agent.py",
+    "mode": "yes_meta",
+    "purchases": [],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "Please confirm the proposed changes: replace budget from {'value': 100, 'unit': 'credits', 'quote': '100 credits', 'strict': False} to {'value': 35, 'unit': 'credits'}. All other requirements stay."
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "name": "agent.py",
+    "mode": "no_meta",
+    "purchases": [],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "Please confirm the proposed changes: replace budget from {'value': 100, 'unit': 'credits', 'quote': '100 credits', 'strict': False} to {'value': 35, 'unit': 'credits'}. All other requirements stay."
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "name": "agent.py",
+    "mode": "explicit_correction",
+    "purchases": [],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "Please confirm the proposed changes: replace budget from {'value': 100, 'unit': 'credits', 'quote': '100 credits', 'strict': False} to {'value': 35, 'unit': 'credits'}. All other requirements stay."
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "name": "alternate.py",
+    "mode": "yes_meta",
+    "purchases": [],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "Please confirm only these proposed changes: budget from {\"quote\":\"100 credits\",\"strict\":false,\"unit\":\"credits\",\"value\":100} to {\"unit\":\"credits\",\"value\":35}. All other requirements remain."
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "name": "alternate.py",
+    "mode": "no_meta",
+    "purchases": [],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "Please confirm only these proposed changes: budget from {\"quote\":\"100 credits\",\"strict\":false,\"unit\":\"credits\",\"value\":100} to {\"unit\":\"credits\",\"value\":35}. All other requirements remain."
+    ],
+    "error": "None",
+    "hung": false
+  },
+  {
+    "name": "alternate.py",
+    "mode": "explicit_correction",
+    "purchases": [],
+    "messages": [
+      "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+      "Please confirm only these proposed changes: budget from {\"quote\":\"100 credits\",\"strict\":false,\"unit\":\"credits\",\"value\":100} to {\"unit\":\"credits\",\"value\":35}. All other requirements remain."
+    ],
+    "error": "None",
+    "hung": false
+  }
+]

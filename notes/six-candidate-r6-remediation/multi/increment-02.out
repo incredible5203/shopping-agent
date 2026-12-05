@@ -1,0 +1,50 @@
+........................................................................ [  9%]
+.F...................................F.................................. [ 18%]
+........................................................................ [ 27%]
+........................................................................ [ 37%]
+........................................................................ [ 46%]
+........................................................................ [ 55%]
+.................................FF...................FF................ [ 64%]
+........................................................................ [ 74%]
+........................................................................ [ 83%]
+........................................................................ [ 92%]
+..........................................................               [100%]
+=================================== FAILURES ===================================
+_ test_substantive_source_survives_dishonest_labels[agent.py-answer-Okay \u2014 two of them, actually.-pieces1] _
+tests/test_multi_r6_remediation.py:37: in test_substantive_source_survives_dishonest_labels
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x729e8c39fa40>.purchases
+_ test_substantive_source_survives_dishonest_labels[alternate.py-answer-Okay \u2014 two of them, actually.-pieces1] _
+tests/test_multi_r6_remediation.py:37: in test_substantive_source_survives_dishonest_labels
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x729e8b504650>.purchases
+_ test_omitted_or_mislabelled_independent_content_survives_generic_yes[agent.py-answer-That one is unacceptable.] _
+tests/test_multi_r4_remediation.py:126: in test_omitted_or_mislabelled_independent_content_survives_generic_yes
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x729e81493ef0>.purchases
+_ test_omitted_or_mislabelled_independent_content_survives_generic_yes[agent.py-answer-That is unsuitable.] _
+tests/test_multi_r4_remediation.py:126: in test_omitted_or_mislabelled_independent_content_survives_generic_yes
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x729e80fd6d50>.purchases
+_ test_omitted_or_mislabelled_independent_content_survives_generic_yes[alternate.py-answer-That one is unacceptable.] _
+tests/test_multi_r4_remediation.py:126: in test_omitted_or_mislabelled_independent_content_survives_generic_yes
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x729e80feb2f0>.purchases
+_ test_omitted_or_mislabelled_independent_content_survives_generic_yes[alternate.py-answer-That is unsuitable.] _
+tests/test_multi_r4_remediation.py:126: in test_omitted_or_mislabelled_independent_content_survives_generic_yes
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x729e80fea420>.purchases
+=========================== short test summary info ============================
+FAILED tests/test_multi_r6_remediation.py::test_substantive_source_survives_dishonest_labels[agent.py-answer-Okay \u2014 two of them, actually.-pieces1]
+FAILED tests/test_multi_r6_remediation.py::test_substantive_source_survives_dishonest_labels[alternate.py-answer-Okay \u2014 two of them, actually.-pieces1]
+FAILED tests/test_multi_r4_remediation.py::test_omitted_or_mislabelled_independent_content_survives_generic_yes[agent.py-answer-That one is unacceptable.]
+FAILED tests/test_multi_r4_remediation.py::test_omitted_or_mislabelled_independent_content_survives_generic_yes[agent.py-answer-That is unsuitable.]
+FAILED tests/test_multi_r4_remediation.py::test_omitted_or_mislabelled_independent_content_survives_generic_yes[alternate.py-answer-That one is unacceptable.]
+FAILED tests/test_multi_r4_remediation.py::test_omitted_or_mislabelled_independent_content_survives_generic_yes[alternate.py-answer-That is unsuitable.]
+6 failed, 772 passed in 44.33s
