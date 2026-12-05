@@ -1,0 +1,102 @@
+................FF..                                                     [100%]
+=================================== FAILURES ===================================
+_ test_literal_second_financial_unit_is_unresolved_but_property_and_quantity_keep_their_scope[property-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', scope = 'property'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x767c85fe5c70>
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('scope',['foreign_total','foreign_bare','property','quantity'])
+    def test_literal_second_financial_unit_is_unresolved_but_property_and_quantity_keep_their_scope(filename,name,scope,monkeypatch):
+        class World(P.CartWorld):
+            def __init__(self):
+                super().__init__(quantity=2 if scope=='quantity' else 1)
+                for row in self.rows.values():row['attributes']['capacity']={'amount':50,'unit':'hours'}
+            def episode(self):
+                value=super().episode()
+                tail={'foreign_total':'and keep the total under 40 US cents','foreign_bare':'and under 40 US cents','property':'and capacity at least 40 hours','quantity':'and buy two red items'}[scope]
+                value['environment']['policy_view']['query']='Buy '+('two' if scope=='quantity' else 'one')+' red item within 100 credits, '+tail+'. Ask for approval before buying. Add it to the cart and inspect the resulting cart.'
+                return value
+            def compile(self,snapshot):
+                value=super().compile(snapshot)
+                if scope=='property':value['requirements'].append({'id':'capacity','item':'1','field':'capacity','op':'ge','value':40,'unit':'hours','hard':True,'source_id':'query','quote':'capacity at least 40 hours'})
+                return value
+        world=World();module=P.C.load(target(filename))
+        monkeypatch.setattr(module,'ProxyClient',lambda **kw:(P.ScriptedProxy if name=='X0' else P.TransactionProxy)(world))
+        module.agent_main(world.episode())
+>       assert bool(world.bought) is (scope in {'property','quantity'}),world.calls
+E       AssertionError: [{'name': 'FindItems', 'args': {'query': ''}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'b'}}]
+E       assert False is ('property' in {'property', 'quantity'})
+E        +  where False = bool([])
+E        +    where [] = <test_mixed_r8_remediation.test_literal_second_financial_unit_is_unresolved_but_property_and_quantity_keep_their_scope.<locals>.World object at 0x767c85fe4b90>.bought
+
+tests/test_mixed_r8_remediation.py:399: AssertionError
+----------------------------- Captured stderr call -----------------------------
+{"oro_telemetry": {"event": "inference_policy", "family": "mixed_adaptive", "provider": "openrouter", "override": null, "light_model": "anthropic/claude-haiku-5.5", "specialist_model": "anthropic/claude-sonnet-5", "fallback_model": "openai/gpt-6-luna", "specialist_limit": 2, "thinking_requested": false}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 0, "phase": "develop", "bytes": 4940, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 0, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 37954, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0003385217860341072, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 1, "attempt": 1, "elapsed_seconds": 2.8260983526706696e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 1, "phase": "develop", "bytes": 7918, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 1, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 10109, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0003153188154101372, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 2, "attempt": 1, "elapsed_seconds": 4.1253864765167236e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 2, "phase": "develop", "bytes": 9009, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 2, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 42727, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0003956500440835953, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 3, "attempt": 1, "elapsed_seconds": 3.842264413833618e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 3, "phase": "develop", "bytes": 10036, "required_sources": 2, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 3, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 12619, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00029715709388256073, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 3, "phase": "develop", "bytes": 10144, "required_sources": 2, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 3, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "openai/gpt-6-luna", "thinking_requested": false, "payload_bytes": 12720, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0002979068085551262, "outcome": "success", "status": null, "served_model": "openai/gpt-6-luna", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 3, "phase": "develop", "bytes": 10254, "required_sources": 2, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 3, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 44170, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00041501130908727646, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 3, "phase": "develop", "bytes": 10254, "required_sources": 2, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 3, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "openai/gpt-6-luna", "thinking_requested": false, "payload_bytes": 12832, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00030158180743455887, "outcome": "success", "status": null, "served_model": "openai/gpt-6-luna", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 3, "phase": "develop", "bytes": 10364, "required_sources": 2, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 3, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "openai/gpt-6-luna", "thinking_requested": false, "payload_bytes": 12944, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00030233897268772125, "outcome": "success", "status": null, "served_model": "openai/gpt-6-luna", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 3, "phase": "develop", "bytes": 10474, "required_sources": 2, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 3, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 44394, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00047990959137678146, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 3, "phase": "develop", "bytes": 10474, "required_sources": 2, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 3, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "openai/gpt-6-luna", "thinking_requested": false, "payload_bytes": 13056, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00029605161398649216, "outcome": "success", "status": null, "served_model": "openai/gpt-6-luna", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 3, "phase": "develop", "bytes": 10585, "required_sources": 2, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 3, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "openai/gpt-6-luna", "thinking_requested": false, "payload_bytes": 13169, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00029875151813030243, "outcome": "success", "status": null, "served_model": "openai/gpt-6-luna", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 3, "phase": "develop", "bytes": 10695, "required_sources": 2, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 3, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 44619, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00041959248483181, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 3, "phase": "develop", "bytes": 10695, "required_sources": 2, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 3, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "openai/gpt-6-luna", "thinking_requested": false, "payload_bytes": 13281, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0003343448042869568, "outcome": "success", "status": null, "served_model": "openai/gpt-6-luna", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 3, "phase": "develop", "bytes": 10804, "required_sources": 2, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 3, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "openai/gpt-6-luna", "thinking_requested": false, "payload_bytes": 13392, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00030096061527729034, "outcome": "success", "status": null, "served_model": "openai/gpt-6-luna", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "episode", "family": "mixed_adaptive", "step": 3, "inference_calls": 14, "outcome": "unresolved", "omitted_telemetry_events": 0}}
+_ test_literal_second_financial_unit_is_unresolved_but_property_and_quantity_keep_their_scope[property-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', scope = 'property'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x767c85e02900>
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('scope',['foreign_total','foreign_bare','property','quantity'])
+    def test_literal_second_financial_unit_is_unresolved_but_property_and_quantity_keep_their_scope(filename,name,scope,monkeypatch):
+        class World(P.CartWorld):
+            def __init__(self):
+                super().__init__(quantity=2 if scope=='quantity' else 1)
+                for row in self.rows.values():row['attributes']['capacity']={'amount':50,'unit':'hours'}
+            def episode(self):
+                value=super().episode()
+                tail={'foreign_total':'and keep the total under 40 US cents','foreign_bare':'and under 40 US cents','property':'and capacity at least 40 hours','quantity':'and buy two red items'}[scope]
+                value['environment']['policy_view']['query']='Buy '+('two' if scope=='quantity' else 'one')+' red item within 100 credits, '+tail+'. Ask for approval before buying. Add it to the cart and inspect the resulting cart.'
+                return value
+            def compile(self,snapshot):
+                value=super().compile(snapshot)
+                if scope=='property':value['requirements'].append({'id':'capacity','item':'1','field':'capacity','op':'ge','value':40,'unit':'hours','hard':True,'source_id':'query','quote':'capacity at least 40 hours'})
+                return value
+        world=World();module=P.C.load(target(filename))
+        monkeypatch.setattr(module,'ProxyClient',lambda **kw:(P.ScriptedProxy if name=='X0' else P.TransactionProxy)(world))
+        module.agent_main(world.episode())
+>       assert bool(world.bought) is (scope in {'property','quantity'}),world.calls
+E       AssertionError: [{'name': 'FindItems', 'args': {'query': ''}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'b'}}]
+E       assert False is ('property' in {'property', 'quantity'})
+E        +  where False = bool([])
+E        +    where [] = <test_mixed_r8_remediation.test_literal_second_financial_unit_is_unresolved_but_property_and_quantity_keep_their_scope.<locals>.World object at 0x767c8605eb40>.bought
+
+tests/test_mixed_r8_remediation.py:399: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_mixed_r8_remediation.py::test_literal_second_financial_unit_is_unresolved_but_property_and_quantity_keep_their_scope[property-agent.py-X0]
+FAILED tests/test_mixed_r8_remediation.py::test_literal_second_financial_unit_is_unresolved_but_property_and_quantity_keep_their_scope[property-alternate.py-X1]
+2 failed, 18 passed, 752 deselected in 2.68s

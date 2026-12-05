@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.transaction_workflow.v8'
+IMPLEMENTATION_ID = 'mixed_adaptive.transaction_workflow.v9'
 
 import copy
 import itertools
@@ -178,18 +178,26 @@ def transaction_act(sentence, nesting=0):
 
 def monetary_restrictions(text, currency, *, complete=False):
     """Recover the whole comparison surrounding an exact literal operand."""
-    upper_inclusive=['at or below','at or under','at below','at under','at most','up to and including','up to','no more than','no higher than','no greater than','not more than','not higher than','not greater than','at a maximum of','at maximum of','a maximum of','maximum of','an upper limit of','upper limit of','a ceiling of','ceiling of','less than or equal to','not exceeding','not to exceed','not above','not over','not going above','not going over','within a','within']
-    upper_exclusive=['strictly below','strictly under','strictly less than','less than','cheaper than','lower than','beneath','under','below']
+    upper_inclusive=['never more than','no pricier than','no dearer than','with a hard limit of','at or below','at or under','at below','at under','at most','up to and including','up to','no more than','no higher than','no greater than','not more than','not higher than','not greater than','at a maximum of','at maximum of','a maximum of','maximum of','an upper limit of','upper limit of','a ceiling of','ceiling of','less than or equal to','not exceeding','not to exceed','not above','not over','not going above','not going over','within a','within']
+    upper_exclusive=['short of','below the','strictly below','strictly under','strictly less than','less than','cheaper than','lower than','beneath','under','below']
     lower=['not less than or equal to','not at most','not at or below','not at or under','not at below','not at under','not below','not under','not less than','not cheaper than','not lower than','not beneath','no less than','no lower than','no cheaper than','at least','more than','greater than','above','over']
     operators=sorted(upper_inclusive+upper_exclusive+lower,key=len,reverse=True)
-    expression=r'(?<!\w)(?P<operator>'+ '|'.join(re.escape(op) for op in operators)+r')\s+(?P<amount>\d+(?:\.\d+)?)\s+'+r'(?-i:'+re.escape(currency)+r')\b(?P<inclusive_tail>\s+(?:inclusive|limit))?|(?P<after>\d+(?:\.\d+)?)\s+'+r'(?-i:'+re.escape(currency)+r')\s+(?:or (?:below|under|less|cheaper)|at most|tops|max(?:imum)?)\b'
+    expression=r'(?<!\w)(?P<operator>'+ '|'.join(re.escape(op) for op in operators)+r')\s+(?:the\s+)?(?P<amount>\d+(?:\.\d+)?)\s+'+r'(?-i:'+re.escape(currency)+r')\b(?P<inclusive_tail>\s+(?:inclusive|limit|cap))?(?P<mark>\s+mark)?|(?P<after>\d+(?:\.\d+)?)\s+'+r'(?-i:'+re.escape(currency)+r')\s+(?:or (?:below|under|less|cheaper)|at most|tops|max(?:imum)?|being the most I(?:’|\')ll pay)\b|(?P<cap>\d+(?:\.\d+)?)\s+'+r'(?-i:'+re.escape(currency)+r')\s+cap\b'
+    owned=[]
     for hit in re.finditer(expression,text,re.I):
         if complete and text.strip()!=hit[0].strip():continue
         op=(hit['operator'] or '').lower()
         upward=op in lower
         exclusive=op in {'more than','greater than','above','over','not less than or equal to','not at most','not at or below','not at or under','not at below','not at under'} if upward else op in upper_exclusive
-        unresolved=bool(re.search(r"\b(?:not|no|never|don't|do not)\s*$",text[:hit.start()],re.I)) or bool(hit['inclusive_tail'] and (upward or exclusive))
-        yield {'amount':hit['amount'] or hit['after'],'currency':currency,'exclusive':exclusive,'minimum':upward,'unresolved':unresolved}
+        outer=re.split(r'[.!?;,—–](?!\d)',text[:hit.start()])[-1]
+        unresolved=bool(re.search(r"\b(?:not|no|never|don't|do not)\b",outer,re.I)) or bool(hit['inclusive_tail'] and hit['inclusive_tail'].strip().casefold()=='inclusive' and (upward or exclusive))
+        owned.append(hit.span())
+        yield {'amount':hit['amount'] or hit['after'] or hit['cap'],'currency':currency,'exclusive':exclusive,'minimum':upward,'unresolved':unresolved or bool(hit['mark'] and op!='below the')}
+    for amount in re.finditer(r'(?<![\w.])(\d+(?:\.\d+)?)\s+'+re.escape(currency)+r'\b',text):
+        if any(start<=amount.start() and amount.end()<=end for start,end in owned):continue
+        prefix=re.split(r'[.!?;,](?!\d)',text[:amount.start()])[-1]
+        simple=re.fullmatch(r"\s*(?:(?:actually|now)\s+)?(?:(?:(?:my|the|our)\s+)?budget\s*(?:is\s+)?(?:now\s+)?|(?:i|we)\s+can\s+(?:spend|pay|afford)\s+)",prefix,re.I)
+        yield {'amount':amount[1],'currency':currency,'exclusive':False,'minimum':False,'unresolved':not bool(simple)}
 
 
 def accepts(value, rule, root=None, depth=0):
@@ -396,6 +404,9 @@ class TransactionWorkflow:
         self.response_unknown = {}
         self.action_ambiguities = {}
         self.semantic_reasks = set()
+        self.role_transitions = {}
+        self.role_dispatches = {}
+        self.explicit_response_unknown = set()
         self.response_reasks = set()
         if policy.get('opening') is not None:self.documents['opening']={'role':'store','value':copy.deepcopy(policy['opening']),'step':0}
 
@@ -1553,14 +1564,15 @@ class TransactionWorkflow:
             if any(character.isdigit() for character in original):
                 currency=self.goals.get('currency','')
                 operand=re.sub(r"^(?:if |only if )?(?:it(?:'s| is) |the total is |it stays )?",'',original.strip(' ,.!;:'),flags=re.I)
+                envelope=self.documents.get(source,{}).get('response_proposition',{}).get('payable')
+                money=re.fullmatch(r'(?:(?:yes|yep|okay|fine)[, ]+)?(\d+(?:\.\d+)?)\s+(.+?)\s+is fine',original.strip(' ,.!;:'),re.I)
+                if money and envelope and money[2]==envelope['unit'] and decimal_value(money[1])==decimal_value(envelope['amount']):return 'offered_total' if decision else None
+                if self.response_outline(source,sentence) is decision:return 'current_total'
                 bounds=list(monetary_restrictions(operand,currency,complete=True)) if currency else []
                 if len(bounds)==1:
                     self.source_limits[source,original]=bounds[0]
                     return 'money_debt'
-                envelope=self.documents.get(source,{}).get('response_proposition',{}).get('payable')
-                money=re.fullmatch(r'(\d+(?:\.\d+)?)\s+(.+?)\s+is fine',original.strip(' ,.!;:'),re.I)
-                if money and envelope and money[2]==envelope['unit'] and decimal_value(money[1])==decimal_value(envelope['amount']):return 'offered_total' if decision else None
-                return 'current_total' if self.response_outline(source,sentence) is decision else None
+                return None
             # A coordinator divides debts; repeated honest or dishonest yes/no
             # labels never make the second debt inherit the first's owner.
             separators=[i for i,word in enumerate(words) if word in {'but','though','and'}]
@@ -1806,6 +1818,7 @@ class TransactionWorkflow:
             if uncertain:
                 self.transaction_debts.pop(source,None)
                 self.response_unknown[source]=text
+                self.explicit_response_unknown.add(source)
                 continue
             if not claims and entry.get('proposition') is None and self.model_optional_response(source,entry,text):
                 self.response_commitments[source]={'property':copy.deepcopy(action.get('question')),'call':copy.deepcopy(entry['call'])}
@@ -1813,6 +1826,8 @@ class TransactionWorkflow:
                 continue
             meaning=self.response_meaning(source,entry,text,claims[0]) if claims and len(set(claims))==1 else None
             if meaning is None or not claims or any(claim!=meaning['vote'] for claim in claims):
+                self.offer_role_transition(source,entry,text)
+                if source in self.role_transitions:self.response_unknown[source]=text
                 if any(piece.get('meaning') is not None for piece in pieces):self.response_unknown[source]=text
                 continue
             actual=meaning['vote']
@@ -1831,25 +1846,92 @@ class TransactionWorkflow:
                 key=tuple(question.get('key',[]));item=str(question.get('item'))
                 if len(key)==2 and document.get('membership_stamp')==self.membership_stamp(key):self.membership[item,key]=(self.membership_stamp(key),actual)
 
+    def detail_correction(self, data, transition):
+        """Reduce a full explanation into an answer to one workflow edge."""
+        while isinstance(data,dict) and len(data)==1 and next(iter(data)) in {'answer','reply','response','text','message','content','value'}:
+            data=next(iter(data.values()))
+        if not isinstance(data,str) or not transition or transition['direction']=='optional':return None
+        direction=transition['direction']=='accept';journal=[];decisions=[];scoped=False
+        for fragment in re.finditer(r'[^.!?;]+[.!?;]*',data):
+            literal=fragment[0].strip(' .!?;');words=literal.casefold().split()
+            if not words:continue
+            head,separator,body=literal.partition(':')
+            if separator and re.fullmatch(r'(?:my (?:reply|answer)|it|that) (?:(?:only|just) )?answers? (?:the|your) question',head,re.I):
+                scoped=True;literal=body.strip()
+            elif words==['nothing','else'] or re.fullmatch(r'(?:(?:there is|there are) )?no (?:(?:additional|other|added) )?(?:request|requests|requirement|requirements)',literal,re.I):
+                scoped=True;journal.append({'range':list(fragment.span()),'role':'no_additional_obligation'});continue
+            decision=sentence_vote(literal)
+            if decision is None:decision=transaction_act(literal)
+            if type(decision) is not bool:return None
+            decisions.append(decision);journal.append({'range':list(fragment.span()),'role':'original_act_explanation','direction':decision})
+        if not scoped or not decisions or len(set(decisions))!=1:return None
+        covered={index for row in journal for index in range(*row['range'])}
+        if any(character.isalnum() and index not in covered for index,character in enumerate(data)):return None
+        return {'affirm_transition':decisions[0] is direction,'journal':journal}
+
+    def semantic_stamp(self, source, property_only=False):
+        document=self.documents.get(source,{});action=document.get('action',{})
+        if property_only:
+            return encoded((action.get('question'),document.get('step'),self.revision,
+                self.cart_epoch,self.actual_cart,self.duties_done))
+        return encoded((document.get('response_proposition'),self.basket_stamp(action.get('lines',[])),
+            self.payable(action.get('lines',[])),self.money_unit(action.get('lines',[])),self.revision,self.duties_done,
+            self.actual_cart,self.cart_stale,self.goals.get('items'),self.goals.get('currency'),self.goals.get('duties'),
+            self.unknown_order,self.accepted_order))
+
+    def offer_role_transition(self, source, entry, text):
+        """Author a proposed workflow edge; it grants no transaction authority."""
+        if source in self.explicit_response_unknown:return
+        pieces=entry['pieces'];votes=[piece['type']=='yes' for piece in pieces if piece['type'] in {'yes','no'}]
+        if any(isinstance(piece.get('meaning'),dict) and (piece['meaning'].get('unknown') is True or piece['meaning'].get('conditional') is True or piece['meaning'].get('residuals') or piece['meaning'].get('residual_ranges')) for piece in pieces):return
+        document=self.documents[source];question=document.get('action',{}).get('question',{})
+        if votes and len(set(votes))==1 and all(piece['type'] in {'yes','no','context'} for piece in pieces):
+            if not document.get('response_proposition') or entry.get('proposition')!=document['response_proposition']:return
+            if votes[0] and re.search(r"\b(?:not|never|cannot|refuse|reject|decline)\b|n't\b",text,re.I):return
+            safe=self.semantic_piece_safe(source,text,votes[0])
+            scoped_reference=all(self.transaction_obligations(source,fragment,votes[0]) is not None or
+                re.fullmatch(r"(?:this|that)(?:'s| is) (?:exactly )?(?:not )?(?:the )?one|[a-z]+ then",fragment.casefold().strip(' ,.!;:'))
+                for piece in pieces for fragment in re.split(r'[,;—–]|[.!?](?!\d)',piece['text']) if fragment.strip(' ,.!;:'))
+            if not safe and not self.action_ambiguities.get(source) and not scoped_reference:return
+            # Do not let a proposed role own a fresh predicate or argument.
+            if re.search(r'\b(?:rotate|repaint|paint|engrave|modify|configure|install|before|after|though|must|needs?|requires?|include|receipt)\b'
+                r"|\bmake (?:sure|certain)\b|\bmake (?:it|this|that)\s+\S|\b(?:it|this|that) (?:can't|cannot)\b"
+                r'|\b(?:i|we) (?:want|need|require)\s+.+?\b'
+                r'|\b(?:with|in|to|at) (?:an?|the|my|our|[a-z]+er|plain)\b',text,re.I):return
+            interpretation='accept' if votes[0] else 'reject'
+        elif entry.get('proposition') is None and question.get('kind')=='property' and any(piece['type']=='optional' for piece in pieces) and all(piece['type'] in {'optional','context'} for piece in pieces):
+            if re.search(r"\b(?:i have|i've got) (?:a|some|an explicit|a strong) preference\b|\b(?:am|'m) (?:very |quite )?(?:picky|particular|fussy)\b",text,re.I):return
+            if not self.semantic_piece_safe(source,text,property_field=question.get('field')):return
+            interpretation='optional'
+        else:return
+        if self.source_decisions.get(source):return
+        self.role_transitions.setdefault(source,{'source':source,'text':text,'ranges':[copy.deepcopy(piece['range']) for piece in pieces],
+            'direction':interpretation,'question':copy.deepcopy(question),'stamp':self.semantic_stamp(source,interpretation=='optional')})
+
     def response_recovery(self, proposed):
         if self.approved is not None:return proposed
         for source,text in self.response_unknown.items():
             if source not in self.pending or source in self.semantic_reasks:continue
             interface=next((row for row in self.interfaces if row.get('effect')=='ask'),None)
-            if interface is not None:
-                action=copy.deepcopy(proposed) if isinstance(proposed,dict) else {}
-                # Build through the declared ask interface, preserving schemas.
-                action={'tool':interface['tool'],'args':copy.deepcopy(interface.get('when',{})),'question':{'kind':'semantic_detail','source':source}}
-                path=interface.get('slots',{}).get('message')
-                scope=self.action_ambiguities.get(source);document=self.documents.get(source,{})
-                wording='Please clarify your reply '+encoded(text)+'. State whether it answers my exact prior question or adds a requirement; give the complete requirement if any. A bare Yes does not resolve its meaning.'
-                if scope and document.get('proposition_stamp')==self.basket_stamp(document.get('action',{}).get('lines',[])):
-                    wording='Did '+encoded(text)+' mean only permission for this exact proposal: '+str(locate(document.get('action',{}).get('args',{}),path))+'? Yes confirms that meaning, with no added request in that reply. All other requirements stay.'
-                    action['question'].update(kind='semantic_action',proposition=copy.deepcopy(scope),stamp=document['proposition_stamp'])
-                try:self.assign(action['args'],path,wording)
-                except (KeyError,TypeError,ContractError):continue
-                self.semantic_reasks.add(source)
-                return action
+            if interface is None:continue
+            edge=self.role_transitions.get(source) if source not in self.explicit_response_unknown else None
+            action={'tool':interface['tool'],'args':copy.deepcopy(interface.get('when',{})),
+                    'question':{'kind':'semantic_detail','source':source}}
+            path=interface.get('slots',{}).get('message')
+            if edge:
+                if edge['stamp']!=self.semantic_stamp(source,edge['direction']=='optional'):continue
+                if edge['direction']=='optional':
+                    label='no preference only for '+str(edge['question'].get('field'))+' of item '+str(edge['question'].get('item'))
+                else:
+                    label=('permission' if edge['direction']=='accept' else 'refusal')+' for this exact proposal: '+str(locate(self.documents[source].get('action',{}).get('args',{}),path))
+                wording='Did '+encoded(text)+' mean only '+label+'? Yes confirms that meaning, with no added request in that reply. All other requirements stay. This is not purchase approval.'
+                action['question']['transition']=copy.deepcopy(edge)
+            else:wording='Please clarify your reply '+encoded(text)+'. State its exact requirement or answer; a bare Yes cannot remove an independent condition.'
+            try:self.assign(action['args'],path,wording)
+            except (KeyError,TypeError,ContractError):continue
+            self.semantic_reasks.add(source)
+            self.role_dispatches[encoded((action['tool'],action['args']))]={'action':copy.deepcopy(action),'step':self.step}
+            return action
         for source,document in reversed(list(self.documents.items())):
             action=document.get('action',{});question=action.get('question',{})
             if question.get('kind') not in {'approval','membership_approval'} or source in self.response_commitments:continue
@@ -1892,12 +1974,48 @@ class TransactionWorkflow:
                 if phrase and identifier not in self.goals.get('tests',{}):
                     self.reduce({'source':source,'quote':phrase,'changes':[{'target':'test:'+identifier,'op':'add','value':{'item':item,'field':field,'op':'ne','value':value,'hard':True,'quote':phrase}}]})
 
+    def payable_document(self, record, currency):
+        """Keep voucher discount/threshold in their separately verified domain."""
+        voucher=self.goals.get('voucher')
+        if not isinstance(voucher,dict) or voucher.get('kind')!='fixed' or voucher.get('unit')!=currency:return record
+        pattern=(r'(?<!\w)(?:use|apply) (?:the |an? )?(\d+(?:\.\d+)?)\s+'
+            +r'(?-i:'+re.escape(currency)+r')\s+(?:coupon|voucher) (?:if|when) (?:the )?subtotal (?:is )?'
+            +r'(at least|over|greater than|more than) (\d+(?:\.\d+)?)\s+'
+            +r'(?-i:'+re.escape(currency)+r')\b')
+        spans=[]
+        for candidate in re.finditer(pattern,record,re.I):
+            equal_discount=decimal_value(candidate[1])==decimal_value(voucher.get('discount'))
+            equal_threshold=decimal_value(candidate[3])==decimal_value(voucher.get('threshold'))
+            exclusive=candidate[2].casefold()!='at least'
+            if equal_discount and equal_threshold and exclusive==bool(voucher.get('strict_threshold')):spans.append(candidate.span())
+        return ''.join(' ' if any(start<=position<end for start,end in spans) else character for position,character in enumerate(record))
+
+    def has_unrepresented_currency(self, record, currency):
+        """An independently stated payment relation keeps its own unit."""
+        inherited=False
+        for segment in re.split(r'[.!?;,](?!\d)|\b(?:but|and)\b',record,flags=re.I):
+            for number in re.finditer(r'(?<![\w.])(\d+(?:\.\d+)?)\s+([^\W\d_]+)',segment):
+                if number[2].casefold() in {'through','or','and','to'}:continue
+                if re.match(re.escape(currency)+r'\b',segment[number.start(2):]):
+                    inherited=True
+                    continue
+                lead=segment[:number.start()]
+                # A local named financial role overrides no foreign operand.
+                local=bool(re.search(r'\b(?:pay|spend|afford|budget|(?:total|price|cost)(?!\s+of\b))\b[^\d]*$',lead,re.I))
+                comparisons=list(monetary_restrictions(segment,number[2]))
+                clean_relation=any(row['amount']==number[1] and not row.get('unresolved') for row in comparisons)
+                leading_relation=re.fullmatch(r'\s*(?:also\s+)?(?:never more than|no (?:dearer|pricier|more|higher|greater|less|lower|cheaper) than|with a hard limit of|at (?:or )?(?:under|below)|at most|up to(?: and including)?|not (?:more|higher|greater|less|lower|cheaper) than|less than or equal to|not (?:exceeding|to exceed|under|below)|within(?: a)?|short of|below the|strictly (?:under|below|less than)|less than|cheaper than|lower than|beneath|under|below|at least|more than|greater than|above|over)\s+(?:the\s+)?',lead,re.I)
+                if local or inherited and clean_relation and leading_relation:return True
+        return False
+
     def payable_bounds(self, lines):
         amount=self.payable(lines);currency=self.money_unit(lines)
         rules=list(self.source_limits.values());budget=self.goals.get('budget');unit=self.goals.get('currency','')
         source=self.goals.get('budget_source','query');record=self.documents.get(source,{}).get('value','')
         if budget is not None and unit and isinstance(record,str):
-            rules.extend(rule for rule in monetary_restrictions(record,unit) if decimal_value(rule['amount'])==decimal_value(budget))
+            financial_record=self.payable_document(record,unit)
+            if self.has_unrepresented_currency(financial_record,unit):return False
+            rules.extend(monetary_restrictions(financial_record,unit))
         for rule in rules:
             if rule.get('unresolved') or amount is None or currency!=rule['currency']:return False
             left,right=decimal_value(amount),decimal_value(rule['amount'])
@@ -2089,13 +2207,22 @@ class TransactionWorkflow:
                 if len(key)==2:self.membership[item,key]=(self.membership_stamp(key),answer)
             elif question.get('kind')=='duty' and answer is True and question.get('duty'):
                 self.duties_done[question['duty']]=self.revision
-            if question.get('kind')=='semantic_action':
-                original=str(question.get('source'));document=self.documents.get(original,{})
-                if answer is True and question.get('proposition')==document.get('response_proposition') and question.get('stamp')==document.get('proposition_stamp')==self.basket_stamp(document.get('action',{}).get('lines',[])):
+            if question.get('kind')=='semantic_detail':
+                registration=self.role_dispatches.get(encoded((action['tool'],action['args'])))
+                transition=question.get('transition');original=str(question.get('source'))
+                correction=self.detail_correction(data,transition) if answer is None else None
+                if correction is not None:
+                    answer=correction['affirm_transition'];self.documents[source]['semantic_role_ownership']=correction['journal']
+                registered=registration and registration['action']==action and self.step>registration['step']
+                current=transition and transition.get('stamp')==self.semantic_stamp(original,transition.get('direction')=='optional')
+                valid=registered and current and original not in self.explicit_response_unknown and not self.source_decisions.get(original)
+                if answer is True and valid:
                     self.response_unknown.pop(original,None);self.action_ambiguities.pop(original,None)
-                    self.transaction_debts.pop(original,None)
-                    self.pending.pop(original,None);self.resolved_sources.add(original)
-                self.resolved_sources.add(source)
+                    self.transaction_debts.pop(original,None);self.pending.pop(original,None);self.resolved_sources.add(original)
+                    if transition['direction']=='reject':
+                        lines=self.documents[original].get('action',{}).get('lines',[])
+                        self.refused_baskets.add(self.basket_stamp(lines));self.approved=None
+                if registered and answer is not None:self.resolved_sources.add(source)
             if question.get('kind')=='condition_withdrawal' and answer is True:
                 self.pending.pop(str(question['source']),None)
                 self.transaction_debts.pop(str(question['source']),None)

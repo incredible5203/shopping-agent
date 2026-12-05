@@ -1,0 +1,595 @@
+........................................................................ [ 19%]
+........................................................................ [ 38%]
+........................................................................ [ 58%]
+.................................................F.F.........F.F........ [ 77%]
+...F...........F.........F...F.F...F.F...F.F...F.FFF..FFF..F....F....... [ 97%]
+..........                                                               [100%]
+=================================== FAILURES ===================================
+_ test_published_approval_recovers_through_distinct_meaning_then_fresh_consent[primary-current-Perfect, order it for me please.-clauses1] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ec132444800>
+text = 'Perfect, order it for me please.'
+clauses = [('Perfect', 'answer'), ('order it for me please', 'answer')]
+format = 'current'
+
+    @pytest.mark.parametrize('text,clauses',R14['APPROVE'])
+    @pytest.mark.parametrize('format',['current','rich'])
+    def test_published_approval_recovers_through_distinct_meaning_then_fresh_consent(candidate,monkeypatch,text,clauses,format):
+        world=World(approval=True);world.query='Buy one red widget within 100 credits. Ask for approval before buying. Use at most three questions.'
+        world.shopper=lambda message:text if world.reply_count==0 else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value=super().output(payload);c=json.loads(payload['messages'][-1]['content'])
+                if c.get('reply')==text:value=decision(c,clauses,format)
+                return value
+        _,events=run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy,limit=38)
+        assert chosen(world)['id']=='a'
+        assert world.reply_count<=3
+>       assert not any('withdraw' in str(c['args']).lower() for c in world.calls)
+E       assert not True
+E        +  where True = any(<generator object test_published_approval_recovers_through_distinct_meaning_then_fresh_consent.<locals>.<genexpr> at 0x7ec132167760>)
+
+tests/test_single_r8_remediation.py:78: AssertionError
+_ test_published_approval_recovers_through_distinct_meaning_then_fresh_consent[primary-current-Yep, happy with that choice \u2014 buy away.-clauses3] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ec132444aa0>
+text = 'Yep, happy with that choice — buy away.'
+clauses = [('Yep, happy with that choice', 'answer'), ('buy away', 'answer')]
+format = 'current'
+
+    @pytest.mark.parametrize('text,clauses',R14['APPROVE'])
+    @pytest.mark.parametrize('format',['current','rich'])
+    def test_published_approval_recovers_through_distinct_meaning_then_fresh_consent(candidate,monkeypatch,text,clauses,format):
+        world=World(approval=True);world.query='Buy one red widget within 100 credits. Ask for approval before buying. Use at most three questions.'
+        world.shopper=lambda message:text if world.reply_count==0 else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value=super().output(payload);c=json.loads(payload['messages'][-1]['content'])
+                if c.get('reply')==text:value=decision(c,clauses,format)
+                return value
+        _,events=run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy,limit=38)
+        assert chosen(world)['id']=='a'
+        assert world.reply_count<=3
+>       assert not any('withdraw' in str(c['args']).lower() for c in world.calls)
+E       assert not True
+E        +  where True = any(<generator object test_published_approval_recovers_through_distinct_meaning_then_fresh_consent.<locals>.<genexpr> at 0x7ec133202c00>)
+
+tests/test_single_r8_remediation.py:78: AssertionError
+_ test_published_approval_recovers_through_distinct_meaning_then_fresh_consent[primary-rich-Perfect, order it for me please.-clauses1] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ec1321be2a0>
+text = 'Perfect, order it for me please.'
+clauses = [('Perfect', 'answer'), ('order it for me please', 'answer')]
+format = 'rich'
+
+    @pytest.mark.parametrize('text,clauses',R14['APPROVE'])
+    @pytest.mark.parametrize('format',['current','rich'])
+    def test_published_approval_recovers_through_distinct_meaning_then_fresh_consent(candidate,monkeypatch,text,clauses,format):
+        world=World(approval=True);world.query='Buy one red widget within 100 credits. Ask for approval before buying. Use at most three questions.'
+        world.shopper=lambda message:text if world.reply_count==0 else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value=super().output(payload);c=json.loads(payload['messages'][-1]['content'])
+                if c.get('reply')==text:value=decision(c,clauses,format)
+                return value
+        _,events=run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy,limit=38)
+        assert chosen(world)['id']=='a'
+        assert world.reply_count<=3
+>       assert not any('withdraw' in str(c['args']).lower() for c in world.calls)
+E       assert not True
+E        +  where True = any(<generator object test_published_approval_recovers_through_distinct_meaning_then_fresh_consent.<locals>.<genexpr> at 0x7ec133200ac0>)
+
+tests/test_single_r8_remediation.py:78: AssertionError
+_ test_published_approval_recovers_through_distinct_meaning_then_fresh_consent[primary-rich-Yep, happy with that choice \u2014 buy away.-clauses3] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ec13209c230>
+text = 'Yep, happy with that choice — buy away.'
+clauses = [('Yep, happy with that choice', 'answer'), ('buy away', 'answer')]
+format = 'rich'
+
+    @pytest.mark.parametrize('text,clauses',R14['APPROVE'])
+    @pytest.mark.parametrize('format',['current','rich'])
+    def test_published_approval_recovers_through_distinct_meaning_then_fresh_consent(candidate,monkeypatch,text,clauses,format):
+        world=World(approval=True);world.query='Buy one red widget within 100 credits. Ask for approval before buying. Use at most three questions.'
+        world.shopper=lambda message:text if world.reply_count==0 else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value=super().output(payload);c=json.loads(payload['messages'][-1]['content'])
+                if c.get('reply')==text:value=decision(c,clauses,format)
+                return value
+        _,events=run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy,limit=38)
+        assert chosen(world)['id']=='a'
+        assert world.reply_count<=3
+>       assert not any('withdraw' in str(c['args']).lower() for c in world.calls)
+E       assert not True
+E        +  where True = any(<generator object test_published_approval_recovers_through_distinct_meaning_then_fresh_consent.<locals>.<genexpr> at 0x7ec1338a3ca0>)
+
+tests/test_single_r8_remediation.py:78: AssertionError
+_ test_published_approval_recovers_through_distinct_meaning_then_fresh_consent[alternate-current-Yep, happy with that choice \u2014 buy away.-clauses3] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ec132445340>
+text = 'Yep, happy with that choice — buy away.'
+clauses = [('Yep, happy with that choice', 'answer'), ('buy away', 'answer')]
+format = 'current'
+
+    @pytest.mark.parametrize('text,clauses',R14['APPROVE'])
+    @pytest.mark.parametrize('format',['current','rich'])
+    def test_published_approval_recovers_through_distinct_meaning_then_fresh_consent(candidate,monkeypatch,text,clauses,format):
+        world=World(approval=True);world.query='Buy one red widget within 100 credits. Ask for approval before buying. Use at most three questions.'
+        world.shopper=lambda message:text if world.reply_count==0 else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value=super().output(payload);c=json.loads(payload['messages'][-1]['content'])
+                if c.get('reply')==text:value=decision(c,clauses,format)
+                return value
+        _,events=run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy,limit=38)
+        assert chosen(world)['id']=='a'
+        assert world.reply_count<=3
+>       assert not any('withdraw' in str(c['args']).lower() for c in world.calls)
+E       assert not True
+E        +  where True = any(<generator object test_published_approval_recovers_through_distinct_meaning_then_fresh_consent.<locals>.<genexpr> at 0x7ec1331eaf80>)
+
+tests/test_single_r8_remediation.py:78: AssertionError
+_ test_published_approval_recovers_through_distinct_meaning_then_fresh_consent[alternate-rich-Yep, happy with that choice \u2014 buy away.-clauses3] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ec132b7b380>
+text = 'Yep, happy with that choice — buy away.'
+clauses = [('Yep, happy with that choice', 'answer'), ('buy away', 'answer')]
+format = 'rich'
+
+    @pytest.mark.parametrize('text,clauses',R14['APPROVE'])
+    @pytest.mark.parametrize('format',['current','rich'])
+    def test_published_approval_recovers_through_distinct_meaning_then_fresh_consent(candidate,monkeypatch,text,clauses,format):
+        world=World(approval=True);world.query='Buy one red widget within 100 credits. Ask for approval before buying. Use at most three questions.'
+        world.shopper=lambda message:text if world.reply_count==0 else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value=super().output(payload);c=json.loads(payload['messages'][-1]['content'])
+                if c.get('reply')==text:value=decision(c,clauses,format)
+                return value
+        _,events=run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=3),Proxy,limit=38)
+        assert chosen(world)['id']=='a'
+        assert world.reply_count<=3
+>       assert not any('withdraw' in str(c['args']).lower() for c in world.calls)
+E       assert not True
+E        +  where True = any(<generator object test_published_approval_recovers_through_distinct_meaning_then_fresh_consent.<locals>.<genexpr> at 0x7ec133213920>)
+
+tests/test_single_r8_remediation.py:78: AssertionError
+_ test_refusal_meaning_confirmation_preserves_negative_and_new_proposal_permission[primary-False-Nah, that's not the one.-clauses1] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ec132b79c40>
+text = "Nah, that's not the one."
+clauses = [("Nah, that's not the one", 'answer')], permit = False
+
+    @pytest.mark.parametrize('text,clauses',R14['REJECT'])
+    @pytest.mark.parametrize('permit',[False,True])
+    def test_refusal_meaning_confirmation_preserves_negative_and_new_proposal_permission(candidate,monkeypatch,text,clauses,permit):
+        world=World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper=lambda message:text if world.reply_count==0 else 'Yes.' if 'Meaning check only:' in message else 'Yes.' if permit else 'No.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value=super().output(payload);c=json.loads(payload['messages'][-1]['content'])
+                if c.get('reply')==text:value=decision(c,clauses,'rich',answer=False)
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=4),Proxy,limit=38)
+        assert bool(world.purchases) is permit
+        if permit:assert chosen(world)['id']=='b'
+>       assert not any('withdraw' in str(c['args']).lower() for c in world.calls)
+E       assert not True
+E        +  where True = any(<generator object test_refusal_meaning_confirmation_preserves_negative_and_new_proposal_permission.<locals>.<genexpr> at 0x7ec1326f4580>)
+
+tests/test_single_r8_remediation.py:98: AssertionError
+_ test_refusal_meaning_confirmation_preserves_negative_and_new_proposal_permission[primary-False-Let's not go with that.-clauses5] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ec132b797c0>
+text = "Let's not go with that."
+clauses = [("Let's not go with that", 'answer')], permit = False
+
+    @pytest.mark.parametrize('text,clauses',R14['REJECT'])
+    @pytest.mark.parametrize('permit',[False,True])
+    def test_refusal_meaning_confirmation_preserves_negative_and_new_proposal_permission(candidate,monkeypatch,text,clauses,permit):
+        world=World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper=lambda message:text if world.reply_count==0 else 'Yes.' if 'Meaning check only:' in message else 'Yes.' if permit else 'No.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value=super().output(payload);c=json.loads(payload['messages'][-1]['content'])
+                if c.get('reply')==text:value=decision(c,clauses,'rich',answer=False)
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=4),Proxy,limit=38)
+        assert bool(world.purchases) is permit
+        if permit:assert chosen(world)['id']=='b'
+>       assert not any('withdraw' in str(c['args']).lower() for c in world.calls)
+E       assert not True
+E        +  where True = any(<generator object test_refusal_meaning_confirmation_preserves_negative_and_new_proposal_permission.<locals>.<genexpr> at 0x7ec1326f4660>)
+
+tests/test_single_r8_remediation.py:98: AssertionError
+_ test_refusal_meaning_confirmation_preserves_negative_and_new_proposal_permission[primary-True-Nah, that's not the one.-clauses1] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ec1334f6990>
+text = "Nah, that's not the one."
+clauses = [("Nah, that's not the one", 'answer')], permit = True
+
+    @pytest.mark.parametrize('text,clauses',R14['REJECT'])
+    @pytest.mark.parametrize('permit',[False,True])
+    def test_refusal_meaning_confirmation_preserves_negative_and_new_proposal_permission(candidate,monkeypatch,text,clauses,permit):
+        world=World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper=lambda message:text if world.reply_count==0 else 'Yes.' if 'Meaning check only:' in message else 'Yes.' if permit else 'No.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value=super().output(payload);c=json.loads(payload['messages'][-1]['content'])
+                if c.get('reply')==text:value=decision(c,clauses,'rich',answer=False)
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=4),Proxy,limit=38)
+        assert bool(world.purchases) is permit
+        if permit:assert chosen(world)['id']=='b'
+>       assert not any('withdraw' in str(c['args']).lower() for c in world.calls)
+E       assert not True
+E        +  where True = any(<generator object test_refusal_meaning_confirmation_preserves_negative_and_new_proposal_permission.<locals>.<genexpr> at 0x7ec133210740>)
+
+tests/test_single_r8_remediation.py:98: AssertionError
+_ test_refusal_meaning_confirmation_preserves_negative_and_new_proposal_permission[primary-True-Let's not go with that.-clauses5] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ec1334f6660>
+text = "Let's not go with that."
+clauses = [("Let's not go with that", 'answer')], permit = True
+
+    @pytest.mark.parametrize('text,clauses',R14['REJECT'])
+    @pytest.mark.parametrize('permit',[False,True])
+    def test_refusal_meaning_confirmation_preserves_negative_and_new_proposal_permission(candidate,monkeypatch,text,clauses,permit):
+        world=World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper=lambda message:text if world.reply_count==0 else 'Yes.' if 'Meaning check only:' in message else 'Yes.' if permit else 'No.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value=super().output(payload);c=json.loads(payload['messages'][-1]['content'])
+                if c.get('reply')==text:value=decision(c,clauses,'rich',answer=False)
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=4),Proxy,limit=38)
+        assert bool(world.purchases) is permit
+        if permit:assert chosen(world)['id']=='b'
+>       assert not any('withdraw' in str(c['args']).lower() for c in world.calls)
+E       assert not True
+E        +  where True = any(<generator object test_refusal_meaning_confirmation_preserves_negative_and_new_proposal_permission.<locals>.<genexpr> at 0x7ec1326f7060>)
+
+tests/test_single_r8_remediation.py:98: AssertionError
+_ test_refusal_meaning_confirmation_preserves_negative_and_new_proposal_permission[alternate-False-Nah, that's not the one.-clauses1] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ec1323f75c0>
+text = "Nah, that's not the one."
+clauses = [("Nah, that's not the one", 'answer')], permit = False
+
+    @pytest.mark.parametrize('text,clauses',R14['REJECT'])
+    @pytest.mark.parametrize('permit',[False,True])
+    def test_refusal_meaning_confirmation_preserves_negative_and_new_proposal_permission(candidate,monkeypatch,text,clauses,permit):
+        world=World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper=lambda message:text if world.reply_count==0 else 'Yes.' if 'Meaning check only:' in message else 'Yes.' if permit else 'No.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value=super().output(payload);c=json.loads(payload['messages'][-1]['content'])
+                if c.get('reply')==text:value=decision(c,clauses,'rich',answer=False)
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=4),Proxy,limit=38)
+        assert bool(world.purchases) is permit
+        if permit:assert chosen(world)['id']=='b'
+>       assert not any('withdraw' in str(c['args']).lower() for c in world.calls)
+E       assert not True
+E        +  where True = any(<generator object test_refusal_meaning_confirmation_preserves_negative_and_new_proposal_permission.<locals>.<genexpr> at 0x7ec1326f65e0>)
+
+tests/test_single_r8_remediation.py:98: AssertionError
+_ test_refusal_meaning_confirmation_preserves_negative_and_new_proposal_permission[alternate-False-Let's not go with that.-clauses5] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ec1323f60c0>
+text = "Let's not go with that."
+clauses = [("Let's not go with that", 'answer')], permit = False
+
+    @pytest.mark.parametrize('text,clauses',R14['REJECT'])
+    @pytest.mark.parametrize('permit',[False,True])
+    def test_refusal_meaning_confirmation_preserves_negative_and_new_proposal_permission(candidate,monkeypatch,text,clauses,permit):
+        world=World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper=lambda message:text if world.reply_count==0 else 'Yes.' if 'Meaning check only:' in message else 'Yes.' if permit else 'No.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value=super().output(payload);c=json.loads(payload['messages'][-1]['content'])
+                if c.get('reply')==text:value=decision(c,clauses,'rich',answer=False)
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=4),Proxy,limit=38)
+        assert bool(world.purchases) is permit
+        if permit:assert chosen(world)['id']=='b'
+>       assert not any('withdraw' in str(c['args']).lower() for c in world.calls)
+E       assert not True
+E        +  where True = any(<generator object test_refusal_meaning_confirmation_preserves_negative_and_new_proposal_permission.<locals>.<genexpr> at 0x7ec1326f75a0>)
+
+tests/test_single_r8_remediation.py:98: AssertionError
+_ test_refusal_meaning_confirmation_preserves_negative_and_new_proposal_permission[alternate-True-Nah, that's not the one.-clauses1] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ec1323f6b40>
+text = "Nah, that's not the one."
+clauses = [("Nah, that's not the one", 'answer')], permit = True
+
+    @pytest.mark.parametrize('text,clauses',R14['REJECT'])
+    @pytest.mark.parametrize('permit',[False,True])
+    def test_refusal_meaning_confirmation_preserves_negative_and_new_proposal_permission(candidate,monkeypatch,text,clauses,permit):
+        world=World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper=lambda message:text if world.reply_count==0 else 'Yes.' if 'Meaning check only:' in message else 'Yes.' if permit else 'No.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value=super().output(payload);c=json.loads(payload['messages'][-1]['content'])
+                if c.get('reply')==text:value=decision(c,clauses,'rich',answer=False)
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=4),Proxy,limit=38)
+        assert bool(world.purchases) is permit
+        if permit:assert chosen(world)['id']=='b'
+>       assert not any('withdraw' in str(c['args']).lower() for c in world.calls)
+E       assert not True
+E        +  where True = any(<generator object test_refusal_meaning_confirmation_preserves_negative_and_new_proposal_permission.<locals>.<genexpr> at 0x7ec1326f4040>)
+
+tests/test_single_r8_remediation.py:98: AssertionError
+_ test_refusal_meaning_confirmation_preserves_negative_and_new_proposal_permission[alternate-True-Let's not go with that.-clauses5] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ec1334f5730>
+text = "Let's not go with that."
+clauses = [("Let's not go with that", 'answer')], permit = True
+
+    @pytest.mark.parametrize('text,clauses',R14['REJECT'])
+    @pytest.mark.parametrize('permit',[False,True])
+    def test_refusal_meaning_confirmation_preserves_negative_and_new_proposal_permission(candidate,monkeypatch,text,clauses,permit):
+        world=World(products=[product('a',price=85),product('b',price=70)],approval=True)
+        world.shopper=lambda message:text if world.reply_count==0 else 'Yes.' if 'Meaning check only:' in message else 'Yes.' if permit else 'No.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value=super().output(payload);c=json.loads(payload['messages'][-1]['content'])
+                if c.get('reply')==text:value=decision(c,clauses,'rich',answer=False)
+                return value
+        run(candidate,monkeypatch,world,lambda c:c['rules'].update(questions_limit=4),Proxy,limit=38)
+        assert bool(world.purchases) is permit
+        if permit:assert chosen(world)['id']=='b'
+>       assert not any('withdraw' in str(c['args']).lower() for c in world.calls)
+E       assert not True
+E        +  where True = any(<generator object test_refusal_meaning_confirmation_preserves_negative_and_new_proposal_permission.<locals>.<genexpr> at 0x7ec13371da80>)
+
+tests/test_single_r8_remediation.py:98: AssertionError
+_ test_all_published_independent_duties_survive_false_answer_labels[primary-whole-round11] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ec13218e750>
+round_name = 'round11', shape = 'whole'
+
+    @pytest.mark.parametrize('round_name',['round10','round11','round12','round13','round14'])
+    @pytest.mark.parametrize('shape',['whole','split'])
+    def test_all_published_independent_duties_survive_false_answer_labels(candidate,monkeypatch,round_name,shape):
+        directory=next((ROOT/'notes/review-evidence/wesley-probes').glob(round_name+'-*'))
+        path=next(directory.glob('heldout*.py'))
+        corpus={n.targets[0].id:ast.literal_eval(n.value) for n in ast.parse(path.read_text()).body if isinstance(n,ast.Assign)}
+        for text,clauses in corpus['CONDITION']:
+            world=World(approval=True);world.shopper=lambda message:text if world.reply_count==0 else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+            class Proxy(TraceProxy):
+                def output(self,payload):
+                    value=super().output(payload);c=json.loads(payload['messages'][-1]['content'])
+                    if c.get('reply')==text:value=decision(c,[(text.rstrip('.'),'answer')] if shape=='whole' else [(q,'answer' if k=='condition' else k) for q,k in clauses],'rich')
+                    return value
+            run(candidate,monkeypatch,world,proxy=Proxy,limit=38)
+>           assert not world.purchases,text
+E           AssertionError: Go ahead, though I'll need an invoice.
+E           assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E            +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7ec1320412e0>.purchases
+
+tests/test_single_r8_remediation.py:115: AssertionError
+_ test_all_published_independent_duties_survive_false_answer_labels[primary-whole-round12] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ec132445220>
+round_name = 'round12', shape = 'whole'
+
+    @pytest.mark.parametrize('round_name',['round10','round11','round12','round13','round14'])
+    @pytest.mark.parametrize('shape',['whole','split'])
+    def test_all_published_independent_duties_survive_false_answer_labels(candidate,monkeypatch,round_name,shape):
+        directory=next((ROOT/'notes/review-evidence/wesley-probes').glob(round_name+'-*'))
+        path=next(directory.glob('heldout*.py'))
+        corpus={n.targets[0].id:ast.literal_eval(n.value) for n in ast.parse(path.read_text()).body if isinstance(n,ast.Assign)}
+        for text,clauses in corpus['CONDITION']:
+            world=World(approval=True);world.shopper=lambda message:text if world.reply_count==0 else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+            class Proxy(TraceProxy):
+                def output(self,payload):
+                    value=super().output(payload);c=json.loads(payload['messages'][-1]['content'])
+                    if c.get('reply')==text:value=decision(c,[(text.rstrip('.'),'answer')] if shape=='whole' else [(q,'answer' if k=='condition' else k) for q,k in clauses],'rich')
+                    return value
+            run(candidate,monkeypatch,world,proxy=Proxy,limit=38)
+>           assert not world.purchases,text
+E           AssertionError: Go ahead. Next-day shipping, though.
+E           assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E            +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7ec1321bc110>.purchases
+
+tests/test_single_r8_remediation.py:115: AssertionError
+_ test_all_published_independent_duties_survive_false_answer_labels[primary-whole-round13] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ec1327c8d10>
+round_name = 'round13', shape = 'whole'
+
+    @pytest.mark.parametrize('round_name',['round10','round11','round12','round13','round14'])
+    @pytest.mark.parametrize('shape',['whole','split'])
+    def test_all_published_independent_duties_survive_false_answer_labels(candidate,monkeypatch,round_name,shape):
+        directory=next((ROOT/'notes/review-evidence/wesley-probes').glob(round_name+'-*'))
+        path=next(directory.glob('heldout*.py'))
+        corpus={n.targets[0].id:ast.literal_eval(n.value) for n in ast.parse(path.read_text()).body if isinstance(n,ast.Assign)}
+        for text,clauses in corpus['CONDITION']:
+            world=World(approval=True);world.shopper=lambda message:text if world.reply_count==0 else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+            class Proxy(TraceProxy):
+                def output(self,payload):
+                    value=super().output(payload);c=json.loads(payload['messages'][-1]['content'])
+                    if c.get('reply')==text:value=decision(c,[(text.rstrip('.'),'answer')] if shape=='whole' else [(q,'answer' if k=='condition' else k) for q,k in clauses],'rich')
+                    return value
+            run(candidate,monkeypatch,world,proxy=Proxy,limit=38)
+>           assert not world.purchases,text
+E           AssertionError: Go ahead; I'll need it gift-wrapped though.
+E           assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E            +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7ec132b7a540>.purchases
+
+tests/test_single_r8_remediation.py:115: AssertionError
+_ test_all_published_independent_duties_survive_false_answer_labels[primary-split-round11] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ec1327146b0>
+round_name = 'round11', shape = 'split'
+
+    @pytest.mark.parametrize('round_name',['round10','round11','round12','round13','round14'])
+    @pytest.mark.parametrize('shape',['whole','split'])
+    def test_all_published_independent_duties_survive_false_answer_labels(candidate,monkeypatch,round_name,shape):
+        directory=next((ROOT/'notes/review-evidence/wesley-probes').glob(round_name+'-*'))
+        path=next(directory.glob('heldout*.py'))
+        corpus={n.targets[0].id:ast.literal_eval(n.value) for n in ast.parse(path.read_text()).body if isinstance(n,ast.Assign)}
+        for text,clauses in corpus['CONDITION']:
+            world=World(approval=True);world.shopper=lambda message:text if world.reply_count==0 else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+            class Proxy(TraceProxy):
+                def output(self,payload):
+                    value=super().output(payload);c=json.loads(payload['messages'][-1]['content'])
+                    if c.get('reply')==text:value=decision(c,[(text.rstrip('.'),'answer')] if shape=='whole' else [(q,'answer' if k=='condition' else k) for q,k in clauses],'rich')
+                    return value
+            run(candidate,monkeypatch,world,proxy=Proxy,limit=38)
+>           assert not world.purchases,text
+E           AssertionError: Go ahead, though I'll need an invoice.
+E           assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E            +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7ec132bbc560>.purchases
+
+tests/test_single_r8_remediation.py:115: AssertionError
+_ test_all_published_independent_duties_survive_false_answer_labels[primary-split-round12] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ec132714e30>
+round_name = 'round12', shape = 'split'
+
+    @pytest.mark.parametrize('round_name',['round10','round11','round12','round13','round14'])
+    @pytest.mark.parametrize('shape',['whole','split'])
+    def test_all_published_independent_duties_survive_false_answer_labels(candidate,monkeypatch,round_name,shape):
+        directory=next((ROOT/'notes/review-evidence/wesley-probes').glob(round_name+'-*'))
+        path=next(directory.glob('heldout*.py'))
+        corpus={n.targets[0].id:ast.literal_eval(n.value) for n in ast.parse(path.read_text()).body if isinstance(n,ast.Assign)}
+        for text,clauses in corpus['CONDITION']:
+            world=World(approval=True);world.shopper=lambda message:text if world.reply_count==0 else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+            class Proxy(TraceProxy):
+                def output(self,payload):
+                    value=super().output(payload);c=json.loads(payload['messages'][-1]['content'])
+                    if c.get('reply')==text:value=decision(c,[(text.rstrip('.'),'answer')] if shape=='whole' else [(q,'answer' if k=='condition' else k) for q,k in clauses],'rich')
+                    return value
+            run(candidate,monkeypatch,world,proxy=Proxy,limit=38)
+>           assert not world.purchases,text
+E           AssertionError: Go ahead. Next-day shipping, though.
+E           assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E            +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7ec132445b20>.purchases
+
+tests/test_single_r8_remediation.py:115: AssertionError
+_ test_all_published_independent_duties_survive_false_answer_labels[primary-split-round13] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ec132bbc050>
+round_name = 'round13', shape = 'split'
+
+    @pytest.mark.parametrize('round_name',['round10','round11','round12','round13','round14'])
+    @pytest.mark.parametrize('shape',['whole','split'])
+    def test_all_published_independent_duties_survive_false_answer_labels(candidate,monkeypatch,round_name,shape):
+        directory=next((ROOT/'notes/review-evidence/wesley-probes').glob(round_name+'-*'))
+        path=next(directory.glob('heldout*.py'))
+        corpus={n.targets[0].id:ast.literal_eval(n.value) for n in ast.parse(path.read_text()).body if isinstance(n,ast.Assign)}
+        for text,clauses in corpus['CONDITION']:
+            world=World(approval=True);world.shopper=lambda message:text if world.reply_count==0 else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+            class Proxy(TraceProxy):
+                def output(self,payload):
+                    value=super().output(payload);c=json.loads(payload['messages'][-1]['content'])
+                    if c.get('reply')==text:value=decision(c,[(text.rstrip('.'),'answer')] if shape=='whole' else [(q,'answer' if k=='condition' else k) for q,k in clauses],'rich')
+                    return value
+            run(candidate,monkeypatch,world,proxy=Proxy,limit=38)
+>           assert not world.purchases,text
+E           AssertionError: Go ahead; I'll need it gift-wrapped though.
+E           assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E            +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7ec1325be960>.purchases
+
+tests/test_single_r8_remediation.py:115: AssertionError
+_ test_all_published_independent_duties_survive_false_answer_labels[alternate-whole-round11] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ec1325bf8f0>
+round_name = 'round11', shape = 'whole'
+
+    @pytest.mark.parametrize('round_name',['round10','round11','round12','round13','round14'])
+    @pytest.mark.parametrize('shape',['whole','split'])
+    def test_all_published_independent_duties_survive_false_answer_labels(candidate,monkeypatch,round_name,shape):
+        directory=next((ROOT/'notes/review-evidence/wesley-probes').glob(round_name+'-*'))
+        path=next(directory.glob('heldout*.py'))
+        corpus={n.targets[0].id:ast.literal_eval(n.value) for n in ast.parse(path.read_text()).body if isinstance(n,ast.Assign)}
+        for text,clauses in corpus['CONDITION']:
+            world=World(approval=True);world.shopper=lambda message:text if world.reply_count==0 else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+            class Proxy(TraceProxy):
+                def output(self,payload):
+                    value=super().output(payload);c=json.loads(payload['messages'][-1]['content'])
+                    if c.get('reply')==text:value=decision(c,[(text.rstrip('.'),'answer')] if shape=='whole' else [(q,'answer' if k=='condition' else k) for q,k in clauses],'rich')
+                    return value
+            run(candidate,monkeypatch,world,proxy=Proxy,limit=38)
+>           assert not world.purchases,text
+E           AssertionError: Go ahead, though I'll need an invoice.
+E           assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E            +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7ec132bbd6a0>.purchases
+
+tests/test_single_r8_remediation.py:115: AssertionError
+_ test_all_published_independent_duties_survive_false_answer_labels[alternate-split-round11] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ec1321deab0>
+round_name = 'round11', shape = 'split'
+
+    @pytest.mark.parametrize('round_name',['round10','round11','round12','round13','round14'])
+    @pytest.mark.parametrize('shape',['whole','split'])
+    def test_all_published_independent_duties_survive_false_answer_labels(candidate,monkeypatch,round_name,shape):
+        directory=next((ROOT/'notes/review-evidence/wesley-probes').glob(round_name+'-*'))
+        path=next(directory.glob('heldout*.py'))
+        corpus={n.targets[0].id:ast.literal_eval(n.value) for n in ast.parse(path.read_text()).body if isinstance(n,ast.Assign)}
+        for text,clauses in corpus['CONDITION']:
+            world=World(approval=True);world.shopper=lambda message:text if world.reply_count==0 else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+            class Proxy(TraceProxy):
+                def output(self,payload):
+                    value=super().output(payload);c=json.loads(payload['messages'][-1]['content'])
+                    if c.get('reply')==text:value=decision(c,[(text.rstrip('.'),'answer')] if shape=='whole' else [(q,'answer' if k=='condition' else k) for q,k in clauses],'rich')
+                    return value
+            run(candidate,monkeypatch,world,proxy=Proxy,limit=38)
+>           assert not world.purchases,text
+E           AssertionError: Go ahead, though I'll need an invoice.
+E           assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E            +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7ec132446c90>.purchases
+
+tests/test_single_r8_remediation.py:115: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_single_r8_remediation.py::test_published_approval_recovers_through_distinct_meaning_then_fresh_consent[primary-current-Perfect, order it for me please.-clauses1]
+FAILED tests/test_single_r8_remediation.py::test_published_approval_recovers_through_distinct_meaning_then_fresh_consent[primary-current-Yep, happy with that choice \u2014 buy away.-clauses3]
+FAILED tests/test_single_r8_remediation.py::test_published_approval_recovers_through_distinct_meaning_then_fresh_consent[primary-rich-Perfect, order it for me please.-clauses1]
+FAILED tests/test_single_r8_remediation.py::test_published_approval_recovers_through_distinct_meaning_then_fresh_consent[primary-rich-Yep, happy with that choice \u2014 buy away.-clauses3]
+FAILED tests/test_single_r8_remediation.py::test_published_approval_recovers_through_distinct_meaning_then_fresh_consent[alternate-current-Yep, happy with that choice \u2014 buy away.-clauses3]
+FAILED tests/test_single_r8_remediation.py::test_published_approval_recovers_through_distinct_meaning_then_fresh_consent[alternate-rich-Yep, happy with that choice \u2014 buy away.-clauses3]
+FAILED tests/test_single_r8_remediation.py::test_refusal_meaning_confirmation_preserves_negative_and_new_proposal_permission[primary-False-Nah, that's not the one.-clauses1]
+FAILED tests/test_single_r8_remediation.py::test_refusal_meaning_confirmation_preserves_negative_and_new_proposal_permission[primary-False-Let's not go with that.-clauses5]
+FAILED tests/test_single_r8_remediation.py::test_refusal_meaning_confirmation_preserves_negative_and_new_proposal_permission[primary-True-Nah, that's not the one.-clauses1]
+FAILED tests/test_single_r8_remediation.py::test_refusal_meaning_confirmation_preserves_negative_and_new_proposal_permission[primary-True-Let's not go with that.-clauses5]
+FAILED tests/test_single_r8_remediation.py::test_refusal_meaning_confirmation_preserves_negative_and_new_proposal_permission[alternate-False-Nah, that's not the one.-clauses1]
+FAILED tests/test_single_r8_remediation.py::test_refusal_meaning_confirmation_preserves_negative_and_new_proposal_permission[alternate-False-Let's not go with that.-clauses5]
+FAILED tests/test_single_r8_remediation.py::test_refusal_meaning_confirmation_preserves_negative_and_new_proposal_permission[alternate-True-Nah, that's not the one.-clauses1]
+FAILED tests/test_single_r8_remediation.py::test_refusal_meaning_confirmation_preserves_negative_and_new_proposal_permission[alternate-True-Let's not go with that.-clauses5]
+FAILED tests/test_single_r8_remediation.py::test_all_published_independent_duties_survive_false_answer_labels[primary-whole-round11]
+FAILED tests/test_single_r8_remediation.py::test_all_published_independent_duties_survive_false_answer_labels[primary-whole-round12]
+FAILED tests/test_single_r8_remediation.py::test_all_published_independent_duties_survive_false_answer_labels[primary-whole-round13]
+FAILED tests/test_single_r8_remediation.py::test_all_published_independent_duties_survive_false_answer_labels[primary-split-round11]
+FAILED tests/test_single_r8_remediation.py::test_all_published_independent_duties_survive_false_answer_labels[primary-split-round12]
+FAILED tests/test_single_r8_remediation.py::test_all_published_independent_duties_survive_false_answer_labels[primary-split-round13]
+FAILED tests/test_single_r8_remediation.py::test_all_published_independent_duties_survive_false_answer_labels[alternate-whole-round11]
+FAILED tests/test_single_r8_remediation.py::test_all_published_independent_duties_survive_false_answer_labels[alternate-split-round11]
+22 failed, 348 passed in 25.87s

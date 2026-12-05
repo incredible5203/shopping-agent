@@ -1,0 +1,57 @@
+........................................................................ [ 12%]
+........................................................................ [ 24%]
+........................................................................ [ 36%]
+........................................................................ [ 48%]
+........................................................................ [ 60%]
+........................................................................ [ 72%]
+........................................................................ [ 85%]
+........................................................................ [ 97%]
+............F...                                                         [100%]
+=================================== FAILURES ===================================
+_ test_meaning_receipt_must_match_registered_source_and_live_proposal[alternate-unit] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x79db02b115b0>
+fault = 'unit'
+
+    @pytest.mark.parametrize('fault',['price','unit','quantity','phase','source_args'])
+    def test_meaning_receipt_must_match_registered_source_and_live_proposal(candidate,monkeypatch,fault):
+        from decimal import Decimal
+        text='Yes, I approve of that one.';world=World(approval=True)
+        world.shopper=lambda message:text if world.reply_count==0 else 'Yes.'
+        primary=hasattr(candidate,'VerificationFSM')
+        engine=candidate.VerificationFSM if primary else candidate.PrecisionProofs
+        method='send' if primary else 'call'
+        original=getattr(engine,method)
+        applied=[]
+        def intercept(self,*args,**kwargs):
+            result=original(self,*args,**kwargs)
+            if 'Meaning check only:' in str(args) and not applied:
+                applied.append(True)
+                if fault=='price':
+                    if primary:next(iter(self.listings.values())).price+=Decimal(1)
+                    else:next(iter(self.offers.values()))['price']+=Decimal(1)
+                elif fault=='unit':
+                    if primary:next(iter(self.listings.values())).currency='other'
+                    else:next(iter(self.offers.values()))['currency']='other'
+                elif fault=='quantity':self.items['1']['quantity']=2
+                elif fault=='phase':self.contract['procedures'][0]['when']='before_decline'
+                elif fault=='source_args':
+                    (self.sources if primary else self.journal)[self.step]['args']={'message':'Different, unregistered proposition'}
+            return result
+        monkeypatch.setattr(engine,method,intercept)
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value=super().output(payload);c=json.loads(payload['messages'][-1]['content'])
+                if c.get('reply')==text:value=decision(c,[(text.rstrip('.'),'answer')],'rich')
+                return value
+        run(candidate,monkeypatch,world,proxy=Proxy,limit=38)
+        assert applied
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x79db03b249b0>.purchases
+
+tests/test_single_r8_remediation.py:261: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_single_r8_remediation.py::test_meaning_receipt_must_match_registered_source_and_live_proposal[alternate-unit]
+1 failed, 591 passed in 40.95s

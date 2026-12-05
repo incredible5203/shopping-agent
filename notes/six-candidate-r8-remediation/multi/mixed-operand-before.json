@@ -1,0 +1,78 @@
+[
+  {
+    "candidate": "agent.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "widget"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "a"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "a"
+        }
+      },
+      {
+        "name": "buy",
+        "args": {
+          "product_id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "query": "Buy one widget within 100 credits, and keep my budget florbidly 40 credits.",
+    "error": null
+  },
+  {
+    "candidate": "alternate.py",
+    "purchases": [
+      {
+        "product_id": "a",
+        "quantity": 1
+      }
+    ],
+    "calls": [
+      {
+        "name": "search",
+        "args": {
+          "query": "widget"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "a"
+        }
+      },
+      {
+        "name": "view",
+        "args": {
+          "product_id": "a"
+        }
+      },
+      {
+        "name": "buy",
+        "args": {
+          "product_id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "query": "Buy one widget within 100 credits, and keep my budget florbidly 40 credits.",
+    "error": null
+  }
+]

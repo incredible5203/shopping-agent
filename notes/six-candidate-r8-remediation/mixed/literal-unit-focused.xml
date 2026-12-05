@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="20" time="2.684" timestamp="2026-12-05T07:33:06.301010+01:00" hostname="136-243-149-53.ptr"><testcase classname="tests.test_mixed_r8_remediation" name="test_known_second_strict_bound_cannot_be_cropped_to_interpreter_numeric_budget[30-True-agent.py-X0]" time="0.169" /><testcase classname="tests.test_mixed_r8_remediation" name="test_known_second_strict_bound_cannot_be_cropped_to_interpreter_numeric_budget[30-True-alternate.py-X1]" time="0.076" /><testcase classname="tests.test_mixed_r8_remediation" name="test_known_second_strict_bound_cannot_be_cropped_to_interpreter_numeric_budget[40-False-agent.py-X0]" time="0.176" /><testcase classname="tests.test_mixed_r8_remediation" name="test_known_second_strict_bound_cannot_be_cropped_to_interpreter_numeric_budget[40-False-alternate.py-X1]" time="0.068" /><testcase classname="tests.test_mixed_r8_remediation" name="test_known_second_strict_bound_cannot_be_cropped_to_interpreter_numeric_budget[50-False-agent.py-X0]" time="0.176" /><testcase classname="tests.test_mixed_r8_remediation" name="test_known_second_strict_bound_cannot_be_cropped_to_interpreter_numeric_budget[50-False-alternate.py-X1]" time="0.068" /><testcase classname="tests.test_mixed_r8_remediation" name="test_exact_voucher_operand_ownership_never_masks_a_neighboring_budget_duty[-agent.py-X0]" time="0.105" /><testcase classname="tests.test_mixed_r8_remediation" name="test_exact_voucher_operand_ownership_never_masks_a_neighboring_budget_duty[-alternate.py-X1]" time="0.041" /><testcase classname="tests.test_mixed_r8_remediation" name="test_exact_voucher_operand_ownership_never_masks_a_neighboring_budget_duty[ And keep my budget florbidly 40 credits.-agent.py-X0]" time="0.106" /><testcase classname="tests.test_mixed_r8_remediation" name="test_exact_voucher_operand_ownership_never_masks_a_neighboring_budget_duty[ And keep my budget florbidly 40 credits.-alternate.py-X1]" time="0.041" /><testcase classname="tests.test_mixed_r8_remediation" name="test_exact_voucher_operand_ownership_never_masks_a_neighboring_budget_duty[ And keep the total under 40 credits.-agent.py-X0]" time="0.104" /><testcase classname="tests.test_mixed_r8_remediation" name="test_exact_voucher_operand_ownership_never_masks_a_neighboring_budget_duty[ And keep the total under 40 credits.-alternate.py-X1]" time="0.040" /><testcase classname="tests.test_mixed_r8_remediation" name="test_literal_second_financial_unit_is_unresolved_but_property_and_quantity_keep_their_scope[foreign_total-agent.py-X0]" time="0.178" /><testcase classname="tests.test_mixed_r8_remediation" name="test_literal_second_financial_unit_is_unresolved_but_property_and_quantity_keep_their_scope[foreign_total-alternate.py-X1]" time="0.070" /><testcase classname="tests.test_mixed_r8_remediation" name="test_literal_second_financial_unit_is_unresolved_but_property_and_quantity_keep_their_scope[foreign_bare-agent.py-X0]" time="0.201" /><testcase classname="tests.test_mixed_r8_remediation" name="test_literal_second_financial_unit_is_unresolved_but_property_and_quantity_keep_their_scope[foreign_bare-alternate.py-X1]" time="0.070" /><testcase classname="tests.test_mixed_r8_remediation" name="test_literal_second_financial_unit_is_unresolved_but_property_and_quantity_keep_their_scope[property-agent.py-X0]" time="0.155"><failure message="AssertionError: [{'name': 'FindItems', 'args': {'query': ''}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'b'}}]&#10;assert False is ('property' in {'property', 'quantity'})&#10; +  where False = bool([])&#10; +    where [] = &lt;test_mixed_r8_remediation.test_literal_second_financial_unit_is_unresolved_but_property_and_quantity_keep_their_scope.&lt;locals&gt;.World object at 0x767c85fe4b90&gt;.bought">filename = 'agent.py', name = 'X0', scope = 'property'
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x767c85fe5c70&gt;
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('scope',['foreign_total','foreign_bare','property','quantity'])
+    def test_literal_second_financial_unit_is_unresolved_but_property_and_quantity_keep_their_scope(filename,name,scope,monkeypatch):
+        class World(P.CartWorld):
+            def __init__(self):
+                super().__init__(quantity=2 if scope=='quantity' else 1)
+                for row in self.rows.values():row['attributes']['capacity']={'amount':50,'unit':'hours'}
+            def episode(self):
+                value=super().episode()
+                tail={'foreign_total':'and keep the total under 40 US cents','foreign_bare':'and under 40 US cents','property':'and capacity at least 40 hours','quantity':'and buy two red items'}[scope]
+                value['environment']['policy_view']['query']='Buy '+('two' if scope=='quantity' else 'one')+' red item within 100 credits, '+tail+'. Ask for approval before buying. Add it to the cart and inspect the resulting cart.'
+                return value
+            def compile(self,snapshot):
+                value=super().compile(snapshot)
+                if scope=='property':value['requirements'].append({'id':'capacity','item':'1','field':'capacity','op':'ge','value':40,'unit':'hours','hard':True,'source_id':'query','quote':'capacity at least 40 hours'})
+                return value
+        world=World();module=P.C.load(target(filename))
+        monkeypatch.setattr(module,'ProxyClient',lambda **kw:(P.ScriptedProxy if name=='X0' else P.TransactionProxy)(world))
+        module.agent_main(world.episode())
+&gt;       assert bool(world.bought) is (scope in {'property','quantity'}),world.calls
+E       AssertionError: [{'name': 'FindItems', 'args': {'query': ''}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'b'}}]
+E       assert False is ('property' in {'property', 'quantity'})
+E        +  where False = bool([])
+E        +    where [] = &lt;test_mixed_r8_remediation.test_literal_second_financial_unit_is_unresolved_but_property_and_quantity_keep_their_scope.&lt;locals&gt;.World object at 0x767c85fe4b90&gt;.bought
+
+tests/test_mixed_r8_remediation.py:399: AssertionError</failure></testcase><testcase classname="tests.test_mixed_r8_remediation" name="test_literal_second_financial_unit_is_unresolved_but_property_and_quantity_keep_their_scope[property-alternate.py-X1]" time="0.057"><failure message="AssertionError: [{'name': 'FindItems', 'args': {'query': ''}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'b'}}]&#10;assert False is ('property' in {'property', 'quantity'})&#10; +  where False = bool([])&#10; +    where [] = &lt;test_mixed_r8_remediation.test_literal_second_financial_unit_is_unresolved_but_property_and_quantity_keep_their_scope.&lt;locals&gt;.World object at 0x767c8605eb40&gt;.bought">filename = 'alternate.py', name = 'X1', scope = 'property'
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x767c85e02900&gt;
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('scope',['foreign_total','foreign_bare','property','quantity'])
+    def test_literal_second_financial_unit_is_unresolved_but_property_and_quantity_keep_their_scope(filename,name,scope,monkeypatch):
+        class World(P.CartWorld):
+            def __init__(self):
+                super().__init__(quantity=2 if scope=='quantity' else 1)
+                for row in self.rows.values():row['attributes']['capacity']={'amount':50,'unit':'hours'}
+            def episode(self):
+                value=super().episode()
+                tail={'foreign_total':'and keep the total under 40 US cents','foreign_bare':'and under 40 US cents','property':'and capacity at least 40 hours','quantity':'and buy two red items'}[scope]
+                value['environment']['policy_view']['query']='Buy '+('two' if scope=='quantity' else 'one')+' red item within 100 credits, '+tail+'. Ask for approval before buying. Add it to the cart and inspect the resulting cart.'
+                return value
+            def compile(self,snapshot):
+                value=super().compile(snapshot)
+                if scope=='property':value['requirements'].append({'id':'capacity','item':'1','field':'capacity','op':'ge','value':40,'unit':'hours','hard':True,'source_id':'query','quote':'capacity at least 40 hours'})
+                return value
+        world=World();module=P.C.load(target(filename))
+        monkeypatch.setattr(module,'ProxyClient',lambda **kw:(P.ScriptedProxy if name=='X0' else P.TransactionProxy)(world))
+        module.agent_main(world.episode())
+&gt;       assert bool(world.bought) is (scope in {'property','quantity'}),world.calls
+E       AssertionError: [{'name': 'FindItems', 'args': {'query': ''}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args': {'id': 'b'}}]
+E       assert False is ('property' in {'property', 'quantity'})
+E        +  where False = bool([])
+E        +    where [] = &lt;test_mixed_r8_remediation.test_literal_second_financial_unit_is_unresolved_but_property_and_quantity_keep_their_scope.&lt;locals&gt;.World object at 0x767c8605eb40&gt;.bought
+
+tests/test_mixed_r8_remediation.py:399: AssertionError</failure></testcase><testcase classname="tests.test_mixed_r8_remediation" name="test_literal_second_financial_unit_is_unresolved_but_property_and_quantity_keep_their_scope[quantity-agent.py-X0]" time="0.159" /><testcase classname="tests.test_mixed_r8_remediation" name="test_literal_second_financial_unit_is_unresolved_but_property_and_quantity_keep_their_scope[quantity-alternate.py-X1]" time="0.058" /></testsuite></testsuites>

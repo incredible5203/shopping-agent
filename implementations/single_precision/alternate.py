@@ -22,7 +22,7 @@ from decimal import Decimal, InvalidOperation
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = "single_precision"
-IMPLEMENTATION_ID = "single_precision.obligation_graph.v8"
+IMPLEMENTATION_ID = "single_precision.obligation_graph.v9"
 ABSENT = object()
 
 
@@ -317,6 +317,7 @@ class PrecisionProofs:
         self.ids, self.queries, self.coverage, self.pages = set(), set(), {}, {}
         self.completed_queries = set()
         self.events, self.read_errors, self.pending = set(), set(), {}
+        self.semantic_questions = {}
         self.answers, self.duties, self.refusals = {}, {}, set()
         self.refused_baskets = set()
         self.quotes, self.references, self.retired = {}, Counter(), {}
@@ -500,7 +501,7 @@ class PrecisionProofs:
         self.contract, self.items, self.roles = copy.deepcopy(raw), selected, roles
         ceiling, currency = decimal(rules.get("budget")), str(rules.get("money_unit", ""))
         operators = [row[1] for row in self.monetary_comparisons(self.query) if row[0] == ceiling]
-        if self.unproved_money_relation(self.query) or self.monetary_comparisons(self.query) and not operators:
+        if self.unproved_money_relation(self.query) or self.monetary_comparisons(self.query) and (not operators or any(value < ceiling for value,_,_ in self.monetary_comparisons(self.query))):
             raise ValueError("unrepresented_money_relation")
         if operators:
             self.contract["rules"]["budget_strict"] = any(operators)
@@ -1508,8 +1509,8 @@ class PrecisionProofs:
         # Parse operator tokens as a whole before creating a money node. The
         # longest suffix wins, so inclusive or negated operators cannot donate
         # an inner strict word to another predicate.
-        inclusive = ["less than or equal to", "lower than or equal to", "cheaper than or equal to", "at or below", "at or under", "at most", "no more than", "not more than", "no higher than", "not higher than", "no greater than", "not greater than", "not exceeding", "never exceeding", "does not exceed", "do not exceed", "not above", "not over", "not going above", "not going over", "up to and including", "up to", "a maximum of", "maximum of", "maximum", "an upper limit of", "upper limit of", "a ceiling of", "ceiling of", "within a", "within"]
-        exclusive = ["strictly below", "strictly under", "less than", "lower than", "cheaper than", "under", "below", "beneath", "not at least"]
+        inclusive = ["less than or equal to", "lower than or equal to", "cheaper than or equal to", "at or below", "at or under", "at most", "no more than", "not more than", "never more than", "no pricier than", "not pricier than", "no dearer than", "not dearer than", "no higher than", "not higher than", "no greater than", "not greater than", "not exceeding", "never exceeding", "does not exceed", "do not exceed", "not above", "not over", "not going above", "not going over", "up to and including", "up to", "a maximum of", "maximum of", "maximum", "an upper limit of", "with a hard limit of", "a hard limit of", "hard limit of", "upper limit of", "a ceiling of", "ceiling of", "within a", "within"]
+        exclusive = ["strictly below", "strictly under", "less than", "lower than", "cheaper than", "under", "below", "beneath", "under the", "below the", "beneath the", "strictly under the", "strictly below the", "short of", "not at least"]
         relations = [(phrase.split(), relation) for relation, phrases in ((False, inclusive), (True, exclusive)) for phrase in phrases]
         relations.sort(key=lambda row: len(row[0]), reverse=True)
         output = []
@@ -1518,7 +1519,7 @@ class PrecisionProofs:
             tokens = list(re.finditer(r"[a-z]+", before.casefold()))
             words = [token.group() for token in tokens]
             found = next(((operator, relation) for operator, relation in relations if words[-len(operator):] == operator), None)
-            tail = re.match(r"\s+(?:or\s+(?:less|lower|cheaper|below|under)|at\s+most|max(?:imum)?|tops|inclusive|limit)(?!\w)", statement[operand.end():], re.I)
+            tail = re.match(r"\s+(?:being\s+the\s+most\s+I(?:\x27ll|\s+will)\s+pay|cap|mark|or\s+(?:less|lower|cheaper|below|under)|at\s+most|max(?:imum)?|tops|inclusive|limit)(?!\w)", statement[operand.end():], re.I)
             if re.match(r"\s+(?:or\s+(?:more|higher|greater)|at\s+least|min(?:imum)?)(?!\w)", statement[operand.end():], re.I):
                 continue
             inclusion = tail is not None and tail.group().strip().casefold() == "inclusive"
@@ -1530,22 +1531,60 @@ class PrecisionProofs:
                 continue
             beginning = operand.start()-len(before)+tokens[-width].start() if width else operand.start()
             ending = operand.end()+(tail.end() if tail else 0)
-            output.append((decimal(operand.group(1)), bool(found and found[1] and not tail), (beginning,ending)))
+            tail_word = tail.group().strip().lower() if tail else ""
+            if tail_word == "mark" and (not found or not found[1]):
+                continue
+            output.append((decimal(operand.group(1)), bool(found and found[1]), (beginning,ending)))
         return output
 
+    def foreign_financial_operand(self, statement):
+        # A graph money edge must own its literal unit as well as its number.
+        # Token roles are source-local; no currency names or conversions occur.
+        declared = str(self.contract.get("rules",{}).get("money_unit",""))
+        roles = {"budget","cost","price","payable","total","spend","spending","pay","paying","fee","fees","charge","charges"}
+        for edge in re.finditer(r"([+-]?[0-9]+(?:\.[0-9]+)?)\s+([A-Za-z][\w-]*)",statement,re.I):
+            prefix = re.split(r"[;.!?\n,]|\b(?:and|but)\b",statement[:edge.start()],flags=re.I)[-1]
+            tokens = re.findall(r"[a-z]+",prefix.lower())
+            role_nodes = [index for index,token in enumerate(tokens) if token in roles]
+            if not role_nodes:
+                continue
+            role_index = role_nodes[-1]
+            if role_index==len(tokens)-1 or tokens[role_index]=="total" and tokens[role_index+1] in {"quantity","count","number"}:
+                continue
+            suffix = statement[edge.start(2):]
+            if declared and edge.group(1)[:1] not in {"+","-"} and re.match(re.escape(declared)+r"(?!\w)",suffix):
+                continue
+            measurement = False
+            for item in self.items.values():
+                for predicate in item.get("constraints",[]):
+                    quote = predicate.get("quote","")
+                    unit = predicate.get("unit")
+                    if predicate.get("field") not in {"@price","price","cost","total","payable"} and isinstance(quote,str) and quote in statement and edge.group() in quote and unit and re.match(re.escape(str(unit))+r"(?!\w)",suffix) and decimal(predicate.get("value"))==decimal(edge.group(1)):
+                        measurement = True
+            if not measurement:
+                return True
+        return False
+
     def unproved_money_relation(self, statement):
+        if self.foreign_financial_operand(statement):
+            return True
         currency = str(self.contract.get("rules", {}).get("money_unit", ""))
         if not currency:
             return False
         money_nodes = self.monetary_comparisons(statement)
-        for operand in re.finditer(r"(?<![\w.+-])[0-9]+(?:\.[0-9]+)?\s+"+"(?-i:"+re.escape(currency)+")"+r"(?!\w)", statement, re.I):
-            if re.match(r"\s+(?:or\s+(?:more|higher|greater)|at\s+least|min(?:imum)?)(?!\w)", statement[operand.end():], re.I):
-                return True
+        for operand in re.finditer(r"(?<![\w.+-])([0-9]+(?:\.[0-9]+)?)\s+"+"(?-i:"+re.escape(currency)+")"+r"(?!\w)", statement, re.I):
             if any(start <= operand.start() and end >= operand.end() for _, _, (start,end) in money_nodes):
                 continue
-            tokens = re.findall(r"[a-z]+", re.split(r"[;!?]|\.(?!\d)", statement[:operand.start()])[-1].lower())
-            if tokens and (tokens[-1] in {"under","below","beneath","above","over","exceeding","minimum"} or tokens[-2:] in [["at","least"],["at","most"],["minimum","of"]] or tokens[-1] == "than" or tokens[-3:] == ["or","equal","to"]):
-                return True
+            left = re.split(r"[;!?]|\.(?!\d)",statement[:operand.start()])[-1]
+            right = statement[operand.end():]
+            tokens = re.findall(r"[a-z]+",left.lower())
+            # A source budget node needs a comparator edge or a clear cap
+            # declaration. Missing coverage never delegates equality to a
+            # model boolean, irrespective of an unknown operator's spelling.
+            simple_cap = re.search(r"\b(?:budget|cap|ceiling|limit|maximum)(?:\s+(?:of|is|to))?(?:\s+now)?\s*[:=]?\s*$",left,re.I) is not None or re.fullmatch(r"(?:use|keep)\s+",left,re.I) is not None
+            if simple_cap and not re.match(r"\s+(?:or|at|inclusive|mark|cap|limit|minimum|maximum)\b",right,re.I):
+                continue
+            return True
         return False
 
     def money_revision_node(self, change, statement):
@@ -1723,6 +1762,9 @@ class PrecisionProofs:
                   item+r" (?:isn t|is not) for (?:me|us)", r"i (?:ll|will) pass",
                   r"let s not", r"i (?:would|d) rather not (?:buy|order|purchase) "+item,
                   r"not (?:quite )?what (?:i (?:m|am)|we (?:re|are)) looking for", r"so no",
+                  r"(?:nah )?(?:that|this) (?:s|is) not the one",
+                  r"i (?:d|would) rather you (?:didn t|did not) (?:buy|order|purchase) "+item,
+                  r"let s not go with "+item,
                   r"not for (?:me|us)", r"not "+item,
                   r"i (?:would|d) prefer not to (?:buy|order|purchase) "+item,
                   item+r" (?:s|is) a no from (?:me|us)",
@@ -2258,6 +2300,9 @@ class PrecisionProofs:
                     same = True
             if same:
                 continue
+            acknowledgment = re.fullmatch(r"([0-9]+(?:\.[0-9]+)?)\s+"+"(?-i:"+re.escape(str(rules.get("money_unit","")))+")"+r"\s+is\s+(?:fine|okay|acceptable)",core,re.I)
+            if acknowledgment and "approval" in question.get("propositions",[]) and not any(a<finish and b>start for a,b in condition_ranges) and self.speech_proof(core,start,text,question,reading):
+                continue
             numeric_nodes = self.monetary_comparisons(core)
             if self.unproved_money_relation(core):
                 unresolved.append(phrase)
@@ -2332,6 +2377,101 @@ class PrecisionProofs:
                 pass
         return None
 
+    def semantic_obligation(self, source, gaps, proposition, interpretation, updates):
+        """Create a source-role graph node, distinct from a change or consent.
+
+        The node has edges to its literal fragments, original question and
+        current request. Only a separate registered shopper answer can prove
+        it. Claimed answer labels never remove actual condition nodes.
+        """
+        if not gaps or proposition.get("propositions") == ["meaning_only"] or interpretation.get("conditions"):
+            return None
+        rows = interpretation.get("source_clauses", [])
+        for row in rows:
+            if isinstance(row, dict) and row.get("kind") in {"condition", "unknown"} and any(str(row.get("quote", "")) in gap or gap in str(row.get("quote", "")) for gap in gaps):
+                return None
+        decisions = {r["answer"] for r in interpretation.get("answers", []) if isinstance(r, dict) and r.get("id") == proposition.get("id") and type(r.get("answer")) is bool and r.get("quote") and r["quote"] in source}
+        field = proposition.get("field")
+        targets = {p["id"] for item in self.items.values() for p in item.get("constraints", []) if p.get("field") == field}
+        context = bool(field and updates) and all(update.get("target") in targets or str(update.get("target", "")).endswith(":"+str(field)) for update in updates)
+        if not context and ("approval" not in proposition.get("propositions", []) or len(decisions) != 1):
+            return None
+        for gap in gaps:
+            words = re.sub(r"^(?:yes|no(?=[,:]|$)|sure|okay|ok)\b[ ,:]*", "", gap, flags=re.I).strip()
+            if not words:
+                continue
+            tokens = re.findall(r"[a-z]+|[0-9]+", words.lower())
+            if "?" in words or re.search(r"\b(?:don't know|do not know|not sure|unsure|cannot tell|can't tell|unknown|uncertain)\b", words, re.I):
+                return None
+            if self.directive_form(words) and not (self.proposed_action_owner(words, proposition) or self.rejection_edge(words, proposition, interpretation)):
+                return None
+            role_argument = re.fullmatch(r"(?:(?:I|we)\s+(?:approve|consent)(?:\s+(?:of|to))?\s+(?:it|this|that)(?:\s+one)?|you\s+have\s+(?:my|our)\s+(?:approval|consent|permission|go-ahead))", words, re.I) is not None
+            role_argument |= re.fullmatch(r"(?:you(?:'ve| have)\s+\w+\s+me|(?:(?:I(?:'m| am)\s+)?\w+\s+with\s+(?:this|that)\s+(?:choice|selection))|(?:this|that)(?: one)?\s+(?:suits?|satisfies?)\s+me(?:\s+\w+)?|(?:this|that)(?:'ll| will)\s+work)", words, re.I) is not None
+            role_argument |= re.fullmatch(r"(?:this|that)(?:'s| is)\s+(?:exactly\s+)?the one", words, re.I) is not None
+            role_argument |= re.fullmatch(r"(?:buy|purchase|order)\s+(?:away|on|ahead)", words, re.I) is not None and not tokens[-1].endswith("ly")
+            role_argument |= re.fullmatch(r"sounds\s+[a-z]+\s+to\s+(?:me|us)", words, re.I) is not None
+            role_argument |= self.appraisal_edge(words) or self.proposed_action_owner(words, proposition) or self.rejection_edge(words, proposition, interpretation)
+            if not role_argument and not context:
+                if re.search(r"\b(?:it|this|that|one|they)(?:\x27s| is| are| has| have| looks| seems)\s+",words,re.I):
+                    return None
+                tied_action = any(self.proposed_action_owner(part, proposition) for part in self.source_parts(source))
+                local_scope = any(isinstance(row,dict) and row.get("kind")=="answer" and isinstance(row.get("quote"),str) and words.lower() in row["quote"].lower() and len(re.findall(r"[a-z]+",row["quote"],re.I))<=2 for row in rows)
+                terminal_particle = len(tokens)==2 and tokens[-1]=="then" and any(isinstance(row,dict) and row.get("kind")=="answer" and words.lower() in str(row.get("quote","")).lower() for row in rows)
+                discourse = (local_scope or terminal_particle) and len(tokens)<=2 and not re.search(r"[-\d]",words) and tied_action
+                observed_values = [str(v) for offer in self.offers.values() for value in offer["fields"].values() for v in (value if isinstance(value,list) else [value]) if isinstance(v,(str,int,float))]
+                if not discourse or any(value and self.text_identity(value) in self.text_identity(words) for value in observed_values):
+                    return None
+            if context:
+                if set(tokens)&{"insist","depends","depend","dependence","condition","requirement","obligation","expect","request","necessary","mandatory"}:
+                    return None
+                if not re.match(r"(?:because\s+)?(?:I|we|my|our)\b",words,re.I) or re.search(r"\b(?:will|shall|with|without|in|by|before|after|including|includes?|contains?|supports?|requires?)\b|\d",words,re.I):
+                    return None
+        return {"edge": "explanation" if context else "decision", "gaps": list(gaps), "source": self.step, "literal": source, "question": copy.deepcopy(proposition), "request": self.request_stamp(), "revision": self.revision, "selection": self.semantic_selection(proposition), "decision": next(iter(decisions)) if len(decisions)==1 else None, "updates": copy.deepcopy(updates)}
+
+    def semantic_selection(self, proposition):
+        selected = []
+        for line in proposition.get("lines", []):
+            if not isinstance(line, (tuple,list)) or len(line)!=3 or str(line[0]) not in self.items or tuple(line[1]) not in self.offers:
+                return None
+            selected.append((self.items[str(line[0])],self.offers[tuple(line[1])]))
+        return digest((proposition.get("id"),proposition.get("message"),proposition.get("phase",proposition.get("id")),self.selection_stamp(selected) if selected else None,self.money_unit(selected) if selected else self.contract.get("rules",{}).get("money_unit"),self.cart))
+
+    def meaning_response_edge(self, response, question):
+        if question.get("propositions") != ["meaning_only"]:
+            return False
+        node = question.get("semantic_node", {})
+        if re.search(r"\b(?:don't know|do not know|not sure|unsure|cannot|can't|unknown|uncertain|not no|not not)\b|(?:^|[:,])\s*(?:no|false)\s*(?:[.!]|$)",response,re.I):
+            return False
+        proposition = node.get("question",{})
+        functional = set("i we my our your you it that this there is was were am are be been have has had only just the a an as of to with in for and or not no new additional separate any another nothing anything else yes true means meant mean said saying introduce introduced introducing adds added add does do did".split())
+        role_pattern = r"approv(?:e|al|ing|ed)|permission|consent|reject(?:ion|ing|ed)?|refus(?:al|e|ing|ed)|explan(?:ation|atory)|context|answer(?:s|ed|ing)?|question|reply|message|requirement|condition"
+        role_edges = []
+        for part in self.source_parts(response):
+            if self.proposed_action_owner(part,proposition):
+                if node.get("decision") is False:
+                    return False
+                continue
+            if self.rejection_edge(part,proposition,{"answers":[{"id":proposition.get("id"),"answer":False}]}):
+                if node.get("decision") is True:
+                    return False
+                continue
+            tokens = re.findall(r"[a-z]+",part.lower())
+            concepts = {token for token in tokens if re.fullmatch(role_pattern,token)}
+            if any(token not in functional|concepts for token in tokens):
+                return False
+            if concepts & {"condition","requirement"} and not set(tokens)&{"no","not","nothing"}:
+                return False
+            approving = concepts & {"approve","approval","approving","approved","permission","consent"}
+            rejecting = concepts & {"reject","rejection","refuse","refusal"}
+            if approving and (node.get("decision") is False or re.search(r"\b(?:no|not|never)\s+(?:only\s+)?(?:approval|approv|permission|consent)",part,re.I)):
+                return False
+            if rejecting and node.get("decision") is True:
+                return False
+            if any(c.startswith("answer") for c in concepts) and re.search(r"\b(?:no|not|never)\s+(?:only\s+)?answer",part,re.I):
+                return False
+            role_edges.extend(concepts)
+        return bool(role_edges)
+
     def ask(self, key, message, question, on_yes=None, on_no=None):
         question = {**question, "id": key, "message": message}
         question.setdefault("root", digest((key, self.revision)))
@@ -2344,10 +2484,22 @@ class PrecisionProofs:
         except ValueError:
             return False
         previous_revision = self.revision
+        if question.get("propositions") == ["meaning_only"]:
+            node = question.get("semantic_node", {})
+            if node.get("request") != self.request_stamp() or node.get("revision") != self.revision or node.get("selection") != self.semantic_selection(node.get("question", {})):
+                return False
+            self.semantic_questions[key] = {"tool": descriptor["name"], "args": copy.deepcopy(arguments), "source": self.step+1, "semantic_node": copy.deepcopy(node)}
         observed = self.call(descriptor, arguments)
         if observed is None or isinstance(observed, dict) and observed.get("error") is not None:
             return False
         text = self.reply_text(observed, descriptor)
+        if question.get("propositions") == ["meaning_only"]:
+            registered = self.semantic_questions.get(key, {})
+            actual = self.journal.get(self.step, {})
+            node = question.get("semantic_node", {})
+            if registered.get("source") != self.step or registered.get("tool") != actual.get("tool") or registered.get("args") != actual.get("args") or node.get("request") != self.request_stamp() or node.get("revision") != self.revision or node.get("selection") != self.semantic_selection(node.get("question", {})):
+                self.pending[key] = {"kind": "evidence", "question": question, "text": "stale or unregistered meaning answer"}
+                return True
         if text is None:
             self.pending[key] = {"kind": "reply", "question": question, "text": "", "root": question.get("root", key)}
             return True
@@ -2356,6 +2508,9 @@ class PrecisionProofs:
         property_question = "field" in question and "observed_property" in question.get("propositions", [])
         if simple in {"yes", "true", "no", "false"} and not property_question:
             answer = simple in {"yes", "true"}
+            interpretation = {"changes": [], "conditions": []}
+        elif self.meaning_response_edge(text, question):
+            answer = True
             interpretation = {"changes": [], "conditions": []}
         else:
             interpretation = self.extract("single.reply", {"question": {**question, "id": key, "message": message}, "reply": text, "items": list(self.items.values()), "rules": self.contract.get("rules", {}), "source": self.step}, True)
@@ -2374,7 +2529,8 @@ class PrecisionProofs:
             residual = self.omitted_conditions(text, changes, consent="approval" in question.get("propositions", []), reading=interpretation, question=question)
             if changes:
                 if residual:
-                    self.pending["condition:"+str(self.step)] = {"kind": "condition", "text": "; ".join(residual) if residual else text, "conditions": copy.deepcopy(interpretation.get("conditions", [])), "question": copy.deepcopy(question), "root": condition_root}
+                    semantic = self.semantic_obligation(text, residual, question, interpretation, changes)
+                    self.pending["condition:"+str(self.step)] = {"kind": "meaning" if semantic else "condition", "semantic_node": semantic, "text": "; ".join(residual) if residual else text, "conditions": copy.deepcopy(interpretation.get("conditions", [])), "question": copy.deepcopy(question), "root": condition_root}
                 self.pending.pop(key, None)
                 self.question_history[key] = "answered"
                 return True
@@ -2392,7 +2548,8 @@ class PrecisionProofs:
                     conditional = True
             if conditional:
                 condition_key = "condition:"+str(self.step)
-                self.pending[condition_key] = {"kind": "condition", "text": "; ".join(residual) if residual else text, "conditions": copy.deepcopy(interpretation.get("conditions", [])), "question": copy.deepcopy(question), "root": condition_root}
+                semantic = self.semantic_obligation(text, residual, question, interpretation, [])
+                self.pending[condition_key] = {"kind": "meaning" if semantic else "condition", "semantic_node": semantic, "text": "; ".join(residual) if residual else text, "conditions": copy.deepcopy(interpretation.get("conditions", [])), "question": copy.deepcopy(question), "root": condition_root}
             if answer is None and not residual and re.match(r"^\s*(?:yes|sure|absolutely|certainly)\b", text, re.I) and "approval" in question.get("propositions", []):
                 answer = True
             verdict = self.atomic_evidence(text, question)
@@ -2670,6 +2827,23 @@ class PrecisionProofs:
         self.followups[key] += 1
         pending["retried"] = True
         question = {**pending.get("question", {}), "root": root}
+        if pending.get("kind") == "meaning":
+            node = pending.get("semantic_node", {})
+            if node.get("request") != self.request_stamp() or node.get("revision") != self.revision or node.get("selection") != self.semantic_selection(node.get("question", {})) or node.get("source") not in self.journal:
+                return False
+            original = node["question"]
+            relation = "explain the retained "+str(original.get("field"))+" answer" if node["edge"] == "explanation" else "answer that proposal as "+("approval" if node.get("decision") else "rejection")
+            text = self.fitting_question(["Meaning check only: did '"+"; ".join(node["gaps"])+"' only "+relation+" in response to '"+str(original.get("message", ""))+"', with no separate requirement? This is not permission to buy. All already stated conditions remain."])
+            if text is None:
+                return False
+            prior_node = digest(pending)
+            def discharge():
+                if self.request_stamp() != node["request"] or self.revision != node["revision"] or digest(self.pending.get(key)) != prior_node:
+                    return
+                self.pending.pop(key, None)
+                self.pending.pop(original.get("id"), None)
+                self.emit("meaning_resolved", source=node["source"], original_decision=node.get("decision"), role=node["edge"])
+            return self.ask("meaning:"+digest((key,node)), text, {"propositions": ["meaning_only"], "semantic_node": copy.deepcopy(node), "root": root, "root_kind": "condition"}, discharge)
         if pending.get("kind") == "condition":
             text = self.fitting_question(["Do you withdraw the additional condition in '"+pending.get("text", "")+"' and keep every prior requirement? Say yes only to withdraw that condition."])
             if text is None:
@@ -2702,6 +2876,8 @@ class PrecisionProofs:
                 previous = " from "+wire(matches[0].get("value")) if len(matches) == 1 else ""
                 if target == "budget":
                     source = self.money_revision_node(change, pending["text"]) or str(change.get("quote", ""))
+                    if self.unproved_money_relation(source):
+                        return False
                     relations = [strict for amount,strict,_ in self.monetary_comparisons(source) if amount == decimal(change.get("value"))]
                     strict = any(relations) if relations else change.get("budget_strict", self.contract.get("rules", {}).get("budget_strict", False)) is True
                     unit = change.get("unit") or self.contract.get("rules", {}).get("money_unit", "")

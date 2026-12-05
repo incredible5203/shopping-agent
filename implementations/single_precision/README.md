@@ -382,11 +382,40 @@ identity, missing cost/authority, exhausted question reserves and incomplete glo
 inventory remain unresolved rather than weakening a hard condition or objective.
 
 
-## Seventh-review repair
+## Seventh-review checkpoint
 
-The current repair is documented in
+The prior repair is documented in
 [the seventh repair record](../../notes/six-candidate-r7-remediation.md), with
 family-specific source ownership, completion and monetary changes, validation
-and remaining semantic limits. The primary is revision v10; the independent
-alternative is revision v8. These are development candidates derived from the
+and remaining semantic limits. That checkpoint used primary revision v10 and independent
+alternative revision v8. These are development candidates derived from the
 unchanged frozen v1 base, not a measured improvement or automatic promotion.
+
+
+## Eighth-review repair
+
+The active primary is `single_precision.verification_fsm.v11`; the independent
+alternative is `single_precision.obligation_graph.v9`. The
+[family repair record](../../notes/six-candidate-r8-remediation/single.md)
+records complete literal monetary-operator coverage and the distinct registered
+meaning-only FSM transition/graph obligation. Named semantic clarification does
+not supply purchase permission, reverse a refusal, erase an independent duty or
+reuse stale proposal/payable evidence. Fresh approval and finishing reserves
+remain mandatory. The record links stable source-family results; the root
+committed-input build and artifact gate govern delivery.
+
+Model-policy ASTs and approved inference controls are unchanged. Frozen bases,
+controls and historical tests/reviews retain their original bytes. These remain
+offline development candidates with bounded language coverage, without a new
+live score or a guaranteed future price/stock state.
+
+
+### Literal financial-unit follow-up
+
+The source checkpoint above is supplemented by the
+[literal-unit follow-up](../../notes/six-candidate-r8-remediation/single/literal-unit-followup.md).
+Explicit financial operands must retain their literal unit even when it differs
+from the compiled budget unit; no currency allowlist or invented conversion is
+used. Scoped property measurements keep their actually declared units. The
+follow-up preserves the earlier source/test/evidence checkpoint and records the
+new final source-family gate before the root committed builds.

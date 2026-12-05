@@ -1,0 +1,126 @@
+{
+  "inputs": [
+    {
+      "path": "notes/six-candidate-r8-remediation/mixed/literal-unit-initial-agent.py",
+      "bytes": 473368,
+      "sha256": "31c6dcd3a752b17b4b5f731332a4bbacb2cdfb01b345defdb65ffdaf10189599"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round7-5447b8e/mixed/x0world.py",
+      "bytes": 17884,
+      "sha256": "2591e1efb8f9fdc537acd87da8814b474bc13aec9f71809d7bd9d6994cde72d3"
+    },
+    {
+      "path": "implementations/mixed_adaptive/agent.py",
+      "bytes": 473387,
+      "sha256": "3e1125ac8ec7500fb39fddbc5c90096ce11c220407b1dfec3781b7402530e896"
+    },
+    {
+      "path": "notes/six-candidate-r8-remediation/mixed/literal-unit-initial-alternate.py",
+      "bytes": 194214,
+      "sha256": "591697f8e7e14beae11f42be80c140da9f360607f20cbc83167bddedf24973aa"
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round7-5447b8e/mixed/x1world.py",
+      "bytes": 21568,
+      "sha256": "34adf2cfacadb4ba1875042203a7e31b448f015a0fb098c5798a8fa0c21ee23c"
+    },
+    {
+      "path": "implementations/mixed_adaptive/alternate.py",
+      "bytes": 194229,
+      "sha256": "0d9982ccccd3dbaaf6dc3848366b068cc87f5915b0082d557932f846a5981c72"
+    },
+    {
+      "path": "notes/six-candidate-r8-remediation/mixed/diagnose_intermediate_units.py",
+      "bytes": 2647,
+      "sha256": "0b14eed45cd4499c39ba38f72ae86dfd24cb92d6caecf2d0dc8f7be8170b34d6"
+    }
+  ],
+  "cases": [
+    {
+      "candidate": "agent.py",
+      "version": "intermediate",
+      "unit": "US cents",
+      "query": "Only show me what's actually on the shelf, nothing that's sold out. It's a desk lamp I'm after, and the colour has to be black. I can spend 2500 US cents, and not a cent over that. Total of 3 messages from your side, no more. Wrap up inside 38 steps, otherwise it doesn't count. Please check with me before you buy anything. Nothing found? Just say so, and don't offer a substitute.",
+      "results": {
+        "whole_base_query": true,
+        "without_message_count": false,
+        "message_count_alone": true
+      },
+      "source": {
+        "path": "notes/six-candidate-r8-remediation/mixed/literal-unit-initial-agent.py",
+        "bytes": 473368,
+        "sha256": "31c6dcd3a752b17b4b5f731332a4bbacb2cdfb01b345defdb65ffdaf10189599"
+      },
+      "world": {
+        "path": "notes/review-evidence/wesley-probes/round7-5447b8e/mixed/x0world.py",
+        "bytes": 17884,
+        "sha256": "2591e1efb8f9fdc537acd87da8814b474bc13aec9f71809d7bd9d6994cde72d3"
+      }
+    },
+    {
+      "candidate": "agent.py",
+      "version": "current",
+      "unit": "US cents",
+      "query": "Only show me what's actually on the shelf, nothing that's sold out. It's a desk lamp I'm after, and the colour has to be black. I can spend 2500 US cents, and not a cent over that. Total of 3 messages from your side, no more. Wrap up inside 38 steps, otherwise it doesn't count. Please check with me before you buy anything. Nothing found? Just say so, and don't offer a substitute.",
+      "results": {
+        "whole_base_query": false,
+        "without_message_count": false,
+        "message_count_alone": false
+      },
+      "source": {
+        "path": "implementations/mixed_adaptive/agent.py",
+        "bytes": 473387,
+        "sha256": "3e1125ac8ec7500fb39fddbc5c90096ce11c220407b1dfec3781b7402530e896"
+      },
+      "world": {
+        "path": "notes/review-evidence/wesley-probes/round7-5447b8e/mixed/x0world.py",
+        "bytes": 17884,
+        "sha256": "2591e1efb8f9fdc537acd87da8814b474bc13aec9f71809d7bd9d6994cde72d3"
+      }
+    },
+    {
+      "candidate": "alternate.py",
+      "version": "intermediate",
+      "unit": "US cents",
+      "query": "Only show me what's actually on the shelf, nothing that's sold out. It's a desk lamp I'm after, and the colour has to be black. I can spend 2500 US cents, and not a cent over that. Total of 3 messages from your side, no more. Wrap up inside 38 steps, otherwise it doesn't count. Please check with me before you buy anything. Nothing found? Just say so, and don't offer a substitute.",
+      "results": {
+        "whole_base_query": true,
+        "without_message_count": false,
+        "message_count_alone": true
+      },
+      "source": {
+        "path": "notes/six-candidate-r8-remediation/mixed/literal-unit-initial-alternate.py",
+        "bytes": 194214,
+        "sha256": "591697f8e7e14beae11f42be80c140da9f360607f20cbc83167bddedf24973aa"
+      },
+      "world": {
+        "path": "notes/review-evidence/wesley-probes/round7-5447b8e/mixed/x1world.py",
+        "bytes": 21568,
+        "sha256": "34adf2cfacadb4ba1875042203a7e31b448f015a0fb098c5798a8fa0c21ee23c"
+      }
+    },
+    {
+      "candidate": "alternate.py",
+      "version": "current",
+      "unit": "US cents",
+      "query": "Only show me what's actually on the shelf, nothing that's sold out. It's a desk lamp I'm after, and the colour has to be black. I can spend 2500 US cents, and not a cent over that. Total of 3 messages from your side, no more. Wrap up inside 38 steps, otherwise it doesn't count. Please check with me before you buy anything. Nothing found? Just say so, and don't offer a substitute.",
+      "results": {
+        "whole_base_query": false,
+        "without_message_count": false,
+        "message_count_alone": false
+      },
+      "source": {
+        "path": "implementations/mixed_adaptive/alternate.py",
+        "bytes": 194229,
+        "sha256": "0d9982ccccd3dbaaf6dc3848366b068cc87f5915b0082d557932f846a5981c72"
+      },
+      "world": {
+        "path": "notes/review-evidence/wesley-probes/round7-5447b8e/mixed/x1world.py",
+        "bytes": 21568,
+        "sha256": "34adf2cfacadb4ba1875042203a7e31b448f015a0fb098c5798a8fa0c21ee23c"
+      }
+    }
+  ],
+  "conclusion": "The intermediate guard treated the explicit total-of-message-count construction as a financial operand. Removing that exact count removes the block; the current guard preserves its count role. The unchanged failed-node replay separately verifies all 126 affected regression nodes."
+}

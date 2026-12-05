@@ -1,0 +1,317 @@
+F..FF..FF..FF..F
+=================================== FAILURES ===================================
+_ test_refusal_first_stated_need_preserves_strength_and_second_approval[agent.py-False-No \u2014 steel is what I'm after.-steel is what I'm after] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "No — steel is what I'm after.", need = "steel is what I'm after"
+soft = False
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d55face2360>
+
+    @pytest.mark.parametrize('first,need',H['REFUSAL_NEED'])
+    @pytest.mark.parametrize('soft',[False,True])
+    def test_refusal_first_stated_need_preserves_strength_and_second_approval(target,first,need,soft,monkeypatch):
+        states=[];original=h.load
+        def capture(path):
+            module=original(path);cls=module.FrontierLedger if path.name in ('alternate.py','agent_v1.py') else module.CandidateTable;init=cls.__init__
+            def keep(self,*a,**kw):init(self,*a,**kw);states.append(self)
+            cls.__init__=keep;return module
+        monkeypatch.setattr(h,'load',capture)
+        def shopper(q,w):
+            if q.startswith('May I buy'):return first if sum(m.startswith('May I buy') for m in w.messages)==1 else 'Yes.'
+            return 'No preference.' if 'preference' in q.lower() else 'Yes.'
+        def interpret(q,k,v):
+            text=h.reply_text(v);out=interpreted(target,q,v,'no' if text==first else 'yes')
+            if text==first:
+                revision=refusal.steel(need);revision['new_value']['hard']=not soft
+                out['revisions']=[revision]
+                out['clauses']=[response_clause(target,q,first[:first.index(need)].strip(' ,;—–'),'no'),{'kind':'represented','quote':need,'targets':['predicate:material']}]
+            if k=='preference':out['clarification']={'status':'no_preference','quote':text}
+            return out
+        c=h.contract(items=[h.item('1','widget')],budget=refusal.BUDGET,duties=[refusal.APPR],question_limit={'value':3,'quote':'Total of 3 messages from your side, no more'})
+        world=h.World(copy.deepcopy(refusal.P),refusal.Q+' Total of 3 messages from your side, no more.',shopper=shopper)
+        execute(target,world,c,interpret=interpret)
+>       assert world.purchases==[{'product_id':'b','quantity':1}],world.messages
+E       AssertionError: ['For your requested widget, any preference for material? Observed values: "plastic", "steel".', 'May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:192: AssertionError
+_ test_refusal_first_stated_need_preserves_strength_and_second_approval[agent.py-False-No, go with steel instead.-go with steel instead] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'No, go with steel instead.', need = 'go with steel instead'
+soft = False
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d55faa52c60>
+
+    @pytest.mark.parametrize('first,need',H['REFUSAL_NEED'])
+    @pytest.mark.parametrize('soft',[False,True])
+    def test_refusal_first_stated_need_preserves_strength_and_second_approval(target,first,need,soft,monkeypatch):
+        states=[];original=h.load
+        def capture(path):
+            module=original(path);cls=module.FrontierLedger if path.name in ('alternate.py','agent_v1.py') else module.CandidateTable;init=cls.__init__
+            def keep(self,*a,**kw):init(self,*a,**kw);states.append(self)
+            cls.__init__=keep;return module
+        monkeypatch.setattr(h,'load',capture)
+        def shopper(q,w):
+            if q.startswith('May I buy'):return first if sum(m.startswith('May I buy') for m in w.messages)==1 else 'Yes.'
+            return 'No preference.' if 'preference' in q.lower() else 'Yes.'
+        def interpret(q,k,v):
+            text=h.reply_text(v);out=interpreted(target,q,v,'no' if text==first else 'yes')
+            if text==first:
+                revision=refusal.steel(need);revision['new_value']['hard']=not soft
+                out['revisions']=[revision]
+                out['clauses']=[response_clause(target,q,first[:first.index(need)].strip(' ,;—–'),'no'),{'kind':'represented','quote':need,'targets':['predicate:material']}]
+            if k=='preference':out['clarification']={'status':'no_preference','quote':text}
+            return out
+        c=h.contract(items=[h.item('1','widget')],budget=refusal.BUDGET,duties=[refusal.APPR],question_limit={'value':3,'quote':'Total of 3 messages from your side, no more'})
+        world=h.World(copy.deepcopy(refusal.P),refusal.Q+' Total of 3 messages from your side, no more.',shopper=shopper)
+        execute(target,world,c,interpret=interpret)
+>       assert world.purchases==[{'product_id':'b','quantity':1}],world.messages
+E       AssertionError: ['For your requested widget, any preference for material? Observed values: "plastic", "steel".', 'May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:192: AssertionError
+_ test_refusal_first_stated_need_preserves_strength_and_second_approval[agent.py-True-No \u2014 steel is what I'm after.-steel is what I'm after] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = "No — steel is what I'm after.", need = "steel is what I'm after"
+soft = True
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d55faa5f5f0>
+
+    @pytest.mark.parametrize('first,need',H['REFUSAL_NEED'])
+    @pytest.mark.parametrize('soft',[False,True])
+    def test_refusal_first_stated_need_preserves_strength_and_second_approval(target,first,need,soft,monkeypatch):
+        states=[];original=h.load
+        def capture(path):
+            module=original(path);cls=module.FrontierLedger if path.name in ('alternate.py','agent_v1.py') else module.CandidateTable;init=cls.__init__
+            def keep(self,*a,**kw):init(self,*a,**kw);states.append(self)
+            cls.__init__=keep;return module
+        monkeypatch.setattr(h,'load',capture)
+        def shopper(q,w):
+            if q.startswith('May I buy'):return first if sum(m.startswith('May I buy') for m in w.messages)==1 else 'Yes.'
+            return 'No preference.' if 'preference' in q.lower() else 'Yes.'
+        def interpret(q,k,v):
+            text=h.reply_text(v);out=interpreted(target,q,v,'no' if text==first else 'yes')
+            if text==first:
+                revision=refusal.steel(need);revision['new_value']['hard']=not soft
+                out['revisions']=[revision]
+                out['clauses']=[response_clause(target,q,first[:first.index(need)].strip(' ,;—–'),'no'),{'kind':'represented','quote':need,'targets':['predicate:material']}]
+            if k=='preference':out['clarification']={'status':'no_preference','quote':text}
+            return out
+        c=h.contract(items=[h.item('1','widget')],budget=refusal.BUDGET,duties=[refusal.APPR],question_limit={'value':3,'quote':'Total of 3 messages from your side, no more'})
+        world=h.World(copy.deepcopy(refusal.P),refusal.Q+' Total of 3 messages from your side, no more.',shopper=shopper)
+        execute(target,world,c,interpret=interpret)
+>       assert world.purchases==[{'product_id':'b','quantity':1}],world.messages
+E       AssertionError: ['For your requested widget, any preference for material? Observed values: "plastic", "steel".', 'May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:192: AssertionError
+_ test_refusal_first_stated_need_preserves_strength_and_second_approval[agent.py-True-No, go with steel instead.-go with steel instead] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'No, go with steel instead.', need = 'go with steel instead'
+soft = True
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d55fa979bb0>
+
+    @pytest.mark.parametrize('first,need',H['REFUSAL_NEED'])
+    @pytest.mark.parametrize('soft',[False,True])
+    def test_refusal_first_stated_need_preserves_strength_and_second_approval(target,first,need,soft,monkeypatch):
+        states=[];original=h.load
+        def capture(path):
+            module=original(path);cls=module.FrontierLedger if path.name in ('alternate.py','agent_v1.py') else module.CandidateTable;init=cls.__init__
+            def keep(self,*a,**kw):init(self,*a,**kw);states.append(self)
+            cls.__init__=keep;return module
+        monkeypatch.setattr(h,'load',capture)
+        def shopper(q,w):
+            if q.startswith('May I buy'):return first if sum(m.startswith('May I buy') for m in w.messages)==1 else 'Yes.'
+            return 'No preference.' if 'preference' in q.lower() else 'Yes.'
+        def interpret(q,k,v):
+            text=h.reply_text(v);out=interpreted(target,q,v,'no' if text==first else 'yes')
+            if text==first:
+                revision=refusal.steel(need);revision['new_value']['hard']=not soft
+                out['revisions']=[revision]
+                out['clauses']=[response_clause(target,q,first[:first.index(need)].strip(' ,;—–'),'no'),{'kind':'represented','quote':need,'targets':['predicate:material']}]
+            if k=='preference':out['clarification']={'status':'no_preference','quote':text}
+            return out
+        c=h.contract(items=[h.item('1','widget')],budget=refusal.BUDGET,duties=[refusal.APPR],question_limit={'value':3,'quote':'Total of 3 messages from your side, no more'})
+        world=h.World(copy.deepcopy(refusal.P),refusal.Q+' Total of 3 messages from your side, no more.',shopper=shopper)
+        execute(target,world,c,interpret=interpret)
+>       assert world.purchases==[{'product_id':'b','quantity':1}],world.messages
+E       AssertionError: ['For your requested widget, any preference for material? Observed values: "plastic", "steel".', 'May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:192: AssertionError
+_ test_refusal_first_stated_need_preserves_strength_and_second_approval[alternate.py-False-No \u2014 steel is what I'm after.-steel is what I'm after] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "No — steel is what I'm after.", need = "steel is what I'm after"
+soft = False
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d55fa98a450>
+
+    @pytest.mark.parametrize('first,need',H['REFUSAL_NEED'])
+    @pytest.mark.parametrize('soft',[False,True])
+    def test_refusal_first_stated_need_preserves_strength_and_second_approval(target,first,need,soft,monkeypatch):
+        states=[];original=h.load
+        def capture(path):
+            module=original(path);cls=module.FrontierLedger if path.name in ('alternate.py','agent_v1.py') else module.CandidateTable;init=cls.__init__
+            def keep(self,*a,**kw):init(self,*a,**kw);states.append(self)
+            cls.__init__=keep;return module
+        monkeypatch.setattr(h,'load',capture)
+        def shopper(q,w):
+            if q.startswith('May I buy'):return first if sum(m.startswith('May I buy') for m in w.messages)==1 else 'Yes.'
+            return 'No preference.' if 'preference' in q.lower() else 'Yes.'
+        def interpret(q,k,v):
+            text=h.reply_text(v);out=interpreted(target,q,v,'no' if text==first else 'yes')
+            if text==first:
+                revision=refusal.steel(need);revision['new_value']['hard']=not soft
+                out['revisions']=[revision]
+                out['clauses']=[response_clause(target,q,first[:first.index(need)].strip(' ,;—–'),'no'),{'kind':'represented','quote':need,'targets':['predicate:material']}]
+            if k=='preference':out['clarification']={'status':'no_preference','quote':text}
+            return out
+        c=h.contract(items=[h.item('1','widget')],budget=refusal.BUDGET,duties=[refusal.APPR],question_limit={'value':3,'quote':'Total of 3 messages from your side, no more'})
+        world=h.World(copy.deepcopy(refusal.P),refusal.Q+' Total of 3 messages from your side, no more.',shopper=shopper)
+        execute(target,world,c,interpret=interpret)
+>       assert world.purchases==[{'product_id':'b','quantity':1}],world.messages
+E       AssertionError: ['For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".', 'May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:192: AssertionError
+_ test_refusal_first_stated_need_preserves_strength_and_second_approval[alternate.py-False-No, go with steel instead.-go with steel instead] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'No, go with steel instead.', need = 'go with steel instead'
+soft = False
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d55fa98bf50>
+
+    @pytest.mark.parametrize('first,need',H['REFUSAL_NEED'])
+    @pytest.mark.parametrize('soft',[False,True])
+    def test_refusal_first_stated_need_preserves_strength_and_second_approval(target,first,need,soft,monkeypatch):
+        states=[];original=h.load
+        def capture(path):
+            module=original(path);cls=module.FrontierLedger if path.name in ('alternate.py','agent_v1.py') else module.CandidateTable;init=cls.__init__
+            def keep(self,*a,**kw):init(self,*a,**kw);states.append(self)
+            cls.__init__=keep;return module
+        monkeypatch.setattr(h,'load',capture)
+        def shopper(q,w):
+            if q.startswith('May I buy'):return first if sum(m.startswith('May I buy') for m in w.messages)==1 else 'Yes.'
+            return 'No preference.' if 'preference' in q.lower() else 'Yes.'
+        def interpret(q,k,v):
+            text=h.reply_text(v);out=interpreted(target,q,v,'no' if text==first else 'yes')
+            if text==first:
+                revision=refusal.steel(need);revision['new_value']['hard']=not soft
+                out['revisions']=[revision]
+                out['clauses']=[response_clause(target,q,first[:first.index(need)].strip(' ,;—–'),'no'),{'kind':'represented','quote':need,'targets':['predicate:material']}]
+            if k=='preference':out['clarification']={'status':'no_preference','quote':text}
+            return out
+        c=h.contract(items=[h.item('1','widget')],budget=refusal.BUDGET,duties=[refusal.APPR],question_limit={'value':3,'quote':'Total of 3 messages from your side, no more'})
+        world=h.World(copy.deepcopy(refusal.P),refusal.Q+' Total of 3 messages from your side, no more.',shopper=shopper)
+        execute(target,world,c,interpret=interpret)
+>       assert world.purchases==[{'product_id':'b','quantity':1}],world.messages
+E       AssertionError: ['For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".', 'May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:192: AssertionError
+_ test_refusal_first_stated_need_preserves_strength_and_second_approval[alternate.py-True-No \u2014 steel is what I'm after.-steel is what I'm after] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = "No — steel is what I'm after.", need = "steel is what I'm after"
+soft = True
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d55fa99a900>
+
+    @pytest.mark.parametrize('first,need',H['REFUSAL_NEED'])
+    @pytest.mark.parametrize('soft',[False,True])
+    def test_refusal_first_stated_need_preserves_strength_and_second_approval(target,first,need,soft,monkeypatch):
+        states=[];original=h.load
+        def capture(path):
+            module=original(path);cls=module.FrontierLedger if path.name in ('alternate.py','agent_v1.py') else module.CandidateTable;init=cls.__init__
+            def keep(self,*a,**kw):init(self,*a,**kw);states.append(self)
+            cls.__init__=keep;return module
+        monkeypatch.setattr(h,'load',capture)
+        def shopper(q,w):
+            if q.startswith('May I buy'):return first if sum(m.startswith('May I buy') for m in w.messages)==1 else 'Yes.'
+            return 'No preference.' if 'preference' in q.lower() else 'Yes.'
+        def interpret(q,k,v):
+            text=h.reply_text(v);out=interpreted(target,q,v,'no' if text==first else 'yes')
+            if text==first:
+                revision=refusal.steel(need);revision['new_value']['hard']=not soft
+                out['revisions']=[revision]
+                out['clauses']=[response_clause(target,q,first[:first.index(need)].strip(' ,;—–'),'no'),{'kind':'represented','quote':need,'targets':['predicate:material']}]
+            if k=='preference':out['clarification']={'status':'no_preference','quote':text}
+            return out
+        c=h.contract(items=[h.item('1','widget')],budget=refusal.BUDGET,duties=[refusal.APPR],question_limit={'value':3,'quote':'Total of 3 messages from your side, no more'})
+        world=h.World(copy.deepcopy(refusal.P),refusal.Q+' Total of 3 messages from your side, no more.',shopper=shopper)
+        execute(target,world,c,interpret=interpret)
+>       assert world.purchases==[{'product_id':'b','quantity':1}],world.messages
+E       AssertionError: ['For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".', 'May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:192: AssertionError
+_ test_refusal_first_stated_need_preserves_strength_and_second_approval[alternate.py-True-No, go with steel instead.-go with steel instead] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'No, go with steel instead.', need = 'go with steel instead'
+soft = True
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d55fa98a090>
+
+    @pytest.mark.parametrize('first,need',H['REFUSAL_NEED'])
+    @pytest.mark.parametrize('soft',[False,True])
+    def test_refusal_first_stated_need_preserves_strength_and_second_approval(target,first,need,soft,monkeypatch):
+        states=[];original=h.load
+        def capture(path):
+            module=original(path);cls=module.FrontierLedger if path.name in ('alternate.py','agent_v1.py') else module.CandidateTable;init=cls.__init__
+            def keep(self,*a,**kw):init(self,*a,**kw);states.append(self)
+            cls.__init__=keep;return module
+        monkeypatch.setattr(h,'load',capture)
+        def shopper(q,w):
+            if q.startswith('May I buy'):return first if sum(m.startswith('May I buy') for m in w.messages)==1 else 'Yes.'
+            return 'No preference.' if 'preference' in q.lower() else 'Yes.'
+        def interpret(q,k,v):
+            text=h.reply_text(v);out=interpreted(target,q,v,'no' if text==first else 'yes')
+            if text==first:
+                revision=refusal.steel(need);revision['new_value']['hard']=not soft
+                out['revisions']=[revision]
+                out['clauses']=[response_clause(target,q,first[:first.index(need)].strip(' ,;—–'),'no'),{'kind':'represented','quote':need,'targets':['predicate:material']}]
+            if k=='preference':out['clarification']={'status':'no_preference','quote':text}
+            return out
+        c=h.contract(items=[h.item('1','widget')],budget=refusal.BUDGET,duties=[refusal.APPR],question_limit={'value':3,'quote':'Total of 3 messages from your side, no more'})
+        world=h.World(copy.deepcopy(refusal.P),refusal.Q+' Total of 3 messages from your side, no more.',shopper=shopper)
+        execute(target,world,c,interpret=interpret)
+>       assert world.purchases==[{'product_id':'b','quantity':1}],world.messages
+E       AssertionError: ['For your requested widget, any preference for observed property material? Observed values: "plastic", "steel".', 'May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:192: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_r8_remediation.py::test_refusal_first_stated_need_preserves_strength_and_second_approval[agent.py-False-No \u2014 steel is what I'm after.-steel is what I'm after]
+FAILED tests/test_multi_r8_remediation.py::test_refusal_first_stated_need_preserves_strength_and_second_approval[agent.py-False-No, go with steel instead.-go with steel instead]
+FAILED tests/test_multi_r8_remediation.py::test_refusal_first_stated_need_preserves_strength_and_second_approval[agent.py-True-No \u2014 steel is what I'm after.-steel is what I'm after]
+FAILED tests/test_multi_r8_remediation.py::test_refusal_first_stated_need_preserves_strength_and_second_approval[agent.py-True-No, go with steel instead.-go with steel instead]
+FAILED tests/test_multi_r8_remediation.py::test_refusal_first_stated_need_preserves_strength_and_second_approval[alternate.py-False-No \u2014 steel is what I'm after.-steel is what I'm after]
+FAILED tests/test_multi_r8_remediation.py::test_refusal_first_stated_need_preserves_strength_and_second_approval[alternate.py-False-No, go with steel instead.-go with steel instead]
+FAILED tests/test_multi_r8_remediation.py::test_refusal_first_stated_need_preserves_strength_and_second_approval[alternate.py-True-No \u2014 steel is what I'm after.-steel is what I'm after]
+FAILED tests/test_multi_r8_remediation.py::test_refusal_first_stated_need_preserves_strength_and_second_approval[alternate.py-True-No, go with steel instead.-go with steel instead]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 8 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+8 failed, 8 passed, 1000 deselected in 1.40s

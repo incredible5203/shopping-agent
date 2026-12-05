@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="6" time="0.779" timestamp="2026-12-05T07:32:22.196288+01:00" hostname="136-243-149-53.ptr"><testcase classname="tests.test_single_r8_remediation" name="test_source_owned_property_measurements_keep_their_own_units[primary-weight-total weight under 40 kg-kg]" time="0.122"><failure message="TypeError: 'NoneType' object is not subscriptable">candidate = &lt;module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7b553c22c110&gt;
+field = 'weight', quote = 'total weight under 40 kg', unit = 'kg'
+
+    @pytest.mark.parametrize('field,quote,unit',[
+        ('weight','total weight under 40 kg','kg'),
+        ('capacity','capacity under 40 GB','GB'),
+        ('power_budget','power budget under 40 watts','watts'),
+    ])
+    def test_source_owned_property_measurements_keep_their_own_units(candidate,monkeypatch,field,quote,unit):
+        condition={'id':'measurement','field':field,'op':'lt','value':40,'unit':unit,'hard':True,'quote':quote}
+        world=World(products=[product(attributes={'color':'red',field:'30 '+unit})],constraints=[condition])
+        world.query='Buy one widget within 100 credits. Require '+quote+'. Use at most four questions.'
+        run(candidate,monkeypatch,world)
+&gt;       assert chosen(world)['id']=='a'
+               ^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_single_r8_remediation.py:331: TypeError</failure></testcase><testcase classname="tests.test_single_r8_remediation" name="test_source_owned_property_measurements_keep_their_own_units[primary-capacity-capacity under 40 GB-GB]" time="0.088"><failure message="TypeError: 'NoneType' object is not subscriptable">candidate = &lt;module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7b553c005d90&gt;
+field = 'capacity', quote = 'capacity under 40 GB', unit = 'GB'
+
+    @pytest.mark.parametrize('field,quote,unit',[
+        ('weight','total weight under 40 kg','kg'),
+        ('capacity','capacity under 40 GB','GB'),
+        ('power_budget','power budget under 40 watts','watts'),
+    ])
+    def test_source_owned_property_measurements_keep_their_own_units(candidate,monkeypatch,field,quote,unit):
+        condition={'id':'measurement','field':field,'op':'lt','value':40,'unit':unit,'hard':True,'quote':quote}
+        world=World(products=[product(attributes={'color':'red',field:'30 '+unit})],constraints=[condition])
+        world.query='Buy one widget within 100 credits. Require '+quote+'. Use at most four questions.'
+        run(candidate,monkeypatch,world)
+&gt;       assert chosen(world)['id']=='a'
+               ^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_single_r8_remediation.py:331: TypeError</failure></testcase><testcase classname="tests.test_single_r8_remediation" name="test_source_owned_property_measurements_keep_their_own_units[primary-power_budget-power budget under 40 watts-watts]" time="0.065"><failure message="TypeError: 'NoneType' object is not subscriptable">candidate = &lt;module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7b553c006e10&gt;
+field = 'power_budget', quote = 'power budget under 40 watts', unit = 'watts'
+
+    @pytest.mark.parametrize('field,quote,unit',[
+        ('weight','total weight under 40 kg','kg'),
+        ('capacity','capacity under 40 GB','GB'),
+        ('power_budget','power budget under 40 watts','watts'),
+    ])
+    def test_source_owned_property_measurements_keep_their_own_units(candidate,monkeypatch,field,quote,unit):
+        condition={'id':'measurement','field':field,'op':'lt','value':40,'unit':unit,'hard':True,'quote':quote}
+        world=World(products=[product(attributes={'color':'red',field:'30 '+unit})],constraints=[condition])
+        world.query='Buy one widget within 100 credits. Require '+quote+'. Use at most four questions.'
+        run(candidate,monkeypatch,world)
+&gt;       assert chosen(world)['id']=='a'
+               ^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests/test_single_r8_remediation.py:331: TypeError</failure></testcase><testcase classname="tests.test_single_r8_remediation" name="test_source_owned_property_measurements_keep_their_own_units[alternate-weight-total weight under 40 kg-kg]" time="0.059" /><testcase classname="tests.test_single_r8_remediation" name="test_source_owned_property_measurements_keep_their_own_units[alternate-capacity-capacity under 40 GB-GB]" time="0.052" /><testcase classname="tests.test_single_r8_remediation" name="test_source_owned_property_measurements_keep_their_own_units[alternate-power_budget-power budget under 40 watts-watts]" time="0.054" /></testsuite></testsuites>

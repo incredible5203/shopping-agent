@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.665" timestamp="2026-12-05T07:44:22.552435+01:00" hostname="136-243-149-53.ptr"><testcase classname="tests.test_mixed_r6_remediation" name="test_literal_monetary_unit_in_independent_reply_survives_fresh_later_assent[CREDITS-agent.py]" time="0.184"><failure message="AssertionError: [{'name': 'FindItems', 'args': {'query': ''}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args':...ReadCart', 'args': {}}, {'name': 'AskShopper', 'args': {'message': 'May I buy 1 Red item a (a) for 30 credits?'}}, ...]&#10;assert not ['a']&#10; +  where ['a'] = &lt;test_mixed_r3_remediation.cart.&lt;locals&gt;.World object at 0x741cd10b9dc0&gt;.bought">filename = 'agent.py', unit = 'CREDITS'
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x741cd10b9ac0&gt;
+
+    @pytest.mark.parametrize('filename',['agent.py','alternate.py'])
+    @pytest.mark.parametrize('unit',['credits','CREDITS'])
+    def test_literal_monetary_unit_in_independent_reply_survives_fresh_later_assent(filename,unit,monkeypatch):
+        world=scoped_cart(filename,monkeypatch,'No. At most 35 '+unit+'.',kind='neutral',later='Yes.')
+        # The uppercase unit is not a literal promise about the payable credits.
+&gt;       if unit=='CREDITS':assert not world.bought,world.calls
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: [{'name': 'FindItems', 'args': {'query': ''}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args':...ReadCart', 'args': {}}, {'name': 'AskShopper', 'args': {'message': 'May I buy 1 Red item a (a) for 30 credits?'}}, ...]
+E       assert not ['a']
+E        +  where ['a'] = &lt;test_mixed_r3_remediation.cart.&lt;locals&gt;.World object at 0x741cd10b9dc0&gt;.bought
+
+tests/test_mixed_r6_remediation.py:190: AssertionError</failure></testcase></testsuite></testsuites>

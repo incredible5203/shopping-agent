@@ -1,0 +1,785 @@
+........................................................................ [  1%]
+............FFFFFFFFFFFFF...FFFFFFFFF...FFFFFFFFFFFFFFFFF........FFFFF.. [  3%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+........................................................................ [  9%]
+........................................................................ [ 11%]
+........................................................................ [ 12%]
+........................................................................ [ 14%]
+........................................................................ [ 16%]
+........................................................................ [ 18%]
+........................................................................ [ 20%]
+........................................................................ [ 22%]
+........................................................................ [ 24%]
+........................................................................ [ 25%]
+........................................................................ [ 27%]
+........................................................................ [ 29%]
+........................................................................ [ 31%]
+........................................................................ [ 33%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 42%]
+........................................................................ [ 44%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+........................................................................ [ 50%]
+........................................................................ [ 51%]
+........................................................................ [ 53%]
+........................................................................ [ 55%]
+........................................................................ [ 57%]
+........................................................................ [ 59%]
+........................................................................ [ 61%]
+........................................................................ [ 63%]
+........................................................................ [ 64%]
+........................................................................ [ 66%]
+........................................................................ [ 68%]
+........................................................................ [ 70%]
+........................................................................ [ 72%]
+........................................................................ [ 74%]
+........................................................................ [ 76%]
+........................................................................ [ 77%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 83%]
+........................................................................ [ 85%]
+........................................................................ [ 87%]
+........................................................................ [ 89%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 94%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+.............................................................            [100%]
+=================================== FAILURES ===================================
+________ test_unknown_property_does_not_erase_independent_hard_failure _________
+tests/test_multi_optimizer_v2.py:71: in test_unknown_property_does_not_erase_independent_hard_failure
+    t=table(predicates=[{'key':'red','item':'1','field':'color','op':'ne','value':'red','unit':'','quote':'red','hard':True},
+tests/test_multi_optimizer_v2.py:44: in table
+    return multi.CandidateTable(QUERY,copy.deepcopy(TOOLS),contract(**changes))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:856: in __init__
+    self._validate_contract()
+implementations/multi_optimizer/agent.py:885: in _validate_contract
+    strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:149: in bound_strictness
+    other=bound_strictness(clause,term[1],unit,context,True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:172: in bound_strictness
+    if lower:raise ValueError('source money comparison is not an upper bound')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: source money comparison is not an upper bound
+______ test_competitive_pruning_precedes_irrelevant_membership[30-False] _______
+tests/test_multi_optimizer_v2.py:80: in test_competitive_pruning_precedes_irrelevant_membership
+    t=table(objective=objective())
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_multi_optimizer_v2.py:44: in table
+    return multi.CandidateTable(QUERY,copy.deepcopy(TOOLS),contract(**changes))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:856: in __init__
+    self._validate_contract()
+implementations/multi_optimizer/agent.py:885: in _validate_contract
+    strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:149: in bound_strictness
+    other=bound_strictness(clause,term[1],unit,context,True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:172: in bound_strictness
+    if lower:raise ValueError('source money comparison is not an upper bound')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: source money comparison is not an upper bound
+______ test_competitive_pruning_precedes_irrelevant_membership[20-False] _______
+tests/test_multi_optimizer_v2.py:80: in test_competitive_pruning_precedes_irrelevant_membership
+    t=table(objective=objective())
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_multi_optimizer_v2.py:44: in table
+    return multi.CandidateTable(QUERY,copy.deepcopy(TOOLS),contract(**changes))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:856: in __init__
+    self._validate_contract()
+implementations/multi_optimizer/agent.py:885: in _validate_contract
+    strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:149: in bound_strictness
+    other=bound_strictness(clause,term[1],unit,context,True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:172: in bound_strictness
+    if lower:raise ValueError('source money comparison is not an upper bound')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: source money comparison is not an upper bound
+_______ test_competitive_pruning_precedes_irrelevant_membership[10-True] _______
+tests/test_multi_optimizer_v2.py:80: in test_competitive_pruning_precedes_irrelevant_membership
+    t=table(objective=objective())
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_multi_optimizer_v2.py:44: in table
+    return multi.CandidateTable(QUERY,copy.deepcopy(TOOLS),contract(**changes))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:856: in __init__
+    self._validate_contract()
+implementations/multi_optimizer/agent.py:885: in _validate_contract
+    strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:149: in bound_strictness
+    other=bound_strictness(clause,term[1],unit,context,True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:172: in bound_strictness
+    if lower:raise ValueError('source money comparison is not an upper bound')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: source money comparison is not an upper bound
+______ test_competitive_pruning_precedes_irrelevant_membership[None-True] ______
+tests/test_multi_optimizer_v2.py:80: in test_competitive_pruning_precedes_irrelevant_membership
+    t=table(objective=objective())
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_multi_optimizer_v2.py:44: in table
+    return multi.CandidateTable(QUERY,copy.deepcopy(TOOLS),contract(**changes))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:856: in __init__
+    self._validate_contract()
+implementations/multi_optimizer/agent.py:885: in _validate_contract
+    strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:149: in bound_strictness
+    other=bound_strictness(clause,term[1],unit,context,True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:172: in bound_strictness
+    if lower:raise ValueError('source money comparison is not an upper bound')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: source money comparison is not an upper bound
+__________ test_complete_scope_not_created_by_bm25_false_continuation __________
+tests/test_multi_optimizer_v2.py:93: in test_complete_scope_not_created_by_bm25_false_continuation
+    t=multi.CandidateTable(QUERY,tools,c)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:856: in __init__
+    self._validate_contract()
+implementations/multi_optimizer/agent.py:885: in _validate_contract
+    strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:149: in bound_strictness
+    other=bound_strictness(clause,term[1],unit,context,True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:172: in bound_strictness
+    if lower:raise ValueError('source money comparison is not an upper bound')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: source money comparison is not an upper bound
+_ test_complete_catalog_scope_supports_distinct_items_without_kind_certificate _
+tests/test_multi_optimizer_v2.py:99: in test_complete_catalog_scope_supports_distinct_items_without_kind_certificate
+    t=table(items=[{'key':'1','kind':'widget','quote':'widget','quantity':1,'generic':False},{'key':'2','kind':'second item','quote':'second item','quantity':1,'generic':False}])
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_multi_optimizer_v2.py:44: in table
+    return multi.CandidateTable(QUERY,copy.deepcopy(TOOLS),contract(**changes))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:856: in __init__
+    self._validate_contract()
+implementations/multi_optimizer/agent.py:885: in _validate_contract
+    strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:149: in bound_strictness
+    other=bound_strictness(clause,term[1],unit,context,True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:172: in bound_strictness
+    if lower:raise ValueError('source money comparison is not an upper bound')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: source money comparison is not an upper bound
+___ test_nonempty_arbitrary_keyword_does_not_inherit_full_catalog_guarantee ____
+tests/test_multi_optimizer_v2.py:105: in test_nonempty_arbitrary_keyword_does_not_inherit_full_catalog_guarantee
+    t=table()
+      ^^^^^^^
+tests/test_multi_optimizer_v2.py:44: in table
+    return multi.CandidateTable(QUERY,copy.deepcopy(TOOLS),contract(**changes))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:856: in __init__
+    self._validate_contract()
+implementations/multi_optimizer/agent.py:885: in _validate_contract
+    strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:149: in bound_strictness
+    other=bound_strictness(clause,term[1],unit,context,True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:172: in bound_strictness
+    if lower:raise ValueError('source money comparison is not an upper bound')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: source money comparison is not an upper bound
+______ test_membership_relation_uses_current_source_and_exact_item_scope _______
+tests/test_multi_optimizer_v2.py:113: in test_membership_relation_uses_current_source_and_exact_item_scope
+    t=table()
+      ^^^^^^^
+tests/test_multi_optimizer_v2.py:44: in table
+    return multi.CandidateTable(QUERY,copy.deepcopy(TOOLS),contract(**changes))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:856: in __init__
+    self._validate_contract()
+implementations/multi_optimizer/agent.py:885: in _validate_contract
+    strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:149: in bound_strictness
+    other=bound_strictness(clause,term[1],unit,context,True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:172: in bound_strictness
+    if lower:raise ValueError('source money comparison is not an upper bound')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: source money comparison is not an upper bound
+___ test_field_meaning_cannot_rebind_matching_value_from_different_component ___
+tests/test_multi_optimizer_v2.py:125: in test_field_meaning_cannot_rebind_matching_value_from_different_component
+    t=table(predicates=[p])
+      ^^^^^^^^^^^^^^^^^^^^^
+tests/test_multi_optimizer_v2.py:44: in table
+    return multi.CandidateTable(QUERY,copy.deepcopy(TOOLS),contract(**changes))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:856: in __init__
+    self._validate_contract()
+implementations/multi_optimizer/agent.py:885: in _validate_contract
+    strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:149: in bound_strictness
+    other=bound_strictness(clause,term[1],unit,context,True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:172: in bound_strictness
+    if lower:raise ValueError('source money comparison is not an upper bound')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: source money comparison is not an upper bound
+__________ test_scoped_semantic_pair_does_not_become_a_global_synonym __________
+tests/test_multi_optimizer_v2.py:133: in test_scoped_semantic_pair_does_not_become_a_global_synonym
+    t=table(predicates=[p])
+      ^^^^^^^^^^^^^^^^^^^^^
+tests/test_multi_optimizer_v2.py:44: in table
+    return multi.CandidateTable(QUERY,copy.deepcopy(TOOLS),contract(**changes))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:856: in __init__
+    self._validate_contract()
+implementations/multi_optimizer/agent.py:885: in _validate_contract
+    strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:149: in bound_strictness
+    other=bound_strictness(clause,term[1],unit,context,True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:172: in bound_strictness
+    if lower:raise ValueError('source money comparison is not an upper bound')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: source money comparison is not an upper bound
+________ test_exact_stock_is_aggregated_across_distinct_requested_items ________
+tests/test_multi_optimizer_v2.py:142: in test_exact_stock_is_aggregated_across_distinct_requested_items
+    t=table(items=[{'key':'1','kind':'widget','quote':'widget','quantity':2,'generic':False},{'key':'2','kind':'second item','quote':'second item','quantity':2,'generic':False}])
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_multi_optimizer_v2.py:44: in table
+    return multi.CandidateTable(QUERY,copy.deepcopy(TOOLS),contract(**changes))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:856: in __init__
+    self._validate_contract()
+implementations/multi_optimizer/agent.py:885: in _validate_contract
+    strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:149: in bound_strictness
+    other=bound_strictness(clause,term[1],unit,context,True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:172: in bound_strictness
+    if lower:raise ValueError('source money comparison is not an upper bound')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: source money comparison is not an upper bound
+______________ test_same_seller_applies_to_the_whole_joint_basket ______________
+tests/test_multi_optimizer_v2.py:150: in test_same_seller_applies_to_the_whole_joint_basket
+    t=table(items=[{'key':'1','kind':'widget','quote':'widget','quantity':1,'generic':False},{'key':'2','kind':'second item','quote':'second item','quantity':1,'generic':False}],same_seller={'value':True,'quote':'Same seller'})
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_multi_optimizer_v2.py:44: in table
+    return multi.CandidateTable(QUERY,copy.deepcopy(TOOLS),contract(**changes))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:856: in __init__
+    self._validate_contract()
+implementations/multi_optimizer/agent.py:885: in _validate_contract
+    strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:149: in bound_strictness
+    other=bound_strictness(clause,term[1],unit,context,True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:172: in bound_strictness
+    if lower:raise ValueError('source money comparison is not an upper bound')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: source money comparison is not an upper bound
+__________ test_voucher_subset_and_cap_do_not_discount_other_products __________
+tests/test_multi_optimizer_v2.py:164: in test_voucher_subset_and_cap_do_not_discount_other_products
+    t=table(items=[{'key':'1','kind':'widget','quote':'widget','quantity':1,'generic':False},{'key':'2','kind':'second item','quote':'second item','quantity':1,'generic':False}],
+tests/test_multi_optimizer_v2.py:44: in table
+    return multi.CandidateTable(QUERY,copy.deepcopy(TOOLS),contract(**changes))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:856: in __init__
+    self._validate_contract()
+implementations/multi_optimizer/agent.py:885: in _validate_contract
+    strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:149: in bound_strictness
+    other=bound_strictness(clause,term[1],unit,context,True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:172: in bound_strictness
+    if lower:raise ValueError('source money comparison is not an upper bound')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: source money comparison is not an upper bound
+___ test_required_voucher_with_unknown_or_unmet_applicability_stays_pending ____
+tests/test_multi_optimizer_v2.py:171: in test_required_voucher_with_unknown_or_unmet_applicability_stays_pending
+    t=table(voucher={'kind':'fixed','discount':10,'threshold':50,'must_apply':True,'unit':'credits','quote':'10 percent voucher above 20 credits'})
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_multi_optimizer_v2.py:44: in table
+    return multi.CandidateTable(QUERY,copy.deepcopy(TOOLS),contract(**changes))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:856: in __init__
+    self._validate_contract()
+implementations/multi_optimizer/agent.py:885: in _validate_contract
+    strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:149: in bound_strictness
+    other=bound_strictness(clause,term[1],unit,context,True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:172: in bound_strictness
+    if lower:raise ValueError('source money comparison is not an upper bound')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: source money comparison is not an upper bound
+_____ test_parent_summary_cannot_be_bought_and_variants_keep_exact_prices ______
+tests/test_multi_optimizer_v2.py:177: in test_parent_summary_cannot_be_bought_and_variants_keep_exact_prices
+    t=table()
+      ^^^^^^^
+tests/test_multi_optimizer_v2.py:44: in table
+    return multi.CandidateTable(QUERY,copy.deepcopy(TOOLS),contract(**changes))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:856: in __init__
+    self._validate_contract()
+implementations/multi_optimizer/agent.py:885: in _validate_contract
+    strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:149: in bound_strictness
+    other=bound_strictness(clause,term[1],unit,context,True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:172: in bound_strictness
+    if lower:raise ValueError('source money comparison is not an upper bound')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: source money comparison is not an upper bound
+_______ test_actual_numeric_format_and_conversion_evidence_are_required ________
+tests/test_multi_optimizer_v2.py:190: in test_actual_numeric_format_and_conversion_evidence_are_required
+    t=table(predicates=[p])
+      ^^^^^^^^^^^^^^^^^^^^^
+tests/test_multi_optimizer_v2.py:44: in table
+    return multi.CandidateTable(QUERY,copy.deepcopy(TOOLS),contract(**changes))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:856: in __init__
+    self._validate_contract()
+implementations/multi_optimizer/agent.py:885: in _validate_contract
+    strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:149: in bound_strictness
+    other=bound_strictness(clause,term[1],unit,context,True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:172: in bound_strictness
+    if lower:raise ValueError('source money comparison is not an upper bound')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: source money comparison is not an upper bound
+____________ test_reference_value_waits_for_exact_opened_reference _____________
+tests/test_multi_optimizer_v2.py:204: in test_reference_value_waits_for_exact_opened_reference
+    t=table(predicates=[p])
+      ^^^^^^^^^^^^^^^^^^^^^
+tests/test_multi_optimizer_v2.py:44: in table
+    return multi.CandidateTable(QUERY,copy.deepcopy(TOOLS),contract(**changes))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:856: in __init__
+    self._validate_contract()
+implementations/multi_optimizer/agent.py:885: in _validate_contract
+    strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:149: in bound_strictness
+    other=bound_strictness(clause,term[1],unit,context,True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:172: in bound_strictness
+    if lower:raise ValueError('source money comparison is not an upper bound')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: source money comparison is not an upper bound
+__________ test_pareto_membership_is_distinct_from_lexicographic_best __________
+tests/test_multi_optimizer_v2.py:213: in test_pareto_membership_is_distinct_from_lexicographic_best
+    t=table(objective=objective('pareto',criteria=criteria))
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_multi_optimizer_v2.py:44: in table
+    return multi.CandidateTable(QUERY,copy.deepcopy(TOOLS),contract(**changes))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:856: in __init__
+    self._validate_contract()
+implementations/multi_optimizer/agent.py:885: in _validate_contract
+    strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:149: in bound_strictness
+    other=bound_strictness(clause,term[1],unit,context,True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:172: in bound_strictness
+    if lower:raise ValueError('source money comparison is not an upper bound')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: source money comparison is not an upper bound
+___________ test_full_frontier_is_not_replaced_by_one_pareto_member ____________
+tests/test_multi_optimizer_v2.py:222: in test_full_frontier_is_not_replaced_by_one_pareto_member
+    t=table(objective=objective('frontier'))
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_multi_optimizer_v2.py:44: in table
+    return multi.CandidateTable(QUERY,copy.deepcopy(TOOLS),contract(**changes))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:856: in __init__
+    self._validate_contract()
+implementations/multi_optimizer/agent.py:885: in _validate_contract
+    strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:149: in bound_strictness
+    other=bound_strictness(clause,term[1],unit,context,True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:172: in bound_strictness
+    if lower:raise ValueError('source money comparison is not an upper bound')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: source money comparison is not an upper bound
+_ test_budget_revision_invalidates_approval_but_preserves_unrelated_predicate __
+tests/test_multi_optimizer_v2.py:231: in test_budget_revision_invalidates_approval_but_preserves_unrelated_predicate
+    t=table()
+      ^^^^^^^
+tests/test_multi_optimizer_v2.py:44: in table
+    return multi.CandidateTable(QUERY,copy.deepcopy(TOOLS),contract(**changes))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:856: in __init__
+    self._validate_contract()
+implementations/multi_optimizer/agent.py:885: in _validate_contract
+    strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:149: in bound_strictness
+    other=bound_strictness(clause,term[1],unit,context,True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:172: in bound_strictness
+    if lower:raise ValueError('source money comparison is not an upper bound')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: source money comparison is not an upper bound
+________ test_profile_steers_work_order_and_revises_when_store_is_mixed ________
+tests/test_multi_optimizer_v2.py:243: in test_profile_steers_work_order_and_revises_when_store_is_mixed
+    t=table()
+      ^^^^^^^
+tests/test_multi_optimizer_v2.py:44: in table
+    return multi.CandidateTable(QUERY,copy.deepcopy(TOOLS),contract(**changes))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:856: in __init__
+    self._validate_contract()
+implementations/multi_optimizer/agent.py:885: in _validate_contract
+    strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:149: in bound_strictness
+    other=bound_strictness(clause,term[1],unit,context,True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:172: in bound_strictness
+    if lower:raise ValueError('source money comparison is not an upper bound')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: source money comparison is not an upper bound
+_ test_invalid_voucher_terms_are_rejected_even_when_threshold_is_not_met[bad_terms0] _
+tests/test_multi_optimizer_v2.py:283: in test_invalid_voucher_terms_are_rejected_even_when_threshold_is_not_met
+    with pytest.raises(ValueError,match='voucher'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'voucher'
+E     Actual message: 'source money comparison is not an upper bound'
+_ test_invalid_voucher_terms_are_rejected_even_when_threshold_is_not_met[bad_terms1] _
+tests/test_multi_optimizer_v2.py:283: in test_invalid_voucher_terms_are_rejected_even_when_threshold_is_not_met
+    with pytest.raises(ValueError,match='voucher'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'voucher'
+E     Actual message: 'source money comparison is not an upper bound'
+_ test_invalid_voucher_terms_are_rejected_even_when_threshold_is_not_met[bad_terms2] _
+tests/test_multi_optimizer_v2.py:283: in test_invalid_voucher_terms_are_rejected_even_when_threshold_is_not_met
+    with pytest.raises(ValueError,match='voucher'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'voucher'
+E     Actual message: 'source money comparison is not an upper bound'
+_ test_invalid_voucher_terms_are_rejected_even_when_threshold_is_not_met[bad_terms3] _
+tests/test_multi_optimizer_v2.py:283: in test_invalid_voucher_terms_are_rejected_even_when_threshold_is_not_met
+    with pytest.raises(ValueError,match='voucher'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'voucher'
+E     Actual message: 'source money comparison is not an upper bound'
+_ test_invalid_voucher_terms_are_rejected_even_when_threshold_is_not_met[bad_terms4] _
+tests/test_multi_optimizer_v2.py:283: in test_invalid_voucher_terms_are_rejected_even_when_threshold_is_not_met
+    with pytest.raises(ValueError,match='voucher'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'voucher'
+E     Actual message: 'source money comparison is not an upper bound'
+_ test_invalid_voucher_terms_are_rejected_even_when_threshold_is_not_met[bad_terms5] _
+tests/test_multi_optimizer_v2.py:283: in test_invalid_voucher_terms_are_rejected_even_when_threshold_is_not_met
+    with pytest.raises(ValueError,match='voucher'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'voucher'
+E     Actual message: 'source money comparison is not an upper bound'
+_ test_invalid_voucher_terms_are_rejected_even_when_threshold_is_not_met[bad_terms6] _
+tests/test_multi_optimizer_v2.py:283: in test_invalid_voucher_terms_are_rejected_even_when_threshold_is_not_met
+    with pytest.raises(ValueError,match='voucher'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'voucher'
+E     Actual message: 'source money comparison is not an upper bound'
+_ test_invalid_voucher_terms_are_rejected_even_when_threshold_is_not_met[bad_terms7] _
+tests/test_multi_optimizer_v2.py:283: in test_invalid_voucher_terms_are_rejected_even_when_threshold_is_not_met
+    with pytest.raises(ValueError,match='voucher'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'voucher'
+E     Actual message: 'source money comparison is not an upper bound'
+_ test_final_quote_requires_actual_dispatched_basket_not_only_internal_lines[False-False-False] _
+tests/test_multi_optimizer_v2.py:311: in test_final_quote_requires_actual_dispatched_basket_not_only_internal_lines
+    t,quote,lines=quote_table(nested=nested,single=single)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_multi_optimizer_v2.py:303: in quote_table
+    t=multi.CandidateTable(QUERY,tools,c)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:856: in __init__
+    self._validate_contract()
+implementations/multi_optimizer/agent.py:885: in _validate_contract
+    strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:149: in bound_strictness
+    other=bound_strictness(clause,term[1],unit,context,True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:172: in bound_strictness
+    if lower:raise ValueError('source money comparison is not an upper bound')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: source money comparison is not an upper bound
+_ test_final_quote_requires_actual_dispatched_basket_not_only_internal_lines[False-True-False] _
+tests/test_multi_optimizer_v2.py:311: in test_final_quote_requires_actual_dispatched_basket_not_only_internal_lines
+    t,quote,lines=quote_table(nested=nested,single=single)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_multi_optimizer_v2.py:303: in quote_table
+    t=multi.CandidateTable(QUERY,tools,c)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:856: in __init__
+    self._validate_contract()
+implementations/multi_optimizer/agent.py:885: in _validate_contract
+    strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:149: in bound_strictness
+    other=bound_strictness(clause,term[1],unit,context,True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:172: in bound_strictness
+    if lower:raise ValueError('source money comparison is not an upper bound')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: source money comparison is not an upper bound
+_ test_final_quote_requires_actual_dispatched_basket_not_only_internal_lines[False-False-True] _
+tests/test_multi_optimizer_v2.py:311: in test_final_quote_requires_actual_dispatched_basket_not_only_internal_lines
+    t,quote,lines=quote_table(nested=nested,single=single)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_multi_optimizer_v2.py:303: in quote_table
+    t=multi.CandidateTable(QUERY,tools,c)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:856: in __init__
+    self._validate_contract()
+implementations/multi_optimizer/agent.py:885: in _validate_contract
+    strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:149: in bound_strictness
+    other=bound_strictness(clause,term[1],unit,context,True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:172: in bound_strictness
+    if lower:raise ValueError('source money comparison is not an upper bound')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: source money comparison is not an upper bound
+_ test_final_quote_requires_actual_dispatched_basket_not_only_internal_lines[True-False-False] _
+tests/test_multi_optimizer_v2.py:311: in test_final_quote_requires_actual_dispatched_basket_not_only_internal_lines
+    t,quote,lines=quote_table(nested=nested,single=single)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_multi_optimizer_v2.py:303: in quote_table
+    t=multi.CandidateTable(QUERY,tools,c)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:856: in __init__
+    self._validate_contract()
+implementations/multi_optimizer/agent.py:885: in _validate_contract
+    strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:149: in bound_strictness
+    other=bound_strictness(clause,term[1],unit,context,True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:172: in bound_strictness
+    if lower:raise ValueError('source money comparison is not an upper bound')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: source money comparison is not an upper bound
+_ test_final_quote_requires_actual_dispatched_basket_not_only_internal_lines[True-True-False] _
+tests/test_multi_optimizer_v2.py:311: in test_final_quote_requires_actual_dispatched_basket_not_only_internal_lines
+    t,quote,lines=quote_table(nested=nested,single=single)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_multi_optimizer_v2.py:303: in quote_table
+    t=multi.CandidateTable(QUERY,tools,c)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:856: in __init__
+    self._validate_contract()
+implementations/multi_optimizer/agent.py:885: in _validate_contract
+    strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:149: in bound_strictness
+    other=bound_strictness(clause,term[1],unit,context,True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:172: in bound_strictness
+    if lower:raise ValueError('source money comparison is not an upper bound')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: source money comparison is not an upper bound
+_ test_final_quote_requires_actual_dispatched_basket_not_only_internal_lines[True-False-True] _
+tests/test_multi_optimizer_v2.py:311: in test_final_quote_requires_actual_dispatched_basket_not_only_internal_lines
+    t,quote,lines=quote_table(nested=nested,single=single)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_multi_optimizer_v2.py:303: in quote_table
+    t=multi.CandidateTable(QUERY,tools,c)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:856: in __init__
+    self._validate_contract()
+implementations/multi_optimizer/agent.py:885: in _validate_contract
+    strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:149: in bound_strictness
+    other=bound_strictness(clause,term[1],unit,context,True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:172: in bound_strictness
+    if lower:raise ValueError('source money comparison is not an upper bound')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: source money comparison is not an upper bound
+___ test_procedure_kind_cannot_relabel_the_actual_interface_effect[read-Ask] ___
+tests/test_multi_optimizer_v2.py:334: in test_procedure_kind_cannot_relabel_the_actual_interface_effect
+    with pytest.raises(ValueError,match='read|shopper'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'read|shopper'
+E     Actual message: 'source money comparison is not an upper bound'
+_ test_procedure_kind_cannot_relabel_the_actual_interface_effect[message-Read] _
+tests/test_multi_optimizer_v2.py:334: in test_procedure_kind_cannot_relabel_the_actual_interface_effect
+    with pytest.raises(ValueError,match='read|shopper'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'read|shopper'
+E     Actual message: 'source money comparison is not an upper bound'
+_ test_procedure_kind_cannot_relabel_the_actual_interface_effect[approval-Read] _
+tests/test_multi_optimizer_v2.py:334: in test_procedure_kind_cannot_relabel_the_actual_interface_effect
+    with pytest.raises(ValueError,match='read|shopper'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'read|shopper'
+E     Actual message: 'source money comparison is not an upper bound'
+_ test_paginated_scope_keeps_contradictions_across_middle_and_final_pages[None] _
+tests/test_multi_optimizer_v2.py:415: in test_paginated_scope_keeps_contradictions_across_middle_and_final_pages
+    t=multi.CandidateTable(QUERY,tools,c)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:856: in __init__
+    self._validate_contract()
+implementations/multi_optimizer/agent.py:885: in _validate_contract
+    strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:149: in bound_strictness
+    other=bound_strictness(clause,term[1],unit,context,True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:172: in bound_strictness
+    if lower:raise ValueError('source money comparison is not an upper bound')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: source money comparison is not an upper bound
+_ test_paginated_scope_keeps_contradictions_across_middle_and_final_pages[changed_total] _
+tests/test_multi_optimizer_v2.py:415: in test_paginated_scope_keeps_contradictions_across_middle_and_final_pages
+    t=multi.CandidateTable(QUERY,tools,c)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:856: in __init__
+    self._validate_contract()
+implementations/multi_optimizer/agent.py:885: in _validate_contract
+    strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:149: in bound_strictness
+    other=bound_strictness(clause,term[1],unit,context,True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:172: in bound_strictness
+    if lower:raise ValueError('source money comparison is not an upper bound')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: source money comparison is not an upper bound
+_ test_paginated_scope_keeps_contradictions_across_middle_and_final_pages[changed_scope] _
+tests/test_multi_optimizer_v2.py:415: in test_paginated_scope_keeps_contradictions_across_middle_and_final_pages
+    t=multi.CandidateTable(QUERY,tools,c)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:856: in __init__
+    self._validate_contract()
+implementations/multi_optimizer/agent.py:885: in _validate_contract
+    strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:149: in bound_strictness
+    other=bound_strictness(clause,term[1],unit,context,True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:172: in bound_strictness
+    if lower:raise ValueError('source money comparison is not an upper bound')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: source money comparison is not an upper bound
+_ test_paginated_scope_keeps_contradictions_across_middle_and_final_pages[missing_cursor] _
+tests/test_multi_optimizer_v2.py:415: in test_paginated_scope_keeps_contradictions_across_middle_and_final_pages
+    t=multi.CandidateTable(QUERY,tools,c)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:856: in __init__
+    self._validate_contract()
+implementations/multi_optimizer/agent.py:885: in _validate_contract
+    strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:149: in bound_strictness
+    other=bound_strictness(clause,term[1],unit,context,True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:172: in bound_strictness
+    if lower:raise ValueError('source money comparison is not an upper bound')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: source money comparison is not an upper bound
+_ test_paginated_scope_keeps_contradictions_across_middle_and_final_pages[repeated_cursor] _
+tests/test_multi_optimizer_v2.py:415: in test_paginated_scope_keeps_contradictions_across_middle_and_final_pages
+    t=multi.CandidateTable(QUERY,tools,c)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:856: in __init__
+    self._validate_contract()
+implementations/multi_optimizer/agent.py:885: in _validate_contract
+    strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:149: in bound_strictness
+    other=bound_strictness(clause,term[1],unit,context,True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:172: in bound_strictness
+    if lower:raise ValueError('source money comparison is not an upper bound')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: source money comparison is not an upper bound
+=========================== short test summary info ============================
+FAILED tests/test_multi_optimizer_v2.py::test_unknown_property_does_not_erase_independent_hard_failure
+FAILED tests/test_multi_optimizer_v2.py::test_competitive_pruning_precedes_irrelevant_membership[30-False]
+FAILED tests/test_multi_optimizer_v2.py::test_competitive_pruning_precedes_irrelevant_membership[20-False]
+FAILED tests/test_multi_optimizer_v2.py::test_competitive_pruning_precedes_irrelevant_membership[10-True]
+FAILED tests/test_multi_optimizer_v2.py::test_competitive_pruning_precedes_irrelevant_membership[None-True]
+FAILED tests/test_multi_optimizer_v2.py::test_complete_scope_not_created_by_bm25_false_continuation
+FAILED tests/test_multi_optimizer_v2.py::test_complete_catalog_scope_supports_distinct_items_without_kind_certificate
+FAILED tests/test_multi_optimizer_v2.py::test_nonempty_arbitrary_keyword_does_not_inherit_full_catalog_guarantee
+FAILED tests/test_multi_optimizer_v2.py::test_membership_relation_uses_current_source_and_exact_item_scope
+FAILED tests/test_multi_optimizer_v2.py::test_field_meaning_cannot_rebind_matching_value_from_different_component
+FAILED tests/test_multi_optimizer_v2.py::test_scoped_semantic_pair_does_not_become_a_global_synonym
+FAILED tests/test_multi_optimizer_v2.py::test_exact_stock_is_aggregated_across_distinct_requested_items
+FAILED tests/test_multi_optimizer_v2.py::test_same_seller_applies_to_the_whole_joint_basket
+FAILED tests/test_multi_optimizer_v2.py::test_voucher_subset_and_cap_do_not_discount_other_products
+FAILED tests/test_multi_optimizer_v2.py::test_required_voucher_with_unknown_or_unmet_applicability_stays_pending
+FAILED tests/test_multi_optimizer_v2.py::test_parent_summary_cannot_be_bought_and_variants_keep_exact_prices
+FAILED tests/test_multi_optimizer_v2.py::test_actual_numeric_format_and_conversion_evidence_are_required
+FAILED tests/test_multi_optimizer_v2.py::test_reference_value_waits_for_exact_opened_reference
+FAILED tests/test_multi_optimizer_v2.py::test_pareto_membership_is_distinct_from_lexicographic_best
+FAILED tests/test_multi_optimizer_v2.py::test_full_frontier_is_not_replaced_by_one_pareto_member
+FAILED tests/test_multi_optimizer_v2.py::test_budget_revision_invalidates_approval_but_preserves_unrelated_predicate
+FAILED tests/test_multi_optimizer_v2.py::test_profile_steers_work_order_and_revises_when_store_is_mixed
+FAILED tests/test_multi_optimizer_v2.py::test_invalid_voucher_terms_are_rejected_even_when_threshold_is_not_met[bad_terms0]
+FAILED tests/test_multi_optimizer_v2.py::test_invalid_voucher_terms_are_rejected_even_when_threshold_is_not_met[bad_terms1]
+FAILED tests/test_multi_optimizer_v2.py::test_invalid_voucher_terms_are_rejected_even_when_threshold_is_not_met[bad_terms2]
+FAILED tests/test_multi_optimizer_v2.py::test_invalid_voucher_terms_are_rejected_even_when_threshold_is_not_met[bad_terms3]
+FAILED tests/test_multi_optimizer_v2.py::test_invalid_voucher_terms_are_rejected_even_when_threshold_is_not_met[bad_terms4]
+FAILED tests/test_multi_optimizer_v2.py::test_invalid_voucher_terms_are_rejected_even_when_threshold_is_not_met[bad_terms5]
+FAILED tests/test_multi_optimizer_v2.py::test_invalid_voucher_terms_are_rejected_even_when_threshold_is_not_met[bad_terms6]
+FAILED tests/test_multi_optimizer_v2.py::test_invalid_voucher_terms_are_rejected_even_when_threshold_is_not_met[bad_terms7]
+FAILED tests/test_multi_optimizer_v2.py::test_final_quote_requires_actual_dispatched_basket_not_only_internal_lines[False-False-False]
+FAILED tests/test_multi_optimizer_v2.py::test_final_quote_requires_actual_dispatched_basket_not_only_internal_lines[False-True-False]
+FAILED tests/test_multi_optimizer_v2.py::test_final_quote_requires_actual_dispatched_basket_not_only_internal_lines[False-False-True]
+FAILED tests/test_multi_optimizer_v2.py::test_final_quote_requires_actual_dispatched_basket_not_only_internal_lines[True-False-False]
+FAILED tests/test_multi_optimizer_v2.py::test_final_quote_requires_actual_dispatched_basket_not_only_internal_lines[True-True-False]
+FAILED tests/test_multi_optimizer_v2.py::test_final_quote_requires_actual_dispatched_basket_not_only_internal_lines[True-False-True]
+FAILED tests/test_multi_optimizer_v2.py::test_procedure_kind_cannot_relabel_the_actual_interface_effect[read-Ask]
+FAILED tests/test_multi_optimizer_v2.py::test_procedure_kind_cannot_relabel_the_actual_interface_effect[message-Read]
+FAILED tests/test_multi_optimizer_v2.py::test_procedure_kind_cannot_relabel_the_actual_interface_effect[approval-Read]
+FAILED tests/test_multi_optimizer_v2.py::test_paginated_scope_keeps_contradictions_across_middle_and_final_pages[None]
+FAILED tests/test_multi_optimizer_v2.py::test_paginated_scope_keeps_contradictions_across_middle_and_final_pages[changed_total]
+FAILED tests/test_multi_optimizer_v2.py::test_paginated_scope_keeps_contradictions_across_middle_and_final_pages[changed_scope]
+FAILED tests/test_multi_optimizer_v2.py::test_paginated_scope_keeps_contradictions_across_middle_and_final_pages[missing_cursor]
+FAILED tests/test_multi_optimizer_v2.py::test_paginated_scope_keeps_contradictions_across_middle_and_final_pages[repeated_cursor]
+44 failed, 3833 passed in 266.04s (0:04:26)

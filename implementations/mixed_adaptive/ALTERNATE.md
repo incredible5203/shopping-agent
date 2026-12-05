@@ -1,10 +1,10 @@
 # Mixed transaction workflow alternative
 
-Current source identity: **`mixed_adaptive.transaction_workflow.v7`**. The latest changes and checks are
-recorded in [the mixed remediation record](../../notes/six-candidate-r6-remediation/mixed.md)
-and [the six-candidate delivery record](../../notes/six-candidate-r6-remediation.md).
-The checkpoint descriptions and test totals below document earlier revisions;
-they do not supersede that current record.
+Current source identity: **`mixed_adaptive.transaction_workflow.v9`**. The latest source changes and checks
+are recorded in [the eighth MIXED repair record](../../notes/six-candidate-r8-remediation/mixed.md)
+and [the eighth six-candidate delivery record](../../notes/six-candidate-r8-remediation.md).
+The checkpoint descriptions and test totals below document earlier revisions.
+They do not supersede that current source record.
 
 `alternate.py` is `mixed_adaptive.transaction_workflow.v1`. It is independently
 authored around a source-document transaction reducer, a typed interface table
@@ -156,3 +156,46 @@ family-specific source ownership, completion and monetary changes, validation
 and remaining semantic limits. The primary is revision v10; the independent
 alternative is revision v8. These are development candidates derived from the
 unchanged frozen v1 base, not a measured improvement or automatic promotion.
+
+
+## Eighth-review source repair
+
+Register each usable semantic-role question before actual dispatch. Its fresh
+Yes resolves only the named source role or optional property, preserving
+established requirements, independent residuals, explicit unknowns and refusal
+direction. Meaning confirmation never completes purchase approval. The role
+ledger binds the original delivered source and spans, exact proposal/field,
+current cart identity/SKU/quantity, literal payable unit, requirement revision
+and live procedure/completion/recovery state. Stale or compound answers keep
+the original debt; one root receives at most one semantic re-ask.
+
+The complete monetary expression is evaluated before its numeric budget operand.
+`short of` and `below the ... mark` are strict; complete inclusive, suffix-cap,
+negation and minimum operators retain their directions. An unowned monetary
+operand or unresolved outer negation cannot default to inclusive equality. A
+trailing `limit` or `cap` does not relax a recognised strict operator. Literal
+units, exact payable quantities, fresh quotes, cart recovery, final approval,
+nonthinking model roles and actual two-dispatch Sonnet cap remain protected.
+
+
+Registered meaning questions also accept a fully owned explanation such as
+`There is no requirement. Please buy it.` Its act must match the original
+registered direction and its current cart, unit, cost, quantity and phase.
+That answer resolves meaning only; fresh purchase approval remains mandatory.
+Extra clauses, compound envelopes and independent original duties stay pending.
+Single genuine answer envelopes retain the same existing message-tool contract.
+
+Every financial operand in the authoritative source is considered, including a
+second tighter limit or an unsupported comparison with a different amount.
+Only the exact grounded voucher discount/threshold span is separately owned;
+neighboring budget clauses remain visible. A separately stated financial bound
+in another literal unit remains unresolved, while independently scoped product
+measurements and quantities retain their own roles. No conversion is invented.
+The finite source grammar can still leave unsupported wording unresolved.
+
+
+Independent and revision reply currency ownership remains literal. The primary's
+initial authoritative query payable check alone uses its established normalized
+cash labels; this retains complete strictness at that query's boundary. The
+alternative retains its literal currency authority. A total-of-message-count
+construction remains a quantity, rather than a financial operand.

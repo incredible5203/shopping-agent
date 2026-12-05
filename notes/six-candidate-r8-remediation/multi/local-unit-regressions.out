@@ -1,0 +1,42 @@
+..................FF                                                     [100%]
+=================================== FAILURES ===================================
+_ test_grounded_nonfinancial_property_unit_and_message_count_keep_their_roles[agent.py] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+
+    def test_grounded_nonfinancial_property_unit_and_message_count_keep_their_roles(target):
+        quote='total capacity at least 8 mAh'
+        predicate={'key':'capacity','item':'1','field':'capacity','op':'ge','value':8,'unit':'mAh','hard':True,'quote':quote}
+        c=h.contract(items=[h.item('1','widget')],predicates=[predicate],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':3,'quote':'Total of 3 messages'})
+        world=h.World([h.product('a','Widget A',30,attributes={'capacity':{'value':12,'unit':'mAh'}})],'Buy one widget within 100 credits, '+quote+'. Total of 3 messages.')
+        execute(target,world,c)
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: []
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:312: AssertionError
+_ test_grounded_nonfinancial_property_unit_and_message_count_keep_their_roles[alternate.py] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+
+    def test_grounded_nonfinancial_property_unit_and_message_count_keep_their_roles(target):
+        quote='total capacity at least 8 mAh'
+        predicate={'key':'capacity','item':'1','field':'capacity','op':'ge','value':8,'unit':'mAh','hard':True,'quote':quote}
+        c=h.contract(items=[h.item('1','widget')],predicates=[predicate],budget={'value':100,'unit':'credits','quote':'100 credits'},question_limit={'value':3,'quote':'Total of 3 messages'})
+        world=h.World([h.product('a','Widget A',30,attributes={'capacity':{'value':12,'unit':'mAh'}})],'Buy one widget within 100 credits, '+quote+'. Total of 3 messages.')
+        execute(target,world,c)
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: []
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:312: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_r8_remediation.py::test_grounded_nonfinancial_property_unit_and_message_count_keep_their_roles[agent.py]
+FAILED tests/test_multi_r8_remediation.py::test_grounded_nonfinancial_property_unit_and_message_count_keep_their_roles[alternate.py]
+2 failed, 18 passed, 1148 deselected in 1.70s

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="6" time="2.014" timestamp="2026-12-05T07:19:40.644710+01:00" hostname="136-243-149-53.ptr"><testcase classname="tests.test_mixed_r8_remediation" name="test_positive_explanation_cannot_flip_registered_refusal_or_clear_explicit_unknown[It just answers your question: yes, please buy it. Nothing else.-agent.py-X0]" time="0.438" /><testcase classname="tests.test_mixed_r8_remediation" name="test_positive_explanation_cannot_flip_registered_refusal_or_clear_explicit_unknown[It just answers your question: yes, please buy it. Nothing else.-alternate.py-X1]" time="0.191" /><testcase classname="tests.test_mixed_r8_remediation" name="test_positive_explanation_cannot_flip_registered_refusal_or_clear_explicit_unknown[There is no requirement. Please buy it.-agent.py-X0]" time="0.391" /><testcase classname="tests.test_mixed_r8_remediation" name="test_positive_explanation_cannot_flip_registered_refusal_or_clear_explicit_unknown[There is no requirement. Please buy it.-alternate.py-X1]" time="0.176" /><testcase classname="tests.test_mixed_r8_remediation" name="test_negative_natural_role_readback_preserves_refusal_and_needs_fresh_alternative_approval[agent.py-X0]" time="0.217"><failure message="AssertionError: {'bought': [], 'questions': [{'message': 'May I buy 1 Red item a (a) for 30 credits?', 'reply': &quot;Nah, that's not the o... for 30 credits?'}}, ...], 'state': &lt;test_mixed_r8_remediation.episode.&lt;locals&gt;.Capture object at 0x796de775b350&gt;, ...}&#10;assert ([] == ['b']&#10;  &#10;  Right contains one more item: 'b'&#10;  Use -v to get more diff)">filename = 'agent.py', name = 'X0'
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x796de7dc2870&gt;
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    def test_negative_natural_role_readback_preserves_refusal_and_needs_fresh_alternative_approval(filename,name,monkeypatch):
+        meaning="It just answers your question: no, please don't buy it. Nothing else."
+        result=episode(filename,name,"Nah, that's not the one.",monkeypatch,meaning=meaning,first_kind='reject',alternative=True)
+&gt;       assert result['bought']==['b'] and len(result['questions'])&lt;=3,result
+E       AssertionError: {'bought': [], 'questions': [{'message': 'May I buy 1 Red item a (a) for 30 credits?', 'reply': "Nah, that's not the o... for 30 credits?'}}, ...], 'state': &lt;test_mixed_r8_remediation.episode.&lt;locals&gt;.Capture object at 0x796de775b350&gt;, ...}
+E       assert ([] == ['b']
+E         
+E         Right contains one more item: 'b'
+E         Use -v to get more diff)
+
+tests/test_mixed_r8_remediation.py:335: AssertionError</failure></testcase><testcase classname="tests.test_mixed_r8_remediation" name="test_negative_natural_role_readback_preserves_refusal_and_needs_fresh_alternative_approval[alternate.py-X1]" time="0.094"><failure message="AssertionError: {'bought': [], 'questions': [{'message': 'May I buy 1 x Red item a {&quot;color&quot;: &quot;red&quot;} (a, item 1) for 30 credits?', 'rep... for 30 credits?'}}, ...], 'state': &lt;test_mixed_r8_remediation.episode.&lt;locals&gt;.Capture object at 0x796de775bd10&gt;, ...}&#10;assert ([] == ['b']&#10;  &#10;  Right contains one more item: 'b'&#10;  Use -v to get more diff)">filename = 'alternate.py', name = 'X1'
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x796de775af60&gt;
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    def test_negative_natural_role_readback_preserves_refusal_and_needs_fresh_alternative_approval(filename,name,monkeypatch):
+        meaning="It just answers your question: no, please don't buy it. Nothing else."
+        result=episode(filename,name,"Nah, that's not the one.",monkeypatch,meaning=meaning,first_kind='reject',alternative=True)
+&gt;       assert result['bought']==['b'] and len(result['questions'])&lt;=3,result
+E       AssertionError: {'bought': [], 'questions': [{'message': 'May I buy 1 x Red item a {"color": "red"} (a, item 1) for 30 credits?', 'rep... for 30 credits?'}}, ...], 'state': &lt;test_mixed_r8_remediation.episode.&lt;locals&gt;.Capture object at 0x796de775bd10&gt;, ...}
+E       assert ([] == ['b']
+E         
+E         Right contains one more item: 'b'
+E         Use -v to get more diff)
+
+tests/test_mixed_r8_remediation.py:335: AssertionError</failure></testcase></testsuite></testsuites>

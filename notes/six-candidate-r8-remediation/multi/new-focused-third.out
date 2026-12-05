@@ -1,0 +1,122 @@
+........................................................................ [ 20%]
+........................................................................ [ 41%]
+........................................................................ [ 62%]
+........................................................................ [ 83%]
+..........................................FFFFFF........                 [100%]
+=================================== FAILURES ===================================
+_ test_explicit_scoped_withdrawal_matches_committed_retention_witness[agent.py-Please drop "Yes, I approve of that one".] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+later = 'Please drop "Yes, I approve of that one".'
+
+    @pytest.mark.parametrize('later',['Please drop "Yes, I approve of that one".','Remove "Yes, I approve of that one".','I no longer require "Yes, I approve of that one".'])
+    def test_explicit_scoped_withdrawal_matches_committed_retention_witness(target,later):
+        first=H['APPROVE'][7][0]
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else later)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Yes, I approve of that one" mean only your accepta...D a); final payable 30 credits?", with no additional request? This meaning clarification does not authorize an order.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:109: AssertionError
+_ test_explicit_scoped_withdrawal_matches_committed_retention_witness[agent.py-Remove "Yes, I approve of that one".] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+later = 'Remove "Yes, I approve of that one".'
+
+    @pytest.mark.parametrize('later',['Please drop "Yes, I approve of that one".','Remove "Yes, I approve of that one".','I no longer require "Yes, I approve of that one".'])
+    def test_explicit_scoped_withdrawal_matches_committed_retention_witness(target,later):
+        first=H['APPROVE'][7][0]
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else later)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Yes, I approve of that one" mean only your accepta...D a); final payable 30 credits?", with no additional request? This meaning clarification does not authorize an order.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:109: AssertionError
+_ test_explicit_scoped_withdrawal_matches_committed_retention_witness[agent.py-I no longer require "Yes, I approve of that one".] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+later = 'I no longer require "Yes, I approve of that one".'
+
+    @pytest.mark.parametrize('later',['Please drop "Yes, I approve of that one".','Remove "Yes, I approve of that one".','I no longer require "Yes, I approve of that one".'])
+    def test_explicit_scoped_withdrawal_matches_committed_retention_witness(target,later):
+        first=H['APPROVE'][7][0]
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else later)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Yes, I approve of that one" mean only your accepta...D a); final payable 30 credits?", with no additional request? This meaning clarification does not authorize an order.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:109: AssertionError
+_ test_explicit_scoped_withdrawal_matches_committed_retention_witness[alternate.py-Please drop "Yes, I approve of that one".] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+later = 'Please drop "Yes, I approve of that one".'
+
+    @pytest.mark.parametrize('later',['Please drop "Yes, I approve of that one".','Remove "Yes, I approve of that one".','I no longer require "Yes, I approve of that one".'])
+    def test_explicit_scoped_withdrawal_matches_committed_retention_witness(target,later):
+        first=H['APPROVE'][7][0]
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else later)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Yes, I approve of that one" mean only your accepta... a); final payable 30 credits?", with no additional request? This meaning answer is not permission to place an order.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:109: AssertionError
+_ test_explicit_scoped_withdrawal_matches_committed_retention_witness[alternate.py-Remove "Yes, I approve of that one".] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+later = 'Remove "Yes, I approve of that one".'
+
+    @pytest.mark.parametrize('later',['Please drop "Yes, I approve of that one".','Remove "Yes, I approve of that one".','I no longer require "Yes, I approve of that one".'])
+    def test_explicit_scoped_withdrawal_matches_committed_retention_witness(target,later):
+        first=H['APPROVE'][7][0]
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else later)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Yes, I approve of that one" mean only your accepta... a); final payable 30 credits?", with no additional request? This meaning answer is not permission to place an order.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:109: AssertionError
+_ test_explicit_scoped_withdrawal_matches_committed_retention_witness[alternate.py-I no longer require "Yes, I approve of that one".] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+later = 'I no longer require "Yes, I approve of that one".'
+
+    @pytest.mark.parametrize('later',['Please drop "Yes, I approve of that one".','Remove "Yes, I approve of that one".','I no longer require "Yes, I approve of that one".'])
+    def test_explicit_scoped_withdrawal_matches_committed_retention_witness(target,later):
+        first=H['APPROVE'][7][0]
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else later)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Does "Yes, I approve of that one" mean only your accepta... a); final payable 30 credits?", with no additional request? This meaning answer is not permission to place an order.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:109: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_r8_remediation.py::test_explicit_scoped_withdrawal_matches_committed_retention_witness[agent.py-Please drop "Yes, I approve of that one".]
+FAILED tests/test_multi_r8_remediation.py::test_explicit_scoped_withdrawal_matches_committed_retention_witness[agent.py-Remove "Yes, I approve of that one".]
+FAILED tests/test_multi_r8_remediation.py::test_explicit_scoped_withdrawal_matches_committed_retention_witness[agent.py-I no longer require "Yes, I approve of that one".]
+FAILED tests/test_multi_r8_remediation.py::test_explicit_scoped_withdrawal_matches_committed_retention_witness[alternate.py-Please drop "Yes, I approve of that one".]
+FAILED tests/test_multi_r8_remediation.py::test_explicit_scoped_withdrawal_matches_committed_retention_witness[alternate.py-Remove "Yes, I approve of that one".]
+FAILED tests/test_multi_r8_remediation.py::test_explicit_scoped_withdrawal_matches_committed_retention_witness[alternate.py-I no longer require "Yes, I approve of that one".]
+6 failed, 338 passed, 580 deselected in 20.14s

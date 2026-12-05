@@ -22,7 +22,7 @@ from typing import Any
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = "single_precision"
-IMPLEMENTATION_ID = "single_precision.verification_fsm.v10"
+IMPLEMENTATION_ID = "single_precision.verification_fsm.v11"
 MISSING = object()
 
 
@@ -412,6 +412,7 @@ class VerificationFSM:
         self.opening_claims = {}
         self.question_history = {}
         self.pending = {}
+        self.meaning_questions = {}
         self.recovery_attempts = Counter()
         self.procedure_done = {}
         self.quotes = {}
@@ -555,7 +556,7 @@ class VerificationFSM:
         self.rules = copy.deepcopy(rules)
         bound, unit = number(rules.get("budget")), str(rules.get("money_unit", ""))
         source_bounds = [strict for amount, strict, _ in self.money_operators(self.query) if amount == bound]
-        if self.unresolved_money_comparison(self.query) or self.money_operators(self.query) and not source_bounds:
+        if self.unresolved_money_comparison(self.query) or self.money_operators(self.query) and (not source_bounds or any(amount < bound for amount,_,_ in self.money_operators(self.query))):
             return False
         if source_bounds:
             self.rules["budget_strict"] = any(source_bounds)
@@ -2112,10 +2113,10 @@ class VerificationFSM:
         unit = str(self.rules.get("money_unit", ""))
         if not unit:
             return []
-        inclusive = r"(?:less|lower|cheaper)\s+than\s+or\s+equal\s+to|at\s+or\s+(?:below|under)|at\s+most|(?:no|not)\s+(?:more|higher|greater)\s+than|(?:not|never)\s+exceeding|(?:does|do)\s+not\s+exceed|not\s+(?:going\s+)?(?:above|over)|up\s+to(?:\s+and\s+including)?|(?:a\s+)?maximum(?:\s+of)?|(?:an?\s+)?upper\s+limit(?:\s+of)?|(?:a\s+)?ceiling(?:\s+of)?|within(?:\s+a)?"
-        exclusive = r"not\s+at\s+least|(?:strictly\s+)?(?:less\s+than|lower\s+than|cheaper\s+than|under|below|beneath)"
+        inclusive = r"(?:less|lower|cheaper)\s+than\s+or\s+equal\s+to|at\s+or\s+(?:below|under)|at\s+most|(?:no|not|never)\s+(?:more|higher|greater|pricier|dearer)\s+than|(?:not|never)\s+exceeding|(?:does|do)\s+not\s+exceed|not\s+(?:going\s+)?(?:above|over)|up\s+to(?:\s+and\s+including)?|(?:a\s+)?maximum(?:\s+of)?|(?:an?\s+)?(?:hard\s+)?(?:upper\s+)?limit(?:\s+of)?|(?:a\s+)?ceiling(?:\s+of)?|within(?:\s+a)?"
+        exclusive = r"not\s+at\s+least|(?:strictly\s+)?(?:less\s+than|lower\s+than|cheaper\s+than|short\s+of|(?:under|below|beneath)(?:\s+the)?)"
         lead = inclusive+"|"+exclusive
-        pattern = r"(?<![\w.+-])(?:(?P<operator>"+lead+r")\s+)?(?P<amount>\d+(?:\.\d+)?)\s+"+"(?-i:"+re.escape(unit)+")"+r"(?!\w)(?:\s+(?P<trailing>or\s+(?:less|lower|cheaper|below|under)|at\s+most|max(?:imum)?|tops|inclusive|limit)(?!\w))?"
+        pattern = r"(?<![\w.+-])(?:(?P<operator>"+lead+r")\s+)?(?P<amount>\d+(?:\.\d+)?)\s+"+"(?-i:"+re.escape(unit)+")"+r"(?!\w)(?:\s+(?P<trailing>being\s+the\s+most\s+I(?:\x27ll|\s+will)\s+pay|cap|mark|or\s+(?:less|lower|cheaper|below|under)|at\s+most|max(?:imum)?|tops|inclusive|limit)(?!\w))?"
         bounds = []
         for match in re.finditer(pattern, text, re.I):
             operation = re.sub(r"\s+", " ", (match.group("operator") or "").casefold())
@@ -2129,23 +2130,58 @@ class VerificationFSM:
             prefix = text[max(0, match.start()-48):match.start()]
             if re.search(r"\b(?:not|no|never|don't|do not)\s+(?:\w+\s+){0,3}$", prefix, re.I):
                 continue
-            strict = bool(re.fullmatch(exclusive, operation, re.I)) and not match.group("trailing")
+            strict = bool(re.fullmatch(exclusive, operation, re.I))
+            if trailing == "mark" and not re.fullmatch(exclusive, operation, re.I):
+                continue
             bounds.append((number(match.group("amount")), strict, match.span()))
         return bounds
 
+    def uncovered_financial_unit(self, text):
+        """Check literal financial operands independently of the chosen unit.
+
+        Financial role comes from the current source, not a currency registry.
+        A total weight/capacity or question-count relation has a different
+        argument and cannot acquire a monetary role from its numeric unit.
+        """
+        unit = str(self.rules.get("money_unit", ""))
+        head = r"(?:budget|cost|price|payable|total|spend|spending|pay|paying|fee|fees|charge|charges)"
+        # Keep unknown operators visible too: a financial-role phrase must
+        # not disappear merely because its comparison vocabulary was missed.
+        pattern = r"\b(?P<role>"+head+r")\s+(?P<relation>[A-Za-z<>≤≥=][A-Za-z'<>≤≥=\s-]{0,80}?)\s+(?P<amount>[+-]?\d+(?:\.\d+)?)\s+(?P<unit>[A-Za-z][\w-]*)"
+        for match in re.finditer(pattern,text,re.I):
+            literal = text[match.start("unit"):]
+            if match.group("role").casefold()=="total" and re.match(r"(?:quantity|count|number)\b",match.group("relation"),re.I):
+                continue
+            if unit and match.group("amount")[:1] not in {"+","-"} and re.match(re.escape(unit)+r"(?!\w)",literal):
+                continue
+            # A retained, source-quoted measurement keeps its property unit.
+            owned = any(c.get("field") not in {"@price","price","cost","total","payable"} and isinstance(c.get("quote"),str) and c["quote"] in text and match.group() in c["quote"] and c.get("unit") and re.match(re.escape(str(c["unit"]))+r"(?!\w)",literal) and number(c.get("value"))==number(match.group("amount")) for item in self.items.values() for c in item.get("constraints",[]))
+            if not owned:
+                return True
+        return False
+
     def unresolved_money_comparison(self, text):
+        if self.uncovered_financial_unit(text):
+            return True
         unit = str(self.rules.get("money_unit", ""))
         if not unit:
             return False
-        proven = [span for _, _, span in self.money_operators(text)]
-        for amount in re.finditer(r"(?<![\w.+-])\d+(?:\.\d+)?\s+"+"(?-i:"+re.escape(unit)+")"+r"(?!\w)", text, re.I):
-            if re.match(r"\s+(?:or\s+(?:more|higher|greater)|at\s+least|min(?:imum)?)(?!\w)", text[amount.end():], re.I):
-                return True
-            if any(a <= amount.start() and b >= amount.end() for a,b in proven):
+        relations = self.money_operators(text)
+        operands = list(re.finditer(r"(?<![\w.+-])(\d+(?:\.\d+)?)\s+"+"(?-i:"+re.escape(unit)+")"+r"(?!\w)", text, re.I))
+        for amount in operands:
+            if any(a <= amount.start() and b >= amount.end() for _, _, (a,b) in relations):
                 continue
             prefix = re.split(r"[;!?]|\.(?!\d)", text[:amount.start()])[-1]
-            if re.search(r"\b(?:(?:(?:not|no|never)\s+)?(?:strictly\s+)?(?:under|below|beneath|above|over|(?:less|lower|cheaper|more|higher|greater)\s+than(?:\s+or\s+equal\s+to)?|at\s+(?:least|most)|exceeding)|(?:a\s+)?minimum(?:\s+of)?)\s*$", prefix, re.I):
-                return True
+            # Unowned operands of an actual budget cannot inherit inclusive
+            # semantics from a decoder flag. Only explicit cap shorthand has
+            # an independently known upper direction without a comparator.
+            shorthand = re.search(r"\b(?:budget|cap|ceiling|limit|maximum)(?:\s+(?:of|is|to))?(?:\s+now)?\s*[:=]?\s*$",prefix,re.I)
+            shorthand = bool(shorthand) or re.fullmatch(r"(?:use|keep)\s+",prefix,re.I) is not None
+            suffix = text[amount.end():]
+            clean_tail = not re.match(r"\s+(?:or|at|inclusive|mark|cap|limit|minimum|maximum)\b",suffix,re.I)
+            if shorthand and clean_tail:
+                continue
+            return True
         return False
 
     def budget_revision_source(self, change, text):
@@ -2219,7 +2255,7 @@ class VerificationFSM:
             return False
         action = clause.casefold().strip()
         action = re.sub(r"^(?:(?:please|just|kindly|perfect|alright|sure|thing|then)\s+)+", "", action)
-        action = re.sub(r"\s+(?:please|now|then|for me|for us)$", "", action)
+        action = re.sub(r"(?:\s+(?:please|now|then|for me|for us))+$", "", action)
         action = re.sub(r"^let['’]s\s+", "", action)
         # A purchase speech act has a deictic object or the actual order act.
         # Extra requested objects/modifiers cannot be consumed by this frame.
@@ -2247,7 +2283,9 @@ class VerificationFSM:
                   r"I(?:'ll| will)\s+pass", r"let's\s+not",
                   r"I(?:'d| would)\s+rather\s+not\s+(?:buy|purchase|order)\s+"+deictic,
                   r"not\s+(?:quite\s+)?what\s+(?:I(?:'m| am)|we(?:'re| are))\s+looking\s+for",
-                  r"so\s+no", r"not\s+for\s+(?:me|us)", r"not\s+"+deictic,
+                  r"(?:nah[ ,:]+)?(?:this|that)(?:\x27s| is)\s+not\s+the\s+one",
+                  r"I(?:\x27d| would)\s+rather\s+you\s+(?:didn\x27t|did not)\s+(?:buy|order|purchase)\s+"+deictic,
+                  r"let\x27s\s+not\s+go\s+with\s+"+deictic, r"so\s+no", r"not\s+for\s+(?:me|us)", r"not\s+"+deictic,
                   r"I(?:'d| would)\s+prefer\s+not\s+to\s+(?:buy|order|purchase)\s+"+deictic,
                   deictic+r"(?:'s| is)\s+a\s+no\s+from\s+(?:me|us)",
                   deictic+r"(?:'s| is| looks| seems)\s+too\s+[a-z]+(?:\s+for\s+(?:me|us))?",
@@ -2709,6 +2747,9 @@ class VerificationFSM:
                         represented = body.casefold() == str(condition.get("quote", "")).casefold() or bool(re.fullmatch(r"(?:it (?:must|has to) be |(?:as long as|only if|if) (?:it is|it's) )?"+"(?:"+"|".join(re.escape(v) for v in value_words)+")", comparison_body, re.I))
                     if represented:
                         break
+            payable_ack = re.fullmatch(r"(\d+(?:\.\d+)?)\s+"+"(?-i:"+re.escape(str(self.rules.get("money_unit","")))+")"+r"\s+is\s+(?:fine|okay|acceptable)",body,re.I)
+            if payable_ack and "approval" in question.get("propositions",[]) and not any(a<right and b>left for a,b in concern_spans) and self.speech_clause_owner(body,question,interpretation,text,left):
+                continue
             prices = self.money_operators(body)
             if self.unresolved_money_comparison(body):
                 missing.append(clause)
@@ -2787,6 +2828,104 @@ class VerificationFSM:
             return bool(positive)
         return None
 
+    def meaning_registration(self, text, residual, question, reading, changes):
+        """Register uncertain speech scope, without relabelling actual duties.
+
+        A same-call answer label permits asking, not clearing. The subsequent
+        shopper answer is a different proposition from purchase permission.
+        Product assertions, unknowns and independently expressed duties retain
+        their ordinary condition/revision path even under false answer labels.
+        """
+        if not residual or question.get("propositions") == ["meaning_only"]:
+            return None
+        if any(isinstance(c, dict) and c.get("kind") in {"condition", "unknown"} and any(str(c.get("quote", "")) in fragment or fragment in str(c.get("quote", "")) for fragment in residual) for c in reading.get("source_clauses", [])) or reading.get("conditions"):
+            return None
+        votes = {row["answer"] for row in reading.get("answers", []) if isinstance(row, dict) and row.get("id") == question.get("id") and type(row.get("answer")) is bool and row.get("quote") and row["quote"] in text}
+        explanation = bool(changes) and bool(question.get("field")) and all(str(c.get("target", "")).endswith(":"+str(question["field"])) or any(p.get("id") == c.get("target") and p.get("field") == question["field"] for item in self.items.values() for p in item.get("constraints", [])) for c in changes)
+        if not explanation and ("approval" not in question.get("propositions", []) or len(votes) != 1):
+            return None
+        for fragment in residual:
+            core = re.sub(r"^(?:yes|no(?=[,:]|$)|sure|okay|ok)\b[ ,:]*", "", fragment, flags=re.I).strip()
+            if not core:
+                continue
+            if "?" in core or re.search(r"\b(?:don't know|do not know|not sure|unsure|cannot tell|can't tell|unknown|uncertain)\b", core, re.I):
+                return None
+            if self.material_clause(core) and not (self.bound_purchase_act(core, question) or self.proposal_refusal(core, question, reading)):
+                return None
+            # The abstract argument is a proposal/choice/permission, not an
+            # unproved product predicate or an extra physical action. Unknown
+            # courtesy words can be clarified alongside a separately proved
+            # deictic purchase act; they are not an acceptance vocabulary.
+            abstract = bool(re.fullmatch(r"(?:(?:I|we)\s+(?:approve|consent)(?:\s+(?:of|to))?\s+(?:it|this|that)(?:\s+one)?|you\s+have\s+(?:my|our)\s+(?:approval|consent|permission|go-ahead))", core, re.I))
+            abstract |= bool(re.fullmatch(r"(?:you(?:'ve| have)\s+\w+\s+me|(?:(?:I(?:'m| am)\s+)?\w+\s+with\s+(?:this|that)\s+(?:choice|selection))|(?:this|that)(?: one)?\s+(?:suits?|satisfies?)\s+me(?:\s+\w+)?|(?:this|that)(?:'ll| will)\s+work)", core, re.I))
+            abstract |= bool(re.fullmatch(r"(?:this|that)(?:'s| is)\s+(?:exactly\s+)?the one", core, re.I))
+            abstract |= bool(re.fullmatch(r"(?:buy|purchase|order)\s+(?:away|on|ahead)", core, re.I) and not re.search(r"ly$", core, re.I))
+            abstract |= bool(re.fullmatch(r"sounds\s+[a-z]+\s+to\s+(?:me|us)", core, re.I))
+            abstract |= self.proposal_appraisal(core) or self.bound_purchase_act(core, question) or self.proposal_refusal(core, question, reading)
+            if not abstract and not explanation:
+                if re.search(r"\b(?:it|this|that|one|they)(?:\x27s| is| are| has| have| looks| seems)\s+", core, re.I):
+                    return None
+                local_role = any(isinstance(row,dict) and row.get("kind")=="answer" and isinstance(row.get("quote"),str) and core.casefold() in row["quote"].casefold() and len(re.findall(r"[a-z]+",row["quote"],re.I))<=2 for row in reading.get("source_clauses",[]))
+                discourse_particle = re.fullmatch(r"[a-z]+\s+then",core,re.I) is not None and any(isinstance(row,dict) and row.get("kind")=="answer" and core.lower() in str(row.get("quote","")).lower() for row in reading.get("source_clauses",[]))
+                dialogue = (local_role or discourse_particle) and len(core.split()) <= 2 and not re.search(r"[-\d]", core) and any(self.bound_purchase_act(c, question) for c in self.reply_clauses(text))
+                values = [str(v) for listing in self.listings.values() for value in listing.attributes.values() for v in (value if isinstance(value, list) else [value]) if isinstance(v, (str, int, float))]
+                dialogue &= not any(v and self.source_form(v) in self.source_form(core) for v in values)
+                if not dialogue:
+                    return None
+            if explanation:
+                if re.search(r"\b(?:insist|depends?|dependence|condition|requirement|obligation|expect|request|necessary|mandatory)\b",core,re.I):
+                    return None
+                if not re.match(r"(?:because\s+)?(?:I|we|my|our)\b", core, re.I) or re.search(r"\b(?:will|shall|with|without|in|by|before|after|including|includes?|contains?|supports?|requires?)\b|\d", core, re.I):
+                    return None
+        return {"kind": "explanation" if explanation else "decision", "fragments": list(residual), "text": text, "source": self.step, "question": copy.deepcopy(question), "revision": self.request_revision, "request": self.meaning_request(), "proposal": self.meaning_scope(question), "decision": next(iter(votes)) if len(votes) == 1 else None, "changes": copy.deepcopy(changes)}
+
+    def meaning_request(self):
+        return fingerprint((self.items,self.rules,self.contract.get("procedures"),self.contract.get("objective"),self.contract.get("relations"),self.contract.get("fallbacks")))
+
+    def meaning_scope(self, question):
+        lines = []
+        for row in question.get("lines", []):
+            if not isinstance(row, (tuple, list)) or len(row) != 3 or str(row[0]) not in self.items or tuple(row[1]) not in self.listings:
+                return None
+            lines.append((self.items[str(row[0])], self.listings[tuple(row[1])], row[2]))
+        return fingerprint((question.get("id"), question.get("message"), self.snapshot(lines) if lines else None, (self.rules.get("money_unit"), [listing.currency for _,listing,_ in lines]), question.get("phase",question.get("id")), self.cart))
+
+    def meaning_source_answer(self, text, question):
+        if question.get("propositions") != ["meaning_only"]:
+            return None
+        registration = question.get("meaning", {})
+        if re.search(r"\b(?:don't know|do not know|not sure|unsure|cannot|can't|unknown|uncertain|not no|not not)\b|(?:^|[:,])\s*(?:no|false)\s*(?:[.!]|$)",text,re.I):
+            return None
+        original = registration.get("question", {})
+        grammar = {"i","we","my","our","your","you","it","that","this","there","is","was","were","am","are","be","been","have","has","had","only","just","the","a","an","as","of","to","with","in","for","and","or","not","no","new","additional","separate","any","another","nothing","anything","else","yes","true","means","meant","mean","said","saying","introduce","introduced","introducing","adds","added","add","does","do","did"}
+        claims = False
+        for _,_,fragment in self.reply_segments(text):
+            body = fragment.strip()
+            if self.bound_purchase_act(body, original):
+                if registration.get("decision") is False:
+                    return None
+                continue
+            if self.proposal_refusal(body, original, {"answers":[{"id":original.get("id"),"answer":False}]}):
+                if registration.get("decision") is True:
+                    return None
+                continue
+            words = re.findall(r"[a-z]+",body.casefold())
+            roles = {word for word in words if re.fullmatch(r"approv(?:e|al|ing|ed)|permission|consent|reject(?:ion|ing|ed)?|refus(?:al|e|ing|ed)|explan(?:ation|atory)|context|answer(?:s|ed|ing)?|question|reply|message|requirement|condition",word)}
+            if set(words)-grammar-roles:
+                return None
+            duty = roles & {"requirement","condition"}
+            if duty and not {"no","not","nothing"}&set(words):
+                return None
+            if roles & {"approval","approve","approving","approved","permission","consent"} and (registration.get("decision") is False or re.search(r"\b(?:no|not|never)\s+(?:only\s+)?(?:approval|approv|permission|consent)",body,re.I)):
+                return None
+            if roles & {"rejection","reject","refusal","refuse"} and registration.get("decision") is True:
+                return None
+            if "answer" in roles or any(word.startswith("answer") for word in roles):
+                if re.search(r"\b(?:not|never|no)\s+(?:only\s+)?answer",body,re.I):
+                    return None
+            claims |= bool(roles)
+        return True if claims else None
+
     def reply(self, response, question):
         def pend(key, reason, **values):
             kind = "condition" if key.startswith("condition:") else "revision" if key.startswith("revision:") else "reply"
@@ -2797,6 +2936,12 @@ class VerificationFSM:
         if not source or source.get("tool") not in self.schemas or self.effect(source["tool"], source.get("args", {})) != "message":
             pend(question["id"], "the actual response is not from a shopper-message action")
             return None
+        if question.get("propositions") == ["meaning_only"]:
+            registration = self.meaning_questions.get(question.get("id"))
+            meaning = question.get("meaning", {})
+            if not registration or registration.get("args") != source.get("args") or registration.get("tool") != source.get("tool") or registration.get("step") != self.step or meaning.get("revision") != self.request_revision or meaning.get("request") != self.meaning_request() or meaning.get("proposal") != self.meaning_scope(meaning.get("question", {})):
+                pend(question["id"], "stale or unregistered meaning response")
+                return None
         text = self.answer_text(response)
         if text is None:
             pend(question["id"], "no actual answer field")
@@ -2813,6 +2958,10 @@ class VerificationFSM:
             self.question_history[question["id"]] = {"answer": answer, "source": self.step}
             self.pending.pop(question["id"], None)
             return answer
+        meaning_answer = self.meaning_source_answer(text, question)
+        if meaning_answer is not None:
+            self.question_history[question["id"]] = {"answer": meaning_answer, "source": self.step, "proposition": "meaning_only"}
+            return meaning_answer
         result = self.extract("single.reply", {"question": question, "reply": text, "items": list(self.items.values()), "rules": self.rules, "source": self.step}, specialist=True)
         if not result:
             pend(question["id"], "reply interpretation unresolved")
@@ -2860,7 +3009,8 @@ class VerificationFSM:
         if source_verdict is not None:
             answers = [{"id": question["id"], "answer": source_verdict, "quote": text}]
         if conditional:
-            pend("condition:"+str(self.step), "additional condition unresolved", quote="; ".join(residual) if residual else text)
+            meaning = self.meaning_registration(text, residual, question, result, changes if changed else [])
+            pend("condition:"+str(self.step), "source meaning unresolved" if meaning else "additional condition unresolved", quote="; ".join(residual) if residual else text, meaning=meaning)
         independent_answer = any(proposition in {"value", "membership", "binding", "opening_authority"} for proposition in question.get("propositions", [])) and "approval" not in question.get("propositions", [])
         if conditional and answers and all(row["answer"] is False for row in answers) and any(p in {"approval", "membership"} for p in question.get("propositions", [])):
             self.question_history[question["id"]] = {"answer": False, "source": self.step}
@@ -3330,7 +3480,36 @@ class VerificationFSM:
             root = pending.setdefault("root", pending.get("question", {}).get("root") or fingerprint((pending.get("question", {}).get("id", key), self.request_revision)))
             if self.recovery_attempts[root]:
                 continue
+            meaning = pending.get("meaning")
+            if isinstance(meaning, dict) and not pending.get("retried"):
+                # This FSM transition discharges exactly one registered source
+                # uncertainty. It never writes procedure_done or approval.
+                if meaning.get("revision") != self.request_revision or meaning.get("request") != self.meaning_request() or meaning.get("proposal") != self.meaning_scope(meaning.get("question", {})) or meaning.get("source") not in self.sources:
+                    pending["retried"] = True
+                    continue
+                original = meaning.get("question", {})
+                purpose = "explain the retained answer for "+str(original.get("field")) if meaning["kind"] == "explanation" else "answer that proposal as "+("approval" if meaning.get("decision") is True else "rejection")
+                message = "Meaning check only: did '"+"; ".join(meaning["fragments"])+"' only "+purpose+" in response to '"+str(original.get("message", ""))+"', with no separate requirement? This is not permission to buy. All already stated conditions remain."
+                try:
+                    args = self.fit_message(tool, [message])
+                except ValueError:
+                    continue
+                pending["retried"] = True
+                self.recovery_attempts[root] += 1
+                witness = fingerprint(pending)
+                identifier = "meaning:"+fingerprint((key, meaning))
+                self.meaning_questions[identifier] = {"args": copy.deepcopy(args), "tool": tool["name"], "step": self.step+1, "meaning": copy.deepcopy(meaning)}
+                response = self.send(tool["name"], args, "message")
+                answer = self.reply(response, {"id": identifier, "propositions": ["meaning_only"], "meaning": copy.deepcopy(meaning), "root": root, "root_kind": "condition", "message": message})
+                if answer is True and meaning["revision"] == self.request_revision and meaning["request"] == self.meaning_request() and fingerprint(self.pending.get(key)) == witness:
+                    self.pending.pop(key, None)
+                    self.pending.pop(original.get("id"), None)
+                    self.emit("meaning_resolved", source=meaning["source"], question=identifier, original_decision=meaning.get("decision"), role=meaning["kind"])
+                return True
             if pending.get("transaction") and not pending.get("retried"):
+                if any(c.get("target")=="budget" and self.unresolved_money_comparison(self.budget_revision_source(c,pending.get("quote","")) or pending.get("quote","")) for c in pending["transaction"] if isinstance(c,dict)):
+                    pending["retried"] = True
+                    continue
                 pending["retried"] = True
                 message = "Should I "+", and ".join(self.describe_change(change) for change in pending["transaction"])+" together? All other requirements stay."
                 try:
@@ -3376,6 +3555,9 @@ class VerificationFSM:
             if pending.get("retried") or not (key.startswith("revision:") or key.startswith("condition:")):
                 continue
             change = pending.get("change")
+            if isinstance(change,dict) and change.get("target")=="budget" and self.unresolved_money_comparison(self.budget_revision_source(change,pending.get("quote","")) or pending.get("quote","")):
+                pending["retried"] = True
+                continue
             if isinstance(change, dict):
                 target = change.get("target")
                 old = self.rules.get("budget") if target == "budget" else next((copy.deepcopy(condition) for item in self.items.values() for condition in item.get("constraints", []) if condition["id"] == target), None)
@@ -3529,8 +3711,11 @@ class VerificationFSM:
             if interpreted:
                 changes = list(interpreted.get("changes", []))+[change for transaction in interpreted.get("transactions", []) if isinstance(transaction, dict) for change in transaction.get("changes", [])]
                 accepted = self.apply_transaction(changes, text)
-                if self.residual_conditions(text, changes if accepted else [], interpretation=interpreted, question={"id": identifier, "propositions": ["observed_property"], "item": item["id"], "field": field_name}):
-                    self.pending["condition:"+str(self.step)] = {"source": self.step, "reason": "additional observed-property reply condition unresolved", "quote": text}
+                scope = {"id":identifier,"propositions":["observed_property"],"item":item["id"],"field":field_name,"message":message}
+                residual = self.residual_conditions(text, changes if accepted else [], interpretation=interpreted, question=scope)
+                if residual:
+                    meaning = self.meaning_registration(text,residual,scope,interpreted,changes if accepted else [])
+                    self.pending["condition:"+str(self.step)] = {"source":self.step,"reason":"source meaning unresolved" if meaning else "additional observed-property reply condition unresolved","quote":"; ".join(residual),"question":copy.deepcopy(scope) if meaning else {},"meaning":meaning}
                 if accepted and any(change.get("target") == "new:"+item["id"]+":"+field_name for change in changes):
                     status = "answered"
                 if interpreted.get("no_preference") is True:

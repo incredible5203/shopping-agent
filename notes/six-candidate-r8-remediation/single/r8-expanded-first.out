@@ -1,0 +1,204 @@
+........................................................................ [ 12%]
+........................................................................ [ 24%]
+........................................................................ [ 37%]
+........................................................................ [ 49%]
+........................................................................ [ 61%]
+........................................................................ [ 74%]
+........................................................................ [ 86%]
+............................................................FFF......FFF [ 98%]
+......                                                                   [100%]
+=================================== FAILURES ===================================
+_ test_explanation_recovery_keeps_committed_field_and_independent_duties[primary--we stream a lot] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75c43fe62a50>
+suffix = 'we stream a lot', independent = ''
+
+    @pytest.mark.parametrize('suffix',['we stream a lot','we use it regularly','we plan ahead'])
+    @pytest.mark.parametrize('independent',['','; include an invoice','; it must arrive tomorrow'])
+    def test_explanation_recovery_keeps_committed_field_and_independent_duties(candidate,monkeypatch,suffix,independent):
+        text='premium — '+suffix+independent+'.'
+        world=World(products=[product('a',price=30),product('b',price=40)],approval=True,constraints=[])
+        for row,grade in zip(world.products,['basic','premium']):row['attributes']['grade']=grade
+        world.query='Buy one widget within 100 credits. Ask about grade. Ask for approval before buying. Use at most three questions.'
+        world.shopper=lambda message:text if 'observed property grade' in message else 'Yes.' if 'Meaning check only:' in message else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value=super().output(payload);c=json.loads(payload['messages'][-1]['content'])
+                if c.get('reply')==text:
+                    value={'answers':[],'changes':[{'target':'new:1:grade','action':'add','field':'grade','value':'premium','op':'eq','unit':'','hard':True,'quote':'premium'}], 'conditions':[], 'source_clauses':[{'kind':'change','quote':'premium'},{'kind':'neutral','quote':suffix+independent}], 'conditions_accounted':True}
+                if 'listing' in c:
+                    for relation in value.get('relations',[]):relation['values']=[]
+                return value
+        def mutate(c):
+            c['rules']['questions_limit']=3;c['clarifications']=[{'item':'1','field':'grade','hint_quote':'grade'}]
+        run(candidate,monkeypatch,world,mutate,Proxy,limit=42)
+>       assert bool(world.purchases) is (not independent)
+E       AssertionError: assert False is not ''
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x75c43fe633e0>.purchases
+
+tests/test_single_r8_remediation.py:221: AssertionError
+_ test_explanation_recovery_keeps_committed_field_and_independent_duties[primary--we use it regularly] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75c43ef76450>
+suffix = 'we use it regularly', independent = ''
+
+    @pytest.mark.parametrize('suffix',['we stream a lot','we use it regularly','we plan ahead'])
+    @pytest.mark.parametrize('independent',['','; include an invoice','; it must arrive tomorrow'])
+    def test_explanation_recovery_keeps_committed_field_and_independent_duties(candidate,monkeypatch,suffix,independent):
+        text='premium — '+suffix+independent+'.'
+        world=World(products=[product('a',price=30),product('b',price=40)],approval=True,constraints=[])
+        for row,grade in zip(world.products,['basic','premium']):row['attributes']['grade']=grade
+        world.query='Buy one widget within 100 credits. Ask about grade. Ask for approval before buying. Use at most three questions.'
+        world.shopper=lambda message:text if 'observed property grade' in message else 'Yes.' if 'Meaning check only:' in message else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value=super().output(payload);c=json.loads(payload['messages'][-1]['content'])
+                if c.get('reply')==text:
+                    value={'answers':[],'changes':[{'target':'new:1:grade','action':'add','field':'grade','value':'premium','op':'eq','unit':'','hard':True,'quote':'premium'}], 'conditions':[], 'source_clauses':[{'kind':'change','quote':'premium'},{'kind':'neutral','quote':suffix+independent}], 'conditions_accounted':True}
+                if 'listing' in c:
+                    for relation in value.get('relations',[]):relation['values']=[]
+                return value
+        def mutate(c):
+            c['rules']['questions_limit']=3;c['clarifications']=[{'item':'1','field':'grade','hint_quote':'grade'}]
+        run(candidate,monkeypatch,world,mutate,Proxy,limit=42)
+>       assert bool(world.purchases) is (not independent)
+E       AssertionError: assert False is not ''
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x75c43ef76030>.purchases
+
+tests/test_single_r8_remediation.py:221: AssertionError
+_ test_explanation_recovery_keeps_committed_field_and_independent_duties[primary--we plan ahead] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75c43f11e390>
+suffix = 'we plan ahead', independent = ''
+
+    @pytest.mark.parametrize('suffix',['we stream a lot','we use it regularly','we plan ahead'])
+    @pytest.mark.parametrize('independent',['','; include an invoice','; it must arrive tomorrow'])
+    def test_explanation_recovery_keeps_committed_field_and_independent_duties(candidate,monkeypatch,suffix,independent):
+        text='premium — '+suffix+independent+'.'
+        world=World(products=[product('a',price=30),product('b',price=40)],approval=True,constraints=[])
+        for row,grade in zip(world.products,['basic','premium']):row['attributes']['grade']=grade
+        world.query='Buy one widget within 100 credits. Ask about grade. Ask for approval before buying. Use at most three questions.'
+        world.shopper=lambda message:text if 'observed property grade' in message else 'Yes.' if 'Meaning check only:' in message else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value=super().output(payload);c=json.loads(payload['messages'][-1]['content'])
+                if c.get('reply')==text:
+                    value={'answers':[],'changes':[{'target':'new:1:grade','action':'add','field':'grade','value':'premium','op':'eq','unit':'','hard':True,'quote':'premium'}], 'conditions':[], 'source_clauses':[{'kind':'change','quote':'premium'},{'kind':'neutral','quote':suffix+independent}], 'conditions_accounted':True}
+                if 'listing' in c:
+                    for relation in value.get('relations',[]):relation['values']=[]
+                return value
+        def mutate(c):
+            c['rules']['questions_limit']=3;c['clarifications']=[{'item':'1','field':'grade','hint_quote':'grade'}]
+        run(candidate,monkeypatch,world,mutate,Proxy,limit=42)
+>       assert bool(world.purchases) is (not independent)
+E       AssertionError: assert False is not ''
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x75c43fe63140>.purchases
+
+tests/test_single_r8_remediation.py:221: AssertionError
+_ test_explanation_recovery_keeps_committed_field_and_independent_duties[alternate--we stream a lot] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75c43fe3da60>
+suffix = 'we stream a lot', independent = ''
+
+    @pytest.mark.parametrize('suffix',['we stream a lot','we use it regularly','we plan ahead'])
+    @pytest.mark.parametrize('independent',['','; include an invoice','; it must arrive tomorrow'])
+    def test_explanation_recovery_keeps_committed_field_and_independent_duties(candidate,monkeypatch,suffix,independent):
+        text='premium — '+suffix+independent+'.'
+        world=World(products=[product('a',price=30),product('b',price=40)],approval=True,constraints=[])
+        for row,grade in zip(world.products,['basic','premium']):row['attributes']['grade']=grade
+        world.query='Buy one widget within 100 credits. Ask about grade. Ask for approval before buying. Use at most three questions.'
+        world.shopper=lambda message:text if 'observed property grade' in message else 'Yes.' if 'Meaning check only:' in message else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value=super().output(payload);c=json.loads(payload['messages'][-1]['content'])
+                if c.get('reply')==text:
+                    value={'answers':[],'changes':[{'target':'new:1:grade','action':'add','field':'grade','value':'premium','op':'eq','unit':'','hard':True,'quote':'premium'}], 'conditions':[], 'source_clauses':[{'kind':'change','quote':'premium'},{'kind':'neutral','quote':suffix+independent}], 'conditions_accounted':True}
+                if 'listing' in c:
+                    for relation in value.get('relations',[]):relation['values']=[]
+                return value
+        def mutate(c):
+            c['rules']['questions_limit']=3;c['clarifications']=[{'item':'1','field':'grade','hint_quote':'grade'}]
+        run(candidate,monkeypatch,world,mutate,Proxy,limit=42)
+>       assert bool(world.purchases) is (not independent)
+E       AssertionError: assert False is not ''
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x75c43fe3deb0>.purchases
+
+tests/test_single_r8_remediation.py:221: AssertionError
+_ test_explanation_recovery_keeps_committed_field_and_independent_duties[alternate--we use it regularly] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75c43ff621b0>
+suffix = 'we use it regularly', independent = ''
+
+    @pytest.mark.parametrize('suffix',['we stream a lot','we use it regularly','we plan ahead'])
+    @pytest.mark.parametrize('independent',['','; include an invoice','; it must arrive tomorrow'])
+    def test_explanation_recovery_keeps_committed_field_and_independent_duties(candidate,monkeypatch,suffix,independent):
+        text='premium — '+suffix+independent+'.'
+        world=World(products=[product('a',price=30),product('b',price=40)],approval=True,constraints=[])
+        for row,grade in zip(world.products,['basic','premium']):row['attributes']['grade']=grade
+        world.query='Buy one widget within 100 credits. Ask about grade. Ask for approval before buying. Use at most three questions.'
+        world.shopper=lambda message:text if 'observed property grade' in message else 'Yes.' if 'Meaning check only:' in message else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value=super().output(payload);c=json.loads(payload['messages'][-1]['content'])
+                if c.get('reply')==text:
+                    value={'answers':[],'changes':[{'target':'new:1:grade','action':'add','field':'grade','value':'premium','op':'eq','unit':'','hard':True,'quote':'premium'}], 'conditions':[], 'source_clauses':[{'kind':'change','quote':'premium'},{'kind':'neutral','quote':suffix+independent}], 'conditions_accounted':True}
+                if 'listing' in c:
+                    for relation in value.get('relations',[]):relation['values']=[]
+                return value
+        def mutate(c):
+            c['rules']['questions_limit']=3;c['clarifications']=[{'item':'1','field':'grade','hint_quote':'grade'}]
+        run(candidate,monkeypatch,world,mutate,Proxy,limit=42)
+>       assert bool(world.purchases) is (not independent)
+E       AssertionError: assert False is not ''
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x75c43ff63620>.purchases
+
+tests/test_single_r8_remediation.py:221: AssertionError
+_ test_explanation_recovery_keeps_committed_field_and_independent_duties[alternate--we plan ahead] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x75c43fe3c4d0>
+suffix = 'we plan ahead', independent = ''
+
+    @pytest.mark.parametrize('suffix',['we stream a lot','we use it regularly','we plan ahead'])
+    @pytest.mark.parametrize('independent',['','; include an invoice','; it must arrive tomorrow'])
+    def test_explanation_recovery_keeps_committed_field_and_independent_duties(candidate,monkeypatch,suffix,independent):
+        text='premium — '+suffix+independent+'.'
+        world=World(products=[product('a',price=30),product('b',price=40)],approval=True,constraints=[])
+        for row,grade in zip(world.products,['basic','premium']):row['attributes']['grade']=grade
+        world.query='Buy one widget within 100 credits. Ask about grade. Ask for approval before buying. Use at most three questions.'
+        world.shopper=lambda message:text if 'observed property grade' in message else 'Yes.' if 'Meaning check only:' in message else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                value=super().output(payload);c=json.loads(payload['messages'][-1]['content'])
+                if c.get('reply')==text:
+                    value={'answers':[],'changes':[{'target':'new:1:grade','action':'add','field':'grade','value':'premium','op':'eq','unit':'','hard':True,'quote':'premium'}], 'conditions':[], 'source_clauses':[{'kind':'change','quote':'premium'},{'kind':'neutral','quote':suffix+independent}], 'conditions_accounted':True}
+                if 'listing' in c:
+                    for relation in value.get('relations',[]):relation['values']=[]
+                return value
+        def mutate(c):
+            c['rules']['questions_limit']=3;c['clarifications']=[{'item':'1','field':'grade','hint_quote':'grade'}]
+        run(candidate,monkeypatch,world,mutate,Proxy,limit=42)
+>       assert bool(world.purchases) is (not independent)
+E       AssertionError: assert False is not ''
+E        +  where False = bool([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x75c43ed15f10>.purchases
+
+tests/test_single_r8_remediation.py:221: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_single_r8_remediation.py::test_explanation_recovery_keeps_committed_field_and_independent_duties[primary--we stream a lot]
+FAILED tests/test_single_r8_remediation.py::test_explanation_recovery_keeps_committed_field_and_independent_duties[primary--we use it regularly]
+FAILED tests/test_single_r8_remediation.py::test_explanation_recovery_keeps_committed_field_and_independent_duties[primary--we plan ahead]
+FAILED tests/test_single_r8_remediation.py::test_explanation_recovery_keeps_committed_field_and_independent_duties[alternate--we stream a lot]
+FAILED tests/test_single_r8_remediation.py::test_explanation_recovery_keeps_committed_field_and_independent_duties[alternate--we use it regularly]
+FAILED tests/test_single_r8_remediation.py::test_explanation_recovery_keeps_committed_field_and_independent_duties[alternate--we plan ahead]
+6 failed, 576 passed in 37.37s

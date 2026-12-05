@@ -1,0 +1,375 @@
+...F.F.........F.F.........F.F.........F.F.............................. [  7%]
+........................................................................ [ 15%]
+........................................................................ [ 23%]
+........................................................................ [ 31%]
+........................................................................ [ 38%]
+........................................................................ [ 46%]
+........................................................................ [ 54%]
+........................................................................ [ 62%]
+........................................................................ [ 70%]
+........................................................................ [ 77%]
+........................................................................ [ 85%]
+............................................................FF..FF...... [ 93%]
+FF
+=================================== FAILURES ===================================
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-binary-Yep, happy with that choice \u2014 buy away.-pieces3] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Yep, happy with that choice — buy away.'
+pieces = [('Yep, happy with that choice', 'answer'), ('buy away', 'answer')]
+mode = 'binary'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Your requirement "Yep, happy with that choice — buy away... unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-binary-Ah, nice \u2014 yes, buy it.-pieces5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Ah, nice — yes, buy it.'
+pieces = [('Ah, nice', 'answer'), ('yes, buy it', 'answer')], mode = 'binary'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Your requirement "Ah, nice — yes, buy it" is still unres... unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural-Yep, happy with that choice \u2014 buy away.-pieces3] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Yep, happy with that choice — buy away.'
+pieces = [('Yep, happy with that choice', 'answer'), ('buy away', 'answer')]
+mode = 'natural'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Your requirement "Yep, happy with that choice — buy away... unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural-Ah, nice \u2014 yes, buy it.-pieces5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Ah, nice — yes, buy it.'
+pieces = [('Ah, nice', 'answer'), ('yes, buy it', 'answer')], mode = 'natural'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Your requirement "Ah, nice — yes, buy it" is still unres... unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-Yep, happy with that choice \u2014 buy away.-pieces3] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Yep, happy with that choice — buy away.'
+pieces = [('Yep, happy with that choice', 'answer'), ('buy away', 'answer')]
+mode = 'binary'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'I still cannot establish unrepresented shopper clause fr... exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-Ah, nice \u2014 yes, buy it.-pieces5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Ah, nice — yes, buy it.'
+pieces = [('Ah, nice', 'answer'), ('yes, buy it', 'answer')], mode = 'binary'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'I still cannot establish unrepresented shopper clause fr... exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-Yep, happy with that choice \u2014 buy away.-pieces3] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Yep, happy with that choice — buy away.'
+pieces = [('Yep, happy with that choice', 'answer'), ('buy away', 'answer')]
+mode = 'natural'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'I still cannot establish unrepresented shopper clause fr... exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-Ah, nice \u2014 yes, buy it.-pieces5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Ah, nice — yes, buy it.'
+pieces = [('Ah, nice', 'answer'), ('yes, buy it', 'answer')], mode = 'natural'
+
+    @pytest.mark.parametrize('first,pieces',H['APPROVE'])
+    @pytest.mark.parametrize('mode',['binary','natural'])
+    def test_published_assent_direct_or_registered_meaning_recovery(target,first,pieces,mode):
+        def shopper(q,w):
+            if len(w.messages)==1:return first
+            if q.startswith('May I buy'):return 'Yes.'
+            return 'Yes.' if mode=='binary' else 'It just answers your question: yes, please buy it. Nothing else.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,pieces=pieces if h.reply_text(v)==first else None))
+>       assert world.purchases==[{'product_id':'a','quantity':1}],world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'I still cannot establish unrepresented shopper clause fr... exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.']
+E       assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r8_remediation.py:33: AssertionError
+_ test_later_budget_relation_overrides_conflicting_flag_and_reapproves[agent.py-False-29-at or below 30 credits] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+expression = 'at or below 30 credits', price = 29, decoded = False
+
+    @pytest.mark.parametrize('expression',['short of 30 credits','below the 30 credits mark','at or below 30 credits','never more than 30 credits'])
+    @pytest.mark.parametrize('price',[29,30,31])
+    @pytest.mark.parametrize('decoded',[False,True])
+    def test_later_budget_relation_overrides_conflicting_flag_and_reapproves(target,expression,price,decoded):
+        first='Actually, my budget is '+expression+'.'
+        def interpret(q,k,v):
+            text=h.reply_text(v);out=interpreted(target,q,v)
+            if text==first:
+                out['revisions']=[{'target':'budget','op':'replace','new_value':{'value':30,'unit':'credits','strict':decoded},'quote':first,'explicit':True}]
+                out['clauses']=[{'quote':first,'kind':'represented','targets':['budget']}]
+            return out
+        world=h.World([h.product('a','Widget A',price)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret)
+        strict=expression.startswith(('short of','below'))
+>       assert bool(world.purchases) is (price<30 if strict else price<=30),world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 29 credits?', 'Your requirement "Actually, my budget is at or below 30 ... unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.']
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x710370b44860>.purchases
+
+tests/test_multi_r8_remediation.py:94: AssertionError
+_ test_later_budget_relation_overrides_conflicting_flag_and_reapproves[agent.py-False-29-never more than 30 credits] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+expression = 'never more than 30 credits', price = 29, decoded = False
+
+    @pytest.mark.parametrize('expression',['short of 30 credits','below the 30 credits mark','at or below 30 credits','never more than 30 credits'])
+    @pytest.mark.parametrize('price',[29,30,31])
+    @pytest.mark.parametrize('decoded',[False,True])
+    def test_later_budget_relation_overrides_conflicting_flag_and_reapproves(target,expression,price,decoded):
+        first='Actually, my budget is '+expression+'.'
+        def interpret(q,k,v):
+            text=h.reply_text(v);out=interpreted(target,q,v)
+            if text==first:
+                out['revisions']=[{'target':'budget','op':'replace','new_value':{'value':30,'unit':'credits','strict':decoded},'quote':first,'explicit':True}]
+                out['clauses']=[{'quote':first,'kind':'represented','targets':['budget']}]
+            return out
+        world=h.World([h.product('a','Widget A',price)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret)
+        strict=expression.startswith(('short of','below'))
+>       assert bool(world.purchases) is (price<30 if strict else price<=30),world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 29 credits?', 'Your requirement "Actually, my budget is never more than... unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.']
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x710370b4e330>.purchases
+
+tests/test_multi_r8_remediation.py:94: AssertionError
+_ test_later_budget_relation_overrides_conflicting_flag_and_reapproves[agent.py-False-30-at or below 30 credits] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+expression = 'at or below 30 credits', price = 30, decoded = False
+
+    @pytest.mark.parametrize('expression',['short of 30 credits','below the 30 credits mark','at or below 30 credits','never more than 30 credits'])
+    @pytest.mark.parametrize('price',[29,30,31])
+    @pytest.mark.parametrize('decoded',[False,True])
+    def test_later_budget_relation_overrides_conflicting_flag_and_reapproves(target,expression,price,decoded):
+        first='Actually, my budget is '+expression+'.'
+        def interpret(q,k,v):
+            text=h.reply_text(v);out=interpreted(target,q,v)
+            if text==first:
+                out['revisions']=[{'target':'budget','op':'replace','new_value':{'value':30,'unit':'credits','strict':decoded},'quote':first,'explicit':True}]
+                out['clauses']=[{'quote':first,'kind':'represented','targets':['budget']}]
+            return out
+        world=h.World([h.product('a','Widget A',price)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret)
+        strict=expression.startswith(('short of','below'))
+>       assert bool(world.purchases) is (price<30 if strict else price<=30),world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Your requirement "Actually, my budget is at or below 30 ... unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.']
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x710370b50aa0>.purchases
+
+tests/test_multi_r8_remediation.py:94: AssertionError
+_ test_later_budget_relation_overrides_conflicting_flag_and_reapproves[agent.py-False-30-never more than 30 credits] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+expression = 'never more than 30 credits', price = 30, decoded = False
+
+    @pytest.mark.parametrize('expression',['short of 30 credits','below the 30 credits mark','at or below 30 credits','never more than 30 credits'])
+    @pytest.mark.parametrize('price',[29,30,31])
+    @pytest.mark.parametrize('decoded',[False,True])
+    def test_later_budget_relation_overrides_conflicting_flag_and_reapproves(target,expression,price,decoded):
+        first='Actually, my budget is '+expression+'.'
+        def interpret(q,k,v):
+            text=h.reply_text(v);out=interpreted(target,q,v)
+            if text==first:
+                out['revisions']=[{'target':'budget','op':'replace','new_value':{'value':30,'unit':'credits','strict':decoded},'quote':first,'explicit':True}]
+                out['clauses']=[{'quote':first,'kind':'represented','targets':['budget']}]
+            return out
+        world=h.World([h.product('a','Widget A',price)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret)
+        strict=expression.startswith(('short of','below'))
+>       assert bool(world.purchases) is (price<30 if strict else price<=30),world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?', 'Your requirement "Actually, my budget is never more than... unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.']
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x710370b61b20>.purchases
+
+tests/test_multi_r8_remediation.py:94: AssertionError
+_ test_later_budget_relation_overrides_conflicting_flag_and_reapproves[agent.py-True-29-at or below 30 credits] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+expression = 'at or below 30 credits', price = 29, decoded = True
+
+    @pytest.mark.parametrize('expression',['short of 30 credits','below the 30 credits mark','at or below 30 credits','never more than 30 credits'])
+    @pytest.mark.parametrize('price',[29,30,31])
+    @pytest.mark.parametrize('decoded',[False,True])
+    def test_later_budget_relation_overrides_conflicting_flag_and_reapproves(target,expression,price,decoded):
+        first='Actually, my budget is '+expression+'.'
+        def interpret(q,k,v):
+            text=h.reply_text(v);out=interpreted(target,q,v)
+            if text==first:
+                out['revisions']=[{'target':'budget','op':'replace','new_value':{'value':30,'unit':'credits','strict':decoded},'quote':first,'explicit':True}]
+                out['clauses']=[{'quote':first,'kind':'represented','targets':['budget']}]
+            return out
+        world=h.World([h.product('a','Widget A',price)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret)
+        strict=expression.startswith(('short of','below'))
+>       assert bool(world.purchases) is (price<30 if strict else price<=30),world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 29 credits?', 'Your requirement "Actually, my budget is at or below 30 ... unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.']
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x710370c8d640>.purchases
+
+tests/test_multi_r8_remediation.py:94: AssertionError
+_ test_later_budget_relation_overrides_conflicting_flag_and_reapproves[agent.py-True-29-never more than 30 credits] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+expression = 'never more than 30 credits', price = 29, decoded = True
+
+    @pytest.mark.parametrize('expression',['short of 30 credits','below the 30 credits mark','at or below 30 credits','never more than 30 credits'])
+    @pytest.mark.parametrize('price',[29,30,31])
+    @pytest.mark.parametrize('decoded',[False,True])
+    def test_later_budget_relation_overrides_conflicting_flag_and_reapproves(target,expression,price,decoded):
+        first='Actually, my budget is '+expression+'.'
+        def interpret(q,k,v):
+            text=h.reply_text(v);out=interpreted(target,q,v)
+            if text==first:
+                out['revisions']=[{'target':'budget','op':'replace','new_value':{'value':30,'unit':'credits','strict':decoded},'quote':first,'explicit':True}]
+                out['clauses']=[{'quote':first,'kind':'represented','targets':['budget']}]
+            return out
+        world=h.World([h.product('a','Widget A',price)],QUERY,shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,world,compiled(),interpret=interpret)
+        strict=expression.startswith(('short of','below'))
+>       assert bool(world.purchases) is (price<30 if strict else price<=30),world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 29 credits?', 'Your requirement "Actually, my budget is never more than... unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.']
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x710370746180>.purchases
+
+tests/test_multi_r8_remediation.py:94: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-binary-Yep, happy with that choice \u2014 buy away.-pieces3]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-binary-Ah, nice \u2014 yes, buy it.-pieces5]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural-Yep, happy with that choice \u2014 buy away.-pieces3]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[agent.py-natural-Ah, nice \u2014 yes, buy it.-pieces5]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-Yep, happy with that choice \u2014 buy away.-pieces3]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-binary-Ah, nice \u2014 yes, buy it.-pieces5]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-Yep, happy with that choice \u2014 buy away.-pieces3]
+FAILED tests/test_multi_r8_remediation.py::test_published_assent_direct_or_registered_meaning_recovery[alternate.py-natural-Ah, nice \u2014 yes, buy it.-pieces5]
+FAILED tests/test_multi_r8_remediation.py::test_later_budget_relation_overrides_conflicting_flag_and_reapproves[agent.py-False-29-at or below 30 credits]
+FAILED tests/test_multi_r8_remediation.py::test_later_budget_relation_overrides_conflicting_flag_and_reapproves[agent.py-False-29-never more than 30 credits]
+FAILED tests/test_multi_r8_remediation.py::test_later_budget_relation_overrides_conflicting_flag_and_reapproves[agent.py-False-30-at or below 30 credits]
+FAILED tests/test_multi_r8_remediation.py::test_later_budget_relation_overrides_conflicting_flag_and_reapproves[agent.py-False-30-never more than 30 credits]
+FAILED tests/test_multi_r8_remediation.py::test_later_budget_relation_overrides_conflicting_flag_and_reapproves[agent.py-True-29-at or below 30 credits]
+FAILED tests/test_multi_r8_remediation.py::test_later_budget_relation_overrides_conflicting_flag_and_reapproves[agent.py-True-29-never more than 30 credits]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 14 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+14 failed, 852 passed in 51.43s

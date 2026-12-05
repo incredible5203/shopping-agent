@@ -1,0 +1,597 @@
+[
+  {
+    "first": "Ah, nice \u2014 yes, buy it.",
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 29 credits?",
+        "Ah, nice \u2014 yes, buy it."
+      ],
+      [
+        "Your requirement \"Ah, nice \u2014 yes, buy it\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes."
+      ]
+    ],
+    "purchases": [],
+    "pending": [
+      {
+        "target": "unrepresented shopper clause",
+        "detail": "Ah, nice \u2014 yes, buy it",
+        "clause": "Ah, nice \u2014 yes, buy it",
+        "quote": "Ah, nice \u2014 yes, buy it.",
+        "source": "5",
+        "detail_only": true,
+        "source_residual": true,
+        "reply_scope": false,
+        "task_pace": false,
+        "attempted": true
+      }
+    ],
+    "accounting": {
+      "5": {
+        "covered": [],
+        "clauses": [],
+        "question": "May I buy 1 x Widget A (ID a); final payable 29 credits?",
+        "question_kind": "approval",
+        "payable": "29",
+        "unit": "credits",
+        "proposal_witness": {
+          "lines": [
+            {
+              "item": "1",
+              "id": "a",
+              "sku": "",
+              "quantity": 1
+            }
+          ],
+          "basket": "[0,[[\"1\",\"a\",\"\",1,2]]]",
+          "approval": "[\"[0,[[\\\"1\\\",\\\"a\\\",\\\"\\\",1,2]]]\",{\"quote\":\"100 credits\",\"strict\":false,\"unit\":\"credits\",\"value\":100},{\"criteria\":[],\"mode\":\"none\",\"scope\":\"item\"},null,[\"29\",\"credits\"],{},{},[],[],{}]",
+          "revision": 0
+        },
+        "text": "Ah, nice \u2014 yes, buy it.",
+        "items": [
+          "1"
+        ],
+        "response_target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"29\",\"proposal\":\"9821fecb3634c807019adba72bdf4bc060b48d8ed5cd855e476fd9ce88104f76\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 29 credits?\",\"revision\":0,\"source\":\"5\",\"unit\":\"credits\"}",
+        "polarity_conflict": false,
+        "legacy_decision": false,
+        "overt_refusal": false,
+        "source_decision": null,
+        "answer": true,
+        "dispositions": [
+          {
+            "kind": "answer",
+            "quote": "Ah, nice \u2014 yes, buy it.",
+            "targets": [],
+            "basis": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 29 credits?",
+              "scope": "current_proposal",
+              "items": [
+                "1"
+              ],
+              "act": "approve"
+            }
+          }
+        ],
+        "bound_direction": true,
+        "answer_events": [
+          {
+            "quote": "Ah, nice \u2014 yes, buy it.",
+            "span": [
+              0,
+              23
+            ],
+            "question": "May I buy 1 x Widget A (ID a); final payable 29 credits?",
+            "act": "approve",
+            "items": [
+              "1"
+            ],
+            "arguments": {
+              "role": "source_owned_proposal_act",
+              "decision": true,
+              "target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"29\",\"proposal\":\"9821fecb3634c807019adba72bdf4bc060b48d8ed5cd855e476fd9ce88104f76\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 29 credits?\",\"revision\":0,\"source\":\"5\",\"unit\":\"credits\"}",
+              "units": [
+                {
+                  "quote": "yes",
+                  "span": [
+                    11,
+                    14
+                  ],
+                  "role": "locally_bound_act",
+                  "arguments": [
+                    "current_proposal"
+                  ],
+                  "legacy": [
+                    {
+                      "role": "literal_response",
+                      "text": "",
+                      "decision": true
+                    }
+                  ]
+                },
+                {
+                  "quote": "buy it",
+                  "span": [
+                    16,
+                    22
+                  ],
+                  "role": "locally_bound_act",
+                  "arguments": [
+                    "current_proposal"
+                  ],
+                  "legacy": [
+                    {
+                      "role": "deictic_command",
+                      "object": "current_proposal",
+                      "text": "buy it",
+                      "decision": true
+                    }
+                  ]
+                }
+              ],
+              "residual": [
+                {
+                  "quote": "Ah",
+                  "span": [
+                    0,
+                    2
+                  ]
+                },
+                {
+                  "quote": "nice",
+                  "span": [
+                    4,
+                    8
+                  ]
+                }
+              ],
+              "ownership": []
+            }
+          }
+        ]
+      },
+      "6": {
+        "covered": [
+          [
+            0,
+            3
+          ]
+        ],
+        "clauses": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "quote": "Yes",
+            "kind": "validated",
+            "model_dispositions": 0
+          }
+        ],
+        "question": "Your requirement \"Ah, nice \u2014 yes, buy it\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "question_kind": "need_detail",
+        "text": "Yes.",
+        "items": null,
+        "response_target": "{\"items\":null,\"kind\":\"need_detail\",\"lines\":null,\"payable\":null,\"proposal\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"question\":\"Your requirement \\\"Ah, nice \u2014 yes, buy it\\\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.\",\"revision\":0,\"source\":\"6\",\"unit\":null}",
+        "polarity_conflict": false,
+        "legacy_decision": true,
+        "overt_refusal": false,
+        "source_decision": null,
+        "answer": true
+      }
+    },
+    "budget": {
+      "value": 100,
+      "unit": "credits",
+      "quote": "100 credits",
+      "strict": false
+    }
+  },
+  {
+    "first": "Actually, my budget is never more than 30 credits.",
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 29 credits?",
+        "Actually, my budget is never more than 30 credits."
+      ],
+      [
+        "Your requirement \"Actually, my budget is never more than 30 credits\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes."
+      ]
+    ],
+    "purchases": [],
+    "pending": [
+      {
+        "target": "unrepresented shopper clause",
+        "detail": "Actually, my budget is never more than 30 credits",
+        "clause": "Actually, my budget is never more than 30 credits",
+        "quote": "Actually, my budget is never more than 30 credits.",
+        "source": "5",
+        "detail_only": true,
+        "source_residual": true,
+        "reply_scope": false,
+        "task_pace": false,
+        "attempted": true
+      }
+    ],
+    "accounting": {
+      "5": {
+        "covered": [],
+        "clauses": [],
+        "question": "May I buy 1 x Widget A (ID a); final payable 29 credits?",
+        "question_kind": "approval",
+        "payable": "29",
+        "unit": "credits",
+        "proposal_witness": {
+          "lines": [
+            {
+              "item": "1",
+              "id": "a",
+              "sku": "",
+              "quantity": 1
+            }
+          ],
+          "basket": "[0,[[\"1\",\"a\",\"\",1,2]]]",
+          "approval": "[\"[0,[[\\\"1\\\",\\\"a\\\",\\\"\\\",1,2]]]\",{\"quote\":\"100 credits\",\"strict\":false,\"unit\":\"credits\",\"value\":100},{\"criteria\":[],\"mode\":\"none\",\"scope\":\"item\"},null,[\"29\",\"credits\"],{},{},[],[],{}]",
+          "revision": 0
+        },
+        "text": "Actually, my budget is never more than 30 credits.",
+        "items": [
+          "1"
+        ],
+        "response_target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"29\",\"proposal\":\"9821fecb3634c807019adba72bdf4bc060b48d8ed5cd855e476fd9ce88104f76\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 29 credits?\",\"revision\":0,\"source\":\"5\",\"unit\":\"credits\"}",
+        "polarity_conflict": false,
+        "legacy_decision": true,
+        "overt_refusal": false,
+        "source_decision": null,
+        "answer": true,
+        "dispositions": [
+          {
+            "quote": "Actually, my budget is never more than 30 credits.",
+            "kind": "represented",
+            "targets": [
+              "budget"
+            ]
+          }
+        ]
+      },
+      "6": {
+        "covered": [
+          [
+            0,
+            3
+          ]
+        ],
+        "clauses": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "quote": "Yes",
+            "kind": "validated",
+            "model_dispositions": 0
+          }
+        ],
+        "question": "Your requirement \"Actually, my budget is never more than 30 credits\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "question_kind": "need_detail",
+        "text": "Yes.",
+        "items": null,
+        "response_target": "{\"items\":null,\"kind\":\"need_detail\",\"lines\":null,\"payable\":null,\"proposal\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"question\":\"Your requirement \\\"Actually, my budget is never more than 30 credits\\\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.\",\"revision\":0,\"source\":\"6\",\"unit\":null}",
+        "polarity_conflict": false,
+        "legacy_decision": true,
+        "overt_refusal": false,
+        "source_decision": null,
+        "answer": true
+      }
+    },
+    "budget": {
+      "value": 100,
+      "unit": "credits",
+      "quote": "100 credits",
+      "strict": false
+    }
+  },
+  {
+    "first": "Nah, that's not the one.",
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 29 credits?",
+        "Nah, that's not the one."
+      ],
+      [
+        "Your requirement \"Nah, that's not the one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes."
+      ]
+    ],
+    "purchases": [],
+    "pending": [
+      {
+        "target": "unrepresented shopper clause",
+        "detail": "Nah, that's not the one",
+        "clause": "Nah, that's not the one",
+        "quote": "Nah, that's not the one.",
+        "source": "5",
+        "detail_only": true,
+        "source_residual": true,
+        "reply_scope": false,
+        "task_pace": false,
+        "attempted": true
+      }
+    ],
+    "accounting": {
+      "5": {
+        "covered": [],
+        "clauses": [],
+        "question": "May I buy 1 x Widget A (ID a); final payable 29 credits?",
+        "question_kind": "approval",
+        "payable": "29",
+        "unit": "credits",
+        "proposal_witness": {
+          "lines": [
+            {
+              "item": "1",
+              "id": "a",
+              "sku": "",
+              "quantity": 1
+            }
+          ],
+          "basket": "[0,[[\"1\",\"a\",\"\",1,2]]]",
+          "approval": "[\"[0,[[\\\"1\\\",\\\"a\\\",\\\"\\\",1,2]]]\",{\"quote\":\"100 credits\",\"strict\":false,\"unit\":\"credits\",\"value\":100},{\"criteria\":[],\"mode\":\"none\",\"scope\":\"item\"},null,[\"29\",\"credits\"],{},{},[],[],{}]",
+          "revision": 0
+        },
+        "text": "Nah, that's not the one.",
+        "items": [
+          "1"
+        ],
+        "response_target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"29\",\"proposal\":\"9821fecb3634c807019adba72bdf4bc060b48d8ed5cd855e476fd9ce88104f76\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 29 credits?\",\"revision\":0,\"source\":\"5\",\"unit\":\"credits\"}",
+        "polarity_conflict": false,
+        "legacy_decision": false,
+        "overt_refusal": true,
+        "source_decision": false,
+        "answer": false,
+        "dispositions": [
+          {
+            "kind": "answer",
+            "quote": "Nah, that's not the one.",
+            "targets": [],
+            "basis": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 29 credits?",
+              "scope": "current_proposal",
+              "items": [
+                "1"
+              ],
+              "act": "refuse"
+            }
+          }
+        ],
+        "bound_direction": false,
+        "answer_events": [
+          {
+            "quote": "Nah, that's not the one.",
+            "span": [
+              0,
+              24
+            ],
+            "question": "May I buy 1 x Widget A (ID a); final payable 29 credits?",
+            "act": "refuse",
+            "items": [
+              "1"
+            ],
+            "arguments": {
+              "role": "source_owned_proposal_act",
+              "decision": false,
+              "target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"29\",\"proposal\":\"9821fecb3634c807019adba72bdf4bc060b48d8ed5cd855e476fd9ce88104f76\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 29 credits?\",\"revision\":0,\"source\":\"5\",\"unit\":\"credits\"}",
+              "units": [
+                {
+                  "quote": "Nah",
+                  "span": [
+                    0,
+                    3
+                  ],
+                  "role": "locally_bound_act",
+                  "arguments": [
+                    "current_proposal"
+                  ],
+                  "legacy": [
+                    {
+                      "role": "literal_response",
+                      "text": "",
+                      "decision": false
+                    }
+                  ]
+                }
+              ],
+              "residual": [
+                {
+                  "quote": "that's not the one",
+                  "span": [
+                    5,
+                    23
+                  ]
+                }
+              ],
+              "ownership": []
+            }
+          }
+        ]
+      },
+      "6": {
+        "covered": [
+          [
+            0,
+            3
+          ]
+        ],
+        "clauses": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "quote": "Yes",
+            "kind": "validated",
+            "model_dispositions": 0
+          }
+        ],
+        "question": "Your requirement \"Nah, that's not the one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "question_kind": "need_detail",
+        "text": "Yes.",
+        "items": null,
+        "response_target": "{\"items\":null,\"kind\":\"need_detail\",\"lines\":null,\"payable\":null,\"proposal\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"question\":\"Your requirement \\\"Nah, that's not the one\\\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.\",\"revision\":0,\"source\":\"6\",\"unit\":null}",
+        "polarity_conflict": false,
+        "legacy_decision": true,
+        "overt_refusal": false,
+        "source_decision": null,
+        "answer": true
+      }
+    },
+    "budget": {
+      "value": 100,
+      "unit": "credits",
+      "quote": "100 credits",
+      "strict": false
+    }
+  },
+  {
+    "first": "Let's not go with that.",
+    "messages": [
+      [
+        "May I buy 1 x Widget A (ID a); final payable 29 credits?",
+        "Let's not go with that."
+      ],
+      [
+        "Your requirement \"Let's not go with that\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "Yes."
+      ]
+    ],
+    "purchases": [],
+    "pending": [
+      {
+        "target": "unrepresented shopper clause",
+        "detail": "Let's not go with that",
+        "clause": "Let's not go with that",
+        "quote": "Let's not go with that.",
+        "source": "5",
+        "detail_only": true,
+        "source_residual": true,
+        "reply_scope": false,
+        "task_pace": false,
+        "attempted": true
+      }
+    ],
+    "accounting": {
+      "5": {
+        "covered": [],
+        "clauses": [],
+        "question": "May I buy 1 x Widget A (ID a); final payable 29 credits?",
+        "question_kind": "approval",
+        "payable": "29",
+        "unit": "credits",
+        "proposal_witness": {
+          "lines": [
+            {
+              "item": "1",
+              "id": "a",
+              "sku": "",
+              "quantity": 1
+            }
+          ],
+          "basket": "[0,[[\"1\",\"a\",\"\",1,2]]]",
+          "approval": "[\"[0,[[\\\"1\\\",\\\"a\\\",\\\"\\\",1,2]]]\",{\"quote\":\"100 credits\",\"strict\":false,\"unit\":\"credits\",\"value\":100},{\"criteria\":[],\"mode\":\"none\",\"scope\":\"item\"},null,[\"29\",\"credits\"],{},{},[],[],{}]",
+          "revision": 0
+        },
+        "text": "Let's not go with that.",
+        "items": [
+          "1"
+        ],
+        "response_target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"29\",\"proposal\":\"9821fecb3634c807019adba72bdf4bc060b48d8ed5cd855e476fd9ce88104f76\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 29 credits?\",\"revision\":0,\"source\":\"5\",\"unit\":\"credits\"}",
+        "polarity_conflict": false,
+        "legacy_decision": false,
+        "overt_refusal": false,
+        "source_decision": null,
+        "answer": false,
+        "dispositions": [
+          {
+            "kind": "answer",
+            "quote": "Let's not go with that.",
+            "targets": [],
+            "basis": {
+              "question": "May I buy 1 x Widget A (ID a); final payable 29 credits?",
+              "scope": "current_proposal",
+              "items": [
+                "1"
+              ],
+              "act": "refuse"
+            }
+          }
+        ],
+        "bound_direction": false,
+        "answer_events": [
+          {
+            "quote": "Let's not go with that.",
+            "span": [
+              0,
+              23
+            ],
+            "question": "May I buy 1 x Widget A (ID a); final payable 29 credits?",
+            "act": "refuse",
+            "items": [
+              "1"
+            ],
+            "arguments": {
+              "role": "source_owned_proposal_act",
+              "decision": false,
+              "target": "{\"items\":[\"1\"],\"kind\":\"approval\",\"lines\":[{\"id\":\"a\",\"item\":\"1\",\"quantity\":1,\"sku\":\"\"}],\"payable\":\"29\",\"proposal\":\"9821fecb3634c807019adba72bdf4bc060b48d8ed5cd855e476fd9ce88104f76\",\"question\":\"May I buy 1 x Widget A (ID a); final payable 29 credits?\",\"revision\":0,\"source\":\"5\",\"unit\":\"credits\"}",
+              "units": [],
+              "residual": [
+                {
+                  "quote": "Let's not go with that",
+                  "span": [
+                    0,
+                    22
+                  ]
+                }
+              ],
+              "ownership": []
+            }
+          }
+        ]
+      },
+      "6": {
+        "covered": [
+          [
+            0,
+            3
+          ]
+        ],
+        "clauses": [
+          {
+            "span": [
+              0,
+              3
+            ],
+            "quote": "Yes",
+            "kind": "validated",
+            "model_dispositions": 0
+          }
+        ],
+        "question": "Your requirement \"Let's not go with that\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+        "question_kind": "need_detail",
+        "text": "Yes.",
+        "items": null,
+        "response_target": "{\"items\":null,\"kind\":\"need_detail\",\"lines\":null,\"payable\":null,\"proposal\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"question\":\"Your requirement \\\"Let's not go with that\\\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.\",\"revision\":0,\"source\":\"6\",\"unit\":null}",
+        "polarity_conflict": false,
+        "legacy_decision": true,
+        "overt_refusal": false,
+        "source_decision": null,
+        "answer": true
+      }
+    },
+    "budget": {
+      "value": 100,
+      "unit": "credits",
+      "quote": "100 credits",
+      "strict": false
+    }
+  }
+]

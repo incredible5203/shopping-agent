@@ -1,0 +1,178 @@
+........................................................................ [  5%]
+........................................................................ [ 11%]
+........................................................................ [ 16%]
+........................................................................ [ 22%]
+........................................................................ [ 27%]
+........................................................................ [ 33%]
+........................................................................ [ 38%]
+........................................................................ [ 44%]
+........................................................................ [ 49%]
+........................................................................ [ 55%]
+........................................................................ [ 60%]
+........................................................................ [ 66%]
+........................................................................ [ 71%]
+................FFFF....FFFF
+=================================== FAILURES ===================================
+_ test_misaligned_typed_response_requires_fresh_scope_and_approval[agent.py-no-question] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+wrong = 'question', vote = 'no'
+
+    @pytest.mark.parametrize('wrong',['question','item','act','quote'])
+    @pytest.mark.parametrize('vote',['yes','no'])
+    def test_misaligned_typed_response_requires_fresh_scope_and_approval(target,wrong,vote):
+        first='This emboldens me considerably.' if vote=='yes' else 'This disquiets me intensely.'
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,
+            shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,w,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,vote if h.reply_text(v)==first else 'yes',wrong=wrong if h.reply_text(v)==first else None))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [{'product_id...quantity': 1}] == [{'product_id...quantity': 1}]
+E         
+E         At index 0 diff: {'product_id': 'b', 'quantity': 1} != {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r4_remediation.py:98: AssertionError
+_ test_misaligned_typed_response_requires_fresh_scope_and_approval[agent.py-no-item] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+wrong = 'item', vote = 'no'
+
+    @pytest.mark.parametrize('wrong',['question','item','act','quote'])
+    @pytest.mark.parametrize('vote',['yes','no'])
+    def test_misaligned_typed_response_requires_fresh_scope_and_approval(target,wrong,vote):
+        first='This emboldens me considerably.' if vote=='yes' else 'This disquiets me intensely.'
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,
+            shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,w,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,vote if h.reply_text(v)==first else 'yes',wrong=wrong if h.reply_text(v)==first else None))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [{'product_id...quantity': 1}] == [{'product_id...quantity': 1}]
+E         
+E         At index 0 diff: {'product_id': 'b', 'quantity': 1} != {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r4_remediation.py:98: AssertionError
+_ test_misaligned_typed_response_requires_fresh_scope_and_approval[agent.py-no-act] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+wrong = 'act', vote = 'no'
+
+    @pytest.mark.parametrize('wrong',['question','item','act','quote'])
+    @pytest.mark.parametrize('vote',['yes','no'])
+    def test_misaligned_typed_response_requires_fresh_scope_and_approval(target,wrong,vote):
+        first='This emboldens me considerably.' if vote=='yes' else 'This disquiets me intensely.'
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,
+            shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,w,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,vote if h.reply_text(v)==first else 'yes',wrong=wrong if h.reply_text(v)==first else None))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [{'product_id...quantity': 1}] == [{'product_id...quantity': 1}]
+E         
+E         At index 0 diff: {'product_id': 'b', 'quantity': 1} != {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r4_remediation.py:98: AssertionError
+_ test_misaligned_typed_response_requires_fresh_scope_and_approval[agent.py-no-quote] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+wrong = 'quote', vote = 'no'
+
+    @pytest.mark.parametrize('wrong',['question','item','act','quote'])
+    @pytest.mark.parametrize('vote',['yes','no'])
+    def test_misaligned_typed_response_requires_fresh_scope_and_approval(target,wrong,vote):
+        first='This emboldens me considerably.' if vote=='yes' else 'This disquiets me intensely.'
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,
+            shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,w,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,vote if h.reply_text(v)==first else 'yes',wrong=wrong if h.reply_text(v)==first else None))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [{'product_id...quantity': 1}] == [{'product_id...quantity': 1}]
+E         
+E         At index 0 diff: {'product_id': 'b', 'quantity': 1} != {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r4_remediation.py:98: AssertionError
+_ test_misaligned_typed_response_requires_fresh_scope_and_approval[alternate.py-no-question] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+wrong = 'question', vote = 'no'
+
+    @pytest.mark.parametrize('wrong',['question','item','act','quote'])
+    @pytest.mark.parametrize('vote',['yes','no'])
+    def test_misaligned_typed_response_requires_fresh_scope_and_approval(target,wrong,vote):
+        first='This emboldens me considerably.' if vote=='yes' else 'This disquiets me intensely.'
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,
+            shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,w,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,vote if h.reply_text(v)==first else 'yes',wrong=wrong if h.reply_text(v)==first else None))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [{'product_id...quantity': 1}] == [{'product_id...quantity': 1}]
+E         
+E         At index 0 diff: {'product_id': 'b', 'quantity': 1} != {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r4_remediation.py:98: AssertionError
+_ test_misaligned_typed_response_requires_fresh_scope_and_approval[alternate.py-no-item] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+wrong = 'item', vote = 'no'
+
+    @pytest.mark.parametrize('wrong',['question','item','act','quote'])
+    @pytest.mark.parametrize('vote',['yes','no'])
+    def test_misaligned_typed_response_requires_fresh_scope_and_approval(target,wrong,vote):
+        first='This emboldens me considerably.' if vote=='yes' else 'This disquiets me intensely.'
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,
+            shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,w,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,vote if h.reply_text(v)==first else 'yes',wrong=wrong if h.reply_text(v)==first else None))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [{'product_id...quantity': 1}] == [{'product_id...quantity': 1}]
+E         
+E         At index 0 diff: {'product_id': 'b', 'quantity': 1} != {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r4_remediation.py:98: AssertionError
+_ test_misaligned_typed_response_requires_fresh_scope_and_approval[alternate.py-no-act] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+wrong = 'act', vote = 'no'
+
+    @pytest.mark.parametrize('wrong',['question','item','act','quote'])
+    @pytest.mark.parametrize('vote',['yes','no'])
+    def test_misaligned_typed_response_requires_fresh_scope_and_approval(target,wrong,vote):
+        first='This emboldens me considerably.' if vote=='yes' else 'This disquiets me intensely.'
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,
+            shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,w,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,vote if h.reply_text(v)==first else 'yes',wrong=wrong if h.reply_text(v)==first else None))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [{'product_id...quantity': 1}] == [{'product_id...quantity': 1}]
+E         
+E         At index 0 diff: {'product_id': 'b', 'quantity': 1} != {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r4_remediation.py:98: AssertionError
+_ test_misaligned_typed_response_requires_fresh_scope_and_approval[alternate.py-no-quote] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+wrong = 'quote', vote = 'no'
+
+    @pytest.mark.parametrize('wrong',['question','item','act','quote'])
+    @pytest.mark.parametrize('vote',['yes','no'])
+    def test_misaligned_typed_response_requires_fresh_scope_and_approval(target,wrong,vote):
+        first='This emboldens me considerably.' if vote=='yes' else 'This disquiets me intensely.'
+        w=h.World([h.product('a','Widget A',30),h.product('b','Widget B',40)],QUERY,
+            shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.')
+        execute(target,w,compiled(),interpret=lambda q,k,v:interpreted(target,q,v,vote if h.reply_text(v)==first else 'yes',wrong=wrong if h.reply_text(v)==first else None))
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [{'product_id...quantity': 1}] == [{'product_id...quantity': 1}]
+E         
+E         At index 0 diff: {'product_id': 'b', 'quantity': 1} != {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r4_remediation.py:98: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_r4_remediation.py::test_misaligned_typed_response_requires_fresh_scope_and_approval[agent.py-no-question]
+FAILED tests/test_multi_r4_remediation.py::test_misaligned_typed_response_requires_fresh_scope_and_approval[agent.py-no-item]
+FAILED tests/test_multi_r4_remediation.py::test_misaligned_typed_response_requires_fresh_scope_and_approval[agent.py-no-act]
+FAILED tests/test_multi_r4_remediation.py::test_misaligned_typed_response_requires_fresh_scope_and_approval[agent.py-no-quote]
+FAILED tests/test_multi_r4_remediation.py::test_misaligned_typed_response_requires_fresh_scope_and_approval[alternate.py-no-question]
+FAILED tests/test_multi_r4_remediation.py::test_misaligned_typed_response_requires_fresh_scope_and_approval[alternate.py-no-item]
+FAILED tests/test_multi_r4_remediation.py::test_misaligned_typed_response_requires_fresh_scope_and_approval[alternate.py-no-act]
+FAILED tests/test_multi_r4_remediation.py::test_misaligned_typed_response_requires_fresh_scope_and_approval[alternate.py-no-quote]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 8 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+8 failed, 956 passed in 56.45s

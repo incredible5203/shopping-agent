@@ -1,0 +1,221 @@
+{
+  "valid": true,
+  "candidates": [
+    {
+      "path": "implementations/single_precision/agent.py",
+      "bytes": 308626,
+      "sha256": "e40f13b04ff2a0f162aa1702ef4a3cbead18db6f6434111a77664d5870208614",
+      "preflight": {
+        "bytes": 308626,
+        "sha256": "e40f13b04ff2a0f162aa1702ef4a3cbead18db6f6434111a77664d5870208614",
+        "safety_limit_bytes": 900000,
+        "headroom_bytes": 591374,
+        "utf8": true,
+        "syntax": true,
+        "single_entry_point": true,
+        "local_static_checks": true,
+        "server_acceptance_guaranteed": false
+      },
+      "inference_policy": {
+        "provider": "openrouter",
+        "roles": {
+          "LIGHT": "anthropic/claude-haiku-5.5",
+          "SPECIALIST": "anthropic/claude-sonnet-5",
+          "FALLBACK": "openai/gpt-6-luna"
+        },
+        "reasoning_controls": {
+          "anthropic/claude-haiku-5.5": {
+            "enabled": false
+          },
+          "anthropic/claude-sonnet-5": {
+            "enabled": false
+          },
+          "openai/gpt-6-luna": {
+            "effort": "none"
+          }
+        },
+        "model_override": "approved_roles_only"
+      }
+    },
+    {
+      "path": "implementations/single_precision/alternate.py",
+      "bytes": 233589,
+      "sha256": "733338847d12680cb1db33593b6b8084a340f07f7cd5dc62d025f512627849d6",
+      "preflight": {
+        "bytes": 233589,
+        "sha256": "733338847d12680cb1db33593b6b8084a340f07f7cd5dc62d025f512627849d6",
+        "safety_limit_bytes": 900000,
+        "headroom_bytes": 666411,
+        "utf8": true,
+        "syntax": true,
+        "single_entry_point": true,
+        "local_static_checks": true,
+        "server_acceptance_guaranteed": false
+      },
+      "inference_policy": {
+        "provider": "openrouter",
+        "roles": {
+          "LIGHT": "anthropic/claude-haiku-5.5",
+          "SPECIALIST": "anthropic/claude-sonnet-5",
+          "FALLBACK": "openai/gpt-6-luna"
+        },
+        "reasoning_controls": {
+          "anthropic/claude-haiku-5.5": {
+            "enabled": false
+          },
+          "anthropic/claude-sonnet-5": {
+            "enabled": false
+          },
+          "openai/gpt-6-luna": {
+            "effort": "none"
+          }
+        },
+        "model_override": "approved_roles_only"
+      }
+    },
+    {
+      "path": "implementations/multi_optimizer/agent.py",
+      "bytes": 284504,
+      "sha256": "e6c081d84146def86fe1de305d9c0a558813b03efae45467022d9ab23163843c",
+      "preflight": {
+        "bytes": 284504,
+        "sha256": "e6c081d84146def86fe1de305d9c0a558813b03efae45467022d9ab23163843c",
+        "safety_limit_bytes": 900000,
+        "headroom_bytes": 615496,
+        "utf8": true,
+        "syntax": true,
+        "single_entry_point": true,
+        "local_static_checks": true,
+        "server_acceptance_guaranteed": false
+      },
+      "inference_policy": {
+        "provider": "openrouter",
+        "roles": {
+          "LIGHT": "anthropic/claude-haiku-5.5",
+          "SPECIALIST": "anthropic/claude-sonnet-5",
+          "FALLBACK": "openai/gpt-6-luna"
+        },
+        "reasoning_controls": {
+          "anthropic/claude-haiku-5.5": {
+            "enabled": false
+          },
+          "anthropic/claude-sonnet-5": {
+            "enabled": false
+          },
+          "openai/gpt-6-luna": {
+            "effort": "none"
+          }
+        },
+        "model_override": "approved_roles_only"
+      }
+    },
+    {
+      "path": "implementations/multi_optimizer/alternate.py",
+      "bytes": 199749,
+      "sha256": "e314bbc7dea2f69827002364224767f2180c5930cd4ef2f8bbfac2a59c51abfa",
+      "preflight": {
+        "bytes": 199749,
+        "sha256": "e314bbc7dea2f69827002364224767f2180c5930cd4ef2f8bbfac2a59c51abfa",
+        "safety_limit_bytes": 900000,
+        "headroom_bytes": 700251,
+        "utf8": true,
+        "syntax": true,
+        "single_entry_point": true,
+        "local_static_checks": true,
+        "server_acceptance_guaranteed": false
+      },
+      "inference_policy": {
+        "provider": "openrouter",
+        "roles": {
+          "LIGHT": "anthropic/claude-haiku-5.5",
+          "SPECIALIST": "anthropic/claude-sonnet-5",
+          "FALLBACK": "openai/gpt-6-luna"
+        },
+        "reasoning_controls": {
+          "anthropic/claude-haiku-5.5": {
+            "enabled": false
+          },
+          "anthropic/claude-sonnet-5": {
+            "enabled": false
+          },
+          "openai/gpt-6-luna": {
+            "effort": "none"
+          }
+        },
+        "model_override": "approved_roles_only"
+      }
+    },
+    {
+      "path": "implementations/mixed_adaptive/agent.py",
+      "bytes": 468217,
+      "sha256": "5b4722b1bdf014d0edac19ed7a43629f99cb3254930b3b9d407a01a3de372717",
+      "preflight": {
+        "bytes": 468217,
+        "sha256": "5b4722b1bdf014d0edac19ed7a43629f99cb3254930b3b9d407a01a3de372717",
+        "safety_limit_bytes": 900000,
+        "headroom_bytes": 431783,
+        "utf8": true,
+        "syntax": true,
+        "single_entry_point": true,
+        "local_static_checks": true,
+        "server_acceptance_guaranteed": false
+      },
+      "inference_policy": {
+        "provider": "openrouter",
+        "roles": {
+          "LIGHT": "anthropic/claude-haiku-5.5",
+          "SPECIALIST": "anthropic/claude-sonnet-5",
+          "FALLBACK": "openai/gpt-6-luna"
+        },
+        "reasoning_controls": {
+          "anthropic/claude-haiku-5.5": {
+            "enabled": false
+          },
+          "anthropic/claude-sonnet-5": {
+            "enabled": false
+          },
+          "openai/gpt-6-luna": {
+            "effort": "none"
+          }
+        },
+        "model_override": "approved_roles_only"
+      }
+    },
+    {
+      "path": "implementations/mixed_adaptive/alternate.py",
+      "bytes": 189149,
+      "sha256": "51c4c78a993665cecdd611566537f476c36aab429588121e4ace771e3af05b0b",
+      "preflight": {
+        "bytes": 189149,
+        "sha256": "51c4c78a993665cecdd611566537f476c36aab429588121e4ace771e3af05b0b",
+        "safety_limit_bytes": 900000,
+        "headroom_bytes": 710851,
+        "utf8": true,
+        "syntax": true,
+        "single_entry_point": true,
+        "local_static_checks": true,
+        "server_acceptance_guaranteed": false
+      },
+      "inference_policy": {
+        "provider": "openrouter",
+        "roles": {
+          "LIGHT": "anthropic/claude-haiku-5.5",
+          "SPECIALIST": "anthropic/claude-sonnet-5",
+          "FALLBACK": "openai/gpt-6-luna"
+        },
+        "reasoning_controls": {
+          "anthropic/claude-haiku-5.5": {
+            "enabled": false
+          },
+          "anthropic/claude-sonnet-5": {
+            "enabled": false
+          },
+          "openai/gpt-6-luna": {
+            "effort": "none"
+          }
+        },
+        "model_override": "approved_roles_only"
+      }
+    }
+  ]
+}

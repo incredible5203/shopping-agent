@@ -1,0 +1,117 @@
+{
+  "command": [
+    "/root/.pyenv/versions/3.12.15/bin/python3",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "tests/test_single_alternate_contracts.py",
+    "tests/test_single_precision_v2.py",
+    "tests/test_single_r2_remediation.py",
+    "tests/test_single_r3_remediation.py",
+    "tests/test_single_r4_remediation.py",
+    "tests/test_single_r5_remediation.py",
+    "tests/test_single_r6_remediation.py",
+    "tests/test_single_r7_remediation.py",
+    "tests/test_single_r8_remediation.py",
+    "tests/test_single_round4_remediation.py",
+    "tests/test_single_semantic_update.py",
+    "tests/test_single_six_remediation.py",
+    "tests/test_single_v2_remediation.py",
+    "tests/test_specialist_candidate_parity.py",
+    "tests/test_r3_recorded_tf6.py",
+    "-k",
+    "not multi_optimizer and not mixed_adaptive",
+    "--junitxml=/work/_tensor/oro/private/oro/notes/six-candidate-r8-remediation/single/source-final.xml"
+  ],
+  "cwd": "/work/_tensor/oro/private/oro",
+  "environment": {
+    "PYTHONPATH": "/tmp/oro-private-test-deps",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "ORO_PARITY_ARTIFACTS": "0"
+  },
+  "inputs": {
+    "implementations/single_precision/agent.py": {
+      "bytes": 306902,
+      "sha256": "5954d0e81fd957cfff8056176b8a1a5e49513b8b855607e5f9aa326f818c9747"
+    },
+    "implementations/single_precision/alternate.py": {
+      "bytes": 232419,
+      "sha256": "9c9118b53a3f97f51eba4aec0ac2d3f448f8fe76f64ffdbbcf175ce7d575a11e"
+    },
+    "tests/r3_tf6_world.py": {
+      "bytes": 7787,
+      "sha256": "11778ddfdeef33d1d08349f6a08aa10eb583792d06a3ba722a173832a62de2f3"
+    },
+    "tests/round4_cart_world.py": {
+      "bytes": 6613,
+      "sha256": "a773971836c41bc3eec0c1233b0055d6c58a310e2df62e1baab8d2881f96a1cc"
+    },
+    "tests/test_independent_family_contracts.py": {
+      "bytes": 85885,
+      "sha256": "88fd5dbcaa75662ef1b1079a530e87c0946526a685dad7d429767f482d7d1068"
+    },
+    "tests/test_r3_recorded_tf6.py": {
+      "bytes": 1777,
+      "sha256": "47f68479a7495fab0272dc843349f395c857921087411d88eab0817d644507bf"
+    },
+    "tests/test_single_alternate_contracts.py": {
+      "bytes": 11586,
+      "sha256": "5857dd886adc4c199064a3a3a01181b94d28c867dbe6c590dd305d4e2fa6f683"
+    },
+    "tests/test_single_precision_v2.py": {
+      "bytes": 21686,
+      "sha256": "6a6ad37779d815e67ae632ba2b4c670a0bd6a9c0371ca092762751e803a0c46b"
+    },
+    "tests/test_single_r2_remediation.py": {
+      "bytes": 25688,
+      "sha256": "9da7d7d25c864c57d9dad9bfa9bd14eab57226396da1e18b91ae0af390073a13"
+    },
+    "tests/test_single_r3_remediation.py": {
+      "bytes": 25907,
+      "sha256": "bdb57a58795fbccc5b06395475e7fdf8cccef3ec33df4e5db0bdf08bde5b976a"
+    },
+    "tests/test_single_r4_remediation.py": {
+      "bytes": 21279,
+      "sha256": "e3b5d601dd5048fa68ae6dd50cf353bd42d758af86ed656af2d3f8f3c91f5e42"
+    },
+    "tests/test_single_r5_remediation.py": {
+      "bytes": 17557,
+      "sha256": "b335b6357c50f43e71584d63bd125995448556634495ced871ec7c6caf15c83e"
+    },
+    "tests/test_single_r6_remediation.py": {
+      "bytes": 20444,
+      "sha256": "0871f5ede775fdc2833f2373876adf205d6813378a4884662d399570d986eeff"
+    },
+    "tests/test_single_r7_remediation.py": {
+      "bytes": 18948,
+      "sha256": "320b57f85a299046344a806f9285342bab23b277aca5dc71d76dbbb85a7c1405"
+    },
+    "tests/test_single_r8_remediation.py": {
+      "bytes": 16580,
+      "sha256": "5ad73531241e4b30da9125caca817fdcb0a6f9e1e42b5092cd3eaf6263c1eef6"
+    },
+    "tests/test_single_round4_remediation.py": {
+      "bytes": 22804,
+      "sha256": "9a9d15a75a652a572116b81f9a29806e791006fa684063d6fc364d4ae2bf39b5"
+    },
+    "tests/test_single_semantic_update.py": {
+      "bytes": 25863,
+      "sha256": "1ecdffcd40757275b49b552617e4099b623312d309de31313fcce685ba01c2af"
+    },
+    "tests/test_single_six_remediation.py": {
+      "bytes": 40585,
+      "sha256": "8d8077ffdcb585d3b02a5d660437138fbdd851e34465caaf179894cfc0947068"
+    },
+    "tests/test_single_v2_remediation.py": {
+      "bytes": 17190,
+      "sha256": "b7693b07cf3f4d9b3e9f6f4332c87b22d20e1fe0186872d8d9bb36c9cd47d333"
+    },
+    "tests/test_specialist_candidate_parity.py": {
+      "bytes": 1848,
+      "sha256": "03dff0672b7e57d17305db42341431c4d4af8e4b8f10430931a8aa66063e1911"
+    }
+  },
+  "starting_checkpoint": "fb006ca"
+}

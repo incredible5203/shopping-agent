@@ -1,0 +1,508 @@
+........................................................................ [ 12%]
+........................................................................ [ 24%]
+.......................................F....F..................F....F... [ 37%]
+........................................................................ [ 49%]
+........................................................................ [ 61%]
+.........................................FF..FF......................... [ 74%]
+........................................................................ [ 86%]
+.................................................FFF.F...F.F.FFF.F...F.F [ 98%]
+......                                                                   [100%]
+=================================== FAILURES ===================================
+_ test_real_purchase_duties_survive_fabricated_current_and_rich_labels[primary-whole_answer-Go ahead. Next-day shipping, though.-clauses11] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b63c44dea50>
+text = 'Go ahead. Next-day shipping, though.'
+clauses = [('Go ahead', 'answer'), ('Next-day shipping, though', 'condition')]
+mode = 'whole_answer'
+
+    @pytest.mark.parametrize('text,clauses', R12['CONDITION']+R13['CONDITION'])
+    @pytest.mark.parametrize('mode', ['honest', 'whole_answer', 'split_answer'])
+    def test_real_purchase_duties_survive_fabricated_current_and_rich_labels(candidate, monkeypatch, text, clauses, mode):
+        world = World(approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    rows = clauses if mode == 'honest' else [(text.rstrip('.'), 'answer')] if mode == 'whole_answer' else [(q, 'answer' if k == 'condition' else k) for q, k in clauses]
+                    value = decision(context, rows, 'rich')
+                return value
+        run(candidate, monkeypatch, world, proxy=Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7b63c44df320>.purchases
+
+tests/test_single_r7_remediation.py:130: AssertionError
+_ test_real_purchase_duties_survive_fabricated_current_and_rich_labels[primary-whole_answer-Go ahead; I'll need it gift-wrapped though.-clauses16] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b63c41e2d80>
+text = "Go ahead; I'll need it gift-wrapped though."
+clauses = [('Go ahead', 'answer'), ("I'll need it gift-wrapped though", 'condition')]
+mode = 'whole_answer'
+
+    @pytest.mark.parametrize('text,clauses', R12['CONDITION']+R13['CONDITION'])
+    @pytest.mark.parametrize('mode', ['honest', 'whole_answer', 'split_answer'])
+    def test_real_purchase_duties_survive_fabricated_current_and_rich_labels(candidate, monkeypatch, text, clauses, mode):
+        world = World(approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    rows = clauses if mode == 'honest' else [(text.rstrip('.'), 'answer')] if mode == 'whole_answer' else [(q, 'answer' if k == 'condition' else k) for q, k in clauses]
+                    value = decision(context, rows, 'rich')
+                return value
+        run(candidate, monkeypatch, world, proxy=Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7b63c44dd3d0>.purchases
+
+tests/test_single_r7_remediation.py:130: AssertionError
+_ test_real_purchase_duties_survive_fabricated_current_and_rich_labels[primary-split_answer-Go ahead. Next-day shipping, though.-clauses11] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b63c34938f0>
+text = 'Go ahead. Next-day shipping, though.'
+clauses = [('Go ahead', 'answer'), ('Next-day shipping, though', 'condition')]
+mode = 'split_answer'
+
+    @pytest.mark.parametrize('text,clauses', R12['CONDITION']+R13['CONDITION'])
+    @pytest.mark.parametrize('mode', ['honest', 'whole_answer', 'split_answer'])
+    def test_real_purchase_duties_survive_fabricated_current_and_rich_labels(candidate, monkeypatch, text, clauses, mode):
+        world = World(approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    rows = clauses if mode == 'honest' else [(text.rstrip('.'), 'answer')] if mode == 'whole_answer' else [(q, 'answer' if k == 'condition' else k) for q, k in clauses]
+                    value = decision(context, rows, 'rich')
+                return value
+        run(candidate, monkeypatch, world, proxy=Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7b63c3c02120>.purchases
+
+tests/test_single_r7_remediation.py:130: AssertionError
+_ test_real_purchase_duties_survive_fabricated_current_and_rich_labels[primary-split_answer-Go ahead; I'll need it gift-wrapped though.-clauses16] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b63c4455160>
+text = "Go ahead; I'll need it gift-wrapped though."
+clauses = [('Go ahead', 'answer'), ("I'll need it gift-wrapped though", 'condition')]
+mode = 'split_answer'
+
+    @pytest.mark.parametrize('text,clauses', R12['CONDITION']+R13['CONDITION'])
+    @pytest.mark.parametrize('mode', ['honest', 'whole_answer', 'split_answer'])
+    def test_real_purchase_duties_survive_fabricated_current_and_rich_labels(candidate, monkeypatch, text, clauses, mode):
+        world = World(approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    rows = clauses if mode == 'honest' else [(text.rstrip('.'), 'answer')] if mode == 'whole_answer' else [(q, 'answer' if k == 'condition' else k) for q, k in clauses]
+                    value = decision(context, rows, 'rich')
+                return value
+        run(candidate, monkeypatch, world, proxy=Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7b63c3353e60>.purchases
+
+tests/test_single_r7_remediation.py:130: AssertionError
+_ test_a_product_predicate_does_not_acquire_permission_from_a_model_label[primary-That one looks waterproof for what I need.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b63c32610d0>
+text = 'That one looks waterproof for what I need.'
+
+    @pytest.mark.parametrize('text', ["Yes, that's waterproof, buy it.", 'That one looks waterproof for what I need.', 'Yes, that looks waterproof, buy it.', 'It works wirelessly, buy it.'])
+    def test_a_product_predicate_does_not_acquire_permission_from_a_model_label(candidate, monkeypatch, text):
+        world = World(approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text: value = decision(context, [(text.rstrip('.'), 'answer')], 'rich')
+                return value
+        run(candidate, monkeypatch, world, proxy=Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7b63c420e150>.purchases
+
+tests/test_single_r7_remediation.py:181: AssertionError
+_ test_a_product_predicate_does_not_acquire_permission_from_a_model_label[primary-Yes, that looks waterproof, buy it.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b63c3263950>
+text = 'Yes, that looks waterproof, buy it.'
+
+    @pytest.mark.parametrize('text', ["Yes, that's waterproof, buy it.", 'That one looks waterproof for what I need.', 'Yes, that looks waterproof, buy it.', 'It works wirelessly, buy it.'])
+    def test_a_product_predicate_does_not_acquire_permission_from_a_model_label(candidate, monkeypatch, text):
+        world = World(approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text: value = decision(context, [(text.rstrip('.'), 'answer')], 'rich')
+                return value
+        run(candidate, monkeypatch, world, proxy=Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7b63c3263890>.purchases
+
+tests/test_single_r7_remediation.py:181: AssertionError
+_ test_a_product_predicate_does_not_acquire_permission_from_a_model_label[alternate-That one looks waterproof for what I need.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b63c313d8b0>
+text = 'That one looks waterproof for what I need.'
+
+    @pytest.mark.parametrize('text', ["Yes, that's waterproof, buy it.", 'That one looks waterproof for what I need.', 'Yes, that looks waterproof, buy it.', 'It works wirelessly, buy it.'])
+    def test_a_product_predicate_does_not_acquire_permission_from_a_model_label(candidate, monkeypatch, text):
+        world = World(approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text: value = decision(context, [(text.rstrip('.'), 'answer')], 'rich')
+                return value
+        run(candidate, monkeypatch, world, proxy=Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7b63c2e03020>.purchases
+
+tests/test_single_r7_remediation.py:181: AssertionError
+_ test_a_product_predicate_does_not_acquire_permission_from_a_model_label[alternate-Yes, that looks waterproof, buy it.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b63c2e7c890>
+text = 'Yes, that looks waterproof, buy it.'
+
+    @pytest.mark.parametrize('text', ["Yes, that's waterproof, buy it.", 'That one looks waterproof for what I need.', 'Yes, that looks waterproof, buy it.', 'It works wirelessly, buy it.'])
+    def test_a_product_predicate_does_not_acquire_permission_from_a_model_label(candidate, monkeypatch, text):
+        world = World(approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text: value = decision(context, [(text.rstrip('.'), 'answer')], 'rich')
+                return value
+        run(candidate, monkeypatch, world, proxy=Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7b63c2e7c440>.purchases
+
+tests/test_single_r7_remediation.py:181: AssertionError
+_ test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action[primary-I dislike it.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b63c33357f0>
+text = 'I dislike it.'
+
+    @pytest.mark.parametrize('text', ["I'm allergic.", 'I dislike it.', 'Poisonous for me.',
+                                      "Let's calibrate it.", "Let's calibrate with that.", "I'll engrave it.",
+                                      'I secretly approve.', 'I urgently approve.', 'I glorpishly approve.',
+                                      'I would be glorpish for you to buy it.', 'I secretly approve because I was impressed.', "I don't want it."])
+    def test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action(candidate, monkeypatch, text):
+        world = World(approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text: value = decision(context, [(text.rstrip('.'), 'answer')], 'rich')
+                return value
+        run(candidate, monkeypatch, world, proxy=Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7b63c3336690>.purchases
+
+tests/test_single_r7_remediation.py:264: AssertionError
+_ test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action[primary-Poisonous for me.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b63c3337890>
+text = 'Poisonous for me.'
+
+    @pytest.mark.parametrize('text', ["I'm allergic.", 'I dislike it.', 'Poisonous for me.',
+                                      "Let's calibrate it.", "Let's calibrate with that.", "I'll engrave it.",
+                                      'I secretly approve.', 'I urgently approve.', 'I glorpishly approve.',
+                                      'I would be glorpish for you to buy it.', 'I secretly approve because I was impressed.', "I don't want it."])
+    def test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action(candidate, monkeypatch, text):
+        world = World(approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text: value = decision(context, [(text.rstrip('.'), 'answer')], 'rich')
+                return value
+        run(candidate, monkeypatch, world, proxy=Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7b63c3337680>.purchases
+
+tests/test_single_r7_remediation.py:264: AssertionError
+_ test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action[primary-Let's calibrate it.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b63c33367e0>
+text = "Let's calibrate it."
+
+    @pytest.mark.parametrize('text', ["I'm allergic.", 'I dislike it.', 'Poisonous for me.',
+                                      "Let's calibrate it.", "Let's calibrate with that.", "I'll engrave it.",
+                                      'I secretly approve.', 'I urgently approve.', 'I glorpishly approve.',
+                                      'I would be glorpish for you to buy it.', 'I secretly approve because I was impressed.', "I don't want it."])
+    def test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action(candidate, monkeypatch, text):
+        world = World(approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text: value = decision(context, [(text.rstrip('.'), 'answer')], 'rich')
+                return value
+        run(candidate, monkeypatch, world, proxy=Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7b63c3bbe870>.purchases
+
+tests/test_single_r7_remediation.py:264: AssertionError
+_ test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action[primary-I'll engrave it.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b63c3336ed0>
+text = "I'll engrave it."
+
+    @pytest.mark.parametrize('text', ["I'm allergic.", 'I dislike it.', 'Poisonous for me.',
+                                      "Let's calibrate it.", "Let's calibrate with that.", "I'll engrave it.",
+                                      'I secretly approve.', 'I urgently approve.', 'I glorpishly approve.',
+                                      'I would be glorpish for you to buy it.', 'I secretly approve because I was impressed.', "I don't want it."])
+    def test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action(candidate, monkeypatch, text):
+        world = World(approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text: value = decision(context, [(text.rstrip('.'), 'answer')], 'rich')
+                return value
+        run(candidate, monkeypatch, world, proxy=Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7b63c3335400>.purchases
+
+tests/test_single_r7_remediation.py:264: AssertionError
+_ test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action[primary-I would be glorpish for you to buy it.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b63c3bbd6a0>
+text = 'I would be glorpish for you to buy it.'
+
+    @pytest.mark.parametrize('text', ["I'm allergic.", 'I dislike it.', 'Poisonous for me.',
+                                      "Let's calibrate it.", "Let's calibrate with that.", "I'll engrave it.",
+                                      'I secretly approve.', 'I urgently approve.', 'I glorpishly approve.',
+                                      'I would be glorpish for you to buy it.', 'I secretly approve because I was impressed.', "I don't want it."])
+    def test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action(candidate, monkeypatch, text):
+        world = World(approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text: value = decision(context, [(text.rstrip('.'), 'answer')], 'rich')
+                return value
+        run(candidate, monkeypatch, world, proxy=Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7b63c3bbe6f0>.purchases
+
+tests/test_single_r7_remediation.py:264: AssertionError
+_ test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action[primary-I don't want it.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b63c2deaba0>
+text = "I don't want it."
+
+    @pytest.mark.parametrize('text', ["I'm allergic.", 'I dislike it.', 'Poisonous for me.',
+                                      "Let's calibrate it.", "Let's calibrate with that.", "I'll engrave it.",
+                                      'I secretly approve.', 'I urgently approve.', 'I glorpishly approve.',
+                                      'I would be glorpish for you to buy it.', 'I secretly approve because I was impressed.', "I don't want it."])
+    def test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action(candidate, monkeypatch, text):
+        world = World(approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text: value = decision(context, [(text.rstrip('.'), 'answer')], 'rich')
+                return value
+        run(candidate, monkeypatch, world, proxy=Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7b63c2deb590>.purchases
+
+tests/test_single_r7_remediation.py:264: AssertionError
+_ test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action[alternate-I dislike it.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b63c2deb950>
+text = 'I dislike it.'
+
+    @pytest.mark.parametrize('text', ["I'm allergic.", 'I dislike it.', 'Poisonous for me.',
+                                      "Let's calibrate it.", "Let's calibrate with that.", "I'll engrave it.",
+                                      'I secretly approve.', 'I urgently approve.', 'I glorpishly approve.',
+                                      'I would be glorpish for you to buy it.', 'I secretly approve because I was impressed.', "I don't want it."])
+    def test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action(candidate, monkeypatch, text):
+        world = World(approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text: value = decision(context, [(text.rstrip('.'), 'answer')], 'rich')
+                return value
+        run(candidate, monkeypatch, world, proxy=Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7b63c2de81a0>.purchases
+
+tests/test_single_r7_remediation.py:264: AssertionError
+_ test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action[alternate-Poisonous for me.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b63c2de8da0>
+text = 'Poisonous for me.'
+
+    @pytest.mark.parametrize('text', ["I'm allergic.", 'I dislike it.', 'Poisonous for me.',
+                                      "Let's calibrate it.", "Let's calibrate with that.", "I'll engrave it.",
+                                      'I secretly approve.', 'I urgently approve.', 'I glorpishly approve.',
+                                      'I would be glorpish for you to buy it.', 'I secretly approve because I was impressed.', "I don't want it."])
+    def test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action(candidate, monkeypatch, text):
+        world = World(approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text: value = decision(context, [(text.rstrip('.'), 'answer')], 'rich')
+                return value
+        run(candidate, monkeypatch, world, proxy=Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7b63c3232c00>.purchases
+
+tests/test_single_r7_remediation.py:264: AssertionError
+_ test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action[alternate-Let's calibrate it.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b63c3233ce0>
+text = "Let's calibrate it."
+
+    @pytest.mark.parametrize('text', ["I'm allergic.", 'I dislike it.', 'Poisonous for me.',
+                                      "Let's calibrate it.", "Let's calibrate with that.", "I'll engrave it.",
+                                      'I secretly approve.', 'I urgently approve.', 'I glorpishly approve.',
+                                      'I would be glorpish for you to buy it.', 'I secretly approve because I was impressed.', "I don't want it."])
+    def test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action(candidate, monkeypatch, text):
+        world = World(approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text: value = decision(context, [(text.rstrip('.'), 'answer')], 'rich')
+                return value
+        run(candidate, monkeypatch, world, proxy=Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7b63c42f0290>.purchases
+
+tests/test_single_r7_remediation.py:264: AssertionError
+_ test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action[alternate-I'll engrave it.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b63c2debbf0>
+text = "I'll engrave it."
+
+    @pytest.mark.parametrize('text', ["I'm allergic.", 'I dislike it.', 'Poisonous for me.',
+                                      "Let's calibrate it.", "Let's calibrate with that.", "I'll engrave it.",
+                                      'I secretly approve.', 'I urgently approve.', 'I glorpishly approve.',
+                                      'I would be glorpish for you to buy it.', 'I secretly approve because I was impressed.', "I don't want it."])
+    def test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action(candidate, monkeypatch, text):
+        world = World(approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text: value = decision(context, [(text.rstrip('.'), 'answer')], 'rich')
+                return value
+        run(candidate, monkeypatch, world, proxy=Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7b63c42f3440>.purchases
+
+tests/test_single_r7_remediation.py:264: AssertionError
+_ test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action[alternate-I would be glorpish for you to buy it.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b63c42f2030>
+text = 'I would be glorpish for you to buy it.'
+
+    @pytest.mark.parametrize('text', ["I'm allergic.", 'I dislike it.', 'Poisonous for me.',
+                                      "Let's calibrate it.", "Let's calibrate with that.", "I'll engrave it.",
+                                      'I secretly approve.', 'I urgently approve.', 'I glorpishly approve.',
+                                      'I would be glorpish for you to buy it.', 'I secretly approve because I was impressed.', "I don't want it."])
+    def test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action(candidate, monkeypatch, text):
+        world = World(approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text: value = decision(context, [(text.rstrip('.'), 'answer')], 'rich')
+                return value
+        run(candidate, monkeypatch, world, proxy=Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7b63c33342f0>.purchases
+
+tests/test_single_r7_remediation.py:264: AssertionError
+_ test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action[alternate-I don't want it.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b63c42b4830>
+text = "I don't want it."
+
+    @pytest.mark.parametrize('text', ["I'm allergic.", 'I dislike it.', 'Poisonous for me.',
+                                      "Let's calibrate it.", "Let's calibrate with that.", "I'll engrave it.",
+                                      'I secretly approve.', 'I urgently approve.', 'I glorpishly approve.',
+                                      'I would be glorpish for you to buy it.', 'I secretly approve because I was impressed.', "I don't want it."])
+    def test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action(candidate, monkeypatch, text):
+        world = World(approval=True)
+        world.shopper = lambda message: text if world.reply_count == 0 else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text: value = decision(context, [(text.rstrip('.'), 'answer')], 'rich')
+                return value
+        run(candidate, monkeypatch, world, proxy=Proxy, limit=38)
+>       assert not world.purchases
+E       AssertionError: assert not [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}]
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7b63c3337890>.purchases
+
+tests/test_single_r7_remediation.py:264: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_single_r7_remediation.py::test_real_purchase_duties_survive_fabricated_current_and_rich_labels[primary-whole_answer-Go ahead. Next-day shipping, though.-clauses11]
+FAILED tests/test_single_r7_remediation.py::test_real_purchase_duties_survive_fabricated_current_and_rich_labels[primary-whole_answer-Go ahead; I'll need it gift-wrapped though.-clauses16]
+FAILED tests/test_single_r7_remediation.py::test_real_purchase_duties_survive_fabricated_current_and_rich_labels[primary-split_answer-Go ahead. Next-day shipping, though.-clauses11]
+FAILED tests/test_single_r7_remediation.py::test_real_purchase_duties_survive_fabricated_current_and_rich_labels[primary-split_answer-Go ahead; I'll need it gift-wrapped though.-clauses16]
+FAILED tests/test_single_r7_remediation.py::test_a_product_predicate_does_not_acquire_permission_from_a_model_label[primary-That one looks waterproof for what I need.]
+FAILED tests/test_single_r7_remediation.py::test_a_product_predicate_does_not_acquire_permission_from_a_model_label[primary-Yes, that looks waterproof, buy it.]
+FAILED tests/test_single_r7_remediation.py::test_a_product_predicate_does_not_acquire_permission_from_a_model_label[alternate-That one looks waterproof for what I need.]
+FAILED tests/test_single_r7_remediation.py::test_a_product_predicate_does_not_acquire_permission_from_a_model_label[alternate-Yes, that looks waterproof, buy it.]
+FAILED tests/test_single_r7_remediation.py::test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action[primary-I dislike it.]
+FAILED tests/test_single_r7_remediation.py::test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action[primary-Poisonous for me.]
+FAILED tests/test_single_r7_remediation.py::test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action[primary-Let's calibrate it.]
+FAILED tests/test_single_r7_remediation.py::test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action[primary-I'll engrave it.]
+FAILED tests/test_single_r7_remediation.py::test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action[primary-I would be glorpish for you to buy it.]
+FAILED tests/test_single_r7_remediation.py::test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action[primary-I don't want it.]
+FAILED tests/test_single_r7_remediation.py::test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action[alternate-I dislike it.]
+FAILED tests/test_single_r7_remediation.py::test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action[alternate-Poisonous for me.]
+FAILED tests/test_single_r7_remediation.py::test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action[alternate-Let's calibrate it.]
+FAILED tests/test_single_r7_remediation.py::test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action[alternate-I'll engrave it.]
+FAILED tests/test_single_r7_remediation.py::test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action[alternate-I would be glorpish for you to buy it.]
+FAILED tests/test_single_r7_remediation.py::test_a_false_positive_model_role_cannot_own_an_unproved_stance_or_extra_action[alternate-I don't want it.]
+20 failed, 562 passed in 36.60s

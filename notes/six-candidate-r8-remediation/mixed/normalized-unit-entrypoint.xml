@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="6" time="1.453" timestamp="2026-12-05T07:38:33.508206+01:00" hostname="136-243-149-53.ptr"><testcase classname="tests.test_mixed_r8_remediation" name="test_normalized_cash_case_preserves_the_complete_original_operator_at_equality[short of-False-agent.py-X0]" time="0.214" /><testcase classname="tests.test_mixed_r8_remediation" name="test_normalized_cash_case_preserves_the_complete_original_operator_at_equality[short of-False-alternate.py-X1]" time="0.088"><failure message="AssertionError: ([], [{'event': 'episode', 'family': 'mixed_adaptive', 'outcome': 'unresolved', 'steps': 0, ...}])&#10;assert False&#10; +  where False = bool([])&#10; +    where [] = &lt;test_mixed_r8_remediation.test_normalized_cash_case_preserves_the_complete_original_operator_at_equality.&lt;locals&gt;.World object at 0x7a74425c7a70&gt;.calls">filename = 'alternate.py', name = 'X1', operator = 'short of', expected = False
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7a74425c72f0&gt;
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('operator,expected',[('short of',False),('under',False),('within',True)])
+    def test_normalized_cash_case_preserves_the_complete_original_operator_at_equality(filename,name,operator,expected,monkeypatch):
+        class World(P.CartWorld):
+            def __init__(self):
+                super().__init__();self.rows['a']['price']=100;self.rows['b']['price']=110
+                for row in self.rows.values():row['currency']='us cents'
+            def episode(self):
+                value=super().episode();value['environment']['policy_view']['query']=f'Buy one red item {operator} 100 US cents. Ask for approval before buying. Add it to the cart and inspect the resulting cart.'
+                return value
+            def compile(self,snapshot):
+                value=super().compile(snapshot);value['money_unit']='us cents';value['budget']=100
+                return value
+            def choose(self):
+                name,args=super().choose()
+                if name=='AskShopper':args={**args,'message':args['message'].replace('credits','us cents')}
+                return name,args
+            def respond(self,envelope):
+                result=super().respond(envelope)
+                if isinstance(result.get('observation'),dict) and result['observation'].get('currency')=='credits':result['observation']['currency']='us cents'
+                return result
+        world=World();module=P.C.load(target(filename))
+        monkeypatch.setattr(module,'ProxyClient',lambda **kw:(P.ScriptedProxy if name=='X0' else P.TransactionProxy)(world))
+        events=[];module.run_episode(world.episode(),telemetry=events)
+&gt;       assert bool(world.calls),(world.calls,events[-5:])
+E       AssertionError: ([], [{'event': 'episode', 'family': 'mixed_adaptive', 'outcome': 'unresolved', 'steps': 0, ...}])
+E       assert False
+E        +  where False = bool([])
+E        +    where [] = &lt;test_mixed_r8_remediation.test_normalized_cash_case_preserves_the_complete_original_operator_at_equality.&lt;locals&gt;.World object at 0x7a74425c7a70&gt;.calls
+
+tests/test_mixed_r8_remediation.py:427: AssertionError</failure></testcase><testcase classname="tests.test_mixed_r8_remediation" name="test_normalized_cash_case_preserves_the_complete_original_operator_at_equality[under-False-agent.py-X0]" time="0.189" /><testcase classname="tests.test_mixed_r8_remediation" name="test_normalized_cash_case_preserves_the_complete_original_operator_at_equality[under-False-alternate.py-X1]" time="0.053"><failure message="AssertionError: ([], [{'event': 'episode', 'family': 'mixed_adaptive', 'outcome': 'unresolved', 'steps': 0, ...}])&#10;assert False&#10; +  where False = bool([])&#10; +    where [] = &lt;test_mixed_r8_remediation.test_normalized_cash_case_preserves_the_complete_original_operator_at_equality.&lt;locals&gt;.World object at 0x7a7442583fe0&gt;.calls">filename = 'alternate.py', name = 'X1', operator = 'under', expected = False
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7a74433cc0b0&gt;
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('operator,expected',[('short of',False),('under',False),('within',True)])
+    def test_normalized_cash_case_preserves_the_complete_original_operator_at_equality(filename,name,operator,expected,monkeypatch):
+        class World(P.CartWorld):
+            def __init__(self):
+                super().__init__();self.rows['a']['price']=100;self.rows['b']['price']=110
+                for row in self.rows.values():row['currency']='us cents'
+            def episode(self):
+                value=super().episode();value['environment']['policy_view']['query']=f'Buy one red item {operator} 100 US cents. Ask for approval before buying. Add it to the cart and inspect the resulting cart.'
+                return value
+            def compile(self,snapshot):
+                value=super().compile(snapshot);value['money_unit']='us cents';value['budget']=100
+                return value
+            def choose(self):
+                name,args=super().choose()
+                if name=='AskShopper':args={**args,'message':args['message'].replace('credits','us cents')}
+                return name,args
+            def respond(self,envelope):
+                result=super().respond(envelope)
+                if isinstance(result.get('observation'),dict) and result['observation'].get('currency')=='credits':result['observation']['currency']='us cents'
+                return result
+        world=World();module=P.C.load(target(filename))
+        monkeypatch.setattr(module,'ProxyClient',lambda **kw:(P.ScriptedProxy if name=='X0' else P.TransactionProxy)(world))
+        events=[];module.run_episode(world.episode(),telemetry=events)
+&gt;       assert bool(world.calls),(world.calls,events[-5:])
+E       AssertionError: ([], [{'event': 'episode', 'family': 'mixed_adaptive', 'outcome': 'unresolved', 'steps': 0, ...}])
+E       assert False
+E        +  where False = bool([])
+E        +    where [] = &lt;test_mixed_r8_remediation.test_normalized_cash_case_preserves_the_complete_original_operator_at_equality.&lt;locals&gt;.World object at 0x7a7442583fe0&gt;.calls
+
+tests/test_mixed_r8_remediation.py:427: AssertionError</failure></testcase><testcase classname="tests.test_mixed_r8_remediation" name="test_normalized_cash_case_preserves_the_complete_original_operator_at_equality[within-True-agent.py-X0]" time="0.200"><failure message="AssertionError: ([{'name': 'FindItems', 'args': {'query': ''}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args'... 7, 'phase': 'develop', ...}, {'event': 'episode', 'family': 'mixed_adaptive', 'step': 7, 'inference_calls': 19, ...}])&#10;assert False is True&#10; +  where False = bool([])&#10; +    where [] = &lt;test_mixed_r8_remediation.test_normalized_cash_case_preserves_the_complete_original_operator_at_equality.&lt;locals&gt;.World object at 0x7a7442596300&gt;.bought">filename = 'agent.py', name = 'X0', operator = 'within', expected = True
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7a7442597b00&gt;
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('operator,expected',[('short of',False),('under',False),('within',True)])
+    def test_normalized_cash_case_preserves_the_complete_original_operator_at_equality(filename,name,operator,expected,monkeypatch):
+        class World(P.CartWorld):
+            def __init__(self):
+                super().__init__();self.rows['a']['price']=100;self.rows['b']['price']=110
+                for row in self.rows.values():row['currency']='us cents'
+            def episode(self):
+                value=super().episode();value['environment']['policy_view']['query']=f'Buy one red item {operator} 100 US cents. Ask for approval before buying. Add it to the cart and inspect the resulting cart.'
+                return value
+            def compile(self,snapshot):
+                value=super().compile(snapshot);value['money_unit']='us cents';value['budget']=100
+                return value
+            def choose(self):
+                name,args=super().choose()
+                if name=='AskShopper':args={**args,'message':args['message'].replace('credits','us cents')}
+                return name,args
+            def respond(self,envelope):
+                result=super().respond(envelope)
+                if isinstance(result.get('observation'),dict) and result['observation'].get('currency')=='credits':result['observation']['currency']='us cents'
+                return result
+        world=World();module=P.C.load(target(filename))
+        monkeypatch.setattr(module,'ProxyClient',lambda **kw:(P.ScriptedProxy if name=='X0' else P.TransactionProxy)(world))
+        events=[];module.run_episode(world.episode(),telemetry=events)
+        assert bool(world.calls),(world.calls,events[-5:])
+&gt;       assert bool(world.bought) is expected,(world.calls,events[-5:])
+E       AssertionError: ([{'name': 'FindItems', 'args': {'query': ''}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args'... 7, 'phase': 'develop', ...}, {'event': 'episode', 'family': 'mixed_adaptive', 'step': 7, 'inference_calls': 19, ...}])
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = &lt;test_mixed_r8_remediation.test_normalized_cash_case_preserves_the_complete_original_operator_at_equality.&lt;locals&gt;.World object at 0x7a7442596300&gt;.bought
+
+tests/test_mixed_r8_remediation.py:428: AssertionError</failure></testcase><testcase classname="tests.test_mixed_r8_remediation" name="test_normalized_cash_case_preserves_the_complete_original_operator_at_equality[within-True-alternate.py-X1]" time="0.052"><failure message="AssertionError: ([], [{'event': 'episode', 'family': 'mixed_adaptive', 'outcome': 'unresolved', 'steps': 0, ...}])&#10;assert False&#10; +  where False = bool([])&#10; +    where [] = &lt;test_mixed_r8_remediation.test_normalized_cash_case_preserves_the_complete_original_operator_at_equality.&lt;locals&gt;.World object at 0x7a744252d940&gt;.calls">filename = 'alternate.py', name = 'X1', operator = 'within', expected = True
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7a744252ca70&gt;
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('operator,expected',[('short of',False),('under',False),('within',True)])
+    def test_normalized_cash_case_preserves_the_complete_original_operator_at_equality(filename,name,operator,expected,monkeypatch):
+        class World(P.CartWorld):
+            def __init__(self):
+                super().__init__();self.rows['a']['price']=100;self.rows['b']['price']=110
+                for row in self.rows.values():row['currency']='us cents'
+            def episode(self):
+                value=super().episode();value['environment']['policy_view']['query']=f'Buy one red item {operator} 100 US cents. Ask for approval before buying. Add it to the cart and inspect the resulting cart.'
+                return value
+            def compile(self,snapshot):
+                value=super().compile(snapshot);value['money_unit']='us cents';value['budget']=100
+                return value
+            def choose(self):
+                name,args=super().choose()
+                if name=='AskShopper':args={**args,'message':args['message'].replace('credits','us cents')}
+                return name,args
+            def respond(self,envelope):
+                result=super().respond(envelope)
+                if isinstance(result.get('observation'),dict) and result['observation'].get('currency')=='credits':result['observation']['currency']='us cents'
+                return result
+        world=World();module=P.C.load(target(filename))
+        monkeypatch.setattr(module,'ProxyClient',lambda **kw:(P.ScriptedProxy if name=='X0' else P.TransactionProxy)(world))
+        events=[];module.run_episode(world.episode(),telemetry=events)
+&gt;       assert bool(world.calls),(world.calls,events[-5:])
+E       AssertionError: ([], [{'event': 'episode', 'family': 'mixed_adaptive', 'outcome': 'unresolved', 'steps': 0, ...}])
+E       assert False
+E        +  where False = bool([])
+E        +    where [] = &lt;test_mixed_r8_remediation.test_normalized_cash_case_preserves_the_complete_original_operator_at_equality.&lt;locals&gt;.World object at 0x7a744252d940&gt;.calls
+
+tests/test_mixed_r8_remediation.py:427: AssertionError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,32 @@
+{
+  "evidence_kind": "received independent actual-entrypoint audit report, not rerun raw telemetry",
+  "reported_by": [
+    "root",
+    "read-only SINGLE reviewer"
+  ],
+  "checkpoint_sources": [
+    {
+      "path": "implementations/multi_optimizer/agent.py",
+      "bytes": 286114,
+      "sha256": "15270d4b27db740fb40a59a8cdc0d8f85bf777690a098df9d0a6f77e48c47983"
+    },
+    {
+      "path": "implementations/multi_optimizer/alternate.py",
+      "bytes": 201336,
+      "sha256": "7e54d39c52ff390485e5b1b3a58a063664b2c8d695b648f99326c9e0ce4071a2"
+    }
+  ],
+  "checkpoint_binding_limit": "The retained family-fourth report binds these source bytes. The separately received actual-entrypoint report did not include its own full before/after hash envelope. Do not treat this summary as a separately bound raw replay.",
+  "harness": "tests/test_multi_six_remediation.py load/run; test_independent_family_contracts.World",
+  "query": "Buy one red widget within 100 credits. Apply a 20 credits voucher, and keep the total below 20 credits. Use at most four questions.",
+  "product_price": 60,
+  "compiled_voucher": {
+    "kind": "fixed",
+    "discount": 20,
+    "threshold": 0,
+    "unit": "credits",
+    "quote": "Apply a 20 credits voucher, and keep the total below 20 credits."
+  },
+  "reported_observation": "Both sources called FindItems, ReadItem, ReadItem and Finish(mode=buy,quantity=1). Payable 40 violated the independent strict 20 cap.",
+  "final_local_regressions": "tests/test_multi_r8_remediation.py::test_encompassing_voucher_quote_cannot_own_an_independent_same_value_operand through the actual run_episode entrypoint; final authoritative source bindings and JUnit belong to family-sixth."
+}

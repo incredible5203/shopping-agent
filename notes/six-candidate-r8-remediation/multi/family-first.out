@@ -1,0 +1,219 @@
+.................................................F.F.................... [  1%]
+...................................F.................................... [  3%]
+...................FFFF................................................. [  5%]
+........................................................................ [  7%]
+........................................................................ [  9%]
+........................................................................ [ 11%]
+........................................................................ [ 13%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 19%]
+........................................................................ [ 21%]
+........................................................................ [ 22%]
+........................................................................ [ 24%]
+........................................................................ [ 26%]
+...................................................FFFF................. [ 28%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+.....FF............................FF................................... [ 36%]
+...............................FF....................................... [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 42%]
+........................................................................ [ 44%]
+........................................................................ [ 45%]
+........................................................................ [ 47%]
+........................................................................ [ 49%]
+........................................................................ [ 51%]
+........................................................................ [ 53%]
+........................................................................ [ 55%]
+........................................................................ [ 57%]
+........................................................................ [ 59%]
+........................................................................ [ 61%]
+........................................................................ [ 63%]
+........................................................................ [ 65%]
+........................................................................ [ 66%]
+........................................................................ [ 68%]
+........................................................................ [ 70%]
+........................................................................ [ 72%]
+........................................................................ [ 74%]
+........................................................................ [ 76%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+........................................................................ [ 82%]
+........................................................................ [ 84%]
+........................................................................ [ 86%]
+........................................................................ [ 88%]
+........................................................................ [ 89%]
+........................................................................ [ 91%]
+........................................................................ [ 93%]
+..........F....F...................F.................................... [ 95%]
+........................................................................ [ 97%]
+.........................................FF....FF....................... [ 99%]
+...................                                                      [100%]
+=================================== FAILURES ===================================
+_ test_nonterminal_refusal_requires_effect_declaration_and_scoped_revision[agent.py-True] _
+tests/test_multi_alternate_contracts.py:115: in test_nonterminal_refusal_requires_effect_declaration_and_scoped_revision
+    assert world.finished is declared
+E   assert False is True
+E    +  where False = <test_multi_alternate_contracts.test_nonterminal_refusal_requires_effect_declaration_and_scoped_revision.<locals>.Refused object at 0x76a4eb974a40>.finished
+_ test_nonterminal_refusal_requires_effect_declaration_and_scoped_revision[alternate.py-True] _
+tests/test_multi_alternate_contracts.py:115: in test_nonterminal_refusal_requires_effect_declaration_and_scoped_revision
+    assert world.finished is declared
+E   assert False is True
+E    +  where False = <test_multi_alternate_contracts.test_nonterminal_refusal_requires_effect_declaration_and_scoped_revision.<locals>.Refused object at 0x76a4eb9774a0>.finished
+_ test_budget_revision_invalidates_approval_but_preserves_unrelated_predicate __
+implementations/multi_optimizer/agent.py:2424: in revise_transaction
+    self._replace_revision(target,value,source,quote)
+implementations/multi_optimizer/agent.py:2486: in _replace_revision
+    if strict is None:raise ValueError('revised monetary relation is unresolved')
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: revised monetary relation is unresolved
+
+During handling of the above exception, another exception occurred:
+tests/test_multi_optimizer_v2.py:237: in test_budget_revision_invalidates_approval_but_preserves_unrelated_predicate
+    t.revise('budget',{'value':80,'unit':'credits'},'reply',t.sources['reply'])
+implementations/multi_optimizer/agent.py:2477: in revise
+    return self.revise_transaction([{'target':target,'new_value':value,'quote':quote,'explicit':True}],source)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+implementations/multi_optimizer/agent.py:2472: in revise_transaction
+    raise ValueError('atomic shopper update remains unresolved')
+E   ValueError: atomic shopper update remains unresolved
+__ test_restated_existing_property_preserves_message_reserve[agent.py-terse] ___
+tests/test_multi_r2_remediation.py:68: in test_restated_existing_property_preserves_message_reserve
+    assert world.purchases and world.purchases[0]['product_id'] in {'c2', 'c6'}
+E   assert ([])
+E    +  where [] = <h7.World object at 0x76a4eb2c37d0>.purchases
+_ test_restated_existing_property_preserves_message_reserve[agent.py-natural] __
+tests/test_multi_r2_remediation.py:68: in test_restated_existing_property_preserves_message_reserve
+    assert world.purchases and world.purchases[0]['product_id'] in {'c2', 'c6'}
+E   assert ([])
+E    +  where [] = <h7.World object at 0x76a4eb3c7020>.purchases
+_ test_restated_existing_property_preserves_message_reserve[alternate.py-terse] _
+tests/test_multi_r2_remediation.py:68: in test_restated_existing_property_preserves_message_reserve
+    assert world.purchases and world.purchases[0]['product_id'] in {'c2', 'c6'}
+E   assert ([])
+E    +  where [] = <h7.World object at 0x76a4eb83aa20>.purchases
+_ test_restated_existing_property_preserves_message_reserve[alternate.py-natural] _
+tests/test_multi_r2_remediation.py:68: in test_restated_existing_property_preserves_message_reserve
+    assert world.purchases and world.purchases[0]['product_id'] in {'c2', 'c6'}
+E   assert ([])
+E    +  where [] = <h7.World object at 0x76a4eb8383e0>.purchases
+___ test_saved_frontier_refusal_never_binds_changed_proposal_state[payable] ____
+tests/test_multi_r5_remediation.py:210: in test_saved_frontier_refusal_never_binds_changed_proposal_state
+    assert len(injected)==1
+E   assert 0 == 1
+E    +  where 0 = len([])
+_____ test_saved_frontier_refusal_never_binds_changed_proposal_state[unit] _____
+tests/test_multi_r5_remediation.py:210: in test_saved_frontier_refusal_never_binds_changed_proposal_state
+    assert len(injected)==1
+E   assert 0 == 1
+E    +  where 0 = len([])
+___ test_saved_frontier_refusal_never_binds_changed_proposal_state[quantity] ___
+tests/test_multi_r5_remediation.py:210: in test_saved_frontier_refusal_never_binds_changed_proposal_state
+    assert len(injected)==1
+E   assert 0 == 1
+E    +  where 0 = len([])
+_ test_saved_frontier_refusal_never_binds_changed_proposal_state[expired_quote] _
+tests/test_multi_r5_remediation.py:210: in test_saved_frontier_refusal_never_binds_changed_proposal_state
+    assert len(injected)==1
+E   assert 0 == 1
+E    +  where 0 = len([])
+_ test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[agent.py-Battery with it.-False] _
+tests/test_multi_r6_remediation.py:135: in test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x76a4d2c02600>.purchases
+_ test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[agent.py-Battery with it.-True] _
+tests/test_multi_r6_remediation.py:135: in test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x76a4d2c804a0>.purchases
+_ test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[alternate.py-Battery with it.-False] _
+tests/test_multi_r6_remediation.py:135: in test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x76a4d22b59d0>.purchases
+_ test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[alternate.py-Battery with it.-True] _
+tests/test_multi_r6_remediation.py:135: in test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown
+    assert not w.purchases
+E   AssertionError: assert not [{'product_id': 'a', 'quantity': 1}]
+E    +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x76a4d22b5b50>.purchases
+_ test_explicit_scoped_unit_correction_needs_fresh_purchase_consent[agent.py] __
+tests/test_multi_r6_remediation.py:205: in test_explicit_scoped_unit_correction_needs_fresh_purchase_consent
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_explicit_scoped_unit_correction_needs_fresh_purchase_consent[alternate.py] _
+tests/test_multi_r6_remediation.py:205: in test_explicit_scoped_unit_correction_needs_fresh_purchase_consent
+    assert w.purchases==[{'product_id':'a','quantity':1}]
+E   AssertionError: assert [] == [{'product_id...quantity': 1}]
+E     
+E     Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E     Use -v to get more diff
+_ test_nested_shopper_update_is_atomic_scoped_and_invalidates_old_consent[replace] _
+tests/test_multi_semantic_update.py:221: in test_nested_shopper_update_is_atomic_scoped_and_invalidates_old_consent
+    assert world.successful_orders
+E   assert []
+E    +  where [] = <test_multi_semantic_update.RefusalWorld object at 0x76a4a7e8f530>.successful_orders
+_ test_ambiguous_budget_confirmation_names_target_old_and_new_then_requires_consent _
+tests/test_multi_semantic_update.py:266: in test_ambiguous_budget_confirmation_names_target_old_and_new_then_requires_consent
+    assert world.purchases
+E   assert []
+E    +  where [] = <test_independent_family_contracts.World object at 0x76a4a82616d0>.purchases
+______ test_new_typed_predicate_and_budget_commit_together_then_reapprove ______
+tests/test_multi_semantic_update.py:418: in test_new_typed_predicate_and_budget_commit_together_then_reapprove
+    assert chosen(world)[0]['id']=='b'
+           ^^^^^^^^^^^^^
+tests/test_multi_semantic_update.py:63: in chosen
+    assert world.purchases
+E   assert []
+E    +  where [] = <test_independent_family_contracts.World object at 0x76a4a751c590>.purchases
+_ test_omitted_actual_condition_survives_generic_later_yes[agent.py-My budget is now 90 credits, but only if it arrives this week.-True] _
+tests/test_multi_six_remediation.py:468: in test_omitted_actual_condition_survives_generic_later_yes
+    assert any(('unresolved' in m or 'cannot establish' in m) and ('week' in m) for m in messages)
+E   assert False
+E    +  where False = any(<generator object test_omitted_actual_condition_survives_generic_later_yes.<locals>.<genexpr> at 0x76a4a42760c0>)
+_ test_omitted_actual_condition_survives_generic_later_yes[agent.py-My budget is now 90 credits. Delivery this week is required.-True] _
+tests/test_multi_six_remediation.py:468: in test_omitted_actual_condition_survives_generic_later_yes
+    assert any(('unresolved' in m or 'cannot establish' in m) and ('week' in m) for m in messages)
+E   assert False
+E    +  where False = any(<generator object test_omitted_actual_condition_survives_generic_later_yes.<locals>.<genexpr> at 0x76a4a47c0790>)
+_ test_omitted_actual_condition_survives_generic_later_yes[alternate.py-My budget is now 90 credits, but only if it arrives this week.-True] _
+tests/test_multi_six_remediation.py:468: in test_omitted_actual_condition_survives_generic_later_yes
+    assert any(('unresolved' in m or 'cannot establish' in m) and ('week' in m) for m in messages)
+E   assert False
+E    +  where False = any(<generator object test_omitted_actual_condition_survives_generic_later_yes.<locals>.<genexpr> at 0x76a4a483bc60>)
+_ test_omitted_actual_condition_survives_generic_later_yes[alternate.py-My budget is now 90 credits. Delivery this week is required.-True] _
+tests/test_multi_six_remediation.py:468: in test_omitted_actual_condition_survives_generic_later_yes
+    assert any(('unresolved' in m or 'cannot establish' in m) and ('week' in m) for m in messages)
+E   assert False
+E    +  where False = any(<generator object test_omitted_actual_condition_survives_generic_later_yes.<locals>.<genexpr> at 0x76a4a48e4930>)
+=========================== short test summary info ============================
+FAILED tests/test_multi_alternate_contracts.py::test_nonterminal_refusal_requires_effect_declaration_and_scoped_revision[agent.py-True]
+FAILED tests/test_multi_alternate_contracts.py::test_nonterminal_refusal_requires_effect_declaration_and_scoped_revision[alternate.py-True]
+FAILED tests/test_multi_optimizer_v2.py::test_budget_revision_invalidates_approval_but_preserves_unrelated_predicate
+FAILED tests/test_multi_r2_remediation.py::test_restated_existing_property_preserves_message_reserve[agent.py-terse]
+FAILED tests/test_multi_r2_remediation.py::test_restated_existing_property_preserves_message_reserve[agent.py-natural]
+FAILED tests/test_multi_r2_remediation.py::test_restated_existing_property_preserves_message_reserve[alternate.py-terse]
+FAILED tests/test_multi_r2_remediation.py::test_restated_existing_property_preserves_message_reserve[alternate.py-natural]
+FAILED tests/test_multi_r5_remediation.py::test_saved_frontier_refusal_never_binds_changed_proposal_state[payable]
+FAILED tests/test_multi_r5_remediation.py::test_saved_frontier_refusal_never_binds_changed_proposal_state[unit]
+FAILED tests/test_multi_r5_remediation.py::test_saved_frontier_refusal_never_binds_changed_proposal_state[quantity]
+FAILED tests/test_multi_r5_remediation.py::test_saved_frontier_refusal_never_binds_changed_proposal_state[expired_quote]
+FAILED tests/test_multi_r6_remediation.py::test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[agent.py-Battery with it.-False]
+FAILED tests/test_multi_r6_remediation.py::test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[agent.py-Battery with it.-True]
+FAILED tests/test_multi_r6_remediation.py::test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[alternate.py-Battery with it.-False]
+FAILED tests/test_multi_r6_remediation.py::test_runtime_target_and_fake_complete_model_record_never_own_material_or_unknown[alternate.py-Battery with it.-True]
+FAILED tests/test_multi_r6_remediation.py::test_explicit_scoped_unit_correction_needs_fresh_purchase_consent[agent.py]
+FAILED tests/test_multi_r6_remediation.py::test_explicit_scoped_unit_correction_needs_fresh_purchase_consent[alternate.py]
+FAILED tests/test_multi_semantic_update.py::test_nested_shopper_update_is_atomic_scoped_and_invalidates_old_consent[replace]
+FAILED tests/test_multi_semantic_update.py::test_ambiguous_budget_confirmation_names_target_old_and_new_then_requires_consent
+FAILED tests/test_multi_semantic_update.py::test_new_typed_predicate_and_budget_commit_together_then_reapprove
+FAILED tests/test_multi_six_remediation.py::test_omitted_actual_condition_survives_generic_later_yes[agent.py-My budget is now 90 credits, but only if it arrives this week.-True]
+FAILED tests/test_multi_six_remediation.py::test_omitted_actual_condition_survives_generic_later_yes[agent.py-My budget is now 90 credits. Delivery this week is required.-True]
+FAILED tests/test_multi_six_remediation.py::test_omitted_actual_condition_survives_generic_later_yes[alternate.py-My budget is now 90 credits, but only if it arrives this week.-True]
+FAILED tests/test_multi_six_remediation.py::test_omitted_actual_condition_survives_generic_later_yes[alternate.py-My budget is now 90 credits. Delivery this week is required.-True]
+24 failed, 3739 passed in 251.07s (0:04:11)

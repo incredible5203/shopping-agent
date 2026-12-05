@@ -143,7 +143,7 @@ Git paths and an original-manifest witness. The builder verifies these before
 any output changes; replacing expected snapshot hashes cannot bless edits.
 Never rebuild or alter the snapshot or frozen mixed_adaptive.v1. The repaired
 active mixed source is `implementations/mixed_adaptive/agent.py`, identified as
-`mixed_adaptive.orchestrator.v10`. It retains its own broad orchestration design;
+`mixed_adaptive.orchestrator.v11`. It retains its own broad orchestration design;
 do not copy substantial specialist engines or prompts into it. Legacy
 common modules `profile_support.py`, `strategy_engine.py`, `clarification.py`,
 `decision_support.py` and `mining_runtime.py` remain regression inputs for the
@@ -435,3 +435,37 @@ bytes remain unchanged. Preserve approved non-thinking model roles, actual
 dispatch caps, budgets, deadlines, stock/cost/procedure gates and strict UTF-8
 source size below 900000 bytes. Do not inspect a future reviewer corpus before
 the next repaired source freeze.
+
+
+## Eighth six-candidate repair
+
+The settled scope is `notes/wesley-six-candidate-r8-assessment.md`; fixture and
+causal qualifications are in `notes/wesley-six-candidate-r8-feedback.md`.
+Implementation and new evidence belong in `notes/six-candidate-r8-remediation.md`
+and its evidence directory. Repaired primaries use v11 and independent
+alternatives v9, retaining all six filenames and separate controllers.
+
+Resolve complete monetary relations before authorizing a boundary value.
+Missing strictness or an unrecognized operator cannot become inclusive by
+default. Preserve direction, negation, literal unit, quantity, ordered fallback,
+objectives and payable/approval revisions in initial requests and later changes.
+An unresolved upper equality does not prove a preferred item infeasible.
+
+Keep semantic-role uncertainty separate from established requirements. Register
+an exact-fragment meaning question before dispatch, bound to the real prior
+question, act/direction, field or proposal, current payable/unit/quantity and
+applicable revision. Consume only its fresh scoped answer; resolving meaning
+does not withdraw independent duties or grant purchase permission. Preserve
+refusal direction, property-specific indifference, soft/hard strength, atomic
+facts under NOT/OR, explicit unknowns, omitted residuals and fresh reapproval.
+Do not impose another closed courtesy vocabulary or product ontology. Reserve
+the existing root-level clarification allowance and actual finishing budget.
+
+Use published R10-R14 material as development regressions with valid source
+coverage, including the corrected R10 `but` splits. Preserve all old tests
+except the current MIXED alternate identity selector v8 to v9, and every prior
+review, assessment, probe, saved output, manifest, frozen base, control and winner
+byte. Source gates precede committed-input builds and a new whole generated
+artifact suite. Preserve approved non-thinking model roles, actual dispatch
+caps, stock/cost/procedure gates, deadlines and strict UTF-8 size below 900000
+bytes. Do not inspect a future reviewer corpus before the next repaired freeze.

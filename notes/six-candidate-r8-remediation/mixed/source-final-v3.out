@@ -1,0 +1,2295 @@
+..................................................................FFFFFF [  2%]
+FF......FFFFFFFF....FFFFF.......FF...................................... [  5%]
+....FFFF.FFF............................................................ [  8%]
+...................................................................FFFFF [ 10%]
+FFF..............................................................FF..... [ 13%]
+...........................................FFFFFFFFFFFFFFFFFFFFFFFFFF... [ 16%]
+........................................................................ [ 18%]
+........................................................................ [ 21%]
+........................................................................ [ 24%]
+........................................................................ [ 26%]
+...FFFFFFFFFFFFFFFFFFFFFFFFFF........................................... [ 29%]
+...........................................................FF........... [ 32%]
+.................FFFFFFFFFFFFFFFF....................................... [ 34%]
+.......................FFFFFFFFFF....................................... [ 37%]
+.................FFFF....................................FF............. [ 40%]
+........................................................................ [ 42%]
+........................................................................ [ 45%]
+........................................................................ [ 48%]
+........................................................................ [ 50%]
+........................................................................ [ 53%]
+........................................................................ [ 56%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+........................................................................ [ 64%]
+........................................................................ [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+........................................................................ [ 75%]
+........................................................................ [ 77%]
+........................................................................ [ 80%]
+........................................................................ [ 83%]
+........................................................................ [ 85%]
+........................................................................ [ 88%]
+........................................................................ [ 91%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+.....................                                                    [100%]
+=================================== FAILURES ===================================
+_ test_represented_natural_property_answers_finish_without_withdrawal[LED, please.-agent.py] _
+
+filename = 'agent.py', reply = 'LED, please.'
+
+    @pytest.mark.parametrize('filename', ['agent.py', 'alternate.py'])
+    @pytest.mark.parametrize('reply', ['LED, please.', 'It must be LED.', 'I need an LED bulb.', 'LED, not halogen.'])
+    def test_represented_natural_property_answers_finish_without_withdrawal(filename, reply):
+        world = run_world(filename, hidden=reply)
+>       assert world.finished and world.bought == ['L02']
+E       assert (False)
+E        +  where False = <test_mixed_r2_remediation.run_world.<locals>.World object at 0x70b352c64a10>.finished
+
+tests/test_mixed_r2_remediation.py:61: AssertionError
+_ test_represented_natural_property_answers_finish_without_withdrawal[LED, please.-alternate.py] _
+
+filename = 'alternate.py', reply = 'LED, please.'
+
+    @pytest.mark.parametrize('filename', ['agent.py', 'alternate.py'])
+    @pytest.mark.parametrize('reply', ['LED, please.', 'It must be LED.', 'I need an LED bulb.', 'LED, not halogen.'])
+    def test_represented_natural_property_answers_finish_without_withdrawal(filename, reply):
+        world = run_world(filename, hidden=reply)
+>       assert world.finished and world.bought == ['L02']
+E       assert (False)
+E        +  where False = <test_mixed_r2_remediation.run_world.<locals>.World object at 0x70b352793530>.finished
+
+tests/test_mixed_r2_remediation.py:61: AssertionError
+_ test_represented_natural_property_answers_finish_without_withdrawal[It must be LED.-agent.py] _
+
+filename = 'agent.py', reply = 'It must be LED.'
+
+    @pytest.mark.parametrize('filename', ['agent.py', 'alternate.py'])
+    @pytest.mark.parametrize('reply', ['LED, please.', 'It must be LED.', 'I need an LED bulb.', 'LED, not halogen.'])
+    def test_represented_natural_property_answers_finish_without_withdrawal(filename, reply):
+        world = run_world(filename, hidden=reply)
+>       assert world.finished and world.bought == ['L02']
+E       assert (False)
+E        +  where False = <test_mixed_r2_remediation.run_world.<locals>.World object at 0x70b3527924b0>.finished
+
+tests/test_mixed_r2_remediation.py:61: AssertionError
+_ test_represented_natural_property_answers_finish_without_withdrawal[It must be LED.-alternate.py] _
+
+filename = 'alternate.py', reply = 'It must be LED.'
+
+    @pytest.mark.parametrize('filename', ['agent.py', 'alternate.py'])
+    @pytest.mark.parametrize('reply', ['LED, please.', 'It must be LED.', 'I need an LED bulb.', 'LED, not halogen.'])
+    def test_represented_natural_property_answers_finish_without_withdrawal(filename, reply):
+        world = run_world(filename, hidden=reply)
+>       assert world.finished and world.bought == ['L02']
+E       assert (False)
+E        +  where False = <test_mixed_r2_remediation.run_world.<locals>.World object at 0x70b352792e40>.finished
+
+tests/test_mixed_r2_remediation.py:61: AssertionError
+_ test_represented_natural_property_answers_finish_without_withdrawal[I need an LED bulb.-agent.py] _
+
+filename = 'agent.py', reply = 'I need an LED bulb.'
+
+    @pytest.mark.parametrize('filename', ['agent.py', 'alternate.py'])
+    @pytest.mark.parametrize('reply', ['LED, please.', 'It must be LED.', 'I need an LED bulb.', 'LED, not halogen.'])
+    def test_represented_natural_property_answers_finish_without_withdrawal(filename, reply):
+        world = run_world(filename, hidden=reply)
+>       assert world.finished and world.bought == ['L02']
+E       assert (False)
+E        +  where False = <test_mixed_r2_remediation.run_world.<locals>.World object at 0x70b352592840>.finished
+
+tests/test_mixed_r2_remediation.py:61: AssertionError
+_ test_represented_natural_property_answers_finish_without_withdrawal[I need an LED bulb.-alternate.py] _
+
+filename = 'alternate.py', reply = 'I need an LED bulb.'
+
+    @pytest.mark.parametrize('filename', ['agent.py', 'alternate.py'])
+    @pytest.mark.parametrize('reply', ['LED, please.', 'It must be LED.', 'I need an LED bulb.', 'LED, not halogen.'])
+    def test_represented_natural_property_answers_finish_without_withdrawal(filename, reply):
+        world = run_world(filename, hidden=reply)
+>       assert world.finished and world.bought == ['L02']
+E       assert (False)
+E        +  where False = <test_mixed_r2_remediation.run_world.<locals>.World object at 0x70b351e3f830>.finished
+
+tests/test_mixed_r2_remediation.py:61: AssertionError
+_ test_represented_natural_property_answers_finish_without_withdrawal[LED, not halogen.-agent.py] _
+
+filename = 'agent.py', reply = 'LED, not halogen.'
+
+    @pytest.mark.parametrize('filename', ['agent.py', 'alternate.py'])
+    @pytest.mark.parametrize('reply', ['LED, please.', 'It must be LED.', 'I need an LED bulb.', 'LED, not halogen.'])
+    def test_represented_natural_property_answers_finish_without_withdrawal(filename, reply):
+        world = run_world(filename, hidden=reply)
+>       assert world.finished and world.bought == ['L02']
+E       assert (False)
+E        +  where False = <test_mixed_r2_remediation.run_world.<locals>.World object at 0x70b35248b800>.finished
+
+tests/test_mixed_r2_remediation.py:61: AssertionError
+_ test_represented_natural_property_answers_finish_without_withdrawal[LED, not halogen.-alternate.py] _
+
+filename = 'alternate.py', reply = 'LED, not halogen.'
+
+    @pytest.mark.parametrize('filename', ['agent.py', 'alternate.py'])
+    @pytest.mark.parametrize('reply', ['LED, please.', 'It must be LED.', 'I need an LED bulb.', 'LED, not halogen.'])
+    def test_represented_natural_property_answers_finish_without_withdrawal(filename, reply):
+        world = run_world(filename, hidden=reply)
+>       assert world.finished and world.bought == ['L02']
+E       assert (False)
+E        +  where False = <test_mixed_r2_remediation.run_world.<locals>.World object at 0x70b352cd91f0>.finished
+
+tests/test_mixed_r2_remediation.py:61: AssertionError
+_ test_plain_approval_does_not_create_material_condition[Yes, please.-agent.py] _
+
+filename = 'agent.py', reply = 'Yes, please.'
+
+    @pytest.mark.parametrize('filename', ['agent.py', 'alternate.py'])
+    @pytest.mark.parametrize('reply', ['Yes, please.', "Yes, that's fine.", 'Sounds good, go ahead.', 'Yes, I confirm.'])
+    def test_plain_approval_does_not_create_material_condition(filename, reply):
+        world = run_world(filename, approval=reply)
+>       assert world.finished and world.bought == ['L02']
+E       assert (False)
+E        +  where False = <test_mixed_r2_remediation.run_world.<locals>.World object at 0x70b352c1e840>.finished
+
+tests/test_mixed_r2_remediation.py:78: AssertionError
+_ test_plain_approval_does_not_create_material_condition[Yes, please.-alternate.py] _
+
+filename = 'alternate.py', reply = 'Yes, please.'
+
+    @pytest.mark.parametrize('filename', ['agent.py', 'alternate.py'])
+    @pytest.mark.parametrize('reply', ['Yes, please.', "Yes, that's fine.", 'Sounds good, go ahead.', 'Yes, I confirm.'])
+    def test_plain_approval_does_not_create_material_condition(filename, reply):
+        world = run_world(filename, approval=reply)
+>       assert world.finished and world.bought == ['L02']
+E       assert (False)
+E        +  where False = <test_mixed_r2_remediation.run_world.<locals>.World object at 0x70b3530c15e0>.finished
+
+tests/test_mixed_r2_remediation.py:78: AssertionError
+_ test_plain_approval_does_not_create_material_condition[Yes, that's fine.-agent.py] _
+
+filename = 'agent.py', reply = "Yes, that's fine."
+
+    @pytest.mark.parametrize('filename', ['agent.py', 'alternate.py'])
+    @pytest.mark.parametrize('reply', ['Yes, please.', "Yes, that's fine.", 'Sounds good, go ahead.', 'Yes, I confirm.'])
+    def test_plain_approval_does_not_create_material_condition(filename, reply):
+        world = run_world(filename, approval=reply)
+>       assert world.finished and world.bought == ['L02']
+E       assert (False)
+E        +  where False = <test_mixed_r2_remediation.run_world.<locals>.World object at 0x70b3530c1ac0>.finished
+
+tests/test_mixed_r2_remediation.py:78: AssertionError
+_ test_plain_approval_does_not_create_material_condition[Yes, that's fine.-alternate.py] _
+
+filename = 'alternate.py', reply = "Yes, that's fine."
+
+    @pytest.mark.parametrize('filename', ['agent.py', 'alternate.py'])
+    @pytest.mark.parametrize('reply', ['Yes, please.', "Yes, that's fine.", 'Sounds good, go ahead.', 'Yes, I confirm.'])
+    def test_plain_approval_does_not_create_material_condition(filename, reply):
+        world = run_world(filename, approval=reply)
+>       assert world.finished and world.bought == ['L02']
+E       assert (False)
+E        +  where False = <test_mixed_r2_remediation.run_world.<locals>.World object at 0x70b352d47770>.finished
+
+tests/test_mixed_r2_remediation.py:78: AssertionError
+_ test_plain_approval_does_not_create_material_condition[Sounds good, go ahead.-agent.py] _
+
+filename = 'agent.py', reply = 'Sounds good, go ahead.'
+
+    @pytest.mark.parametrize('filename', ['agent.py', 'alternate.py'])
+    @pytest.mark.parametrize('reply', ['Yes, please.', "Yes, that's fine.", 'Sounds good, go ahead.', 'Yes, I confirm.'])
+    def test_plain_approval_does_not_create_material_condition(filename, reply):
+        world = run_world(filename, approval=reply)
+>       assert world.finished and world.bought == ['L02']
+E       assert (False)
+E        +  where False = <test_mixed_r2_remediation.run_world.<locals>.World object at 0x70b352d454c0>.finished
+
+tests/test_mixed_r2_remediation.py:78: AssertionError
+_ test_plain_approval_does_not_create_material_condition[Sounds good, go ahead.-alternate.py] _
+
+filename = 'alternate.py', reply = 'Sounds good, go ahead.'
+
+    @pytest.mark.parametrize('filename', ['agent.py', 'alternate.py'])
+    @pytest.mark.parametrize('reply', ['Yes, please.', "Yes, that's fine.", 'Sounds good, go ahead.', 'Yes, I confirm.'])
+    def test_plain_approval_does_not_create_material_condition(filename, reply):
+        world = run_world(filename, approval=reply)
+>       assert world.finished and world.bought == ['L02']
+E       assert (False)
+E        +  where False = <test_mixed_r2_remediation.run_world.<locals>.World object at 0x70b352acdfd0>.finished
+
+tests/test_mixed_r2_remediation.py:78: AssertionError
+_ test_plain_approval_does_not_create_material_condition[Yes, I confirm.-agent.py] _
+
+filename = 'agent.py', reply = 'Yes, I confirm.'
+
+    @pytest.mark.parametrize('filename', ['agent.py', 'alternate.py'])
+    @pytest.mark.parametrize('reply', ['Yes, please.', "Yes, that's fine.", 'Sounds good, go ahead.', 'Yes, I confirm.'])
+    def test_plain_approval_does_not_create_material_condition(filename, reply):
+        world = run_world(filename, approval=reply)
+>       assert world.finished and world.bought == ['L02']
+E       assert (False)
+E        +  where False = <test_mixed_r2_remediation.run_world.<locals>.World object at 0x70b352a23c80>.finished
+
+tests/test_mixed_r2_remediation.py:78: AssertionError
+_ test_plain_approval_does_not_create_material_condition[Yes, I confirm.-alternate.py] _
+
+filename = 'alternate.py', reply = 'Yes, I confirm.'
+
+    @pytest.mark.parametrize('filename', ['agent.py', 'alternate.py'])
+    @pytest.mark.parametrize('reply', ['Yes, please.', "Yes, that's fine.", 'Sounds good, go ahead.', 'Yes, I confirm.'])
+    def test_plain_approval_does_not_create_material_condition(filename, reply):
+        world = run_world(filename, approval=reply)
+>       assert world.finished and world.bought == ['L02']
+E       assert (False)
+E        +  where False = <test_mixed_r2_remediation.run_world.<locals>.World object at 0x70b35289e810>.finished
+
+tests/test_mixed_r2_remediation.py:78: AssertionError
+___ test_x1_union_of_two_actually_committed_clauses_does_not_leave_residual ____
+
+    def test_x1_union_of_two_actually_committed_clauses_does_not_leave_residual():
+        def updates(world, source):
+            return [{'source': source, 'quote': quote, 'changes': [{'target': target, 'op': 'add', 'value': value}]} for quote, target, value in [
+                ('LED.', 'test:bulb', {'item':'1','field':'bulb type','op':'eq','value':'LED','hard':True,'quote':'LED.'}),
+                ("I'd prefer USB.", 'test:usb', {'item':'1','field':'power source','op':'eq','value':'USB','hard':False,'quote':"I'd prefer USB."})]]
+        world = run_world('alternate.py', hidden="LED. I'd prefer USB.", hidden_updates=updates)
+>       assert world.finished and world.bought == ['L02']
+E       assert (False)
+E        +  where False = <test_mixed_r2_remediation.run_world.<locals>.World object at 0x70b352d74200>.finished
+
+tests/test_mixed_r2_remediation.py:103: AssertionError
+_ test_named_kind_retains_one_message_for_postapproval_recovery[stock-agent.py] _
+
+filename = 'agent.py', mutation = 'stock'
+
+    @pytest.mark.parametrize('filename', ['agent.py', 'alternate.py'])
+    @pytest.mark.parametrize('mutation', ['stock', 'price'])
+    def test_named_kind_retains_one_message_for_postapproval_recovery(filename, mutation):
+        change = (lambda row: row.update(stock='Out of stock')) if mutation == 'stock' else (lambda row: row.update(price=2450))
+        world = run_world(filename, named=True, mutate=change)
+>       assert world.finished and world.bought == (['L04'] if mutation == 'stock' else ['L02'])
+E       assert (False)
+E        +  where False = <test_mixed_r2_remediation.run_world.<locals>.World object at 0x70b352d53110>.finished
+
+tests/test_mixed_r2_remediation.py:111: AssertionError
+_ test_named_kind_retains_one_message_for_postapproval_recovery[stock-alternate.py] _
+
+filename = 'alternate.py', mutation = 'stock'
+
+    @pytest.mark.parametrize('filename', ['agent.py', 'alternate.py'])
+    @pytest.mark.parametrize('mutation', ['stock', 'price'])
+    def test_named_kind_retains_one_message_for_postapproval_recovery(filename, mutation):
+        change = (lambda row: row.update(stock='Out of stock')) if mutation == 'stock' else (lambda row: row.update(price=2450))
+        world = run_world(filename, named=True, mutate=change)
+>       assert world.finished and world.bought == (['L04'] if mutation == 'stock' else ['L02'])
+E       assert (False)
+E        +  where False = <test_mixed_r2_remediation.run_world.<locals>.World object at 0x70b352ac61e0>.finished
+
+tests/test_mixed_r2_remediation.py:111: AssertionError
+_ test_named_kind_retains_one_message_for_postapproval_recovery[price-agent.py] _
+
+filename = 'agent.py', mutation = 'price'
+
+    @pytest.mark.parametrize('filename', ['agent.py', 'alternate.py'])
+    @pytest.mark.parametrize('mutation', ['stock', 'price'])
+    def test_named_kind_retains_one_message_for_postapproval_recovery(filename, mutation):
+        change = (lambda row: row.update(stock='Out of stock')) if mutation == 'stock' else (lambda row: row.update(price=2450))
+        world = run_world(filename, named=True, mutate=change)
+>       assert world.finished and world.bought == (['L04'] if mutation == 'stock' else ['L02'])
+E       assert (False)
+E        +  where False = <test_mixed_r2_remediation.run_world.<locals>.World object at 0x70b3524cb9b0>.finished
+
+tests/test_mixed_r2_remediation.py:111: AssertionError
+_ test_named_kind_retains_one_message_for_postapproval_recovery[price-alternate.py] _
+
+filename = 'alternate.py', mutation = 'price'
+
+    @pytest.mark.parametrize('filename', ['agent.py', 'alternate.py'])
+    @pytest.mark.parametrize('mutation', ['stock', 'price'])
+    def test_named_kind_retains_one_message_for_postapproval_recovery(filename, mutation):
+        change = (lambda row: row.update(stock='Out of stock')) if mutation == 'stock' else (lambda row: row.update(price=2450))
+        world = run_world(filename, named=True, mutate=change)
+>       assert world.finished and world.bought == (['L04'] if mutation == 'stock' else ['L02'])
+E       assert (False)
+E        +  where False = <test_mixed_r2_remediation.run_world.<locals>.World object at 0x70b35248bbc0>.finished
+
+tests/test_mixed_r2_remediation.py:111: AssertionError
+___________ test_x1_semantic_approval_fits_actual_message_schema[60] ___________
+
+maximum = 60
+
+    @pytest.mark.parametrize('maximum', [60, 100])
+    def test_x1_semantic_approval_fits_actual_message_schema(maximum):
+        world = run_world('alternate.py', maximum=maximum)
+>       assert world.finished and world.bought == ['L02']
+E       assert (False)
+E        +  where False = <test_mixed_r2_remediation.run_world.<locals>.World object at 0x70b352acd460>.finished
+
+tests/test_mixed_r2_remediation.py:138: AssertionError
+__________ test_x1_semantic_approval_fits_actual_message_schema[100] ___________
+
+maximum = 100
+
+    @pytest.mark.parametrize('maximum', [60, 100])
+    def test_x1_semantic_approval_fits_actual_message_schema(maximum):
+        world = run_world('alternate.py', maximum=maximum)
+>       assert world.finished and world.bought == ['L02']
+E       assert (False)
+E        +  where False = <test_mixed_r2_remediation.run_world.<locals>.World object at 0x70b35304a3f0>.finished
+
+tests/test_mixed_r2_remediation.py:138: AssertionError
+_ test_x1_null_optional_envelopes_mean_absent_changes_not_missing_goals[updates] _
+
+key = 'updates'
+
+    @pytest.mark.parametrize('key',['updates','profile','members','dispositions'])
+    def test_x1_null_optional_envelopes_mean_absent_changes_not_missing_goals(key):
+        def hook(world,snapshot,proposal):
+            if key not in proposal:proposal[key]=None
+        world=B.SuiteWorld(generic=True,hooks=[hook]);_,_,_,escape,_=B.run(world,path=path_for('alternate.py'))
+>       assert escape is None and world.finished and world.bought==['L02']
+E       assert (None is None and False)
+E        +  where False = <x1world.SuiteWorld object at 0x70b352418fb0>.finished
+
+tests/test_mixed_r2_remediation.py:262: AssertionError
+_ test_x1_null_optional_envelopes_mean_absent_changes_not_missing_goals[profile] _
+
+key = 'profile'
+
+    @pytest.mark.parametrize('key',['updates','profile','members','dispositions'])
+    def test_x1_null_optional_envelopes_mean_absent_changes_not_missing_goals(key):
+        def hook(world,snapshot,proposal):
+            if key not in proposal:proposal[key]=None
+        world=B.SuiteWorld(generic=True,hooks=[hook]);_,_,_,escape,_=B.run(world,path=path_for('alternate.py'))
+>       assert escape is None and world.finished and world.bought==['L02']
+E       assert (None is None and False)
+E        +  where False = <x1world.SuiteWorld object at 0x70b3520b0350>.finished
+
+tests/test_mixed_r2_remediation.py:262: AssertionError
+_ test_x1_null_optional_envelopes_mean_absent_changes_not_missing_goals[members] _
+
+key = 'members'
+
+    @pytest.mark.parametrize('key',['updates','profile','members','dispositions'])
+    def test_x1_null_optional_envelopes_mean_absent_changes_not_missing_goals(key):
+        def hook(world,snapshot,proposal):
+            if key not in proposal:proposal[key]=None
+        world=B.SuiteWorld(generic=True,hooks=[hook]);_,_,_,escape,_=B.run(world,path=path_for('alternate.py'))
+>       assert escape is None and world.finished and world.bought==['L02']
+E       assert (None is None and False)
+E        +  where False = <x1world.SuiteWorld object at 0x70b3523ec3e0>.finished
+
+tests/test_mixed_r2_remediation.py:262: AssertionError
+_ test_x1_null_optional_envelopes_mean_absent_changes_not_missing_goals[dispositions] _
+
+key = 'dispositions'
+
+    @pytest.mark.parametrize('key',['updates','profile','members','dispositions'])
+    def test_x1_null_optional_envelopes_mean_absent_changes_not_missing_goals(key):
+        def hook(world,snapshot,proposal):
+            if key not in proposal:proposal[key]=None
+        world=B.SuiteWorld(generic=True,hooks=[hook]);_,_,_,escape,_=B.run(world,path=path_for('alternate.py'))
+>       assert escape is None and world.finished and world.bought==['L02']
+E       assert (None is None and False)
+E        +  where False = <x1world.SuiteWorld object at 0x70b3523fdd60>.finished
+
+tests/test_mixed_r2_remediation.py:262: AssertionError
+_ test_x1_null_semantic_goal_containers_require_bounded_typed_repair[clauses] __
+
+key = 'clauses'
+
+    @pytest.mark.parametrize('key',['clauses','duties','logic'])
+    def test_x1_null_semantic_goal_containers_require_bounded_typed_repair(key):
+        def hook(world,snapshot,proposal):
+            if 'goals' in proposal and world.model_calls==1:proposal['goals'][key]=None
+        world=B.SuiteWorld(generic=True,hooks=[hook]);_,_,_,escape,_=B.run(world,path=path_for('alternate.py'))
+>       assert escape is None and world.finished and world.bought==['L02'] and world.model_calls<=10
+E       assert (None is None and False)
+E        +  where False = <x1world.SuiteWorld object at 0x70b3520b2060>.finished
+
+tests/test_mixed_r2_remediation.py:276: AssertionError
+__ test_x1_null_semantic_goal_containers_require_bounded_typed_repair[duties] __
+
+key = 'duties'
+
+    @pytest.mark.parametrize('key',['clauses','duties','logic'])
+    def test_x1_null_semantic_goal_containers_require_bounded_typed_repair(key):
+        def hook(world,snapshot,proposal):
+            if 'goals' in proposal and world.model_calls==1:proposal['goals'][key]=None
+        world=B.SuiteWorld(generic=True,hooks=[hook]);_,_,_,escape,_=B.run(world,path=path_for('alternate.py'))
+>       assert escape is None and world.finished and world.bought==['L02'] and world.model_calls<=10
+E       assert (None is None and False)
+E        +  where False = <x1world.SuiteWorld object at 0x70b3523fc6b0>.finished
+
+tests/test_mixed_r2_remediation.py:276: AssertionError
+__ test_x1_null_semantic_goal_containers_require_bounded_typed_repair[logic] ___
+
+key = 'logic'
+
+    @pytest.mark.parametrize('key',['clauses','duties','logic'])
+    def test_x1_null_semantic_goal_containers_require_bounded_typed_repair(key):
+        def hook(world,snapshot,proposal):
+            if 'goals' in proposal and world.model_calls==1:proposal['goals'][key]=None
+        world=B.SuiteWorld(generic=True,hooks=[hook]);_,_,_,escape,_=B.run(world,path=path_for('alternate.py'))
+>       assert escape is None and world.finished and world.bought==['L02'] and world.model_calls<=10
+E       assert (None is None and False)
+E        +  where False = <x1world.SuiteWorld object at 0x70b35265e3f0>.finished
+
+tests/test_mixed_r2_remediation.py:276: AssertionError
+_ test_scoped_optional_property_answer_closes_only_its_own_question[Any bulb is fine.-agent.py] _
+
+filename = 'agent.py', hidden = 'Any bulb is fine.'
+
+    @pytest.mark.parametrize('filename',['agent.py','alternate.py'])
+    @pytest.mark.parametrize('hidden',['Any bulb is fine.','Any bulb is fine, as long as it stays within my budget.'])
+    def test_scoped_optional_property_answer_closes_only_its_own_question(filename,hidden):
+        if filename=='agent.py':
+            world=A.SuiteWorld(shopper=A.Shopper(revise_budget=False,hidden=hidden))
+            A.run(world,path=target(filename))
+        else:
+            world=B.SuiteWorld(generic=True,shopper=B.Shopper(hidden=hidden))
+            B.run(world,path=target(filename))
+>       assert world.finished and world.bought
+E       assert (False)
+E        +  where False = <x0world.SuiteWorld object at 0x70b34e4f3200>.finished
+
+tests/test_mixed_r3_remediation.py:119: AssertionError
+_ test_scoped_optional_property_answer_closes_only_its_own_question[Any bulb is fine.-alternate.py] _
+
+filename = 'alternate.py', hidden = 'Any bulb is fine.'
+
+    @pytest.mark.parametrize('filename',['agent.py','alternate.py'])
+    @pytest.mark.parametrize('hidden',['Any bulb is fine.','Any bulb is fine, as long as it stays within my budget.'])
+    def test_scoped_optional_property_answer_closes_only_its_own_question(filename,hidden):
+        if filename=='agent.py':
+            world=A.SuiteWorld(shopper=A.Shopper(revise_budget=False,hidden=hidden))
+            A.run(world,path=target(filename))
+        else:
+            world=B.SuiteWorld(generic=True,shopper=B.Shopper(hidden=hidden))
+            B.run(world,path=target(filename))
+>       assert world.finished and world.bought
+E       assert (False)
+E        +  where False = <x1world.SuiteWorld object at 0x70b34e3d3fb0>.finished
+
+tests/test_mixed_r3_remediation.py:119: AssertionError
+_ test_scoped_optional_property_answer_closes_only_its_own_question[Any bulb is fine, as long as it stays within my budget.-agent.py] _
+
+filename = 'agent.py'
+hidden = 'Any bulb is fine, as long as it stays within my budget.'
+
+    @pytest.mark.parametrize('filename',['agent.py','alternate.py'])
+    @pytest.mark.parametrize('hidden',['Any bulb is fine.','Any bulb is fine, as long as it stays within my budget.'])
+    def test_scoped_optional_property_answer_closes_only_its_own_question(filename,hidden):
+        if filename=='agent.py':
+            world=A.SuiteWorld(shopper=A.Shopper(revise_budget=False,hidden=hidden))
+            A.run(world,path=target(filename))
+        else:
+            world=B.SuiteWorld(generic=True,shopper=B.Shopper(hidden=hidden))
+            B.run(world,path=target(filename))
+>       assert world.finished and world.bought
+E       assert (False)
+E        +  where False = <x0world.SuiteWorld object at 0x70b34e5184a0>.finished
+
+tests/test_mixed_r3_remediation.py:119: AssertionError
+_ test_scoped_optional_property_answer_closes_only_its_own_question[Any bulb is fine, as long as it stays within my budget.-alternate.py] _
+
+filename = 'alternate.py'
+hidden = 'Any bulb is fine, as long as it stays within my budget.'
+
+    @pytest.mark.parametrize('filename',['agent.py','alternate.py'])
+    @pytest.mark.parametrize('hidden',['Any bulb is fine.','Any bulb is fine, as long as it stays within my budget.'])
+    def test_scoped_optional_property_answer_closes_only_its_own_question(filename,hidden):
+        if filename=='agent.py':
+            world=A.SuiteWorld(shopper=A.Shopper(revise_budget=False,hidden=hidden))
+            A.run(world,path=target(filename))
+        else:
+            world=B.SuiteWorld(generic=True,shopper=B.Shopper(hidden=hidden))
+            B.run(world,path=target(filename))
+>       assert world.finished and world.bought
+E       assert (False)
+E        +  where False = <x1world.SuiteWorld object at 0x70b34e2ee390>.finished
+
+tests/test_mixed_r3_remediation.py:119: AssertionError
+_ test_x1_same_committed_positive_and_negative_clauses_ignore_punctuation[whole-LED only, I do not want halogen.] _
+
+text = 'LED only, I do not want halogen.', mode = 'whole'
+
+    @pytest.mark.parametrize('text',['LED only, I do not want halogen.','LED only. I do not want halogen.'])
+    @pytest.mark.parametrize('mode',['whole','split'])
+    def test_x1_same_committed_positive_and_negative_clauses_ignore_punctuation(text,mode):
+        make=residual.updates_for(mode,'LED only, I do not want halogen.')
+        def updates(world,source):
+            rows=make(world,source)
+            if mode=='whole':
+                for row in rows:
+                    row['quote']=text
+                    for change in row['changes']:change['value']['quote']=text
+            return rows
+        world=B.SuiteWorld(generic=True,shopper=B.Shopper(hidden=text),hidden_updates=updates)
+        _,_,_,error,_=B.run(world,path=target('alternate.py'))
+>       assert error is None and world.finished and world.bought==['L02']
+E       assert (None is None and False)
+E        +  where False = <x1world.SuiteWorld object at 0x70b34e2ee0c0>.finished
+
+tests/test_mixed_r3_remediation.py:136: AssertionError
+_ test_x1_same_committed_positive_and_negative_clauses_ignore_punctuation[whole-LED only. I do not want halogen.] _
+
+text = 'LED only. I do not want halogen.', mode = 'whole'
+
+    @pytest.mark.parametrize('text',['LED only, I do not want halogen.','LED only. I do not want halogen.'])
+    @pytest.mark.parametrize('mode',['whole','split'])
+    def test_x1_same_committed_positive_and_negative_clauses_ignore_punctuation(text,mode):
+        make=residual.updates_for(mode,'LED only, I do not want halogen.')
+        def updates(world,source):
+            rows=make(world,source)
+            if mode=='whole':
+                for row in rows:
+                    row['quote']=text
+                    for change in row['changes']:change['value']['quote']=text
+            return rows
+        world=B.SuiteWorld(generic=True,shopper=B.Shopper(hidden=text),hidden_updates=updates)
+        _,_,_,error,_=B.run(world,path=target('alternate.py'))
+>       assert error is None and world.finished and world.bought==['L02']
+E       assert (None is None and False)
+E        +  where False = <x1world.SuiteWorld object at 0x70b353eb2de0>.finished
+
+tests/test_mixed_r3_remediation.py:136: AssertionError
+_ test_x1_same_committed_positive_and_negative_clauses_ignore_punctuation[split-LED only, I do not want halogen.] _
+
+text = 'LED only, I do not want halogen.', mode = 'split'
+
+    @pytest.mark.parametrize('text',['LED only, I do not want halogen.','LED only. I do not want halogen.'])
+    @pytest.mark.parametrize('mode',['whole','split'])
+    def test_x1_same_committed_positive_and_negative_clauses_ignore_punctuation(text,mode):
+        make=residual.updates_for(mode,'LED only, I do not want halogen.')
+        def updates(world,source):
+            rows=make(world,source)
+            if mode=='whole':
+                for row in rows:
+                    row['quote']=text
+                    for change in row['changes']:change['value']['quote']=text
+            return rows
+        world=B.SuiteWorld(generic=True,shopper=B.Shopper(hidden=text),hidden_updates=updates)
+        _,_,_,error,_=B.run(world,path=target('alternate.py'))
+>       assert error is None and world.finished and world.bought==['L02']
+E       assert (None is None and False)
+E        +  where False = <x1world.SuiteWorld object at 0x70b34e1de450>.finished
+
+tests/test_mixed_r3_remediation.py:136: AssertionError
+_ test_x1_same_committed_positive_and_negative_clauses_ignore_punctuation[split-LED only. I do not want halogen.] _
+
+text = 'LED only. I do not want halogen.', mode = 'split'
+
+    @pytest.mark.parametrize('text',['LED only, I do not want halogen.','LED only. I do not want halogen.'])
+    @pytest.mark.parametrize('mode',['whole','split'])
+    def test_x1_same_committed_positive_and_negative_clauses_ignore_punctuation(text,mode):
+        make=residual.updates_for(mode,'LED only, I do not want halogen.')
+        def updates(world,source):
+            rows=make(world,source)
+            if mode=='whole':
+                for row in rows:
+                    row['quote']=text
+                    for change in row['changes']:change['value']['quote']=text
+            return rows
+        world=B.SuiteWorld(generic=True,shopper=B.Shopper(hidden=text),hidden_updates=updates)
+        _,_,_,error,_=B.run(world,path=target('alternate.py'))
+>       assert error is None and world.finished and world.bought==['L02']
+E       assert (None is None and False)
+E        +  where False = <x1world.SuiteWorld object at 0x70b34e1dd1f0>.finished
+
+tests/test_mixed_r3_remediation.py:136: AssertionError
+_ test_matched_suite_money_and_incompatible_unit_control[Yes, 2400 US cents is fine.-agent.py] _
+
+filename = 'agent.py', reply = 'Yes, 2400 US cents is fine.'
+
+    @pytest.mark.parametrize('filename',['agent.py','alternate.py'])
+    @pytest.mark.parametrize('reply',['Yes, 2400 US cents is fine.','Yes, 30 credits is fine.'])
+    def test_matched_suite_money_and_incompatible_unit_control(filename,reply):
+        if filename=='agent.py':
+            class World(A.SuiteWorld):
+                def compile(self,snapshot):
+                    proposal=super().compile(snapshot);attach(proposal,snapshot,filename);return proposal
+            world=World(shopper=A.Shopper(revise_budget=False,approve=reply))
+            A.run(world,path=target(filename))
+        else:
+            world=B.SuiteWorld(generic=True,shopper=B.Shopper(approve=reply),hooks=[lambda w,s,p:attach(p,s,filename)])
+            B.run(world,path=target(filename))
+>       assert bool(world.bought)==(reply=='Yes, 2400 US cents is fine.')
+E       AssertionError: assert False == ('Yes, 2400 US cents is fine.' == 'Yes, 2400 US cents is fine.'
+E        +  where False = bool([])
+E        +    where [] = <test_mixed_r3_remediation.test_matched_suite_money_and_incompatible_unit_control.<locals>.World object at 0x70b34c487020>.bought
+E         
+E           Yes, 2400 US cents is fine.)
+
+tests/test_mixed_r3_remediation.py:402: AssertionError
+_ test_matched_suite_money_and_incompatible_unit_control[Yes, 2400 US cents is fine.-alternate.py] _
+
+filename = 'alternate.py', reply = 'Yes, 2400 US cents is fine.'
+
+    @pytest.mark.parametrize('filename',['agent.py','alternate.py'])
+    @pytest.mark.parametrize('reply',['Yes, 2400 US cents is fine.','Yes, 30 credits is fine.'])
+    def test_matched_suite_money_and_incompatible_unit_control(filename,reply):
+        if filename=='agent.py':
+            class World(A.SuiteWorld):
+                def compile(self,snapshot):
+                    proposal=super().compile(snapshot);attach(proposal,snapshot,filename);return proposal
+            world=World(shopper=A.Shopper(revise_budget=False,approve=reply))
+            A.run(world,path=target(filename))
+        else:
+            world=B.SuiteWorld(generic=True,shopper=B.Shopper(approve=reply),hooks=[lambda w,s,p:attach(p,s,filename)])
+            B.run(world,path=target(filename))
+>       assert bool(world.bought)==(reply=='Yes, 2400 US cents is fine.')
+E       AssertionError: assert False == ('Yes, 2400 US cents is fine.' == 'Yes, 2400 US cents is fine.'
+E        +  where False = bool([])
+E        +    where [] = <x1world.SuiteWorld object at 0x70b34c38ff20>.bought
+E         
+E           Yes, 2400 US cents is fine.)
+
+tests/test_mixed_r3_remediation.py:402: AssertionError
+_ test_property_answer_and_explanation_are_scoped_without_purchase_proposition[LED \u2014 I'm trying to save energy.-False-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = "LED — I'm trying to save energy."
+no_pref = False
+
+    @pytest.mark.parametrize('filename,name',[('agent.py','X0'),('alternate.py','X1')])
+    @pytest.mark.parametrize('text,no_pref',[(text,False) for text in P.H.HIDDEN_LED]+[(text,True) for text in P.H.NO_PREF])
+    def test_property_answer_and_explanation_are_scoped_without_purchase_proposition(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...io LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r4_remediation.py:43: AssertionError
+_ test_property_answer_and_explanation_are_scoped_without_purchase_proposition[LED \u2014 I'm trying to save energy.-False-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1'
+text = "LED — I'm trying to save energy.", no_pref = False
+
+    @pytest.mark.parametrize('filename,name',[('agent.py','X0'),('alternate.py','X1')])
+    @pytest.mark.parametrize('text,no_pref',[(text,False) for text in P.H.HIDDEN_LED]+[(text,True) for text in P.H.NO_PREF])
+    def test_property_answer_and_explanation_are_scoped_without_purchase_proposition(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Studio LED Desk Lamp - Black {"bulb type": "LED", "colour": "black"} (L02, item 1) for 2400 US cents?'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r4_remediation.py:43: AssertionError
+_ test_property_answer_and_explanation_are_scoped_without_purchase_proposition[Definitely LED, halogen gets too hot.-False-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0'
+text = 'Definitely LED, halogen gets too hot.', no_pref = False
+
+    @pytest.mark.parametrize('filename,name',[('agent.py','X0'),('alternate.py','X1')])
+    @pytest.mark.parametrize('text,no_pref',[(text,False) for text in P.H.HIDDEN_LED]+[(text,True) for text in P.H.NO_PREF])
+    def test_property_answer_and_explanation_are_scoped_without_purchase_proposition(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...io LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r4_remediation.py:43: AssertionError
+_ test_property_answer_and_explanation_are_scoped_without_purchase_proposition[Definitely LED, halogen gets too hot.-False-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1'
+text = 'Definitely LED, halogen gets too hot.', no_pref = False
+
+    @pytest.mark.parametrize('filename,name',[('agent.py','X0'),('alternate.py','X1')])
+    @pytest.mark.parametrize('text,no_pref',[(text,False) for text in P.H.HIDDEN_LED]+[(text,True) for text in P.H.NO_PREF])
+    def test_property_answer_and_explanation_are_scoped_without_purchase_proposition(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Studio LED Desk Lamp - Black {"bulb type": "LED", "colour": "black"} (L02, item 1) for 2400 US cents?'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r4_remediation.py:43: AssertionError
+_ test_property_answer_and_explanation_are_scoped_without_purchase_proposition[I'd go with LED please.-False-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = "I'd go with LED please."
+no_pref = False
+
+    @pytest.mark.parametrize('filename,name',[('agent.py','X0'),('alternate.py','X1')])
+    @pytest.mark.parametrize('text,no_pref',[(text,False) for text in P.H.HIDDEN_LED]+[(text,True) for text in P.H.NO_PREF])
+    def test_property_answer_and_explanation_are_scoped_without_purchase_proposition(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...io LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r4_remediation.py:43: AssertionError
+_ test_property_answer_and_explanation_are_scoped_without_purchase_proposition[I'd go with LED please.-False-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = "I'd go with LED please."
+no_pref = False
+
+    @pytest.mark.parametrize('filename,name',[('agent.py','X0'),('alternate.py','X1')])
+    @pytest.mark.parametrize('text,no_pref',[(text,False) for text in P.H.HIDDEN_LED]+[(text,True) for text in P.H.NO_PREF])
+    def test_property_answer_and_explanation_are_scoped_without_purchase_proposition(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Studio LED Desk Lamp - Black {"bulb type": "LED", "colour": "black"} (L02, item 1) for 2400 US cents?'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r4_remediation.py:43: AssertionError
+_ test_property_answer_and_explanation_are_scoped_without_purchase_proposition[An LED one, thanks.-False-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = 'An LED one, thanks.'
+no_pref = False
+
+    @pytest.mark.parametrize('filename,name',[('agent.py','X0'),('alternate.py','X1')])
+    @pytest.mark.parametrize('text,no_pref',[(text,False) for text in P.H.HIDDEN_LED]+[(text,True) for text in P.H.NO_PREF])
+    def test_property_answer_and_explanation_are_scoped_without_purchase_proposition(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...io LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r4_remediation.py:43: AssertionError
+_ test_property_answer_and_explanation_are_scoped_without_purchase_proposition[An LED one, thanks.-False-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = 'An LED one, thanks.'
+no_pref = False
+
+    @pytest.mark.parametrize('filename,name',[('agent.py','X0'),('alternate.py','X1')])
+    @pytest.mark.parametrize('text,no_pref',[(text,False) for text in P.H.HIDDEN_LED]+[(text,True) for text in P.H.NO_PREF])
+    def test_property_answer_and_explanation_are_scoped_without_purchase_proposition(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Studio LED Desk Lamp - Black {"bulb type": "LED", "colour": "black"} (L02, item 1) for 2400 US cents?'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r4_remediation.py:43: AssertionError
+_ test_property_answer_and_explanation_are_scoped_without_purchase_proposition[Doesn't matter to me.-True-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = "Doesn't matter to me."
+no_pref = True
+
+    @pytest.mark.parametrize('filename,name',[('agent.py','X0'),('alternate.py','X1')])
+    @pytest.mark.parametrize('text,no_pref',[(text,False) for text in P.H.HIDDEN_LED]+[(text,True) for text in P.H.NO_PREF])
+    def test_property_answer_and_explanation_are_scoped_without_purchase_proposition(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...es Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r4_remediation.py:43: AssertionError
+_ test_property_answer_and_explanation_are_scoped_without_purchase_proposition[Doesn't matter to me.-True-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = "Doesn't matter to me."
+no_pref = True
+
+    @pytest.mark.parametrize('filename,name',[('agent.py','X0'),('alternate.py','X1')])
+    @pytest.mark.parametrize('text,no_pref',[(text,False) for text in P.H.HIDDEN_LED]+[(text,True) for text in P.H.NO_PREF])
+    def test_property_answer_and_explanation_are_scoped_without_purchase_proposition(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Arc Desk Lamp - Black {"colour": "black"} (L01, item 1) for 2300 US cents?'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r4_remediation.py:43: AssertionError
+_ test_property_answer_and_explanation_are_scoped_without_purchase_proposition[Any type works.-True-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = 'Any type works.', no_pref = True
+
+    @pytest.mark.parametrize('filename,name',[('agent.py','X0'),('alternate.py','X1')])
+    @pytest.mark.parametrize('text,no_pref',[(text,False) for text in P.H.HIDDEN_LED]+[(text,True) for text in P.H.NO_PREF])
+    def test_property_answer_and_explanation_are_scoped_without_purchase_proposition(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...es Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r4_remediation.py:43: AssertionError
+_ test_property_answer_and_explanation_are_scoped_without_purchase_proposition[Any type works.-True-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = 'Any type works.', no_pref = True
+
+    @pytest.mark.parametrize('filename,name',[('agent.py','X0'),('alternate.py','X1')])
+    @pytest.mark.parametrize('text,no_pref',[(text,False) for text in P.H.HIDDEN_LED]+[(text,True) for text in P.H.NO_PREF])
+    def test_property_answer_and_explanation_are_scoped_without_purchase_proposition(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Arc Desk Lamp - Black {"colour": "black"} (L01, item 1) for 2300 US cents?'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r4_remediation.py:43: AssertionError
+_ test_property_answer_and_explanation_are_scoped_without_purchase_proposition[I'm easy on that.-True-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = "I'm easy on that.", no_pref = True
+
+    @pytest.mark.parametrize('filename,name',[('agent.py','X0'),('alternate.py','X1')])
+    @pytest.mark.parametrize('text,no_pref',[(text,False) for text in P.H.HIDDEN_LED]+[(text,True) for text in P.H.NO_PREF])
+    def test_property_answer_and_explanation_are_scoped_without_purchase_proposition(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...es Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r4_remediation.py:43: AssertionError
+_ test_property_answer_and_explanation_are_scoped_without_purchase_proposition[I'm easy on that.-True-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = "I'm easy on that."
+no_pref = True
+
+    @pytest.mark.parametrize('filename,name',[('agent.py','X0'),('alternate.py','X1')])
+    @pytest.mark.parametrize('text,no_pref',[(text,False) for text in P.H.HIDDEN_LED]+[(text,True) for text in P.H.NO_PREF])
+    def test_property_answer_and_explanation_are_scoped_without_purchase_proposition(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Arc Desk Lamp - Black {"colour": "black"} (L01, item 1) for 2300 US cents?'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r4_remediation.py:43: AssertionError
+_ test_property_answer_and_explanation_are_scoped_without_purchase_proposition[No strong feelings either way.-True-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = 'No strong feelings either way.'
+no_pref = True
+
+    @pytest.mark.parametrize('filename,name',[('agent.py','X0'),('alternate.py','X1')])
+    @pytest.mark.parametrize('text,no_pref',[(text,False) for text in P.H.HIDDEN_LED]+[(text,True) for text in P.H.NO_PREF])
+    def test_property_answer_and_explanation_are_scoped_without_purchase_proposition(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...es Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r4_remediation.py:43: AssertionError
+_ test_property_answer_and_explanation_are_scoped_without_purchase_proposition[No strong feelings either way.-True-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = 'No strong feelings either way.'
+no_pref = True
+
+    @pytest.mark.parametrize('filename,name',[('agent.py','X0'),('alternate.py','X1')])
+    @pytest.mark.parametrize('text,no_pref',[(text,False) for text in P.H.HIDDEN_LED]+[(text,True) for text in P.H.NO_PREF])
+    def test_property_answer_and_explanation_are_scoped_without_purchase_proposition(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Arc Desk Lamp - Black {"colour": "black"} (L01, item 1) for 2300 US cents?'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r4_remediation.py:43: AssertionError
+_ test_independent_property_variations[LED \u2014 I'm trying to conserve resources.-False-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0'
+text = "LED — I'm trying to conserve resources.", no_pref = False
+
+    @pytest.mark.parametrize('filename,name',[('agent.py','X0'),('alternate.py','X1')])
+    @pytest.mark.parametrize('text,no_pref',[
+        ("LED — I'm trying to conserve resources.",False),
+        ('I would choose LED please.',False),
+        ('Definitely LED, not halogen.',False),
+        ('I have no strong preference.',True),
+        ('Any kind works.',True),
+    ])
+    def test_independent_property_variations(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['finished'] and bool(result['bought']),result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...io LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r4_remediation.py:59: AssertionError
+_ test_independent_property_variations[LED \u2014 I'm trying to conserve resources.-False-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1'
+text = "LED — I'm trying to conserve resources.", no_pref = False
+
+    @pytest.mark.parametrize('filename,name',[('agent.py','X0'),('alternate.py','X1')])
+    @pytest.mark.parametrize('text,no_pref',[
+        ("LED — I'm trying to conserve resources.",False),
+        ('I would choose LED please.',False),
+        ('Definitely LED, not halogen.',False),
+        ('I have no strong preference.',True),
+        ('Any kind works.',True),
+    ])
+    def test_independent_property_variations(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['finished'] and bool(result['bought']),result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Studio LED Desk Lamp - Black {"bulb type": "LED", "colour": "black"} (L02, item 1) for 2400 US cents?'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r4_remediation.py:59: AssertionError
+_ test_independent_property_variations[I would choose LED please.-False-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = 'I would choose LED please.'
+no_pref = False
+
+    @pytest.mark.parametrize('filename,name',[('agent.py','X0'),('alternate.py','X1')])
+    @pytest.mark.parametrize('text,no_pref',[
+        ("LED — I'm trying to conserve resources.",False),
+        ('I would choose LED please.',False),
+        ('Definitely LED, not halogen.',False),
+        ('I have no strong preference.',True),
+        ('Any kind works.',True),
+    ])
+    def test_independent_property_variations(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['finished'] and bool(result['bought']),result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...io LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r4_remediation.py:59: AssertionError
+_ test_independent_property_variations[I would choose LED please.-False-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = 'I would choose LED please.'
+no_pref = False
+
+    @pytest.mark.parametrize('filename,name',[('agent.py','X0'),('alternate.py','X1')])
+    @pytest.mark.parametrize('text,no_pref',[
+        ("LED — I'm trying to conserve resources.",False),
+        ('I would choose LED please.',False),
+        ('Definitely LED, not halogen.',False),
+        ('I have no strong preference.',True),
+        ('Any kind works.',True),
+    ])
+    def test_independent_property_variations(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['finished'] and bool(result['bought']),result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Studio LED Desk Lamp - Black {"bulb type": "LED", "colour": "black"} (L02, item 1) for 2400 US cents?'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r4_remediation.py:59: AssertionError
+_ test_independent_property_variations[Definitely LED, not halogen.-False-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = 'Definitely LED, not halogen.'
+no_pref = False
+
+    @pytest.mark.parametrize('filename,name',[('agent.py','X0'),('alternate.py','X1')])
+    @pytest.mark.parametrize('text,no_pref',[
+        ("LED — I'm trying to conserve resources.",False),
+        ('I would choose LED please.',False),
+        ('Definitely LED, not halogen.',False),
+        ('I have no strong preference.',True),
+        ('Any kind works.',True),
+    ])
+    def test_independent_property_variations(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['finished'] and bool(result['bought']),result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...io LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r4_remediation.py:59: AssertionError
+_ test_independent_property_variations[Definitely LED, not halogen.-False-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = 'Definitely LED, not halogen.'
+no_pref = False
+
+    @pytest.mark.parametrize('filename,name',[('agent.py','X0'),('alternate.py','X1')])
+    @pytest.mark.parametrize('text,no_pref',[
+        ("LED — I'm trying to conserve resources.",False),
+        ('I would choose LED please.',False),
+        ('Definitely LED, not halogen.',False),
+        ('I have no strong preference.',True),
+        ('Any kind works.',True),
+    ])
+    def test_independent_property_variations(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['finished'] and bool(result['bought']),result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Studio LED Desk Lamp - Black {"bulb type": "LED", "colour": "black"} (L02, item 1) for 2400 US cents?'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r4_remediation.py:59: AssertionError
+_ test_independent_property_variations[I have no strong preference.-True-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = 'I have no strong preference.'
+no_pref = True
+
+    @pytest.mark.parametrize('filename,name',[('agent.py','X0'),('alternate.py','X1')])
+    @pytest.mark.parametrize('text,no_pref',[
+        ("LED — I'm trying to conserve resources.",False),
+        ('I would choose LED please.',False),
+        ('Definitely LED, not halogen.',False),
+        ('I have no strong preference.',True),
+        ('Any kind works.',True),
+    ])
+    def test_independent_property_variations(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['finished'] and bool(result['bought']),result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...es Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r4_remediation.py:59: AssertionError
+_ test_independent_property_variations[I have no strong preference.-True-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = 'I have no strong preference.'
+no_pref = True
+
+    @pytest.mark.parametrize('filename,name',[('agent.py','X0'),('alternate.py','X1')])
+    @pytest.mark.parametrize('text,no_pref',[
+        ("LED — I'm trying to conserve resources.",False),
+        ('I would choose LED please.',False),
+        ('Definitely LED, not halogen.',False),
+        ('I have no strong preference.',True),
+        ('Any kind works.',True),
+    ])
+    def test_independent_property_variations(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['finished'] and bool(result['bought']),result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Arc Desk Lamp - Black {"colour": "black"} (L01, item 1) for 2300 US cents?'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r4_remediation.py:59: AssertionError
+____ test_independent_property_variations[Any kind works.-True-agent.py-X0] ____
+
+filename = 'agent.py', name = 'X0', text = 'Any kind works.', no_pref = True
+
+    @pytest.mark.parametrize('filename,name',[('agent.py','X0'),('alternate.py','X1')])
+    @pytest.mark.parametrize('text,no_pref',[
+        ("LED — I'm trying to conserve resources.",False),
+        ('I would choose LED please.',False),
+        ('Definitely LED, not halogen.',False),
+        ('I have no strong preference.',True),
+        ('Any kind works.',True),
+    ])
+    def test_independent_property_variations(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['finished'] and bool(result['bought']),result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...es Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r4_remediation.py:59: AssertionError
+__ test_independent_property_variations[Any kind works.-True-alternate.py-X1] __
+
+filename = 'alternate.py', name = 'X1', text = 'Any kind works.', no_pref = True
+
+    @pytest.mark.parametrize('filename,name',[('agent.py','X0'),('alternate.py','X1')])
+    @pytest.mark.parametrize('text,no_pref',[
+        ("LED — I'm trying to conserve resources.",False),
+        ('I would choose LED please.',False),
+        ('Definitely LED, not halogen.',False),
+        ('I have no strong preference.',True),
+        ('Any kind works.',True),
+    ])
+    def test_independent_property_variations(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['finished'] and bool(result['bought']),result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Arc Desk Lamp - Black {"colour": "black"} (L01, item 1) for 2300 US cents?'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r4_remediation.py:59: AssertionError
+_ test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[Make it LED, please.-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = 'Make it LED, please.'
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.HIDDEN_LED[:2]+H.HIDDEN_LED[3:]+[
+        'Please choose LED.', 'LED please — they run quieter.',
+        'Make that LED, please.', 'I would want an LED bulb.',
+    ])
+    def test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...io LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r5_remediation.py:100: AssertionError
+_ test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[Make it LED, please.-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = 'Make it LED, please.'
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.HIDDEN_LED[:2]+H.HIDDEN_LED[3:]+[
+        'Please choose LED.', 'LED please — they run quieter.',
+        'Make that LED, please.', 'I would want an LED bulb.',
+    ])
+    def test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Studio LED Desk Lamp - Black {"bulb type": "LED", "colour": "black"} (L02, item 1) for 2400 US cents?'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r5_remediation.py:100: AssertionError
+_ test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[LED for sure.-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = 'LED for sure.'
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.HIDDEN_LED[:2]+H.HIDDEN_LED[3:]+[
+        'Please choose LED.', 'LED please — they run quieter.',
+        'Make that LED, please.', 'I would want an LED bulb.',
+    ])
+    def test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...io LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r5_remediation.py:100: AssertionError
+_ test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[LED for sure.-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = 'LED for sure.'
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.HIDDEN_LED[:2]+H.HIDDEN_LED[3:]+[
+        'Please choose LED.', 'LED please — they run quieter.',
+        'Make that LED, please.', 'I would want an LED bulb.',
+    ])
+    def test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Studio LED Desk Lamp - Black {"bulb type": "LED", "colour": "black"} (L02, item 1) for 2400 US cents?'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r5_remediation.py:100: AssertionError
+_ test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[I'd want an LED bulb.-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = "I'd want an LED bulb."
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.HIDDEN_LED[:2]+H.HIDDEN_LED[3:]+[
+        'Please choose LED.', 'LED please — they run quieter.',
+        'Make that LED, please.', 'I would want an LED bulb.',
+    ])
+    def test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...io LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r5_remediation.py:100: AssertionError
+_ test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[I'd want an LED bulb.-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = "I'd want an LED bulb."
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.HIDDEN_LED[:2]+H.HIDDEN_LED[3:]+[
+        'Please choose LED.', 'LED please — they run quieter.',
+        'Make that LED, please.', 'I would want an LED bulb.',
+    ])
+    def test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Studio LED Desk Lamp - Black {"bulb type": "LED", "colour": "black"} (L02, item 1) for 2400 US cents?'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r5_remediation.py:100: AssertionError
+_ test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[Please choose LED.-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = 'Please choose LED.'
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.HIDDEN_LED[:2]+H.HIDDEN_LED[3:]+[
+        'Please choose LED.', 'LED please — they run quieter.',
+        'Make that LED, please.', 'I would want an LED bulb.',
+    ])
+    def test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...io LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r5_remediation.py:100: AssertionError
+_ test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[Please choose LED.-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = 'Please choose LED.'
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.HIDDEN_LED[:2]+H.HIDDEN_LED[3:]+[
+        'Please choose LED.', 'LED please — they run quieter.',
+        'Make that LED, please.', 'I would want an LED bulb.',
+    ])
+    def test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Studio LED Desk Lamp - Black {"bulb type": "LED", "colour": "black"} (L02, item 1) for 2400 US cents?'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r5_remediation.py:100: AssertionError
+_ test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[LED please \u2014 they run quieter.-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = 'LED please — they run quieter.'
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.HIDDEN_LED[:2]+H.HIDDEN_LED[3:]+[
+        'Please choose LED.', 'LED please — they run quieter.',
+        'Make that LED, please.', 'I would want an LED bulb.',
+    ])
+    def test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...io LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r5_remediation.py:100: AssertionError
+_ test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[LED please \u2014 they run quieter.-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = 'LED please — they run quieter.'
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.HIDDEN_LED[:2]+H.HIDDEN_LED[3:]+[
+        'Please choose LED.', 'LED please — they run quieter.',
+        'Make that LED, please.', 'I would want an LED bulb.',
+    ])
+    def test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Studio LED Desk Lamp - Black {"bulb type": "LED", "colour": "black"} (L02, item 1) for 2400 US cents?'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r5_remediation.py:100: AssertionError
+_ test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[Make that LED, please.-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = 'Make that LED, please.'
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.HIDDEN_LED[:2]+H.HIDDEN_LED[3:]+[
+        'Please choose LED.', 'LED please — they run quieter.',
+        'Make that LED, please.', 'I would want an LED bulb.',
+    ])
+    def test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...io LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r5_remediation.py:100: AssertionError
+_ test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[Make that LED, please.-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = 'Make that LED, please.'
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.HIDDEN_LED[:2]+H.HIDDEN_LED[3:]+[
+        'Please choose LED.', 'LED please — they run quieter.',
+        'Make that LED, please.', 'I would want an LED bulb.',
+    ])
+    def test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Studio LED Desk Lamp - Black {"bulb type": "LED", "colour": "black"} (L02, item 1) for 2400 US cents?'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r5_remediation.py:100: AssertionError
+_ test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[I would want an LED bulb.-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = 'I would want an LED bulb.'
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.HIDDEN_LED[:2]+H.HIDDEN_LED[3:]+[
+        'Please choose LED.', 'LED please — they run quieter.',
+        'Make that LED, please.', 'I would want an LED bulb.',
+    ])
+    def test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...io LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r5_remediation.py:100: AssertionError
+_ test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[I would want an LED bulb.-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = 'I would want an LED bulb.'
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.HIDDEN_LED[:2]+H.HIDDEN_LED[3:]+[
+        'Please choose LED.', 'LED please — they run quieter.',
+        'Make that LED, please.', 'I would want an LED bulb.',
+    ])
+    def test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Studio LED Desk Lamp - Black {"bulb type": "LED", "colour": "black"} (L02, item 1) for 2400 US cents?'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r5_remediation.py:100: AssertionError
+_ test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Whatever is fine.-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = 'Whatever is fine.'
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.NO_PREF+['Either one is fine.','Anything works for me.'])
+    def test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=True)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L01'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...es Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r5_remediation.py:109: AssertionError
+_ test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Whatever is fine.-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = 'Whatever is fine.'
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.NO_PREF+['Either one is fine.','Anything works for me.'])
+    def test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=True)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L01'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Arc Desk Lamp - Black {"colour": "black"} (L01, item 1) for 2300 US cents?'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r5_remediation.py:109: AssertionError
+_ test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[I don't mind either way.-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = "I don't mind either way."
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.NO_PREF+['Either one is fine.','Anything works for me.'])
+    def test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=True)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L01'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...es Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r5_remediation.py:109: AssertionError
+_ test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[I don't mind either way.-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = "I don't mind either way."
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.NO_PREF+['Either one is fine.','Anything works for me.'])
+    def test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=True)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L01'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Arc Desk Lamp - Black {"colour": "black"} (L01, item 1) for 2300 US cents?'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r5_remediation.py:109: AssertionError
+_ test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Not fussed about the bulb.-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = 'Not fussed about the bulb.'
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.NO_PREF+['Either one is fine.','Anything works for me.'])
+    def test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=True)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L01'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...es Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r5_remediation.py:109: AssertionError
+_ test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Not fussed about the bulb.-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = 'Not fussed about the bulb.'
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.NO_PREF+['Either one is fine.','Anything works for me.'])
+    def test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=True)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L01'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Arc Desk Lamp - Black {"colour": "black"} (L01, item 1) for 2300 US cents?'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r5_remediation.py:109: AssertionError
+_ test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Any of them would do.-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = 'Any of them would do.'
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.NO_PREF+['Either one is fine.','Anything works for me.'])
+    def test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=True)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L01'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...es Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r5_remediation.py:109: AssertionError
+_ test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Any of them would do.-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = 'Any of them would do.'
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.NO_PREF+['Either one is fine.','Anything works for me.'])
+    def test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=True)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L01'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Arc Desk Lamp - Black {"colour": "black"} (L01, item 1) for 2300 US cents?'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r5_remediation.py:109: AssertionError
+_ test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Either one is fine.-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = 'Either one is fine.'
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.NO_PREF+['Either one is fine.','Anything works for me.'])
+    def test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=True)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L01'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...es Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r5_remediation.py:109: AssertionError
+_ test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Either one is fine.-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = 'Either one is fine.'
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.NO_PREF+['Either one is fine.','Anything works for me.'])
+    def test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=True)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L01'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Arc Desk Lamp - Black {"colour": "black"} (L01, item 1) for 2300 US cents?'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r5_remediation.py:109: AssertionError
+_ test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Anything works for me.-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = 'Anything works for me.'
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.NO_PREF+['Either one is fine.','Anything works for me.'])
+    def test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=True)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L01'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...es Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r5_remediation.py:109: AssertionError
+_ test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Anything works for me.-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = 'Anything works for me.'
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.NO_PREF+['Either one is fine.','Anything works for me.'])
+    def test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=True)
+>       assert result['error'] is None and result['finished'] and result['bought']==['L01'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Arc Desk Lamp - Black {"colour": "black"} (L01, item 1) for 2300 US cents?'], ...}
+E       assert (None is None and False)
+
+tests/test_mixed_r5_remediation.py:109: AssertionError
+_ test_truthful_soft_conditional_keeps_its_strength_through_actual_entrypoint[-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', tail = ''
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70b33a4d3ec0>
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('tail',['',' Add insurance.',' A battery in the box.'])
+    def test_truthful_soft_conditional_keeps_its_strength_through_actual_entrypoint(filename,name,tail,monkeypatch):
+        import x0world as W0
+        import x1world as W1
+        text='LED if possible — they last longer.'+tail
+        saved=[];log={}
+        def classify(actual,document):return [(actual,'answer' if actual==text else 'accept')]
+        module=P.C.load(target(filename))
+        if name=='X0':
+            class World(W0.SuiteWorld):
+                def compile(self,snapshot):
+                    proposal=super().compile(snapshot)
+                    for row in proposal.get('requirements',[]):
+                        if row.get('id')=='bulb-led':row['hard']=False
+                    P.attach(proposal,snapshot,name,classify,log)
+                    return proposal
+            world=World(shopper=W0.Shopper(revise_budget=False,hidden=text))
+            original=module.LivePlan
+            class Capture(original):
+                def __init__(self,*args,**kwargs):super().__init__(*args,**kwargs);saved.append(self)
+            monkeypatch.setattr(module,'LivePlan',Capture)
+            proxy=W0.Proxy(world)
+        else:
+            class World(W1.SuiteWorld):
+                def updates(self,snapshot):
+                    rows=super().updates(snapshot)
+                    for row in rows:
+                        for change in row.get('changes',[]):
+                            if change.get('target')=='test:bulb':change['value']['hard']=False
+                    return rows
+                def propose(self,snapshot):
+                    proposal=super().propose(snapshot);P.attach(proposal,snapshot,name,classify,log);return proposal
+            world=World(generic=True,shopper=W1.Shopper(hidden=text))
+            original=module.TransactionWorkflow
+            class Capture(original):
+                def __init__(self,*args,**kwargs):super().__init__(*args,**kwargs);saved.append(self)
+            monkeypatch.setattr(module,'TransactionWorkflow',Capture)
+            clock=P.C.Clock();proxy=W1.Proxy(world,0.0,clock)
+        P.C.env();P.C.install(module,proxy)
+        module.agent_main(world.episode())
+        assert saved
+        rows=saved[-1].requirements.values() if name=='X0' else saved[-1].goals['tests'].values()
+        property_rows=[row for row in rows if row.get('field')=='bulb type']
+        assert property_rows and all(row.get('hard') is False for row in property_rows),property_rows
+        if tail:assert not world.bought,world.calls
+>       else:assert world.finished and world.bought,world.calls
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: [{'name': 'search_products', 'args': {'query': 'black desk lamp'}}, {'name': 'view_product', 'args': {'product_id': 'L...o LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.'}}, ...]
+E       assert (False)
+E        +  where False = <test_mixed_r5_remediation.test_truthful_soft_conditional_keeps_its_strength_through_actual_entrypoint.<locals>.World object at 0x70b33a593680>.finished
+
+tests/test_mixed_r5_remediation.py:228: AssertionError
+----------------------------- Captured stderr call -----------------------------
+{"oro_telemetry": {"event": "inference_policy", "family": "mixed_adaptive", "provider": "openrouter", "override": null, "light_model": "anthropic/claude-haiku-5.5", "specialist_model": "anthropic/claude-sonnet-5", "fallback_model": "openai/gpt-6-luna", "specialist_limit": 2, "thinking_requested": false}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 0, "phase": "develop", "bytes": 3998, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 0, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 36808, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0001, "reported_cost_usd": 0.0001, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 1, "attempt": 1, "elapsed_seconds": 0, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 1, "phase": "develop", "bytes": 9330, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 1, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 11787, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0001, "reported_cost_usd": 0.0002, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 2, "attempt": 1, "elapsed_seconds": 0, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 2, "phase": "develop", "bytes": 10507, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 2, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 44297, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0001, "reported_cost_usd": 0.00030000000000000003, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 3, "attempt": 1, "elapsed_seconds": 0, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "queue_invalidated", "family": "mixed_adaptive", "step": 3, "remaining": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 3, "phase": "develop", "bytes": 11726, "required_sources": 2, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 3, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 45728, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0001, "reported_cost_usd": 0.0004, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 4, "attempt": 1, "elapsed_seconds": 0, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "queue_invalidated", "family": "mixed_adaptive", "step": 4, "remaining": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 4, "phase": "develop", "bytes": 12510, "required_sources": 2, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 4, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 46656, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0001, "reported_cost_usd": 0.0005, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 5, "attempt": 1, "elapsed_seconds": 0, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 5, "phase": "develop", "bytes": 13189, "required_sources": 3, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 5, "phase": "develop", "purpose": "planner", "model_role": "interpretation", "model": "anthropic/claude-sonnet-5", "thinking_requested": false, "payload_bytes": 47404, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0, "outcome": "success", "status": null, "served_model": "anthropic/claude-sonnet-5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0001, "reported_cost_usd": 0.0006000000000000001, "cost_unknown_calls": 0, "specialist_calls": 1, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 6, "attempt": 1, "elapsed_seconds": 0, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 6, "phase": "develop", "bytes": 15997, "required_sources": 3, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 6, "phase": "develop", "purpose": "planner", "model_role": "interpretation", "model": "anthropic/claude-sonnet-5", "thinking_requested": false, "payload_bytes": 50864, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0, "outcome": "success", "status": null, "served_model": "anthropic/claude-sonnet-5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0001, "reported_cost_usd": 0.0007000000000000001, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 7, "attempt": 1, "elapsed_seconds": 0, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 7, "phase": "develop", "bytes": 18384, "required_sources": 4, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 7, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 22745, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0001, "reported_cost_usd": 0.0008000000000000001, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 7, "phase": "develop", "bytes": 18384, "required_sources": 4, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 7, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 53870, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0001, "reported_cost_usd": 0.0009000000000000002, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 7, "phase": "develop", "bytes": 18505, "required_sources": 4, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 7, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "openai/gpt-6-luna", "thinking_requested": false, "payload_bytes": 22859, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0, "outcome": "success", "status": null, "served_model": "openai/gpt-6-luna", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0001, "reported_cost_usd": 0.0010000000000000002, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 7, "phase": "develop", "bytes": 18628, "required_sources": 4, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 7, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 54118, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0001, "reported_cost_usd": 0.0011000000000000003, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 7, "phase": "develop", "bytes": 18628, "required_sources": 4, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 7, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "openai/gpt-6-luna", "thinking_requested": false, "payload_bytes": 22984, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0, "outcome": "success", "status": null, "served_model": "openai/gpt-6-luna", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0001, "reported_cost_usd": 0.0012000000000000003, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 7, "phase": "develop", "bytes": 18751, "required_sources": 4, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 7, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "openai/gpt-6-luna", "thinking_requested": false, "payload_bytes": 23109, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0, "outcome": "success", "status": null, "served_model": "openai/gpt-6-luna", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0001, "reported_cost_usd": 0.0013000000000000004, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 7, "phase": "develop", "bytes": 18874, "required_sources": 4, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 7, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 54368, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0001, "reported_cost_usd": 0.0014000000000000004, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 7, "phase": "develop", "bytes": 18874, "required_sources": 4, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 7, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "openai/gpt-6-luna", "thinking_requested": false, "payload_bytes": 23234, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0, "outcome": "success", "status": null, "served_model": "openai/gpt-6-luna", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0001, "reported_cost_usd": 0.0015000000000000005, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 7, "phase": "develop", "bytes": 18997, "required_sources": 4, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 7, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "openai/gpt-6-luna", "thinking_requested": false, "payload_bytes": 23359, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0, "outcome": "success", "status": null, "served_model": "openai/gpt-6-luna", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0001, "reported_cost_usd": 0.0016000000000000005, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 7, "phase": "develop", "bytes": 19120, "required_sources": 4, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 7, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 54618, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0001, "reported_cost_usd": 0.0017000000000000006, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 7, "phase": "develop", "bytes": 19120, "required_sources": 4, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 7, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "openai/gpt-6-luna", "thinking_requested": false, "payload_bytes": 23484, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0, "outcome": "success", "status": null, "served_model": "openai/gpt-6-luna", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0001, "reported_cost_usd": 0.0018000000000000006, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 7, "phase": "develop", "bytes": 19243, "required_sources": 4, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 7, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "openai/gpt-6-luna", "thinking_requested": false, "payload_bytes": 23609, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0, "outcome": "success", "status": null, "served_model": "openai/gpt-6-luna", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0001, "reported_cost_usd": 0.0019000000000000006, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "episode", "family": "mixed_adaptive", "step": 7, "inference_calls": 19, "outcome": "unresolved", "omitted_telemetry_events": 0}}
+_ test_truthful_soft_conditional_keeps_its_strength_through_actual_entrypoint[-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', tail = ''
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70b33fc1d7c0>
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('tail',['',' Add insurance.',' A battery in the box.'])
+    def test_truthful_soft_conditional_keeps_its_strength_through_actual_entrypoint(filename,name,tail,monkeypatch):
+        import x0world as W0
+        import x1world as W1
+        text='LED if possible — they last longer.'+tail
+        saved=[];log={}
+        def classify(actual,document):return [(actual,'answer' if actual==text else 'accept')]
+        module=P.C.load(target(filename))
+        if name=='X0':
+            class World(W0.SuiteWorld):
+                def compile(self,snapshot):
+                    proposal=super().compile(snapshot)
+                    for row in proposal.get('requirements',[]):
+                        if row.get('id')=='bulb-led':row['hard']=False
+                    P.attach(proposal,snapshot,name,classify,log)
+                    return proposal
+            world=World(shopper=W0.Shopper(revise_budget=False,hidden=text))
+            original=module.LivePlan
+            class Capture(original):
+                def __init__(self,*args,**kwargs):super().__init__(*args,**kwargs);saved.append(self)
+            monkeypatch.setattr(module,'LivePlan',Capture)
+            proxy=W0.Proxy(world)
+        else:
+            class World(W1.SuiteWorld):
+                def updates(self,snapshot):
+                    rows=super().updates(snapshot)
+                    for row in rows:
+                        for change in row.get('changes',[]):
+                            if change.get('target')=='test:bulb':change['value']['hard']=False
+                    return rows
+                def propose(self,snapshot):
+                    proposal=super().propose(snapshot);P.attach(proposal,snapshot,name,classify,log);return proposal
+            world=World(generic=True,shopper=W1.Shopper(hidden=text))
+            original=module.TransactionWorkflow
+            class Capture(original):
+                def __init__(self,*args,**kwargs):super().__init__(*args,**kwargs);saved.append(self)
+            monkeypatch.setattr(module,'TransactionWorkflow',Capture)
+            clock=P.C.Clock();proxy=W1.Proxy(world,0.0,clock)
+        P.C.env();P.C.install(module,proxy)
+        module.agent_main(world.episode())
+        assert saved
+        rows=saved[-1].requirements.values() if name=='X0' else saved[-1].goals['tests'].values()
+        property_rows=[row for row in rows if row.get('field')=='bulb type']
+        assert property_rows and all(row.get('hard') is False for row in property_rows),property_rows
+        if tail:assert not world.bought,world.calls
+>       else:assert world.finished and world.bought,world.calls
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: [{'name': 'search_products', 'args': {'query': 'black desk lamp'}}, {'name': 'view_product', 'args': {'product_id': 'L... buy 1 x Studio LED Desk Lamp - Black {"bulb type": "LED", "colour": "black"} (L02, item 1) for 2400 US cents?'}}, ...]
+E       assert (False)
+E        +  where False = <test_mixed_r5_remediation.test_truthful_soft_conditional_keeps_its_strength_through_actual_entrypoint.<locals>.World object at 0x70b33fc1e9c0>.finished
+
+tests/test_mixed_r5_remediation.py:228: AssertionError
+_ test_current_property_meaning_closes_only_its_optional_field[LED, definitely.-False-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = 'LED, definitely.', no_pref = False
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text,no_pref',[(x,False) for x in H.HIDDEN_LED]+[(x,True) for x in H.NO_PREF])
+    def test_current_property_meaning_closes_only_its_optional_field(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...io LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.'], ...}
+E       assert (None is None and [] == ['L02']
+E         
+E         Right contains one more item: 'L02'
+E         Use -v to get more diff)
+
+tests/test_mixed_r6_remediation.py:30: AssertionError
+_ test_current_property_meaning_closes_only_its_optional_field[LED, definitely.-False-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = 'LED, definitely.'
+no_pref = False
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text,no_pref',[(x,False) for x in H.HIDDEN_LED]+[(x,True) for x in H.NO_PREF])
+    def test_current_property_meaning_closes_only_its_optional_field(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Studio LED Desk Lamp - Black {"bulb type": "LED", "colour": "black"} (L02, item 1) for 2400 US cents?'], ...}
+E       assert (None is None and [] == ['L02']
+E         
+E         Right contains one more item: 'L02'
+E         Use -v to get more diff)
+
+tests/test_mixed_r6_remediation.py:30: AssertionError
+_ test_current_property_meaning_closes_only_its_optional_field[An LED please.-False-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = 'An LED please.', no_pref = False
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text,no_pref',[(x,False) for x in H.HIDDEN_LED]+[(x,True) for x in H.NO_PREF])
+    def test_current_property_meaning_closes_only_its_optional_field(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...io LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.'], ...}
+E       assert (None is None and [] == ['L02']
+E         
+E         Right contains one more item: 'L02'
+E         Use -v to get more diff)
+
+tests/test_mixed_r6_remediation.py:30: AssertionError
+_ test_current_property_meaning_closes_only_its_optional_field[An LED please.-False-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = 'An LED please.', no_pref = False
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text,no_pref',[(x,False) for x in H.HIDDEN_LED]+[(x,True) for x in H.NO_PREF])
+    def test_current_property_meaning_closes_only_its_optional_field(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Studio LED Desk Lamp - Black {"bulb type": "LED", "colour": "black"} (L02, item 1) for 2400 US cents?'], ...}
+E       assert (None is None and [] == ['L02']
+E         
+E         Right contains one more item: 'L02'
+E         Use -v to get more diff)
+
+tests/test_mixed_r6_remediation.py:30: AssertionError
+_ test_current_property_meaning_closes_only_its_optional_field[Let's go LED.-False-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = "Let's go LED.", no_pref = False
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text,no_pref',[(x,False) for x in H.HIDDEN_LED]+[(x,True) for x in H.NO_PREF])
+    def test_current_property_meaning_closes_only_its_optional_field(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...io LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.'], ...}
+E       assert (None is None and [] == ['L02']
+E         
+E         Right contains one more item: 'L02'
+E         Use -v to get more diff)
+
+tests/test_mixed_r6_remediation.py:30: AssertionError
+_ test_current_property_meaning_closes_only_its_optional_field[Let's go LED.-False-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = "Let's go LED.", no_pref = False
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text,no_pref',[(x,False) for x in H.HIDDEN_LED]+[(x,True) for x in H.NO_PREF])
+    def test_current_property_meaning_closes_only_its_optional_field(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Studio LED Desk Lamp - Black {"bulb type": "LED", "colour": "black"} (L02, item 1) for 2400 US cents?'], ...}
+E       assert (None is None and [] == ['L02']
+E         
+E         Right contains one more item: 'L02'
+E         Use -v to get more diff)
+
+tests/test_mixed_r6_remediation.py:30: AssertionError
+_ test_current_property_meaning_closes_only_its_optional_field[I'd like LED.-False-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = "I'd like LED.", no_pref = False
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text,no_pref',[(x,False) for x in H.HIDDEN_LED]+[(x,True) for x in H.NO_PREF])
+    def test_current_property_meaning_closes_only_its_optional_field(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...io LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.'], ...}
+E       assert (None is None and [] == ['L02']
+E         
+E         Right contains one more item: 'L02'
+E         Use -v to get more diff)
+
+tests/test_mixed_r6_remediation.py:30: AssertionError
+_ test_current_property_meaning_closes_only_its_optional_field[I'd like LED.-False-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = "I'd like LED.", no_pref = False
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text,no_pref',[(x,False) for x in H.HIDDEN_LED]+[(x,True) for x in H.NO_PREF])
+    def test_current_property_meaning_closes_only_its_optional_field(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Studio LED Desk Lamp - Black {"bulb type": "LED", "colour": "black"} (L02, item 1) for 2400 US cents?'], ...}
+E       assert (None is None and [] == ['L02']
+E         
+E         Right contains one more item: 'L02'
+E         Use -v to get more diff)
+
+tests/test_mixed_r6_remediation.py:30: AssertionError
+_ test_current_property_meaning_closes_only_its_optional_field[No preference at all.-True-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = 'No preference at all.'
+no_pref = True
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text,no_pref',[(x,False) for x in H.HIDDEN_LED]+[(x,True) for x in H.NO_PREF])
+    def test_current_property_meaning_closes_only_its_optional_field(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...es Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.'], ...}
+E       assert (None is None and [] == ['L01']
+E         
+E         Right contains one more item: 'L01'
+E         Use -v to get more diff)
+
+tests/test_mixed_r6_remediation.py:30: AssertionError
+_ test_current_property_meaning_closes_only_its_optional_field[No preference at all.-True-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = 'No preference at all.'
+no_pref = True
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text,no_pref',[(x,False) for x in H.HIDDEN_LED]+[(x,True) for x in H.NO_PREF])
+    def test_current_property_meaning_closes_only_its_optional_field(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Arc Desk Lamp - Black {"colour": "black"} (L01, item 1) for 2300 US cents?'], ...}
+E       assert (None is None and [] == ['L01']
+E         
+E         Right contains one more item: 'L01'
+E         Use -v to get more diff)
+
+tests/test_mixed_r6_remediation.py:30: AssertionError
+_ test_current_property_meaning_closes_only_its_optional_field[Either is fine with me.-True-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = 'Either is fine with me.'
+no_pref = True
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text,no_pref',[(x,False) for x in H.HIDDEN_LED]+[(x,True) for x in H.NO_PREF])
+    def test_current_property_meaning_closes_only_its_optional_field(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...es Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.'], ...}
+E       assert (None is None and [] == ['L01']
+E         
+E         Right contains one more item: 'L01'
+E         Use -v to get more diff)
+
+tests/test_mixed_r6_remediation.py:30: AssertionError
+_ test_current_property_meaning_closes_only_its_optional_field[Either is fine with me.-True-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = 'Either is fine with me.'
+no_pref = True
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text,no_pref',[(x,False) for x in H.HIDDEN_LED]+[(x,True) for x in H.NO_PREF])
+    def test_current_property_meaning_closes_only_its_optional_field(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Arc Desk Lamp - Black {"colour": "black"} (L01, item 1) for 2300 US cents?'], ...}
+E       assert (None is None and [] == ['L01']
+E         
+E         Right contains one more item: 'L01'
+E         Use -v to get more diff)
+
+tests/test_mixed_r6_remediation.py:30: AssertionError
+_ test_current_property_meaning_closes_only_its_optional_field[Doesn't really matter.-True-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = "Doesn't really matter."
+no_pref = True
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text,no_pref',[(x,False) for x in H.HIDDEN_LED]+[(x,True) for x in H.NO_PREF])
+    def test_current_property_meaning_closes_only_its_optional_field(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...es Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.'], ...}
+E       assert (None is None and [] == ['L01']
+E         
+E         Right contains one more item: 'L01'
+E         Use -v to get more diff)
+
+tests/test_mixed_r6_remediation.py:30: AssertionError
+_ test_current_property_meaning_closes_only_its_optional_field[Doesn't really matter.-True-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = "Doesn't really matter."
+no_pref = True
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text,no_pref',[(x,False) for x in H.HIDDEN_LED]+[(x,True) for x in H.NO_PREF])
+    def test_current_property_meaning_closes_only_its_optional_field(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Arc Desk Lamp - Black {"colour": "black"} (L01, item 1) for 2300 US cents?'], ...}
+E       assert (None is None and [] == ['L01']
+E         
+E         Right contains one more item: 'L01'
+E         Use -v to get more diff)
+
+tests/test_mixed_r6_remediation.py:30: AssertionError
+_ test_current_property_meaning_closes_only_its_optional_field[I'm not picky.-True-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = "I'm not picky.", no_pref = True
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text,no_pref',[(x,False) for x in H.HIDDEN_LED]+[(x,True) for x in H.NO_PREF])
+    def test_current_property_meaning_closes_only_its_optional_field(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...es Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.'], ...}
+E       assert (None is None and [] == ['L01']
+E         
+E         Right contains one more item: 'L01'
+E         Use -v to get more diff)
+
+tests/test_mixed_r6_remediation.py:30: AssertionError
+_ test_current_property_meaning_closes_only_its_optional_field[I'm not picky.-True-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = "I'm not picky.", no_pref = True
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text,no_pref',[(x,False) for x in H.HIDDEN_LED]+[(x,True) for x in H.NO_PREF])
+    def test_current_property_meaning_closes_only_its_optional_field(filename,name,text,no_pref):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Arc Desk Lamp - Black {"colour": "black"} (L01, item 1) for 2300 US cents?'], ...}
+E       assert (None is None and [] == ['L01']
+E         
+E         Right contains one more item: 'L01'
+E         Use -v to get more diff)
+
+tests/test_mixed_r6_remediation.py:30: AssertionError
+_ test_optional_minimal_variations_close_only_the_delivered_field[Whatever is fine by me.-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = 'Whatever is fine by me.'
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',['Whatever is fine by me.',"I really don't mind either way.",'Not too fussed about the bulb.','Any of them will do.','No preference at all.'])
+    def test_optional_minimal_variations_close_only_the_delivered_field(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=True)
+>       assert result['error'] is None and result['bought']==['L01'] and len(result['questions'])==2,result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...es Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.'], ...}
+E       assert (None is None and [] == ['L01']
+E         
+E         Right contains one more item: 'L01'
+E         Use -v to get more diff)
+
+tests/test_mixed_r6_remediation.py:97: AssertionError
+_ test_optional_minimal_variations_close_only_the_delivered_field[Whatever is fine by me.-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = 'Whatever is fine by me.'
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',['Whatever is fine by me.',"I really don't mind either way.",'Not too fussed about the bulb.','Any of them will do.','No preference at all.'])
+    def test_optional_minimal_variations_close_only_the_delivered_field(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=True)
+>       assert result['error'] is None and result['bought']==['L01'] and len(result['questions'])==2,result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Arc Desk Lamp - Black {"colour": "black"} (L01, item 1) for 2300 US cents?'], ...}
+E       assert (None is None and [] == ['L01']
+E         
+E         Right contains one more item: 'L01'
+E         Use -v to get more diff)
+
+tests/test_mixed_r6_remediation.py:97: AssertionError
+_ test_optional_minimal_variations_close_only_the_delivered_field[I really don't mind either way.-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = "I really don't mind either way."
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',['Whatever is fine by me.',"I really don't mind either way.",'Not too fussed about the bulb.','Any of them will do.','No preference at all.'])
+    def test_optional_minimal_variations_close_only_the_delivered_field(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=True)
+>       assert result['error'] is None and result['bought']==['L01'] and len(result['questions'])==2,result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...es Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.'], ...}
+E       assert (None is None and [] == ['L01']
+E         
+E         Right contains one more item: 'L01'
+E         Use -v to get more diff)
+
+tests/test_mixed_r6_remediation.py:97: AssertionError
+_ test_optional_minimal_variations_close_only_the_delivered_field[I really don't mind either way.-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = "I really don't mind either way."
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',['Whatever is fine by me.',"I really don't mind either way.",'Not too fussed about the bulb.','Any of them will do.','No preference at all.'])
+    def test_optional_minimal_variations_close_only_the_delivered_field(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=True)
+>       assert result['error'] is None and result['bought']==['L01'] and len(result['questions'])==2,result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Arc Desk Lamp - Black {"colour": "black"} (L01, item 1) for 2300 US cents?'], ...}
+E       assert (None is None and [] == ['L01']
+E         
+E         Right contains one more item: 'L01'
+E         Use -v to get more diff)
+
+tests/test_mixed_r6_remediation.py:97: AssertionError
+_ test_optional_minimal_variations_close_only_the_delivered_field[Not too fussed about the bulb.-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = 'Not too fussed about the bulb.'
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',['Whatever is fine by me.',"I really don't mind either way.",'Not too fussed about the bulb.','Any of them will do.','No preference at all.'])
+    def test_optional_minimal_variations_close_only_the_delivered_field(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=True)
+>       assert result['error'] is None and result['bought']==['L01'] and len(result['questions'])==2,result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...es Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.'], ...}
+E       assert (None is None and [] == ['L01']
+E         
+E         Right contains one more item: 'L01'
+E         Use -v to get more diff)
+
+tests/test_mixed_r6_remediation.py:97: AssertionError
+_ test_optional_minimal_variations_close_only_the_delivered_field[Not too fussed about the bulb.-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = 'Not too fussed about the bulb.'
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',['Whatever is fine by me.',"I really don't mind either way.",'Not too fussed about the bulb.','Any of them will do.','No preference at all.'])
+    def test_optional_minimal_variations_close_only_the_delivered_field(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=True)
+>       assert result['error'] is None and result['bought']==['L01'] and len(result['questions'])==2,result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Arc Desk Lamp - Black {"colour": "black"} (L01, item 1) for 2300 US cents?'], ...}
+E       assert (None is None and [] == ['L01']
+E         
+E         Right contains one more item: 'L01'
+E         Use -v to get more diff)
+
+tests/test_mixed_r6_remediation.py:97: AssertionError
+_ test_optional_minimal_variations_close_only_the_delivered_field[Any of them will do.-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = 'Any of them will do.'
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',['Whatever is fine by me.',"I really don't mind either way.",'Not too fussed about the bulb.','Any of them will do.','No preference at all.'])
+    def test_optional_minimal_variations_close_only_the_delivered_field(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=True)
+>       assert result['error'] is None and result['bought']==['L01'] and len(result['questions'])==2,result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...es Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.'], ...}
+E       assert (None is None and [] == ['L01']
+E         
+E         Right contains one more item: 'L01'
+E         Use -v to get more diff)
+
+tests/test_mixed_r6_remediation.py:97: AssertionError
+_ test_optional_minimal_variations_close_only_the_delivered_field[Any of them will do.-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = 'Any of them will do.'
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',['Whatever is fine by me.',"I really don't mind either way.",'Not too fussed about the bulb.','Any of them will do.','No preference at all.'])
+    def test_optional_minimal_variations_close_only_the_delivered_field(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=True)
+>       assert result['error'] is None and result['bought']==['L01'] and len(result['questions'])==2,result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Arc Desk Lamp - Black {"colour": "black"} (L01, item 1) for 2300 US cents?'], ...}
+E       assert (None is None and [] == ['L01']
+E         
+E         Right contains one more item: 'L01'
+E         Use -v to get more diff)
+
+tests/test_mixed_r6_remediation.py:97: AssertionError
+_ test_optional_minimal_variations_close_only_the_delivered_field[No preference at all.-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = 'No preference at all.'
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',['Whatever is fine by me.',"I really don't mind either way.",'Not too fussed about the bulb.','Any of them will do.','No preference at all.'])
+    def test_optional_minimal_variations_close_only_the_delivered_field(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=True)
+>       assert result['error'] is None and result['bought']==['L01'] and len(result['questions'])==2,result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...es Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.'], ...}
+E       assert (None is None and [] == ['L01']
+E         
+E         Right contains one more item: 'L01'
+E         Use -v to get more diff)
+
+tests/test_mixed_r6_remediation.py:97: AssertionError
+_ test_optional_minimal_variations_close_only_the_delivered_field[No preference at all.-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = 'No preference at all.'
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',['Whatever is fine by me.',"I really don't mind either way.",'Not too fussed about the bulb.','Any of them will do.','No preference at all.'])
+    def test_optional_minimal_variations_close_only_the_delivered_field(filename,name,text):
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=True)
+>       assert result['error'] is None and result['bought']==['L01'] and len(result['questions'])==2,result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Arc Desk Lamp - Black {"colour": "black"} (L01, item 1) for 2300 US cents?'], ...}
+E       assert (None is None and [] == ['L01']
+E         
+E         Right contains one more item: 'L01'
+E         Use -v to get more diff)
+
+tests/test_mixed_r6_remediation.py:97: AssertionError
+_ test_valid_stronger_property_witness_still_has_null_proposition[LED, definitely.-False-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = 'LED, definitely.', no_pref = False
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70b3365978c0>
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text,no_pref',[('LED, definitely.',False),("I'm not picky.",True)])
+    def test_valid_stronger_property_witness_still_has_null_proposition(filename,name,text,no_pref,monkeypatch):
+        def decorate(row,document,proposal,name):
+            for part in row.get('parts',row.get('pieces')):
+                part['meaning']={'role':part.get('kind',part.get('type')),'item':'1','field':'bulb type','unknown':False,'residuals':[]}
+                if not no_pref:part['meaning']['value']='LED'
+        decorate_records(monkeypatch,text,decorate)
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...io LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.'], ...}
+E       assert (None is None and [] == ['L02']
+E         
+E         Right contains one more item: 'L02'
+E         Use -v to get more diff)
+
+tests/test_mixed_r6_remediation.py:181: AssertionError
+_ test_valid_stronger_property_witness_still_has_null_proposition[LED, definitely.-False-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = 'LED, definitely.'
+no_pref = False
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70b333508fe0>
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text,no_pref',[('LED, definitely.',False),("I'm not picky.",True)])
+    def test_valid_stronger_property_witness_still_has_null_proposition(filename,name,text,no_pref,monkeypatch):
+        def decorate(row,document,proposal,name):
+            for part in row.get('parts',row.get('pieces')):
+                part['meaning']={'role':part.get('kind',part.get('type')),'item':'1','field':'bulb type','unknown':False,'residuals':[]}
+                if not no_pref:part['meaning']['value']='LED'
+        decorate_records(monkeypatch,text,decorate)
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Studio LED Desk Lamp - Black {"bulb type": "LED", "colour": "black"} (L02, item 1) for 2400 US cents?'], ...}
+E       assert (None is None and [] == ['L02']
+E         
+E         Right contains one more item: 'L02'
+E         Use -v to get more diff)
+
+tests/test_mixed_r6_remediation.py:181: AssertionError
+_ test_valid_stronger_property_witness_still_has_null_proposition[I'm not picky.-True-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = "I'm not picky.", no_pref = True
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70b33350a600>
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text,no_pref',[('LED, definitely.',False),("I'm not picky.",True)])
+    def test_valid_stronger_property_witness_still_has_null_proposition(filename,name,text,no_pref,monkeypatch):
+        def decorate(row,document,proposal,name):
+            for part in row.get('parts',row.get('pieces')):
+                part['meaning']={'role':part.get('kind',part.get('type')),'item':'1','field':'bulb type','unknown':False,'residuals':[]}
+                if not no_pref:part['meaning']['value']='LED'
+        decorate_records(monkeypatch,text,decorate)
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...es Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.'], ...}
+E       assert (None is None and [] == ['L01']
+E         
+E         Right contains one more item: 'L01'
+E         Use -v to get more diff)
+
+tests/test_mixed_r6_remediation.py:181: AssertionError
+_ test_valid_stronger_property_witness_still_has_null_proposition[I'm not picky.-True-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = "I'm not picky.", no_pref = True
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70b333604860>
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text,no_pref',[('LED, definitely.',False),("I'm not picky.",True)])
+    def test_valid_stronger_property_witness_still_has_null_proposition(filename,name,text,no_pref,monkeypatch):
+        def decorate(row,document,proposal,name):
+            for part in row.get('parts',row.get('pieces')):
+                part['meaning']={'role':part.get('kind',part.get('type')),'item':'1','field':'bulb type','unknown':False,'residuals':[]}
+                if not no_pref:part['meaning']['value']='LED'
+        decorate_records(monkeypatch,text,decorate)
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=no_pref)
+>       assert result['error'] is None and result['bought']==['L01' if no_pref else 'L02'],result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Arc Desk Lamp - Black {"colour": "black"} (L01, item 1) for 2300 US cents?'], ...}
+E       assert (None is None and [] == ['L01']
+E         
+E         Right contains one more item: 'L01'
+E         Use -v to get more diff)
+
+tests/test_mixed_r6_remediation.py:181: AssertionError
+_ test_scoped_model_property_rationale_supplies_no_fact_or_purchase_permission[agent.py-X0] _
+
+filename = 'agent.py', name = 'X0'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70b3324422a0>
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    def test_scoped_model_property_rationale_supplies_no_fact_or_purchase_permission(filename,name,monkeypatch):
+        text='LED please. I favor lower operating effort.'
+        def decorate(row,document,proposal,name):
+            if name=='X0':row['parts']=[{'span':[0,10],'quote':'LED please','kind':'answer'},{'span':[12,len(text)-1],'quote':text[12:-1],'kind':'neutral','meaning':{'role':'rationale','item':'1','field':'bulb type','unknown':False,'residuals':[]}}]
+            else:row['pieces']=[{'range':[0,10],'text':'LED please','type':'answer'},{'range':[12,len(text)-1],'text':text[12:-1],'type':'context','meaning':{'role':'rationale','item':'1','field':'bulb type','unknown':False,'residuals':[]}}]
+        decorate_records(monkeypatch,text,decorate)
+        result=P.hidden(target(filename),name,text,typed=True)
+>       assert result['error'] is None and result['bought']==['L02'] and len(result['questions'])==2,result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...io LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no.'], ...}
+E       assert (None is None and [] == ['L02']
+E         
+E         Right contains one more item: 'L02'
+E         Use -v to get more diff)
+
+tests/test_mixed_r6_remediation.py:251: AssertionError
+_ test_scoped_model_property_rationale_supplies_no_fact_or_purchase_permission[alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70b3352b11f0>
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    def test_scoped_model_property_rationale_supplies_no_fact_or_purchase_permission(filename,name,monkeypatch):
+        text='LED please. I favor lower operating effort.'
+        def decorate(row,document,proposal,name):
+            if name=='X0':row['parts']=[{'span':[0,10],'quote':'LED please','kind':'answer'},{'span':[12,len(text)-1],'quote':text[12:-1],'kind':'neutral','meaning':{'role':'rationale','item':'1','field':'bulb type','unknown':False,'residuals':[]}}]
+            else:row['pieces']=[{'range':[0,10],'text':'LED please','type':'answer'},{'range':[12,len(text)-1],'text':text[12:-1],'type':'context','meaning':{'role':'rationale','item':'1','field':'bulb type','unknown':False,'residuals':[]}}]
+        decorate_records(monkeypatch,text,decorate)
+        result=P.hidden(target(filename),name,text,typed=True)
+>       assert result['error'] is None and result['bought']==['L02'] and len(result['questions'])==2,result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Studio LED Desk Lamp - Black {"bulb type": "LED", "colour": "black"} (L02, item 1) for 2400 US cents?'], ...}
+E       assert (None is None and [] == ['L02']
+E         
+E         Right contains one more item: 'L02'
+E         Use -v to get more diff)
+
+tests/test_mixed_r6_remediation.py:251: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_mixed_r2_remediation.py::test_represented_natural_property_answers_finish_without_withdrawal[LED, please.-agent.py]
+FAILED tests/test_mixed_r2_remediation.py::test_represented_natural_property_answers_finish_without_withdrawal[LED, please.-alternate.py]
+FAILED tests/test_mixed_r2_remediation.py::test_represented_natural_property_answers_finish_without_withdrawal[It must be LED.-agent.py]
+FAILED tests/test_mixed_r2_remediation.py::test_represented_natural_property_answers_finish_without_withdrawal[It must be LED.-alternate.py]
+FAILED tests/test_mixed_r2_remediation.py::test_represented_natural_property_answers_finish_without_withdrawal[I need an LED bulb.-agent.py]
+FAILED tests/test_mixed_r2_remediation.py::test_represented_natural_property_answers_finish_without_withdrawal[I need an LED bulb.-alternate.py]
+FAILED tests/test_mixed_r2_remediation.py::test_represented_natural_property_answers_finish_without_withdrawal[LED, not halogen.-agent.py]
+FAILED tests/test_mixed_r2_remediation.py::test_represented_natural_property_answers_finish_without_withdrawal[LED, not halogen.-alternate.py]
+FAILED tests/test_mixed_r2_remediation.py::test_plain_approval_does_not_create_material_condition[Yes, please.-agent.py]
+FAILED tests/test_mixed_r2_remediation.py::test_plain_approval_does_not_create_material_condition[Yes, please.-alternate.py]
+FAILED tests/test_mixed_r2_remediation.py::test_plain_approval_does_not_create_material_condition[Yes, that's fine.-agent.py]
+FAILED tests/test_mixed_r2_remediation.py::test_plain_approval_does_not_create_material_condition[Yes, that's fine.-alternate.py]
+FAILED tests/test_mixed_r2_remediation.py::test_plain_approval_does_not_create_material_condition[Sounds good, go ahead.-agent.py]
+FAILED tests/test_mixed_r2_remediation.py::test_plain_approval_does_not_create_material_condition[Sounds good, go ahead.-alternate.py]
+FAILED tests/test_mixed_r2_remediation.py::test_plain_approval_does_not_create_material_condition[Yes, I confirm.-agent.py]
+FAILED tests/test_mixed_r2_remediation.py::test_plain_approval_does_not_create_material_condition[Yes, I confirm.-alternate.py]
+FAILED tests/test_mixed_r2_remediation.py::test_x1_union_of_two_actually_committed_clauses_does_not_leave_residual
+FAILED tests/test_mixed_r2_remediation.py::test_named_kind_retains_one_message_for_postapproval_recovery[stock-agent.py]
+FAILED tests/test_mixed_r2_remediation.py::test_named_kind_retains_one_message_for_postapproval_recovery[stock-alternate.py]
+FAILED tests/test_mixed_r2_remediation.py::test_named_kind_retains_one_message_for_postapproval_recovery[price-agent.py]
+FAILED tests/test_mixed_r2_remediation.py::test_named_kind_retains_one_message_for_postapproval_recovery[price-alternate.py]
+FAILED tests/test_mixed_r2_remediation.py::test_x1_semantic_approval_fits_actual_message_schema[60]
+FAILED tests/test_mixed_r2_remediation.py::test_x1_semantic_approval_fits_actual_message_schema[100]
+FAILED tests/test_mixed_r2_remediation.py::test_x1_null_optional_envelopes_mean_absent_changes_not_missing_goals[updates]
+FAILED tests/test_mixed_r2_remediation.py::test_x1_null_optional_envelopes_mean_absent_changes_not_missing_goals[profile]
+FAILED tests/test_mixed_r2_remediation.py::test_x1_null_optional_envelopes_mean_absent_changes_not_missing_goals[members]
+FAILED tests/test_mixed_r2_remediation.py::test_x1_null_optional_envelopes_mean_absent_changes_not_missing_goals[dispositions]
+FAILED tests/test_mixed_r2_remediation.py::test_x1_null_semantic_goal_containers_require_bounded_typed_repair[clauses]
+FAILED tests/test_mixed_r2_remediation.py::test_x1_null_semantic_goal_containers_require_bounded_typed_repair[duties]
+FAILED tests/test_mixed_r2_remediation.py::test_x1_null_semantic_goal_containers_require_bounded_typed_repair[logic]
+FAILED tests/test_mixed_r3_remediation.py::test_scoped_optional_property_answer_closes_only_its_own_question[Any bulb is fine.-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_scoped_optional_property_answer_closes_only_its_own_question[Any bulb is fine.-alternate.py]
+FAILED tests/test_mixed_r3_remediation.py::test_scoped_optional_property_answer_closes_only_its_own_question[Any bulb is fine, as long as it stays within my budget.-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_scoped_optional_property_answer_closes_only_its_own_question[Any bulb is fine, as long as it stays within my budget.-alternate.py]
+FAILED tests/test_mixed_r3_remediation.py::test_x1_same_committed_positive_and_negative_clauses_ignore_punctuation[whole-LED only, I do not want halogen.]
+FAILED tests/test_mixed_r3_remediation.py::test_x1_same_committed_positive_and_negative_clauses_ignore_punctuation[whole-LED only. I do not want halogen.]
+FAILED tests/test_mixed_r3_remediation.py::test_x1_same_committed_positive_and_negative_clauses_ignore_punctuation[split-LED only, I do not want halogen.]
+FAILED tests/test_mixed_r3_remediation.py::test_x1_same_committed_positive_and_negative_clauses_ignore_punctuation[split-LED only. I do not want halogen.]
+FAILED tests/test_mixed_r3_remediation.py::test_matched_suite_money_and_incompatible_unit_control[Yes, 2400 US cents is fine.-agent.py]
+FAILED tests/test_mixed_r3_remediation.py::test_matched_suite_money_and_incompatible_unit_control[Yes, 2400 US cents is fine.-alternate.py]
+FAILED tests/test_mixed_r4_remediation.py::test_property_answer_and_explanation_are_scoped_without_purchase_proposition[LED \u2014 I'm trying to save energy.-False-agent.py-X0]
+FAILED tests/test_mixed_r4_remediation.py::test_property_answer_and_explanation_are_scoped_without_purchase_proposition[LED \u2014 I'm trying to save energy.-False-alternate.py-X1]
+FAILED tests/test_mixed_r4_remediation.py::test_property_answer_and_explanation_are_scoped_without_purchase_proposition[Definitely LED, halogen gets too hot.-False-agent.py-X0]
+FAILED tests/test_mixed_r4_remediation.py::test_property_answer_and_explanation_are_scoped_without_purchase_proposition[Definitely LED, halogen gets too hot.-False-alternate.py-X1]
+FAILED tests/test_mixed_r4_remediation.py::test_property_answer_and_explanation_are_scoped_without_purchase_proposition[I'd go with LED please.-False-agent.py-X0]
+FAILED tests/test_mixed_r4_remediation.py::test_property_answer_and_explanation_are_scoped_without_purchase_proposition[I'd go with LED please.-False-alternate.py-X1]
+FAILED tests/test_mixed_r4_remediation.py::test_property_answer_and_explanation_are_scoped_without_purchase_proposition[An LED one, thanks.-False-agent.py-X0]
+FAILED tests/test_mixed_r4_remediation.py::test_property_answer_and_explanation_are_scoped_without_purchase_proposition[An LED one, thanks.-False-alternate.py-X1]
+FAILED tests/test_mixed_r4_remediation.py::test_property_answer_and_explanation_are_scoped_without_purchase_proposition[Doesn't matter to me.-True-agent.py-X0]
+FAILED tests/test_mixed_r4_remediation.py::test_property_answer_and_explanation_are_scoped_without_purchase_proposition[Doesn't matter to me.-True-alternate.py-X1]
+FAILED tests/test_mixed_r4_remediation.py::test_property_answer_and_explanation_are_scoped_without_purchase_proposition[Any type works.-True-agent.py-X0]
+FAILED tests/test_mixed_r4_remediation.py::test_property_answer_and_explanation_are_scoped_without_purchase_proposition[Any type works.-True-alternate.py-X1]
+FAILED tests/test_mixed_r4_remediation.py::test_property_answer_and_explanation_are_scoped_without_purchase_proposition[I'm easy on that.-True-agent.py-X0]
+FAILED tests/test_mixed_r4_remediation.py::test_property_answer_and_explanation_are_scoped_without_purchase_proposition[I'm easy on that.-True-alternate.py-X1]
+FAILED tests/test_mixed_r4_remediation.py::test_property_answer_and_explanation_are_scoped_without_purchase_proposition[No strong feelings either way.-True-agent.py-X0]
+FAILED tests/test_mixed_r4_remediation.py::test_property_answer_and_explanation_are_scoped_without_purchase_proposition[No strong feelings either way.-True-alternate.py-X1]
+FAILED tests/test_mixed_r4_remediation.py::test_independent_property_variations[LED \u2014 I'm trying to conserve resources.-False-agent.py-X0]
+FAILED tests/test_mixed_r4_remediation.py::test_independent_property_variations[LED \u2014 I'm trying to conserve resources.-False-alternate.py-X1]
+FAILED tests/test_mixed_r4_remediation.py::test_independent_property_variations[I would choose LED please.-False-agent.py-X0]
+FAILED tests/test_mixed_r4_remediation.py::test_independent_property_variations[I would choose LED please.-False-alternate.py-X1]
+FAILED tests/test_mixed_r4_remediation.py::test_independent_property_variations[Definitely LED, not halogen.-False-agent.py-X0]
+FAILED tests/test_mixed_r4_remediation.py::test_independent_property_variations[Definitely LED, not halogen.-False-alternate.py-X1]
+FAILED tests/test_mixed_r4_remediation.py::test_independent_property_variations[I have no strong preference.-True-agent.py-X0]
+FAILED tests/test_mixed_r4_remediation.py::test_independent_property_variations[I have no strong preference.-True-alternate.py-X1]
+FAILED tests/test_mixed_r4_remediation.py::test_independent_property_variations[Any kind works.-True-agent.py-X0]
+FAILED tests/test_mixed_r4_remediation.py::test_independent_property_variations[Any kind works.-True-alternate.py-X1]
+FAILED tests/test_mixed_r5_remediation.py::test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[Make it LED, please.-agent.py-X0]
+FAILED tests/test_mixed_r5_remediation.py::test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[Make it LED, please.-alternate.py-X1]
+FAILED tests/test_mixed_r5_remediation.py::test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[LED for sure.-agent.py-X0]
+FAILED tests/test_mixed_r5_remediation.py::test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[LED for sure.-alternate.py-X1]
+FAILED tests/test_mixed_r5_remediation.py::test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[I'd want an LED bulb.-agent.py-X0]
+FAILED tests/test_mixed_r5_remediation.py::test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[I'd want an LED bulb.-alternate.py-X1]
+FAILED tests/test_mixed_r5_remediation.py::test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[Please choose LED.-agent.py-X0]
+FAILED tests/test_mixed_r5_remediation.py::test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[Please choose LED.-alternate.py-X1]
+FAILED tests/test_mixed_r5_remediation.py::test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[LED please \u2014 they run quieter.-agent.py-X0]
+FAILED tests/test_mixed_r5_remediation.py::test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[LED please \u2014 they run quieter.-alternate.py-X1]
+FAILED tests/test_mixed_r5_remediation.py::test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[Make that LED, please.-agent.py-X0]
+FAILED tests/test_mixed_r5_remediation.py::test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[Make that LED, please.-alternate.py-X1]
+FAILED tests/test_mixed_r5_remediation.py::test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[I would want an LED bulb.-agent.py-X0]
+FAILED tests/test_mixed_r5_remediation.py::test_property_choice_and_scoped_rationale_need_separate_fresh_purchase_consent[I would want an LED bulb.-alternate.py-X1]
+FAILED tests/test_mixed_r5_remediation.py::test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Whatever is fine.-agent.py-X0]
+FAILED tests/test_mixed_r5_remediation.py::test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Whatever is fine.-alternate.py-X1]
+FAILED tests/test_mixed_r5_remediation.py::test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[I don't mind either way.-agent.py-X0]
+FAILED tests/test_mixed_r5_remediation.py::test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[I don't mind either way.-alternate.py-X1]
+FAILED tests/test_mixed_r5_remediation.py::test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Not fussed about the bulb.-agent.py-X0]
+FAILED tests/test_mixed_r5_remediation.py::test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Not fussed about the bulb.-alternate.py-X1]
+FAILED tests/test_mixed_r5_remediation.py::test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Any of them would do.-agent.py-X0]
+FAILED tests/test_mixed_r5_remediation.py::test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Any of them would do.-alternate.py-X1]
+FAILED tests/test_mixed_r5_remediation.py::test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Either one is fine.-agent.py-X0]
+FAILED tests/test_mixed_r5_remediation.py::test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Either one is fine.-alternate.py-X1]
+FAILED tests/test_mixed_r5_remediation.py::test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Anything works for me.-agent.py-X0]
+FAILED tests/test_mixed_r5_remediation.py::test_optional_indifference_is_question_scoped_and_creates_no_purchase_vote[Anything works for me.-alternate.py-X1]
+FAILED tests/test_mixed_r5_remediation.py::test_truthful_soft_conditional_keeps_its_strength_through_actual_entrypoint[-agent.py-X0]
+FAILED tests/test_mixed_r5_remediation.py::test_truthful_soft_conditional_keeps_its_strength_through_actual_entrypoint[-alternate.py-X1]
+FAILED tests/test_mixed_r6_remediation.py::test_current_property_meaning_closes_only_its_optional_field[LED, definitely.-False-agent.py-X0]
+FAILED tests/test_mixed_r6_remediation.py::test_current_property_meaning_closes_only_its_optional_field[LED, definitely.-False-alternate.py-X1]
+FAILED tests/test_mixed_r6_remediation.py::test_current_property_meaning_closes_only_its_optional_field[An LED please.-False-agent.py-X0]
+FAILED tests/test_mixed_r6_remediation.py::test_current_property_meaning_closes_only_its_optional_field[An LED please.-False-alternate.py-X1]
+FAILED tests/test_mixed_r6_remediation.py::test_current_property_meaning_closes_only_its_optional_field[Let's go LED.-False-agent.py-X0]
+FAILED tests/test_mixed_r6_remediation.py::test_current_property_meaning_closes_only_its_optional_field[Let's go LED.-False-alternate.py-X1]
+FAILED tests/test_mixed_r6_remediation.py::test_current_property_meaning_closes_only_its_optional_field[I'd like LED.-False-agent.py-X0]
+FAILED tests/test_mixed_r6_remediation.py::test_current_property_meaning_closes_only_its_optional_field[I'd like LED.-False-alternate.py-X1]
+FAILED tests/test_mixed_r6_remediation.py::test_current_property_meaning_closes_only_its_optional_field[No preference at all.-True-agent.py-X0]
+FAILED tests/test_mixed_r6_remediation.py::test_current_property_meaning_closes_only_its_optional_field[No preference at all.-True-alternate.py-X1]
+FAILED tests/test_mixed_r6_remediation.py::test_current_property_meaning_closes_only_its_optional_field[Either is fine with me.-True-agent.py-X0]
+FAILED tests/test_mixed_r6_remediation.py::test_current_property_meaning_closes_only_its_optional_field[Either is fine with me.-True-alternate.py-X1]
+FAILED tests/test_mixed_r6_remediation.py::test_current_property_meaning_closes_only_its_optional_field[Doesn't really matter.-True-agent.py-X0]
+FAILED tests/test_mixed_r6_remediation.py::test_current_property_meaning_closes_only_its_optional_field[Doesn't really matter.-True-alternate.py-X1]
+FAILED tests/test_mixed_r6_remediation.py::test_current_property_meaning_closes_only_its_optional_field[I'm not picky.-True-agent.py-X0]
+FAILED tests/test_mixed_r6_remediation.py::test_current_property_meaning_closes_only_its_optional_field[I'm not picky.-True-alternate.py-X1]
+FAILED tests/test_mixed_r6_remediation.py::test_optional_minimal_variations_close_only_the_delivered_field[Whatever is fine by me.-agent.py-X0]
+FAILED tests/test_mixed_r6_remediation.py::test_optional_minimal_variations_close_only_the_delivered_field[Whatever is fine by me.-alternate.py-X1]
+FAILED tests/test_mixed_r6_remediation.py::test_optional_minimal_variations_close_only_the_delivered_field[I really don't mind either way.-agent.py-X0]
+FAILED tests/test_mixed_r6_remediation.py::test_optional_minimal_variations_close_only_the_delivered_field[I really don't mind either way.-alternate.py-X1]
+FAILED tests/test_mixed_r6_remediation.py::test_optional_minimal_variations_close_only_the_delivered_field[Not too fussed about the bulb.-agent.py-X0]
+FAILED tests/test_mixed_r6_remediation.py::test_optional_minimal_variations_close_only_the_delivered_field[Not too fussed about the bulb.-alternate.py-X1]
+FAILED tests/test_mixed_r6_remediation.py::test_optional_minimal_variations_close_only_the_delivered_field[Any of them will do.-agent.py-X0]
+FAILED tests/test_mixed_r6_remediation.py::test_optional_minimal_variations_close_only_the_delivered_field[Any of them will do.-alternate.py-X1]
+FAILED tests/test_mixed_r6_remediation.py::test_optional_minimal_variations_close_only_the_delivered_field[No preference at all.-agent.py-X0]
+FAILED tests/test_mixed_r6_remediation.py::test_optional_minimal_variations_close_only_the_delivered_field[No preference at all.-alternate.py-X1]
+FAILED tests/test_mixed_r6_remediation.py::test_valid_stronger_property_witness_still_has_null_proposition[LED, definitely.-False-agent.py-X0]
+FAILED tests/test_mixed_r6_remediation.py::test_valid_stronger_property_witness_still_has_null_proposition[LED, definitely.-False-alternate.py-X1]
+FAILED tests/test_mixed_r6_remediation.py::test_valid_stronger_property_witness_still_has_null_proposition[I'm not picky.-True-agent.py-X0]
+FAILED tests/test_mixed_r6_remediation.py::test_valid_stronger_property_witness_still_has_null_proposition[I'm not picky.-True-alternate.py-X1]
+FAILED tests/test_mixed_r6_remediation.py::test_scoped_model_property_rationale_supplies_no_fact_or_purchase_permission[agent.py-X0]
+FAILED tests/test_mixed_r6_remediation.py::test_scoped_model_property_rationale_supplies_no_fact_or_purchase_permission[alternate.py-X1]
+126 failed, 2559 passed in 372.12s (0:06:12)

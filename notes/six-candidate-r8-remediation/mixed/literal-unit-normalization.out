@@ -1,0 +1,244 @@
+FFFFFFFF..........................                                       [100%]
+=================================== FAILURES ===================================
+_ test_fresh_indifference_recovers_only_exact_optional_field_without_purchase_consent[Yes.-Honestly, I'm not bothered which.-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = "Honestly, I'm not bothered which."
+meaning = 'Yes.'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e61ffae2000>
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.NO_PREF)
+    @pytest.mark.parametrize('meaning',['Yes.','No.','Yes, but include a charger.'])
+    def test_fresh_indifference_recovers_only_exact_optional_field_without_purchase_consent(filename,name,text,meaning,monkeypatch):
+        import x0world as W0
+        import x1world as W1
+        cls=W0.Shopper if name=='X0' else W1.Shopper;original=cls.__call__
+        def respond(self,message):
+            if 'mean only no preference' in message:
+                self.log.append((message,meaning));return meaning
+            return original(self,message)
+        monkeypatch.setattr(cls,'__call__',respond)
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=True)
+        assert result['error'] is None,result
+        direct=len(result['questions'])==2 and bool(result['bought'])
+>       assert bool(result['bought']) is (direct or meaning=='Yes.'),result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 8, 'questions': ['For the requested item, do you have a requirement for bul...es Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.'], ...}
+E       assert False is ((False or 'Yes.' == 'Yes.'
+E        +  where False = bool([])
+E         
+E           Yes.))
+
+tests/test_mixed_r8_remediation.py:232: AssertionError
+_ test_fresh_indifference_recovers_only_exact_optional_field_without_purchase_consent[Yes.-Honestly, I'm not bothered which.-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1'
+text = "Honestly, I'm not bothered which.", meaning = 'Yes.'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e61ffab7950>
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.NO_PREF)
+    @pytest.mark.parametrize('meaning',['Yes.','No.','Yes, but include a charger.'])
+    def test_fresh_indifference_recovers_only_exact_optional_field_without_purchase_consent(filename,name,text,meaning,monkeypatch):
+        import x0world as W0
+        import x1world as W1
+        cls=W0.Shopper if name=='X0' else W1.Shopper;original=cls.__call__
+        def respond(self,message):
+            if 'mean only no preference' in message:
+                self.log.append((message,meaning));return meaning
+            return original(self,message)
+        monkeypatch.setattr(cls,'__call__',respond)
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=True)
+        assert result['error'] is None,result
+        direct=len(result['questions'])==2 and bool(result['bought'])
+>       assert bool(result['bought']) is (direct or meaning=='Yes.'),result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Arc Desk Lamp - Black {"colour": "black"} (L01, item 1) for 2300 US cents?'], ...}
+E       assert False is ((False or 'Yes.' == 'Yes.'
+E        +  where False = bool([])
+E         
+E           Yes.))
+
+tests/test_mixed_r8_remediation.py:232: AssertionError
+_ test_fresh_indifference_recovers_only_exact_optional_field_without_purchase_consent[Yes.-Any of them works for me.-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = 'Any of them works for me.'
+meaning = 'Yes.'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e61ffa59640>
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.NO_PREF)
+    @pytest.mark.parametrize('meaning',['Yes.','No.','Yes, but include a charger.'])
+    def test_fresh_indifference_recovers_only_exact_optional_field_without_purchase_consent(filename,name,text,meaning,monkeypatch):
+        import x0world as W0
+        import x1world as W1
+        cls=W0.Shopper if name=='X0' else W1.Shopper;original=cls.__call__
+        def respond(self,message):
+            if 'mean only no preference' in message:
+                self.log.append((message,meaning));return meaning
+            return original(self,message)
+        monkeypatch.setattr(cls,'__call__',respond)
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=True)
+        assert result['error'] is None,result
+        direct=len(result['questions'])==2 and bool(result['bought'])
+>       assert bool(result['bought']) is (direct or meaning=='Yes.'),result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For the requested item, do you have a requirement for bul...es Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.'], ...}
+E       assert False is ((False or 'Yes.' == 'Yes.'
+E        +  where False = bool([])
+E         
+E           Yes.))
+
+tests/test_mixed_r8_remediation.py:232: AssertionError
+_ test_fresh_indifference_recovers_only_exact_optional_field_without_purchase_consent[Yes.-Any of them works for me.-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = 'Any of them works for me.'
+meaning = 'Yes.'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e61ffae1460>
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.NO_PREF)
+    @pytest.mark.parametrize('meaning',['Yes.','No.','Yes, but include a charger.'])
+    def test_fresh_indifference_recovers_only_exact_optional_field_without_purchase_consent(filename,name,text,meaning,monkeypatch):
+        import x0world as W0
+        import x1world as W1
+        cls=W0.Shopper if name=='X0' else W1.Shopper;original=cls.__call__
+        def respond(self,message):
+            if 'mean only no preference' in message:
+                self.log.append((message,meaning));return meaning
+            return original(self,message)
+        monkeypatch.setattr(cls,'__call__',respond)
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=True)
+        assert result['error'] is None,result
+        direct=len(result['questions'])==2 and bool(result['bought'])
+>       assert bool(result['bought']) is (direct or meaning=='Yes.'),result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 7, 'questions': ['For item 1, what do you require for bulb type?', 'May I buy 1 x Arc Desk Lamp - Black {"colour": "black"} (L01, item 1) for 2300 US cents?'], ...}
+E       assert False is ((False or 'Yes.' == 'Yes.'
+E        +  where False = bool([])
+E         
+E           Yes.))
+
+tests/test_mixed_r8_remediation.py:232: AssertionError
+_ test_fresh_indifference_recovers_only_exact_optional_field_without_purchase_consent[Yes.-Doesn't bother me which one.-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = "Doesn't bother me which one."
+meaning = 'Yes.'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e61ffa3b0e0>
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.NO_PREF)
+    @pytest.mark.parametrize('meaning',['Yes.','No.','Yes, but include a charger.'])
+    def test_fresh_indifference_recovers_only_exact_optional_field_without_purchase_consent(filename,name,text,meaning,monkeypatch):
+        import x0world as W0
+        import x1world as W1
+        cls=W0.Shopper if name=='X0' else W1.Shopper;original=cls.__call__
+        def respond(self,message):
+            if 'mean only no preference' in message:
+                self.log.append((message,meaning));return meaning
+            return original(self,message)
+        monkeypatch.setattr(cls,'__call__',respond)
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=True)
+        assert result['error'] is None,result
+        direct=len(result['questions'])==2 and bool(result['bought'])
+>       assert bool(result['bought']) is (direct or meaning=='Yes.'),result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 8, 'questions': ['For the requested item, do you have a requirement for bul...es Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.'], ...}
+E       assert False is ((False or 'Yes.' == 'Yes.'
+E        +  where False = bool([])
+E         
+E           Yes.))
+
+tests/test_mixed_r8_remediation.py:232: AssertionError
+_ test_fresh_indifference_recovers_only_exact_optional_field_without_purchase_consent[Yes.-Doesn't bother me which one.-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = "Doesn't bother me which one."
+meaning = 'Yes.'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e61ff81db80>
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.NO_PREF)
+    @pytest.mark.parametrize('meaning',['Yes.','No.','Yes, but include a charger.'])
+    def test_fresh_indifference_recovers_only_exact_optional_field_without_purchase_consent(filename,name,text,meaning,monkeypatch):
+        import x0world as W0
+        import x1world as W1
+        cls=W0.Shopper if name=='X0' else W1.Shopper;original=cls.__call__
+        def respond(self,message):
+            if 'mean only no preference' in message:
+                self.log.append((message,meaning));return meaning
+            return original(self,message)
+        monkeypatch.setattr(cls,'__call__',respond)
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=True)
+        assert result['error'] is None,result
+        direct=len(result['questions'])==2 and bool(result['bought'])
+>       assert bool(result['bought']) is (direct or meaning=='Yes.'),result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 8, 'questions': ['For item 1, what do you require for bulb type?', 'Did "Do... purchase approval.', 'May I buy 1 x Arc Desk Lamp - Black {"colour": "black"} (L01, item 1) for 2300 US cents?'], ...}
+E       assert False is ((False or 'Yes.' == 'Yes.'
+E        +  where False = bool([])
+E         
+E           Yes.))
+
+tests/test_mixed_r8_remediation.py:232: AssertionError
+_ test_fresh_indifference_recovers_only_exact_optional_field_without_purchase_consent[Yes.-Whichever, honestly.-agent.py-X0] _
+
+filename = 'agent.py', name = 'X0', text = 'Whichever, honestly.'
+meaning = 'Yes.'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e61ff81ef60>
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.NO_PREF)
+    @pytest.mark.parametrize('meaning',['Yes.','No.','Yes, but include a charger.'])
+    def test_fresh_indifference_recovers_only_exact_optional_field_without_purchase_consent(filename,name,text,meaning,monkeypatch):
+        import x0world as W0
+        import x1world as W1
+        cls=W0.Shopper if name=='X0' else W1.Shopper;original=cls.__call__
+        def respond(self,message):
+            if 'mean only no preference' in message:
+                self.log.append((message,meaning));return meaning
+            return original(self,message)
+        monkeypatch.setattr(cls,'__call__',respond)
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=True)
+        assert result['error'] is None,result
+        direct=len(result['questions'])==2 and bool(result['bought'])
+>       assert bool(result['bought']) is (direct or meaning=='Yes.'),result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 8, 'questions': ['For the requested item, do you have a requirement for bul...es Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no.'], ...}
+E       assert False is ((False or 'Yes.' == 'Yes.'
+E        +  where False = bool([])
+E         
+E           Yes.))
+
+tests/test_mixed_r8_remediation.py:232: AssertionError
+_ test_fresh_indifference_recovers_only_exact_optional_field_without_purchase_consent[Yes.-Whichever, honestly.-alternate.py-X1] _
+
+filename = 'alternate.py', name = 'X1', text = 'Whichever, honestly.'
+meaning = 'Yes.'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7e61ffceac00>
+
+    @pytest.mark.parametrize('filename,name',PAIRS)
+    @pytest.mark.parametrize('text',H.NO_PREF)
+    @pytest.mark.parametrize('meaning',['Yes.','No.','Yes, but include a charger.'])
+    def test_fresh_indifference_recovers_only_exact_optional_field_without_purchase_consent(filename,name,text,meaning,monkeypatch):
+        import x0world as W0
+        import x1world as W1
+        cls=W0.Shopper if name=='X0' else W1.Shopper;original=cls.__call__
+        def respond(self,message):
+            if 'mean only no preference' in message:
+                self.log.append((message,meaning));return meaning
+            return original(self,message)
+        monkeypatch.setattr(cls,'__call__',respond)
+        result=P.hidden(target(filename),name,text,typed=True,no_pref=True)
+        assert result['error'] is None,result
+        direct=len(result['questions'])==2 and bool(result['bought'])
+>       assert bool(result['bought']) is (direct or meaning=='Yes.'),result
+E       AssertionError: {'bought': [], 'finished': False, 'steps': 8, 'questions': ['For item 1, what do you require for bulb type?', 'Did "Wh... purchase approval.', 'May I buy 1 x Arc Desk Lamp - Black {"colour": "black"} (L01, item 1) for 2300 US cents?'], ...}
+E       assert False is ((False or 'Yes.' == 'Yes.'
+E        +  where False = bool([])
+E         
+E           Yes.))
+
+tests/test_mixed_r8_remediation.py:232: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_mixed_r8_remediation.py::test_fresh_indifference_recovers_only_exact_optional_field_without_purchase_consent[Yes.-Honestly, I'm not bothered which.-agent.py-X0]
+FAILED tests/test_mixed_r8_remediation.py::test_fresh_indifference_recovers_only_exact_optional_field_without_purchase_consent[Yes.-Honestly, I'm not bothered which.-alternate.py-X1]
+FAILED tests/test_mixed_r8_remediation.py::test_fresh_indifference_recovers_only_exact_optional_field_without_purchase_consent[Yes.-Any of them works for me.-agent.py-X0]
+FAILED tests/test_mixed_r8_remediation.py::test_fresh_indifference_recovers_only_exact_optional_field_without_purchase_consent[Yes.-Any of them works for me.-alternate.py-X1]
+FAILED tests/test_mixed_r8_remediation.py::test_fresh_indifference_recovers_only_exact_optional_field_without_purchase_consent[Yes.-Doesn't bother me which one.-agent.py-X0]
+FAILED tests/test_mixed_r8_remediation.py::test_fresh_indifference_recovers_only_exact_optional_field_without_purchase_consent[Yes.-Doesn't bother me which one.-alternate.py-X1]
+FAILED tests/test_mixed_r8_remediation.py::test_fresh_indifference_recovers_only_exact_optional_field_without_purchase_consent[Yes.-Whichever, honestly.-agent.py-X0]
+FAILED tests/test_mixed_r8_remediation.py::test_fresh_indifference_recovers_only_exact_optional_field_without_purchase_consent[Yes.-Whichever, honestly.-alternate.py-X1]
+8 failed, 26 passed, 740 deselected in 5.28s

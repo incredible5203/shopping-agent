@@ -1,8 +1,7 @@
 # Multi optimizer: basket frontier alternative
 
-Current source identity: **`multi_optimizer.basket_frontier.v7`**. The latest changes and checks are
-recorded in [the multi remediation record](../../notes/six-candidate-r6-remediation/multi.md)
-and [the six-candidate delivery record](../../notes/six-candidate-r6-remediation.md).
+Current source identity: **`multi_optimizer.basket_frontier.v9`**. The latest changes and checks are
+recorded in [the eighth MULTI repair record](../../notes/six-candidate-r8-remediation/multi.md).
 The checkpoint descriptions and test totals below document earlier revisions;
 they do not supersede that current record.
 
@@ -182,3 +181,27 @@ family-specific source ownership, completion and monetary changes, validation
 and remaining semantic limits. The primary is revision v10; the independent
 alternative is revision v8. These are development candidates derived from the
 unchanged frozen v1 base, not a measured improvement or automatic promotion.
+
+
+## Eighth-review repair
+
+The active primary is revision v11; the independently controlled alternative is
+revision v9. Complete sourced monetary relations determine direction and
+equality permission; an unknown relation cannot silently become an inclusive
+cap. Initial and revised budgets retain literal currency, quantity, payable and
+request-revision scope. A different amount needs a separately grounded local
+role or a compatible complete bound; an encompassing voucher/reference quote
+cannot hide an independent same-value budget operand. Explicit financial
+operands in another literal unit remain unresolved without a valid contract.
+
+A proposal-role uncertainty is separate from a committed instruction. A targeted
+meaning question registers the exact original source, clause, question, live
+selection, direction and cost witness before dispatch. Its fresh response can
+resolve only that named uncertainty and does not authorize checkout. Independent
+conditions, explicit unknowns and omitted earlier obligations remain pending.
+The original table/frontier algorithms, Boolean and objective rules, stock/cart
+recovery and approved non-thinking inference controls are preserved.
+
+See [the repair record](../../notes/six-candidate-r8-remediation/multi.md) for
+actual source gates, intermediate findings, semantic limits and final evidence.
+These development checks are not a live score or duplicate-detector guarantee.
