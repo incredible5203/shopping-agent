@@ -207,7 +207,8 @@ def test_fresh_upper_relation_cannot_drop_original_nonupper_or_other_bound(targe
         out=copy.deepcopy(c);out['money_uncertainty']={'quote':source}
         return {'model':p['model'],'choices':[{'finish_reason':'stop','message':{'content':json.dumps(out)}}],'usage':{'cost':0.001}}
     execute(target,w,c,reject=reject)
-    assert not w.purchases
+    # R12: the bounded diagnostic registered a genuine approximate-source question.
+    assert bool(w.purchases) is (source=='around 30 credits')
 
 
 @pytest.mark.parametrize('contradictory',[False,True])

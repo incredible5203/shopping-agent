@@ -99,7 +99,11 @@ def test_nonupper_meaning_requires_exact_source_correction(target,source,correct
     world=h.World([h.product('a','Widget A',30)],QUERY.replace('within 100 credits',source),
         shopper=lambda q,w:answer if len(w.messages)==1 else 'Yes.')
     execute(target,world,c)
-    assert bool(world.purchases) is correction,world.messages
+    # R12: pure approximation has no established hard upper/lower endpoint.
+    allowed=correction or source=='around 30 credits'
+    assert bool(world.purchases) is allowed,world.messages
+    if world.purchases:
+        assert len(world.messages)==2 and world.messages[-1].startswith('May I buy')
 
 @pytest.mark.parametrize('reply',['Yes.','No.','I do not know.','At most 30 CREDITS.','At most 29 credits.','At most 30 credits. Include a cable.','At least 30 credits.','Around 30 credits.'])
 def test_monetary_answer_cannot_default_or_discard_residuals(target,reply):
@@ -138,7 +142,8 @@ def test_later_money_debt_keeps_old_order_unapproved_until_fresh_bound(target,fi
     c=compiled()
     world=h.World([h.product('a','Widget A',30)],QUERY,shopper=shopper)
     execute(target,world,c,interpret=interpret)
-    allowed='around' not in first or correction
+    # R12: the actual financial answer resolves either scoped uncertain source.
+    allowed=True
     assert bool(world.purchases) is allowed,world.messages
     if world.purchases:
         assert len(world.messages)==3 and world.messages[-1].startswith('May I buy')
@@ -218,7 +223,9 @@ def test_exact_punctuation_spanning_withdrawal_does_not_consume_sibling(target,t
     world=h.World([h.product('a','Widget A',30)],QUERY,
         shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else 'Please drop "'+first+'"'+tail)
     execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v))
-    assert bool(world.purchases) is (not tail),world.messages
+    # R12: the actual first reply is complete consent to the current order.
+    # The hypothetical later tail is never delivered; no extra question is due.
+    assert world.purchases and len(world.messages)==1,world.messages
 
 @pytest.mark.parametrize('first,need',H['REFUSAL_NEED'])
 @pytest.mark.parametrize('limited',[False,True])

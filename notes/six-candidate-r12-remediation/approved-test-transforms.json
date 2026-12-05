@@ -1,0 +1,60 @@
+{
+  "starting_commit": "690fe2a672c80fa364fd0fd97019280bd6bc96be",
+  "scope": "Twelve plan-approved approximate-target case migrations, two independently adjudicated bounded-observation cases, two independently adjudicated unasked-future-tail completion expectations, and the MIXED identity selector. Fixtures, parameter corpora and all other assertions remain unchanged.",
+  "transforms": [
+    {
+      "path": "tests/test_single_specialization_common.py",
+      "function": "test_money_question_does_not_consume_unknown_direction_unit_change_or_independent_duty",
+      "old": "    assert world.reply_count == 1",
+      "new": "    # R12: an approximate target may be clarified at a different amount.\n    # The repeated financial answer still cannot grant purchase permission.\n    if answer == \"At most 120 credits.\":\n        assert 2 <= world.reply_count <= 4\n        assert any(\"May I buy\" in call[\"args\"][\"message\"] for call in world.calls[1:] if call[\"name\"] == \"AskShopper\")\n    else:\n        assert world.reply_count == 1",
+      "reason": "Two approximate-target cases retain no purchase but may request fresh permission."
+    },
+    {
+      "path": "tests/test_multi_specialization_common.py",
+      "function": "test_nonupper_meaning_requires_exact_source_correction",
+      "old": "    assert bool(world.purchases) is correction,world.messages",
+      "new": "    # R12: pure approximation has no established hard upper/lower endpoint.\n    allowed=correction or source=='around 30 credits'\n    assert bool(world.purchases) is allowed,world.messages\n    if world.purchases:\n        assert len(world.messages)==2 and world.messages[-1].startswith('May I buy')",
+      "reason": "Only the two uncorrected around-target cases now accept the actual scoped complete relation and fresh consent."
+    },
+    {
+      "path": "tests/test_multi_specialization_common.py",
+      "function": "test_later_money_debt_keeps_old_order_unapproved_until_fresh_bound",
+      "old": "    allowed='around' not in first or correction",
+      "new": "    # R12: the actual financial answer resolves either scoped uncertain source.\n    allowed=True",
+      "reason": "Only the two uncorrected later approximate cases change completion expectation; fresh three-message consent assertion remains."
+    },
+    {
+      "path": "tests/test_multi_r11_remediation_interfaces.py",
+      "function": "test_fresh_upper_relation_cannot_drop_original_nonupper_or_other_bound",
+      "old": "    assert not w.purchases",
+      "new": "    # R12: the bounded diagnostic registered a genuine approximate-source question.\n    assert bool(w.purchases) is (source=='around 30 credits')",
+      "reason": "Only two around cases migrate; known lower/equality/range cases remain no-order."
+    },
+    {
+      "path": "tests/test_mixed_r11_remediation.py",
+      "old": "    ('at least 29 credits and at most 31 credits',29,False),\n    ('at least 30 credits and at most 31 credits',31,False),",
+      "new": "    ('at least 29 credits and at most 31 credits',29,True),\n    ('at least 30 credits and at most 31 credits',31,True),",
+      "reason": "Four pure-around range cases accept an actual complete precise range and separate fresh consent; model scalar30 is not a sourced hard cap."
+    },
+    {
+      "path": "tests/test_mixed_alternate_contracts.py",
+      "old": "mixed_adaptive.transaction_workflow.v13",
+      "new": "mixed_adaptive.transaction_workflow.v14",
+      "reason": "Current alternate identity selector advances only."
+    },
+    {
+      "path": "tests/test_single_r11_remediation.py",
+      "function": "test_failed_evidence_blocks_only_its_actual_remaining_dependencies",
+      "old": "        assert bool(world.purchases) is (mode == 'irrelevant'), (mode, world.calls, events)",
+      "new": "        # R12: an unrelated fully bound ordinary read can be discharged\n        # only after fresh selected proof; sideband/reference/objective debts survive.\n        assert bool(world.purchases) is (mode in {'irrelevant', 'observation'}), (mode, world.calls, events)",
+      "reason": "Two old unrelated ordinary-record observation cases may now finish only after a fresh independently complete selected proof. New 18-case boundary controls retain shopper sidebands, store events, conversion objects, unknown condition sidebands, fake bindings, selected/reference/objective dependencies; raw timeout remains conservative."
+    },
+    {
+      "path": "tests/test_multi_specialization_common.py",
+      "function": "test_exact_punctuation_spanning_withdrawal_does_not_consume_sibling",
+      "old": "    assert bool(world.purchases) is (not tail),world.messages",
+      "new": "    # R12: the actual first reply is complete consent to the current order.\n    # The hypothetical later tail is never delivered; no extra question is due.\n    assert world.purchases and len(world.messages)==1,world.messages",
+      "reason": "Two tail=True completion expectations refer to a hypothetical undelivered second answer. The actual first answer is complete closed consent to the exact registered order. Both tail parameters now additionally require exactly one message. Eight native full traces separately prove genuine direct consent, delivered exact whole-source withdrawal plus fresh consent, and delivered independent cable-tail no-order."
+    }
+  ]
+}

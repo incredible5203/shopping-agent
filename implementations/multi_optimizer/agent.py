@@ -22,7 +22,7 @@ from typing import Any
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = 'multi_optimizer'
-IMPLEMENTATION_ID = 'multi_optimizer.constraint_table.v15'
+IMPLEMENTATION_ID = 'multi_optimizer.constraint_table.v16'
 ABSENT = object()
 
 
@@ -83,7 +83,8 @@ def shopper_payload(value):
     reply=[k for k in ('reply','message','answer','response','text','value') if k in value]
     if len(reply)!=1 or type(value[reply[0]]) not in (str,bool):return value
     metadata=set(value)-set(reply)
-    if metadata-{'sent','questions_remaining','from'}:return value
+    if metadata-{'sent','questions_remaining','from','error'}:return value
+    if 'error' in value and value['error'] is not None:return value
     if 'sent' in value and value['sent'] is not True:return value
     if 'questions_remaining' in value and (type(value['questions_remaining']) is not int or value['questions_remaining']<0):return value
     if 'from' in value and value['from']!='shopper':return value
@@ -93,12 +94,18 @@ def shopper_payload(value):
 def inference_json_envelope(body):
     """Lossless full-object fence projection outside the frozen model policy."""
     if not isinstance(body,dict):return body
-    choices=body.get('choices');message=choices[0].get('message') if isinstance(choices,list) and choices and isinstance(choices[0],dict) else None
+    choices=body.get('choices')
+    if not isinstance(choices,list) or not choices or not isinstance(choices[0],dict):
+        projected=deepcopy(body);projected['choices']=[{'message':{'content':''}}]
+        return projected
+    message=choices[0].get('message')
+    if isinstance(choices,list) and choices and isinstance(choices[0],dict) and not isinstance(message,dict):
+        projected=deepcopy(body);projected['choices'][0]['message']={'content':''}
+        return projected
     content=message.get('content') if isinstance(message,dict) else None
+    if not isinstance(content,str):return body
     fence=re.fullmatch(r'\s*```(?:json)?[ \t]*\n(\{[\s\S]*\})\s*```\s*',content or '')
     if not fence:return body
-    decoded=json.loads(fence[1])
-    if not isinstance(decoded,dict):return body
     projected=deepcopy(body);projected['choices'][0]['message']['content']=fence[1]
     return projected
 
@@ -167,6 +174,7 @@ def monetary_source_form(text,unit,grouping=False):
     """Reorder an actual literal prefix unit without introducing a currency."""
     digits=r'([0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?)'
     text=re.sub(r'(?<!\w)'+re.escape(unit)+r'[ \t]*'+digits+r'(?!\w|\.[0-9])',lambda m:m[1]+' '+unit,text)
+    text=re.sub(r'(?<![\w.])'+digits+r'(?='+re.escape(unit)+r'(?!\w))',lambda m:m[1]+' ',text)
     if grouping:
         text=re.sub(r'(?<![\w.])([0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]+)?)\s*'+re.escape(unit)+r'(?!\w)',lambda m:m[1].replace(',','')+' '+unit,text)
     return text
@@ -203,6 +211,146 @@ def voucher_operand_role(before,after,source_quote=''):
     return None
 
 
+
+def verified_money_relation(text,unit):
+    """Finite source grammar for a complete price interval, not a decoded label.
+
+    Return None on unexplained residual text. Units are literal; every operand
+    must belong to this relation. No tolerance is inferred for an approximation.
+    """
+    if not isinstance(text,str) or not isinstance(unit,str) or not unit:return None
+    surface=monetary_source_form(text.replace('’',"'"),unit,True).strip(' .!;')
+    surface=re.sub(r"^(?:please\s+)?(?:(?:my|the|its|it|this)\s+)?(?:total|budget|price|cost|amount|spending)(?:\s+(?:limit|cap|ceiling|floor|target))?\s*(?:is|must be|should be|of|:|=)?\s*",'',surface,flags=re.I)
+    surface=re.sub(r"^I\s+(?:want|need)\s+to\s+(?:spend|pay)\s+",'',surface,flags=re.I)
+    surface=re.sub(r"^(?:it\s+)?(?:must|should)\s+be\s+",'',surface,flags=re.I)
+    surface=re.sub(r'^each\s+[^.!?;]+?\s+(?:must|should)\s+cost\s+', '', surface, flags=re.I)
+    surface=re.sub(r'^line total\s+(?:must be\s+)?', '', surface, flags=re.I)
+    n=r'([0-9]+(?:\.[0-9]+)?)';u=re.escape(unit);operand=n+r'\s+'+u+r'(?!\w)'
+    pair=re.fullmatch(r'(?:between\s+'+n+r'(?:\s+'+u+r')?\s+and\s+|from\s+'+n+r'(?:\s+'+u+r')?\s+to\s+)'+operand,surface,re.I)
+    if pair:
+        a=number(pair[1] or pair[2]);b=number(pair[3])
+        return {'lower':{'value':str(a),'strict':False},'upper':{'value':str(b),'strict':False}} if a<=b else None
+    # Own the outer denial before inspecting its embedded comparison.
+    negative=r"(?:nothing\s+|(?:I\s+)?(?:do not|don't|will not|won't|cannot|can't)\s+(?:buy|get|purchase|take|spend|pay)(?:\s+(?:me\s+)?anything)?\s+|(?:it\s+)?(?:must|should)\s+not\s+(?:be|cost)\s+|no\s+)"
+    patterns=[
+      ('lower',False,negative+r'(?:under|below|less than|cheaper than)\s+'),
+      ('upper',False,negative+r'(?:over|above|more than|dearer than)\s+'),
+      ('lower',False,r'(?:at least|minimum(?: of)?|lower limit(?: of)?|floor(?: of)?|no less than|not less than|>=|≥)\s*'),
+      ('lower',True,r'(?:over|above|more than|greater than|>)\s*'),
+      ('upper',False,r'(?:at most|maximum(?: of)?|upper limit(?: of)?|no more than|not more than|up to|<=|≤)\s*'),
+      ('upper',True,r'(?:under|below|less than|cheaper than|<)\s*'),
+      ('equal',False,r'(?:exactly|equal to|equals|=)\s*')]
+    for direction,strict,operator in patterns:
+        match=re.fullmatch(operator+operand,surface,re.I)
+        if match:
+            bound={'value':str(number(match[1])),'strict':strict}
+            return {'lower':bound.copy(),'upper':bound.copy()} if direction=='equal' else {direction:bound}
+    return None
+
+
+def verified_money_bounds(rows,source,items):
+    if rows is None:return []
+    if not isinstance(rows,list):raise ValueError('money_bounds must be a list')
+    result=[]
+    for row in rows:
+        if not isinstance(row,dict) or not quoted(row.get('quote'),source) or not isinstance(row.get('unit'),str):raise ValueError('money bound source is absent')
+        parsed=verified_money_relation(row['quote'],row['unit'])
+        specified={k:row[k] for k in ('lower','upper') if k in row}
+        if not parsed or not specified:raise ValueError('money interval is not a complete supported relation')
+        for k,bound in specified.items():
+            if not isinstance(bound,dict) or type(bound.get('strict')) is not bool or number(bound.get('value')) is None:raise ValueError('money interval needs typed bounds')
+            specified[k]={'value':str(number(bound['value'])),'strict':bound['strict']}
+        if specified!=parsed:raise ValueError('decoded money interval contradicts its complete source')
+        scope=row.get('scope');item=str(row.get('item',''))
+        basis=row.get('basis','unit_price' if scope=='item' else 'basket_payable')
+        start=source.index(row['quote']);prefix=re.split(r'[.!?;\n]|\b(?:and|but)\b',source[:start],flags=re.I)[-1]
+        if re.search(r"\b(?:nothing|not|no|never|anything)\s*$",prefix,re.I):raise ValueError('money quote omitted enclosing comparison scope')
+        if scope=='item':
+            same=[key for key,other in items.items() if other['kind'].casefold()==items.get(item,{}).get('kind','').casefold()]
+            if item not in items or row['quote'] not in items[item]['quote'] or len(same)>1 and (source.count(items[item]['quote'])!=1 or any(row['quote'] in items[k]['quote'] for k in same if k!=item)):raise ValueError('item interval lacks unique sourced referent')
+            if basis not in {'unit_price','line_payable'} or basis=='line_payable' and not re.search(r'\bline total\b',row['quote'],re.I):raise ValueError('line payable differs from each unit price')
+        elif scope!='basket' or basis!='basket_payable' or (len(items)>1 or any(i['quantity']>1 for i in items.values())) and not re.search(r'\b(?:total|together|combined|basket|spend|pay)\b',row['quote'],re.I):raise ValueError('total money interval lacks basket scope')
+        result.append({**row,**specified,'basis':basis})
+    return result
+
+
+def source_comparison_units(source):
+    """Find literal operands of supported comparisons without guessing a unit.
+
+    This is source coverage, not a financial classification: an independently
+    named dimension may own the same syntax through its native predicate.
+    """
+    numeric=r'[0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?'
+    literal=r'[^\s\d,;.!?<>:=]+'
+    operator=r'(?<!\w)(?:at least|at most|no less than|not less than|no more than|not more than|less than|more than|greater than|cheaper than|dearer than|equal to|equals|exactly|minimum(?: of)?|maximum(?: of)?|lower limit(?: of)?|upper limit(?: of)?|floor(?: of)?|up to|under|below|over|above|between|from)(?!\w)\s*|(?<![\w<>=!])(?:>=|<=|[<>≥≤=])\s*'
+    for match in re.finditer(operator,source,re.I):
+        suffix=re.sub(r'^(?:the|an?|my|our)\s+','',source[match.end():],flags=re.I)
+        if match[0].strip().casefold() in {'from','between'} and not re.match(r'[^.!?;\n]*'+numeric+r'[^.!?;\n]*\b(?:and|to)\b[^.!?;\n]*'+numeric,suffix,re.I):continue
+        # The first endpoint of a range may inherit the second endpoint's unit.
+        inherited=re.match(numeric+r'\s+(?:and|to)\s+',suffix,re.I)
+        if inherited:suffix=suffix[inherited.end():]
+        operand=re.match(r'(?:'+numeric+r')\s*('+literal+r')(?=$|\s|[.,;!?])',suffix)
+        if operand is None:
+            operand=re.match('('+literal+r')\s*(?:'+numeric+r')(?=$|\s|[.,;!?])',suffix)
+        if operand:yield operand[1]
+
+
+def verify_money_coverage(rows,source,plan):
+    owners=[r['quote'] for r in rows]
+    for key in ('budget','money_uncertainty','voucher'):
+        row=plan.get(key)
+        if isinstance(row,dict) and quoted(row.get('quote'),source):owners.append(row['quote'])
+    owners.extend(row['quote'] for row in plan.get('predicates',[]) if quoted(row.get('quote'),source))
+    for unit in {r['unit'] for r in rows}:
+        financial_unit_scope(source,unit,plan)
+        normalized_source=monetary_source_form(source,unit,True)
+        normalized_owners=[monetary_source_form(quote,unit,True) for quote in owners]
+        for operand in re.finditer(r'(?<![\w.])([0-9]+(?:\.[0-9]+)?)\s+'+re.escape(unit)+r'(?!\w)',normalized_source):
+            if not any(normalized_source.count(quote)==1 and normalized_source.index(quote)<=operand.start() and operand.end()<=normalized_source.index(quote)+len(quote) for quote in normalized_owners):raise ValueError('an independent monetary operand is unrepresented')
+
+    for unit in set(source_comparison_units(source)):
+        normalized=monetary_source_form(source,unit,True)
+        currency_owners=[row['quote'] for row in rows if row['unit']==unit]
+        for key in ('budget','money_uncertainty','voucher'):
+            row=plan.get(key)
+            if isinstance(row,dict) and (row.get('unit')==unit or key=='money_uncertainty' and isinstance(plan.get('budget'),dict) and plan['budget'].get('unit')==unit) and quoted(row.get('quote'),source):currency_owners.append(row['quote'])
+        for operand in re.finditer(r'(?<![\w.])([0-9]+(?:\.[0-9]+)?)\s+'+re.escape(unit)+r'(?!\w)',normalized):
+            value=number(operand[1]);owned=False
+            def encloses(quote):
+                quote=monetary_source_form(quote,unit,True)
+                return normalized.count(quote)==1 and normalized.index(quote)<=operand.start() and operand.end()<=normalized.index(quote)+len(quote)
+            if any(encloses(quote) for quote in currency_owners):continue
+            for rule in plan.get('predicates',[]):
+                field=str(rule.get('field','')).replace('_',' ');quote=rule.get('quote')
+                if rule.get('unit')!=unit or number(rule.get('value'))!=value or not field or field.startswith('@') or not quoted(quote,source) or not encloses(quote):continue
+                if field.casefold() in {'budget','price','total','cost'}:continue
+                name=re.search(r'(?<!\w)'+re.escape(field)+r'(?!\w)',quote,re.I)
+                if not name:continue
+                actual=verified_money_relation(quote[name.end():],unit)
+                bound={'value':str(value),'strict':rule.get('op') in {'lt','gt'}}
+                expected={'lower':bound.copy(),'upper':bound.copy()} if rule.get('op')=='eq' else {'lower' if rule.get('op') in {'gt','ge'} else 'upper':bound} if rule.get('op') in {'lt','le','gt','ge'} else None
+                if actual==expected:owned=True;break
+            for item in plan.get('items',[]):
+                quote=item.get('quote');quantity=number(item.get('quantity'))
+                if str(item.get('kind','')).casefold()!=unit.casefold() or quantity is None or not quoted(quote,source) or not encloses(quote):continue
+                actual=verified_money_relation(quote,unit)
+                if actual and money_interval_result({'unit':unit,**actual},quantity,unit) is True:owned=True
+            count=plan.get('question_limit') or {};quote=count.get('quote')
+            if unit.casefold() in {'question','questions','message','messages'} and quoted(quote,source) and encloses(quote):
+                actual=verified_money_relation(quote,unit);maximum=number(count.get('value'))
+                if actual and maximum is not None and money_interval_result({'unit':unit,**actual},maximum,unit) is True:owned=True
+            if not owned:raise ValueError('an independent comparison has an unrepresented literal unit')
+
+
+def money_interval_result(row,amount,unit):
+    if amount is None or unit!=row['unit']:return None
+    for side in ('lower','upper'):
+        bound=row.get(side)
+        if bound:
+            limit=number(bound['value'])
+            if (amount<limit if side=='lower' else amount>limit) or amount==limit and bound['strict']:return False
+    return True
+
 def bound_strictness(text,value,unit,context=None,_atomic=False):
     """Interpret the complete comparison adjoining this exact money operand.
 
@@ -213,6 +361,8 @@ def bound_strictness(text,value,unit,context=None,_atomic=False):
     text=monetary_source_form(text,unit)
     if re.search(r'(?<![\w.])[0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]+)?\s*'+re.escape(unit)+r'(?!\w)',text):return None
     if not _atomic:financial_unit_scope(text,unit,context)
+    lower_denial=r"(?:nothing\s+|(?:I\s+)?(?:do not|don't|will not|won't|cannot|can't)\s+(?:buy|get|purchase|take)(?:\s+(?:me\s+)?anything)?\s+|(?:it\s+)?(?:must|should)\s+not\s+(?:be|cost)\s+|no\s+)(?:under|below|less than|cheaper than)\s+[0-9]+(?:\.[0-9]+)?\s+"+re.escape(unit)+r'(?!\w)'
+    if re.search(lower_denial,text.replace('’',"'"),re.I):raise ValueError('negative lower comparison is not an upper spending limit')
     operand=r'(?<![\w.])(\d+(?:\.\d+)?)\s+'+re.escape(unit)+r'(?!\w)'
     comparisons=[];unresolved=False
     for term in re.finditer(operand,text,re.I):
@@ -300,13 +450,21 @@ def unresolved_budget_record(query,budget,contract):
     operands=list(re.finditer(r'(?<![\w.])(\d+(?:\.\d+)?)\s+'+re.escape(unit)+r'(?!\w)',monetary_source_form(quote,unit,grouping=True)))
     if not operands or not any(number(row[1])==amount for row in operands):return None
     all_operands=list(re.finditer(r'(?<![\w.])(\d+(?:\.\d+)?)\s+'+re.escape(unit)+r'(?!\w)',monetary_source_form(query,unit,grouping=True)))
-    if query.count(quote)!=1 or len(operands)!=len(all_operands):return None
+    owned=[]
+    normalized_query=monetary_source_form(query,unit,grouping=True)
+    for row in contract.get('money_bounds',[]):
+        if row.get('unit')==unit and verified_money_relation(row.get('quote'),unit):
+            literal=monetary_source_form(row['quote'],unit,grouping=True)
+            if normalized_query.count(literal)==1:
+                start=normalized_query.index(literal);owned.append((start,start+len(literal)))
+    unowned=[term for term in all_operands if not any(a<=term.start() and term.end()<=b for a,b in owned)]
+    if query.count(quote)!=1 or len(operands)!=len(unowned):return None
     # A model cannot substitute the decoded 20000 for a source 12599 or use a
     # case-folded unit as monetary evidence. Extra operands remain in the debt.
     financial_unit_scope(query,unit,contract)
     return {'target':'budget','money_debt':True,'quote':quote,'source':'query',
         'budget':deepcopy(budget),'source_text':query,'attempted':False,
-        'single_operand':len(operands)==1 and len(all_operands)==1}
+        'single_operand':len(operands)==1 and len(unowned)==1}
 
 
 def nominal_money_source(text,value,unit):
@@ -319,6 +477,26 @@ def nominal_money_source(text,value,unit):
     head=r'(?:(?:hard|spending|overall|total|absolute|upper) )?(?:budget|cap|ceiling|limit)'
     return bool(re.fullmatch(determiner+head+r'(?: of| is|:)? OPERAND|(?:no more than|at most|up to) (?:an? )?OPERAND (?:outlay|spend|expenditure|budget)|OPERAND (?:being|as) '+determiner+head,form))
 
+
+
+def registered_money_slot(text,value,unit):
+    """A closed monetary nominal can receive its missing comparison.
+
+    This is syntax/operand ownership, not a financial-head synonym catalogue.
+    Predicative/relational residuals outside the nominal remain unresolved.
+    The runtime must still register the exact debt and validate the answer.
+    """
+    form=monetary_source_form(text.replace('’',"'"),unit,True).strip(' .!;:')
+    amount=r'(?<![\w.])'+re.escape(str(value))+r'\s+'+re.escape(unit)+r'(?!\w)'
+    if len(re.findall(amount,form))!=1:return False
+    form=re.sub(amount,'MONEY',form)
+    token=r'[^\W\d_]+(?:[-][^\W\d_]+)*'
+    # Closed noun-phrase constructors: determiner + attributed amount + nominal,
+    # or possessed/determined nominal with an of/is/: monetary complement.
+    nominal=token+r'(?:\s+'+token+r'){0,6}'
+    forbidden=r'\b(?:not|no|never|unless|if|and|or|must|should|without|to|than|under|over|below|above|at|around|approximately|about|roughly|exactly|equal|between)\b'
+    if re.search(forbidden,form,re.I):return False
+    return bool(re.fullmatch(r'(?:(?:my|our|the|an?)\s+)(?:MONEY\s+'+nominal+r'|'+nominal+r'\s+(?:of|is|:)\s+MONEY)',form,re.I))
 
 def sourced_upper_direction(text,value,unit,contract):
     """Prove upper direction before accepting an ordinary upper readback.
@@ -409,7 +587,7 @@ def unowned_selection_arguments(clause,ledger):
     cells=proposal_source_units(clause)
     roles=[proposal_unit_role(raw,ledger['answer']) for _,raw in cells]
     purchase=r'(?:buy|order|purchase|acquire|obtain|get|take|pick|choose|select)'
-    closed=any(role and re.search(r'\b'+purchase+r'\b',raw,re.I) for (_,raw),role in zip(cells,roles))
+    closed=any(role is not None and role.get('role')!='answer_particle' and (not role.get('legacy') or any(part.get('role')!='literal_response' for part in role['legacy'])) or re.fullmatch(r'\s*(?:this|that|it)(?: one| selection| proposal)?(?: please)?[ .!]*',raw,re.I) for (_,raw),role in zip(cells,roles))
     result=[]
     for (offset,raw),role in zip(cells,roles):
         if role is not None:continue
@@ -600,6 +778,7 @@ def proposal_unit_role(literal,vote):
         core=reduced
     deictic=r'(?:(?:it|them|this|that)(?: one| selection| order)?|(?:the|this|that) (?:order|purchase|selection|proposal))'
     command=r'(?:buy|order|purchase|get|take|acquire|obtain|choose|select|pick|grab)'
+    if re.fullmatch(deictic,core):return {'role':'selection_reference','arguments':['current_proposal']}
     permission=re.fullmatch(r'(?:(?:you (?:can|may)|i will|let us) )?'+command+r'(?: '+deictic+r')?|(?:you (?:can|may) )?place (?:the|this|that) order|(?:please )?proceed(?: with '+deictic+r')?|go (?:ahead|on|for)(?: then)?(?: (?:with )?'+deictic+r')?|go for that one',core)
     if re.fullmatch(r'let us do '+deictic,core):permission=True
     if re.fullmatch(command+r' away',core):permission=True
@@ -1039,6 +1218,27 @@ class Offer:
         return self.identifier, self.sku
 
 
+
+def selected_loss_declaration(trigger,source):
+    if trigger is None:return True
+    if not isinstance(trigger,dict) or trigger.get('kind')!='selected_offer_loss' or trigger.get('from_tier')!=0 or trigger.get('to_tier')!=1:return False
+    phrase=trigger.get('quote')
+    if not quoted(phrase,source):return False
+    return bool(re.fullmatch(r'If\s+(?:the\s+)?(?:selected|chosen|committed)\s+(?:offer|variant|SKU|item)\s+(?:is|becomes)\s+(?:unavailable|out of stock)\s*,?\s*(?:then\s+)?(?:buy|use|choose|take)\s+the\s+(?:next|second|alternative)\s+(?:tier|option|variant|offer)\s+instead[.!]?',phrase,re.I))
+
+
+def declared_nonexecution(contract,description,observation):
+    """Use only a declared, affirmative typed non-execution result contract."""
+    row=contract.get('nonexecution')
+    if not isinstance(row,dict):return False
+    quote=row.get('quote');path=row.get('path');codes=row.get('codes')
+    if not quoted(quote,description) or not isinstance(path,list) or not path or not isinstance(codes,list) or not codes:return False
+    if any(not isinstance(part,str) or part not in quote for part in path):return False
+    if re.search(r"\b(?:may|might|could|not necessarily|no guarantee)\b",quote,re.I) or not re.search(r'\b(?:does not run|did not run|not executed|no purchase was placed)\b',quote,re.I):return False
+    if any(code not in {'invalid_arguments','unknown_tool','budget_exceeded'} or code not in quote for code in codes):return False
+    actual=at(observation,path)
+    return isinstance(actual,str) and actual in codes
+
 class CandidateTable:
     """Independent domains and proof obligations, without a universal plan."""
     def __init__(self, query, tools, contract, recover_money=False):
@@ -1111,6 +1311,8 @@ class CandidateTable:
             if not key or key in self.predicates or str(p.get('item')) not in self.items or not isinstance(p.get('field'), str) or p.get('op') not in {'eq','ne','lt','le','gt','ge','one_of'} or not quoted(p.get('quote'), self.query):
                 raise ValueError('invalid sourced predicate')
             self.predicates[key] = deepcopy(p)
+        self.money_bounds=verified_money_bounds(c.get('money_bounds',[]),self.query,self.items)
+        verify_money_coverage(self.money_bounds,self.query,c)
         self.budget = deepcopy(c.get('budget'))
         if c.get('money_uncertainty') is not None and not self.budget:raise ValueError('monetary uncertainty needs its sourced amount and literal unit')
         if self.budget is not None and (number(self.budget.get('value')) is None or not isinstance(self.budget.get('unit'), str) or not self.budget['unit'] or not quoted(self.budget.get('quote'), self.query)):
@@ -1265,6 +1467,7 @@ class CandidateTable:
                 atoms.update(ids)
             if atoms & self.expression_atoms.get(item,set()):
                 raise ValueError('fallback predicates cannot also be unconditional expression atoms')
+            if not selected_loss_declaration(row.get('trigger'),self.query):raise ValueError('fallback trigger lacks selected-offer source authority')
             self.fallbacks[item]={**deepcopy(row),'atoms':atoms}
         self.relations=deepcopy(c.get('relations',[]))
         for row in self.relations:
@@ -1287,7 +1490,7 @@ class CandidateTable:
             if not isinstance(clauses,list) or len(clauses)>128:
                 raise ValueError('invalid clause ledger')
             covered=set()
-            targets=set(self.predicates)|set(self.items)|set(self.duties)|{str(row.get('id',row.get('key',''))) for row in self.choice_groups+self.relations+c.get('fallbacks',[])}|{'budget','objective','same_seller','question_limit'}
+            targets=set(self.predicates)|set(self.items)|set(self.duties)|{str(row.get('id',row.get('key',''))) for row in self.choice_groups+self.relations+c.get('fallbacks',[])}|{'budget','objective','same_seller','question_limit','money_bounds'}
             for clause in clauses:
                 span=clause.get('span'); quote=clause.get('quote')
                 if isinstance(quote,str) and quote and self.query.count(quote)==1:
@@ -1402,6 +1605,16 @@ class CandidateTable:
         outcomes=self.fallback_tiers(item,key)
         return 'pass' if 'pass' in outcomes else 'unknown' if 'unknown' in outcomes else 'fail'
 
+    def selected_loss_allows(self,item,rank):
+        fallback=self.fallbacks.get(item,{})
+        if rank!=1 or not fallback.get('trigger') or self.objective['mode']!='none':return False
+        event=getattr(self,'selected_offer_events',{}).get(item)
+        if not event or event['request_revision']!=self.request_revision:return False
+        offer=self.offers.get(tuple(event['key']))
+        if not offer or not offer.opened or self.source_steps.get(offer.source,0)<=event['step']:return False
+        availability=self.stock_value(offer)
+        return availability is False or number(availability) is not None and number(availability)<event['quantity']
+
     def fallback_rank(self,lines):
         result={}
         for line in lines:
@@ -1429,6 +1642,7 @@ class CandidateTable:
         """Recognize guarded effects from actual interfaces and declared modes."""
         name=concrete['tool']
         description=self.tools[name].get('description','')
+        description=re.sub(r'^\s*(?:(?:use|uses) this tool to |(?:this tool )?(?:lets|allows|enables) you (?:to )?)', '', description, flags=re.I)
         principal=re.split(r'[.;]|\b(?:before|after|so you can|each hit|items you)\b',description,maxsplit=1,flags=re.I)[0]
         modes=[]
         for action in getattr(self,'actions',[]):
@@ -1442,7 +1656,7 @@ class CandidateTable:
             return 'terminal'
         if any(m in {'cart_add','cart_remove'} for m in modes) or re.search(r'^\s*(?:add|remove|set|update)\b[^.]*\bcart\b',principal,re.I):
             return 'cart_mutation'
-        if re.search(r'^\s*(?:send|ask|tell|contact|reply|message|chat|talk)\b[^.]*\b(?:shopper|customer|user)\b',principal,re.I):
+        if re.search(r'^\s*(?:sends?|asks?|tells?|contacts?|repl(?:y|ies)|messages?|chats?|talks?|posts?)\b[^.]*\b(?:shopper|customer|user)\b',principal,re.I):
             return 'message'
         return 'read'
 
@@ -1498,6 +1712,29 @@ class CandidateTable:
                 return None
             put(args,slots['message'],text)
         result={'tool':action['tool'],'args':args}
+        if action.get('role')=='purchase' and lines is not None:result=self.justified_purchase(action,result,lines)
+        return result if result and self.valid_action(result) else None
+
+    def justified_purchase(self,action,concrete,lines):
+        """Fill only an actual structured reason interface with viewed facts."""
+        schema=self.tools[action['tool']].get('parameters',{});properties=schema.get('properties',{})
+        reason=properties.get('justification')
+        requested=bool(re.search(r'\b(?:reason|explain|justif\w*|rationale)\b',self.query,re.I)) and not re.search(r"\b(?:no reason|(?:do not|don't|never) (?:include|give|provide|explain|justify))\b",self.query,re.I)
+        required='justification' in schema.get('required',[])
+        if not isinstance(reason,dict) or not (requested or required):return concrete
+        claims=[];claim_schema=reason.get('properties',{}).get('claims',{}).get('items',{})
+        allowed=claim_schema.get('properties',{}).get('field',{}).get('enum')
+        for line in lines:
+            offer=self.offers[(str(line['id']),str(line.get('sku','')))]
+            if not offer.opened:return None
+            for field,value in offer.values.items():
+                if allowed is not None and field not in allowed:continue
+                if type(value) not in (str,int,float,bool) or not quoted(str(value),offer.raw):continue
+                claims.append({'field':field,'value':str(value),'evidence':str(value)})
+        justification={'claims':claims}
+        if not schema_valid(justification,reason):return None
+        result=deepcopy(concrete) if concrete else {'tool':action['tool'],'args':deepcopy(action.get('args',{}))}
+        result['args']['justification']=justification
         return result if self.valid_action(result) else None
 
     def profile(self):
@@ -2159,6 +2396,12 @@ class CandidateTable:
                 verdict='pass' if (a==b)==(row['op']=='eq') else 'fail'
             if verdict!='pass':
                 (failed if verdict=='fail' else unknown).append('relation:'+str(row.get('id',row.get('key',''))))
+        for bound in self.money_bounds:
+            scoped=lines if bound['scope']=='basket' else [line for line in lines if str(line['item'])==str(bound['item'])]
+            if not scoped:continue
+            money,denomination=(self.offers[(str(scoped[0]['id']),str(scoped[0].get('sku','')))].price,self.offers[(str(scoped[0]['id']),str(scoped[0].get('sku','')))].currency) if bound.get('basis')=='unit_price' else self.payable(scoped)
+            vote=money_interval_result(bound,money,denomination)
+            if vote is not True:(failed if vote is False else unknown).append('money interval')
         amount,unit=self.payable(lines)
         if amount is None:
             unknown.append('payable total')
@@ -2360,7 +2603,7 @@ class CandidateTable:
                 return {'status':'unknown','lines':frontier[0][0],'pending':[lines for lines,_ in frontier]+unresolved,'reason':'fallback priorities across item alternatives are incomparable'}
             ranks=frontier[0][1]
             lower=any(value>0 for value in ranks.values())
-            if lower and not all(self.complete_scope(item) for item in self.items):
+            if lower and not all(self.complete_scope(item) or self.selected_loss_allows(item,ranks.get(item)) for item in self.items):
                 return {'status':'unknown','lines':frontier[0][0],'pending':unresolved,'reason':'higher fallback branches lack complete relevant coverage'}
             for lines in unresolved:
                 other=self.fallback_rank(lines)
@@ -2791,6 +3034,8 @@ _COMPILE = """Extract a shopping constraint-table contract from the actual reque
 Schema: {complete,unresolved,items:[{key,kind,quote,quantity,generic,qualifiers}],predicates:[{key,item,field,op:eq|ne|lt|le|gt|ge|one_of,value,unit,hard,quote,reference?:{id,sku,field}}],budget:{value,unit,quote,strict:boolean}|null,same_seller:{value,quote}|null,question_limit:{value,quote}|null,objective:{mode:none|lexicographic|pareto|frontier,scope:item|basket,criteria:[{field,direction:min|max,order?:[]}],quote},voucher?:{kind:fixed|fraction,discount,threshold,cap?,unit,same_seller,quote},requires_quote:boolean,duties:[{key,kind:approval|message|read,quote,action:{tool,args},repeat_on_change,depends_on:[keys],exact_text?:string}],clarifications:[{item,field,quote}],actions:[{role:search|detail|offer|quote|message|cart_add|cart_remove|cart_view|purchase|decline|procedure,tool,args,item,slots:{id:[keys],sku:[keys],quantity:[keys],lines:[keys],message:[keys]},records:{rows:[keys],id:[keys],sku:[keys],title:[keys],category:[keys],attributes:[keys],fields:{exact_field:[keys]},units:[keys],price:[keys],stock:[keys],seller:[keys],unit:[keys],parent:[keys],unit_literal?:string,unit_quote?:string},scope:{description_quote,total:[keys],has_more:[keys],next:[keys]},payable:{description_quote,total:[keys],unit:[keys],valid_through:[keys]},cart:{rows:[keys]}}]}.
 @price/@stock/@seller/@title/@category are canonical roles; other field names are exact observed properties. Derive fields from schemas/current records; unresolved bindings remain unknown. Records paths are into actual results; rows:[] means root. Search cannot prove a catalog complete by count or has_more alone. Scope description_quote must quote an actual interface guarantee of complete catalog enumeration; do not pretend BM25 top-k is enumeration. Action args contain fixed schema values; slots show where runtime fills observed IDs/exact quantities/lines/message. Buy and decline on the same tool need different exact args. Literal price units require an actual result path or quote from tool description. Quote tools need actual declared final-payable semantics; price-only worlds acquire no invented charges. Fixed approval wording is exact_text and must not be rewritten. Generic means only truly unspecified item/product, never a named kind. A profile steers acquisition, not requirements or eligibility. Use @payable_total for final basket cost objectives. Pareto means choose one nondominated feasible basket; frontier means return the complete nondominated set, not just one member."""
 
+_COMPILE += "An optional result_contract.nonexecution={quote,path,codes} only binds actual interface-guaranteed invalid_arguments/unknown_tool/budget_exceeded codes which do not run. Arbitrary business errors remain effect-unknown. "
+_COMPILE += "Optional fallbacks.trigger={kind:selected_offer_loss,quote,from_tier:0,to_tier:1} only represents a complete explicit selected/chosen-offer-loss contingency; ordinary global preferences retain completeness proof. Never use a trigger label to reinterpret catalog-wide absence. "
 _COMPILE += """\nOptional capabilities, only when actually supplied: requires_cart:boolean for a real cart obligation; cart_view.cart:{rows,id,sku,quantity} actual response paths. line_slots:{id,sku,quantity} and line_args describe each outgoing line's actual argument paths; do not impose canonical key names on a different schema. Quote/cart-view payable additionally needs lines,id,sku,quantity,charges,complete paths into its actual response; validate exact echoed quantities, declared charges, literal currency and local valid_through step, never invent a timestamp TTL. Record variants:{rows,sku,price,stock,attributes,fields} supplies actual nested variant paths, not a parent SKU. number_format is a path into actual {decimal_separator,group_separator}; units is a path into actual per-field literal units. conversions:{rows,from,to,factor,dimension} contains only paths into actual observation data, never invented numerical factors. Voucher supports kind fixed|percent|fraction, strict_threshold, eligible_keys:[[actualID,SKU]], cap, same_seller and must_apply; preserve every declared flag. percent means 0-100 and fraction 0-1. Procedures may specify applies_to:buy|decline|both, when:before_cart and expects_reply; preserve exact actual action and dependency order. A pre-read cannot be replaced by a message. opening_claims:[{key,path,quote,predicate:{item,field,op,value,unit,hard}}] is only for a material possibly shopper-authored statement at an actual opening path. These are untrusted proposals until fresh shopper confirmation; plain catalog metadata creates no claim. clarifications:[{key,item,field,quote?:optional actual shopper hint}] propose one observed-field question. No hint is required, but the field must actually occur in an opened item; no preference never withdraws a hard condition. Missing capabilities stay unknown rather than being fabricated."""
 _COMPILE += """ Monetary uncertainty has a separate explicit debt: money_uncertainty:{quote:the complete verbatim monetary clause}. Supply it when the initial amount and literal unit are sourced but their complete relation cannot safely compile as an upper budget. Keep complete:true only if every other request condition and procedure is fully represented; do not put unrelated omissions into this debt. Preserve every additional operand, lower/range/equality/approximate meaning and foreign unit in that exact source object. The debt does not grant inclusive equality, convert units, or establish that a target is a cap. A later exact shopper clarification is required before selection or purchase."""
 
@@ -2816,6 +3061,9 @@ _INTERPRET += """ A registered speech_scope question concerns only the quoted so
 
 _INTERPRET += ''' Report local act arguments and independent obligations in separate minimal source rows. An authorization object is the exact current selection; an attribute, extra component, recipient, time, quantity, or conditional subordinate remains an independent requirement even when attached to a valid approval. Rationale about selecting this proposal and thanks for the completed search differ from a new physical condition. Preserve exact actor, predicate, object, polarity, argument spans and dependencies. A whole-reply or per-fragment complete claim cannot account for an unrepresented argument. Optional ownership on an answer clause is {target:the supplied response_target verbatim,span:[exact start,end],actor:shopper,object:current_proposal,decision:approve|refuse,dependencies:[],residual:[]}. Report substantive dependencies and residuals explicitly instead of claiming empty arrays. It certifies extraction scope only, not truth; never invent consent. Source accounting: clauses:[{quote,kind:neutral|answer|represented|unresolved,targets:[actual IDs]}] partitions the FULL actual reply into minimal propositions. Preserve additional conjuncts/sentences even when a value quote covers the whole reply. A neutral label cannot erase a requirement. Interpret in exact question scope; simple politeness, a represented restatement and an independent new requirement are distinct. Budget strict is true for under/below/less than and false for inclusive limits.'''
 
+
+
+_COMPILE += "\nNative money_bounds is an optional list of independently sourced price intervals: {scope:basket|item,basis:unit_price|line_payable|basket_payable,item:exact item key when item,unit:literal unit,quote:complete exact comparison,lower:{value,strict:boolean},upper:{value,strict:boolean}}. Omit an absent lower or upper. A floor or equality is not an upper budget. Use basket_payable only for a sourced whole-basket payable interval; item scope defaults to unit_price and line_payable requires an explicit line total; preserve every independent bound. An approximate target needs money_uncertainty and a bounded shopper clarification, not a fabricated tolerance. Do not mark an unrepresented monetary clause as context.\n"
 
 class OptimizerEpisode:
     def __init__(self,problem_data,telemetry=None):
@@ -2885,15 +3133,27 @@ class OptimizerEpisode:
         prohibited=re.search(r'(?<![\w])(?:>=|[>≥=])|\b(?:at least|minimum|lower limit|floor|exactly|equals?(?: to)?|between|range|around|approximately|about|roughly|ideally|target)\b',debt['quote'],re.I)
         try:bound_strictness(debt['source_text'],debt['budget']['value'],debt['budget']['unit'],self.table.contract)
         except ValueError:prohibited=True
-        if (not debt['single_operand'] or not upper and (prohibited or not nominal_money_source(debt['quote'],debt['budget']['value'],debt['budget']['unit']))) and not corrected:return False
+        source_cells=debt['quote'].strip().split(',')
+        approximate_source=source_cells[-1].strip() if all(proposal_unit_role(cell,True) is not None for cell in source_cells[:-1]) else debt['quote'].strip()
+        approximate=bool(re.fullmatch(r'(?:(?:my|the) (?:budget|target) (?:is )?)?(?:around|approximately|about|roughly)\s+[0-9]+(?:\.[0-9]+)?\s+'+re.escape(debt['budget']['unit'])+r'[.!]?',approximate_source,re.I))
+        if (not debt['single_operand'] or not approximate and not upper and (prohibited or not (registered_money_slot(debt['quote'],debt['budget']['value'],debt['budget']['unit']) or nominal_money_source(debt['quote'],debt['budget']['value'],debt['budget']['unit'])))) and not corrected:return False
         unit=debt['budget']['unit'];operands=list(re.finditer(r'(?<![\w.])(\d+(?:\.\d+)?)\s+'+re.escape(unit)+r'(?!\w)',monetary_source_form(statement,unit)))
-        if len(operands)!=1:return False
+        interval=verified_money_relation(statement,unit)
+        if interval and (corrected or approximate):
+            self.table.money_bounds.append({'scope':'basket','unit':unit,'quote':statement,'source':source,**interval})
+            self.table.budget=None
+            strict=None
+        elif len(operands)!=1:return False
         value=number(operands[0][1])
-        if not corrected and value!=number(debt['budget']['value']):return False
-        try:strict=bound_strictness(statement,value,unit,self.table.contract)
-        except ValueError:return False
-        if strict is None or not money_readback(statement,operands[0][1],unit,strict):return False
-        self.table.budget={'value':str(value),'unit':unit,'strict':strict,'quote':statement,'source':source}
+        if not (interval and (corrected or approximate)):
+            if not corrected and value!=number(debt['budget']['value']):return False
+            if interval and set(interval)=={'upper'} and number(interval['upper']['value'])==value:
+                strict=interval['upper']['strict']
+            else:
+                try:strict=bound_strictness(statement,value,unit,self.table.contract)
+                except ValueError:return False
+                if strict is None or not money_readback(statement,operands[0][1],unit,strict):return False
+            self.table.budget={'value':str(value),'unit':unit,'strict':strict,'quote':statement,'source':source}
         self.table.pending=[row for row in self.table.pending if row is not debt]
         self.table.request_revision+=1;self.table.approved=None;self.table.quotes.clear()
         self.table.completed={key:value for key,value in self.table.completed.items() if not self.table.duties[key].get('repeat_on_change',True)}
@@ -2912,7 +3172,7 @@ class OptimizerEpisode:
     def consume_result(self,spec,observation,finished,source):
         result=spec.get('result_contract',{})
         refusal=at(observation,result.get('refusal_path'))
-        definite=refusal is not ABSENT and refusal not in (None,False,'',[])
+        definite=refusal is not ABSENT and refusal not in (None,False,'',[]) or declared_nonexecution(result,self.table.tools[spec['tool']].get('description',''),observation)
         error=isinstance(observation,dict) and observation.get('error') is not None
         recoverable=error and observation.get('recoverable') is True
         state='terminal' if finished else 'rejected' if definite or recoverable else 'unknown' if spec.get('role') in {'purchase','decline'} else 'observed'
@@ -3127,7 +3387,7 @@ class OptimizerEpisode:
             response=self.infer('relate',{'source':source,'observation':observation,'items':self.table.items,'predicates':self.table.predicates,'store_profile':self.table.profile(),'record_binding_request':{'tool':spec['tool'],'role':spec['role'],'records':original,'missing':[list(p) for p in holes]}},validator=verify)
             records=verify(response)
         except (ValueError,TypeError,KeyError):
-            if self.model.pin or getattr(self,'terminal_cause',None) or set(self.model.OPENROUTER_CONTROLS)<=self.model.global_disabled:raise
+            if getattr(self,'terminal_cause',None) or self.model.pin in self.model.global_disabled or set(self.model.OPENROUTER_CONTROLS)<=self.model.global_disabled:raise
             self.emit('record_binding_unresolved',role=spec['role'],source=source);return spec
         revised={**deepcopy(spec),'records':deepcopy(records)}
         for action in self.table.actions:
@@ -3607,10 +3867,10 @@ class OptimizerEpisode:
         original=reply_text(self.table.sources.get(origin));arguments=revision.get('argument_scope',[])
         if not original or not arguments:return False
         if any(not quoted(row.get('quote'),original) for row in arguments):return False
-        reserve,_=self.reserve(optional_change=True)
-        if self.maximum-self.step<=reserve+1:return False
+        reserve,messages=self.reserve(optional_change=True)
+        if self.maximum-self.step<=reserve+1 or self.table.question_limit and self.table.questions>=self.table.question_limit['value']-messages:return False
         action=self.table.action('message')
-        prompt='Do you withdraw only these unresolved additional selection arguments '+canonical([r['quote'] for r in arguments])+' from your reply '+canonical(original)+', retaining all prior requirements '+canonical({'items':self.table.items,'predicates':self.table.predicates,'budget':self.table.budget})+'? If any is required, state its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.'
+        prompt='Do you withdraw only these unresolved additional selection arguments '+canonical([r['quote'] for r in arguments])+' from your reply '+canonical(original)+'? Other requirements stay. If required, state its property and value. This is a withdrawal question, not a meaning question or purchase permission.'
         concrete=self.table.instantiate(action,text=prompt)
         if not concrete:return False
         epoch=self.table.request_revision
@@ -3619,10 +3879,11 @@ class OptimizerEpisode:
         if result['finished'] or self.table.request_revision!=epoch:return False
         actual_reply=reply_text(result['observation'])
         literal=self.simple_answer(shopper_payload(result['observation']))
-        if literal is False or speech_vote(actual_reply or '') is False:return False
+        if literal is False or speech_vote(actual_reply or '') is False:literal=False
         # This answer is to the actual exact-object withdrawal question above;
         # it cannot migrate from a meaning-only or ordinary approval question.
-        if literal is None and scope_correction_text(actual_reply):literal=True
+        exact_object=re.fullmatch(r'\s*(?:Please\s+)?(?:drop|withdraw|remove)\s+([\"\'])'+re.escape(original)+r'\1[.!]?\s*',actual_reply or '',re.I|re.S)
+        if literal is None and (scope_correction_text(actual_reply) or exact_object):literal=True
         if literal is not True:
             source=str(self.step);actual=reply_text(result['observation'])
             context=self.table.source_accounting.setdefault(source,{'covered':[],'clauses':[]})
@@ -3636,11 +3897,12 @@ class OptimizerEpisode:
             self.proposal_replies={k:v for k,v in self.proposal_replies.items() if json.loads(k)[0] not in {'approval','combined'}}
             self.emit('source_arguments_bound',source=origin,answer_source=source,purchase_authority=False)
             return True
+        ledger.setdefault('scoped_stances',[]).extend(raw.strip(' .!;,:—–-') for _,raw in proposal_source_units(original) if proposal_unit_role(raw,ledger.get('answer')) is not None)
         ledger.setdefault('withdrawn_clauses',[]).extend(row['quote'] for row in arguments)
         self.table.retain_source_conditions(origin)
         prior=ledger.get('proposal_witness',{})
         if ledger.get('answer') is False and ledger.get('bound_direction') is False and prior.get('lines'):self.table.refused_selections.add(self.table.basket_key(prior['lines']))
-        self.table.request_revision+=1;self.table.approved=None;self.table.quotes.clear()
+        self.table.approved=None;self.table.quotes.clear()
         self.table.completed={k:v for k,v in self.table.completed.items() if not self.table.duties[k].get('repeat_on_change',True)}
         self.proposal_replies={k:v for k,v in self.proposal_replies.items() if json.loads(k)[0] not in {'approval','combined'}}
         self.emit('source_arguments_withdrawn',source=origin,answer_source=str(self.step),purchase_authority=False)
@@ -4193,6 +4455,13 @@ class OptimizerEpisode:
             decision=self.table.best_basket()
             if decision['status']=='ready':
                 lines=decision['lines']
+                if not hasattr(self.table,'selected_offer_events'):self.table.selected_offer_events={}
+                for line in lines:
+                    item=str(line['item'])
+                    if self.table.fallback_rank([line]).get(item)==0:
+                        prior=self.table.selected_offer_events.get(item)
+                        if not prior or tuple(prior['key'])!=(line['id'],line.get('sku','')) or prior['request_revision']!=self.table.request_revision:
+                            self.table.selected_offer_events[item]={'key':[line['id'],line.get('sku','')],'quantity':line['quantity'],'request_revision':self.table.request_revision,'step':self.step}
                 self.synchronize_duties(lines)
                 early=next(((k,d) for k,d in self.table.duties.items() if k not in self.table.completed and self.duty_phase(d) in {'before_cart','after_selection'} and d.get('applies_to')!='decline' and all(dep in self.table.completed for dep in d.get('depends_on',[]))),None)
                 if early:
@@ -4211,6 +4480,12 @@ class OptimizerEpisode:
                 to_refresh=next(((line['id'],line.get('sku',''),line['item']) for line in lines if (line['id'],line.get('sku','')) not in checked),None)
                 if to_refresh:
                     key=to_refresh[:2]
+                    offer=self.table.offers[key]
+                    last=self.table.action_log[-1] if self.table.action_log else {}
+                    if not approval_done and not self.table.contract.get('requires_cart') and offer.opened and offer.source==last.get('source') and last.get('role') in {'detail','offer'} and last.get('request_revision')==self.table.request_revision:
+                        checked.add(key)
+                        self.emit('current_physical_certificate_reused',phase='before_approval')
+                        continue
                     if self.available_detail(key,to_refresh[2]):
                         checked.add(key)
                         continue
@@ -4250,6 +4525,7 @@ class OptimizerEpisode:
                     continue
                 purchase=self.table.action('purchase')
                 concrete=self.table.instantiate(purchase,lines=lines)
+                if concrete:concrete=self.table.justified_purchase(purchase,concrete,lines)
                 if not concrete:
                     self.emit('blocked',reason='purchase schema cannot represent exact basket')
                     break

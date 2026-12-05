@@ -1,0 +1,94 @@
+# R12 remediation feedback to Kevin and Wesley
+
+Prepared repository feedback only; no external message has been sent.
+Implementation and validation status are recorded in
+[the R12 remediation record](six-candidate-r12-remediation.md).
+The original R12 reviews, probes and saved outputs remain unchanged.
+
+## Accepted repair boundaries
+
+The implementation follows [the assessed plan](six-candidate-r12-update-plan.md),
+not an unconditional acceptance of every review suggestion. Each controller
+keeps its own optional priority; mandatory source, stock, price, quantity,
+procedure, receipt and permission checks apply within that native algorithm.
+
+The key distinctions retained through implementation are:
+
+- A compiler budget label cannot override the full source lower/upper polarity.
+  A truthful lower/range representation must retain its actual item or basket
+  scope; otherwise uncertainty remains.
+- Meaning-only assent cannot erase an independent value. Informative scoped
+  property evidence or an actual exact withdrawal has separate authority;
+  fresh purchase permission is still required when the shopper asks for it.
+- A post-mutation freshness floor belongs to the actual dispatched SKU and
+  quantity even when the response omits reconciled cart rows. Historical
+  insertion prices do not establish current price or stock.
+- Receipt projection must not throw before policy accounting or thinking/model
+  checks. Invalid originals remain non-executable; model-policy ASTs, pins and
+  actual dispatch caps remain protected.
+- A real approximate target can receive a complete explicit precise relation
+  through its registered question. That clarification does not replace a known
+  hard cap, equality, literal unit, independent operand or sibling duty.
+- A selected-offer-loss contingency has source-bound local transition
+  authority; it does not prove global preferred-tier infeasibility or a global
+  optimum in a top-k catalog.
+
+## Qualified or rejected proposals
+
+The reasons in [the R12 assessment feedback](kevin-wesley-r12-feedback.md)
+remain applicable. In particular, keep the following qualifications:
+
+- S1's poor lexical-ID scheduling was inherited; fixing cart staging exposed
+  the remaining rank/reserve limit. It is not evidence that R11 invented that
+  priority policy.
+- Exact versus case-insensitive product equality, valid native clause roles,
+  actual no-argument paths and executable basket schemas matter. A malformed
+  scripted contract cannot establish rejection of a valid one.
+- Some X1 reserve-blocked reads are redundant alternatives. Removing every
+  read guard is not justified; native legal finishing/recovery alternatives
+  and real dependency costs must govern progress.
+- An acknowledgement is not consent. Supporting metadata-bearing replies
+  must not discard real errors, conflicting replies or authoritative sibling
+  statements. Optional null normalization cannot invent mandatory proof.
+- The frozen policy checks provider errors, truncated/error choices and refusals
+  before its later reasoning quarantine. The caller fix preserves those raw
+  statuses; it repairs the demonstrated malformed-fence/message/empty-choice
+  projection defects, rather than claiming changed inherited status precedence.
+- A failed beige TF6 order and two gold keys do not reveal a missing
+  shopper-disclosable color preference. That discriminator remains unresolved;
+  no color rule or historical score claim follows.
+- One-word appraisal or uncertain source fragments are not proved harmless by
+  a false full-span role label. Shorter questions must preserve the exact
+  disposition they ask the shopper to authorize.
+
+## Test and evidence accountability
+
+The twelve planned approximate-target behavioral migrations and separate
+identity selector are disclosed with exact original Git witnesses. Two additional
+SINGLE ordinary-observation cases were independently adjudicated after checking
+18 boundary controls: only a fully bound unrelated readonly record can recover
+after fresh selected proof, while authoritative sidebands and dependencies stay
+unresolved. Two MULTI expectations also depended on an undelivered hypothetical
+future answer after already-complete actual consent; native full traces verify
+that actually delivered withdrawal tails still retain independent requirements.
+These exact transforms are recorded separately. No cases are
+hidden or routed to an earlier artifact. Failed development outputs remain
+saved. Focused, native-policy, complete-suite and frozen-matrix evidence use
+separate denominators; repeated/overlapping runs are not summed as a score.
+
+Final source/artifact hashes, sizes, test results, paired completion deltas and
+remaining tradeoffs belong in the remediation record after the mandatory gates
+complete. Scripted offline results are not official race performance, real
+model accuracy, paid savings, duplicate acceptance or automatic base promotion.
+
+## Additional implementation discoveries
+
+The repair tests exposed actual defects beyond the original published probes:
+financial-only replies could approve a newly reachable clarified SINGLE
+order, and independent foreign-unit comparisons could disappear from MULTI's
+new interval coverage or evade existing SINGLE/MIXED compact-unit scans. These
+are addressed as source-authority defects with actual entrypoint positive and
+adverse controls. A number/unit formatting variant must not remove a hard
+financial condition; a genuine dimension/count/model identifier must not be
+rejected through a currency-name list. Their development failures and the
+interrupted first coordinated source gate remain saved.

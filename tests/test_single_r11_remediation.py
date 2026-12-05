@@ -240,7 +240,9 @@ def test_failed_evidence_blocks_only_its_actual_remaining_dependencies(candidate
         # fully certified b is a legitimate independent terminal proposal.
         assert not world.purchases or chosen(world)['id'] != target, (world.calls, events)
     else:
-        assert bool(world.purchases) is (mode == 'irrelevant'), (mode, world.calls, events)
+        # R12: an unrelated fully bound ordinary read can be discharged
+        # only after fresh selected proof; sideband/reference/objective debts survive.
+        assert bool(world.purchases) is (mode in {'irrelevant', 'observation'}), (mode, world.calls, events)
         if world.purchases: assert chosen(world)['id'] == 'a'
 
 

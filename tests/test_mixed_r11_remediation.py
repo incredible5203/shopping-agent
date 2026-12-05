@@ -345,8 +345,8 @@ def test_false_neutral_preposed_value_is_not_structural_discourse(filename,name,
 @pytest.mark.parametrize('answer,price,expected',[
     ('at least 29 credits and at most 30 credits',29,True),
     ('at least 31 credits and at most 30 credits',29,False),
-    ('at least 29 credits and at most 31 credits',29,False),
-    ('at least 30 credits and at most 31 credits',31,False),
+    ('at least 29 credits and at most 31 credits',29,True),
+    ('at least 30 credits and at most 31 credits',31,True),
 ])
 def test_complete_range_answer_retains_original_endpoint_and_conservative_cap(filename,name,answer,price,expected,monkeypatch):
     world,questions,_=money_episode(filename,name,monkeypatch,answer,price=price,phrase='around 30 credits',cap=30)

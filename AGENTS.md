@@ -588,3 +588,63 @@ and explicit unknowns. Preserve each native optional policy and the approved
 model-policy AST, non-thinking roles, real dispatch caps, pins and billing
 guards. Source gates precede committed-input builds and the entire rebuilt
 artifact suite. All new records and commit messages are English.
+
+## Twelfth-review implementation
+
+The user authorized `notes/six-candidate-r12-update-plan.md` on assessment
+commit `690fe2a`. New implementation records belong in
+`notes/six-candidate-r12-remediation.md` and its evidence directory. Keep the
+six native specialized controllers and exact requested filenames, using
+primary identities v16 and independent alternative identities v14. The new
+starting inventory binds all 9740 original tracked files from immutable Git
+objects; preserve all historical reviews, probes, raw outputs, notes, frozen
+bases, controls and winner bytes.
+
+The plan explicitly authorizes twelve narrow approximate-target test-case
+migrations: two SINGLE reply-count cases, six MULTI clarification cases and
+four MIXED complete-range cases. Their exact original/current transforms and
+contractual reasons belong in `approved-test-transforms.json` and a new
+specification-migration note. The current MIXED alternate identity selector
+may advance v13 to v14. Preserve all remaining assertions and original
+fixtures; do not hide cases. Any additional discovered expectation conflict
+needs an independent contract decision and an explicit new recorded transform.
+
+Correct full monetary polarity and retained source arguments before trusting
+compiler labels. A registered precise answer may resolve a genuinely
+approximate target at another amount; it cannot erase a known hard bound,
+equality, unit or sibling duty. Keep source interpretation, exact withdrawal,
+informative property evidence and fresh purchase approval distinct.
+
+Repair framing/accounting/quarantine outside the unchanged model-policy ASTs.
+Retain raw receipt metadata, actual dispatch caps, non-thinking model roles,
+pins, billing guards and deadline ownership. Floor post-mutation freshness on
+the actual dispatched lines, preserve unknown transaction effects, and replan
+around declined redundant work within actual completion reserves.
+
+An explicitly source-authorized selected-offer-loss contingency is distinct
+from global preferred-tier infeasibility. Bind its trigger to the actual
+selected target, current event/evidence and revision; retain global objective,
+no-fit and coverage protections where required. No fixed product/color/courtesy
+catalogues or general shared optional scheduler are permitted.
+
+Source gates precede committed-input builds and the complete generated-artifact
+suite. Compare the frozen matrix with unchanged adapter/scorer and preserve
+native niche and adverse-resource evidence. Strict UTF-8 size below 900000
+bytes, independent architectures, historical preservation and English records
+and commits remain required. No live practice, paid calls, registration,
+submission, push or automatic baseline promotion is authorized by this repair.
+
+The R12 implementation independently adjudicated two additional SINGLE
+ordinary-unrelated-read observation expectations. Only a fully bound readonly
+record without shopper/event/conversion/unowned sidebands may become irrelevant
+after fresh complete selected proof. Selected/reference/objective dependencies
+and raw timeouts remain conservative. The exact two-case transform and new
+18-case boundary controls are recorded in the R12 specification migration.
+
+R12 also independently adjudicated two MULTI hypothetical-future-tail
+expectations: complete current deictic purchase consent does not require an
+extra question merely to deliver a later scripted condition. Require exactly
+one actual question there, retain the original fixtures, and preserve the new
+eight native actual-delivery traces proving exact withdrawal, fresh consent
+and independently delivered sibling retention. No delivered requirement may
+be erased. The exact transform is recorded in the R12 migration inventory.

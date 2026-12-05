@@ -134,7 +134,13 @@ def test_money_question_does_not_consume_unknown_direction_unit_change_or_indepe
     world.shopper = lambda message: answer
     run(candidate, monkeypatch, world, lambda contract: uncertain_contract(contract, source))
     assert not world.purchases
-    assert world.reply_count == 1
+    # R12: an approximate target may be clarified at a different amount.
+    # The repeated financial answer still cannot grant purchase permission.
+    if answer == "At most 120 credits.":
+        assert 2 <= world.reply_count <= 4
+        assert any("May I buy" in call["args"]["message"] for call in world.calls[1:] if call["name"] == "AskShopper")
+    else:
+        assert world.reply_count == 1
 
 
 @pytest.mark.parametrize("mode", ["no_marker", "wrong_unit", "missing_debt", "uncovered_duty", "general_incomplete", "no_messages", "approval_reserve", "step_reserve"])
