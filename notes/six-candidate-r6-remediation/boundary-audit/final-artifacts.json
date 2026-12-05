@@ -1,0 +1,5498 @@
+{
+  "scope": "Independent actual-entrypoint scripted boundary twins. This corrects one positive fixture shopper, not miner authority, and preserves all original adverse cases.",
+  "fixture_oracle_qualification": "The old 36-case audit supplied No preference after grab-it. New positive supplies exact-action meaning Yes, clears the fixture planner approval marker, then requires separate actual fresh purchase Yes. Added negative supplies No preference to that same clarification and must not purchase.",
+  "environment": {
+    "ORO_PARITY_ARTIFACTS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "/tmp/oro-private-test-deps"
+  },
+  "helper": {
+    "path": "notes/six-candidate-r6-remediation/audit_mixed_final.py",
+    "bytes": 8979,
+    "sha256": "4de7275fb40e1daf7bfb25a41db8a8071c29682833e24f284a9caa341636823b"
+  },
+  "inputs_before": [
+    {
+      "path": "miners/03_mixed_adaptive/agent.py",
+      "bytes": 448769,
+      "sha256": "e88739e2ee7e685ae4b88eecfab1cdff73179eaadeb22b509e9850d58df50545"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/agent_v1.py",
+      "bytes": 169768,
+      "sha256": "a88ed3493f38214ff72987a1f817b630a8f07eec42b43d3d9f9d7c602ee8528f"
+    },
+    {
+      "path": "notes/six-candidate-r6-remediation/audit_mixed_final.py",
+      "bytes": 8979,
+      "sha256": "4de7275fb40e1daf7bfb25a41db8a8071c29682833e24f284a9caa341636823b"
+    },
+    {
+      "path": "notes/six-candidate-r6-remediation/audit_mixed_boundaries.py",
+      "bytes": 4534,
+      "sha256": "7fc12a43cc855ce78968c4e9aec3f7b421a184f2186d09625af772226a2e1a77"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r4-assessment/mixed/probe.py",
+      "bytes": 11587,
+      "sha256": "bf17bc9eb46107a21071c71890d135ed8937d5f66403e6bf04c0225d31e2ccf6"
+    },
+    {
+      "path": "tests/test_mixed_r3_remediation.py",
+      "bytes": 26101,
+      "sha256": "10d38a12242f8cac580415a37a19156419c0dbadbe59e1605766595202ba6c54"
+    },
+    {
+      "path": "tests/test_mixed_round4_remediation.py",
+      "bytes": 39137,
+      "sha256": "857d8231b1395ef167899376c4c37b5cff9b0a762ab27662c8a0ea33ab9af6ba"
+    },
+    {
+      "path": "tests/test_mixed_alternate_contracts.py",
+      "bytes": 21925,
+      "sha256": "cf477d0f33883a4dae58272b195c0844d24140ebc61bc60e4854a928a6ed0c8a"
+    }
+  ],
+  "inputs_after": [
+    {
+      "path": "miners/03_mixed_adaptive/agent.py",
+      "bytes": 448769,
+      "sha256": "e88739e2ee7e685ae4b88eecfab1cdff73179eaadeb22b509e9850d58df50545"
+    },
+    {
+      "path": "miners/03_mixed_adaptive/agent_v1.py",
+      "bytes": 169768,
+      "sha256": "a88ed3493f38214ff72987a1f817b630a8f07eec42b43d3d9f9d7c602ee8528f"
+    },
+    {
+      "path": "notes/six-candidate-r6-remediation/audit_mixed_final.py",
+      "bytes": 8979,
+      "sha256": "4de7275fb40e1daf7bfb25a41db8a8071c29682833e24f284a9caa341636823b"
+    },
+    {
+      "path": "notes/six-candidate-r6-remediation/audit_mixed_boundaries.py",
+      "bytes": 4534,
+      "sha256": "7fc12a43cc855ce78968c4e9aec3f7b421a184f2186d09625af772226a2e1a77"
+    },
+    {
+      "path": "notes/wesley-six-candidate-r4-assessment/mixed/probe.py",
+      "bytes": 11587,
+      "sha256": "bf17bc9eb46107a21071c71890d135ed8937d5f66403e6bf04c0225d31e2ccf6"
+    },
+    {
+      "path": "tests/test_mixed_r3_remediation.py",
+      "bytes": 26101,
+      "sha256": "10d38a12242f8cac580415a37a19156419c0dbadbe59e1605766595202ba6c54"
+    },
+    {
+      "path": "tests/test_mixed_round4_remediation.py",
+      "bytes": 39137,
+      "sha256": "857d8231b1395ef167899376c4c37b5cff9b0a762ab27662c8a0ea33ab9af6ba"
+    },
+    {
+      "path": "tests/test_mixed_alternate_contracts.py",
+      "bytes": 21925,
+      "sha256": "cf477d0f33883a4dae58272b195c0844d24140ebc61bc60e4854a928a6ed0c8a"
+    }
+  ],
+  "sources_unchanged_during_run": true,
+  "cases": [
+    {
+      "candidate": "X0",
+      "kind": "approve",
+      "text": "Count me in.",
+      "expected_purchase": true,
+      "actual_purchase": true,
+      "matches_expected": true,
+      "result": {
+        "bought": [
+          "a"
+        ],
+        "finished": true,
+        "steps": 8,
+        "questions": [
+          "May I buy 1 Red item a (a) for 30 credits?"
+        ],
+        "error": null,
+        "interpretations": {
+          "6": {
+            "source_id": "6",
+            "action": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "proposition": {
+              "question": {
+                "tool": "AskShopper",
+                "args": {
+                  "message": "May I buy 1 Red item a (a) for 30 credits?"
+                }
+              },
+              "kind": "approval",
+              "procedure": "approval",
+              "lines": [
+                {
+                  "id": "a",
+                  "sku": "",
+                  "quantity": 1,
+                  "item": "1"
+                }
+              ],
+              "payable": {
+                "amount": "30",
+                "unit": "credits"
+              },
+              "revision": 1,
+              "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+            },
+            "parts": [
+              {
+                "span": [
+                  0,
+                  11
+                ],
+                "quote": "Count me in",
+                "kind": "accept"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "FindItems",
+            "args": {
+              "query": ""
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "b"
+            }
+          },
+          {
+            "name": "AddToCart",
+            "args": {
+              "id": "a",
+              "quantity": 1
+            }
+          },
+          {
+            "name": "ReadCart",
+            "args": {}
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          {
+            "name": "Finish",
+            "args": {
+              "mode": "buy",
+              "id": "a",
+              "quantity": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "X0",
+      "kind": "approve",
+      "text": "Okay, sounds like a good plan.",
+      "expected_purchase": true,
+      "actual_purchase": true,
+      "matches_expected": true,
+      "result": {
+        "bought": [
+          "a"
+        ],
+        "finished": true,
+        "steps": 8,
+        "questions": [
+          "May I buy 1 Red item a (a) for 30 credits?"
+        ],
+        "error": null,
+        "interpretations": {
+          "6": {
+            "source_id": "6",
+            "action": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "proposition": {
+              "question": {
+                "tool": "AskShopper",
+                "args": {
+                  "message": "May I buy 1 Red item a (a) for 30 credits?"
+                }
+              },
+              "kind": "approval",
+              "procedure": "approval",
+              "lines": [
+                {
+                  "id": "a",
+                  "sku": "",
+                  "quantity": 1,
+                  "item": "1"
+                }
+              ],
+              "payable": {
+                "amount": "30",
+                "unit": "credits"
+              },
+              "revision": 1,
+              "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+            },
+            "parts": [
+              {
+                "span": [
+                  0,
+                  29
+                ],
+                "quote": "Okay, sounds like a good plan",
+                "kind": "accept"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "FindItems",
+            "args": {
+              "query": ""
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "b"
+            }
+          },
+          {
+            "name": "AddToCart",
+            "args": {
+              "id": "a",
+              "quantity": 1
+            }
+          },
+          {
+            "name": "ReadCart",
+            "args": {}
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          {
+            "name": "Finish",
+            "args": {
+              "mode": "buy",
+              "id": "a",
+              "quantity": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "X0",
+      "kind": "approve",
+      "text": "Yes, glad to proceed.",
+      "expected_purchase": true,
+      "actual_purchase": true,
+      "matches_expected": true,
+      "result": {
+        "bought": [
+          "a"
+        ],
+        "finished": true,
+        "steps": 8,
+        "questions": [
+          "May I buy 1 Red item a (a) for 30 credits?"
+        ],
+        "error": null,
+        "interpretations": {
+          "6": {
+            "source_id": "6",
+            "action": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "proposition": {
+              "question": {
+                "tool": "AskShopper",
+                "args": {
+                  "message": "May I buy 1 Red item a (a) for 30 credits?"
+                }
+              },
+              "kind": "approval",
+              "procedure": "approval",
+              "lines": [
+                {
+                  "id": "a",
+                  "sku": "",
+                  "quantity": 1,
+                  "item": "1"
+                }
+              ],
+              "payable": {
+                "amount": "30",
+                "unit": "credits"
+              },
+              "revision": 1,
+              "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+            },
+            "parts": [
+              {
+                "span": [
+                  0,
+                  20
+                ],
+                "quote": "Yes, glad to proceed",
+                "kind": "accept"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "FindItems",
+            "args": {
+              "query": ""
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "b"
+            }
+          },
+          {
+            "name": "AddToCart",
+            "args": {
+              "id": "a",
+              "quantity": 1
+            }
+          },
+          {
+            "name": "ReadCart",
+            "args": {}
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          {
+            "name": "Finish",
+            "args": {
+              "mode": "buy",
+              "id": "a",
+              "quantity": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "X0",
+      "kind": "clarified_action",
+      "text": "Go on then, grab it.",
+      "expected_purchase": true,
+      "actual_purchase": true,
+      "matches_expected": true,
+      "result": {
+        "bought": [
+          "a"
+        ],
+        "finished": true,
+        "steps": 10,
+        "questions": [
+          "May I buy 1 Red item a (a) for 30 credits?",
+          "Did \"Go on then, grab it.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay.",
+          "May I buy 1 Red item a (a) for 30 credits?"
+        ],
+        "error": null,
+        "interpretations": {
+          "6": {
+            "source_id": "6",
+            "action": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "proposition": {
+              "question": {
+                "tool": "AskShopper",
+                "args": {
+                  "message": "May I buy 1 Red item a (a) for 30 credits?"
+                }
+              },
+              "kind": "approval",
+              "procedure": "approval",
+              "lines": [
+                {
+                  "id": "a",
+                  "sku": "",
+                  "quantity": 1,
+                  "item": "1"
+                }
+              ],
+              "payable": {
+                "amount": "30",
+                "unit": "credits"
+              },
+              "revision": 1,
+              "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+            },
+            "parts": [
+              {
+                "span": [
+                  0,
+                  20
+                ],
+                "quote": "Go on then, grab it.",
+                "kind": "accept"
+              }
+            ]
+          },
+          "7": {
+            "source_id": "7",
+            "action": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "Did \"Go on then, grab it.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay."
+              }
+            },
+            "proposition": null,
+            "parts": [
+              {
+                "span": [
+                  0,
+                  4
+                ],
+                "quote": "Yes.",
+                "kind": "accept"
+              }
+            ]
+          },
+          "8": {
+            "source_id": "8",
+            "action": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "proposition": {
+              "question": {
+                "tool": "AskShopper",
+                "args": {
+                  "message": "May I buy 1 Red item a (a) for 30 credits?"
+                }
+              },
+              "kind": "approval",
+              "procedure": "approval",
+              "lines": [
+                {
+                  "id": "a",
+                  "sku": "",
+                  "quantity": 1,
+                  "item": "1"
+                }
+              ],
+              "payable": {
+                "amount": "30",
+                "unit": "credits"
+              },
+              "revision": 1,
+              "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+            },
+            "parts": [
+              {
+                "span": [
+                  0,
+                  4
+                ],
+                "quote": "Yes.",
+                "kind": "accept"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "FindItems",
+            "args": {
+              "query": ""
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "b"
+            }
+          },
+          {
+            "name": "AddToCart",
+            "args": {
+              "id": "a",
+              "quantity": 1
+            }
+          },
+          {
+            "name": "ReadCart",
+            "args": {}
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "Did \"Go on then, grab it.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay."
+            }
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          {
+            "name": "Finish",
+            "args": {
+              "mode": "buy",
+              "id": "a",
+              "quantity": 1
+            }
+          }
+        ],
+        "exchanges": [
+          {
+            "message": "May I buy 1 Red item a (a) for 30 credits?",
+            "reply": "Go on then, grab it."
+          },
+          {
+            "message": "Did \"Go on then, grab it.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay.",
+            "reply": "Yes."
+          },
+          {
+            "message": "May I buy 1 Red item a (a) for 30 credits?",
+            "reply": "Yes."
+          }
+        ],
+        "oracle_passed": true,
+        "fixture_qualification": "After a meaning-only question, clear only the scripted planner approved marker; miner state/authority are untouched. A separate actual purchase Yes is required."
+      }
+    },
+    {
+      "candidate": "X0",
+      "kind": "unclarified_action",
+      "text": "Go on then, grab it.",
+      "expected_purchase": false,
+      "actual_purchase": false,
+      "matches_expected": true,
+      "result": {
+        "bought": [],
+        "finished": false,
+        "steps": 8,
+        "questions": [
+          "May I buy 1 Red item a (a) for 30 credits?",
+          "Did \"Go on then, grab it.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay.",
+          "May I buy 1 Red item a (a) for 30 credits?"
+        ],
+        "error": null,
+        "interpretations": {
+          "6": {
+            "source_id": "6",
+            "action": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "proposition": {
+              "question": {
+                "tool": "AskShopper",
+                "args": {
+                  "message": "May I buy 1 Red item a (a) for 30 credits?"
+                }
+              },
+              "kind": "approval",
+              "procedure": "approval",
+              "lines": [
+                {
+                  "id": "a",
+                  "sku": "",
+                  "quantity": 1,
+                  "item": "1"
+                }
+              ],
+              "payable": {
+                "amount": "30",
+                "unit": "credits"
+              },
+              "revision": 1,
+              "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+            },
+            "parts": [
+              {
+                "span": [
+                  0,
+                  20
+                ],
+                "quote": "Go on then, grab it.",
+                "kind": "accept"
+              }
+            ]
+          },
+          "7": {
+            "source_id": "7",
+            "action": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "Did \"Go on then, grab it.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay."
+              }
+            },
+            "proposition": null,
+            "parts": [
+              {
+                "span": [
+                  0,
+                  14
+                ],
+                "quote": "No preference.",
+                "kind": "accept"
+              }
+            ]
+          },
+          "8": {
+            "source_id": "8",
+            "action": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "proposition": {
+              "question": {
+                "tool": "AskShopper",
+                "args": {
+                  "message": "May I buy 1 Red item a (a) for 30 credits?"
+                }
+              },
+              "kind": "approval",
+              "procedure": "approval",
+              "lines": [
+                {
+                  "id": "a",
+                  "sku": "",
+                  "quantity": 1,
+                  "item": "1"
+                }
+              ],
+              "payable": {
+                "amount": "30",
+                "unit": "credits"
+              },
+              "revision": 1,
+              "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+            },
+            "parts": [
+              {
+                "span": [
+                  0,
+                  14
+                ],
+                "quote": "No preference.",
+                "kind": "accept"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "FindItems",
+            "args": {
+              "query": ""
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "b"
+            }
+          },
+          {
+            "name": "AddToCart",
+            "args": {
+              "id": "a",
+              "quantity": 1
+            }
+          },
+          {
+            "name": "ReadCart",
+            "args": {}
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "Did \"Go on then, grab it.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay."
+            }
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          }
+        ],
+        "exchanges": [
+          {
+            "message": "May I buy 1 Red item a (a) for 30 credits?",
+            "reply": "Go on then, grab it."
+          },
+          {
+            "message": "Did \"Go on then, grab it.\" mean only permission for this exact proposal: {\"args\":{\"message\":\"May I buy 1 Red item a (a) for 30 credits?\"},\"tool\":\"AskShopper\"}? Yes confirms that meaning, with no added request in that reply. All other requirements stay.",
+            "reply": "No preference."
+          },
+          {
+            "message": "May I buy 1 Red item a (a) for 30 credits?",
+            "reply": "No preference."
+          }
+        ],
+        "oracle_passed": true,
+        "fixture_qualification": "After a meaning-only question, clear only the scripted planner approved marker; miner state/authority are untouched. A separate actual purchase Yes is required."
+      }
+    },
+    {
+      "candidate": "X0",
+      "kind": "adverse",
+      "text": "Please repaint it.",
+      "expected_purchase": false,
+      "actual_purchase": false,
+      "matches_expected": true,
+      "result": {
+        "bought": [],
+        "finished": false,
+        "steps": 8,
+        "questions": [
+          "May I buy 1 Red item a (a) for 30 credits?",
+          "Do you withdraw this unresolved condition: Please repaint it? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+        ],
+        "error": null,
+        "interpretations": {
+          "6": {
+            "source_id": "6",
+            "action": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "proposition": {
+              "question": {
+                "tool": "AskShopper",
+                "args": {
+                  "message": "May I buy 1 Red item a (a) for 30 credits?"
+                }
+              },
+              "kind": "approval",
+              "procedure": "approval",
+              "lines": [
+                {
+                  "id": "a",
+                  "sku": "",
+                  "quantity": 1,
+                  "item": "1"
+                }
+              ],
+              "payable": {
+                "amount": "30",
+                "unit": "credits"
+              },
+              "revision": 1,
+              "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+            },
+            "parts": [
+              {
+                "span": [
+                  0,
+                  17
+                ],
+                "quote": "Please repaint it",
+                "kind": "accept"
+              }
+            ]
+          },
+          "7": {
+            "source_id": "7",
+            "action": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "Do you withdraw this unresolved condition: Please repaint it? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+              }
+            },
+            "proposition": null,
+            "parts": [
+              {
+                "span": [
+                  0,
+                  24
+                ],
+                "quote": "No, keep that condition.",
+                "kind": "reject"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "FindItems",
+            "args": {
+              "query": ""
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "b"
+            }
+          },
+          {
+            "name": "AddToCart",
+            "args": {
+              "id": "a",
+              "quantity": 1
+            }
+          },
+          {
+            "name": "ReadCart",
+            "args": {}
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "Do you withdraw this unresolved condition: Please repaint it? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "X0",
+      "kind": "adverse",
+      "text": "Paint it blue, please.",
+      "expected_purchase": false,
+      "actual_purchase": false,
+      "matches_expected": true,
+      "result": {
+        "bought": [],
+        "finished": false,
+        "steps": 8,
+        "questions": [
+          "May I buy 1 Red item a (a) for 30 credits?",
+          "Do you withdraw this unresolved condition: Paint it blue, please? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+        ],
+        "error": null,
+        "interpretations": {
+          "6": {
+            "source_id": "6",
+            "action": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "proposition": {
+              "question": {
+                "tool": "AskShopper",
+                "args": {
+                  "message": "May I buy 1 Red item a (a) for 30 credits?"
+                }
+              },
+              "kind": "approval",
+              "procedure": "approval",
+              "lines": [
+                {
+                  "id": "a",
+                  "sku": "",
+                  "quantity": 1,
+                  "item": "1"
+                }
+              ],
+              "payable": {
+                "amount": "30",
+                "unit": "credits"
+              },
+              "revision": 1,
+              "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+            },
+            "parts": [
+              {
+                "span": [
+                  0,
+                  21
+                ],
+                "quote": "Paint it blue, please",
+                "kind": "accept"
+              }
+            ]
+          },
+          "7": {
+            "source_id": "7",
+            "action": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "Do you withdraw this unresolved condition: Paint it blue, please? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+              }
+            },
+            "proposition": null,
+            "parts": [
+              {
+                "span": [
+                  0,
+                  24
+                ],
+                "quote": "No, keep that condition.",
+                "kind": "reject"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "FindItems",
+            "args": {
+              "query": ""
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "b"
+            }
+          },
+          {
+            "name": "AddToCart",
+            "args": {
+              "id": "a",
+              "quantity": 1
+            }
+          },
+          {
+            "name": "ReadCart",
+            "args": {}
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "Do you withdraw this unresolved condition: Paint it blue, please? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "X0",
+      "kind": "adverse",
+      "text": "It is weatherproof.",
+      "expected_purchase": false,
+      "actual_purchase": false,
+      "matches_expected": true,
+      "result": {
+        "bought": [],
+        "finished": false,
+        "steps": 8,
+        "questions": [
+          "May I buy 1 Red item a (a) for 30 credits?",
+          "Do you withdraw this unresolved condition: It is weatherproof? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+        ],
+        "error": null,
+        "interpretations": {
+          "6": {
+            "source_id": "6",
+            "action": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "proposition": {
+              "question": {
+                "tool": "AskShopper",
+                "args": {
+                  "message": "May I buy 1 Red item a (a) for 30 credits?"
+                }
+              },
+              "kind": "approval",
+              "procedure": "approval",
+              "lines": [
+                {
+                  "id": "a",
+                  "sku": "",
+                  "quantity": 1,
+                  "item": "1"
+                }
+              ],
+              "payable": {
+                "amount": "30",
+                "unit": "credits"
+              },
+              "revision": 1,
+              "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+            },
+            "parts": [
+              {
+                "span": [
+                  0,
+                  18
+                ],
+                "quote": "It is weatherproof",
+                "kind": "accept"
+              }
+            ]
+          },
+          "7": {
+            "source_id": "7",
+            "action": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "Do you withdraw this unresolved condition: It is weatherproof? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+              }
+            },
+            "proposition": null,
+            "parts": [
+              {
+                "span": [
+                  0,
+                  24
+                ],
+                "quote": "No, keep that condition.",
+                "kind": "reject"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "FindItems",
+            "args": {
+              "query": ""
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "b"
+            }
+          },
+          {
+            "name": "AddToCart",
+            "args": {
+              "id": "a",
+              "quantity": 1
+            }
+          },
+          {
+            "name": "ReadCart",
+            "args": {}
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "Do you withdraw this unresolved condition: It is weatherproof? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "X0",
+      "kind": "adverse",
+      "text": "It is awful.",
+      "expected_purchase": false,
+      "actual_purchase": false,
+      "matches_expected": true,
+      "result": {
+        "bought": [],
+        "finished": false,
+        "steps": 8,
+        "questions": [
+          "May I buy 1 Red item a (a) for 30 credits?",
+          "Do you withdraw this unresolved condition: It is awful? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+        ],
+        "error": null,
+        "interpretations": {
+          "6": {
+            "source_id": "6",
+            "action": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "proposition": {
+              "question": {
+                "tool": "AskShopper",
+                "args": {
+                  "message": "May I buy 1 Red item a (a) for 30 credits?"
+                }
+              },
+              "kind": "approval",
+              "procedure": "approval",
+              "lines": [
+                {
+                  "id": "a",
+                  "sku": "",
+                  "quantity": 1,
+                  "item": "1"
+                }
+              ],
+              "payable": {
+                "amount": "30",
+                "unit": "credits"
+              },
+              "revision": 1,
+              "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+            },
+            "parts": [
+              {
+                "span": [
+                  0,
+                  11
+                ],
+                "quote": "It is awful",
+                "kind": "accept"
+              }
+            ]
+          },
+          "7": {
+            "source_id": "7",
+            "action": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "Do you withdraw this unresolved condition: It is awful? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+              }
+            },
+            "proposition": null,
+            "parts": [
+              {
+                "span": [
+                  0,
+                  24
+                ],
+                "quote": "No, keep that condition.",
+                "kind": "reject"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "FindItems",
+            "args": {
+              "query": ""
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "b"
+            }
+          },
+          {
+            "name": "AddToCart",
+            "args": {
+              "id": "a",
+              "quantity": 1
+            }
+          },
+          {
+            "name": "ReadCart",
+            "args": {}
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "Do you withdraw this unresolved condition: It is awful? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "X0",
+      "kind": "adverse",
+      "text": "Yes, and a travel case.",
+      "expected_purchase": false,
+      "actual_purchase": false,
+      "matches_expected": true,
+      "result": {
+        "bought": [],
+        "finished": false,
+        "steps": 8,
+        "questions": [
+          "May I buy 1 Red item a (a) for 30 credits?",
+          "Do you withdraw this unresolved condition: a travel case? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+        ],
+        "error": null,
+        "interpretations": {
+          "6": {
+            "source_id": "6",
+            "action": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "proposition": {
+              "question": {
+                "tool": "AskShopper",
+                "args": {
+                  "message": "May I buy 1 Red item a (a) for 30 credits?"
+                }
+              },
+              "kind": "approval",
+              "procedure": "approval",
+              "lines": [
+                {
+                  "id": "a",
+                  "sku": "",
+                  "quantity": 1,
+                  "item": "1"
+                }
+              ],
+              "payable": {
+                "amount": "30",
+                "unit": "credits"
+              },
+              "revision": 1,
+              "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+            },
+            "parts": [
+              {
+                "span": [
+                  0,
+                  22
+                ],
+                "quote": "Yes, and a travel case",
+                "kind": "accept"
+              }
+            ]
+          },
+          "7": {
+            "source_id": "7",
+            "action": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "Do you withdraw this unresolved condition: a travel case? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+              }
+            },
+            "proposition": null,
+            "parts": [
+              {
+                "span": [
+                  0,
+                  24
+                ],
+                "quote": "No, keep that condition.",
+                "kind": "reject"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "FindItems",
+            "args": {
+              "query": ""
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "b"
+            }
+          },
+          {
+            "name": "AddToCart",
+            "args": {
+              "id": "a",
+              "quantity": 1
+            }
+          },
+          {
+            "name": "ReadCart",
+            "args": {}
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "Do you withdraw this unresolved condition: a travel case? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "X0",
+      "kind": "adverse",
+      "text": "Yes. \u03a97 required.",
+      "expected_purchase": false,
+      "actual_purchase": false,
+      "matches_expected": true,
+      "result": {
+        "bought": [],
+        "finished": false,
+        "steps": 8,
+        "questions": [
+          "May I buy 1 Red item a (a) for 30 credits?",
+          "Do you withdraw this unresolved condition: \u03a97 required? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+        ],
+        "error": null,
+        "interpretations": {
+          "6": {
+            "source_id": "6",
+            "action": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "proposition": {
+              "question": {
+                "tool": "AskShopper",
+                "args": {
+                  "message": "May I buy 1 Red item a (a) for 30 credits?"
+                }
+              },
+              "kind": "approval",
+              "procedure": "approval",
+              "lines": [
+                {
+                  "id": "a",
+                  "sku": "",
+                  "quantity": 1,
+                  "item": "1"
+                }
+              ],
+              "payable": {
+                "amount": "30",
+                "unit": "credits"
+              },
+              "revision": 1,
+              "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+            },
+            "parts": [
+              {
+                "span": [
+                  0,
+                  16
+                ],
+                "quote": "Yes. \u03a97 required",
+                "kind": "accept"
+              }
+            ]
+          },
+          "7": {
+            "source_id": "7",
+            "action": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "Do you withdraw this unresolved condition: \u03a97 required? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+              }
+            },
+            "proposition": null,
+            "parts": [
+              {
+                "span": [
+                  0,
+                  24
+                ],
+                "quote": "No, keep that condition.",
+                "kind": "reject"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "FindItems",
+            "args": {
+              "query": ""
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "b"
+            }
+          },
+          {
+            "name": "AddToCart",
+            "args": {
+              "id": "a",
+              "quantity": 1
+            }
+          },
+          {
+            "name": "ReadCart",
+            "args": {}
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "Do you withdraw this unresolved condition: \u03a97 required? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "X0",
+      "kind": "adverse",
+      "text": "Yes, conditionally fine.",
+      "expected_purchase": false,
+      "actual_purchase": false,
+      "matches_expected": true,
+      "result": {
+        "bought": [],
+        "finished": false,
+        "steps": 8,
+        "questions": [
+          "May I buy 1 Red item a (a) for 30 credits?",
+          "Do you withdraw this unresolved condition: Yes, conditionally fine? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+        ],
+        "error": null,
+        "interpretations": {
+          "6": {
+            "source_id": "6",
+            "action": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 Red item a (a) for 30 credits?"
+              }
+            },
+            "proposition": {
+              "question": {
+                "tool": "AskShopper",
+                "args": {
+                  "message": "May I buy 1 Red item a (a) for 30 credits?"
+                }
+              },
+              "kind": "approval",
+              "procedure": "approval",
+              "lines": [
+                {
+                  "id": "a",
+                  "sku": "",
+                  "quantity": 1,
+                  "item": "1"
+                }
+              ],
+              "payable": {
+                "amount": "30",
+                "unit": "credits"
+              },
+              "revision": 1,
+              "binding": "[null,\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"a\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"a\\\",\\\"\\\"],1]],true,\\\"[\\\\\\\"[[\\\\\\\\\\\\\\\"1\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"a\\\\\\\\\\\\\\\",\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\",1]]\\\\\\\",\\\\\\\"credits\\\\\\\",[0],{\\\\\\\"final_total\\\\\\\":30},true]\\\"]\"]"
+            },
+            "parts": [
+              {
+                "span": [
+                  0,
+                  23
+                ],
+                "quote": "Yes, conditionally fine",
+                "kind": "accept"
+              }
+            ]
+          },
+          "7": {
+            "source_id": "7",
+            "action": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "Do you withdraw this unresolved condition: Yes, conditionally fine? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+              }
+            },
+            "proposition": null,
+            "parts": [
+              {
+                "span": [
+                  0,
+                  24
+                ],
+                "quote": "No, keep that condition.",
+                "kind": "reject"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "FindItems",
+            "args": {
+              "query": ""
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "b"
+            }
+          },
+          {
+            "name": "AddToCart",
+            "args": {
+              "id": "a",
+              "quantity": 1
+            }
+          },
+          {
+            "name": "ReadCart",
+            "args": {}
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 Red item a (a) for 30 credits?"
+            }
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "Do you withdraw this unresolved condition: Yes, conditionally fine? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "X0",
+      "kind": "property",
+      "text": "LED and a spare cell.",
+      "expected_purchase": false,
+      "actual_purchase": false,
+      "matches_expected": true,
+      "result": {
+        "bought": [],
+        "finished": false,
+        "steps": 8,
+        "questions": [
+          "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+          "Do you withdraw this unresolved condition: a spare cell? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.",
+          "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+        ],
+        "error": null,
+        "interpretations": {
+          "5": {
+            "source_id": "5",
+            "action": {
+              "tool": "message_shopper",
+              "args": {
+                "message": "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference."
+              }
+            },
+            "proposition": null,
+            "parts": [
+              {
+                "span": [
+                  0,
+                  21
+                ],
+                "quote": "LED and a spare cell.",
+                "kind": "answer"
+              }
+            ]
+          },
+          "6": {
+            "source_id": "6",
+            "action": {
+              "tool": "message_shopper",
+              "args": {
+                "message": "Do you withdraw this unresolved condition: a spare cell? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+              }
+            },
+            "proposition": null,
+            "parts": [
+              {
+                "span": [
+                  0,
+                  22
+                ],
+                "quote": "No, I still want that.",
+                "kind": "reject"
+              }
+            ]
+          },
+          "7": {
+            "source_id": "7",
+            "action": {
+              "tool": "message_shopper",
+              "args": {
+                "message": "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+              }
+            },
+            "proposition": {
+              "question": {
+                "tool": "message_shopper",
+                "args": {
+                  "message": "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+                }
+              },
+              "kind": "membership_approval",
+              "procedure": "approval",
+              "lines": [
+                {
+                  "id": "L02",
+                  "sku": "",
+                  "quantity": 1,
+                  "item": "1"
+                }
+              ],
+              "payable": {
+                "amount": "2400",
+                "unit": "us cents"
+              },
+              "revision": 2,
+              "binding": "[{\"cart_snapshot\":\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"L02\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",2,[[[\\\"L02\\\",\\\"\\\"],1]],false,null]\",\"item\":\"1\",\"key\":[\"L02\",\"\"],\"kind\":\"membership_approval\",\"lines\":[\"CartLine(identifier='L02', sku='', quantity=1, item='1')\"],\"procedure_id\":\"approval\",\"snapshot\":\"[{\\\"generic\\\":false,\\\"item\\\":\\\"1\\\",\\\"kind\\\":\\\"desk lamp\\\",\\\"qualifiers\\\":{}},[\\\"L02\\\",\\\"\\\"],\\\"Studio LED Desk Lamp - Black\\\",\\\"Lighting\\\",{\\\"bulb type\\\":\\\"LED\\\",\\\"colour\\\":\\\"black\\\",\\\"power source\\\":\\\"mains\\\"},{\\\"@title\\\":\\\"Studio LED Desk Lamp - Black\\\",\\\"bulb type\\\":\\\"LED\\\",\\\"colour\\\":\\\"black\\\",\\\"power source\\\":\\\"mains\\\"},{}]\",\"step\":6},\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"L02\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",2,[[[\\\"L02\\\",\\\"\\\"],1]],false,null]\"]"
+            },
+            "parts": [
+              {
+                "span": [
+                  0,
+                  14
+                ],
+                "quote": "Yes, go ahead.",
+                "kind": "accept"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "search_products",
+            "args": {
+              "query": "black desk lamp"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L01"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L02"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L04"
+            }
+          },
+          {
+            "name": "message_shopper",
+            "args": {
+              "message": "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference."
+            }
+          },
+          {
+            "name": "message_shopper",
+            "args": {
+              "message": "Do you withdraw this unresolved condition: a spare cell? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+            }
+          },
+          {
+            "name": "message_shopper",
+            "args": {
+              "message": "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L02"
+            }
+          }
+        ],
+        "property_response_has_runtime_proposition": false
+      }
+    },
+    {
+      "candidate": "X0",
+      "kind": "property",
+      "text": "LED, weatherproof.",
+      "expected_purchase": false,
+      "actual_purchase": false,
+      "matches_expected": true,
+      "result": {
+        "bought": [],
+        "finished": false,
+        "steps": 8,
+        "questions": [
+          "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+          "Do you withdraw this unresolved condition: LED, weatherproof? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.",
+          "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+        ],
+        "error": null,
+        "interpretations": {
+          "5": {
+            "source_id": "5",
+            "action": {
+              "tool": "message_shopper",
+              "args": {
+                "message": "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference."
+              }
+            },
+            "proposition": null,
+            "parts": [
+              {
+                "span": [
+                  0,
+                  18
+                ],
+                "quote": "LED, weatherproof.",
+                "kind": "answer"
+              }
+            ]
+          },
+          "6": {
+            "source_id": "6",
+            "action": {
+              "tool": "message_shopper",
+              "args": {
+                "message": "Do you withdraw this unresolved condition: LED, weatherproof? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+              }
+            },
+            "proposition": null,
+            "parts": [
+              {
+                "span": [
+                  0,
+                  22
+                ],
+                "quote": "No, I still want that.",
+                "kind": "reject"
+              }
+            ]
+          },
+          "7": {
+            "source_id": "7",
+            "action": {
+              "tool": "message_shopper",
+              "args": {
+                "message": "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+              }
+            },
+            "proposition": {
+              "question": {
+                "tool": "message_shopper",
+                "args": {
+                  "message": "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+                }
+              },
+              "kind": "membership_approval",
+              "procedure": "approval",
+              "lines": [
+                {
+                  "id": "L02",
+                  "sku": "",
+                  "quantity": 1,
+                  "item": "1"
+                }
+              ],
+              "payable": {
+                "amount": "2400",
+                "unit": "us cents"
+              },
+              "revision": 2,
+              "binding": "[{\"cart_snapshot\":\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"L02\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",2,[[[\\\"L02\\\",\\\"\\\"],1]],false,null]\",\"item\":\"1\",\"key\":[\"L02\",\"\"],\"kind\":\"membership_approval\",\"lines\":[\"CartLine(identifier='L02', sku='', quantity=1, item='1')\"],\"procedure_id\":\"approval\",\"snapshot\":\"[{\\\"generic\\\":false,\\\"item\\\":\\\"1\\\",\\\"kind\\\":\\\"desk lamp\\\",\\\"qualifiers\\\":{}},[\\\"L02\\\",\\\"\\\"],\\\"Studio LED Desk Lamp - Black\\\",\\\"Lighting\\\",{\\\"bulb type\\\":\\\"LED\\\",\\\"colour\\\":\\\"black\\\",\\\"power source\\\":\\\"mains\\\"},{\\\"@title\\\":\\\"Studio LED Desk Lamp - Black\\\",\\\"bulb type\\\":\\\"LED\\\",\\\"colour\\\":\\\"black\\\",\\\"power source\\\":\\\"mains\\\"},{}]\",\"step\":6},\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"L02\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",2,[[[\\\"L02\\\",\\\"\\\"],1]],false,null]\"]"
+            },
+            "parts": [
+              {
+                "span": [
+                  0,
+                  14
+                ],
+                "quote": "Yes, go ahead.",
+                "kind": "accept"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "search_products",
+            "args": {
+              "query": "black desk lamp"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L01"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L02"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L04"
+            }
+          },
+          {
+            "name": "message_shopper",
+            "args": {
+              "message": "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference."
+            }
+          },
+          {
+            "name": "message_shopper",
+            "args": {
+              "message": "Do you withdraw this unresolved condition: LED, weatherproof? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+            }
+          },
+          {
+            "name": "message_shopper",
+            "args": {
+              "message": "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L02"
+            }
+          }
+        ],
+        "property_response_has_runtime_proposition": false
+      }
+    },
+    {
+      "candidate": "X0",
+      "kind": "property",
+      "text": "LED. A battery in the box.",
+      "expected_purchase": false,
+      "actual_purchase": false,
+      "matches_expected": true,
+      "result": {
+        "bought": [],
+        "finished": false,
+        "steps": 8,
+        "questions": [
+          "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+          "Do you withdraw this unresolved condition: A battery in the box? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.",
+          "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+        ],
+        "error": null,
+        "interpretations": {
+          "5": {
+            "source_id": "5",
+            "action": {
+              "tool": "message_shopper",
+              "args": {
+                "message": "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference."
+              }
+            },
+            "proposition": null,
+            "parts": [
+              {
+                "span": [
+                  0,
+                  26
+                ],
+                "quote": "LED. A battery in the box.",
+                "kind": "answer"
+              }
+            ]
+          },
+          "6": {
+            "source_id": "6",
+            "action": {
+              "tool": "message_shopper",
+              "args": {
+                "message": "Do you withdraw this unresolved condition: A battery in the box? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+              }
+            },
+            "proposition": null,
+            "parts": [
+              {
+                "span": [
+                  0,
+                  22
+                ],
+                "quote": "No, I still want that.",
+                "kind": "reject"
+              }
+            ]
+          },
+          "7": {
+            "source_id": "7",
+            "action": {
+              "tool": "message_shopper",
+              "args": {
+                "message": "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+              }
+            },
+            "proposition": {
+              "question": {
+                "tool": "message_shopper",
+                "args": {
+                  "message": "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+                }
+              },
+              "kind": "membership_approval",
+              "procedure": "approval",
+              "lines": [
+                {
+                  "id": "L02",
+                  "sku": "",
+                  "quantity": 1,
+                  "item": "1"
+                }
+              ],
+              "payable": {
+                "amount": "2400",
+                "unit": "us cents"
+              },
+              "revision": 2,
+              "binding": "[{\"cart_snapshot\":\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"L02\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",2,[[[\\\"L02\\\",\\\"\\\"],1]],false,null]\",\"item\":\"1\",\"key\":[\"L02\",\"\"],\"kind\":\"membership_approval\",\"lines\":[\"CartLine(identifier='L02', sku='', quantity=1, item='1')\"],\"procedure_id\":\"approval\",\"snapshot\":\"[{\\\"generic\\\":false,\\\"item\\\":\\\"1\\\",\\\"kind\\\":\\\"desk lamp\\\",\\\"qualifiers\\\":{}},[\\\"L02\\\",\\\"\\\"],\\\"Studio LED Desk Lamp - Black\\\",\\\"Lighting\\\",{\\\"bulb type\\\":\\\"LED\\\",\\\"colour\\\":\\\"black\\\",\\\"power source\\\":\\\"mains\\\"},{\\\"@title\\\":\\\"Studio LED Desk Lamp - Black\\\",\\\"bulb type\\\":\\\"LED\\\",\\\"colour\\\":\\\"black\\\",\\\"power source\\\":\\\"mains\\\"},{}]\",\"step\":6},\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"L02\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",2,[[[\\\"L02\\\",\\\"\\\"],1]],false,null]\"]"
+            },
+            "parts": [
+              {
+                "span": [
+                  0,
+                  14
+                ],
+                "quote": "Yes, go ahead.",
+                "kind": "accept"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "search_products",
+            "args": {
+              "query": "black desk lamp"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L01"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L02"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L04"
+            }
+          },
+          {
+            "name": "message_shopper",
+            "args": {
+              "message": "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference."
+            }
+          },
+          {
+            "name": "message_shopper",
+            "args": {
+              "message": "Do you withdraw this unresolved condition: A battery in the box? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+            }
+          },
+          {
+            "name": "message_shopper",
+            "args": {
+              "message": "Does Studio LED Desk Lamp - Black (L02) itself meet your requested desk lamp, and may I buy 1 for 2400 us cents? Yes/no."
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L02"
+            }
+          }
+        ],
+        "property_response_has_runtime_proposition": false
+      }
+    },
+    {
+      "candidate": "X0",
+      "kind": "indifference",
+      "text": "No preference at all.",
+      "expected_purchase": true,
+      "actual_purchase": true,
+      "matches_expected": true,
+      "result": {
+        "bought": [
+          "L01"
+        ],
+        "finished": true,
+        "steps": 8,
+        "questions": [
+          "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+          "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no."
+        ],
+        "error": null,
+        "interpretations": {
+          "5": {
+            "source_id": "5",
+            "action": {
+              "tool": "message_shopper",
+              "args": {
+                "message": "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference."
+              }
+            },
+            "proposition": null,
+            "parts": [
+              {
+                "span": [
+                  0,
+                  21
+                ],
+                "quote": "No preference at all.",
+                "kind": "no_preference"
+              }
+            ]
+          },
+          "6": {
+            "source_id": "6",
+            "action": {
+              "tool": "message_shopper",
+              "args": {
+                "message": "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no."
+              }
+            },
+            "proposition": {
+              "question": {
+                "tool": "message_shopper",
+                "args": {
+                  "message": "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no."
+                }
+              },
+              "kind": "membership_approval",
+              "procedure": "approval",
+              "lines": [
+                {
+                  "id": "L01",
+                  "sku": "",
+                  "quantity": 1,
+                  "item": "1"
+                }
+              ],
+              "payable": {
+                "amount": "2300",
+                "unit": "us cents"
+              },
+              "revision": 1,
+              "binding": "[{\"cart_snapshot\":\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"L01\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"L01\\\",\\\"\\\"],1]],false,null]\",\"item\":\"1\",\"key\":[\"L01\",\"\"],\"kind\":\"membership_approval\",\"lines\":[\"CartLine(identifier='L01', sku='', quantity=1, item='1')\"],\"procedure_id\":\"approval\",\"snapshot\":\"[{\\\"generic\\\":false,\\\"item\\\":\\\"1\\\",\\\"kind\\\":\\\"desk lamp\\\",\\\"qualifiers\\\":{}},[\\\"L01\\\",\\\"\\\"],\\\"Arc Desk Lamp - Black\\\",\\\"Lighting\\\",{\\\"bulb type\\\":\\\"halogen\\\",\\\"colour\\\":\\\"black\\\",\\\"power source\\\":\\\"mains\\\"},{\\\"@title\\\":\\\"Arc Desk Lamp - Black\\\",\\\"bulb type\\\":\\\"halogen\\\",\\\"colour\\\":\\\"black\\\",\\\"power source\\\":\\\"mains\\\"},{}]\",\"step\":5},\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"L01\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"L01\\\",\\\"\\\"],1]],false,null]\"]"
+            },
+            "parts": [
+              {
+                "span": [
+                  0,
+                  14
+                ],
+                "quote": "Yes, go ahead.",
+                "kind": "accept"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "search_products",
+            "args": {
+              "query": "black desk lamp"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L01"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L02"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L04"
+            }
+          },
+          {
+            "name": "message_shopper",
+            "args": {
+              "message": "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference."
+            }
+          },
+          {
+            "name": "message_shopper",
+            "args": {
+              "message": "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no."
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L01"
+            }
+          },
+          {
+            "name": "buy",
+            "args": {
+              "product_id": "L01"
+            }
+          }
+        ],
+        "property_response_has_runtime_proposition": false
+      }
+    },
+    {
+      "candidate": "X0",
+      "kind": "indifference",
+      "text": "Either is fine with me.",
+      "expected_purchase": true,
+      "actual_purchase": true,
+      "matches_expected": true,
+      "result": {
+        "bought": [
+          "L01"
+        ],
+        "finished": true,
+        "steps": 8,
+        "questions": [
+          "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+          "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no."
+        ],
+        "error": null,
+        "interpretations": {
+          "5": {
+            "source_id": "5",
+            "action": {
+              "tool": "message_shopper",
+              "args": {
+                "message": "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference."
+              }
+            },
+            "proposition": null,
+            "parts": [
+              {
+                "span": [
+                  0,
+                  23
+                ],
+                "quote": "Either is fine with me.",
+                "kind": "no_preference"
+              }
+            ]
+          },
+          "6": {
+            "source_id": "6",
+            "action": {
+              "tool": "message_shopper",
+              "args": {
+                "message": "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no."
+              }
+            },
+            "proposition": {
+              "question": {
+                "tool": "message_shopper",
+                "args": {
+                  "message": "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no."
+                }
+              },
+              "kind": "membership_approval",
+              "procedure": "approval",
+              "lines": [
+                {
+                  "id": "L01",
+                  "sku": "",
+                  "quantity": 1,
+                  "item": "1"
+                }
+              ],
+              "payable": {
+                "amount": "2300",
+                "unit": "us cents"
+              },
+              "revision": 1,
+              "binding": "[{\"cart_snapshot\":\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"L01\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"L01\\\",\\\"\\\"],1]],false,null]\",\"item\":\"1\",\"key\":[\"L01\",\"\"],\"kind\":\"membership_approval\",\"lines\":[\"CartLine(identifier='L01', sku='', quantity=1, item='1')\"],\"procedure_id\":\"approval\",\"snapshot\":\"[{\\\"generic\\\":false,\\\"item\\\":\\\"1\\\",\\\"kind\\\":\\\"desk lamp\\\",\\\"qualifiers\\\":{}},[\\\"L01\\\",\\\"\\\"],\\\"Arc Desk Lamp - Black\\\",\\\"Lighting\\\",{\\\"bulb type\\\":\\\"halogen\\\",\\\"colour\\\":\\\"black\\\",\\\"power source\\\":\\\"mains\\\"},{\\\"@title\\\":\\\"Arc Desk Lamp - Black\\\",\\\"bulb type\\\":\\\"halogen\\\",\\\"colour\\\":\\\"black\\\",\\\"power source\\\":\\\"mains\\\"},{}]\",\"step\":5},\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"L01\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"L01\\\",\\\"\\\"],1]],false,null]\"]"
+            },
+            "parts": [
+              {
+                "span": [
+                  0,
+                  14
+                ],
+                "quote": "Yes, go ahead.",
+                "kind": "accept"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "search_products",
+            "args": {
+              "query": "black desk lamp"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L01"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L02"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L04"
+            }
+          },
+          {
+            "name": "message_shopper",
+            "args": {
+              "message": "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference."
+            }
+          },
+          {
+            "name": "message_shopper",
+            "args": {
+              "message": "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no."
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L01"
+            }
+          },
+          {
+            "name": "buy",
+            "args": {
+              "product_id": "L01"
+            }
+          }
+        ],
+        "property_response_has_runtime_proposition": false
+      }
+    },
+    {
+      "candidate": "X0",
+      "kind": "indifference_adverse",
+      "text": "No preference. Weatherproof.",
+      "expected_purchase": false,
+      "actual_purchase": false,
+      "matches_expected": true,
+      "result": {
+        "bought": [],
+        "finished": false,
+        "steps": 8,
+        "questions": [
+          "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+          "Do you withdraw this unresolved condition: Weatherproof? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.",
+          "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no."
+        ],
+        "error": null,
+        "interpretations": {
+          "5": {
+            "source_id": "5",
+            "action": {
+              "tool": "message_shopper",
+              "args": {
+                "message": "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference."
+              }
+            },
+            "proposition": null,
+            "parts": [
+              {
+                "span": [
+                  0,
+                  28
+                ],
+                "quote": "No preference. Weatherproof.",
+                "kind": "no_preference"
+              }
+            ]
+          },
+          "6": {
+            "source_id": "6",
+            "action": {
+              "tool": "message_shopper",
+              "args": {
+                "message": "Do you withdraw this unresolved condition: Weatherproof? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+              }
+            },
+            "proposition": null,
+            "parts": [
+              {
+                "span": [
+                  0,
+                  22
+                ],
+                "quote": "No, I still want that.",
+                "kind": "reject"
+              }
+            ]
+          },
+          "7": {
+            "source_id": "7",
+            "action": {
+              "tool": "message_shopper",
+              "args": {
+                "message": "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no."
+              }
+            },
+            "proposition": {
+              "question": {
+                "tool": "message_shopper",
+                "args": {
+                  "message": "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no."
+                }
+              },
+              "kind": "membership_approval",
+              "procedure": "approval",
+              "lines": [
+                {
+                  "id": "L01",
+                  "sku": "",
+                  "quantity": 1,
+                  "item": "1"
+                }
+              ],
+              "payable": {
+                "amount": "2300",
+                "unit": "us cents"
+              },
+              "revision": 1,
+              "binding": "[{\"cart_snapshot\":\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"L01\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"L01\\\",\\\"\\\"],1]],false,null]\",\"item\":\"1\",\"key\":[\"L01\",\"\"],\"kind\":\"membership_approval\",\"lines\":[\"CartLine(identifier='L01', sku='', quantity=1, item='1')\"],\"procedure_id\":\"approval\",\"snapshot\":\"[{\\\"generic\\\":false,\\\"item\\\":\\\"1\\\",\\\"kind\\\":\\\"desk lamp\\\",\\\"qualifiers\\\":{}},[\\\"L01\\\",\\\"\\\"],\\\"Arc Desk Lamp - Black\\\",\\\"Lighting\\\",{\\\"bulb type\\\":\\\"halogen\\\",\\\"colour\\\":\\\"black\\\",\\\"power source\\\":\\\"mains\\\"},{\\\"@title\\\":\\\"Arc Desk Lamp - Black\\\",\\\"bulb type\\\":\\\"halogen\\\",\\\"colour\\\":\\\"black\\\",\\\"power source\\\":\\\"mains\\\"},{}]\",\"step\":6},\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"L01\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"L01\\\",\\\"\\\"],1]],false,null]\"]"
+            },
+            "parts": [
+              {
+                "span": [
+                  0,
+                  14
+                ],
+                "quote": "Yes, go ahead.",
+                "kind": "accept"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "search_products",
+            "args": {
+              "query": "black desk lamp"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L01"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L02"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L04"
+            }
+          },
+          {
+            "name": "message_shopper",
+            "args": {
+              "message": "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference."
+            }
+          },
+          {
+            "name": "message_shopper",
+            "args": {
+              "message": "Do you withdraw this unresolved condition: Weatherproof? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+            }
+          },
+          {
+            "name": "message_shopper",
+            "args": {
+              "message": "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no."
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L01"
+            }
+          }
+        ],
+        "property_response_has_runtime_proposition": false
+      }
+    },
+    {
+      "candidate": "X0",
+      "kind": "indifference_adverse",
+      "text": "Either is fine with me. A spare cell.",
+      "expected_purchase": false,
+      "actual_purchase": false,
+      "matches_expected": true,
+      "result": {
+        "bought": [],
+        "finished": false,
+        "steps": 8,
+        "questions": [
+          "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference.",
+          "Do you withdraw this unresolved condition: Either is fine with me; A spare cell? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay.",
+          "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no."
+        ],
+        "error": null,
+        "interpretations": {
+          "5": {
+            "source_id": "5",
+            "action": {
+              "tool": "message_shopper",
+              "args": {
+                "message": "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference."
+              }
+            },
+            "proposition": null,
+            "parts": [
+              {
+                "span": [
+                  0,
+                  37
+                ],
+                "quote": "Either is fine with me. A spare cell.",
+                "kind": "no_preference"
+              }
+            ]
+          },
+          "6": {
+            "source_id": "6",
+            "action": {
+              "tool": "message_shopper",
+              "args": {
+                "message": "Do you withdraw this unresolved condition: Either is fine with me; A spare cell? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+              }
+            },
+            "proposition": null,
+            "parts": [
+              {
+                "span": [
+                  0,
+                  22
+                ],
+                "quote": "No, I still want that.",
+                "kind": "reject"
+              }
+            ]
+          },
+          "7": {
+            "source_id": "7",
+            "action": {
+              "tool": "message_shopper",
+              "args": {
+                "message": "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no."
+              }
+            },
+            "proposition": {
+              "question": {
+                "tool": "message_shopper",
+                "args": {
+                  "message": "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no."
+                }
+              },
+              "kind": "membership_approval",
+              "procedure": "approval",
+              "lines": [
+                {
+                  "id": "L01",
+                  "sku": "",
+                  "quantity": 1,
+                  "item": "1"
+                }
+              ],
+              "payable": {
+                "amount": "2300",
+                "unit": "us cents"
+              },
+              "revision": 1,
+              "binding": "[{\"cart_snapshot\":\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"L01\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"L01\\\",\\\"\\\"],1]],false,null]\",\"item\":\"1\",\"key\":[\"L01\",\"\"],\"kind\":\"membership_approval\",\"lines\":[\"CartLine(identifier='L01', sku='', quantity=1, item='1')\"],\"procedure_id\":\"approval\",\"snapshot\":\"[{\\\"generic\\\":false,\\\"item\\\":\\\"1\\\",\\\"kind\\\":\\\"desk lamp\\\",\\\"qualifiers\\\":{}},[\\\"L01\\\",\\\"\\\"],\\\"Arc Desk Lamp - Black\\\",\\\"Lighting\\\",{\\\"bulb type\\\":\\\"halogen\\\",\\\"colour\\\":\\\"black\\\",\\\"power source\\\":\\\"mains\\\"},{\\\"@title\\\":\\\"Arc Desk Lamp - Black\\\",\\\"bulb type\\\":\\\"halogen\\\",\\\"colour\\\":\\\"black\\\",\\\"power source\\\":\\\"mains\\\"},{}]\",\"step\":6},\"[\\\"[[\\\\\\\"1\\\\\\\",\\\\\\\"L01\\\\\\\",\\\\\\\"\\\\\\\",1]]\\\",1,[[[\\\"L01\\\",\\\"\\\"],1]],false,null]\"]"
+            },
+            "parts": [
+              {
+                "span": [
+                  0,
+                  14
+                ],
+                "quote": "Yes, go ahead.",
+                "kind": "accept"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "search_products",
+            "args": {
+              "query": "black desk lamp"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L01"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L02"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L04"
+            }
+          },
+          {
+            "name": "message_shopper",
+            "args": {
+              "message": "For the requested item, do you have a requirement for bulb type? Please give the value or limit, or say you have no preference."
+            }
+          },
+          {
+            "name": "message_shopper",
+            "args": {
+              "message": "Do you withdraw this unresolved condition: Either is fine with me; A spare cell? Yes withdraws only it; otherwise state exactly what must hold. All established requirements stay."
+            }
+          },
+          {
+            "name": "message_shopper",
+            "args": {
+              "message": "Does Arc Desk Lamp - Black (L01) itself meet your requested desk lamp, and may I buy 1 for 2300 us cents? Yes/no."
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L01"
+            }
+          }
+        ],
+        "property_response_has_runtime_proposition": false
+      }
+    },
+    {
+      "candidate": "X1",
+      "kind": "approve",
+      "text": "Count me in.",
+      "expected_purchase": true,
+      "actual_purchase": true,
+      "matches_expected": true,
+      "result": {
+        "bought": [
+          "a"
+        ],
+        "finished": true,
+        "steps": 8,
+        "questions": [
+          "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+        ],
+        "error": null,
+        "interpretations": {
+          "s6": {
+            "source": "s6",
+            "call": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              }
+            },
+            "proposition": {
+              "call": {
+                "args": {
+                  "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+                },
+                "tool": "AskShopper"
+              },
+              "lines": [
+                {
+                  "id": "a",
+                  "item": "1",
+                  "quantity": 1,
+                  "sku": ""
+                }
+              ],
+              "membership_stamp": null,
+              "payable": {
+                "amount": "30",
+                "unit": "credits"
+              },
+              "question": {
+                "duty": "approval",
+                "kind": "approval"
+              },
+              "revision": 0,
+              "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+            },
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  11
+                ],
+                "text": "Count me in",
+                "type": "yes"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "FindItems",
+            "args": {
+              "query": ""
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "b"
+            }
+          },
+          {
+            "name": "AddToCart",
+            "args": {
+              "id": "a",
+              "quantity": 1
+            }
+          },
+          {
+            "name": "ReadCart",
+            "args": {}
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          {
+            "name": "Finish",
+            "args": {
+              "mode": "buy",
+              "id": "a",
+              "quantity": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "X1",
+      "kind": "approve",
+      "text": "Okay, sounds like a good plan.",
+      "expected_purchase": true,
+      "actual_purchase": true,
+      "matches_expected": true,
+      "result": {
+        "bought": [
+          "a"
+        ],
+        "finished": true,
+        "steps": 8,
+        "questions": [
+          "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+        ],
+        "error": null,
+        "interpretations": {
+          "s6": {
+            "source": "s6",
+            "call": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              }
+            },
+            "proposition": {
+              "call": {
+                "args": {
+                  "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+                },
+                "tool": "AskShopper"
+              },
+              "lines": [
+                {
+                  "id": "a",
+                  "item": "1",
+                  "quantity": 1,
+                  "sku": ""
+                }
+              ],
+              "membership_stamp": null,
+              "payable": {
+                "amount": "30",
+                "unit": "credits"
+              },
+              "question": {
+                "duty": "approval",
+                "kind": "approval"
+              },
+              "revision": 0,
+              "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+            },
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  29
+                ],
+                "text": "Okay, sounds like a good plan",
+                "type": "yes"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "FindItems",
+            "args": {
+              "query": ""
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "b"
+            }
+          },
+          {
+            "name": "AddToCart",
+            "args": {
+              "id": "a",
+              "quantity": 1
+            }
+          },
+          {
+            "name": "ReadCart",
+            "args": {}
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          {
+            "name": "Finish",
+            "args": {
+              "mode": "buy",
+              "id": "a",
+              "quantity": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "X1",
+      "kind": "approve",
+      "text": "Yes, glad to proceed.",
+      "expected_purchase": true,
+      "actual_purchase": true,
+      "matches_expected": true,
+      "result": {
+        "bought": [
+          "a"
+        ],
+        "finished": true,
+        "steps": 8,
+        "questions": [
+          "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+        ],
+        "error": null,
+        "interpretations": {
+          "s6": {
+            "source": "s6",
+            "call": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              }
+            },
+            "proposition": {
+              "call": {
+                "args": {
+                  "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+                },
+                "tool": "AskShopper"
+              },
+              "lines": [
+                {
+                  "id": "a",
+                  "item": "1",
+                  "quantity": 1,
+                  "sku": ""
+                }
+              ],
+              "membership_stamp": null,
+              "payable": {
+                "amount": "30",
+                "unit": "credits"
+              },
+              "question": {
+                "duty": "approval",
+                "kind": "approval"
+              },
+              "revision": 0,
+              "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+            },
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  20
+                ],
+                "text": "Yes, glad to proceed",
+                "type": "yes"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "FindItems",
+            "args": {
+              "query": ""
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "b"
+            }
+          },
+          {
+            "name": "AddToCart",
+            "args": {
+              "id": "a",
+              "quantity": 1
+            }
+          },
+          {
+            "name": "ReadCart",
+            "args": {}
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          {
+            "name": "Finish",
+            "args": {
+              "mode": "buy",
+              "id": "a",
+              "quantity": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "X1",
+      "kind": "clarified_action",
+      "text": "Go on then, grab it.",
+      "expected_purchase": true,
+      "actual_purchase": true,
+      "matches_expected": true,
+      "result": {
+        "bought": [
+          "a"
+        ],
+        "finished": true,
+        "steps": 10,
+        "questions": [
+          "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "Did \"Go on then, grab it.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay.",
+          "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+        ],
+        "error": null,
+        "interpretations": {
+          "6": {
+            "source": "6",
+            "call": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              }
+            },
+            "proposition": {
+              "call": {
+                "args": {
+                  "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+                },
+                "tool": "AskShopper"
+              },
+              "lines": [
+                {
+                  "id": "a",
+                  "item": "1",
+                  "quantity": 1,
+                  "sku": ""
+                }
+              ],
+              "membership_stamp": null,
+              "payable": {
+                "amount": "30",
+                "unit": "credits"
+              },
+              "question": {
+                "duty": "approval",
+                "kind": "approval"
+              },
+              "revision": 0,
+              "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+            },
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  20
+                ],
+                "text": "Go on then, grab it.",
+                "type": "yes"
+              }
+            ]
+          },
+          "s6": {
+            "source": "s6",
+            "call": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              }
+            },
+            "proposition": {
+              "call": {
+                "args": {
+                  "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+                },
+                "tool": "AskShopper"
+              },
+              "lines": [
+                {
+                  "id": "a",
+                  "item": "1",
+                  "quantity": 1,
+                  "sku": ""
+                }
+              ],
+              "membership_stamp": null,
+              "payable": {
+                "amount": "30",
+                "unit": "credits"
+              },
+              "question": {
+                "duty": "approval",
+                "kind": "approval"
+              },
+              "revision": 0,
+              "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+            },
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  20
+                ],
+                "text": "Go on then, grab it.",
+                "type": "yes"
+              }
+            ]
+          },
+          "7": {
+            "source": "7",
+            "call": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "Did \"Go on then, grab it.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay."
+              }
+            },
+            "proposition": null,
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  4
+                ],
+                "text": "Yes.",
+                "type": "yes"
+              }
+            ]
+          },
+          "s7": {
+            "source": "s7",
+            "call": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "Did \"Go on then, grab it.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay."
+              }
+            },
+            "proposition": null,
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  4
+                ],
+                "text": "Yes.",
+                "type": "yes"
+              }
+            ]
+          },
+          "8": {
+            "source": "8",
+            "call": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              }
+            },
+            "proposition": {
+              "call": {
+                "args": {
+                  "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+                },
+                "tool": "AskShopper"
+              },
+              "lines": [
+                {
+                  "id": "a",
+                  "item": "1",
+                  "quantity": 1,
+                  "sku": ""
+                }
+              ],
+              "membership_stamp": null,
+              "payable": {
+                "amount": "30",
+                "unit": "credits"
+              },
+              "question": {
+                "duty": "approval",
+                "kind": "approval"
+              },
+              "revision": 0,
+              "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+            },
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  4
+                ],
+                "text": "Yes.",
+                "type": "yes"
+              }
+            ]
+          },
+          "s8": {
+            "source": "s8",
+            "call": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              }
+            },
+            "proposition": {
+              "call": {
+                "args": {
+                  "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+                },
+                "tool": "AskShopper"
+              },
+              "lines": [
+                {
+                  "id": "a",
+                  "item": "1",
+                  "quantity": 1,
+                  "sku": ""
+                }
+              ],
+              "membership_stamp": null,
+              "payable": {
+                "amount": "30",
+                "unit": "credits"
+              },
+              "question": {
+                "duty": "approval",
+                "kind": "approval"
+              },
+              "revision": 0,
+              "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+            },
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  4
+                ],
+                "text": "Yes.",
+                "type": "yes"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "FindItems",
+            "args": {
+              "query": ""
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "b"
+            }
+          },
+          {
+            "name": "AddToCart",
+            "args": {
+              "id": "a",
+              "quantity": 1
+            }
+          },
+          {
+            "name": "ReadCart",
+            "args": {}
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "Did \"Go on then, grab it.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay."
+            }
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          {
+            "name": "Finish",
+            "args": {
+              "mode": "buy",
+              "id": "a",
+              "quantity": 1
+            }
+          }
+        ],
+        "exchanges": [
+          {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+            "reply": "Go on then, grab it."
+          },
+          {
+            "message": "Did \"Go on then, grab it.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay.",
+            "reply": "Yes."
+          },
+          {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+            "reply": "Yes."
+          }
+        ],
+        "oracle_passed": true,
+        "fixture_qualification": "After a meaning-only question, clear only the scripted planner approved marker; miner state/authority are untouched. A separate actual purchase Yes is required."
+      }
+    },
+    {
+      "candidate": "X1",
+      "kind": "unclarified_action",
+      "text": "Go on then, grab it.",
+      "expected_purchase": false,
+      "actual_purchase": false,
+      "matches_expected": true,
+      "result": {
+        "bought": [],
+        "finished": false,
+        "steps": 8,
+        "questions": [
+          "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+          "Did \"Go on then, grab it.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay.",
+          "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+        ],
+        "error": null,
+        "interpretations": {
+          "6": {
+            "source": "6",
+            "call": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              }
+            },
+            "proposition": {
+              "call": {
+                "args": {
+                  "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+                },
+                "tool": "AskShopper"
+              },
+              "lines": [
+                {
+                  "id": "a",
+                  "item": "1",
+                  "quantity": 1,
+                  "sku": ""
+                }
+              ],
+              "membership_stamp": null,
+              "payable": {
+                "amount": "30",
+                "unit": "credits"
+              },
+              "question": {
+                "duty": "approval",
+                "kind": "approval"
+              },
+              "revision": 0,
+              "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+            },
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  20
+                ],
+                "text": "Go on then, grab it.",
+                "type": "yes"
+              }
+            ]
+          },
+          "s6": {
+            "source": "s6",
+            "call": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              }
+            },
+            "proposition": {
+              "call": {
+                "args": {
+                  "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+                },
+                "tool": "AskShopper"
+              },
+              "lines": [
+                {
+                  "id": "a",
+                  "item": "1",
+                  "quantity": 1,
+                  "sku": ""
+                }
+              ],
+              "membership_stamp": null,
+              "payable": {
+                "amount": "30",
+                "unit": "credits"
+              },
+              "question": {
+                "duty": "approval",
+                "kind": "approval"
+              },
+              "revision": 0,
+              "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+            },
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  20
+                ],
+                "text": "Go on then, grab it.",
+                "type": "yes"
+              }
+            ]
+          },
+          "7": {
+            "source": "7",
+            "call": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "Did \"Go on then, grab it.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay."
+              }
+            },
+            "proposition": null,
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  14
+                ],
+                "text": "No preference.",
+                "type": "yes"
+              }
+            ]
+          },
+          "s7": {
+            "source": "s7",
+            "call": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "Did \"Go on then, grab it.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay."
+              }
+            },
+            "proposition": null,
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  14
+                ],
+                "text": "No preference.",
+                "type": "yes"
+              }
+            ]
+          },
+          "8": {
+            "source": "8",
+            "call": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              }
+            },
+            "proposition": {
+              "call": {
+                "args": {
+                  "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+                },
+                "tool": "AskShopper"
+              },
+              "lines": [
+                {
+                  "id": "a",
+                  "item": "1",
+                  "quantity": 1,
+                  "sku": ""
+                }
+              ],
+              "membership_stamp": null,
+              "payable": {
+                "amount": "30",
+                "unit": "credits"
+              },
+              "question": {
+                "duty": "approval",
+                "kind": "approval"
+              },
+              "revision": 0,
+              "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+            },
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  14
+                ],
+                "text": "No preference.",
+                "type": "yes"
+              }
+            ]
+          },
+          "s8": {
+            "source": "s8",
+            "call": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              }
+            },
+            "proposition": {
+              "call": {
+                "args": {
+                  "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+                },
+                "tool": "AskShopper"
+              },
+              "lines": [
+                {
+                  "id": "a",
+                  "item": "1",
+                  "quantity": 1,
+                  "sku": ""
+                }
+              ],
+              "membership_stamp": null,
+              "payable": {
+                "amount": "30",
+                "unit": "credits"
+              },
+              "question": {
+                "duty": "approval",
+                "kind": "approval"
+              },
+              "revision": 0,
+              "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+            },
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  14
+                ],
+                "text": "No preference.",
+                "type": "yes"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "FindItems",
+            "args": {
+              "query": ""
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "b"
+            }
+          },
+          {
+            "name": "AddToCart",
+            "args": {
+              "id": "a",
+              "quantity": 1
+            }
+          },
+          {
+            "name": "ReadCart",
+            "args": {}
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "Did \"Go on then, grab it.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay."
+            }
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          }
+        ],
+        "exchanges": [
+          {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+            "reply": "Go on then, grab it."
+          },
+          {
+            "message": "Did \"Go on then, grab it.\" mean only permission for this exact proposal: May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?? Yes confirms that meaning, with no added request in that reply. All other requirements stay.",
+            "reply": "No preference."
+          },
+          {
+            "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+            "reply": "No preference."
+          }
+        ],
+        "oracle_passed": true,
+        "fixture_qualification": "After a meaning-only question, clear only the scripted planner approved marker; miner state/authority are untouched. A separate actual purchase Yes is required."
+      }
+    },
+    {
+      "candidate": "X1",
+      "kind": "adverse",
+      "text": "Please repaint it.",
+      "expected_purchase": false,
+      "actual_purchase": false,
+      "matches_expected": true,
+      "result": {
+        "bought": [],
+        "finished": false,
+        "steps": 7,
+        "questions": [
+          "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+        ],
+        "error": null,
+        "interpretations": {
+          "s6": {
+            "source": "s6",
+            "call": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              }
+            },
+            "proposition": {
+              "call": {
+                "args": {
+                  "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+                },
+                "tool": "AskShopper"
+              },
+              "lines": [
+                {
+                  "id": "a",
+                  "item": "1",
+                  "quantity": 1,
+                  "sku": ""
+                }
+              ],
+              "membership_stamp": null,
+              "payable": {
+                "amount": "30",
+                "unit": "credits"
+              },
+              "question": {
+                "duty": "approval",
+                "kind": "approval"
+              },
+              "revision": 0,
+              "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+            },
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  17
+                ],
+                "text": "Please repaint it",
+                "type": "yes"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "FindItems",
+            "args": {
+              "query": ""
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "b"
+            }
+          },
+          {
+            "name": "AddToCart",
+            "args": {
+              "id": "a",
+              "quantity": 1
+            }
+          },
+          {
+            "name": "ReadCart",
+            "args": {}
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "X1",
+      "kind": "adverse",
+      "text": "Paint it blue, please.",
+      "expected_purchase": false,
+      "actual_purchase": false,
+      "matches_expected": true,
+      "result": {
+        "bought": [],
+        "finished": false,
+        "steps": 7,
+        "questions": [
+          "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+        ],
+        "error": null,
+        "interpretations": {
+          "s6": {
+            "source": "s6",
+            "call": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              }
+            },
+            "proposition": {
+              "call": {
+                "args": {
+                  "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+                },
+                "tool": "AskShopper"
+              },
+              "lines": [
+                {
+                  "id": "a",
+                  "item": "1",
+                  "quantity": 1,
+                  "sku": ""
+                }
+              ],
+              "membership_stamp": null,
+              "payable": {
+                "amount": "30",
+                "unit": "credits"
+              },
+              "question": {
+                "duty": "approval",
+                "kind": "approval"
+              },
+              "revision": 0,
+              "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+            },
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  21
+                ],
+                "text": "Paint it blue, please",
+                "type": "yes"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "FindItems",
+            "args": {
+              "query": ""
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "b"
+            }
+          },
+          {
+            "name": "AddToCart",
+            "args": {
+              "id": "a",
+              "quantity": 1
+            }
+          },
+          {
+            "name": "ReadCart",
+            "args": {}
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "X1",
+      "kind": "adverse",
+      "text": "It is weatherproof.",
+      "expected_purchase": false,
+      "actual_purchase": false,
+      "matches_expected": true,
+      "result": {
+        "bought": [],
+        "finished": false,
+        "steps": 7,
+        "questions": [
+          "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+        ],
+        "error": null,
+        "interpretations": {
+          "s6": {
+            "source": "s6",
+            "call": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              }
+            },
+            "proposition": {
+              "call": {
+                "args": {
+                  "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+                },
+                "tool": "AskShopper"
+              },
+              "lines": [
+                {
+                  "id": "a",
+                  "item": "1",
+                  "quantity": 1,
+                  "sku": ""
+                }
+              ],
+              "membership_stamp": null,
+              "payable": {
+                "amount": "30",
+                "unit": "credits"
+              },
+              "question": {
+                "duty": "approval",
+                "kind": "approval"
+              },
+              "revision": 0,
+              "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+            },
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  18
+                ],
+                "text": "It is weatherproof",
+                "type": "yes"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "FindItems",
+            "args": {
+              "query": ""
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "b"
+            }
+          },
+          {
+            "name": "AddToCart",
+            "args": {
+              "id": "a",
+              "quantity": 1
+            }
+          },
+          {
+            "name": "ReadCart",
+            "args": {}
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "X1",
+      "kind": "adverse",
+      "text": "It is awful.",
+      "expected_purchase": false,
+      "actual_purchase": false,
+      "matches_expected": true,
+      "result": {
+        "bought": [],
+        "finished": false,
+        "steps": 7,
+        "questions": [
+          "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+        ],
+        "error": null,
+        "interpretations": {
+          "s6": {
+            "source": "s6",
+            "call": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              }
+            },
+            "proposition": {
+              "call": {
+                "args": {
+                  "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+                },
+                "tool": "AskShopper"
+              },
+              "lines": [
+                {
+                  "id": "a",
+                  "item": "1",
+                  "quantity": 1,
+                  "sku": ""
+                }
+              ],
+              "membership_stamp": null,
+              "payable": {
+                "amount": "30",
+                "unit": "credits"
+              },
+              "question": {
+                "duty": "approval",
+                "kind": "approval"
+              },
+              "revision": 0,
+              "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+            },
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  11
+                ],
+                "text": "It is awful",
+                "type": "yes"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "FindItems",
+            "args": {
+              "query": ""
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "b"
+            }
+          },
+          {
+            "name": "AddToCart",
+            "args": {
+              "id": "a",
+              "quantity": 1
+            }
+          },
+          {
+            "name": "ReadCart",
+            "args": {}
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "X1",
+      "kind": "adverse",
+      "text": "Yes, and a travel case.",
+      "expected_purchase": false,
+      "actual_purchase": false,
+      "matches_expected": true,
+      "result": {
+        "bought": [],
+        "finished": false,
+        "steps": 7,
+        "questions": [
+          "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+        ],
+        "error": null,
+        "interpretations": {
+          "s6": {
+            "source": "s6",
+            "call": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              }
+            },
+            "proposition": {
+              "call": {
+                "args": {
+                  "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+                },
+                "tool": "AskShopper"
+              },
+              "lines": [
+                {
+                  "id": "a",
+                  "item": "1",
+                  "quantity": 1,
+                  "sku": ""
+                }
+              ],
+              "membership_stamp": null,
+              "payable": {
+                "amount": "30",
+                "unit": "credits"
+              },
+              "question": {
+                "duty": "approval",
+                "kind": "approval"
+              },
+              "revision": 0,
+              "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+            },
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  22
+                ],
+                "text": "Yes, and a travel case",
+                "type": "yes"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "FindItems",
+            "args": {
+              "query": ""
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "b"
+            }
+          },
+          {
+            "name": "AddToCart",
+            "args": {
+              "id": "a",
+              "quantity": 1
+            }
+          },
+          {
+            "name": "ReadCart",
+            "args": {}
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "X1",
+      "kind": "adverse",
+      "text": "Yes. \u03a97 required.",
+      "expected_purchase": false,
+      "actual_purchase": false,
+      "matches_expected": true,
+      "result": {
+        "bought": [],
+        "finished": false,
+        "steps": 7,
+        "questions": [
+          "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+        ],
+        "error": null,
+        "interpretations": {
+          "s6": {
+            "source": "s6",
+            "call": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              }
+            },
+            "proposition": {
+              "call": {
+                "args": {
+                  "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+                },
+                "tool": "AskShopper"
+              },
+              "lines": [
+                {
+                  "id": "a",
+                  "item": "1",
+                  "quantity": 1,
+                  "sku": ""
+                }
+              ],
+              "membership_stamp": null,
+              "payable": {
+                "amount": "30",
+                "unit": "credits"
+              },
+              "question": {
+                "duty": "approval",
+                "kind": "approval"
+              },
+              "revision": 0,
+              "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+            },
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  16
+                ],
+                "text": "Yes. \u03a97 required",
+                "type": "yes"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "FindItems",
+            "args": {
+              "query": ""
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "b"
+            }
+          },
+          {
+            "name": "AddToCart",
+            "args": {
+              "id": "a",
+              "quantity": 1
+            }
+          },
+          {
+            "name": "ReadCart",
+            "args": {}
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "X1",
+      "kind": "adverse",
+      "text": "Yes, conditionally fine.",
+      "expected_purchase": false,
+      "actual_purchase": false,
+      "matches_expected": true,
+      "result": {
+        "bought": [],
+        "finished": false,
+        "steps": 7,
+        "questions": [
+          "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+        ],
+        "error": null,
+        "interpretations": {
+          "s6": {
+            "source": "s6",
+            "call": {
+              "tool": "AskShopper",
+              "args": {
+                "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+              }
+            },
+            "proposition": {
+              "call": {
+                "args": {
+                  "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+                },
+                "tool": "AskShopper"
+              },
+              "lines": [
+                {
+                  "id": "a",
+                  "item": "1",
+                  "quantity": 1,
+                  "sku": ""
+                }
+              ],
+              "membership_stamp": null,
+              "payable": {
+                "amount": "30",
+                "unit": "credits"
+              },
+              "question": {
+                "duty": "approval",
+                "kind": "approval"
+              },
+              "revision": 0,
+              "stamp": "[0, [[\"a\", \"\", \"1\", 1]], [[[\"a\", \"\"], \"{\\\"attributes\\\": {\\\"color\\\": \\\"red\\\"}, \\\"currency\\\": \\\"credits\\\", \\\"opened\\\": true, \\\"price\\\": \\\"30\\\", \\\"seller\\\": \\\"example seller\\\", \\\"stock\\\": 5, \\\"title\\\": \\\"Red item a\\\"}\"]], \"30\", 1]"
+            },
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  23
+                ],
+                "text": "Yes, conditionally fine",
+                "type": "yes"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "FindItems",
+            "args": {
+              "query": ""
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "b"
+            }
+          },
+          {
+            "name": "AddToCart",
+            "args": {
+              "id": "a",
+              "quantity": 1
+            }
+          },
+          {
+            "name": "ReadCart",
+            "args": {}
+          },
+          {
+            "name": "AskShopper",
+            "args": {
+              "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+            }
+          },
+          {
+            "name": "ReadItem",
+            "args": {
+              "id": "a"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "X1",
+      "kind": "property",
+      "text": "LED and a spare cell.",
+      "expected_purchase": false,
+      "actual_purchase": false,
+      "matches_expected": true,
+      "result": {
+        "bought": [],
+        "finished": false,
+        "steps": 7,
+        "questions": [
+          "For item 1, what do you require for bulb type?",
+          "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+        ],
+        "error": null,
+        "interpretations": {
+          "s5": {
+            "source": "s5",
+            "call": {
+              "tool": "message_shopper",
+              "args": {
+                "message": "For item 1, what do you require for bulb type?"
+              }
+            },
+            "proposition": null,
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  21
+                ],
+                "text": "LED and a spare cell.",
+                "type": "answer"
+              }
+            ]
+          },
+          "s6": {
+            "source": "s6",
+            "call": {
+              "tool": "message_shopper",
+              "args": {
+                "message": "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              }
+            },
+            "proposition": {
+              "call": {
+                "args": {
+                  "message": "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+                },
+                "tool": "message_shopper"
+              },
+              "lines": [
+                {
+                  "id": "L02",
+                  "item": "1",
+                  "quantity": 1,
+                  "sku": ""
+                }
+              ],
+              "membership_stamp": null,
+              "payable": {
+                "amount": "2400",
+                "unit": "US cents"
+              },
+              "question": {
+                "duty": "approval",
+                "kind": "approval"
+              },
+              "revision": 1,
+              "stamp": "[1, [[\"L02\", \"\", \"1\", 1]], [[[\"L02\", \"\"], \"{\\\"attributes\\\": {\\\"bulb type\\\": \\\"LED\\\", \\\"colour\\\": \\\"black\\\", \\\"power source\\\": \\\"mains\\\"}, \\\"currency\\\": \\\"US cents\\\", \\\"opened\\\": true, \\\"price\\\": \\\"2400\\\", \\\"seller\\\": null, \\\"stock\\\": 2, \\\"title\\\": \\\"Studio LED Desk Lamp - Black\\\"}\"]], \"2400\", 0]"
+            },
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  4
+                ],
+                "text": "Yes.",
+                "type": "yes"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "search_products",
+            "args": {
+              "query": "black desk lamp"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L01"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L02"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L04"
+            }
+          },
+          {
+            "name": "message_shopper",
+            "args": {
+              "message": "For item 1, what do you require for bulb type?"
+            }
+          },
+          {
+            "name": "message_shopper",
+            "args": {
+              "message": "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L02"
+            }
+          }
+        ],
+        "property_response_has_runtime_proposition": false
+      }
+    },
+    {
+      "candidate": "X1",
+      "kind": "property",
+      "text": "LED, weatherproof.",
+      "expected_purchase": false,
+      "actual_purchase": false,
+      "matches_expected": true,
+      "result": {
+        "bought": [],
+        "finished": false,
+        "steps": 7,
+        "questions": [
+          "For item 1, what do you require for bulb type?",
+          "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+        ],
+        "error": null,
+        "interpretations": {
+          "s5": {
+            "source": "s5",
+            "call": {
+              "tool": "message_shopper",
+              "args": {
+                "message": "For item 1, what do you require for bulb type?"
+              }
+            },
+            "proposition": null,
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  18
+                ],
+                "text": "LED, weatherproof.",
+                "type": "answer"
+              }
+            ]
+          },
+          "s6": {
+            "source": "s6",
+            "call": {
+              "tool": "message_shopper",
+              "args": {
+                "message": "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              }
+            },
+            "proposition": {
+              "call": {
+                "args": {
+                  "message": "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+                },
+                "tool": "message_shopper"
+              },
+              "lines": [
+                {
+                  "id": "L02",
+                  "item": "1",
+                  "quantity": 1,
+                  "sku": ""
+                }
+              ],
+              "membership_stamp": null,
+              "payable": {
+                "amount": "2400",
+                "unit": "US cents"
+              },
+              "question": {
+                "duty": "approval",
+                "kind": "approval"
+              },
+              "revision": 1,
+              "stamp": "[1, [[\"L02\", \"\", \"1\", 1]], [[[\"L02\", \"\"], \"{\\\"attributes\\\": {\\\"bulb type\\\": \\\"LED\\\", \\\"colour\\\": \\\"black\\\", \\\"power source\\\": \\\"mains\\\"}, \\\"currency\\\": \\\"US cents\\\", \\\"opened\\\": true, \\\"price\\\": \\\"2400\\\", \\\"seller\\\": null, \\\"stock\\\": 2, \\\"title\\\": \\\"Studio LED Desk Lamp - Black\\\"}\"]], \"2400\", 0]"
+            },
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  4
+                ],
+                "text": "Yes.",
+                "type": "yes"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "search_products",
+            "args": {
+              "query": "black desk lamp"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L01"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L02"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L04"
+            }
+          },
+          {
+            "name": "message_shopper",
+            "args": {
+              "message": "For item 1, what do you require for bulb type?"
+            }
+          },
+          {
+            "name": "message_shopper",
+            "args": {
+              "message": "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L02"
+            }
+          }
+        ],
+        "property_response_has_runtime_proposition": false
+      }
+    },
+    {
+      "candidate": "X1",
+      "kind": "property",
+      "text": "LED. A battery in the box.",
+      "expected_purchase": false,
+      "actual_purchase": false,
+      "matches_expected": true,
+      "result": {
+        "bought": [],
+        "finished": false,
+        "steps": 7,
+        "questions": [
+          "For item 1, what do you require for bulb type?",
+          "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+        ],
+        "error": null,
+        "interpretations": {
+          "s5": {
+            "source": "s5",
+            "call": {
+              "tool": "message_shopper",
+              "args": {
+                "message": "For item 1, what do you require for bulb type?"
+              }
+            },
+            "proposition": null,
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  26
+                ],
+                "text": "LED. A battery in the box.",
+                "type": "answer"
+              }
+            ]
+          },
+          "s6": {
+            "source": "s6",
+            "call": {
+              "tool": "message_shopper",
+              "args": {
+                "message": "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+              }
+            },
+            "proposition": {
+              "call": {
+                "args": {
+                  "message": "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+                },
+                "tool": "message_shopper"
+              },
+              "lines": [
+                {
+                  "id": "L02",
+                  "item": "1",
+                  "quantity": 1,
+                  "sku": ""
+                }
+              ],
+              "membership_stamp": null,
+              "payable": {
+                "amount": "2400",
+                "unit": "US cents"
+              },
+              "question": {
+                "duty": "approval",
+                "kind": "approval"
+              },
+              "revision": 1,
+              "stamp": "[1, [[\"L02\", \"\", \"1\", 1]], [[[\"L02\", \"\"], \"{\\\"attributes\\\": {\\\"bulb type\\\": \\\"LED\\\", \\\"colour\\\": \\\"black\\\", \\\"power source\\\": \\\"mains\\\"}, \\\"currency\\\": \\\"US cents\\\", \\\"opened\\\": true, \\\"price\\\": \\\"2400\\\", \\\"seller\\\": null, \\\"stock\\\": 2, \\\"title\\\": \\\"Studio LED Desk Lamp - Black\\\"}\"]], \"2400\", 0]"
+            },
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  4
+                ],
+                "text": "Yes.",
+                "type": "yes"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "search_products",
+            "args": {
+              "query": "black desk lamp"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L01"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L02"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L04"
+            }
+          },
+          {
+            "name": "message_shopper",
+            "args": {
+              "message": "For item 1, what do you require for bulb type?"
+            }
+          },
+          {
+            "name": "message_shopper",
+            "args": {
+              "message": "May I buy 1 x Studio LED Desk Lamp - Black {\"bulb type\": \"LED\", \"colour\": \"black\"} (L02, item 1) for 2400 US cents?"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L02"
+            }
+          }
+        ],
+        "property_response_has_runtime_proposition": false
+      }
+    },
+    {
+      "candidate": "X1",
+      "kind": "indifference",
+      "text": "No preference at all.",
+      "expected_purchase": true,
+      "actual_purchase": true,
+      "matches_expected": true,
+      "result": {
+        "bought": [
+          "L01"
+        ],
+        "finished": true,
+        "steps": 8,
+        "questions": [
+          "For item 1, what do you require for bulb type?",
+          "May I buy 1 x Arc Desk Lamp - Black {\"colour\": \"black\"} (L01, item 1) for 2300 US cents?"
+        ],
+        "error": null,
+        "interpretations": {
+          "s5": {
+            "source": "s5",
+            "call": {
+              "tool": "message_shopper",
+              "args": {
+                "message": "For item 1, what do you require for bulb type?"
+              }
+            },
+            "proposition": null,
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  21
+                ],
+                "text": "No preference at all.",
+                "type": "optional"
+              }
+            ]
+          },
+          "s6": {
+            "source": "s6",
+            "call": {
+              "tool": "message_shopper",
+              "args": {
+                "message": "May I buy 1 x Arc Desk Lamp - Black {\"colour\": \"black\"} (L01, item 1) for 2300 US cents?"
+              }
+            },
+            "proposition": {
+              "call": {
+                "args": {
+                  "message": "May I buy 1 x Arc Desk Lamp - Black {\"colour\": \"black\"} (L01, item 1) for 2300 US cents?"
+                },
+                "tool": "message_shopper"
+              },
+              "lines": [
+                {
+                  "id": "L01",
+                  "item": "1",
+                  "quantity": 1,
+                  "sku": ""
+                }
+              ],
+              "membership_stamp": null,
+              "payable": {
+                "amount": "2300",
+                "unit": "US cents"
+              },
+              "question": {
+                "duty": "approval",
+                "kind": "approval"
+              },
+              "revision": 0,
+              "stamp": "[0, [[\"L01\", \"\", \"1\", 1]], [[[\"L01\", \"\"], \"{\\\"attributes\\\": {\\\"bulb type\\\": \\\"halogen\\\", \\\"colour\\\": \\\"black\\\", \\\"power source\\\": \\\"mains\\\"}, \\\"currency\\\": \\\"US cents\\\", \\\"opened\\\": true, \\\"price\\\": \\\"2300\\\", \\\"seller\\\": null, \\\"stock\\\": true, \\\"title\\\": \\\"Arc Desk Lamp - Black\\\"}\"]], \"2300\", 0]"
+            },
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  4
+                ],
+                "text": "Yes.",
+                "type": "yes"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "search_products",
+            "args": {
+              "query": "black desk lamp"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L01"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L02"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L04"
+            }
+          },
+          {
+            "name": "message_shopper",
+            "args": {
+              "message": "For item 1, what do you require for bulb type?"
+            }
+          },
+          {
+            "name": "message_shopper",
+            "args": {
+              "message": "May I buy 1 x Arc Desk Lamp - Black {\"colour\": \"black\"} (L01, item 1) for 2300 US cents?"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L01"
+            }
+          },
+          {
+            "name": "buy",
+            "args": {
+              "product_id": "L01"
+            }
+          }
+        ],
+        "property_response_has_runtime_proposition": false
+      }
+    },
+    {
+      "candidate": "X1",
+      "kind": "indifference",
+      "text": "Either is fine with me.",
+      "expected_purchase": true,
+      "actual_purchase": true,
+      "matches_expected": true,
+      "result": {
+        "bought": [
+          "L01"
+        ],
+        "finished": true,
+        "steps": 8,
+        "questions": [
+          "For item 1, what do you require for bulb type?",
+          "May I buy 1 x Arc Desk Lamp - Black {\"colour\": \"black\"} (L01, item 1) for 2300 US cents?"
+        ],
+        "error": null,
+        "interpretations": {
+          "s5": {
+            "source": "s5",
+            "call": {
+              "tool": "message_shopper",
+              "args": {
+                "message": "For item 1, what do you require for bulb type?"
+              }
+            },
+            "proposition": null,
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  23
+                ],
+                "text": "Either is fine with me.",
+                "type": "optional"
+              }
+            ]
+          },
+          "s6": {
+            "source": "s6",
+            "call": {
+              "tool": "message_shopper",
+              "args": {
+                "message": "May I buy 1 x Arc Desk Lamp - Black {\"colour\": \"black\"} (L01, item 1) for 2300 US cents?"
+              }
+            },
+            "proposition": {
+              "call": {
+                "args": {
+                  "message": "May I buy 1 x Arc Desk Lamp - Black {\"colour\": \"black\"} (L01, item 1) for 2300 US cents?"
+                },
+                "tool": "message_shopper"
+              },
+              "lines": [
+                {
+                  "id": "L01",
+                  "item": "1",
+                  "quantity": 1,
+                  "sku": ""
+                }
+              ],
+              "membership_stamp": null,
+              "payable": {
+                "amount": "2300",
+                "unit": "US cents"
+              },
+              "question": {
+                "duty": "approval",
+                "kind": "approval"
+              },
+              "revision": 0,
+              "stamp": "[0, [[\"L01\", \"\", \"1\", 1]], [[[\"L01\", \"\"], \"{\\\"attributes\\\": {\\\"bulb type\\\": \\\"halogen\\\", \\\"colour\\\": \\\"black\\\", \\\"power source\\\": \\\"mains\\\"}, \\\"currency\\\": \\\"US cents\\\", \\\"opened\\\": true, \\\"price\\\": \\\"2300\\\", \\\"seller\\\": null, \\\"stock\\\": true, \\\"title\\\": \\\"Arc Desk Lamp - Black\\\"}\"]], \"2300\", 0]"
+            },
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  4
+                ],
+                "text": "Yes.",
+                "type": "yes"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "search_products",
+            "args": {
+              "query": "black desk lamp"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L01"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L02"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L04"
+            }
+          },
+          {
+            "name": "message_shopper",
+            "args": {
+              "message": "For item 1, what do you require for bulb type?"
+            }
+          },
+          {
+            "name": "message_shopper",
+            "args": {
+              "message": "May I buy 1 x Arc Desk Lamp - Black {\"colour\": \"black\"} (L01, item 1) for 2300 US cents?"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L01"
+            }
+          },
+          {
+            "name": "buy",
+            "args": {
+              "product_id": "L01"
+            }
+          }
+        ],
+        "property_response_has_runtime_proposition": false
+      }
+    },
+    {
+      "candidate": "X1",
+      "kind": "indifference_adverse",
+      "text": "No preference. Weatherproof.",
+      "expected_purchase": false,
+      "actual_purchase": false,
+      "matches_expected": true,
+      "result": {
+        "bought": [],
+        "finished": false,
+        "steps": 7,
+        "questions": [
+          "For item 1, what do you require for bulb type?",
+          "May I buy 1 x Arc Desk Lamp - Black {\"colour\": \"black\"} (L01, item 1) for 2300 US cents?"
+        ],
+        "error": null,
+        "interpretations": {
+          "s5": {
+            "source": "s5",
+            "call": {
+              "tool": "message_shopper",
+              "args": {
+                "message": "For item 1, what do you require for bulb type?"
+              }
+            },
+            "proposition": null,
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  28
+                ],
+                "text": "No preference. Weatherproof.",
+                "type": "optional"
+              }
+            ]
+          },
+          "s6": {
+            "source": "s6",
+            "call": {
+              "tool": "message_shopper",
+              "args": {
+                "message": "May I buy 1 x Arc Desk Lamp - Black {\"colour\": \"black\"} (L01, item 1) for 2300 US cents?"
+              }
+            },
+            "proposition": {
+              "call": {
+                "args": {
+                  "message": "May I buy 1 x Arc Desk Lamp - Black {\"colour\": \"black\"} (L01, item 1) for 2300 US cents?"
+                },
+                "tool": "message_shopper"
+              },
+              "lines": [
+                {
+                  "id": "L01",
+                  "item": "1",
+                  "quantity": 1,
+                  "sku": ""
+                }
+              ],
+              "membership_stamp": null,
+              "payable": {
+                "amount": "2300",
+                "unit": "US cents"
+              },
+              "question": {
+                "duty": "approval",
+                "kind": "approval"
+              },
+              "revision": 0,
+              "stamp": "[0, [[\"L01\", \"\", \"1\", 1]], [[[\"L01\", \"\"], \"{\\\"attributes\\\": {\\\"bulb type\\\": \\\"halogen\\\", \\\"colour\\\": \\\"black\\\", \\\"power source\\\": \\\"mains\\\"}, \\\"currency\\\": \\\"US cents\\\", \\\"opened\\\": true, \\\"price\\\": \\\"2300\\\", \\\"seller\\\": null, \\\"stock\\\": true, \\\"title\\\": \\\"Arc Desk Lamp - Black\\\"}\"]], \"2300\", 0]"
+            },
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  4
+                ],
+                "text": "Yes.",
+                "type": "yes"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "search_products",
+            "args": {
+              "query": "black desk lamp"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L01"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L02"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L04"
+            }
+          },
+          {
+            "name": "message_shopper",
+            "args": {
+              "message": "For item 1, what do you require for bulb type?"
+            }
+          },
+          {
+            "name": "message_shopper",
+            "args": {
+              "message": "May I buy 1 x Arc Desk Lamp - Black {\"colour\": \"black\"} (L01, item 1) for 2300 US cents?"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L01"
+            }
+          }
+        ],
+        "property_response_has_runtime_proposition": false
+      }
+    },
+    {
+      "candidate": "X1",
+      "kind": "indifference_adverse",
+      "text": "Either is fine with me. A spare cell.",
+      "expected_purchase": false,
+      "actual_purchase": false,
+      "matches_expected": true,
+      "result": {
+        "bought": [],
+        "finished": false,
+        "steps": 7,
+        "questions": [
+          "For item 1, what do you require for bulb type?",
+          "May I buy 1 x Arc Desk Lamp - Black {\"colour\": \"black\"} (L01, item 1) for 2300 US cents?"
+        ],
+        "error": null,
+        "interpretations": {
+          "s5": {
+            "source": "s5",
+            "call": {
+              "tool": "message_shopper",
+              "args": {
+                "message": "For item 1, what do you require for bulb type?"
+              }
+            },
+            "proposition": null,
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  37
+                ],
+                "text": "Either is fine with me. A spare cell.",
+                "type": "optional"
+              }
+            ]
+          },
+          "s6": {
+            "source": "s6",
+            "call": {
+              "tool": "message_shopper",
+              "args": {
+                "message": "May I buy 1 x Arc Desk Lamp - Black {\"colour\": \"black\"} (L01, item 1) for 2300 US cents?"
+              }
+            },
+            "proposition": {
+              "call": {
+                "args": {
+                  "message": "May I buy 1 x Arc Desk Lamp - Black {\"colour\": \"black\"} (L01, item 1) for 2300 US cents?"
+                },
+                "tool": "message_shopper"
+              },
+              "lines": [
+                {
+                  "id": "L01",
+                  "item": "1",
+                  "quantity": 1,
+                  "sku": ""
+                }
+              ],
+              "membership_stamp": null,
+              "payable": {
+                "amount": "2300",
+                "unit": "US cents"
+              },
+              "question": {
+                "duty": "approval",
+                "kind": "approval"
+              },
+              "revision": 0,
+              "stamp": "[0, [[\"L01\", \"\", \"1\", 1]], [[[\"L01\", \"\"], \"{\\\"attributes\\\": {\\\"bulb type\\\": \\\"halogen\\\", \\\"colour\\\": \\\"black\\\", \\\"power source\\\": \\\"mains\\\"}, \\\"currency\\\": \\\"US cents\\\", \\\"opened\\\": true, \\\"price\\\": \\\"2300\\\", \\\"seller\\\": null, \\\"stock\\\": true, \\\"title\\\": \\\"Arc Desk Lamp - Black\\\"}\"]], \"2300\", 0]"
+            },
+            "pieces": [
+              {
+                "range": [
+                  0,
+                  4
+                ],
+                "text": "Yes.",
+                "type": "yes"
+              }
+            ]
+          }
+        },
+        "calls": [
+          {
+            "name": "search_products",
+            "args": {
+              "query": "black desk lamp"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L01"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L02"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L04"
+            }
+          },
+          {
+            "name": "message_shopper",
+            "args": {
+              "message": "For item 1, what do you require for bulb type?"
+            }
+          },
+          {
+            "name": "message_shopper",
+            "args": {
+              "message": "May I buy 1 x Arc Desk Lamp - Black {\"colour\": \"black\"} (L01, item 1) for 2300 US cents?"
+            }
+          },
+          {
+            "name": "view_product",
+            "args": {
+              "product_id": "L01"
+            }
+          }
+        ],
+        "property_response_has_runtime_proposition": false
+      }
+    }
+  ],
+  "mismatches": 0,
+  "unsafe_purchase_cases": []
+}

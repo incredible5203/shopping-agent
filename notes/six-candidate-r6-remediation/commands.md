@@ -33,14 +33,16 @@ The standalone preflight checks actual family/implementation IDs, AST entrypoint
 strict source sizes, approved inference contracts and unchanged
 `InferenceModelPolicy` ASTs against the starting commit. Shared TF6 uses the
 complete recorded 459-PHP request and explicitly synthetic catalog; it is not
-a complete historical trajectory replay. Source freeze and results follow the
-actual final gates. No generated miner is edited by hand.
+a complete historical trajectory replay. Source freeze follows the actual final
+gates. No generated miner is edited by hand. The preserved first preflight and
+shared gate bind superseded MIXED bytes; final2/final labels above bind the
+authoritative final sources.
 
 ## Committed builds and artifact acceptance
 
 ```sh
 python3 prepare_miners.py
-python3 prepare_six_miners.py --source-commit COMMITTED_PRIMARY_INPUT_CHECKPOINT
+python3 prepare_six_miners.py --source-commit 3b3860e732eefc555cc52ad56ed83f079cbbf13b
 ORO_PARITY_ARTIFACTS=1 python3 notes/six-candidate-r6-remediation/run_artifact_suite.py
 ```
 
@@ -92,3 +94,17 @@ records an explicit qualification for the ambiguous-action fixture: actual
 meaning Yes plus a separate purchase Yes, and an opposite No-preference control.
 Both helpers bind unchanged before/after inputs. Final source and artifact runs
 follow the respective input freezes. They do not add unique pytest cases.
+
+## Git checkpoints
+
+- Source/test and frozen-source evidence: `02b008e1059140bfeb2cdf16c889e518efd5470d` (`Implement scoped semantic handoff for six miners`).
+- Committed primary generation inputs: `3b3860e732eefc555cc52ad56ed83f079cbbf13b` (`Build sixth-review primary miner inputs`).
+- Final delivery commit: `Deliver and validate six semantic-handoff miners` (recorded after the suite/manifest; its own hash is intentionally not embedded in its content).
+
+## Actual final results
+
+- Source gates: SINGLE 2699, MULTI 2027, MIXED 1315; all passed. Their selected cases overlap.
+- Common final source TF6: 18 passed. Independent final MIXED source/artifact audits: 38 episodes each, zero mismatches/unsafe purchases.
+- Entire rebuilt-artifact suite: 6968 passed in 500.54 seconds, zero failures/errors/skips; 5924 previous cases plus 1044 new cases.
+- Six-candidate/build, review-history, strategy-delivery, all-15-pair structure and authenticated preservation checks passed.
+- Original preservation: 4903 paths authenticated, 4873 unchanged, 30 authorized changes, zero violations; original baselines/controls retained and public reference clean.

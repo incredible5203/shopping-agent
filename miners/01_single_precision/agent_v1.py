@@ -22,7 +22,7 @@ from decimal import Decimal, InvalidOperation
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = "single_precision"
-IMPLEMENTATION_ID = "single_precision.obligation_graph.v6"
+IMPLEMENTATION_ID = "single_precision.obligation_graph.v7"
 ABSENT = object()
 
 
@@ -268,6 +268,8 @@ class Demand:
 BOUNDARY["single.reply"] += " Presentation-only changes may attach value_evidence:{kind:presentation,quote:exact_value_phrase,value:observed_literal} with the exact field. Number-word evidence must preserve the complete value and match a live observation; it cannot assert a synonym, unit conversion or different version."
 BOUNDARY["single.reply"] += " Return source_clauses:[{quote,kind:answer|neutral|condition|change|no_preference,targets:[ids]}] for minimal clauses of the whole actual reply. Ground every disposition to the exact source, optionally span:[start,end] for its occurrence. Partition source meaning into answer/action, neutral context, actual update and unresolved duty nodes; consume condition subspans even across a local token boundary. Wrapping or another new requested action is not consent to an order. For presentation spelling include value_evidence:{kind:presentation,quote,value} on a change only when the quoted actual reply and an observed exact field jointly witness it; never create a general alias. A quoted whole answer does not prove unrelated duties represented by one committed value. Politeness and past explanations are neutral, but new required clauses remain conditions in any reply channel. For atomic_equality questions interpret whether actual counts as expected, without applying NOT/exclusions; a leading conversational no cannot overrule an opposite explicit explanation."
 BOUNDARY["single.reply"] += " A clause may carry owner:{question_id,role:response|explanation|change,target}. Its proof edge must identify the supplied question, with target only for a change actually in that reply. Split the source answer, its reason and independent requested objects into separate nodes. The answer's Boolean must agree with the source stance. Explaining a prior item is not a new item fact, and an explanation edge is not permission or authority to discard an unowned duty."
+
+BOUNDARY["single.reply"] += " Within the existing interpretation call, a minimal source node may additionally carry speech:{question_id,role:decision|indifference|context,value:boolean|null,referent:proposal|asked_field|previous_item,residual:[]}. Bind a decision to this exact purchase proposal and Boolean; bind indifference only to the actual optional field; context explains a committed update but grants no permission. Preserve every new or uncertain requested object/action/property/qualifier as its own conditions node. Unknown speech roles remain unknown, never fake-complete. The current source_clauses/owner adapter expresses these same roles and is not restricted to known courtesy sentences. A present-tense assertion about the prior item can explain an update without becoming a fact about the proposed product."
 
 
 class DemandGraph:
@@ -1401,7 +1403,7 @@ class PrecisionProofs:
                 if target == "budget" and action == "replace":
                     value = decimal(change.get("value"))
                     unit = change.get("unit", self.contract.get("rules", {}).get("money_unit", ""))
-                    if value is None or value < 0 or str(unit).lower() != self.contract.get("rules", {}).get("money_unit", "").lower():
+                    if value is None or value < 0 or str(unit) != self.contract.get("rules", {}).get("money_unit", ""):
                         raise ValueError("budget_change")
                     previous = decimal(self.contract["rules"].get("budget"))
                     source_operators = [strict for amount,strict,_ in self.monetary_comparisons(monetary_owner or quote) if amount == value]
@@ -1511,7 +1513,7 @@ class PrecisionProofs:
         relations = [(phrase.split(), relation) for relation, phrases in ((False, inclusive), (True, exclusive)) for phrase in phrases]
         relations.sort(key=lambda row: len(row[0]), reverse=True)
         output = []
-        for operand in re.finditer(r"(?<![\w.+-])([0-9]+(?:\.[0-9]+)?)\s+"+re.escape(currency)+r"(?![\w])", statement, re.I):
+        for operand in re.finditer(r"(?<![\w.+-])([0-9]+(?:\.[0-9]+)?)\s+"+"(?-i:"+re.escape(currency)+")"+r"(?![\w])", statement, re.I):
             before = re.split(r"[;!?\n]|\.(?!\d)", statement[:operand.start()])[-1]
             tokens = list(re.finditer(r"[a-z]+", before.casefold()))
             words = [token.group() for token in tokens]
@@ -1533,7 +1535,7 @@ class PrecisionProofs:
         if not currency:
             return False
         money_nodes = self.monetary_comparisons(statement)
-        for operand in re.finditer(r"(?<![\w.+-])[0-9]+(?:\.[0-9]+)?\s+"+re.escape(currency)+r"(?!\w)", statement, re.I):
+        for operand in re.finditer(r"(?<![\w.+-])[0-9]+(?:\.[0-9]+)?\s+"+"(?-i:"+re.escape(currency)+")"+r"(?!\w)", statement, re.I):
             if any(start <= operand.start() and end >= operand.end() for _, _, (start,end) in money_nodes):
                 continue
             tokens = re.findall(r"[a-z]+", re.split(r"[;!?]|\.(?!\d)", statement[:operand.start()])[-1].lower())
@@ -1554,8 +1556,8 @@ class PrecisionProofs:
         for start,finish,phrase in self.source_ranges(statement):
             if not any(left < finish and right > start for left,right in occurrences):
                 continue
-            operands = [decimal(match.group(1)) for match in re.finditer(r"(?<![\w.+-])([0-9]+(?:\.[0-9]+)?)\s+"+re.escape(currency)+r"(?!\w)", phrase, re.I)]
-            if amount in operands and (self.monetary_comparisons(phrase) or re.search(r"\b(?:budget|cost|price|total|ceiling|cap|limit|spend)\b", phrase, re.I) or re.fullmatch(r"(?:use|keep)\s+[0-9]+(?:\.[0-9]+)?\s+"+re.escape(currency)+r"(?:\s+now)?", phrase, re.I)):
+            operands = [decimal(match.group(1)) for match in re.finditer(r"(?<![\w.+-])([0-9]+(?:\.[0-9]+)?)\s+"+"(?-i:"+re.escape(currency)+")"+r"(?!\w)", phrase, re.I)]
+            if amount in operands and (self.monetary_comparisons(phrase) or re.search(r"\b(?:budget|cost|price|total|ceiling|cap|limit|spend)\b", phrase, re.I) or re.fullmatch(r"(?:use|keep)\s+[0-9]+(?:\.[0-9]+)?\s+"+"(?-i:"+re.escape(currency)+")"+r"(?:\s+now)?", phrase, re.I)):
                 nodes.append(phrase)
         return nodes[0] if len(nodes) == 1 else None
 
@@ -1564,7 +1566,7 @@ class PrecisionProofs:
         erased = set()
         for _, _, (start,end) in self.monetary_comparisons(phrase):
             erased.update(range(start,end))
-        for match in re.finditer(r"(?<![\w.+-])[0-9]+(?:\.[0-9]+)?\s+"+re.escape(currency)+r"(?!\w)", phrase, re.I):
+        for match in re.finditer(r"(?<![\w.+-])[0-9]+(?:\.[0-9]+)?\s+"+"(?-i:"+re.escape(currency)+")"+r"(?!\w)", phrase, re.I):
             erased.update(range(*match.span()))
         remaining = "".join(letter if index not in erased else " " for index,letter in enumerate(phrase))
         remaining = re.sub(r"^(?:actually|wait)\s+", "", remaining, flags=re.I)
@@ -1702,6 +1704,118 @@ class PrecisionProofs:
         mismatch = r"(?:that|this)(?: is|'s) not what I(?: am|'m) after"
         instruction = r"(?:reject|decline|skip|leave) "+item
         return re.fullmatch("(?:"+"|".join([personal_act, continuation, mismatch, instruction])+")", clause, re.I) is not None
+
+    def semantic_reply_edge(self, phrase, source, position, question, reading):
+        """Join an interpreted role to one source node and one live demand.
+
+        Same-call semantic fields are claims with checked provenance, not
+        independent agreement. The current source-node adapter is admitted by
+        this edge too; its positive role does not depend on courtesy vocabulary.
+        Separate requested objects and unresolved nodes keep their obligations.
+        """
+        nodes = []
+        key = question.get("id")
+        actual_updates = {node.get("target") for node in reading.get("_proof_changes", []) if isinstance(node, dict)}
+        for node in reading.get("source_clauses", []):
+            if not isinstance(node, dict):
+                continue
+            quote = node.get("quote")
+            if not isinstance(quote, str) or quote not in source or phrase.lower() not in quote.lower():
+                continue
+            if "span" in node:
+                bounds = node["span"]
+                if not isinstance(bounds, list) or len(bounds) != 2 or not all(type(v) is int for v in bounds):
+                    return False
+                begin, end = bounds
+                if not 0 <= begin <= position < end <= len(source) or source[begin:end] != quote:
+                    return False
+            edge = node.get("owner")
+            if edge is not None:
+                if not isinstance(edge, dict) or edge.get("question_id") != key:
+                    return False
+                role = edge.get("role")
+                if role not in {"response", "explanation", "change"} or edge.get("target") and (role == "response" or edge["target"] not in actual_updates):
+                    return False
+            if node.get("kind") == "answer" and node.get("targets") and node["targets"] != [key]:
+                return False
+            certificate = node.get("speech")
+            if certificate is not None:
+                if not isinstance(certificate, dict) or certificate.get("question_id") != key or certificate.get("role") not in {"decision", "indifference", "context"} or certificate.get("residual") != []:
+                    return False
+                category = certificate["role"]
+                valid_payload = {"context": certificate.get("referent") == "previous_item" and certificate.get("value") is None and bool(actual_updates) and node.get("kind") == "neutral",
+                                 "indifference": certificate.get("referent") == "asked_field" and certificate.get("value") is None and reading.get("no_preference") is True and bool(question.get("field")) and question.get("propositions") == ["observed_property"],
+                                 "decision": certificate.get("referent") == "proposal" and type(certificate.get("value")) is bool and "approval" in question.get("propositions", []) and node.get("kind") == "answer"}
+                if not valid_payload[category]:
+                    return False
+            if any(previous.get("quote") == quote for previous in nodes):
+                return False
+            nodes.append(node)
+        votes = {entry["answer"] for entry in reading.get("answers", []) if isinstance(entry, dict) and entry.get("id") == key and type(entry.get("answer")) is bool and entry.get("quote") == source}
+        if len(votes) > 1:
+            return False
+        text = phrase.lower().replace("’", "'")
+        terms = re.findall(r"[a-z]+", text)
+        # Context nodes may have present predicates about a previous item.
+        # They require an actual update edge and cannot describe the candidate,
+        # a future demand, another object or an extra amount.
+        prior = re.match(r"(?:our|my|the) (?:previous|old|last|former) ", text)
+        if prior and actual_updates:
+            rest = text[prior.end():].split()
+            copula = next((i for i in (1, 2) if i < len(rest) and rest[i] in {"is", "are"}), None)
+            if copula is not None:
+                predicate = rest[copula+1:]
+                if predicate and predicate[0] in {"too", "quite", "very", "really", "so", "rather"}: predicate = predicate[1:]
+                ordinary = len(predicate) == 1 and re.fullmatch(r"[a-z]+", predicate[0]) and all(re.fullmatch(r"[a-z]+", w) for w in rest[:copula])
+                prohibited = {"must", "need", "needs", "requires", "will", "shall", "should", "with", "without", "if", "by", "before", "after"}
+                context_nodes = [n for n in nodes if n.get("kind") == "neutral"]
+                if ordinary and not self.directive_form(phrase) and not prohibited.intersection(terms) and (not nodes or context_nodes):
+                    if any(n.get("speech") and (n["speech"].get("role") != "context" or n["speech"].get("referent") != "previous_item" or n["speech"].get("value") is not None) for n in context_nodes):
+                        return False
+                    if all(not n.get("owner") or n["owner"].get("role") == "explanation" and n["owner"].get("target") in actual_updates for n in context_nodes):
+                        return True
+        if reading.get("no_preference") is True and question.get("field") and question.get("propositions") == ["observed_property"]:
+            allowed_nodes = not nodes or any(n.get("kind") in {"no_preference", "answer", "neutral"} for n in nodes)
+            if any(n.get("speech") and (n["speech"].get("role") != "indifference" or n["speech"].get("referent") != "asked_field" or n["speech"].get("value") is not None) for n in nodes):
+                return False
+            personal_state = re.fullmatch(r"(?:we are|we're|i am|i'm) not [a-z]+(?: (?:with|on|about) (?:that|this|it))?", text)
+            if allowed_nodes and personal_state and not self.directive_form(phrase) and not {"conditional", "conditionally", "unless", "only", "need", "want", "unhappy", "displeased", "dissatisfied"}.intersection(terms):
+                return True
+        if question.get("propositions") is None or "approval" not in question["propositions"] or len(votes) != 1:
+            return None
+        decision = next(iter(votes))
+        attached = []
+        for node in nodes:
+            edge = node.get("owner") or {}
+            if node.get("kind") == "answer" and (node.get("targets") == [key] or edge.get("role") == "response"):
+                attached.append(node)
+        if not attached:
+            return None
+        for node in attached:
+            semantic = node.get("speech")
+            if semantic and (semantic.get("role") != "decision" or semantic.get("value") is not decision or semantic.get("referent") != "proposal"):
+                return False
+        forbidden = {"two", "three", "four", "five", "both", "another", "each", "every", "only", "unless", "assuming", "provided", "conditional", "conditionally", "unhappy", "displeased", "dissatisfied", "uncomfortable", "without"}
+        if any(c.isdigit() for c in text) or forbidden.intersection(terms):
+            return None
+        if decision and {"no", "not", "never", "don't", "cannot", "can't", "decline", "reject", "skip"}.intersection(terms):
+            return None
+        # A role-bearing source still needs a grammatical participant/object.
+        # Arbitrary bare nouns, product predications and additional noun objects
+        # do not acquire a graph edge from a positive model vote.
+        frames = [r"(?:we are|we're|i am|i'm) [a-z]+(?: (?:about|with) (?:that|this|it))?",
+                  r"(?:we will|we'll|i will|i'll|we|i) [a-z]+ (?:that one|this one|that|this|it)",
+                  r"[a-z]+(?: [a-z]+)? (?:by|for|with|to) (?:us|me)",
+                  r"[a-z]+ (?:us|me) (?:on|in)",
+                  r"let's [a-z]+ (?:for|with) (?:that|this|it)",
+                  r"(?:purchase|order|buy) away"]
+        if any(re.fullmatch(frame, text) for frame in frames) and not self.directive_form(phrase):
+            return True
+        if len(terms) == 1 and terms[0] in {"right", "indeed", "yes", "yep", "sure", "okay", "ok", "certainly", "absolutely"}:
+            siblings = [part for part in self.source_parts(source) if part.lower() != text]
+            if any(self.proposed_action_owner(part, question) for part in siblings):
+                return True
+        return None
 
     def speech_proof(self, content, position, source, proposition, reading):
         # Proofs are proposition-local. A successful answer cannot supply a
@@ -2016,7 +2130,12 @@ class PrecisionProofs:
                 continue
             if core.casefold() == "if possible" and any(c.get("hard") is False for c in changes):
                 continue
-            if material or condition_disposition:
+            semantic_edge = self.semantic_reply_edge(core, text, start, question, reading)
+            if semantic_edge is False:
+                unresolved.append(phrase)
+            elif semantic_edge is True and not condition_disposition and not (coordinate and not separate_statement):
+                continue
+            elif material or condition_disposition:
                 unresolved.append(phrase)
             elif self.speech_proof(core, start, text, question, reading):
                 continue

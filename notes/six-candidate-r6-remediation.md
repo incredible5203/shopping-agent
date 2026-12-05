@@ -1,7 +1,7 @@
 # Sixth six-candidate remediation and validation
 
-Status: source repair and frozen-source validation complete. Committed-input
-builds and whole generated-artifact acceptance are pending.
+Status: implemented and verified offline. All six committed-input builds and
+the complete generated-artifact suite pass.
 
 The authorized scope is the [sixth independent assessment](wesley-six-candidate-r6-assessment.md)
 and [prepared feedback](wesley-six-candidate-r6-feedback.md). The starting
@@ -46,8 +46,8 @@ Family records and new intermediate/final evidence belong under
 [SINGLE](six-candidate-r6-remediation/single.md),
 [MULTI](six-candidate-r6-remediation/multi.md), and
 [MIXED](six-candidate-r6-remediation/mixed.md). Failed intermediate runs remain
-separate from final acceptance. The old 5924-pass suite is historical until a
-fresh complete rebuilt-artifact run succeeds.
+separate from final acceptance. The historical 5924-case suite remains intact; the fresh rebuilt-artifact run
+also includes 1044 new R6 cases.
 
 ## Family changes and limits
 
@@ -132,16 +132,23 @@ Final source-only gates, all with zero failures/errors/skips:
 
 These gates overlap and are not additive. [source-freeze.json](six-candidate-r6-remediation/source-freeze.json)
 binds the actual final sources/tests, passing JUnit, invocation/output hashes
-and executed new-module classnames. The final complete suite remains pending.
+and executed new-module classnames.
 
-Freeze and commit passing sources/tests, build primary inputs, commit those
-inputs, and build all six against that exact checkpoint. A fresh complete suite
-uses `ORO_PARITY_ARTIFACTS=1`. All six standalone sources must pass the approved
-model contract, unchanged inference-policy AST check and strict UTF-8 size below
-900000 bytes. Recheck all 15 structural pairs, source/artifact equality,
-development-base/control identities, original bytes and the clean pinned public
-reference. Final hashes, sizes, counts and checkpoints are recorded only after
-those actual gates complete.
+The passing sources/tests were frozen and committed before primary generation;
+the primary outputs were committed before the six-candidate build. All six
+standalone artifacts pass the approved model contract, unchanged inference-policy
+AST check and strict UTF-8 size below 900000 bytes. All 15 structural pairs,
+source/artifact equality, development-base/control identities, original bytes
+and the clean pinned public reference were checked against actual final files.
+
+The complete generated-artifact suite ran with `ORO_PARITY_ARTIFACTS=1` and
+passed **6968 tests in 500.54 seconds**, with zero failures, errors or skips:
+5924 preserved existing cases plus 352 SINGLE, 458 MULTI and 234 MIXED new R6
+cases. Source-only family counts above overlap and are not added to that total.
+The final evidence manifest is
+`notes/six-candidate-r6-remediation/manifest.json`; it binds final sources,
+artifacts, docs, reports, tests and new intermediate evidence. Its recorder
+reruns authenticated original-file preservation immediately before binding.
 
 Intermediate failures are retained, including genuine false-acceptance and
 polarity regressions rather than only conservative completion failures. One
@@ -151,6 +158,39 @@ freeze. The final gate must bind unchanged before/after source and test bytes.
 Unit-oracle corrections distinguish a source-proven literal from a model's
 contradictory unit, and a real later shopper correction from silent normalization.
 No previous behavioral assertion is weakened to obtain acceptance.
+
+## Committed builds and read-only delivery checks
+
+The source/test checkpoint is `02b008e1059140bfeb2cdf16c889e518efd5470d`.
+The committed primary build-input checkpoint is
+`3b3860e732eefc555cc52ad56ed83f079cbbf13b`. The primary builder reads the
+former; the six-candidate builder binds the latter. The current
+[registry](../miners/six-candidates.json) records all six unchanged source
+hashes, artifact equality and original development-base identities. The actual
+complete artifact [invocation](six-candidate-r6-remediation/artifact-suite-invocation.json)
+and [result](six-candidate-r6-remediation/artifact-suite-result.json) bind the actual
+committed test tree, all 65 test files, environment, six artifact hashes,
+stdout/JUnit hashes and exit code.
+
+The committed-input six-candidate check, review-history preservation, strategy
+delivery verification and final MIXED artifact audit all pass. The latter has
+38 episodes with zero mismatches/unsafe purchases and stable artifact hashes.
+Preservation authenticates 4903 original paths against 4123 immutable starting
+Git blobs: 4873 original paths are unchanged and only the authorized 30 current
+paths differ. The sole existing-test edit changes the current MIXED alternative
+identity selector v6 to v7; its behavioral assertions remain byte-identical.
+Frozen development bases, preserved controls, original winner sources and all
+previous review/evidence bytes remain intact. The pinned public reference is
+clean at `cded183d1f67b74677a2e5600734a5b1064f9e90`.
+
+The [structural report](six-candidate-r6-remediation/structure.json) checks all
+15 pairs and reports six distinct normalized architectures. Maximum structural
+Jaccard is 0.053586; maximum prompt-word shingle Jaccard is 0.05052. The within-MULTI
+pair has seven identical normalized helper pairs; one additional counting helper
+matches across MULTI primary and MIXED primary. Those local metrics disclose
+shared helper structure. They do not prove that the server will accept any
+candidate or reproduce an unknown server threshold. No cosmetic transformation
+or threshold-targeted rewriting was performed.
 
 Published round 12 is development evidence; no future unseen review corpus is
 inspected. No live/paid inference, network request, historical-winner execution,
