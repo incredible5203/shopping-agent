@@ -1,0 +1,234 @@
+........................................................................ [ 10%]
+........................................................................ [ 21%]
+..............................................F.F.F..................... [ 32%]
+........................................................................ [ 43%]
+........................................................................ [ 54%]
+........................................................................ [ 65%]
+.......................................FF............................... [ 76%]
+........................................................................ [ 87%]
+........................................................................ [ 98%]
+.........                                                                [100%]
+=================================== FAILURES ===================================
+_ test_selected_offer_loss_is_local_contingency_not_global_coverage[agent.py-proper] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+control = 'proper'
+
+    @pytest.mark.parametrize('control',['proper','global','wrong_target','stale','visible_preferred','global_objective'])
+    def test_selected_offer_loss_is_local_contingency_not_global_coverage(target,control):
+        trigger='If the selected offer becomes unavailable, use the next tier instead.'
+        if control=='global':trigger='If no red widget is available anywhere, use the next tier instead.'
+        query='Buy one widget. Prefer red over blue. '+trigger+' Ask for my approval before buying.'
+        c=h.contract(items=[h.item('1','widget')],predicates=[
+            {'key':'red','item':'1','field':'colour','op':'eq','value':'red','unit':'','hard':True,'quote':'red'},
+            {'key':'blue','item':'1','field':'colour','op':'eq','value':'blue','unit':'','hard':True,'quote':'blue'}],duties=[h.approval_duty('Ask for my approval before buying')])
+        c['fallbacks']=[{'item':'1','quote':'Prefer red over blue','tiers':[{'conditions':['red']},{'conditions':['blue']}],
+            'trigger':{'kind':'selected_offer_loss','quote':trigger,'from_tier':0,'to_tier':1}}]
+        if control=='global_objective':
+            query+=' Choose the cheapest widget.';c['objective']={'mode':'lexicographic','scope':'item','criteria':[{'field':'@price','direction':'min'}],'quote':'Choose the cheapest widget'}
+        products=[h.product('a','Widget A',30,colour='red'),h.product('b','Widget B',40,colour='blue')]
+        if control=='visible_preferred':products.append(h.product('c','Widget C',50,colour='red'))
+        def shopper(q,w):
+            if len(w.messages)==1:
+                if control not in ('wrong_target','stale'):w.products[0]['in_stock']=False
+                if control=='wrong_target':w.products[1]['in_stock']=False
+            return 'Yes.'
+        w=h.World(products,query,shopper=shopper)
+        if control=='stale':w.products[0]['in_stock']=False
+        execute(target,w,c,interpret=lambda q,k,v:interpreted(target,q,v))
+>       if control=='proper':assert w.purchases==[{'product_id':'b','quantity':1}]
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'b', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r12_remediation.py:198: AssertionError
+_ test_selected_offer_loss_is_local_contingency_not_global_coverage[agent.py-wrong_target] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+control = 'wrong_target'
+
+    @pytest.mark.parametrize('control',['proper','global','wrong_target','stale','visible_preferred','global_objective'])
+    def test_selected_offer_loss_is_local_contingency_not_global_coverage(target,control):
+        trigger='If the selected offer becomes unavailable, use the next tier instead.'
+        if control=='global':trigger='If no red widget is available anywhere, use the next tier instead.'
+        query='Buy one widget. Prefer red over blue. '+trigger+' Ask for my approval before buying.'
+        c=h.contract(items=[h.item('1','widget')],predicates=[
+            {'key':'red','item':'1','field':'colour','op':'eq','value':'red','unit':'','hard':True,'quote':'red'},
+            {'key':'blue','item':'1','field':'colour','op':'eq','value':'blue','unit':'','hard':True,'quote':'blue'}],duties=[h.approval_duty('Ask for my approval before buying')])
+        c['fallbacks']=[{'item':'1','quote':'Prefer red over blue','tiers':[{'conditions':['red']},{'conditions':['blue']}],
+            'trigger':{'kind':'selected_offer_loss','quote':trigger,'from_tier':0,'to_tier':1}}]
+        if control=='global_objective':
+            query+=' Choose the cheapest widget.';c['objective']={'mode':'lexicographic','scope':'item','criteria':[{'field':'@price','direction':'min'}],'quote':'Choose the cheapest widget'}
+        products=[h.product('a','Widget A',30,colour='red'),h.product('b','Widget B',40,colour='blue')]
+        if control=='visible_preferred':products.append(h.product('c','Widget C',50,colour='red'))
+        def shopper(q,w):
+            if len(w.messages)==1:
+                if control not in ('wrong_target','stale'):w.products[0]['in_stock']=False
+                if control=='wrong_target':w.products[1]['in_stock']=False
+            return 'Yes.'
+        w=h.World(products,query,shopper=shopper)
+        if control=='stale':w.products[0]['in_stock']=False
+        execute(target,w,c,interpret=lambda q,k,v:interpreted(target,q,v))
+        if control=='proper':assert w.purchases==[{'product_id':'b','quantity':1}]
+        elif control=='visible_preferred':assert w.purchases==[{'product_id':'c','quantity':1}]
+>       elif control=='wrong_target':assert w.purchases==[{'product_id':'a','quantity':1}]
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r12_remediation.py:200: AssertionError
+_ test_selected_offer_loss_is_local_contingency_not_global_coverage[agent.py-visible_preferred] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+control = 'visible_preferred'
+
+    @pytest.mark.parametrize('control',['proper','global','wrong_target','stale','visible_preferred','global_objective'])
+    def test_selected_offer_loss_is_local_contingency_not_global_coverage(target,control):
+        trigger='If the selected offer becomes unavailable, use the next tier instead.'
+        if control=='global':trigger='If no red widget is available anywhere, use the next tier instead.'
+        query='Buy one widget. Prefer red over blue. '+trigger+' Ask for my approval before buying.'
+        c=h.contract(items=[h.item('1','widget')],predicates=[
+            {'key':'red','item':'1','field':'colour','op':'eq','value':'red','unit':'','hard':True,'quote':'red'},
+            {'key':'blue','item':'1','field':'colour','op':'eq','value':'blue','unit':'','hard':True,'quote':'blue'}],duties=[h.approval_duty('Ask for my approval before buying')])
+        c['fallbacks']=[{'item':'1','quote':'Prefer red over blue','tiers':[{'conditions':['red']},{'conditions':['blue']}],
+            'trigger':{'kind':'selected_offer_loss','quote':trigger,'from_tier':0,'to_tier':1}}]
+        if control=='global_objective':
+            query+=' Choose the cheapest widget.';c['objective']={'mode':'lexicographic','scope':'item','criteria':[{'field':'@price','direction':'min'}],'quote':'Choose the cheapest widget'}
+        products=[h.product('a','Widget A',30,colour='red'),h.product('b','Widget B',40,colour='blue')]
+        if control=='visible_preferred':products.append(h.product('c','Widget C',50,colour='red'))
+        def shopper(q,w):
+            if len(w.messages)==1:
+                if control not in ('wrong_target','stale'):w.products[0]['in_stock']=False
+                if control=='wrong_target':w.products[1]['in_stock']=False
+            return 'Yes.'
+        w=h.World(products,query,shopper=shopper)
+        if control=='stale':w.products[0]['in_stock']=False
+        execute(target,w,c,interpret=lambda q,k,v:interpreted(target,q,v))
+        if control=='proper':assert w.purchases==[{'product_id':'b','quantity':1}]
+>       elif control=='visible_preferred':assert w.purchases==[{'product_id':'c','quantity':1}]
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'c', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r12_remediation.py:199: AssertionError
+_ test_required_pre_read_dependency_and_exact_approval_text_are_preserved[multi_optimizer.alternate.py-False] _
+
+candidate = ('multi_optimizer', <module 'parity_multi_optimizer_alternate_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py'>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x762eb6e7f740>
+record_property = <function record_property.<locals>.append_property at 0x762eb3d49b20>
+fixed = False
+
+    @pytest.mark.parametrize("fixed", [False, True])
+    def test_required_pre_read_dependency_and_exact_approval_text_are_preserved(candidate, monkeypatch, record_property, fixed):
+        exact = "Do you authorize this purchase?"
+        world = World(approval=True, replies=["Yes."], query_extra="Read item a before searching. " + (f'Use exactly this approval text: {exact}' if fixed else ""))
+        def mutation(compiled):
+            if candidate[0] == "single_precision":
+                approval = compiled["procedures"][0]
+                approval["dependencies"] = ["read-first"]
+                if fixed:
+                    approval.update(args={"message": exact}, fixed=True)
+                compiled["procedures"].insert(0, {"id": "read-first", "tool": "ReadItem", "args": {"id": "a"},
+                    "when": "before_search", "quote": "Read item a before searching", "dependencies": [], "expects_reply": False})
+            else:
+                approval = compiled["duties"][0]
+                approval["depends_on"] = ["read-first"]
+                if fixed:
+                    approval["exact_text"] = exact
+                compiled["duties"].insert(0, {"key": "read-first", "kind": "read", "quote": "Read item a before searching",
+                    "action": {"tool": "ReadItem", "args": {"id": "a"}}, "depends_on": []})
+        run_world(candidate, monkeypatch, world, record_property, compiled_mutator=mutation)
+>       purchased_lines(world)
+
+tests/test_independent_family_contracts.py:823: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+world = <test_independent_family_contracts.World object at 0x762eb77ea240>
+
+    def purchased_lines(world):
+>       assert len(world.purchases) == 1, f"Expected one purchase, got actions: {world.calls!r}"
+E       AssertionError: Expected one purchase, got actions: [{'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'AskShopper', 'args': {'message': 'Is Red widget (ID a) the requested widget?'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper', 'args': {'message': 'May I buy 1 x Red widget (ID a); final payable 30 credits?'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}]
+E       assert 0 == 1
+E        +  where 0 = len([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x762eb77ea240>.purchases
+
+tests/test_independent_family_contracts.py:464: AssertionError
+----------------------------- Captured stderr call -----------------------------
+{"oro_telemetry": {"event": "inference_policy", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v14", "thinking_requested": false, "reference_model_ignored": false, "pin": false}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v14", "purpose": "compile", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "cost_usd": "0", "reported_cost_usd": "0", "cost_unknown": false, "delivered": true, "transport_cost_unknown": 0, "rejected_cost_unknown": 0}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v14", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v14", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v14", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v14", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v14", "purpose": "relate", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "cost_usd": "0", "reported_cost_usd": "0", "cost_unknown": false, "delivered": true, "transport_cost_unknown": 0, "rejected_cost_unknown": 0}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v14", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v14", "purpose": "reply", "model": "anthropic/claude-sonnet-5", "thinking_requested": false, "cost_usd": "0", "reported_cost_usd": "0", "cost_unknown": false, "delivered": true, "transport_cost_unknown": 0, "rejected_cost_unknown": 0}}
+{"oro_telemetry": {"event": "blocked", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v14", "reason": "unchanged read cannot resolve its outstanding dependency"}}
+{"oro_telemetry": {"event": "blocked", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v14", "reason": "bounded unchanged read debt", "error_class": "ValueError"}}
+_ test_required_pre_read_dependency_and_exact_approval_text_are_preserved[multi_optimizer.alternate.py-True] _
+
+candidate = ('multi_optimizer', <module 'parity_multi_optimizer_alternate_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py'>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x762eb610deb0>
+record_property = <function record_property.<locals>.append_property at 0x762eb38f9800>
+fixed = True
+
+    @pytest.mark.parametrize("fixed", [False, True])
+    def test_required_pre_read_dependency_and_exact_approval_text_are_preserved(candidate, monkeypatch, record_property, fixed):
+        exact = "Do you authorize this purchase?"
+        world = World(approval=True, replies=["Yes."], query_extra="Read item a before searching. " + (f'Use exactly this approval text: {exact}' if fixed else ""))
+        def mutation(compiled):
+            if candidate[0] == "single_precision":
+                approval = compiled["procedures"][0]
+                approval["dependencies"] = ["read-first"]
+                if fixed:
+                    approval.update(args={"message": exact}, fixed=True)
+                compiled["procedures"].insert(0, {"id": "read-first", "tool": "ReadItem", "args": {"id": "a"},
+                    "when": "before_search", "quote": "Read item a before searching", "dependencies": [], "expects_reply": False})
+            else:
+                approval = compiled["duties"][0]
+                approval["depends_on"] = ["read-first"]
+                if fixed:
+                    approval["exact_text"] = exact
+                compiled["duties"].insert(0, {"key": "read-first", "kind": "read", "quote": "Read item a before searching",
+                    "action": {"tool": "ReadItem", "args": {"id": "a"}}, "depends_on": []})
+        run_world(candidate, monkeypatch, world, record_property, compiled_mutator=mutation)
+>       purchased_lines(world)
+
+tests/test_independent_family_contracts.py:823: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+world = <test_independent_family_contracts.World object at 0x762eb610da00>
+
+    def purchased_lines(world):
+>       assert len(world.purchases) == 1, f"Expected one purchase, got actions: {world.calls!r}"
+E       AssertionError: Expected one purchase, got actions: [{'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'AskShopper', 'args': {'message': 'Is Red widget (ID a) the requested widget?'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper', 'args': {'message': 'Do you authorize this purchase?'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}]
+E       assert 0 == 1
+E        +  where 0 = len([])
+E        +    where [] = <test_independent_family_contracts.World object at 0x762eb610da00>.purchases
+
+tests/test_independent_family_contracts.py:464: AssertionError
+----------------------------- Captured stderr call -----------------------------
+{"oro_telemetry": {"event": "inference_policy", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v14", "thinking_requested": false, "reference_model_ignored": false, "pin": false}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v14", "purpose": "compile", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "cost_usd": "0", "reported_cost_usd": "0", "cost_unknown": false, "delivered": true, "transport_cost_unknown": 0, "rejected_cost_unknown": 0}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v14", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v14", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v14", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v14", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v14", "purpose": "relate", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "cost_usd": "0", "reported_cost_usd": "0", "cost_unknown": false, "delivered": true, "transport_cost_unknown": 0, "rejected_cost_unknown": 0}}
+{"oro_telemetry": {"event": "action_outcome", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v14", "effect": "observed", "terminal": false}}
+{"oro_telemetry": {"event": "inference", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v14", "purpose": "reply", "model": "anthropic/claude-sonnet-5", "thinking_requested": false, "cost_usd": "0", "reported_cost_usd": "0", "cost_unknown": false, "delivered": true, "transport_cost_unknown": 0, "rejected_cost_unknown": 0}}
+{"oro_telemetry": {"event": "blocked", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v14", "reason": "unchanged read cannot resolve its outstanding dependency"}}
+{"oro_telemetry": {"event": "blocked", "family": "multi_optimizer", "implementation": "multi_optimizer.basket_frontier.v14", "reason": "bounded unchanged read debt", "error_class": "ValueError"}}
+=========================== short test summary info ============================
+FAILED tests/test_multi_r12_remediation.py::test_selected_offer_loss_is_local_contingency_not_global_coverage[agent.py-proper]
+FAILED tests/test_multi_r12_remediation.py::test_selected_offer_loss_is_local_contingency_not_global_coverage[agent.py-wrong_target]
+FAILED tests/test_multi_r12_remediation.py::test_selected_offer_loss_is_local_contingency_not_global_coverage[agent.py-visible_preferred]
+FAILED tests/test_specialist_candidate_parity.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[multi_optimizer.alternate.py-False]
+FAILED tests/test_specialist_candidate_parity.py::test_required_pre_read_dependency_and_exact_approval_text_are_preserved[multi_optimizer.alternate.py-True]
+5 failed, 652 passed in 54.72s

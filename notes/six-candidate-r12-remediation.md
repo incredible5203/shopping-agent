@@ -1,8 +1,9 @@
 # Six-candidate round-twelve remediation
 
-Status: implementation in progress. Acceptance is not yet complete. This note
-will report actual frozen source, committed-input build and final artifact
-results rather than treating the approved plan as an implementation result.
+Status: implementation and offline acceptance complete. All six v16/v14
+standalone candidates are prepared for review from committed inputs. The final
+complete generated-artifact retry passes 15316 cases with zero failures,
+errors or skips. This is measured offline evidence, not an official race result.
 
 The user authorized [the detailed R12 plan](six-candidate-r12-update-plan.md)
 on assessment commit `690fe2a672c80fa364fd0fd97019280bd6bc96be`. The immutable
@@ -212,7 +213,14 @@ to `prepare_six_miners.py --source-commit 45313f2`. Both actual build records
 are retained as `primary-build.*` and `six-build.*`; their expected artifact
 mutations are not mislabeled as input-stable validation runs.
 
-[final-checkpoint.json](six-candidate-r12-remediation/final-checkpoint.json)
+After the failed first full artifact gate, corrected source commit
+`4ce084f4593a58b78316c59de0915d81a5821af1` precedes `primary-build-2`.
+The final primary build commit is
+`e99c06b2a253894c704bd62111aab4cd8ad0998d`; `six-build-2` uses that exact
+committed input. The six-candidate manifest binds this final build, not the
+earlier failed artifact checkpoint. Source identities remain v16/v14.
+
+[final-checkpoint-2.json](six-candidate-r12-remediation/final-checkpoint-2.json)
 checks all 9740 original files, exact authorized test transforms, all six
 source/artifact byte equalities and unchanged model-policy ASTs. Public remains
 clean at `cded183d1f67b74677a2e5600734a5b1064f9e90`. All six standalone files
@@ -223,17 +231,25 @@ No frozen baseline or historical control is promoted or rebuilt.
 bind source acceptance, the entire rebuilt-artifact suite, delivery/model/size,
 all fifteen structural pairs, review history, build reproducibility and the
 frozen matrix. Delivery, history, reproducible-build, structure and matrix
-commands have passed with unchanged bound inputs. Whole-artifact execution is
-still in progress at this documentation checkpoint.
+commands passed with unchanged bound inputs. The selected complete generated-
+artifact retry is [artifact-suite-final-2.json](six-candidate-r12-remediation/artifact-suite-final-2.json):
+**15316 passed, zero failures/errors/skips**, 563.66 seconds wrapper time,
+`ORO_PARITY_ARTIFACTS=1`, and exact before/after global input equality.
+[suite.json](six-candidate-r12-remediation/artifact-suite-final-2/suite.json)
+authenticates full collection, the three file-disjoint shards and their exact
+node union: 5108 + 5104 + 5104 executed cases, each collected node once. Raw
+collection/run streams, JUnit XML and exact command inventories are retained.
+This fresh current-byte run supersedes the earlier 15213-pass/47-failure
+artifact checkpoint; neither result is hidden or combined with source counts.
 
-[The structural report](six-candidate-r12-remediation/structure-report.json)
+[The structural report](six-candidate-r12-remediation/structure-report-2.json)
 finds six distinct normalized architectures across all fifteen pairs. It also
 discloses identical normalized helper pairs, including eighteen within MULTI;
 this local fingerprint is neither a server duplicate-detector reproduction nor
 an acceptance guarantee. Native FSM, dependency graph, coordinate table,
 frontier, orchestration and transaction controllers remain separate.
 Relative to R11, MULTI's identical normalized function pairs increased from
-nine to eighteen, structural shingle Jaccard from 0.073291 to 0.098581 and prompt
+nine to eighteen, structural shingle Jaccard from 0.073291 to 0.103454 and prompt
 shingle Jaccard from 0.032734 to 0.068863. The nine added matches cover monetary
 relation/bounds/coverage, nested ownership, literal comparison units, registered
 money slots, interval evaluation, selected-loss declarations and declared
@@ -247,7 +263,7 @@ merged for this repair.
 
 The unchanged adapter/scorer executes the same **576** candidate/case pairs
 as the R11 control. Both input hashes and all **36** cells are retained in
-[matrix-comparison-final.json](six-candidate-r12-remediation/matrix-comparison-final.json)
+[matrix-comparison-final-2.json](six-candidate-r12-remediation/matrix-comparison-final-2.json)
 and the matching CSV. Each cohort cell below has sixteen attempts; notation is
 R11 correct completions to current correct completions.
 
@@ -277,13 +293,17 @@ Native and adverse-resource results use separate evidence and denominators:
   eight actions/ten inferences versus an old failed ten-action/twenty-inference
   run; this is recovered completion, not jointly correct paid cost savings.
 - [MULTI report](six-candidate-r12-remediation/multi/report.md): its final
-  affected source gate has 3533 passes and zero failures/errors/skips or
+  pre-late-regression affected source gate has 3533 passes and zero failures/errors/skips or
   deselections. It includes all 398 new cases, 25 native specialization
   controls and 420 source-parity cases. M0 retains ordered-coordinate
   acquisition and its tight unhinted-hidden-need tradeoff. M1 retains forced
   joint support and the shared 20000-work frontier limit. The eight actual
   deictic traces distinguish current closed consent from requirements actually
   delivered in later replies.
+  [The late supplement](six-candidate-r12-remediation/multi/late-ownership-regression/report.md)
+  supersedes its source hashes and acceptance: 1196 current-byte passes include
+  all 454 MULTI R12 tests and the old four-file regressions; native policy ASTs
+  remain exact. Earlier counts are not reported as final-byte full coverage.
 - [MIXED compact correction](six-candidate-r12-remediation/mixed/compact-money/report.md):
   the final affected source gate has 915 passes and zero failures/errors/skips.
   Its fifty new compact controls are included, not added. The prior 3517-pass
@@ -317,6 +337,11 @@ suite is the final authority for every old and new test on final artifact bytes.
   Bound ordinary unrelated-read recovery is not a universal failed-observation
   repair. Continually changing opaque metadata can defeat repeated-read
   fingerprints; original step/deadline limits remain the final bound.
+- Bare nonfinancial-unit ownership is a narrow live clarification path, limited
+  to one mandatory item, a complete supported positive proposition and an
+  actually observed field/exact unit/true comparison. Multiple-item ambiguity,
+  unknown conditional or negative wrappers, residual clauses, optional/NOT/OR
+  ownership and refusal remain blocked. It is not a universal source-role parser.
 - Exact withdrawal, complete meaning-question context and informative property
   answers require their actual registration, source scope and observed facts.
   An overlong question cannot be truncated into new authority. Nonunique or
@@ -333,3 +358,18 @@ No paid inference, live practice, registration, submission, push or automatic
 baseline promotion is part of this update. Offline results cannot establish
 official performance, real model accuracy, measured paid cost or the server's
 integrity decision.
+
+## Record seal and delivery
+
+[records-manifest.json](six-candidate-r12-remediation/records-manifest.json)
+binds every new tracked/unignored task file and every authorized changed
+original by path, size and SHA-256. Git binds the manifest itself. Its validator
+requires every selected gate to pass on the final executable bytes, verifies
+the frozen matrix and full-suite inventory, and repeats original-file/public
+preservation. Final `seal_records.py --verify-only --committed` additionally
+requires every sealed byte in HEAD and a clean private working tree.
+
+The final English delivery commit contains all six outputs, manifests, notes
+and raw failed/passing evidence. Public remains the pinned reference; the
+private master contains the development candidates. No registration,
+submission, external feedback message, push or baseline promotion occurred.

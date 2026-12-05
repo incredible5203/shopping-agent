@@ -1,0 +1,40 @@
+{
+  "command": [
+    "python3",
+    "notes/six-candidate-r12-remediation/mixed/compare_native.py"
+  ],
+  "environment": {
+    "ORO_PARITY_ARTIFACTS": "0",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "/tmp/oro-private-test-deps"
+  },
+  "baseline": "690fe2a672c80fa364fd0fd97019280bd6bc96be",
+  "rows": 26,
+  "source_hashes": [
+    "3f86bfe10693b07455723d0c65fcaf640d2e6e6706a2db5271fcf6df0ef07ffe",
+    "7f0e7995d71d915c9a2632d65cfc63c060d1ef6231fa1762ce0bc0cef5802286",
+    "8d3327e83a113ffdece4670a08e22303b6317f605b3e0fc9404f4a9ba2a9af9f",
+    "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694"
+  ],
+  "control_verification": {
+    "agent.py": {
+      "exact_git_object": true,
+      "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+      "bytes": 508077
+    },
+    "alternate.py": {
+      "exact_git_object": true,
+      "sha256": "8d3327e83a113ffdece4670a08e22303b6317f605b3e0fc9404f4a9ba2a9af9f",
+      "bytes": 249599
+    }
+  },
+  "stdout": {
+    "sha256": "1521f0e58a579dcefbb6b93138cbf465365fccadf1feb99f7fc4f05c0f8df6d5",
+    "bytes": 26775
+  },
+  "stderr": {
+    "sha256": "1c6e3bacf2b10484f62e4364526414a97f8800185dd7332ca71d50a67c8a383a",
+    "bytes": 53090
+  },
+  "qualification": "Actual native entrypoints/controllers under identical scripted decoder/worlds. Not a paid-model or official-score measurement."
+}

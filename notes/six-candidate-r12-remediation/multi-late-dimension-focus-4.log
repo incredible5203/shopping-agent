@@ -1,0 +1,83 @@
+.....................F................F................................. [ 98%]
+.                                                                        [100%]
+=================================== FAILURES ===================================
+_ test_bare_dimension_staging_cannot_clear_false_wrong_scope_or_independent_money[agent.py-changed_field] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+adverse = 'changed_field'
+
+    @pytest.mark.parametrize('adverse',['no','false_relation','wrong_unit','financial_head','foreign_sibling','same_unit_sibling','outer_no','outer_refusal','outer_reject','conditional','comma_scope','numeric_prefix','multiitem','changed_field','not','or','optional'])
+    def test_bare_dimension_staging_cannot_clear_false_wrong_scope_or_independent_money(target,adverse):
+        query,request,product=dimension_case()
+        if adverse=='false_relation':product['facts']['capacity']=9000
+        if adverse=='wrong_unit':product['units']={'capacity':'OTHER'}
+        if adverse=='financial_head':query=query.replace('Require at least','Total must be at least')
+        if adverse=='outer_no':query=query.replace('Require at least','No products at least')
+        if adverse=='outer_refusal':query=query.replace('Require at least',"I don't want anything at least")
+        if adverse=='outer_reject':query=query.replace('Require at least','I reject anything at least')
+        if adverse=='conditional':query=query.replace('Require at least','Only if I later agree, at least')
+        if adverse=='comma_scope':query=query.replace('Require at least',"I don't want anything, at least")
+        if adverse=='numeric_prefix':query=query.replace('Require at least','At most 10 TOKENS and at least')
+        if adverse in ('foreign_sibling','same_unit_sibling'):query+=' Total must be under 10 '+('TOKENS' if adverse=='foreign_sibling' else 'credits')+'.'
+        if adverse=='not':request['eligibility_by_item']={'1':{'not':{'atom':'dimension'}}}
+        if adverse=='or':
+            query+=' Red is an alternative.'
+            request['predicates'].append({'key':'red','item':'1','field':'color','op':'eq','value':'red','unit':'','hard':True,'quote':'Red'})
+            request['eligibility_by_item']={'1':{'any':[{'atom':'dimension'},{'atom':'red'}]}}
+        if adverse=='multiitem':
+            request['items'].append(h.item('2','gadget'));query+=' Buy one gadget.'
+        if adverse=='optional':request['choice_groups']=[{'key':'optional','items':['1'],'min':0,'max':1,'quote':'widget'}]
+        def shopper(question,world):
+            if adverse=='changed_field':world.products[0]['facts']['capacity']=9000
+            return 'No.' if adverse=='no' else 'Yes.'
+        world=h.World([product],query,shopper=shopper)
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v,'no' if adverse=='no' else 'yes'))
+        assert not world.purchases
+>       if adverse in ('financial_head','foreign_sibling','same_unit_sibling','outer_no','outer_refusal','outer_reject','conditional','comma_scope','numeric_prefix','multiitem','changed_field','not','or','optional'):assert not world.calls
+                                                                                                                                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^
+E       assert not [{'name': 'search', 'args': {'query': 'widget'}}, {'name': 'view', 'args': {'product_id': 'a'}}, {'name': 'message', '...is source ownership and fact alone; this is not permission to order."}}, {'name': 'view', 'args': {'product_id': 'a'}}]
+E        +  where [{'name': 'search', 'args': {'query': 'widget'}}, {'name': 'view', 'args': {'product_id': 'a'}}, {'name': 'message', '...is source ownership and fact alone; this is not permission to order."}}, {'name': 'view', 'args': {'product_id': 'a'}}] = <h7.World object at 0x7b7f2fcb3c80>.calls
+
+tests/test_multi_r12_source_ownership_regressions.py:61: AssertionError
+_ test_bare_dimension_staging_cannot_clear_false_wrong_scope_or_independent_money[alternate.py-changed_field] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+adverse = 'changed_field'
+
+    @pytest.mark.parametrize('adverse',['no','false_relation','wrong_unit','financial_head','foreign_sibling','same_unit_sibling','outer_no','outer_refusal','outer_reject','conditional','comma_scope','numeric_prefix','multiitem','changed_field','not','or','optional'])
+    def test_bare_dimension_staging_cannot_clear_false_wrong_scope_or_independent_money(target,adverse):
+        query,request,product=dimension_case()
+        if adverse=='false_relation':product['facts']['capacity']=9000
+        if adverse=='wrong_unit':product['units']={'capacity':'OTHER'}
+        if adverse=='financial_head':query=query.replace('Require at least','Total must be at least')
+        if adverse=='outer_no':query=query.replace('Require at least','No products at least')
+        if adverse=='outer_refusal':query=query.replace('Require at least',"I don't want anything at least")
+        if adverse=='outer_reject':query=query.replace('Require at least','I reject anything at least')
+        if adverse=='conditional':query=query.replace('Require at least','Only if I later agree, at least')
+        if adverse=='comma_scope':query=query.replace('Require at least',"I don't want anything, at least")
+        if adverse=='numeric_prefix':query=query.replace('Require at least','At most 10 TOKENS and at least')
+        if adverse in ('foreign_sibling','same_unit_sibling'):query+=' Total must be under 10 '+('TOKENS' if adverse=='foreign_sibling' else 'credits')+'.'
+        if adverse=='not':request['eligibility_by_item']={'1':{'not':{'atom':'dimension'}}}
+        if adverse=='or':
+            query+=' Red is an alternative.'
+            request['predicates'].append({'key':'red','item':'1','field':'color','op':'eq','value':'red','unit':'','hard':True,'quote':'Red'})
+            request['eligibility_by_item']={'1':{'any':[{'atom':'dimension'},{'atom':'red'}]}}
+        if adverse=='multiitem':
+            request['items'].append(h.item('2','gadget'));query+=' Buy one gadget.'
+        if adverse=='optional':request['choice_groups']=[{'key':'optional','items':['1'],'min':0,'max':1,'quote':'widget'}]
+        def shopper(question,world):
+            if adverse=='changed_field':world.products[0]['facts']['capacity']=9000
+            return 'No.' if adverse=='no' else 'Yes.'
+        world=h.World([product],query,shopper=shopper)
+        execute(target,world,request,interpret=lambda q,k,v:interpreted(target,q,v,'no' if adverse=='no' else 'yes'))
+        assert not world.purchases
+>       if adverse in ('financial_head','foreign_sibling','same_unit_sibling','outer_no','outer_refusal','outer_reject','conditional','comma_scope','numeric_prefix','multiitem','changed_field','not','or','optional'):assert not world.calls
+                                                                                                                                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^
+E       assert not [{'name': 'search', 'args': {'query': 'widget'}}, {'name': 'view', 'args': {'product_id': 'a'}}, {'name': 'message', '...nswer the source role and comparison alone, not permission to order."}}, {'name': 'view', 'args': {'product_id': 'a'}}]
+E        +  where [{'name': 'search', 'args': {'query': 'widget'}}, {'name': 'view', 'args': {'product_id': 'a'}}, {'name': 'message', '...nswer the source role and comparison alone, not permission to order."}}, {'name': 'view', 'args': {'product_id': 'a'}}] = <h7.World object at 0x7b7f2ff45eb0>.calls
+
+tests/test_multi_r12_source_ownership_regressions.py:61: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_r12_source_ownership_regressions.py::test_bare_dimension_staging_cannot_clear_false_wrong_scope_or_independent_money[agent.py-changed_field]
+FAILED tests/test_multi_r12_source_ownership_regressions.py::test_bare_dimension_staging_cannot_clear_false_wrong_scope_or_independent_money[alternate.py-changed_field]
+2 failed, 71 passed in 5.14s

@@ -1,0 +1,45 @@
+........................................................................ [ 18%]
+........................................................................ [ 36%]
+........................................................................ [ 55%]
+........................................................................ [ 73%]
+........................................................................ [ 92%]
+.................F...F........                                           [100%]
+=================================== FAILURES ===================================
+_ test_source_article_is_not_mistaken_for_a_prefix_unit[agent.py-no more than a 100 credits outlay] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'no more than a 100 credits outlay'
+
+    @pytest.mark.parametrize('source',['under the 100 credits limit','below the 100 credits mark','under the credits 100 limit','no more than a 100 credits outlay'])
+    def test_source_article_is_not_mistaken_for_a_prefix_unit(target,source):
+        request=h.contract(items=[h.item('1','widget')],budget={'value':100,'unit':'credits','quote':source})
+        world=h.World([h.product('a','Widget A',30)],'Buy one widget '+source+'.')
+        execute(target,world,request)
+>       assert world.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r12_interfaces.py:332: AssertionError
+_ test_source_article_is_not_mistaken_for_a_prefix_unit[alternate.py-no more than a 100 credits outlay] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'no more than a 100 credits outlay'
+
+    @pytest.mark.parametrize('source',['under the 100 credits limit','below the 100 credits mark','under the credits 100 limit','no more than a 100 credits outlay'])
+    def test_source_article_is_not_mistaken_for_a_prefix_unit(target,source):
+        request=h.contract(items=[h.item('1','widget')],budget={'value':100,'unit':'credits','quote':source})
+        world=h.World([h.product('a','Widget A',30)],'Buy one widget '+source+'.')
+        execute(target,world,request)
+>       assert world.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r12_interfaces.py:332: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_r12_interfaces.py::test_source_article_is_not_mistaken_for_a_prefix_unit[agent.py-no more than a 100 credits outlay]
+FAILED tests/test_multi_r12_interfaces.py::test_source_article_is_not_mistaken_for_a_prefix_unit[alternate.py-no more than a 100 credits outlay]
+2 failed, 388 passed in 27.11s

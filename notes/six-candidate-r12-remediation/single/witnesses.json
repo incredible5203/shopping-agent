@@ -1,0 +1,132 @@
+{
+  "native_case_sources": "tests/test_single_r12_remediation.py; reused existing read-only truthful fixture definitions are imported, not copied from winners",
+  "control_commit": "4ff492d",
+  "source_binding": {
+    "implementations/single_precision/agent.py": {
+      "bytes": 365728,
+      "sha256": "ea53280f127b1c9a7a4575beb0045701732acfde927aa9bc22fa75447ec9ecc3",
+      "model_policy_ast_sha256": "a0dd28322d93f4b8f9907b9ea79ad9aebf1ec36ebe4c14ac7e5ae36694fa1854"
+    },
+    "implementations/single_precision/alternate.py": {
+      "bytes": 295956,
+      "sha256": "6557737b531c250a7be68e81a642e80f6621e8f141bde463148b9210a5ab2bb0",
+      "model_policy_ast_sha256": "e3c0cdebd9ee05f6951f675c0f8fa097869381f00d1ee858fa4227a28ed2b108"
+    },
+    "tests/test_single_r12_remediation.py": {
+      "bytes": 28504,
+      "sha256": "c7c617a13d14778d9241c002d6cbdabd71b28ac5a189daac4920bccb3d0613ed"
+    },
+    "notes/six-candidate-r12-remediation/single/compare_native.py": {
+      "bytes": 5135,
+      "sha256": "79ed5ecfa411483bd7f8c9f4e41ee7904962cf49d13faec9325be8f486693fe4"
+    }
+  },
+  "quantity_certificate_witness": {
+    "before_record": "quantity-declaration-audit.stdout",
+    "before_source_binding": "code-freeze-provisional.json",
+    "tool_role": "cart_add",
+    "actual_description": "Add a variant to the cart. Quantity is 2.",
+    "observed_both_before_bought": true,
+    "limitation": "The original fixture still physically inserts one unit. This witnesses unsupported quantity authority, not a measured physical wrong count.",
+    "final_reproduction": "test_complete_insertion_declaration_cannot_hide_multiplicity[primary-. Quantity is 2.] and alternate twin",
+    "positive_counterexamples": [
+      "Add a variant to the cart. Quantity is 1.",
+      "Add a variant to the cart. Stock quantity is 2; dimensions are 2 by 4."
+    ]
+  },
+  "meaning_scope_witness": {
+    "old_regression_record": "explanation-old-first.stdout",
+    "request_extra": "Ask about grade.",
+    "shopper_source": "It must be premium. Our previous unit faltered repeatedly.",
+    "invalid_owner": "question_id other-question with target new:1:grade",
+    "regression": "Vague prior-proposal wording caused the scripted shopper to send generic Yes; the exact original observed-property question instead makes the shopper repeat its still-unresolved statement.",
+    "final_positive": "A distinct truthful answer to the actual scoped meaning-only question can resolve it; fresh permission still occurs separately.",
+    "message_limits": [
+      240,
+      1000
+    ]
+  },
+  "scoped_observation_debt": {
+    "ordinary_source": "ReadItem response for unselected c, bounded root record with normal id/title/category/attributes/price/currency/in_stock/seller paths",
+    "extraction_failure": "events:null; surviving record binding remains valid",
+    "required_positive_evidence": "Actual fresh selected a detail after the failed c observation; all hard+soft tier-zero proof and no objective",
+    "adverse_sidebands": [
+      "authoritative shopper statement",
+      "store event",
+      "mandatory unit conversion",
+      "unknown condition",
+      "fake binding path",
+      "actual selected candidate",
+      "reference candidate",
+      "objective candidate"
+    ],
+    "timeout_no_surviving_binding": "not relaxed"
+  },
+  "financial_source_counterexamples": [
+    "An upper spending bound of 100 credits",
+    "100 credits being our hard spending limit",
+    "The maximum total price equals 100 credits"
+  ],
+  "financial_answer_counterexamples": [
+    "At most 100 credits, thanks!",
+    "I can spend up to 100 credits.",
+    "My limit is 100 credits.",
+    "100 credits is the maximum."
+  ],
+  "financial_protected_negatives": [
+    "At most 100 tokens.",
+    "At most 101 credits. answering a known100credits cap",
+    "At most 100 credits. Include a cable.",
+    "At most 100 credits, plus delivery tomorrow.",
+    "Yes.",
+    "My budget is not around 30 credits",
+    "My budget is florbidly 30 credits"
+  ],
+  "source_bound_fallback": {
+    "allowed": "Unique complete actual selected exact offer loss conditional; current actual selected tier0 insertion origin; fresh observed loss; next tier1 only",
+    "forbidden": [
+      "global preferred-tier absence inferred from one stockout",
+      "still eligible visible preferred rival",
+      "unopened visible candidate",
+      "wrong target",
+      "stale event",
+      "global cheapest from incomplete search",
+      "untrusted next_tier2",
+      "do not change source conditional"
+    ]
+  },
+  "no_real_model_accuracy_or_official_score_measurement": true,
+  "financial_permission_witness": {
+    "raw_pre_fix": "approval-financial-audit.stdout",
+    "source_binding": "code-freeze-pre-permission.json",
+    "source": "My budget is around 100 credits",
+    "clarification": "At most 120 credits.",
+    "fresh_approval_answer": "At most 120 credits.",
+    "pre_fix_result": "Both native controllers bought without independently expressed purchase permission.",
+    "final_negative": "Pure financial answer, polite financial answer, wrong amount/unit and added duty cannot authorize buying.",
+    "final_positive": "Separate Yes or actual deictic purchase act can approve with a retained financial bound.",
+    "refusal_counterpart": "No plus financial restatement refuses a; a later fresh Yes can approve b."
+  },
+  "compact_financial_source_witness": {
+    "original_actual_entrypoints": "compact-foreign-audit.stdout",
+    "original_source_binding": "code-freeze-pre-compact.json",
+    "additional_nominal_entrypoints": "compact-nominal-context-audit.stdout",
+    "nominal_source_binding": "code-freeze-pre-nominal-context.json",
+    "unsupported_before_examples": [
+      "Buy one red widget under 30 credits;at most 10TOKENS.",
+      "Buy one red widget under 30 credits;Total under 10TOKENS.",
+      "Buy one red widget. Budget 30 credits; at most 10 TOKENS."
+    ],
+    "meaning": "Independent mandatory financial unit/operand was not verified; no numerical currency conversion or actual overspend in that other unit is asserted.",
+    "final_native_matrix": "80 cases in compact-focused-final.stdout; all included final2001gate",
+    "positive_owners": [
+      "exact declared-unit tighter-cap endpoint",
+      "retained quoted property value/unit",
+      "model X10TOKENS",
+      "source-owned item quantity",
+      "validated question limit",
+      "validated agent step limit"
+    ],
+    "closed_context": "Actual source comparison or existing native source cap-shorthand with a literal declared-unit amount; never a modelbudget flag alone."
+  }
+}

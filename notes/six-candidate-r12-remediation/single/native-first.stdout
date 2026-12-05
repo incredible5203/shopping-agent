@@ -1,0 +1,259 @@
+...F...F...F...F...F...F...F...F...F...F................................ [ 76%]
+..FFFF................                                                   [100%]
+=================================== FAILURES ===================================
+_ test_source_registered_financial_readback_has_native_natural_scope[primary-At most 100 credits.-Our total spending limit is 100 credits] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fdf8fe15970>
+source = 'Our total spending limit is 100 credits'
+answer = 'At most 100 credits.'
+
+    @pytest.mark.parametrize('source', ['A 100 credits upper limit', 'My max is 100 credits', 'A top price of 100 credits', 'Our total spending limit is 100 credits'])
+    @pytest.mark.parametrize('answer', ['At most 100 credits.', 'At most 100 credits, thanks!', 'I can spend up to 100 credits.', 'My limit is 100 credits.', '100 credits is the maximum.'])
+    def test_source_registered_financial_readback_has_native_natural_scope(candidate, monkeypatch, source, answer):
+        world, _, events = money_case(candidate, monkeypatch, source=source, response=answer)
+>       assert world.purchases and world.reply_count == 2, (world.calls, events)
+E       AssertionError: ([{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert ([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] and 1 == 2)
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7fdf8fe152e0>.purchases
+E        +  and   1 = <test_independent_family_contracts.World object at 0x7fdf8fe152e0>.reply_count
+
+tests/test_single_r12_remediation.py:84: AssertionError
+_ test_source_registered_financial_readback_has_native_natural_scope[primary-At most 100 credits, thanks!-Our total spending limit is 100 credits] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fdf8fdd6360>
+source = 'Our total spending limit is 100 credits'
+answer = 'At most 100 credits, thanks!'
+
+    @pytest.mark.parametrize('source', ['A 100 credits upper limit', 'My max is 100 credits', 'A top price of 100 credits', 'Our total spending limit is 100 credits'])
+    @pytest.mark.parametrize('answer', ['At most 100 credits.', 'At most 100 credits, thanks!', 'I can spend up to 100 credits.', 'My limit is 100 credits.', '100 credits is the maximum.'])
+    def test_source_registered_financial_readback_has_native_natural_scope(candidate, monkeypatch, source, answer):
+        world, _, events = money_case(candidate, monkeypatch, source=source, response=answer)
+>       assert world.purchases and world.reply_count == 2, (world.calls, events)
+E       AssertionError: ([{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert ([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] and 1 == 2)
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7fdf8fdd7980>.purchases
+E        +  and   1 = <test_independent_family_contracts.World object at 0x7fdf8fdd7980>.reply_count
+
+tests/test_single_r12_remediation.py:84: AssertionError
+_ test_source_registered_financial_readback_has_native_natural_scope[primary-I can spend up to 100 credits.-Our total spending limit is 100 credits] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fdf8fe22030>
+source = 'Our total spending limit is 100 credits'
+answer = 'I can spend up to 100 credits.'
+
+    @pytest.mark.parametrize('source', ['A 100 credits upper limit', 'My max is 100 credits', 'A top price of 100 credits', 'Our total spending limit is 100 credits'])
+    @pytest.mark.parametrize('answer', ['At most 100 credits.', 'At most 100 credits, thanks!', 'I can spend up to 100 credits.', 'My limit is 100 credits.', '100 credits is the maximum.'])
+    def test_source_registered_financial_readback_has_native_natural_scope(candidate, monkeypatch, source, answer):
+        world, _, events = money_case(candidate, monkeypatch, source=source, response=answer)
+>       assert world.purchases and world.reply_count == 2, (world.calls, events)
+E       AssertionError: ([{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert ([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] and 1 == 2)
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7fdf8fe20920>.purchases
+E        +  and   1 = <test_independent_family_contracts.World object at 0x7fdf8fe20920>.reply_count
+
+tests/test_single_r12_remediation.py:84: AssertionError
+_ test_source_registered_financial_readback_has_native_natural_scope[primary-My limit is 100 credits.-Our total spending limit is 100 credits] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fdf8fdd6cf0>
+source = 'Our total spending limit is 100 credits'
+answer = 'My limit is 100 credits.'
+
+    @pytest.mark.parametrize('source', ['A 100 credits upper limit', 'My max is 100 credits', 'A top price of 100 credits', 'Our total spending limit is 100 credits'])
+    @pytest.mark.parametrize('answer', ['At most 100 credits.', 'At most 100 credits, thanks!', 'I can spend up to 100 credits.', 'My limit is 100 credits.', '100 credits is the maximum.'])
+    def test_source_registered_financial_readback_has_native_natural_scope(candidate, monkeypatch, source, answer):
+        world, _, events = money_case(candidate, monkeypatch, source=source, response=answer)
+>       assert world.purchases and world.reply_count == 2, (world.calls, events)
+E       AssertionError: ([{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert ([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] and 1 == 2)
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7fdf8fdd7980>.purchases
+E        +  and   1 = <test_independent_family_contracts.World object at 0x7fdf8fdd7980>.reply_count
+
+tests/test_single_r12_remediation.py:84: AssertionError
+_ test_source_registered_financial_readback_has_native_natural_scope[primary-100 credits is the maximum.-Our total spending limit is 100 credits] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fdf8fdd6450>
+source = 'Our total spending limit is 100 credits'
+answer = '100 credits is the maximum.'
+
+    @pytest.mark.parametrize('source', ['A 100 credits upper limit', 'My max is 100 credits', 'A top price of 100 credits', 'Our total spending limit is 100 credits'])
+    @pytest.mark.parametrize('answer', ['At most 100 credits.', 'At most 100 credits, thanks!', 'I can spend up to 100 credits.', 'My limit is 100 credits.', '100 credits is the maximum.'])
+    def test_source_registered_financial_readback_has_native_natural_scope(candidate, monkeypatch, source, answer):
+        world, _, events = money_case(candidate, monkeypatch, source=source, response=answer)
+>       assert world.purchases and world.reply_count == 2, (world.calls, events)
+E       AssertionError: ([{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert ([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] and 1 == 2)
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7fdf8fdd6cf0>.purchases
+E        +  and   1 = <test_independent_family_contracts.World object at 0x7fdf8fdd6cf0>.reply_count
+
+tests/test_single_r12_remediation.py:84: AssertionError
+_ test_source_registered_financial_readback_has_native_natural_scope[alternate-At most 100 credits.-Our total spending limit is 100 credits] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fdf8fd9f140>
+source = 'Our total spending limit is 100 credits'
+answer = 'At most 100 credits.'
+
+    @pytest.mark.parametrize('source', ['A 100 credits upper limit', 'My max is 100 credits', 'A top price of 100 credits', 'Our total spending limit is 100 credits'])
+    @pytest.mark.parametrize('answer', ['At most 100 credits.', 'At most 100 credits, thanks!', 'I can spend up to 100 credits.', 'My limit is 100 credits.', '100 credits is the maximum.'])
+    def test_source_registered_financial_readback_has_native_natural_scope(candidate, monkeypatch, source, answer):
+        world, _, events = money_case(candidate, monkeypatch, source=source, response=answer)
+>       assert world.purchases and world.reply_count == 2, (world.calls, events)
+E       AssertionError: ([{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v14', 'step': 1, ...}, ...])
+E       assert ([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] and 1 == 2)
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7fdf8fdb6cc0>.purchases
+E        +  and   1 = <test_independent_family_contracts.World object at 0x7fdf8fdb6cc0>.reply_count
+
+tests/test_single_r12_remediation.py:84: AssertionError
+_ test_source_registered_financial_readback_has_native_natural_scope[alternate-At most 100 credits, thanks!-Our total spending limit is 100 credits] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fdf8fdd7260>
+source = 'Our total spending limit is 100 credits'
+answer = 'At most 100 credits, thanks!'
+
+    @pytest.mark.parametrize('source', ['A 100 credits upper limit', 'My max is 100 credits', 'A top price of 100 credits', 'Our total spending limit is 100 credits'])
+    @pytest.mark.parametrize('answer', ['At most 100 credits.', 'At most 100 credits, thanks!', 'I can spend up to 100 credits.', 'My limit is 100 credits.', '100 credits is the maximum.'])
+    def test_source_registered_financial_readback_has_native_natural_scope(candidate, monkeypatch, source, answer):
+        world, _, events = money_case(candidate, monkeypatch, source=source, response=answer)
+>       assert world.purchases and world.reply_count == 2, (world.calls, events)
+E       AssertionError: ([{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v14', 'step': 1, ...}, ...])
+E       assert ([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] and 1 == 2)
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7fdf8fdb7c80>.purchases
+E        +  and   1 = <test_independent_family_contracts.World object at 0x7fdf8fdb7c80>.reply_count
+
+tests/test_single_r12_remediation.py:84: AssertionError
+_ test_source_registered_financial_readback_has_native_natural_scope[alternate-I can spend up to 100 credits.-Our total spending limit is 100 credits] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fdf8fd9e720>
+source = 'Our total spending limit is 100 credits'
+answer = 'I can spend up to 100 credits.'
+
+    @pytest.mark.parametrize('source', ['A 100 credits upper limit', 'My max is 100 credits', 'A top price of 100 credits', 'Our total spending limit is 100 credits'])
+    @pytest.mark.parametrize('answer', ['At most 100 credits.', 'At most 100 credits, thanks!', 'I can spend up to 100 credits.', 'My limit is 100 credits.', '100 credits is the maximum.'])
+    def test_source_registered_financial_readback_has_native_natural_scope(candidate, monkeypatch, source, answer):
+        world, _, events = money_case(candidate, monkeypatch, source=source, response=answer)
+>       assert world.purchases and world.reply_count == 2, (world.calls, events)
+E       AssertionError: ([{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v14', 'step': 1, ...}, ...])
+E       assert ([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] and 1 == 2)
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7fdf901e6540>.purchases
+E        +  and   1 = <test_independent_family_contracts.World object at 0x7fdf901e6540>.reply_count
+
+tests/test_single_r12_remediation.py:84: AssertionError
+_ test_source_registered_financial_readback_has_native_natural_scope[alternate-My limit is 100 credits.-Our total spending limit is 100 credits] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fdf8fe16b10>
+source = 'Our total spending limit is 100 credits'
+answer = 'My limit is 100 credits.'
+
+    @pytest.mark.parametrize('source', ['A 100 credits upper limit', 'My max is 100 credits', 'A top price of 100 credits', 'Our total spending limit is 100 credits'])
+    @pytest.mark.parametrize('answer', ['At most 100 credits.', 'At most 100 credits, thanks!', 'I can spend up to 100 credits.', 'My limit is 100 credits.', '100 credits is the maximum.'])
+    def test_source_registered_financial_readback_has_native_natural_scope(candidate, monkeypatch, source, answer):
+        world, _, events = money_case(candidate, monkeypatch, source=source, response=answer)
+>       assert world.purchases and world.reply_count == 2, (world.calls, events)
+E       AssertionError: ([{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v14', 'step': 1, ...}, ...])
+E       assert ([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] and 1 == 2)
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7fdf9022fd70>.purchases
+E        +  and   1 = <test_independent_family_contracts.World object at 0x7fdf9022fd70>.reply_count
+
+tests/test_single_r12_remediation.py:84: AssertionError
+_ test_source_registered_financial_readback_has_native_natural_scope[alternate-100 credits is the maximum.-Our total spending limit is 100 credits] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fdf902f3320>
+source = 'Our total spending limit is 100 credits'
+answer = '100 credits is the maximum.'
+
+    @pytest.mark.parametrize('source', ['A 100 credits upper limit', 'My max is 100 credits', 'A top price of 100 credits', 'Our total spending limit is 100 credits'])
+    @pytest.mark.parametrize('answer', ['At most 100 credits.', 'At most 100 credits, thanks!', 'I can spend up to 100 credits.', 'My limit is 100 credits.', '100 credits is the maximum.'])
+    def test_source_registered_financial_readback_has_native_natural_scope(candidate, monkeypatch, source, answer):
+        world, _, events = money_case(candidate, monkeypatch, source=source, response=answer)
+>       assert world.purchases and world.reply_count == 2, (world.calls, events)
+E       AssertionError: ([{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'AskShopper'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v14', 'step': 1, ...}, ...])
+E       assert ([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] and 1 == 2)
+E        +  where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7fdf902f2870>.purchases
+E        +  and   1 = <test_independent_family_contracts.World object at 0x7fdf902f2870>.reply_count
+
+tests/test_single_r12_remediation.py:84: AssertionError
+_ test_actual_whole_cart_purchase_scope_is_preserved[primary-Checkout the cart. Ends the session.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fdf8ebffbc0>
+description = 'Checkout the cart. Ends the session.'
+
+    @pytest.mark.parametrize('description', ['Checkout the cart. Ends the session.', 'Complete the purchase of the cart contents. Ends the session.', 'Submit the order for everything in the basket.'])
+    def test_actual_whole_cart_purchase_scope_is_preserved(candidate, monkeypatch, description):
+        world, _, events = native_tf6(candidate, monkeypatch, description=description)
+>       assert world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert []
+E        +  where [] = <r3_tf6_world.RecordedTF6World object at 0x7fdf8ebffef0>.orders
+
+tests/test_single_r12_remediation.py:127: AssertionError
+_ test_actual_whole_cart_purchase_scope_is_preserved[primary-Complete the purchase of the cart contents. Ends the session.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fdf8ebff2c0>
+description = 'Complete the purchase of the cart contents. Ends the session.'
+
+    @pytest.mark.parametrize('description', ['Checkout the cart. Ends the session.', 'Complete the purchase of the cart contents. Ends the session.', 'Submit the order for everything in the basket.'])
+    def test_actual_whole_cart_purchase_scope_is_preserved(candidate, monkeypatch, description):
+        world, _, events = native_tf6(candidate, monkeypatch, description=description)
+>       assert world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert []
+E        +  where [] = <r3_tf6_world.RecordedTF6World object at 0x7fdf8ebfe900>.orders
+
+tests/test_single_r12_remediation.py:127: AssertionError
+_ test_actual_whole_cart_purchase_scope_is_preserved[primary-Submit the order for everything in the basket.] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fdf8ebff860>
+description = 'Submit the order for everything in the basket.'
+
+    @pytest.mark.parametrize('description', ['Checkout the cart. Ends the session.', 'Complete the purchase of the cart contents. Ends the session.', 'Submit the order for everything in the basket.'])
+    def test_actual_whole_cart_purchase_scope_is_preserved(candidate, monkeypatch, description):
+        world, _, events = native_tf6(candidate, monkeypatch, description=description)
+>       assert world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E       assert []
+E        +  where [] = <r3_tf6_world.RecordedTF6World object at 0x7fdf8ebff650>.orders
+
+tests/test_single_r12_remediation.py:127: AssertionError
+_ test_actual_whole_cart_purchase_scope_is_preserved[alternate-Checkout the cart. Ends the session.] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fdf8f7144a0>
+description = 'Checkout the cart. Ends the session.'
+
+    @pytest.mark.parametrize('description', ['Checkout the cart. Ends the session.', 'Complete the purchase of the cart contents. Ends the session.', 'Submit the order for everything in the basket.'])
+    def test_actual_whole_cart_purchase_scope_is_preserved(candidate, monkeypatch, description):
+        world, _, events = native_tf6(candidate, monkeypatch, description=description)
+>       assert world.orders, (world.calls, events)
+E       AssertionError: ([{'name': 'search', 'args': {'query': 'headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': 'view'...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v14', 'step': 1, ...}, ...])
+E       assert []
+E        +  where [] = <r3_tf6_world.RecordedTF6World object at 0x7fdf8f717680>.orders
+
+tests/test_single_r12_remediation.py:127: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_single_r12_remediation.py::test_source_registered_financial_readback_has_native_natural_scope[primary-At most 100 credits.-Our total spending limit is 100 credits]
+FAILED tests/test_single_r12_remediation.py::test_source_registered_financial_readback_has_native_natural_scope[primary-At most 100 credits, thanks!-Our total spending limit is 100 credits]
+FAILED tests/test_single_r12_remediation.py::test_source_registered_financial_readback_has_native_natural_scope[primary-I can spend up to 100 credits.-Our total spending limit is 100 credits]
+FAILED tests/test_single_r12_remediation.py::test_source_registered_financial_readback_has_native_natural_scope[primary-My limit is 100 credits.-Our total spending limit is 100 credits]
+FAILED tests/test_single_r12_remediation.py::test_source_registered_financial_readback_has_native_natural_scope[primary-100 credits is the maximum.-Our total spending limit is 100 credits]
+FAILED tests/test_single_r12_remediation.py::test_source_registered_financial_readback_has_native_natural_scope[alternate-At most 100 credits.-Our total spending limit is 100 credits]
+FAILED tests/test_single_r12_remediation.py::test_source_registered_financial_readback_has_native_natural_scope[alternate-At most 100 credits, thanks!-Our total spending limit is 100 credits]
+FAILED tests/test_single_r12_remediation.py::test_source_registered_financial_readback_has_native_natural_scope[alternate-I can spend up to 100 credits.-Our total spending limit is 100 credits]
+FAILED tests/test_single_r12_remediation.py::test_source_registered_financial_readback_has_native_natural_scope[alternate-My limit is 100 credits.-Our total spending limit is 100 credits]
+FAILED tests/test_single_r12_remediation.py::test_source_registered_financial_readback_has_native_natural_scope[alternate-100 credits is the maximum.-Our total spending limit is 100 credits]
+FAILED tests/test_single_r12_remediation.py::test_actual_whole_cart_purchase_scope_is_preserved[primary-Checkout the cart. Ends the session.]
+FAILED tests/test_single_r12_remediation.py::test_actual_whole_cart_purchase_scope_is_preserved[primary-Complete the purchase of the cart contents. Ends the session.]
+FAILED tests/test_single_r12_remediation.py::test_actual_whole_cart_purchase_scope_is_preserved[primary-Submit the order for everything in the basket.]
+FAILED tests/test_single_r12_remediation.py::test_actual_whole_cart_purchase_scope_is_preserved[alternate-Checkout the cart. Ends the session.]
+14 failed, 80 passed in 7.76s

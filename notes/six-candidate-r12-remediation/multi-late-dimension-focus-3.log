@@ -1,0 +1,32 @@
+.........F...............F.............................................  [100%]
+=================================== FAILURES ===================================
+_ test_bare_dimension_staging_cannot_clear_false_wrong_scope_or_independent_money[agent.py-false_relation] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+adverse = 'false_relation'
+
+    @pytest.mark.parametrize('adverse',['no','false_relation','wrong_unit','financial_head','foreign_sibling','same_unit_sibling','outer_no','outer_refusal','outer_reject','conditional','comma_scope','numeric_prefix','multiitem','not','or','optional'])
+    def test_bare_dimension_staging_cannot_clear_false_wrong_scope_or_independent_money(target,adverse):
+        query,request,product=dimension_case()
+>       if adverse=='false_relation':product['attributes']['capacity']=9000
+                                     ^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'attributes'
+
+tests/test_multi_r12_source_ownership_regressions.py:37: KeyError
+_ test_bare_dimension_staging_cannot_clear_false_wrong_scope_or_independent_money[alternate.py-false_relation] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+adverse = 'false_relation'
+
+    @pytest.mark.parametrize('adverse',['no','false_relation','wrong_unit','financial_head','foreign_sibling','same_unit_sibling','outer_no','outer_refusal','outer_reject','conditional','comma_scope','numeric_prefix','multiitem','not','or','optional'])
+    def test_bare_dimension_staging_cannot_clear_false_wrong_scope_or_independent_money(target,adverse):
+        query,request,product=dimension_case()
+>       if adverse=='false_relation':product['attributes']['capacity']=9000
+                                     ^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'attributes'
+
+tests/test_multi_r12_source_ownership_regressions.py:37: KeyError
+=========================== short test summary info ============================
+FAILED tests/test_multi_r12_source_ownership_regressions.py::test_bare_dimension_staging_cannot_clear_false_wrong_scope_or_independent_money[agent.py-false_relation]
+FAILED tests/test_multi_r12_source_ownership_regressions.py::test_bare_dimension_staging_cannot_clear_false_wrong_scope_or_independent_money[alternate.py-false_relation]
+2 failed, 69 passed in 4.83s

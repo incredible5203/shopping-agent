@@ -1,0 +1,65 @@
+........................................................................ [ 24%]
+.....................................F...............................F.F [ 48%]
+........................................................................ [ 72%]
+........................................................................ [ 96%]
+.........                                                                [100%]
+=================================== FAILURES ===================================
+__________ test_ordered_meaning_answer_is_effective_and_not_repeated ___________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7bc5a554e780>
+
+    def test_ordered_meaning_answer_is_effective_and_not_repeated(monkeypatch):
+        world=f.World(products=[f.product(attributes={'capacity':'20000mAh'})],constraints=[condition('cap','capacity',10000,'at least 10000 mAh',op='ge',unit='mAh')],query_extra='Require at least 10000 mAh.',replies=['Yes.'])
+        execute(monkeypatch,world)
+>       assert world.purchases and sum(r['name']=='AskShopper' for r in world.calls)==1
+E       assert ([])
+E        +  where [] = <test_independent_family_contracts.World object at 0x7bc5a554e7b0>.purchases
+
+tests/test_multi_v2_remediation.py:73: AssertionError
+_ test_natural_fact_answer_resolves_the_exact_comparison[agent.py-20000mAh-10000-ge-mAh-Yes, 20000mAh is plenty.] _
+
+engine = <module 'multi_six_agent_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7bc5a44f6b70>
+actual = '20000mAh', expected = 10000, op = 'ge', unit = 'mAh'
+answer = 'Yes, 20000mAh is plenty.'
+
+    @pytest.mark.parametrize('actual,expected,op,unit,answer',[('20000mAh',10000,'ge','mAh','Yes, 20000mAh is plenty.'),('steel','plastic','ne','','Yes, steel is not plastic.')])
+    def test_natural_fact_answer_resolves_the_exact_comparison(engine,monkeypatch,actual,expected,op,unit,answer):
+        field='capacity' if unit else 'material';quote='at least 10000 mAh' if unit else 'not plastic'
+        world=f.World(products=[f.product(attributes={field:actual})],constraints=[condition('need',field,expected,quote,op=op,unit=unit)],query_extra='Require '+quote+'.',replies=[answer])
+        world.query='Buy one widget within 100 credits. Require '+quote+'. Use at most four questions.'
+        def reply(context,value,system):
+            if 'actually opened listing' in system:value['values']=[]
+            return value
+        run(monkeypatch,engine,world,reply=reply)
+>       assert world.purchases
+E       assert []
+E        +  where [] = <test_independent_family_contracts.World object at 0x7bc5a44f4890>.purchases
+
+tests/test_multi_six_remediation.py:95: AssertionError
+_ test_natural_fact_answer_resolves_the_exact_comparison[alternate.py-20000mAh-10000-ge-mAh-Yes, 20000mAh is plenty.] _
+
+engine = <module 'multi_six_alternate_py' from '/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7bc5a5145010>
+actual = '20000mAh', expected = 10000, op = 'ge', unit = 'mAh'
+answer = 'Yes, 20000mAh is plenty.'
+
+    @pytest.mark.parametrize('actual,expected,op,unit,answer',[('20000mAh',10000,'ge','mAh','Yes, 20000mAh is plenty.'),('steel','plastic','ne','','Yes, steel is not plastic.')])
+    def test_natural_fact_answer_resolves_the_exact_comparison(engine,monkeypatch,actual,expected,op,unit,answer):
+        field='capacity' if unit else 'material';quote='at least 10000 mAh' if unit else 'not plastic'
+        world=f.World(products=[f.product(attributes={field:actual})],constraints=[condition('need',field,expected,quote,op=op,unit=unit)],query_extra='Require '+quote+'.',replies=[answer])
+        world.query='Buy one widget within 100 credits. Require '+quote+'. Use at most four questions.'
+        def reply(context,value,system):
+            if 'actually opened listing' in system:value['values']=[]
+            return value
+        run(monkeypatch,engine,world,reply=reply)
+>       assert world.purchases
+E       assert []
+E        +  where [] = <test_independent_family_contracts.World object at 0x7bc5a5146a80>.purchases
+
+tests/test_multi_six_remediation.py:95: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_v2_remediation.py::test_ordered_meaning_answer_is_effective_and_not_repeated
+FAILED tests/test_multi_six_remediation.py::test_natural_fact_answer_resolves_the_exact_comparison[agent.py-20000mAh-10000-ge-mAh-Yes, 20000mAh is plenty.]
+FAILED tests/test_multi_six_remediation.py::test_natural_fact_answer_resolves_the_exact_comparison[alternate.py-20000mAh-10000-ge-mAh-Yes, 20000mAh is plenty.]
+3 failed, 294 passed in 29.69s

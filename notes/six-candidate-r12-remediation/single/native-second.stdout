@@ -1,0 +1,192 @@
+........................................................................ [ 64%]
+............................F.....F...F.                                 [100%]
+=================================== FAILURES ===================================
+_ test_selected_offer_contingency_cannot_become_global_tier_exhaustion[primary-visible_preferred] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7949bc769d30>
+scope = 'visible_preferred'
+
+    @pytest.mark.parametrize('scope', ['selected','global','visible_preferred','stale','wrong_target','global_cheapest'])
+    def test_selected_offer_contingency_cannot_become_global_tier_exhaustion(candidate, monkeypatch, scope):
+        def transform(value, context):
+            if 'query' in context:
+                source=context['query'][context['query'].index('If '):]
+                value['fallbacks'][0]['trigger']={'kind':'selected_offer_loss','quote':source,'next_tier':1}
+                if scope=='global_cheapest':
+                    value['objective']={'mode':'lexicographic','scope':'item','criteria':[{'field':'@price','direction':'min'}],'global':True,'quote':'cheapest'}
+            return value
+        world=RecordedTF6World('stockout')
+        if scope=='global':
+            world.query=world.query.replace('If that exact color/model disappears', 'If every eligible preferred offer disappears')
+        if scope=='global_cheapest': world.query+=' Choose the cheapest eligible item.'
+        if scope=='visible_preferred':
+            other=copy.deepcopy(world.products[0]);other['product_id']='other';other['variants'][0]['sku']='other-red'
+            world.products.append(other)
+        ordinary=world.handle
+        def handle(name,args):
+            if scope in {'stale','wrong_target'} and name=='add_to_cart':
+                mode=world.mode;world.mode='normal';out=ordinary(name,args);world.mode=mode
+                out['market_event']={'kind':'stockout','target':{'product_id':args['product_id'] if scope=='stale' else 'another', 'sku':args['sku'] if scope=='stale' else 'another-sku'},'in_stock_after':False}
+                return out
+            out=ordinary(name,args)
+            if name in {'search','filter'}:
+                out.pop('total',None);out.pop('complete',None)
+            return out
+        world.handle=handle
+        client,events=run_recorded_tf6(candidate,BindingPatch(monkeypatch,transform),world)
+        if scope=='selected':
+            assert world.orders and world.orders[-1]['sku']=='h2-b', (world.calls,events)
+        elif scope in {'global','global_cheapest'}:
+            assert not world.orders, (world.calls,events)
+        elif world.orders:
+>           assert world.orders[-1]['sku'] in {'h1-r','other-red'}
+E           AssertionError: assert 'h2-b' in {'h1-r', 'other-red'}
+
+tests/test_single_r12_remediation.py:207: AssertionError
+_ test_selected_offer_contingency_cannot_become_global_tier_exhaustion[alternate-visible_preferred] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7949bc768da0>
+scope = 'visible_preferred'
+
+    @pytest.mark.parametrize('scope', ['selected','global','visible_preferred','stale','wrong_target','global_cheapest'])
+    def test_selected_offer_contingency_cannot_become_global_tier_exhaustion(candidate, monkeypatch, scope):
+        def transform(value, context):
+            if 'query' in context:
+                source=context['query'][context['query'].index('If '):]
+                value['fallbacks'][0]['trigger']={'kind':'selected_offer_loss','quote':source,'next_tier':1}
+                if scope=='global_cheapest':
+                    value['objective']={'mode':'lexicographic','scope':'item','criteria':[{'field':'@price','direction':'min'}],'global':True,'quote':'cheapest'}
+            return value
+        world=RecordedTF6World('stockout')
+        if scope=='global':
+            world.query=world.query.replace('If that exact color/model disappears', 'If every eligible preferred offer disappears')
+        if scope=='global_cheapest': world.query+=' Choose the cheapest eligible item.'
+        if scope=='visible_preferred':
+            other=copy.deepcopy(world.products[0]);other['product_id']='other';other['variants'][0]['sku']='other-red'
+            world.products.append(other)
+        ordinary=world.handle
+        def handle(name,args):
+            if scope in {'stale','wrong_target'} and name=='add_to_cart':
+                mode=world.mode;world.mode='normal';out=ordinary(name,args);world.mode=mode
+                out['market_event']={'kind':'stockout','target':{'product_id':args['product_id'] if scope=='stale' else 'another', 'sku':args['sku'] if scope=='stale' else 'another-sku'},'in_stock_after':False}
+                return out
+            out=ordinary(name,args)
+            if name in {'search','filter'}:
+                out.pop('total',None);out.pop('complete',None)
+            return out
+        world.handle=handle
+        client,events=run_recorded_tf6(candidate,BindingPatch(monkeypatch,transform),world)
+        if scope=='selected':
+            assert world.orders and world.orders[-1]['sku']=='h2-b', (world.calls,events)
+        elif scope in {'global','global_cheapest'}:
+            assert not world.orders, (world.calls,events)
+        elif world.orders:
+>           assert world.orders[-1]['sku'] in {'h1-r','other-red'}
+E           AssertionError: assert 'h2-b' in {'h1-r', 'other-red'}
+
+tests/test_single_r12_remediation.py:207: AssertionError
+_ test_complete_catalog_over_budget_preferred_offer_does_not_block_affordable_fallback[primary] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7949bb4fde20>
+
+    def test_complete_catalog_over_budget_preferred_offer_does_not_block_affordable_fallback(candidate, monkeypatch):
+        world=RecordedTF6World()
+        ordinary=world.handle
+        def handle(name,args):
+            if name=='add_to_cart' and args.get('sku')=='h1-r':
+                world.variant('h1','h1-r')[1]['price']=499
+            return ordinary(name,args)
+        world.handle=handle
+>       client,events=run_recorded_tf6(candidate,monkeypatch,world)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_single_r12_remediation.py:218: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+agent = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7949bb4fde20>
+world = <r3_tf6_world.RecordedTF6World object at 0x7949bb4fe4e0>
+
+    def run_recorded_tf6(agent, monkeypatch, world):
+        """Interpret the complete recorded request against actual fixture evidence.
+    
+        The adapter witnesses parent identity through @title and variant color
+        through its own options. It neither invents shared model attributes nor
+        imports a known winning product identity into the request compiler.
+        """
+        class Proxy(TraceProxy):
+            def output(self,payload):
+                context=json.loads(payload['messages'][-1]['content'])
+                if 'query' in context and 'tools' in context:
+                    assert context['query']==world.query
+                    return {'complete':True,'coverage_complete':True,
+                            'items':[{'id':'1','kind':'headphones','quote':'headphones','quantity':1,'generic':False,
+                                      'constraints':[{'id':'model','field':'@title','op':'eq','value':'BL22B','unit':'','hard':False,'quote':'BL22B'},
+                                                     {'id':'color','field':'options','op':'eq','value':'red','unit':'','hard':False,'quote':'red'}]}],
+                            'rules':{'budget':459,'budget_strict':True,'money_unit':'PHP','questions_limit':0 if world.query.endswith('Do not ask any questions.') else 4,'requires_quote':False},
+                            'objective':{'mode':'none','scope':'item','criteria':[],'global':False,'quote':''},
+                            'tools':[{'name':'search','role':'search','args':{},'paths':{'query':['query']}},
+                                     {'name':'view','role':'detail','args':{},'paths':{'id':['product_id']}},
+                                     {'name':'inspect_cart','role':'cart_view','args':{},'paths':{}},
+                                     {'name':'add_to_cart','role':'cart_add','args':{},'paths':{'id':['product_id'],'sku':['sku']}},
+                                     {'name':'remove_from_cart','role':'cart_remove','args':{},'paths':{'id':['product_id'],'sku':['sku']}},
+                                     {'name':'message','role':'message','args':{},'paths':{'message':['content']}},
+                                     {'name':'place_test_order','role':'buy','args':{},'paths':{'id':['product_id'],'sku':['sku']}}],
+                            'searches':[{'item':'1','tool':'search','args':{'query':'headphones'}}],
+                            'procedures':[],
+                            'fallbacks':[{'item':'1','quote':'try another color of the same model before changing models','tiers':[{'conditions':['model','color']},{'conditions':['model']},{'conditions':[]}]}]}
+                if 'observation' in context and 'tool' in context:
+                    observation=context['observation']
+                    result={'records':[]}
+                    if isinstance(observation,dict) and 'results' in observation:
+                        result['records']=[{'path':['results',i],'id_path':['product_id'],'title_path':['title']} for i,_ in enumerate(observation['results'])]
+                        result['coverage']={'item':'1','ids_path':['results'],'id_path':['product_id'],'total_path':['total'],
+                                            'returned_path':['returned'],'complete_path':['complete']}
+                    if isinstance(observation,dict) and 'variants' in observation:
+                        result['records']=[{'path':[],'id_path':['product_id'],'title_path':['title'],'variants_path':['variants'],
+                                            'sku_path':['sku'],'price_path':['price'],'currency_path':['currency'],'stock_path':['in_stock'],
+                                            'attributes_path':['attributes']}]
+                    if isinstance(observation,dict) and 'cart' in observation:
+                        result['cost']={'lines_path':['cart'],'id_path':['product_id'],'sku_path':['sku'],'quantity_path':['quantity'],
+                                        'total_path':['total'],'unit_path':['currency'],'charges_path':['mandatory_charges']}
+                    if isinstance(observation,dict) and 'market_event' in observation:
+                        result['events']=[{'kind':'stock','path':['market_event'],'id':observation['market_event']['target']['product_id']}]
+                    return result
+                if 'listing' in context:
+                    listing=context['listing'];raw=listing['raw']
+                    title=raw.get('title','')
+                    index=next(i for i,row in enumerate(raw['variants']) if row['sku']==listing['sku'])
+                    variant=raw['variants'][index]
+                    result={'relations':[{'item':'1','id':listing['id'],'sku':listing['sku'],'member':'headphones' in title,
+                                          'preserved_qualifiers':True,'contradictions':[],
+                                          'evidence':[{'path':['title'],'quote':title}],
+                                          'values':[{'condition':'model','actual':title,'expected':'BL22B',
+                                                     'relation':'equal' if 'BL22B' in title.split() else 'different','path':['title'],'quote':title},
+                                                    {'condition':'color','actual':variant['options'],'expected':'red',
+                                                     'relation':'equal' if variant['options']=='red' else 'different','path':['variants',index,'options'],'quote':variant['options']}]}]}
+                    if getattr(world,'relation_hook',None):world.relation_hook(result,raw)
+                    return result
+                if 'question' in context and 'reply' in context:
+                    reply=context['reply']
+                    return {'answers':[{'id':context['question']['id'],'answer':True,'quote':reply}],
+                            'changes':[],'conditions':[],'no_preference':reply=='No preference.',
+                            'source_clauses':[{'quote':reply,'kind':'no_preference' if reply=='No preference.' else 'answer'}]}
+                return {}
+        proxy=Proxy('single_precision',world)
+        monkeypatch.setattr(agent,'ProxyClient',lambda **kw:proxy)
+        events=[]
+        agent.run_episode(world.episode(),telemetry=events)
+>       assert not any(e.get('error_class') in {'TypeError','AttributeError','IndexError'} for e in events),events
+E       AssertionError: [{'event': 'context_budget', 'family': 'single_precision', 'step': 0, 'stage': 'compile', ...}, {'event': 'compiled', ...ge': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...]
+E       assert not True
+E        +  where True = any(<generator object run_recorded_tf6.<locals>.<genexpr> at 0x7949bc324860>)
+
+tests/test_single_r3_remediation.py:318: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_single_r12_remediation.py::test_selected_offer_contingency_cannot_become_global_tier_exhaustion[primary-visible_preferred]
+FAILED tests/test_single_r12_remediation.py::test_selected_offer_contingency_cannot_become_global_tier_exhaustion[alternate-visible_preferred]
+FAILED tests/test_single_r12_remediation.py::test_complete_catalog_over_budget_preferred_offer_does_not_block_affordable_fallback[primary]
+3 failed, 109 passed in 10.12s

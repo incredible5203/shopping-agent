@@ -1,0 +1,2948 @@
+{
+  "cases_per_slot": 20,
+  "entrypoints": 80,
+  "scope": "Scripted native finite development comparison, not model accuracy, paid savings or race score.",
+  "source_hashes": {
+    "agent.py": "b4fe8669b6ab0e5c44a485894bb52351481f67e1722ef1ab79a5846989809bdf",
+    "alternate.py": "10c9a9027632d40e5c2258812bd02d43ae9a3cce25e6821207efd17b7aba5a3b"
+  },
+  "control_hashes": {
+    "agent.py": "8e612a51408aa9ab3ba432ed4fce995edd4fb4163cde18e7083779f09f222ef7",
+    "alternate.py": "b478e004f85a065f8191f1c3eb27ba3dc912503420d34aa36a869bb4e2c044f2"
+  },
+  "rows": [
+    {
+      "slot": "S0",
+      "case": "normal-limit:6",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": true,
+        "steps": 6,
+        "inference": 7,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 6,
+            "stage": "commit",
+            "outcome": "finished",
+            "calls": 7,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 6,
+        "inference": 7,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 6,
+            "stage": "commit",
+            "outcome": "finished",
+            "calls": 7,
+            "request_revision": 0
+          }
+        ]
+      },
+      "jointly_bought": true,
+      "delta_steps_if_jointly_bought": 0,
+      "delta_inference_if_jointly_bought": 0
+    },
+    {
+      "slot": "S0",
+      "case": "normal-limit:7",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": true,
+        "steps": 7,
+        "inference": 9,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 7,
+            "stage": "commit",
+            "outcome": "finished",
+            "calls": 9,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 7,
+        "inference": 9,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 7,
+            "stage": "commit",
+            "outcome": "finished",
+            "calls": 9,
+            "request_revision": 0
+          }
+        ]
+      },
+      "jointly_bought": true,
+      "delta_steps_if_jointly_bought": 0,
+      "delta_inference_if_jointly_bought": 0
+    },
+    {
+      "slot": "S0",
+      "case": "normal-limit:8",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": true,
+        "steps": 8,
+        "inference": 11,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 8,
+            "stage": "commit",
+            "outcome": "finished",
+            "calls": 11,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 8,
+        "inference": 11,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 8,
+            "stage": "commit",
+            "outcome": "finished",
+            "calls": 11,
+            "request_revision": 0
+          }
+        ]
+      },
+      "jointly_bought": true,
+      "delta_steps_if_jointly_bought": 0,
+      "delta_inference_if_jointly_bought": 0
+    },
+    {
+      "slot": "S0",
+      "case": "normal-limit:9",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": true,
+        "steps": 9,
+        "inference": 12,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 9,
+            "stage": "commit",
+            "outcome": "finished",
+            "calls": 12,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 9,
+        "inference": 12,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 9,
+            "stage": "commit",
+            "outcome": "finished",
+            "calls": 12,
+            "request_revision": 0
+          }
+        ]
+      },
+      "jointly_bought": true,
+      "delta_steps_if_jointly_bought": 0,
+      "delta_inference_if_jointly_bought": 0
+    },
+    {
+      "slot": "S0",
+      "case": "normal-limit:10",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": true,
+        "steps": 9,
+        "inference": 12,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 9,
+            "stage": "commit",
+            "outcome": "finished",
+            "calls": 12,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 9,
+        "inference": 12,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 9,
+            "stage": "commit",
+            "outcome": "finished",
+            "calls": 12,
+            "request_revision": 0
+          }
+        ]
+      },
+      "jointly_bought": true,
+      "delta_steps_if_jointly_bought": 0,
+      "delta_inference_if_jointly_bought": 0
+    },
+    {
+      "slot": "S0",
+      "case": "normal-limit:11",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": true,
+        "steps": 9,
+        "inference": 12,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 9,
+            "stage": "commit",
+            "outcome": "finished",
+            "calls": 12,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 9,
+        "inference": 12,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 9,
+            "stage": "commit",
+            "outcome": "finished",
+            "calls": 12,
+            "request_revision": 0
+          }
+        ]
+      },
+      "jointly_bought": true,
+      "delta_steps_if_jointly_bought": 0,
+      "delta_inference_if_jointly_bought": 0
+    },
+    {
+      "slot": "S0",
+      "case": "normal-limit:12",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": true,
+        "steps": 9,
+        "inference": 12,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 9,
+            "stage": "commit",
+            "outcome": "finished",
+            "calls": 12,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 9,
+        "inference": 12,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 9,
+            "stage": "commit",
+            "outcome": "finished",
+            "calls": 12,
+            "request_revision": 0
+          }
+        ]
+      },
+      "jointly_bought": true,
+      "delta_steps_if_jointly_bought": 0,
+      "delta_inference_if_jointly_bought": 0
+    },
+    {
+      "slot": "S0",
+      "case": "normal-limit:13",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": true,
+        "steps": 9,
+        "inference": 12,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 9,
+            "stage": "commit",
+            "outcome": "finished",
+            "calls": 12,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 9,
+        "inference": 12,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 9,
+            "stage": "commit",
+            "outcome": "finished",
+            "calls": 12,
+            "request_revision": 0
+          }
+        ]
+      },
+      "jointly_bought": true,
+      "delta_steps_if_jointly_bought": 0,
+      "delta_inference_if_jointly_bought": 0
+    },
+    {
+      "slot": "S0",
+      "case": "normal-limit:14",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": true,
+        "steps": 9,
+        "inference": 12,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 9,
+            "stage": "commit",
+            "outcome": "finished",
+            "calls": 12,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 9,
+        "inference": 12,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 9,
+            "stage": "commit",
+            "outcome": "finished",
+            "calls": 12,
+            "request_revision": 0
+          }
+        ]
+      },
+      "jointly_bought": true,
+      "delta_steps_if_jointly_bought": 0,
+      "delta_inference_if_jointly_bought": 0
+    },
+    {
+      "slot": "S0",
+      "case": "normal",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": true,
+        "steps": 9,
+        "inference": 12,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 9,
+            "stage": "commit",
+            "outcome": "finished",
+            "calls": 12,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 9,
+        "inference": 12,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 9,
+            "stage": "commit",
+            "outcome": "finished",
+            "calls": 12,
+            "request_revision": 0
+          }
+        ]
+      },
+      "jointly_bought": true,
+      "delta_steps_if_jointly_bought": 0,
+      "delta_inference_if_jointly_bought": 0
+    },
+    {
+      "slot": "S0",
+      "case": "stockout-complete",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": true,
+        "steps": 14,
+        "inference": 17,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h2",
+            "sku": "h2-b",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "remove_from_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "search",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 14,
+            "stage": "commit",
+            "outcome": "finished",
+            "calls": 17,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 14,
+        "inference": 17,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h2",
+            "sku": "h2-b",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "remove_from_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "search",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 14,
+            "stage": "commit",
+            "outcome": "finished",
+            "calls": 17,
+            "request_revision": 0
+          }
+        ]
+      },
+      "jointly_bought": true,
+      "delta_steps_if_jointly_bought": 0,
+      "delta_inference_if_jointly_bought": 0
+    },
+    {
+      "slot": "S0",
+      "case": "stockout-local-trigger",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": false,
+        "steps": 12,
+        "inference": 17,
+        "messages": 0,
+        "orders": [],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "remove_from_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "search"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 12,
+            "stage": "resolve",
+            "outcome": "unresolved",
+            "calls": 17,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 13,
+        "inference": 16,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h2",
+            "sku": "h2-b",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "remove_from_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 13,
+            "stage": "commit",
+            "outcome": "finished",
+            "calls": 16,
+            "request_revision": 0
+          }
+        ]
+      },
+      "jointly_bought": false,
+      "delta_steps_if_jointly_bought": null,
+      "delta_inference_if_jointly_bought": null
+    },
+    {
+      "slot": "S0",
+      "case": "rank-adverse-id",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": true,
+        "steps": 9,
+        "inference": 12,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "z99",
+            "sku": "z99-sku",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 9,
+            "stage": "commit",
+            "outcome": "finished",
+            "calls": 12,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 9,
+        "inference": 12,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "z99",
+            "sku": "z99-sku",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 9,
+            "stage": "commit",
+            "outcome": "finished",
+            "calls": 12,
+            "request_revision": 0
+          }
+        ]
+      },
+      "jointly_bought": true,
+      "delta_steps_if_jointly_bought": 0,
+      "delta_inference_if_jointly_bought": 0
+    },
+    {
+      "slot": "S0",
+      "case": "rank-renamed",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": true,
+        "steps": 9,
+        "inference": 12,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "q0",
+            "sku": "q0-sku",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 9,
+            "stage": "commit",
+            "outcome": "finished",
+            "calls": 12,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 9,
+        "inference": 12,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "q0",
+            "sku": "q0-sku",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 9,
+            "stage": "commit",
+            "outcome": "finished",
+            "calls": 12,
+            "request_revision": 0
+          }
+        ]
+      },
+      "jointly_bought": true,
+      "delta_steps_if_jointly_bought": 0,
+      "delta_inference_if_jointly_bought": 0
+    },
+    {
+      "slot": "S0",
+      "case": "money:fresh-upper",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": false,
+        "steps": 1,
+        "inference": 2,
+        "messages": 1,
+        "orders": [],
+        "actions": [
+          "AskShopper"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 1,
+            "stage": "budget_meaning",
+            "outcome": "unresolved",
+            "calls": 2,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 6,
+        "inference": 6,
+        "messages": 2,
+        "orders": [
+          {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        ],
+        "actions": [
+          "AskShopper",
+          "FindItems",
+          "ReadItem",
+          "AskShopper",
+          "ReadItem",
+          "Finish"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 6,
+            "stage": "commit",
+            "outcome": "finished",
+            "calls": 6,
+            "request_revision": 1
+          }
+        ]
+      },
+      "jointly_bought": false,
+      "delta_steps_if_jointly_bought": null,
+      "delta_inference_if_jointly_bought": null
+    },
+    {
+      "slot": "S0",
+      "case": "money:composed-source",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": false,
+        "steps": 1,
+        "inference": 2,
+        "messages": 1,
+        "orders": [],
+        "actions": [
+          "AskShopper"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 1,
+            "stage": "budget_meaning",
+            "outcome": "unresolved",
+            "calls": 2,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 6,
+        "inference": 6,
+        "messages": 2,
+        "orders": [
+          {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        ],
+        "actions": [
+          "AskShopper",
+          "FindItems",
+          "ReadItem",
+          "AskShopper",
+          "ReadItem",
+          "Finish"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 6,
+            "stage": "commit",
+            "outcome": "finished",
+            "calls": 6,
+            "request_revision": 1
+          }
+        ]
+      },
+      "jointly_bought": false,
+      "delta_steps_if_jointly_bought": null,
+      "delta_inference_if_jointly_bought": null
+    },
+    {
+      "slot": "S0",
+      "case": "money:polite",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": false,
+        "steps": 1,
+        "inference": 2,
+        "messages": 1,
+        "orders": [],
+        "actions": [
+          "AskShopper"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 1,
+            "stage": "budget_meaning",
+            "outcome": "unresolved",
+            "calls": 2,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 6,
+        "inference": 6,
+        "messages": 2,
+        "orders": [
+          {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        ],
+        "actions": [
+          "AskShopper",
+          "FindItems",
+          "ReadItem",
+          "AskShopper",
+          "ReadItem",
+          "Finish"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 6,
+            "stage": "commit",
+            "outcome": "finished",
+            "calls": 6,
+            "request_revision": 1
+          }
+        ]
+      },
+      "jointly_bought": false,
+      "delta_steps_if_jointly_bought": null,
+      "delta_inference_if_jointly_bought": null
+    },
+    {
+      "slot": "S0",
+      "case": "money:approx-new-bound",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": false,
+        "steps": 1,
+        "inference": 2,
+        "messages": 1,
+        "orders": [],
+        "actions": [
+          "AskShopper"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 1,
+            "stage": "budget_meaning",
+            "outcome": "unresolved",
+            "calls": 2,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 6,
+        "inference": 6,
+        "messages": 2,
+        "orders": [
+          {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        ],
+        "actions": [
+          "AskShopper",
+          "FindItems",
+          "ReadItem",
+          "AskShopper",
+          "ReadItem",
+          "Finish"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 6,
+            "stage": "commit",
+            "outcome": "finished",
+            "calls": 6,
+            "request_revision": 1
+          }
+        ]
+      },
+      "jointly_bought": false,
+      "delta_steps_if_jointly_bought": null,
+      "delta_inference_if_jointly_bought": null
+    },
+    {
+      "slot": "S0",
+      "case": "money:known-cap-wrong-value",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": false,
+        "steps": 1,
+        "inference": 2,
+        "messages": 1,
+        "orders": [],
+        "actions": [
+          "AskShopper"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 1,
+            "stage": "budget_meaning",
+            "outcome": "unresolved",
+            "calls": 2,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": false,
+        "steps": 1,
+        "inference": 2,
+        "messages": 1,
+        "orders": [],
+        "actions": [
+          "AskShopper"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 1,
+            "stage": "budget_meaning",
+            "outcome": "unresolved",
+            "calls": 2,
+            "request_revision": 0
+          }
+        ]
+      },
+      "jointly_bought": false,
+      "delta_steps_if_jointly_bought": null,
+      "delta_inference_if_jointly_bought": null
+    },
+    {
+      "slot": "S0",
+      "case": "money:independent-duty",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": false,
+        "steps": 1,
+        "inference": 2,
+        "messages": 1,
+        "orders": [],
+        "actions": [
+          "AskShopper"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 1,
+            "stage": "budget_meaning",
+            "outcome": "unresolved",
+            "calls": 2,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": false,
+        "steps": 1,
+        "inference": 2,
+        "messages": 1,
+        "orders": [],
+        "actions": [
+          "AskShopper"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "step": 1,
+            "stage": "budget_meaning",
+            "outcome": "unresolved",
+            "calls": 2,
+            "request_revision": 0
+          }
+        ]
+      },
+      "jointly_bought": false,
+      "delta_steps_if_jointly_bought": null,
+      "delta_inference_if_jointly_bought": null
+    },
+    {
+      "slot": "S1",
+      "case": "normal-limit:6",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": false,
+        "steps": 6,
+        "inference": 8,
+        "messages": 0,
+        "orders": [],
+        "actions": [
+          "search",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v13",
+            "step": 6,
+            "outcome": "unresolved",
+            "calls": 8,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": false,
+        "steps": 6,
+        "inference": 8,
+        "messages": 0,
+        "orders": [],
+        "actions": [
+          "search",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v14",
+            "step": 6,
+            "outcome": "unresolved",
+            "calls": 8,
+            "request_revision": 0
+          }
+        ]
+      },
+      "jointly_bought": false,
+      "delta_steps_if_jointly_bought": null,
+      "delta_inference_if_jointly_bought": null
+    },
+    {
+      "slot": "S1",
+      "case": "normal-limit:7",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": true,
+        "steps": 7,
+        "inference": 8,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v13",
+            "step": 7,
+            "outcome": "finished",
+            "calls": 8,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 7,
+        "inference": 8,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v14",
+            "step": 7,
+            "outcome": "finished",
+            "calls": 8,
+            "request_revision": 0
+          }
+        ]
+      },
+      "jointly_bought": true,
+      "delta_steps_if_jointly_bought": 0,
+      "delta_inference_if_jointly_bought": 0
+    },
+    {
+      "slot": "S1",
+      "case": "normal-limit:8",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": true,
+        "steps": 7,
+        "inference": 8,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v13",
+            "step": 7,
+            "outcome": "finished",
+            "calls": 8,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 7,
+        "inference": 8,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v14",
+            "step": 7,
+            "outcome": "finished",
+            "calls": 8,
+            "request_revision": 0
+          }
+        ]
+      },
+      "jointly_bought": true,
+      "delta_steps_if_jointly_bought": 0,
+      "delta_inference_if_jointly_bought": 0
+    },
+    {
+      "slot": "S1",
+      "case": "normal-limit:9",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": true,
+        "steps": 8,
+        "inference": 10,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v13",
+            "step": 8,
+            "outcome": "finished",
+            "calls": 10,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 8,
+        "inference": 10,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v14",
+            "step": 8,
+            "outcome": "finished",
+            "calls": 10,
+            "request_revision": 0
+          }
+        ]
+      },
+      "jointly_bought": true,
+      "delta_steps_if_jointly_bought": 0,
+      "delta_inference_if_jointly_bought": 0
+    },
+    {
+      "slot": "S1",
+      "case": "normal-limit:10",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": true,
+        "steps": 8,
+        "inference": 10,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v13",
+            "step": 8,
+            "outcome": "finished",
+            "calls": 10,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 8,
+        "inference": 10,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v14",
+            "step": 8,
+            "outcome": "finished",
+            "calls": 10,
+            "request_revision": 0
+          }
+        ]
+      },
+      "jointly_bought": true,
+      "delta_steps_if_jointly_bought": 0,
+      "delta_inference_if_jointly_bought": 0
+    },
+    {
+      "slot": "S1",
+      "case": "normal-limit:11",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": true,
+        "steps": 9,
+        "inference": 12,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v13",
+            "step": 9,
+            "outcome": "finished",
+            "calls": 12,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 9,
+        "inference": 12,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v14",
+            "step": 9,
+            "outcome": "finished",
+            "calls": 12,
+            "request_revision": 0
+          }
+        ]
+      },
+      "jointly_bought": true,
+      "delta_steps_if_jointly_bought": 0,
+      "delta_inference_if_jointly_bought": 0
+    },
+    {
+      "slot": "S1",
+      "case": "normal-limit:12",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": true,
+        "steps": 9,
+        "inference": 12,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v13",
+            "step": 9,
+            "outcome": "finished",
+            "calls": 12,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 9,
+        "inference": 12,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v14",
+            "step": 9,
+            "outcome": "finished",
+            "calls": 12,
+            "request_revision": 0
+          }
+        ]
+      },
+      "jointly_bought": true,
+      "delta_steps_if_jointly_bought": 0,
+      "delta_inference_if_jointly_bought": 0
+    },
+    {
+      "slot": "S1",
+      "case": "normal-limit:13",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": true,
+        "steps": 9,
+        "inference": 12,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v13",
+            "step": 9,
+            "outcome": "finished",
+            "calls": 12,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 9,
+        "inference": 12,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v14",
+            "step": 9,
+            "outcome": "finished",
+            "calls": 12,
+            "request_revision": 0
+          }
+        ]
+      },
+      "jointly_bought": true,
+      "delta_steps_if_jointly_bought": 0,
+      "delta_inference_if_jointly_bought": 0
+    },
+    {
+      "slot": "S1",
+      "case": "normal-limit:14",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": true,
+        "steps": 9,
+        "inference": 12,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v13",
+            "step": 9,
+            "outcome": "finished",
+            "calls": 12,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 9,
+        "inference": 12,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v14",
+            "step": 9,
+            "outcome": "finished",
+            "calls": 12,
+            "request_revision": 0
+          }
+        ]
+      },
+      "jointly_bought": true,
+      "delta_steps_if_jointly_bought": 0,
+      "delta_inference_if_jointly_bought": 0
+    },
+    {
+      "slot": "S1",
+      "case": "normal",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": true,
+        "steps": 9,
+        "inference": 12,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v13",
+            "step": 9,
+            "outcome": "finished",
+            "calls": 12,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 9,
+        "inference": 12,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h1",
+            "sku": "h1-r",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v14",
+            "step": 9,
+            "outcome": "finished",
+            "calls": 12,
+            "request_revision": 0
+          }
+        ]
+      },
+      "jointly_bought": true,
+      "delta_steps_if_jointly_bought": 0,
+      "delta_inference_if_jointly_bought": 0
+    },
+    {
+      "slot": "S1",
+      "case": "stockout-complete",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": true,
+        "steps": 14,
+        "inference": 18,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h2",
+            "sku": "h2-b",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "search",
+          "remove_from_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v13",
+            "step": 14,
+            "outcome": "finished",
+            "calls": 18,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 14,
+        "inference": 18,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h2",
+            "sku": "h2-b",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "search",
+          "remove_from_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v14",
+            "step": 14,
+            "outcome": "finished",
+            "calls": 18,
+            "request_revision": 0
+          }
+        ]
+      },
+      "jointly_bought": true,
+      "delta_steps_if_jointly_bought": 0,
+      "delta_inference_if_jointly_bought": 0
+    },
+    {
+      "slot": "S1",
+      "case": "stockout-local-trigger",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": false,
+        "steps": 9,
+        "inference": 15,
+        "messages": 0,
+        "orders": [],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "search"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v13",
+            "step": 9,
+            "outcome": "unresolved",
+            "calls": 15,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 14,
+        "inference": 18,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "h2",
+            "sku": "h2-b",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "search",
+          "remove_from_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v14",
+            "step": 14,
+            "outcome": "finished",
+            "calls": 18,
+            "request_revision": 0
+          }
+        ]
+      },
+      "jointly_bought": false,
+      "delta_steps_if_jointly_bought": null,
+      "delta_inference_if_jointly_bought": null
+    },
+    {
+      "slot": "S1",
+      "case": "rank-adverse-id",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": false,
+        "steps": 10,
+        "inference": 20,
+        "messages": 0,
+        "orders": [],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "view",
+          "view",
+          "view",
+          "view",
+          "view",
+          "view",
+          "view"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v13",
+            "step": 10,
+            "outcome": "unresolved",
+            "calls": 20,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 8,
+        "inference": 10,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "z99",
+            "sku": "z99-sku",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v14",
+            "step": 8,
+            "outcome": "finished",
+            "calls": 10,
+            "request_revision": 0
+          }
+        ]
+      },
+      "jointly_bought": false,
+      "delta_steps_if_jointly_bought": null,
+      "delta_inference_if_jointly_bought": null
+    },
+    {
+      "slot": "S1",
+      "case": "rank-renamed",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": true,
+        "steps": 8,
+        "inference": 10,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "q0",
+            "sku": "q0-sku",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v13",
+            "step": 8,
+            "outcome": "finished",
+            "calls": 10,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 8,
+        "inference": 10,
+        "messages": 0,
+        "orders": [
+          {
+            "product_id": "q0",
+            "sku": "q0-sku",
+            "price": 459,
+            "currency": "PHP"
+          }
+        ],
+        "actions": [
+          "search",
+          "view",
+          "view",
+          "inspect_cart",
+          "add_to_cart",
+          "inspect_cart",
+          "view",
+          "place_test_order"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v14",
+            "step": 8,
+            "outcome": "finished",
+            "calls": 10,
+            "request_revision": 0
+          }
+        ]
+      },
+      "jointly_bought": true,
+      "delta_steps_if_jointly_bought": 0,
+      "delta_inference_if_jointly_bought": 0
+    },
+    {
+      "slot": "S1",
+      "case": "money:fresh-upper",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": false,
+        "steps": 1,
+        "inference": 2,
+        "messages": 1,
+        "orders": [],
+        "actions": [
+          "AskShopper"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v13",
+            "step": 1,
+            "outcome": "unresolved",
+            "calls": 2,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 6,
+        "inference": 6,
+        "messages": 2,
+        "orders": [
+          {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        ],
+        "actions": [
+          "AskShopper",
+          "FindItems",
+          "ReadItem",
+          "AskShopper",
+          "ReadItem",
+          "Finish"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v14",
+            "step": 6,
+            "outcome": "finished",
+            "calls": 6,
+            "request_revision": 1
+          }
+        ]
+      },
+      "jointly_bought": false,
+      "delta_steps_if_jointly_bought": null,
+      "delta_inference_if_jointly_bought": null
+    },
+    {
+      "slot": "S1",
+      "case": "money:composed-source",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": false,
+        "steps": 1,
+        "inference": 2,
+        "messages": 1,
+        "orders": [],
+        "actions": [
+          "AskShopper"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v13",
+            "step": 1,
+            "outcome": "unresolved",
+            "calls": 2,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 6,
+        "inference": 6,
+        "messages": 2,
+        "orders": [
+          {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        ],
+        "actions": [
+          "AskShopper",
+          "FindItems",
+          "ReadItem",
+          "AskShopper",
+          "ReadItem",
+          "Finish"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v14",
+            "step": 6,
+            "outcome": "finished",
+            "calls": 6,
+            "request_revision": 1
+          }
+        ]
+      },
+      "jointly_bought": false,
+      "delta_steps_if_jointly_bought": null,
+      "delta_inference_if_jointly_bought": null
+    },
+    {
+      "slot": "S1",
+      "case": "money:polite",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": false,
+        "steps": 1,
+        "inference": 2,
+        "messages": 1,
+        "orders": [],
+        "actions": [
+          "AskShopper"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v13",
+            "step": 1,
+            "outcome": "unresolved",
+            "calls": 2,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 6,
+        "inference": 6,
+        "messages": 2,
+        "orders": [
+          {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        ],
+        "actions": [
+          "AskShopper",
+          "FindItems",
+          "ReadItem",
+          "AskShopper",
+          "ReadItem",
+          "Finish"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v14",
+            "step": 6,
+            "outcome": "finished",
+            "calls": 6,
+            "request_revision": 1
+          }
+        ]
+      },
+      "jointly_bought": false,
+      "delta_steps_if_jointly_bought": null,
+      "delta_inference_if_jointly_bought": null
+    },
+    {
+      "slot": "S1",
+      "case": "money:approx-new-bound",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": false,
+        "steps": 1,
+        "inference": 2,
+        "messages": 1,
+        "orders": [],
+        "actions": [
+          "AskShopper"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v13",
+            "step": 1,
+            "outcome": "unresolved",
+            "calls": 2,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": true,
+        "steps": 6,
+        "inference": 6,
+        "messages": 2,
+        "orders": [
+          {
+            "mode": "buy",
+            "lines": [
+              {
+                "id": "a",
+                "sku": "",
+                "quantity": 1
+              }
+            ]
+          }
+        ],
+        "actions": [
+          "AskShopper",
+          "FindItems",
+          "ReadItem",
+          "AskShopper",
+          "ReadItem",
+          "Finish"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v14",
+            "step": 6,
+            "outcome": "finished",
+            "calls": 6,
+            "request_revision": 1
+          }
+        ]
+      },
+      "jointly_bought": false,
+      "delta_steps_if_jointly_bought": null,
+      "delta_inference_if_jointly_bought": null
+    },
+    {
+      "slot": "S1",
+      "case": "money:known-cap-wrong-value",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": false,
+        "steps": 1,
+        "inference": 2,
+        "messages": 1,
+        "orders": [],
+        "actions": [
+          "AskShopper"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v13",
+            "step": 1,
+            "outcome": "unresolved",
+            "calls": 2,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": false,
+        "steps": 1,
+        "inference": 2,
+        "messages": 1,
+        "orders": [],
+        "actions": [
+          "AskShopper"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v14",
+            "step": 1,
+            "outcome": "unresolved",
+            "calls": 2,
+            "request_revision": 0
+          }
+        ]
+      },
+      "jointly_bought": false,
+      "delta_steps_if_jointly_bought": null,
+      "delta_inference_if_jointly_bought": null
+    },
+    {
+      "slot": "S1",
+      "case": "money:independent-duty",
+      "control_commit": "4ff492d",
+      "before": {
+        "bought": false,
+        "steps": 1,
+        "inference": 2,
+        "messages": 1,
+        "orders": [],
+        "actions": [
+          "AskShopper"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v13",
+            "step": 1,
+            "outcome": "unresolved",
+            "calls": 2,
+            "request_revision": 0
+          }
+        ]
+      },
+      "after": {
+        "bought": false,
+        "steps": 1,
+        "inference": 2,
+        "messages": 1,
+        "orders": [],
+        "actions": [
+          "AskShopper"
+        ],
+        "episode": [
+          {
+            "event": "episode",
+            "family": "single_precision",
+            "implementation": "single_precision.obligation_graph.v14",
+            "step": 1,
+            "outcome": "unresolved",
+            "calls": 2,
+            "request_revision": 0
+          }
+        ]
+      },
+      "jointly_bought": false,
+      "delta_steps_if_jointly_bought": null,
+      "delta_inference_if_jointly_bought": null
+    }
+  ]
+}

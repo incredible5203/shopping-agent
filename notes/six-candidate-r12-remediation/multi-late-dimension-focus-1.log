@@ -1,0 +1,104 @@
+.....F..F..F..F..                                                        [100%]
+=================================== FAILURES ===================================
+_ test_foreign_comparison_needs_local_dimension_ownership_not_an_arbitrary_predicate_quote[agent.py-PHP-absent_field] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+forgery = 'absent_field', unit = 'PHP'
+
+    @pytest.mark.parametrize('forgery',['absent_field','wrong_relation','sibling_quote'])
+    @pytest.mark.parametrize('unit',['PHP','TOKENS'])
+    def test_foreign_comparison_needs_local_dimension_ownership_not_an_arbitrary_predicate_quote(target,forgery,unit):
+        floor='At least 500 PHP';dimension='weight must be at most 10 TOKENS'
+        if forgery=='absent_field':dimension='at most 10 TOKENS'
+        if forgery=='sibling_quote':dimension='weight is 10 TOKENS; at most 10 TOKENS'
+        dimension=dimension.replace('TOKENS',unit)
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':'weight','op':'ge' if forgery=='wrong_relation' else 'le','value':10,'unit':unit,'hard':True,'quote':dimension}])
+        request['money_bounds']=[{'scope':'basket','unit':'PHP','quote':floor,'lower':{'value':'500','strict':False}}]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',600,currency='PHP',weight=12);product['units']={'weight':unit}
+        world=h.World([product],'Buy one widget. '+floor+'; '+dimension+'.')
+        execute(target,world,request)
+>       assert not world.purchases and not world.calls
+E       AssertionError: assert (not [] and not [{'name': 'search', 'args': {'query': 'widget'}}, {'name': 'view', 'args': {'product_id': 'a'}}])
+E        +  where [] = <h7.World object at 0x770403f57020>.purchases
+E        +  and   [{'name': 'search', 'args': {'query': 'widget'}}, {'name': 'view', 'args': {'product_id': 'a'}}] = <h7.World object at 0x770403f57020>.calls
+
+tests/test_multi_r12_interfaces.py:266: AssertionError
+_ test_foreign_comparison_needs_local_dimension_ownership_not_an_arbitrary_predicate_quote[agent.py-TOKENS-absent_field] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+forgery = 'absent_field', unit = 'TOKENS'
+
+    @pytest.mark.parametrize('forgery',['absent_field','wrong_relation','sibling_quote'])
+    @pytest.mark.parametrize('unit',['PHP','TOKENS'])
+    def test_foreign_comparison_needs_local_dimension_ownership_not_an_arbitrary_predicate_quote(target,forgery,unit):
+        floor='At least 500 PHP';dimension='weight must be at most 10 TOKENS'
+        if forgery=='absent_field':dimension='at most 10 TOKENS'
+        if forgery=='sibling_quote':dimension='weight is 10 TOKENS; at most 10 TOKENS'
+        dimension=dimension.replace('TOKENS',unit)
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':'weight','op':'ge' if forgery=='wrong_relation' else 'le','value':10,'unit':unit,'hard':True,'quote':dimension}])
+        request['money_bounds']=[{'scope':'basket','unit':'PHP','quote':floor,'lower':{'value':'500','strict':False}}]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',600,currency='PHP',weight=12);product['units']={'weight':unit}
+        world=h.World([product],'Buy one widget. '+floor+'; '+dimension+'.')
+        execute(target,world,request)
+>       assert not world.purchases and not world.calls
+E       AssertionError: assert (not [] and not [{'name': 'search', 'args': {'query': 'widget'}}, {'name': 'view', 'args': {'product_id': 'a'}}])
+E        +  where [] = <h7.World object at 0x770403f566c0>.purchases
+E        +  and   [{'name': 'search', 'args': {'query': 'widget'}}, {'name': 'view', 'args': {'product_id': 'a'}}] = <h7.World object at 0x770403f566c0>.calls
+
+tests/test_multi_r12_interfaces.py:266: AssertionError
+_ test_foreign_comparison_needs_local_dimension_ownership_not_an_arbitrary_predicate_quote[alternate.py-PHP-absent_field] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+forgery = 'absent_field', unit = 'PHP'
+
+    @pytest.mark.parametrize('forgery',['absent_field','wrong_relation','sibling_quote'])
+    @pytest.mark.parametrize('unit',['PHP','TOKENS'])
+    def test_foreign_comparison_needs_local_dimension_ownership_not_an_arbitrary_predicate_quote(target,forgery,unit):
+        floor='At least 500 PHP';dimension='weight must be at most 10 TOKENS'
+        if forgery=='absent_field':dimension='at most 10 TOKENS'
+        if forgery=='sibling_quote':dimension='weight is 10 TOKENS; at most 10 TOKENS'
+        dimension=dimension.replace('TOKENS',unit)
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':'weight','op':'ge' if forgery=='wrong_relation' else 'le','value':10,'unit':unit,'hard':True,'quote':dimension}])
+        request['money_bounds']=[{'scope':'basket','unit':'PHP','quote':floor,'lower':{'value':'500','strict':False}}]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',600,currency='PHP',weight=12);product['units']={'weight':unit}
+        world=h.World([product],'Buy one widget. '+floor+'; '+dimension+'.')
+        execute(target,world,request)
+>       assert not world.purchases and not world.calls
+E       AssertionError: assert (not [] and not [{'name': 'search', 'args': {'query': 'widget'}}, {'name': 'view', 'args': {'product_id': 'a'}}])
+E        +  where [] = <h7.World object at 0x770403ed99a0>.purchases
+E        +  and   [{'name': 'search', 'args': {'query': 'widget'}}, {'name': 'view', 'args': {'product_id': 'a'}}] = <h7.World object at 0x770403ed99a0>.calls
+
+tests/test_multi_r12_interfaces.py:266: AssertionError
+_ test_foreign_comparison_needs_local_dimension_ownership_not_an_arbitrary_predicate_quote[alternate.py-TOKENS-absent_field] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+forgery = 'absent_field', unit = 'TOKENS'
+
+    @pytest.mark.parametrize('forgery',['absent_field','wrong_relation','sibling_quote'])
+    @pytest.mark.parametrize('unit',['PHP','TOKENS'])
+    def test_foreign_comparison_needs_local_dimension_ownership_not_an_arbitrary_predicate_quote(target,forgery,unit):
+        floor='At least 500 PHP';dimension='weight must be at most 10 TOKENS'
+        if forgery=='absent_field':dimension='at most 10 TOKENS'
+        if forgery=='sibling_quote':dimension='weight is 10 TOKENS; at most 10 TOKENS'
+        dimension=dimension.replace('TOKENS',unit)
+        request=h.contract(items=[h.item('1','widget')],predicates=[{'key':'dimension','item':'1','field':'weight','op':'ge' if forgery=='wrong_relation' else 'le','value':10,'unit':unit,'hard':True,'quote':dimension}])
+        request['money_bounds']=[{'scope':'basket','unit':'PHP','quote':floor,'lower':{'value':'500','strict':False}}]
+        next(a for a in request['actions'] if a['role']=='detail')['records']['units']=['units']
+        product=h.product('a','Widget A',600,currency='PHP',weight=12);product['units']={'weight':unit}
+        world=h.World([product],'Buy one widget. '+floor+'; '+dimension+'.')
+        execute(target,world,request)
+>       assert not world.purchases and not world.calls
+E       AssertionError: assert (not [] and not [{'name': 'search', 'args': {'query': 'widget'}}, {'name': 'view', 'args': {'product_id': 'a'}}])
+E        +  where [] = <h7.World object at 0x77040426fe30>.purchases
+E        +  and   [{'name': 'search', 'args': {'query': 'widget'}}, {'name': 'view', 'args': {'product_id': 'a'}}] = <h7.World object at 0x77040426fe30>.calls
+
+tests/test_multi_r12_interfaces.py:266: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_r12_interfaces.py::test_foreign_comparison_needs_local_dimension_ownership_not_an_arbitrary_predicate_quote[agent.py-PHP-absent_field]
+FAILED tests/test_multi_r12_interfaces.py::test_foreign_comparison_needs_local_dimension_ownership_not_an_arbitrary_predicate_quote[agent.py-TOKENS-absent_field]
+FAILED tests/test_multi_r12_interfaces.py::test_foreign_comparison_needs_local_dimension_ownership_not_an_arbitrary_predicate_quote[alternate.py-PHP-absent_field]
+FAILED tests/test_multi_r12_interfaces.py::test_foreign_comparison_needs_local_dimension_ownership_not_an_arbitrary_predicate_quote[alternate.py-TOKENS-absent_field]
+4 failed, 13 passed in 1.49s

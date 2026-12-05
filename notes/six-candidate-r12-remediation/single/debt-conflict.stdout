@@ -1,0 +1,84 @@
+....F....F                                                               [100%]
+=================================== FAILURES ===================================
+_ test_failed_evidence_blocks_only_its_actual_remaining_dependencies[primary-observation] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x771caa74acf0>
+mode = 'observation'
+
+    @pytest.mark.parametrize('mode', ['irrelevant', 'selected', 'reference', 'dominator', 'observation'])
+    def test_failed_evidence_blocks_only_its_actual_remaining_dependencies(candidate, monkeypatch, mode):
+        rows = [product('a', price=30), product('b', price=40), product('c', price=20 if mode == 'dominator' else 50)]
+        world = World(products=rows, approval=True, optimize=mode == 'dominator')
+        target = 'a' if mode == 'selected' else 'c'
+        if mode == 'reference':
+            world.constraints.append({'id': 'reference', 'field': 'capacity', 'op': 'eq', 'value': 12, 'unit': '', 'hard': True, 'exact': True, 'quote': 'same capacity as c', 'reference': {'id': 'c', 'field': 'capacity'}})
+            world.query += ' It needs the same capacity as c.'
+        class Failed(TraceProxy):
+            def output(self, payload):
+                output = super().output(payload)
+                ctx = json.loads(payload['messages'][-1]['content'])
+                if mode != 'observation' and ctx.get('listing', {}).get('id') == target:
+                    output['relations'] = None
+                if mode == 'observation' and ctx.get('observation', {}).get('id') == target:
+                    output['events'] = None
+                return output
+        _, events = run(candidate, monkeypatch, world, proxy=Failed)
+        if mode == 'selected':
+            # a was an early possible candidate, not a committed transaction. A
+            # fully certified b is a legitimate independent terminal proposal.
+            assert not world.purchases or chosen(world)['id'] != target, (world.calls, events)
+        else:
+>           assert bool(world.purchases) is (mode == 'irrelevant'), (mode, world.calls, events)
+E           AssertionError: ('observation', [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name...e': 'compile', ...}, {'event': 'environment', 'family': 'single_precision', 'step': 1, 'stage': 'discover', ...}, ...])
+E           assert True is ('observation' == 'irrelevant'
+E            +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+E            +    where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x771ca9005340>.purchases
+E             
+E             - irrelevant
+E             + observation)
+
+tests/test_single_r11_remediation.py:243: AssertionError
+_ test_failed_evidence_blocks_only_its_actual_remaining_dependencies[alternate-observation] _
+
+candidate = <module 'single_six_remediation_alternate' from '/work/_tensor/oro/private/oro/implementations/single_precision/alternate.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x771ca936ac00>
+mode = 'observation'
+
+    @pytest.mark.parametrize('mode', ['irrelevant', 'selected', 'reference', 'dominator', 'observation'])
+    def test_failed_evidence_blocks_only_its_actual_remaining_dependencies(candidate, monkeypatch, mode):
+        rows = [product('a', price=30), product('b', price=40), product('c', price=20 if mode == 'dominator' else 50)]
+        world = World(products=rows, approval=True, optimize=mode == 'dominator')
+        target = 'a' if mode == 'selected' else 'c'
+        if mode == 'reference':
+            world.constraints.append({'id': 'reference', 'field': 'capacity', 'op': 'eq', 'value': 12, 'unit': '', 'hard': True, 'exact': True, 'quote': 'same capacity as c', 'reference': {'id': 'c', 'field': 'capacity'}})
+            world.query += ' It needs the same capacity as c.'
+        class Failed(TraceProxy):
+            def output(self, payload):
+                output = super().output(payload)
+                ctx = json.loads(payload['messages'][-1]['content'])
+                if mode != 'observation' and ctx.get('listing', {}).get('id') == target:
+                    output['relations'] = None
+                if mode == 'observation' and ctx.get('observation', {}).get('id') == target:
+                    output['events'] = None
+                return output
+        _, events = run(candidate, monkeypatch, world, proxy=Failed)
+        if mode == 'selected':
+            # a was an early possible candidate, not a committed transaction. A
+            # fully certified b is a legitimate independent terminal proposal.
+            assert not world.purchases or chosen(world)['id'] != target, (world.calls, events)
+        else:
+>           assert bool(world.purchases) is (mode == 'irrelevant'), (mode, world.calls, events)
+E           AssertionError: ('observation', [{'name': 'FindItems', 'args': {'query': 'widget'}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name...tcome', 'family': 'single_precision', 'implementation': 'single_precision.obligation_graph.v14', 'step': 1, ...}, ...])
+E           assert True is ('observation' == 'irrelevant'
+E            +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}])
+E            +    where [{'mode': 'buy', 'lines': [{'id': 'a', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x771ca936ad50>.purchases
+E             
+E             - irrelevant
+E             + observation)
+
+tests/test_single_r11_remediation.py:243: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_single_r11_remediation.py::test_failed_evidence_blocks_only_its_actual_remaining_dependencies[primary-observation]
+FAILED tests/test_single_r11_remediation.py::test_failed_evidence_blocks_only_its_actual_remaining_dependencies[alternate-observation]
+2 failed, 8 passed, 274 deselected in 1.15s

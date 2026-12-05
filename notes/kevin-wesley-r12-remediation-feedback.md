@@ -97,8 +97,10 @@ The article-bearing monetary regression discovered during coordinated source
 validation is also retained: the new inventory initially interpreted `a` or
 `the` as a prefix unit. The finite lexer repair restores all twelve old R8/R11
 positive cases without changing their expectations. The second interrupted
-source gate and the failed MULTI affected gate remain failed records; only the
-stable third coordinated source gate is selected for acceptance.
+source gate and the failed MULTI affected gate remain failed records. The
+stable third coordinated source gate accepts the unchanged final SINGLE/MIXED
+bytes and earlier MULTI bytes. The selected current-source record after the
+late MULTI repair is `multi-late-ownership-source-final-1.json`, with 1196 passes.
 
 ## Explicit remaining review boundaries
 
@@ -117,7 +119,7 @@ six-action normal failure and unsupported raw-timeout dependency remain.
 
 The final all-pairs report preserves distinct native controllers but exposes
 increased MULTI helper overlap: identical normalized function pairs 9 to 18,
-structural shingle Jaccard 0.073291 to 0.098581, prompt Jaccard 0.032734 to
+structural shingle Jaccard 0.073291 to 0.103454, prompt Jaccard 0.032734 to
 0.068863. New equivalences concern mandatory source/financial/safety helpers;
 native table-acquisition and support/frontier policy ASTs are unchanged. This
 increases structural overlap and correlated-parser risk and does not establish
@@ -128,3 +130,24 @@ needs its own behavior-preserving scope and evidence.
 Final acceptance, exact artifact identities and committed provenance are in
 [the remediation record](six-candidate-r12-remediation.md) and its selected
 gate records. No prepared feedback in this file has been sent externally.
+
+The first complete rebuilt-artifact run retained 15213 passes and 47 failures
+across four MULTI files, with no error/skip or hidden node. New coverage had
+misclassified a local voucher threshold, shortened message-limit quotation,
+native bounded-search count and bare numeric property ownership. All 297 nodes
+in those four old files now pass unchanged in the 1196-case current source
+gate. The late stage retains unresolved source meaning until current exact-unit
+field evidence and one actual registered source-role/fact answer exist. An
+independent audit then caught enclosing-denial omission in its initial draft;
+the corrected complete-positive-proposition stage passes all seventeen audit
+cases, including those unsafe witnesses. Their failed raw evidence remains.
+
+Only four newly written R12 absent-field cases changed their implementation
+phase assumption: search/view may occur before unresolved source ownership is
+settled, while the actual 12-versus-10 comparison must still never purchase.
+Wrong-relation and unrelated-sibling zero-call checks remain. No protected old
+assertion was changed for this late repair. The complete generated-artifact
+retry now passes **15316 cases, zero failures/errors/skips**, with stable global
+inputs and every collected node executed exactly once. Its selected records
+are `artifact-suite-final-2.json` and `artifact-suite-final-2/suite.json`.
+Source focus is not substituted for that full run.

@@ -1,0 +1,20 @@
+.......F.......F                                                         [100%]
+=================================== FAILURES ===================================
+_ test_source_typed_selected_offer_loss_does_not_assert_global_tier_exhaustion[selected_loss-True-alternate.py-X1] _
+tests/test_mixed_r12_remediation.py:197: in test_source_typed_selected_offer_loss_does_not_assert_global_tier_exhaustion
+    assert bool(world.bought) is expected,(world.calls,world.bought)
+E   AssertionError: ([{'name': 'FindItems', 'args': {'query': ''}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args'..., {'name': 'RemoveFromCart', 'args': {'id': 'a'}}, {'name': 'AddToCart', 'args': {'id': 'b', 'quantity': 1}}, ...], [])
+E   assert False is True
+E    +  where False = bool([])
+E    +    where [] = <test_mixed_r12_remediation.test_source_typed_selected_offer_loss_does_not_assert_global_tier_exhaustion.<locals>.World object at 0x78517bd0b080>.bought
+_ test_source_typed_selected_offer_loss_does_not_assert_global_tier_exhaustion[no_actual_loss-False-alternate.py-X1] _
+tests/test_mixed_r12_remediation.py:197: in test_source_typed_selected_offer_loss_does_not_assert_global_tier_exhaustion
+    assert bool(world.bought) is expected,(world.calls,world.bought)
+E   AssertionError: ([{'name': 'FindItems', 'args': {'query': ''}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args'... {'id': 'a', 'quantity': 1}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadCart', 'args': {}}, ...], ['a'])
+E   assert True is False
+E    +  where True = bool(['a'])
+E    +    where ['a'] = <test_mixed_r12_remediation.test_source_typed_selected_offer_loss_does_not_assert_global_tier_exhaustion.<locals>.World object at 0x78517bcb3ef0>.bought
+=========================== short test summary info ============================
+FAILED tests/test_mixed_r12_remediation.py::test_source_typed_selected_offer_loss_does_not_assert_global_tier_exhaustion[selected_loss-True-alternate.py-X1]
+FAILED tests/test_mixed_r12_remediation.py::test_source_typed_selected_offer_loss_does_not_assert_global_tier_exhaustion[no_actual_loss-False-alternate.py-X1]
+2 failed, 14 passed, 91 deselected in 2.17s

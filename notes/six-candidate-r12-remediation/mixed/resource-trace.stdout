@@ -1,0 +1,300 @@
+{
+  "calls": [
+    {
+      "name": "search",
+      "args": {
+        "query": "BL22B headphones"
+      }
+    },
+    {
+      "name": "view",
+      "args": {
+        "product_id": "h1"
+      }
+    },
+    {
+      "name": "view",
+      "args": {
+        "product_id": "h2"
+      }
+    },
+    {
+      "name": "inspect_cart",
+      "args": {}
+    },
+    {
+      "name": "message",
+      "args": {
+        "content": "Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?"
+      }
+    },
+    {
+      "name": "message",
+      "args": {
+        "content": "Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?"
+      }
+    },
+    {
+      "name": "add_to_cart",
+      "args": {
+        "product_id": "h1",
+        "sku": "h1-r"
+      }
+    }
+  ],
+  "orders": [],
+  "reserve": {
+    "steps": 1,
+    "messages": 0
+  },
+  "step": 7,
+  "members": "{('1', ('h2', 'h2-b')): ('{\"attributes\": {\"condition\": \"new\", \"currency\": \"PHP\", \"in_stock\": true, \"model\": \"bl22b\", \"options\": \"beige\", \"price\": 459.0, \"sku\": \"h2-b\"}, \"category\": null, \"identity\": [\"h2\", \"h2-b\"], \"title\": \"Disney BL22B Bluetooth headset beige\"}', True), ('1', ('h1', 'h1-r')): ('{\"attributes\": {\"condition\": \"new\", \"currency\": \"PHP\", \"in_stock\": true, \"model\": \"bl22b\", \"options\": \"red\", \"price\": 459.0, \"sku\": \"h1-r\"}, \"category\": null, \"identity\": [\"h1\", \"h1-r\"], \"title\": \"Disney BL22B Bluetooth headset red\"}', True)}",
+  "diagnostics": [],
+  "sources": {
+    "query": {
+      "role": "shopper",
+      "value": "I need headphones at or below 459 PHP, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models.",
+      "step": 0
+    },
+    "s1": {
+      "role": "store",
+      "value": {
+        "action": "search",
+        "results": [
+          {
+            "brand": "Disney",
+            "currency": "PHP",
+            "in_stock": true,
+            "price": 459.0,
+            "product_id": "h1",
+            "sku": "h1-r",
+            "title": "Disney BL22B Bluetooth headset red"
+          },
+          {
+            "brand": "Disney",
+            "currency": "PHP",
+            "in_stock": true,
+            "price": 459.0,
+            "product_id": "h2",
+            "sku": "h2-b",
+            "title": "Disney BL22B Bluetooth headset beige"
+          },
+          {
+            "brand": "Other",
+            "currency": "PHP",
+            "in_stock": true,
+            "price": 399.0,
+            "product_id": "h3",
+            "sku": "h3-r",
+            "title": "QX9 wireless headphones red"
+          }
+        ]
+      },
+      "step": 1,
+      "action": {
+        "tool": "search",
+        "args": {
+          "query": "BL22B headphones"
+        }
+      },
+      "effect": "discover"
+    },
+    "s2": {
+      "role": "store",
+      "value": {
+        "product_id": "h1",
+        "title": "Disney BL22B Bluetooth headset red",
+        "brand": "Disney",
+        "facts": {
+          "model": "bl22b",
+          "condition": "new"
+        },
+        "variants": [
+          {
+            "sku": "h1-r",
+            "price": 459.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "red"
+          }
+        ]
+      },
+      "step": 2,
+      "action": {
+        "tool": "view",
+        "args": {
+          "product_id": "h1"
+        }
+      },
+      "effect": "inspect"
+    },
+    "s3": {
+      "role": "store",
+      "value": {
+        "product_id": "h2",
+        "title": "Disney BL22B Bluetooth headset beige",
+        "brand": "Disney",
+        "facts": {
+          "model": "bl22b",
+          "condition": "new"
+        },
+        "variants": [
+          {
+            "sku": "h2-b",
+            "price": 459.0,
+            "currency": "PHP",
+            "in_stock": true,
+            "options": "beige"
+          }
+        ]
+      },
+      "step": 3,
+      "action": {
+        "tool": "view",
+        "args": {
+          "product_id": "h2"
+        }
+      },
+      "effect": "inspect"
+    },
+    "s4": {
+      "role": "store",
+      "value": {
+        "cart": []
+      },
+      "step": 4,
+      "action": {
+        "tool": "inspect_cart",
+        "args": {},
+        "optional": false
+      },
+      "effect": "cart_read"
+    },
+    "s5": {
+      "role": "shopper",
+      "value": "Yes.",
+      "step": 5,
+      "action": {
+        "tool": "message",
+        "args": {
+          "content": "Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?"
+        },
+        "optional": false,
+        "question": {
+          "kind": "membership",
+          "item": "1",
+          "key": [
+            "h2",
+            "h2-b"
+          ]
+        }
+      },
+      "effect": "ask",
+      "membership_stamp": "{\"attributes\": {\"condition\": \"new\", \"currency\": \"PHP\", \"in_stock\": true, \"model\": \"bl22b\", \"options\": \"beige\", \"price\": 459.0, \"sku\": \"h2-b\"}, \"category\": null, \"identity\": [\"h2\", \"h2-b\"], \"title\": \"Disney BL22B Bluetooth headset beige\"}",
+      "response_proposition": {
+        "call": {
+          "tool": "message",
+          "args": {
+            "content": "Does Disney BL22B Bluetooth headset beige (h2/h2-b) meet your requested headphones identity for item 1?"
+          }
+        },
+        "question": {
+          "kind": "membership",
+          "item": "1",
+          "key": [
+            "h2",
+            "h2-b"
+          ]
+        },
+        "lines": [],
+        "payable": null,
+        "revision": 0,
+        "stamp": null,
+        "membership_stamp": "{\"attributes\": {\"condition\": \"new\", \"currency\": \"PHP\", \"in_stock\": true, \"model\": \"bl22b\", \"options\": \"beige\", \"price\": 459.0, \"sku\": \"h2-b\"}, \"category\": null, \"identity\": [\"h2\", \"h2-b\"], \"title\": \"Disney BL22B Bluetooth headset beige\"}"
+      }
+    },
+    "s6": {
+      "role": "shopper",
+      "value": "Yes.",
+      "step": 6,
+      "action": {
+        "tool": "message",
+        "args": {
+          "content": "Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?"
+        },
+        "optional": false,
+        "question": {
+          "kind": "membership",
+          "item": "1",
+          "key": [
+            "h1",
+            "h1-r"
+          ]
+        }
+      },
+      "effect": "ask",
+      "membership_stamp": "{\"attributes\": {\"condition\": \"new\", \"currency\": \"PHP\", \"in_stock\": true, \"model\": \"bl22b\", \"options\": \"red\", \"price\": 459.0, \"sku\": \"h1-r\"}, \"category\": null, \"identity\": [\"h1\", \"h1-r\"], \"title\": \"Disney BL22B Bluetooth headset red\"}",
+      "response_proposition": {
+        "call": {
+          "tool": "message",
+          "args": {
+            "content": "Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?"
+          }
+        },
+        "question": {
+          "kind": "membership",
+          "item": "1",
+          "key": [
+            "h1",
+            "h1-r"
+          ]
+        },
+        "lines": [],
+        "payable": null,
+        "revision": 0,
+        "stamp": null,
+        "membership_stamp": "{\"attributes\": {\"condition\": \"new\", \"currency\": \"PHP\", \"in_stock\": true, \"model\": \"bl22b\", \"options\": \"red\", \"price\": 459.0, \"sku\": \"h1-r\"}, \"category\": null, \"identity\": [\"h1\", \"h1-r\"], \"title\": \"Disney BL22B Bluetooth headset red\"}"
+      }
+    },
+    "s7": {
+      "role": "store",
+      "value": {
+        "added": {
+          "currency": "PHP",
+          "in_stock": true,
+          "price": 459.0,
+          "product_id": "h1",
+          "sku": "h1-r"
+        },
+        "cart": [
+          {
+            "currency": "PHP",
+            "current_price": 459.0,
+            "in_stock": true,
+            "price_at_add": 459.0,
+            "product_id": "h1",
+            "sku": "h1-r"
+          }
+        ]
+      },
+      "step": 7,
+      "action": {
+        "tool": "add_to_cart",
+        "args": {
+          "product_id": "h1",
+          "sku": "h1-r"
+        },
+        "optional": false,
+        "lines": [
+          {
+            "item": "1",
+            "id": "h1",
+            "sku": "h1-r",
+            "quantity": 1
+          }
+        ]
+      },
+      "effect": "cart_insert"
+    }
+  }
+}

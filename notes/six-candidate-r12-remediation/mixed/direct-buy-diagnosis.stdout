@@ -1,0 +1,41 @@
+FFFFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+_____ test_actual_direct_buy_postapproval_read_uses_its_two_reserved_steps _____
+tests/test_mixed_r11_remediation_finishing.py:34: in test_actual_direct_buy_postapproval_read_uses_its_two_reserved_steps
+    assert state.limit-state.step==state.reserve()['steps']==2
+E   assert (10 - 8) == 1
+E    +  where 10 = <test_mixed_r11_remediation_finishing.direct_buy_state.<locals>.Capture object at 0x79b875f55310>.limit
+E    +  and   8 = <test_mixed_r11_remediation_finishing.direct_buy_state.<locals>.Capture object at 0x79b875f55310>.step
+_ test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read[unapproved] _
+tests/test_mixed_r11_remediation_finishing.py:56: in test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read
+    with pytest.raises(module.ContractError,match='reserve'):
+E   Failed: DID NOT RAISE ContractError
+_ test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read[wrong_id] _
+tests/test_mixed_r11_remediation_finishing.py:56: in test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read
+    with pytest.raises(module.ContractError,match='reserve'):
+E   Failed: DID NOT RAISE ContractError
+_ test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read[wrong_sku] _
+tests/test_mixed_r11_remediation_finishing.py:56: in test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read
+    with pytest.raises(module.ContractError,match='reserve'):
+E   Failed: DID NOT RAISE ContractError
+_ test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read[quantity] _
+tests/test_mixed_r11_remediation_finishing.py:56: in test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read
+    with pytest.raises(module.ContractError,match='reserve'):
+E   Failed: DID NOT RAISE ContractError
+__ test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read[epoch] __
+tests/test_mixed_r11_remediation_finishing.py:56: in test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read
+    with pytest.raises(module.ContractError,match='reserve'):
+E   Failed: DID NOT RAISE ContractError
+_ test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read[optional] _
+tests/test_mixed_r11_remediation_finishing.py:56: in test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read
+    with pytest.raises(module.ContractError,match='reserve'):
+E   Failed: DID NOT RAISE ContractError
+=========================== short test summary info ============================
+FAILED tests/test_mixed_r11_remediation_finishing.py::test_actual_direct_buy_postapproval_read_uses_its_two_reserved_steps
+FAILED tests/test_mixed_r11_remediation_finishing.py::test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read[unapproved]
+FAILED tests/test_mixed_r11_remediation_finishing.py::test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read[wrong_id]
+FAILED tests/test_mixed_r11_remediation_finishing.py::test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read[wrong_sku]
+FAILED tests/test_mixed_r11_remediation_finishing.py::test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read[quantity]
+FAILED tests/test_mixed_r11_remediation_finishing.py::test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read[epoch]
+FAILED tests/test_mixed_r11_remediation_finishing.py::test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read[optional]
+7 failed in 0.94s

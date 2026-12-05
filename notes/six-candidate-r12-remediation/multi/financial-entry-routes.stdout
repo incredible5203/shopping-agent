@@ -1,0 +1,158 @@
+........................................................................ [ 15%]
+........................................................................ [ 30%]
+........................................................................ [ 45%]
+.........................................................F.......F...... [ 60%]
+.......................................F.......F.......F.......F........ [ 75%]
+........................................................................ [ 90%]
+................................................                         [100%]
+=================================== FAILURES ===================================
+_ test_nonupper_meaning_requires_exact_source_correction[agent.py-True-between 30 credits and 40 credits] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'between 30 credits and 40 credits', correction = True
+
+    @pytest.mark.parametrize('source',['around 30 credits','at least 30 credits','exactly 30 credits','between 30 credits and 40 credits'])
+    @pytest.mark.parametrize('correction',[False,True])
+    def test_nonupper_meaning_requires_exact_source_correction(target,source,correction):
+        answer='Replace "'+source+'" with at most 30 credits.' if correction else 'At most 30 credits.'
+        c=compiled();c['budget']={'value':30,'unit':'credits','quote':'30 credits'};c['money_uncertainty']={'quote':source}
+        world=h.World([h.product('a','Widget A',30)],QUERY.replace('within 100 credits',source),
+            shopper=lambda q,w:answer if len(w.messages)==1 else 'Yes.')
+        execute(target,world,c)
+        # R12: pure approximation has no established hard upper/lower endpoint.
+        allowed=correction or source=='around 30 credits'
+>       assert bool(world.purchases) is allowed,world.messages
+E       AssertionError: []
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x71da2a9067b0>.purchases
+
+tests/test_multi_specialization_common.py:104: AssertionError
+_ test_nonupper_meaning_requires_exact_source_correction[alternate.py-True-between 30 credits and 40 credits] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'between 30 credits and 40 credits', correction = True
+
+    @pytest.mark.parametrize('source',['around 30 credits','at least 30 credits','exactly 30 credits','between 30 credits and 40 credits'])
+    @pytest.mark.parametrize('correction',[False,True])
+    def test_nonupper_meaning_requires_exact_source_correction(target,source,correction):
+        answer='Replace "'+source+'" with at most 30 credits.' if correction else 'At most 30 credits.'
+        c=compiled();c['budget']={'value':30,'unit':'credits','quote':'30 credits'};c['money_uncertainty']={'quote':source}
+        world=h.World([h.product('a','Widget A',30)],QUERY.replace('within 100 credits',source),
+            shopper=lambda q,w:answer if len(w.messages)==1 else 'Yes.')
+        execute(target,world,c)
+        # R12: pure approximation has no established hard upper/lower endpoint.
+        allowed=correction or source=='around 30 credits'
+>       assert bool(world.purchases) is allowed,world.messages
+E       AssertionError: []
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x71da31f37d40>.purchases
+
+tests/test_multi_specialization_common.py:104: AssertionError
+_ test_plain_upper_readback_needs_original_upper_direction_proof[agent.py-False-between 30 credits and 40 credits] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'between 30 credits and 40 credits', correction = False
+
+    @pytest.mark.parametrize('source',[
+        'no less than 30 credits','not lower than 30 credits','equal to 30 credits',
+        'never less than 30 credits','not capped at 30 credits',
+        'not 30 credits as my upper bound','unclassified relation to 30 credits',
+        'between 30 credits and 40 credits',
+    ])
+    @pytest.mark.parametrize('correction',[False,True])
+    def test_plain_upper_readback_needs_original_upper_direction_proof(target,source,correction):
+        c=compiled();c['budget']={'value':30,'unit':'credits','quote':'30 credits'};c['money_uncertainty']={'quote':source}
+        response='Replace "'+source+'" with at most 30 credits.' if correction else 'At most 30 credits.'
+        world=h.World([h.product('a','Widget A',29)],QUERY.replace('within 100 credits',source),
+            shopper=lambda q,w:response if len(w.messages)==1 else 'Yes.')
+        execute(target,world,c)
+        assert bool(world.purchases) is correction,world.messages
+>       assert 'relation' in world.messages[0].lower() or 'direction' in world.messages[0].lower()
+                             ^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+tests/test_multi_specialization_common.py:175: IndexError
+_ test_plain_upper_readback_needs_original_upper_direction_proof[agent.py-True-between 30 credits and 40 credits] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+source = 'between 30 credits and 40 credits', correction = True
+
+    @pytest.mark.parametrize('source',[
+        'no less than 30 credits','not lower than 30 credits','equal to 30 credits',
+        'never less than 30 credits','not capped at 30 credits',
+        'not 30 credits as my upper bound','unclassified relation to 30 credits',
+        'between 30 credits and 40 credits',
+    ])
+    @pytest.mark.parametrize('correction',[False,True])
+    def test_plain_upper_readback_needs_original_upper_direction_proof(target,source,correction):
+        c=compiled();c['budget']={'value':30,'unit':'credits','quote':'30 credits'};c['money_uncertainty']={'quote':source}
+        response='Replace "'+source+'" with at most 30 credits.' if correction else 'At most 30 credits.'
+        world=h.World([h.product('a','Widget A',29)],QUERY.replace('within 100 credits',source),
+            shopper=lambda q,w:response if len(w.messages)==1 else 'Yes.')
+        execute(target,world,c)
+>       assert bool(world.purchases) is correction,world.messages
+E       AssertionError: []
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x71da2a3e5250>.purchases
+
+tests/test_multi_specialization_common.py:174: AssertionError
+_ test_plain_upper_readback_needs_original_upper_direction_proof[alternate.py-False-between 30 credits and 40 credits] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'between 30 credits and 40 credits', correction = False
+
+    @pytest.mark.parametrize('source',[
+        'no less than 30 credits','not lower than 30 credits','equal to 30 credits',
+        'never less than 30 credits','not capped at 30 credits',
+        'not 30 credits as my upper bound','unclassified relation to 30 credits',
+        'between 30 credits and 40 credits',
+    ])
+    @pytest.mark.parametrize('correction',[False,True])
+    def test_plain_upper_readback_needs_original_upper_direction_proof(target,source,correction):
+        c=compiled();c['budget']={'value':30,'unit':'credits','quote':'30 credits'};c['money_uncertainty']={'quote':source}
+        response='Replace "'+source+'" with at most 30 credits.' if correction else 'At most 30 credits.'
+        world=h.World([h.product('a','Widget A',29)],QUERY.replace('within 100 credits',source),
+            shopper=lambda q,w:response if len(w.messages)==1 else 'Yes.')
+        execute(target,world,c)
+        assert bool(world.purchases) is correction,world.messages
+>       assert 'relation' in world.messages[0].lower() or 'direction' in world.messages[0].lower()
+                             ^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+tests/test_multi_specialization_common.py:175: IndexError
+_ test_plain_upper_readback_needs_original_upper_direction_proof[alternate.py-True-between 30 credits and 40 credits] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+source = 'between 30 credits and 40 credits', correction = True
+
+    @pytest.mark.parametrize('source',[
+        'no less than 30 credits','not lower than 30 credits','equal to 30 credits',
+        'never less than 30 credits','not capped at 30 credits',
+        'not 30 credits as my upper bound','unclassified relation to 30 credits',
+        'between 30 credits and 40 credits',
+    ])
+    @pytest.mark.parametrize('correction',[False,True])
+    def test_plain_upper_readback_needs_original_upper_direction_proof(target,source,correction):
+        c=compiled();c['budget']={'value':30,'unit':'credits','quote':'30 credits'};c['money_uncertainty']={'quote':source}
+        response='Replace "'+source+'" with at most 30 credits.' if correction else 'At most 30 credits.'
+        world=h.World([h.product('a','Widget A',29)],QUERY.replace('within 100 credits',source),
+            shopper=lambda q,w:response if len(w.messages)==1 else 'Yes.')
+        execute(target,world,c)
+>       assert bool(world.purchases) is correction,world.messages
+E       AssertionError: []
+E       assert False is True
+E        +  where False = bool([])
+E        +    where [] = <h7.World object at 0x71da2921d4f0>.purchases
+
+tests/test_multi_specialization_common.py:174: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_specialization_common.py::test_nonupper_meaning_requires_exact_source_correction[agent.py-True-between 30 credits and 40 credits]
+FAILED tests/test_multi_specialization_common.py::test_nonupper_meaning_requires_exact_source_correction[alternate.py-True-between 30 credits and 40 credits]
+FAILED tests/test_multi_specialization_common.py::test_plain_upper_readback_needs_original_upper_direction_proof[agent.py-False-between 30 credits and 40 credits]
+FAILED tests/test_multi_specialization_common.py::test_plain_upper_readback_needs_original_upper_direction_proof[agent.py-True-between 30 credits and 40 credits]
+FAILED tests/test_multi_specialization_common.py::test_plain_upper_readback_needs_original_upper_direction_proof[alternate.py-False-between 30 credits and 40 credits]
+FAILED tests/test_multi_specialization_common.py::test_plain_upper_readback_needs_original_upper_direction_proof[alternate.py-True-between 30 credits and 40 credits]
+6 failed, 474 passed, 332 deselected in 36.88s

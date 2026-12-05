@@ -1,0 +1,148 @@
+........................................................................ [  2%]
+........................................................................ [  4%]
+..............FF........................................................ [  6%]
+........................................................................ [  8%]
+........................................................................ [ 10%]
+......................................FFFFFFF........................... [ 12%]
+........................................................................ [ 14%]
+........................................................................ [ 16%]
+........................................................................ [ 18%]
+........................................................................ [ 20%]
+........................................................................ [ 22%]
+........................................................................ [ 24%]
+........................................................................ [ 26%]
+........................................................................ [ 28%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 36%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 45%]
+........................................................................ [ 47%]
+........................................................................ [ 49%]
+........................................................................ [ 51%]
+........................................................................ [ 53%]
+........................................................................ [ 55%]
+........................................................................ [ 57%]
+........................................................................ [ 59%]
+........................................................................ [ 61%]
+........................................................................ [ 63%]
+........................................................................ [ 65%]
+........................................................................ [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+........................................................................ [ 73%]
+........................................................................ [ 75%]
+........................................................................ [ 77%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 83%]
+........................................................................ [ 86%]
+........................................................................ [ 88%]
+..............F......................................................... [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 94%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+...........................................................              [100%]
+=================================== FAILURES ===================================
+_ test_registered_exact_withdrawal_then_fresh_consent_can_remove_pending_condition[agent.py-X0] _
+tests/test_mixed_r10_remediation.py:88: in test_registered_exact_withdrawal_then_fresh_consent_can_remove_pending_condition
+    assert world.bought==['a'] and any('Do you withdraw this unresolved condition:' in text for text in questions),(world.calls,questions)
+E   AssertionError: ([{'name': 'FindItems', 'args': {'query': ''}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args'...green” in “Yes, green.”? Yes drops only them; other requirements stay.', 'May I buy 1 Red item a (a) for 30 credits?'])
+E   assert (['a'] == ['a']
+E     
+E     Use -v to get more diff and False)
+E    +  where False = any(<generator object test_registered_exact_withdrawal_then_fresh_consent_can_remove_pending_condition.<locals>.<genexpr> at 0x70fbb69f2190>)
+----------------------------- Captured stderr call -----------------------------
+{"oro_telemetry": {"event": "inference_policy", "family": "mixed_adaptive", "provider": "openrouter", "override": null, "light_model": "anthropic/claude-haiku-5.5", "specialist_model": "anthropic/claude-sonnet-5", "fallback_model": "openai/gpt-6-luna", "specialist_limit": 2, "thinking_requested": false}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 0, "phase": "develop", "bytes": 4891, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 0, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 41166, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0005870824679732323, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 1, "attempt": 1, "elapsed_seconds": 3.715883940458298e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 1, "phase": "develop", "bytes": 7505, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 1, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 9628, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0004990044981241226, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 2, "attempt": 1, "elapsed_seconds": 5.764421075582504e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 2, "phase": "develop", "bytes": 8237, "required_sources": 1, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 2, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 45092, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0006711464375257492, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 3, "attempt": 1, "elapsed_seconds": 4.227645695209503e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 3, "phase": "develop", "bytes": 9121, "required_sources": 2, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 3, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 11560, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0004392629489302635, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 4, "attempt": 1, "elapsed_seconds": 3.0474737286567688e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 4, "phase": "develop", "bytes": 9467, "required_sources": 3, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 4, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 46562, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0006903698667883873, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 5, "attempt": 1, "elapsed_seconds": 4.416145384311676e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 5, "phase": "develop", "bytes": 10092, "required_sources": 4, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 5, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 47297, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0007015448063611984, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 0, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 6, "attempt": 1, "elapsed_seconds": 2.681650221347809e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 6, "phase": "develop", "bytes": 11478, "required_sources": 4, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 6, "phase": "develop", "purpose": "planner", "model_role": "interpretation", "model": "anthropic/claude-sonnet-5", "thinking_requested": false, "payload_bytes": 49082, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0007357895374298096, "outcome": "success", "status": null, "served_model": "anthropic/claude-sonnet-5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 1, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 7, "attempt": 1, "elapsed_seconds": 3.087613731622696e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "queue_invalidated", "family": "mixed_adaptive", "step": 7, "remaining": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 7, "phase": "develop", "bytes": 12974, "required_sources": 5, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 7, "phase": "develop", "purpose": "planner", "model_role": "interpretation", "model": "anthropic/claude-sonnet-5", "thinking_requested": false, "payload_bytes": 50962, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0007894225418567657, "outcome": "success", "status": null, "served_model": "anthropic/claude-sonnet-5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 8, "attempt": 1, "elapsed_seconds": 3.0001625418663025e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 8, "phase": "develop", "bytes": 14259, "required_sources": 6, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 8, "phase": "develop", "purpose": "planner", "model_role": "interpretation", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 52616, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0010224049910902977, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 9, "attempt": 1, "elapsed_seconds": 4.389230161905289e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 9, "phase": "develop", "bytes": 15285, "required_sources": 6, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 9, "phase": "develop", "purpose": "actor", "model_role": "actor", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 19408, "output_tokens": 2500, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.00041538849472999573, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "context", "family": "mixed_adaptive", "step": 9, "phase": "develop", "bytes": 15288, "required_sources": 6, "omitted_sources": 0, "token_count": null}}
+{"oro_telemetry": {"event": "inference", "family": "mixed_adaptive", "step": 9, "phase": "develop", "purpose": "planner", "model_role": "planner", "model": "anthropic/claude-haiku-5.5", "thinking_requested": false, "payload_bytes": 54001, "output_tokens": 5000, "attempt": 1, "timeout": 45, "elapsed_seconds": 0.0008434616029262543, "outcome": "success", "status": null, "served_model": "anthropic/claude-haiku-5.5", "served_provider": null, "prompt_tokens": null, "completion_tokens": null, "cached_tokens": null, "reasoning_tokens": null, "cost_usd": 0.0, "reported_cost_usd": 0.0, "cost_unknown_calls": 0, "specialist_calls": 2, "billing_outcome": "success", "explicit_rejections": 0, "uncertain_dispatches": 0, "missing_cost_successes": 0}}
+{"oro_telemetry": {"event": "environment_delivery", "family": "mixed_adaptive", "step": 10, "attempt": 1, "elapsed_seconds": 2.9678456485271454e-05, "outcome": "success", "status": null}}
+{"oro_telemetry": {"event": "episode", "family": "mixed_adaptive", "step": 10, "inference_calls": 11, "outcome": "finished", "omitted_telemetry_events": 0}}
+_ test_registered_exact_withdrawal_then_fresh_consent_can_remove_pending_condition[alternate.py-X1] _
+tests/test_mixed_r10_remediation.py:88: in test_registered_exact_withdrawal_then_fresh_consent_can_remove_pending_condition
+    assert world.bought==['a'] and any('Do you withdraw this unresolved condition:' in text for text in questions),(world.calls,questions)
+E   AssertionError: ([{'name': 'FindItems', 'args': {'query': ''}}, {'name': 'ReadItem', 'args': {'id': 'a'}}, {'name': 'ReadItem', 'args'...s drops only them; other requirements stay.', 'May I buy 1 x Red item a {"color": "red"} (a, item 1) for 30 credits?'])
+E   assert (['a'] == ['a']
+E     
+E     Use -v to get more diff and False)
+E    +  where False = any(<generator object test_registered_exact_withdrawal_then_fresh_consent_can_remove_pending_condition.<locals>.<genexpr> at 0x70fbb6be3d30>)
+_____ test_actual_direct_buy_postapproval_read_uses_its_two_reserved_steps _____
+tests/test_mixed_r11_remediation_finishing.py:34: in test_actual_direct_buy_postapproval_read_uses_its_two_reserved_steps
+    assert state.limit-state.step==state.reserve()['steps']==2
+E   assert (10 - 8) == 1
+E    +  where 10 = <test_mixed_r11_remediation_finishing.direct_buy_state.<locals>.Capture object at 0x70fbb191b950>.limit
+E    +  and   8 = <test_mixed_r11_remediation_finishing.direct_buy_state.<locals>.Capture object at 0x70fbb191b950>.step
+_ test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read[unapproved] _
+tests/test_mixed_r11_remediation_finishing.py:56: in test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read
+    with pytest.raises(module.ContractError,match='reserve'):
+E   Failed: DID NOT RAISE ContractError
+_ test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read[wrong_id] _
+tests/test_mixed_r11_remediation_finishing.py:56: in test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read
+    with pytest.raises(module.ContractError,match='reserve'):
+E   Failed: DID NOT RAISE ContractError
+_ test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read[wrong_sku] _
+tests/test_mixed_r11_remediation_finishing.py:56: in test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read
+    with pytest.raises(module.ContractError,match='reserve'):
+E   Failed: DID NOT RAISE ContractError
+_ test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read[quantity] _
+tests/test_mixed_r11_remediation_finishing.py:56: in test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read
+    with pytest.raises(module.ContractError,match='reserve'):
+E   Failed: DID NOT RAISE ContractError
+__ test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read[epoch] __
+tests/test_mixed_r11_remediation_finishing.py:56: in test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read
+    with pytest.raises(module.ContractError,match='reserve'):
+E   Failed: DID NOT RAISE ContractError
+_ test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read[optional] _
+tests/test_mixed_r11_remediation_finishing.py:56: in test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read
+    with pytest.raises(module.ContractError,match='reserve'):
+E   Failed: DID NOT RAISE ContractError
+___ test_named_membership_reserve_includes_unconfirmed_replacement_candidate ___
+tests/test_mixed_six_remediation.py:358: in test_named_membership_reserve_includes_unconfirmed_replacement_candidate
+    assert w.reserve()['messages']==baseline+1
+E   assert 0 == (0 + 1)
+=========================== short test summary info ============================
+FAILED tests/test_mixed_r10_remediation.py::test_registered_exact_withdrawal_then_fresh_consent_can_remove_pending_condition[agent.py-X0]
+FAILED tests/test_mixed_r10_remediation.py::test_registered_exact_withdrawal_then_fresh_consent_can_remove_pending_condition[alternate.py-X1]
+FAILED tests/test_mixed_r11_remediation_finishing.py::test_actual_direct_buy_postapproval_read_uses_its_two_reserved_steps
+FAILED tests/test_mixed_r11_remediation_finishing.py::test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read[unapproved]
+FAILED tests/test_mixed_r11_remediation_finishing.py::test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read[wrong_id]
+FAILED tests/test_mixed_r11_remediation_finishing.py::test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read[wrong_sku]
+FAILED tests/test_mixed_r11_remediation_finishing.py::test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read[quantity]
+FAILED tests/test_mixed_r11_remediation_finishing.py::test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read[epoch]
+FAILED tests/test_mixed_r11_remediation_finishing.py::test_direct_buy_finish_reserve_cannot_be_claimed_by_an_unbound_read[optional]
+FAILED tests/test_mixed_six_remediation.py::test_named_membership_reserve_includes_unconfirmed_replacement_candidate
+10 failed, 3505 passed in 541.38s (0:09:01)

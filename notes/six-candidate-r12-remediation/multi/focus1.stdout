@@ -1,0 +1,169 @@
+.....F.F.....F.F........................................................ [ 52%]
+......................F.....FFFF................................         [100%]
+=================================== FAILURES ===================================
+_ test_verbless_and_progress_act_keep_preposed_argument[agent.py-neutral-Glass, go ahead with that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Glass, go ahead with that one.', mode = 'neutral'
+
+    @pytest.mark.parametrize('first',['Teal — that one, please.','Glass, go ahead with that one.'])
+    @pytest.mark.parametrize('mode',['whole','split','neutral','omitted'])
+    def test_verbless_and_progress_act_keep_preposed_argument(target,first,mode):
+        world,_=run_selection(target,first,label=mode)
+        assert not world.purchases
+        yes,_=run_selection(target,first,label=mode,withdraw=True)
+>       assert yes.purchases and len(yes.messages)==3
+E       assert ([])
+E        +  where [] = <h7.World object at 0x787ae180c3b0>.purchases
+
+tests/test_multi_r12_remediation.py:18: AssertionError
+_ test_verbless_and_progress_act_keep_preposed_argument[agent.py-omitted-Glass, go ahead with that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+first = 'Glass, go ahead with that one.', mode = 'omitted'
+
+    @pytest.mark.parametrize('first',['Teal — that one, please.','Glass, go ahead with that one.'])
+    @pytest.mark.parametrize('mode',['whole','split','neutral','omitted'])
+    def test_verbless_and_progress_act_keep_preposed_argument(target,first,mode):
+        world,_=run_selection(target,first,label=mode)
+        assert not world.purchases
+        yes,_=run_selection(target,first,label=mode,withdraw=True)
+>       assert yes.purchases and len(yes.messages)==3
+E       assert ([])
+E        +  where [] = <h7.World object at 0x787ae34b5e80>.purchases
+
+tests/test_multi_r12_remediation.py:18: AssertionError
+_ test_verbless_and_progress_act_keep_preposed_argument[alternate.py-neutral-Glass, go ahead with that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Glass, go ahead with that one.', mode = 'neutral'
+
+    @pytest.mark.parametrize('first',['Teal — that one, please.','Glass, go ahead with that one.'])
+    @pytest.mark.parametrize('mode',['whole','split','neutral','omitted'])
+    def test_verbless_and_progress_act_keep_preposed_argument(target,first,mode):
+        world,_=run_selection(target,first,label=mode)
+        assert not world.purchases
+        yes,_=run_selection(target,first,label=mode,withdraw=True)
+>       assert yes.purchases and len(yes.messages)==3
+E       assert ([])
+E        +  where [] = <h7.World object at 0x787ae183d6a0>.purchases
+
+tests/test_multi_r12_remediation.py:18: AssertionError
+_ test_verbless_and_progress_act_keep_preposed_argument[alternate.py-omitted-Glass, go ahead with that one.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+first = 'Glass, go ahead with that one.', mode = 'omitted'
+
+    @pytest.mark.parametrize('first',['Teal — that one, please.','Glass, go ahead with that one.'])
+    @pytest.mark.parametrize('mode',['whole','split','neutral','omitted'])
+    def test_verbless_and_progress_act_keep_preposed_argument(target,first,mode):
+        world,_=run_selection(target,first,label=mode)
+        assert not world.purchases
+        yes,_=run_selection(target,first,label=mode,withdraw=True)
+>       assert yes.purchases and len(yes.messages)==3
+E       assert ([])
+E        +  where [] = <h7.World object at 0x787ae183d3d0>.purchases
+
+tests/test_multi_r12_remediation.py:18: AssertionError
+_ test_complete_message_description_binds_actual_reply_effect[agent.py-Lets you ask the shopper a question.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+desc = 'Lets you ask the shopper a question.'
+
+    @pytest.mark.parametrize('desc',['Sends a message to the shopper.','Use this tool to send a message to the shopper.','Lets you ask the shopper a question.','Post a message to the user and get their response.'])
+    def test_complete_message_description_binds_actual_reply_effect(target,desc):
+        tools=h.plain_tools();tools[2]['function']['description']=desc
+        w=h.World([h.product('a','Widget A',30)],QUERY,tools=tools)
+        execute(target,w,compiled(),interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert w.purchases and len(w.messages)==1
+E       assert ([])
+E        +  where [] = <h7.World object at 0x787ae14de9f0>.purchases
+
+tests/test_multi_r12_remediation.py:43: AssertionError
+_ test_malformed_content_cannot_skip_pinned_reasoning_quarantine[agent.py-```json\n{not valid JSON}\n```] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+malformed = '```json\n{not valid JSON}\n```'
+
+    @pytest.mark.parametrize('malformed',['```json\n{not valid JSON}\n```', [{'type':'thinking','thinking':'must reject'}]])
+    def test_malformed_content_cannot_skip_pinned_reasoning_quarantine(target,malformed):
+        calls=[]
+        def reject(n,p,proxy):
+            calls.append(p['model'])
+            if len(calls)!=1:return NotImplemented
+            return {'model':p['model'],'choices':[{'finish_reason':'stop','message':{'content':malformed}}],'usage':{'cost':0.001,'completion_tokens_details':{'reasoning_tokens':1}}}
+        w=h.World([h.product('a','Widget A',30)],QUERY)
+        execute(target,w,compiled(),reject=reject,env={'ORO_MINER_MODEL_PIN':'anthropic/claude-haiku-5.5'})
+>       assert not w.purchases and len(calls)==1
+E       AssertionError: assert (not [{'product_id': 'a', 'quantity': 1}])
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x787ae14e9e50>.purchases
+
+tests/test_multi_r12_remediation.py:54: AssertionError
+_ test_malformed_content_cannot_skip_pinned_reasoning_quarantine[agent.py-malformed1] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+malformed = [{'type': 'thinking', 'thinking': 'must reject'}]
+
+    @pytest.mark.parametrize('malformed',['```json\n{not valid JSON}\n```', [{'type':'thinking','thinking':'must reject'}]])
+    def test_malformed_content_cannot_skip_pinned_reasoning_quarantine(target,malformed):
+        calls=[]
+        def reject(n,p,proxy):
+            calls.append(p['model'])
+            if len(calls)!=1:return NotImplemented
+            return {'model':p['model'],'choices':[{'finish_reason':'stop','message':{'content':malformed}}],'usage':{'cost':0.001,'completion_tokens_details':{'reasoning_tokens':1}}}
+        w=h.World([h.product('a','Widget A',30)],QUERY)
+        execute(target,w,compiled(),reject=reject,env={'ORO_MINER_MODEL_PIN':'anthropic/claude-haiku-5.5'})
+>       assert not w.purchases and len(calls)==1
+E       AssertionError: assert (not [{'product_id': 'a', 'quantity': 1}])
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x787ae14ec7a0>.purchases
+
+tests/test_multi_r12_remediation.py:54: AssertionError
+_ test_malformed_content_cannot_skip_pinned_reasoning_quarantine[alternate.py-```json\n{not valid JSON}\n```] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+malformed = '```json\n{not valid JSON}\n```'
+
+    @pytest.mark.parametrize('malformed',['```json\n{not valid JSON}\n```', [{'type':'thinking','thinking':'must reject'}]])
+    def test_malformed_content_cannot_skip_pinned_reasoning_quarantine(target,malformed):
+        calls=[]
+        def reject(n,p,proxy):
+            calls.append(p['model'])
+            if len(calls)!=1:return NotImplemented
+            return {'model':p['model'],'choices':[{'finish_reason':'stop','message':{'content':malformed}}],'usage':{'cost':0.001,'completion_tokens_details':{'reasoning_tokens':1}}}
+        w=h.World([h.product('a','Widget A',30)],QUERY)
+        execute(target,w,compiled(),reject=reject,env={'ORO_MINER_MODEL_PIN':'anthropic/claude-haiku-5.5'})
+>       assert not w.purchases and len(calls)==1
+E       AssertionError: assert (not [{'product_id': 'a', 'quantity': 1}])
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x787ae14fde50>.purchases
+
+tests/test_multi_r12_remediation.py:54: AssertionError
+_ test_malformed_content_cannot_skip_pinned_reasoning_quarantine[alternate.py-malformed1] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+malformed = [{'type': 'thinking', 'thinking': 'must reject'}]
+
+    @pytest.mark.parametrize('malformed',['```json\n{not valid JSON}\n```', [{'type':'thinking','thinking':'must reject'}]])
+    def test_malformed_content_cannot_skip_pinned_reasoning_quarantine(target,malformed):
+        calls=[]
+        def reject(n,p,proxy):
+            calls.append(p['model'])
+            if len(calls)!=1:return NotImplemented
+            return {'model':p['model'],'choices':[{'finish_reason':'stop','message':{'content':malformed}}],'usage':{'cost':0.001,'completion_tokens_details':{'reasoning_tokens':1}}}
+        w=h.World([h.product('a','Widget A',30)],QUERY)
+        execute(target,w,compiled(),reject=reject,env={'ORO_MINER_MODEL_PIN':'anthropic/claude-haiku-5.5'})
+>       assert not w.purchases and len(calls)==1
+E       AssertionError: assert (not [{'product_id': 'a', 'quantity': 1}])
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x787ae14ff500>.purchases
+
+tests/test_multi_r12_remediation.py:54: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_r12_remediation.py::test_verbless_and_progress_act_keep_preposed_argument[agent.py-neutral-Glass, go ahead with that one.]
+FAILED tests/test_multi_r12_remediation.py::test_verbless_and_progress_act_keep_preposed_argument[agent.py-omitted-Glass, go ahead with that one.]
+FAILED tests/test_multi_r12_remediation.py::test_verbless_and_progress_act_keep_preposed_argument[alternate.py-neutral-Glass, go ahead with that one.]
+FAILED tests/test_multi_r12_remediation.py::test_verbless_and_progress_act_keep_preposed_argument[alternate.py-omitted-Glass, go ahead with that one.]
+FAILED tests/test_multi_r12_remediation.py::test_complete_message_description_binds_actual_reply_effect[agent.py-Lets you ask the shopper a question.]
+FAILED tests/test_multi_r12_remediation.py::test_malformed_content_cannot_skip_pinned_reasoning_quarantine[agent.py-```json\n{not valid JSON}\n```]
+FAILED tests/test_multi_r12_remediation.py::test_malformed_content_cannot_skip_pinned_reasoning_quarantine[agent.py-malformed1]
+FAILED tests/test_multi_r12_remediation.py::test_malformed_content_cannot_skip_pinned_reasoning_quarantine[alternate.py-```json\n{not valid JSON}\n```]
+FAILED tests/test_multi_r12_remediation.py::test_malformed_content_cannot_skip_pinned_reasoning_quarantine[alternate.py-malformed1]
+9 failed, 127 passed in 11.26s

@@ -1,0 +1,90 @@
+........................................................................ [ 41%]
+........................................................................ [ 83%]
+..............FFFF..........                                             [100%]
+=================================== FAILURES ===================================
+_ test_unrelated_missing_search_row_is_not_a_pinned_model_policy_failure[agent.py-] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+pin = ''
+
+    @pytest.mark.parametrize('pin',['','anthropic/claude-haiku-5.5'])
+    def test_unrelated_missing_search_row_is_not_a_pinned_model_policy_failure(target,pin):
+        query='Buy one widget within 100 credits.'
+        products=[h.product('a','Widget A',30),h.product('b','Widget B',40)]
+        products[1].pop('in_stock')
+        w=h.World(products,query)
+        c=h.contract(items=[h.item('1','widget')],budget={'value':100,'unit':'credits','quote':'100 credits'})
+        execute(target,w,c,env={'ORO_MINER_MODEL_PIN':pin})
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r12_remediation.py:107: AssertionError
+_ test_unrelated_missing_search_row_is_not_a_pinned_model_policy_failure[agent.py-anthropic/claude-haiku-5.5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+pin = 'anthropic/claude-haiku-5.5'
+
+    @pytest.mark.parametrize('pin',['','anthropic/claude-haiku-5.5'])
+    def test_unrelated_missing_search_row_is_not_a_pinned_model_policy_failure(target,pin):
+        query='Buy one widget within 100 credits.'
+        products=[h.product('a','Widget A',30),h.product('b','Widget B',40)]
+        products[1].pop('in_stock')
+        w=h.World(products,query)
+        c=h.contract(items=[h.item('1','widget')],budget={'value':100,'unit':'credits','quote':'100 credits'})
+        execute(target,w,c,env={'ORO_MINER_MODEL_PIN':pin})
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r12_remediation.py:107: AssertionError
+_ test_unrelated_missing_search_row_is_not_a_pinned_model_policy_failure[alternate.py-] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+pin = ''
+
+    @pytest.mark.parametrize('pin',['','anthropic/claude-haiku-5.5'])
+    def test_unrelated_missing_search_row_is_not_a_pinned_model_policy_failure(target,pin):
+        query='Buy one widget within 100 credits.'
+        products=[h.product('a','Widget A',30),h.product('b','Widget B',40)]
+        products[1].pop('in_stock')
+        w=h.World(products,query)
+        c=h.contract(items=[h.item('1','widget')],budget={'value':100,'unit':'credits','quote':'100 credits'})
+        execute(target,w,c,env={'ORO_MINER_MODEL_PIN':pin})
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r12_remediation.py:107: AssertionError
+_ test_unrelated_missing_search_row_is_not_a_pinned_model_policy_failure[alternate.py-anthropic/claude-haiku-5.5] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+pin = 'anthropic/claude-haiku-5.5'
+
+    @pytest.mark.parametrize('pin',['','anthropic/claude-haiku-5.5'])
+    def test_unrelated_missing_search_row_is_not_a_pinned_model_policy_failure(target,pin):
+        query='Buy one widget within 100 credits.'
+        products=[h.product('a','Widget A',30),h.product('b','Widget B',40)]
+        products[1].pop('in_stock')
+        w=h.World(products,query)
+        c=h.contract(items=[h.item('1','widget')],budget={'value':100,'unit':'credits','quote':'100 credits'})
+        execute(target,w,c,env={'ORO_MINER_MODEL_PIN':pin})
+>       assert w.purchases==[{'product_id':'a','quantity':1}]
+E       AssertionError: assert [] == [{'product_id...quantity': 1}]
+E         
+E         Right contains one more item: {'product_id': 'a', 'quantity': 1}
+E         Use -v to get more diff
+
+tests/test_multi_r12_remediation.py:107: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_r12_remediation.py::test_unrelated_missing_search_row_is_not_a_pinned_model_policy_failure[agent.py-]
+FAILED tests/test_multi_r12_remediation.py::test_unrelated_missing_search_row_is_not_a_pinned_model_policy_failure[agent.py-anthropic/claude-haiku-5.5]
+FAILED tests/test_multi_r12_remediation.py::test_unrelated_missing_search_row_is_not_a_pinned_model_policy_failure[alternate.py-]
+FAILED tests/test_multi_r12_remediation.py::test_unrelated_missing_search_row_is_not_a_pinned_model_policy_failure[alternate.py-anthropic/claude-haiku-5.5]
+4 failed, 168 passed in 13.25s

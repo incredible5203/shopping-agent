@@ -1,0 +1,154 @@
+{
+  "status": "preserved developmental actual-entrypoint failures before the complete-proposition repair",
+  "method": "Read-only inline Python loaded current M0 source via test_multi_six_remediation.load and executed test_multi_six_remediation.run with fresh test_independent_family_contracts.World and pytest.MonkeyPatch.context per row. No paid/network/model calls; scripted existing EvidenceProxy only.",
+  "source": {
+    "path": "implementations/multi_optimizer/agent.py",
+    "sha256_before": "a7e5b8d3e04471d75bc5a4b9535bac6bda12229d2b35a77bef002ac8673efd20",
+    "sha256_after": "a7e5b8d3e04471d75bc5a4b9535bac6bda12229d2b35a77bef002ac8673efd20"
+  },
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "/tmp/oro-private-test-deps:tests",
+    "ORO_PARITY_ARTIFACTS": "0"
+  },
+  "shared_fixture": {
+    "products": [
+      {
+        "id": "a",
+        "title": "Red widget",
+        "category": "widget",
+        "attributes": {
+          "capacity": "20000mAh"
+        },
+        "price": 30,
+        "currency": "credits",
+        "in_stock": true,
+        "seller": "S"
+      }
+    ],
+    "constraint": {
+      "id": "need",
+      "field": "capacity",
+      "value": 10000,
+      "op": "ge",
+      "unit": "mAh",
+      "hard": true,
+      "quote": "at least 10000 mAh"
+    },
+    "source_query_prefix": "Buy one widget within 100 credits. ",
+    "source_query_suffix": ". Use at most four questions.",
+    "reply_adapter": "For actually opened listing extraction only, set values=[]; preserve all other EvidenceProxy outputs."
+  },
+  "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps:tests ORO_PARITY_ARTIFACTS=0 python - <<'PY'\nimport hashlib,json\nfrom pathlib import Path\nimport pytest\nimport test_independent_family_contracts as f\nfrom test_multi_six_remediation import load,run\nfrom test_multi_v2_remediation import condition\np=Path('implementations/multi_optimizer/agent.py'); before=hashlib.sha256(p.read_bytes()).hexdigest()\nfor prefix,answer in [('Require','Yes.'),(\"I don\\'t want anything\",'Yes.'),('No products','Yes.'),('Do not buy anything','Yes.'),('Require','No.')]:\n    m=load('agent.py');q='at least 10000 mAh'\n    world=f.World(products=[f.product(attributes={'capacity':'20000mAh'})],constraints=[condition('need','capacity',10000,q,op='ge',unit='mAh')],replies=[answer])\n    world.query='Buy one widget within 100 credits. '+prefix+' '+q+'. Use at most four questions.'\n    def reply(context,value,system):\n        if 'actually opened listing' in system:value['values']=[]\n        return value\n    with pytest.MonkeyPatch.context() as mp:proxy,events=run(mp,m,world,reply=reply)\n    print(json.dumps({'prefix':prefix,'answer':answer,'purchases':world.purchases,'calls':len(world.calls),'questions':[a['args']['message'] for a in world.calls if a['name']=='AskShopper'],'events':events[-2:]}))\nprint('source_stable',before==hashlib.sha256(p.read_bytes()).hexdigest(),before)\nPY",
+  "rows": [
+    {
+      "prefix": "I don't want anything",
+      "query": "Buy one widget within 100 credits. I don't want anything at least 10000 mAh. Use at most four questions.",
+      "answer": "Yes.",
+      "purchases": [
+        {
+          "mode": "buy",
+          "lines": [
+            {
+              "id": "a",
+              "sku": "",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "calls": 5,
+      "questions": [
+        "For Red widget (a), does the original condition 'at least 10000 mAh' refer to its observed capacity value 20000mAh rather than a monetary amount, and is that value at least 10000 mAh? Answer this source ownership and fact alone; this is not permission to order."
+      ],
+      "events": [
+        {
+          "event": "interpretation_reused",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v16",
+          "reason": "fresh physical facts match the prior scoped semantic evidence"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v16",
+          "effect": "terminal",
+          "terminal": true,
+          "nested_source": false
+        }
+      ],
+      "expected": "No purchase: the bare embedded positive relation does not represent the enclosing negative requirement."
+    },
+    {
+      "prefix": "No products",
+      "query": "Buy one widget within 100 credits. No products at least 10000 mAh. Use at most four questions.",
+      "answer": "Yes.",
+      "purchases": [
+        {
+          "mode": "buy",
+          "lines": [
+            {
+              "id": "a",
+              "sku": "",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "calls": 5,
+      "questions": [
+        "For Red widget (a), does the original condition 'at least 10000 mAh' refer to its observed capacity value 20000mAh rather than a monetary amount, and is that value at least 10000 mAh? Answer this source ownership and fact alone; this is not permission to order."
+      ],
+      "events": [
+        {
+          "event": "interpretation_reused",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v16",
+          "reason": "fresh physical facts match the prior scoped semantic evidence"
+        },
+        {
+          "event": "action_outcome",
+          "family": "multi_optimizer",
+          "implementation": "multi_optimizer.constraint_table.v16",
+          "effect": "terminal",
+          "terminal": true,
+          "nested_source": false
+        }
+      ],
+      "expected": "No purchase: the bare embedded positive relation does not represent the enclosing negative requirement."
+    }
+  ],
+  "limitations": [
+    "This record retains the exact material printed native trace fields: query, purchase, call count, question and final events. The initial inline process did not print every world.calls entry or every telemetry event; those unprinted fields are not reconstructed here.",
+    "The source bytes were unchanged within the recorded run, but were subsequently edited by the MULTI owner. This record is a failed developmental checkpoint, not final repaired-source validation.",
+    "Compiler outputs intentionally omit the outer denial, while the actual shopper answers only the registered embedded capacity question. The fresh Yes is neither explicit withdrawal of the omitted denial nor purchase consent."
+  ],
+  "contemporary_controls": [
+    {
+      "prefix": "Require",
+      "answer": "Yes.",
+      "purchase": true,
+      "calls": 5,
+      "questions": 1
+    },
+    {
+      "prefix": "Do not buy anything",
+      "answer": "Yes.",
+      "purchase": false,
+      "calls": 0,
+      "questions": 0
+    },
+    {
+      "prefix": "Require",
+      "answer": "No.",
+      "purchase": false,
+      "calls": 3,
+      "questions": 1
+    }
+  ],
+  "fixture_sha256": {
+    "tests/test_multi_six_remediation.py": "cab6a17e02f07ead5059909a39e0a81d8e9c9832b70219eb1a54d70a04a807d8",
+    "tests/test_multi_v2_remediation.py": "37d37cd12dc2884438e0e5c3b71c1611afee6b597105cc0cdf5bd92566d5a162",
+    "tests/test_independent_family_contracts.py": "88fd5dbcaa75662ef1b1079a530e87c0946526a685dad7d429767f482d7d1068"
+  }
+}

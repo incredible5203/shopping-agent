@@ -1,0 +1,79 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+........................................................................ [ 10%]
+........................................................................ [ 13%]
+........................................................................ [ 16%]
+........................................................................ [ 18%]
+........................................................................ [ 21%]
+........................................................................ [ 24%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 42%]
+........................................................................ [ 45%]
+........................................................................ [ 48%]
+........................................................................ [ 50%]
+........................................................................ [ 53%]
+........................................................................ [ 56%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+.............................................................F.F........ [ 64%]
+........................................................................ [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+........................................................................ [ 74%]
+........................................................................ [ 77%]
+........................................................................ [ 80%]
+........................................................................ [ 82%]
+........................................................................ [ 85%]
+........................................................................ [ 88%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+...........................                                              [100%]
+=================================== FAILURES ===================================
+_ test_exact_punctuation_spanning_withdrawal_does_not_consume_sibling[agent.py-. Include a cable.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+tail = '. Include a cable.'
+
+    @pytest.mark.parametrize('tail',['','. Include a cable.'])
+    def test_exact_punctuation_spanning_withdrawal_does_not_consume_sibling(target,tail):
+        first='That one, yes. Please order.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,
+            shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else 'Please drop "'+first+'"'+tail)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert bool(world.purchases) is (not tail),world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E       assert True is not '. Include a cable.'
+E        +  where True = bool([{'product_id': 'a', 'quantity': 1}])
+E        +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x753c3b72a1e0>.purchases
+
+tests/test_multi_specialization_common.py:226: AssertionError
+_ test_exact_punctuation_spanning_withdrawal_does_not_consume_sibling[alternate.py-. Include a cable.] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+tail = '. Include a cable.'
+
+    @pytest.mark.parametrize('tail',['','. Include a cable.'])
+    def test_exact_punctuation_spanning_withdrawal_does_not_consume_sibling(target,tail):
+        first='That one, yes. Please order.'
+        world=h.World([h.product('a','Widget A',30)],QUERY,
+            shopper=lambda q,w:first if len(w.messages)==1 else 'Yes.' if q.startswith('May I buy') else 'Please drop "'+first+'"'+tail)
+        execute(target,world,compiled(),interpret=lambda q,k,v:interpreted(target,q,v))
+>       assert bool(world.purchases) is (not tail),world.messages
+E       AssertionError: ['May I buy 1 x Widget A (ID a); final payable 30 credits?']
+E       assert True is not '. Include a cable.'
+E        +  where True = bool([{'product_id': 'a', 'quantity': 1}])
+E        +    where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x753c3b78bf50>.purchases
+
+tests/test_multi_specialization_common.py:226: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_specialization_common.py::test_exact_punctuation_spanning_withdrawal_does_not_consume_sibling[agent.py-. Include a cable.]
+FAILED tests/test_multi_specialization_common.py::test_exact_punctuation_spanning_withdrawal_does_not_consume_sibling[alternate.py-. Include a cable.]
+2 failed, 2689 passed in 214.43s (0:03:34)

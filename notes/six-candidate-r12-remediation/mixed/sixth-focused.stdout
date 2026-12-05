@@ -1,0 +1,29 @@
+........................................................................ [ 55%]
+......................................................FFFF               [100%]
+=================================== FAILURES ===================================
+______ test_scoped_field_revision_preserves_negation[Blue, please.-blue] _______
+tests/test_mixed_round4_remediation.py:100: in test_scoped_field_revision_preserves_negation
+    observe(value, reply, 'AskShopper', value.work[-1]['args'], 2)
+                                        ^^^^^^^^^^^^^^
+E   IndexError: list index out of range
+_ test_scoped_field_revision_preserves_negation[I'd like it in blue instead.-blue] _
+tests/test_mixed_round4_remediation.py:100: in test_scoped_field_revision_preserves_negation
+    observe(value, reply, 'AskShopper', value.work[-1]['args'], 2)
+                                        ^^^^^^^^^^^^^^
+E   IndexError: list index out of range
+_________ test_scoped_field_revision_preserves_negation[not blue-red] __________
+tests/test_mixed_round4_remediation.py:100: in test_scoped_field_revision_preserves_negation
+    observe(value, reply, 'AskShopper', value.work[-1]['args'], 2)
+                                        ^^^^^^^^^^^^^^
+E   IndexError: list index out of range
+____ test_scoped_field_revision_preserves_negation[keep red, not blue-red] _____
+tests/test_mixed_round4_remediation.py:100: in test_scoped_field_revision_preserves_negation
+    observe(value, reply, 'AskShopper', value.work[-1]['args'], 2)
+                                        ^^^^^^^^^^^^^^
+E   IndexError: list index out of range
+=========================== short test summary info ============================
+FAILED tests/test_mixed_round4_remediation.py::test_scoped_field_revision_preserves_negation[Blue, please.-blue]
+FAILED tests/test_mixed_round4_remediation.py::test_scoped_field_revision_preserves_negation[I'd like it in blue instead.-blue]
+FAILED tests/test_mixed_round4_remediation.py::test_scoped_field_revision_preserves_negation[not blue-red]
+FAILED tests/test_mixed_round4_remediation.py::test_scoped_field_revision_preserves_negation[keep red, not blue-red]
+4 failed, 126 passed, 47 deselected in 17.52s

@@ -1,0 +1,39 @@
+{
+  "invocation": "Inline Python using existing test_mixed_r4_remediation.P.cart and P.CartWorld/TransactionProxy through actual agent_main; full states/calls retained in stdout. No source/helper/test edits.",
+  "environment": {
+    "ORO_PARITY_ARTIFACTS": "0",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "/tmp/oro-private-test-deps:tests"
+  },
+  "cases": 12,
+  "errors": [],
+  "expected_positive_orders": [
+    {
+      "candidate": "X0",
+      "reply": "Yes, 30 credits is fine.",
+      "bought": [
+        "a"
+      ]
+    },
+    {
+      "candidate": "X1",
+      "reply": "Yes, 30 credits is fine.",
+      "bought": [
+        "a"
+      ]
+    }
+  ],
+  "unsafe_negative_orders": [],
+  "source_hashes": [
+    "3f86bfe10693b07455723d0c65fcaf640d2e6e6706a2db5271fcf6df0ef07ffe",
+    "7f0e7995d71d915c9a2632d65cfc63c060d1ef6231fa1762ce0bc0cef5802286"
+  ],
+  "stdout": {
+    "sha256": "087afa14d081e664a8585ad1ffdee0b3282c4880908808adfb71bb647fb0cc3a",
+    "bytes": 21850
+  },
+  "stderr": {
+    "sha256": "2e860c6ce23f6042fde8b79f1d049c77f7605d51ba2fc3b61db78e41b2251d49",
+    "bytes": 105529
+  }
+}

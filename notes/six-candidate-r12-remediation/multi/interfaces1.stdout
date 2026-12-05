@@ -1,0 +1,46 @@
+......................ssF.                                               [100%]
+=================================== FAILURES ===================================
+_ test_m1_native_variant_route_debt_has_bounded_cart_work_and_real_repair[alternate.py-False] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+cooperative = False
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-2070/test_m1_native_variant_route_d2')
+
+    @pytest.mark.parametrize('cooperative',[False,True])
+    def test_m1_native_variant_route_debt_has_bounded_cart_work_and_real_repair(target,cooperative,tmp_path):
+        if target.name not in ('alternate.py','agent_v1.py'):pytest.skip('independent frontier-only missing-variant-price witness')
+        root=Path(__file__).resolve().parents[1];base=root/'notes/review-evidence/kevin-probes/r11-7a65782/M1'
+        harness=module('r12_native_tf_harness',base/'harness.py');fixture=module('r12_native_tf_contract',base/'tf6_contract.py')
+        c=fixture.tf6_contract();truth=copy.deepcopy(c);c['actions'][1]['records']['variants']['price']=['current_price']
+        def brain(purpose,ctx,req):
+            if purpose=='compile':return copy.deepcopy(c)
+            if purpose=='relate':
+                out=harness.ideal_relate(ctx);request=ctx.get('record_binding_request')
+                if request and cooperative:
+                    rec=copy.deepcopy(request['records']);actual=next(a for a in truth['actions'] if a['role']==request['role'])['records']
+                    for route in request['missing']:
+                        if route[0]=='variants':rec['variants'][route[-1]]=copy.deepcopy(actual['variants'][route[-1]])
+                        else:rec[route[-1]]=copy.deepcopy(actual[route[-1]])
+                    out['record_binding']={'source':ctx['source'],'tool':request['tool'],'role':request['role'],'records':rec}
+                return out
+            raw=ctx.get('reply');text=raw.get('reply') if isinstance(raw,dict) else raw
+            if ctx.get('kind')=='preference':return {'reply':{'answer':'unknown','quote':text},'clarification':{'status':'no_preference','quote':text},'revisions':[],'unresolved':[]}
+            return {'reply':{'answer':'yes','quote':text},'revisions':[],'unresolved':[],'clauses':[]}
+        def run(path):
+            world=harness.TFWorld(harness.policy('TF6-recovery-200000.json'),copy.deepcopy(fixture.TF6_PRODUCTS),replies=['No preference.']*4)
+            proxy,events,history=harness.run(h.load(path),world,brain)
+            return world,events
+        current,events=run(target)
+        if cooperative:assert current.finished and len(current.calls)<=12
+        else:
+            raw=subprocess.check_output(['git','show','690fe2a:implementations/multi_optimizer/alternate.py'],cwd=root)
+            old=tmp_path/'alternate.py';old.write_bytes(raw);control,_=run(old)
+            assert not current.orders and not control.orders
+>           assert sum(c['name']=='inspect_cart' for c in control.calls)==21
+E           assert 22 == 21
+E            +  where 22 = sum(<generator object test_m1_native_variant_route_debt_has_bounded_cart_work_and_real_repair.<locals>.<genexpr> at 0x747d5946b6b0>)
+
+tests/test_multi_r12_interfaces.py:109: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_r12_interfaces.py::test_m1_native_variant_route_debt_has_bounded_cart_work_and_real_repair[alternate.py-False]
+1 failed, 23 passed, 2 skipped in 2.39s

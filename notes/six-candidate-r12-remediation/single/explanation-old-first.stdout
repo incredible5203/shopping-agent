@@ -1,0 +1,53 @@
+........F
+=================================== FAILURES ===================================
+_ test_explanation_edge_requires_committed_local_relation_and_context_arguments[primary-wrong_question-Our previous unit faltered repeatedly.-True] _
+
+candidate = <module 'single_six_remediation_primary' from '/work/_tensor/oro/private/oro/implementations/single_precision/agent.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f223300c1a0>
+reason = 'Our previous unit faltered repeatedly.', permitted = True
+relation = 'wrong_question'
+
+    @pytest.mark.parametrize('reason,permitted', [
+        ('Our previous unit faltered repeatedly.', True),
+        ('My former unit rattled annoyingly.', True),
+        ('The last device disappointed us.', True),
+        ('The replacement unit faltered repeatedly.', False),
+        ('Our previous unit will work wirelessly.', False),
+        ('Our previous unit faltered with a battery in the box.', False),
+        ('Our previous unit faltered and a battery in the box.', False),
+        ('Our previous unit faltered. Solar powered.', False),
+    ])
+    @pytest.mark.parametrize('relation', ['bound', 'wrong_question', 'wrong_target', 'omitted'])
+    def test_explanation_edge_requires_committed_local_relation_and_context_arguments(candidate, monkeypatch, reason, permitted, relation):
+        rows = [product('a', price=30), product('b', price=40)]
+        for row, grade in zip(rows, ['basic', 'premium']): row['attributes']['grade'] = grade
+        world = World(products=rows, approval=True, constraints=[]); world.query += ' Ask about grade.'
+        text = 'It must be premium. '+reason
+        world.shopper = lambda message: text if 'observed property grade' in message else 'No, keep that condition.' if 'withdraw' in message.lower() else 'Yes.'
+        class Proxy(TraceProxy):
+            def output(self, payload):
+                value = super().output(payload); context = json.loads(payload['messages'][-1]['content'])
+                if context.get('reply') == text:
+                    target = 'new:1:grade'
+                    owner = {'question_id': 'other-question' if relation == 'wrong_question' else context['question']['id'],
+                             'role': 'explanation', 'target': 'new:2:grade' if relation == 'wrong_target' else target}
+                    clauses = [{'quote': reason.rstrip('.'), 'kind': 'neutral', 'owner': owner}] if relation != 'omitted' else []
+                    value = interpreted(context, changes=[{'action': 'add', 'target': target, 'field': 'grade', 'op': 'eq', 'value': 'premium', 'unit': '', 'hard': True, 'quote': 'It must be premium'}], clauses=clauses)
+                return value
+        def mutate(c):
+            c['rules']['questions_limit'] = 3
+            c['clarifications'] = [{'item': '1', 'field': 'grade', 'hint_quote': 'grade'}]
+        run(candidate, monkeypatch, world, mutate, Proxy, limit=38)
+>       assert bool(world.purchases) is (permitted and relation == 'bound')
+E       AssertionError: assert True is ((True and 'wrong_question' == 'bound'
+E        +  where True = bool([{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}])
+E        +    where [{'mode': 'buy', 'lines': [{'id': 'b', 'sku': '', 'quantity': 1}]}] = <test_independent_family_contracts.World object at 0x7f2232ffb5c0>.purchases
+E         
+E         - bound
+E         + wrong_question))
+
+tests/test_single_r5_remediation.py:172: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_single_r5_remediation.py::test_explanation_edge_requires_committed_local_relation_and_context_arguments[primary-wrong_question-Our previous unit faltered repeatedly.-True]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 8 passed in 1.12s

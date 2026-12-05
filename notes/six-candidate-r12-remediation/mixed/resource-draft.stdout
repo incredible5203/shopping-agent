@@ -1,0 +1,13 @@
+F...                                                                     [100%]
+=================================== FAILURES ===================================
+_ test_x1_real_small_budget_chain_replaces_declined_redundant_read[False-7-h1-r] _
+tests/test_mixed_r12_remediation.py:140: in test_x1_real_small_budget_chain_replaces_declined_redundant_read
+    assert world.orders==[expected],(world.calls,module._captured[-1].diagnostics)
+E   AssertionError: ([{'name': 'search', 'args': {'query': 'BL22B headphones'}}, {'name': 'view', 'args': {'product_id': 'h1'}}, {'name': ...': 'Does Disney BL22B Bluetooth headset red (h1/h1-r) meet your requested headphones identity for item 1?'}}, ...], [])
+E   assert [] == ['h1-r']
+E     
+E     Right contains one more item: 'h1-r'
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED tests/test_mixed_r12_remediation.py::test_x1_real_small_budget_chain_replaces_declined_redundant_read[False-7-h1-r]
+1 failed, 3 passed, 93 deselected in 0.61s

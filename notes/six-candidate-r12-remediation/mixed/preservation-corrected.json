@@ -1,0 +1,28 @@
+{
+  "frozen_owned_python_equal": {
+    "implementations/mixed_adaptive/agent.py": true,
+    "implementations/mixed_adaptive/alternate.py": true,
+    "notes/six-candidate-r12-remediation/mixed/compare_native.py": true,
+    "notes/six-candidate-r12-remediation/mixed/controls/agent.py": true,
+    "notes/six-candidate-r12-remediation/mixed/controls/alternate.py": true,
+    "notes/six-candidate-r12-remediation/mixed/run_gate.py": true,
+    "tests/test_mixed_r12_remediation.py": true
+  },
+  "all_equal": true,
+  "native_git_controls": {
+    "agent.py": {
+      "exact_git_object": true,
+      "sha256": "b511c873d51dd9883d22e1d9cc1c02a217b32250076076b2b29388c05705d694",
+      "bytes": 508077
+    },
+    "alternate.py": {
+      "exact_git_object": true,
+      "sha256": "8d3327e83a113ffdece4670a08e22303b6317f605b3e0fc9404f4a9ba2a9af9f",
+      "bytes": 249599
+    }
+  },
+  "protected_old_files": "No writes by this worker to old tests, probes, reviews, historical records, winner sources, generated artifacts, builders or AGENTS. Root authenticates the global original-file inventory and its approved test transforms.",
+  "models_and_niches": "AST comparisons in freeze-corrected.json and native test gates, exact reviewed class/method ASTs retained.",
+  "bytecode": "All offline Python invocations disabled bytecode; no live/network/paid/practice/winner execution.",
+  "report_status": "Source checkpoint frozen; corrected full family result pending in its create-once gate record."
+}

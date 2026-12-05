@@ -1,0 +1,49 @@
+..................................F.....F............................... [ 17%]
+........................................................................ [ 34%]
+........................................................................ [ 51%]
+........................................................................ [ 68%]
+........................................................................ [ 85%]
+............................................................             [100%]
+=================================== FAILURES ===================================
+_ test_headless_foreign_comparison_cannot_disappear_beside_native_money_floor[agent.py-at most 10USD] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/agent.py')
+sibling = 'at most 10USD'
+
+    @pytest.mark.parametrize('sibling',[
+        'at most 10 TOKENS','under TOKENS 10','at most 10USD',
+        'between 5 and 10 TOKENS','from TOKENS 5 to TOKENS 10',
+        'nothing under 10 TOKENS'])
+    def test_headless_foreign_comparison_cannot_disappear_beside_native_money_floor(target,sibling):
+        floor='At least 500 PHP';query='Buy one widget. '+floor+'; '+sibling+'.'
+        request=h.contract(items=[h.item('1','widget')]);request['money_bounds']=[{'scope':'basket','unit':'PHP','quote':floor,'lower':{'value':'500','strict':False}}]
+        world=h.World([h.product('a','Widget A',600,currency='PHP')],query)
+        execute(target,world,request)
+>       assert not world.purchases and not world.calls
+E       AssertionError: assert (not [{'product_id': 'a', 'quantity': 1}])
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7c5b5f3493d0>.purchases
+
+tests/test_multi_r12_interfaces.py:239: AssertionError
+_ test_headless_foreign_comparison_cannot_disappear_beside_native_money_floor[alternate.py-at most 10USD] _
+
+target = PosixPath('/work/_tensor/oro/private/oro/implementations/multi_optimizer/alternate.py')
+sibling = 'at most 10USD'
+
+    @pytest.mark.parametrize('sibling',[
+        'at most 10 TOKENS','under TOKENS 10','at most 10USD',
+        'between 5 and 10 TOKENS','from TOKENS 5 to TOKENS 10',
+        'nothing under 10 TOKENS'])
+    def test_headless_foreign_comparison_cannot_disappear_beside_native_money_floor(target,sibling):
+        floor='At least 500 PHP';query='Buy one widget. '+floor+'; '+sibling+'.'
+        request=h.contract(items=[h.item('1','widget')]);request['money_bounds']=[{'scope':'basket','unit':'PHP','quote':floor,'lower':{'value':'500','strict':False}}]
+        world=h.World([h.product('a','Widget A',600,currency='PHP')],query)
+        execute(target,world,request)
+>       assert not world.purchases and not world.calls
+E       AssertionError: assert (not [{'product_id': 'a', 'quantity': 1}])
+E        +  where [{'product_id': 'a', 'quantity': 1}] = <h7.World object at 0x7c5b5f25a840>.purchases
+
+tests/test_multi_r12_interfaces.py:239: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_multi_r12_interfaces.py::test_headless_foreign_comparison_cannot_disappear_beside_native_money_floor[agent.py-at most 10USD]
+FAILED tests/test_multi_r12_interfaces.py::test_headless_foreign_comparison_cannot_disappear_beside_native_money_floor[alternate.py-at most 10USD]
+2 failed, 418 passed, 354 deselected in 29.23s
