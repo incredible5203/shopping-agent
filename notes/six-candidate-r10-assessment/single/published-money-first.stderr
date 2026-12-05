@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-probes/round15-5ae4be8/single/r15_s2_heldout_budget.py", line 6, in <module>
+    from base7 import *
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-probes/round15-5ae4be8/single/base7.py", line 50, in <module>
+    AGENTS = {w: load_agent(w) for w in ("S0", "S1")}
+                 ^^^^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-probes/round15-5ae4be8/single/base7.py", line 40, in load_agent
+    assert digest.startswith(EXPECT[which]), (which, digest)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('S0', 'b2f7bc3b6e6ef881e88ac466a0709546ee28133bdfae7a8d55b959dbef58cba9')

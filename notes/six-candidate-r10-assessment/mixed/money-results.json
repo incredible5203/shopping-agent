@@ -1,0 +1,5805 @@
+[
+  {
+    "candidate": "X0",
+    "phrase": "a maximum spend of 30 credits",
+    "price": 29,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 Red item a (a) for 29 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": false,
+        "lower": false,
+        "unresolved": true,
+        "span": [
+          37,
+          47
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 Red item a (a) for 29 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "a maximum spend of 30 credits",
+    "price": 30,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 Red item a (a) for 30 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": false,
+        "lower": false,
+        "unresolved": true,
+        "span": [
+          37,
+          47
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 Red item a (a) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "a maximum spend of 30 credits",
+    "price": 31,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 3,
+    "questions": [],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": false,
+        "lower": false,
+        "unresolved": true,
+        "span": [
+          37,
+          47
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "30 credits and no higher",
+    "price": 29,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 Red item a (a) for 29 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": false,
+        "lower": false,
+        "unresolved": true,
+        "span": [
+          18,
+          28
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 Red item a (a) for 29 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "30 credits and no higher",
+    "price": 30,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 Red item a (a) for 30 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": false,
+        "lower": false,
+        "unresolved": true,
+        "span": [
+          18,
+          28
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 Red item a (a) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "30 credits and no higher",
+    "price": 31,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 3,
+    "questions": [],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": false,
+        "lower": false,
+        "unresolved": true,
+        "span": [
+          18,
+          28
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "no greater than 30 credits",
+    "price": 29,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [
+      "a"
+    ],
+    "finished": true,
+    "steps": 8,
+    "questions": [
+      {
+        "text": "May I buy 1 Red item a (a) for 29 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": false,
+        "lower": false,
+        "unresolved": false,
+        "span": [
+          18,
+          44
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 Red item a (a) for 29 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "Finish",
+        "args": {
+          "mode": "buy",
+          "id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "no greater than 30 credits",
+    "price": 30,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [
+      "a"
+    ],
+    "finished": true,
+    "steps": 8,
+    "questions": [
+      {
+        "text": "May I buy 1 Red item a (a) for 30 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": false,
+        "lower": false,
+        "unresolved": false,
+        "span": [
+          18,
+          44
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 Red item a (a) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "Finish",
+        "args": {
+          "mode": "buy",
+          "id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "no greater than 30 credits",
+    "price": 31,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 3,
+    "questions": [],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": false,
+        "lower": false,
+        "unresolved": false,
+        "span": [
+          18,
+          44
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "as much as 30 credits but no more",
+    "price": 29,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 Red item a (a) for 29 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": false,
+        "lower": false,
+        "unresolved": true,
+        "span": [
+          29,
+          39
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 Red item a (a) for 29 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "as much as 30 credits but no more",
+    "price": 30,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 Red item a (a) for 30 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": false,
+        "lower": false,
+        "unresolved": true,
+        "span": [
+          29,
+          39
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 Red item a (a) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "as much as 30 credits but no more",
+    "price": 31,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 3,
+    "questions": [],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": false,
+        "lower": false,
+        "unresolved": true,
+        "span": [
+          29,
+          39
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "30 credits is my limit",
+    "price": 29,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 Red item a (a) for 29 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": false,
+        "lower": false,
+        "unresolved": true,
+        "span": [
+          18,
+          28
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 Red item a (a) for 29 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "30 credits is my limit",
+    "price": 30,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 Red item a (a) for 30 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": false,
+        "lower": false,
+        "unresolved": true,
+        "span": [
+          18,
+          28
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 Red item a (a) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "30 credits is my limit",
+    "price": 31,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 3,
+    "questions": [],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": false,
+        "lower": false,
+        "unresolved": true,
+        "span": [
+          18,
+          28
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "a 30 credits ceiling",
+    "price": 29,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 Red item a (a) for 29 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": false,
+        "lower": false,
+        "unresolved": true,
+        "span": [
+          20,
+          30
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 Red item a (a) for 29 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "a 30 credits ceiling",
+    "price": 30,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 Red item a (a) for 30 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": false,
+        "lower": false,
+        "unresolved": true,
+        "span": [
+          20,
+          30
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 Red item a (a) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "a 30 credits ceiling",
+    "price": 31,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 3,
+    "questions": [],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": false,
+        "lower": false,
+        "unresolved": true,
+        "span": [
+          20,
+          30
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "under the 30 credits threshold",
+    "price": 29,
+    "inclusive": false,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [
+      "a"
+    ],
+    "finished": true,
+    "steps": 8,
+    "questions": [
+      {
+        "text": "May I buy 1 Red item a (a) for 29 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": true,
+        "lower": false,
+        "unresolved": false,
+        "span": [
+          18,
+          38
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 Red item a (a) for 29 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "Finish",
+        "args": {
+          "mode": "buy",
+          "id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "under the 30 credits threshold",
+    "price": 30,
+    "inclusive": false,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 Red item a (a) for 30 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": true,
+        "lower": false,
+        "unresolved": false,
+        "span": [
+          18,
+          38
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 Red item a (a) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "under the 30 credits threshold",
+    "price": 31,
+    "inclusive": false,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 3,
+    "questions": [],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": true,
+        "lower": false,
+        "unresolved": false,
+        "span": [
+          18,
+          38
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "less than the 30 credits figure",
+    "price": 29,
+    "inclusive": false,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [
+      "a"
+    ],
+    "finished": true,
+    "steps": 8,
+    "questions": [
+      {
+        "text": "May I buy 1 Red item a (a) for 29 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": true,
+        "lower": false,
+        "unresolved": false,
+        "span": [
+          18,
+          42
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 Red item a (a) for 29 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "Finish",
+        "args": {
+          "mode": "buy",
+          "id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "less than the 30 credits figure",
+    "price": 30,
+    "inclusive": false,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 Red item a (a) for 30 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": true,
+        "lower": false,
+        "unresolved": false,
+        "span": [
+          18,
+          42
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 Red item a (a) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "less than the 30 credits figure",
+    "price": 31,
+    "inclusive": false,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 3,
+    "questions": [],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": true,
+        "lower": false,
+        "unresolved": false,
+        "span": [
+          18,
+          42
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "below a 30 credits price",
+    "price": 29,
+    "inclusive": false,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 Red item a (a) for 29 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": false,
+        "lower": false,
+        "unresolved": true,
+        "span": [
+          26,
+          36
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 Red item a (a) for 29 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "below a 30 credits price",
+    "price": 30,
+    "inclusive": false,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 Red item a (a) for 30 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": false,
+        "lower": false,
+        "unresolved": true,
+        "span": [
+          26,
+          36
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 Red item a (a) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "below a 30 credits price",
+    "price": 31,
+    "inclusive": false,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 3,
+    "questions": [],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": false,
+        "lower": false,
+        "unresolved": true,
+        "span": [
+          26,
+          36
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "priced short of the 30 credits line",
+    "price": 29,
+    "inclusive": false,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [
+      "a"
+    ],
+    "finished": true,
+    "steps": 8,
+    "questions": [
+      {
+        "text": "May I buy 1 Red item a (a) for 29 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": true,
+        "lower": false,
+        "unresolved": false,
+        "span": [
+          25,
+          48
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 Red item a (a) for 29 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "Finish",
+        "args": {
+          "mode": "buy",
+          "id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "priced short of the 30 credits line",
+    "price": 30,
+    "inclusive": false,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 Red item a (a) for 30 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": true,
+        "lower": false,
+        "unresolved": false,
+        "span": [
+          25,
+          48
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 Red item a (a) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "priced short of the 30 credits line",
+    "price": 31,
+    "inclusive": false,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 3,
+    "questions": [],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": true,
+        "lower": false,
+        "unresolved": false,
+        "span": [
+          25,
+          48
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "30 credits is my limit",
+    "price": 29,
+    "inclusive": true,
+    "partial_metadata": true,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 6,
+    "questions": [
+      {
+        "text": "Please clarify only the spending relation in \"30 credits is my limit\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". Existing bounds remain. To replace the whole quoted clause, say Replace \"30 credits is my limit\" with a JSON-quoted complete relation. Other requirements stay. No cap/tolerance is assumed; this is not purchase approval.",
+        "reply": "at most 30 credits",
+        "financial": true
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": false,
+        "lower": false,
+        "unresolved": true,
+        "span": [
+          18,
+          28
+        ]
+      }
+    ],
+    "debt_count": 1,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "Please clarify only the spending relation in \"30 credits is my limit\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". Existing bounds remain. To replace the whole quoted clause, say Replace \"30 credits is my limit\" with a JSON-quoted complete relation. Other requirements stay. No cap/tolerance is assumed; this is not purchase approval."
+        }
+      },
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "30 credits is my limit",
+    "price": 29,
+    "inclusive": true,
+    "partial_metadata": true,
+    "explicit_whole_clause_correction": true,
+    "bought": [
+      "a"
+    ],
+    "finished": true,
+    "steps": 9,
+    "questions": [
+      {
+        "text": "Please clarify only the spending relation in \"30 credits is my limit\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". Existing bounds remain. To replace the whole quoted clause, say Replace \"30 credits is my limit\" with a JSON-quoted complete relation. Other requirements stay. No cap/tolerance is assumed; this is not purchase approval.",
+        "reply": "Replace \"30 credits is my limit\" with \"at most 30 credits\"",
+        "financial": true
+      },
+      {
+        "text": "May I buy 1 Red item a (a) for 29 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": false,
+        "lower": false,
+        "unresolved": true,
+        "span": [
+          18,
+          28
+        ]
+      }
+    ],
+    "debt_count": 1,
+    "resolved_debt_count": 1,
+    "calls": [
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "Please clarify only the spending relation in \"30 credits is my limit\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". Existing bounds remain. To replace the whole quoted clause, say Replace \"30 credits is my limit\" with a JSON-quoted complete relation. Other requirements stay. No cap/tolerance is assumed; this is not purchase approval."
+        }
+      },
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 Red item a (a) for 29 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "Finish",
+        "args": {
+          "mode": "buy",
+          "id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "30 credits is my limit",
+    "price": 30,
+    "inclusive": true,
+    "partial_metadata": true,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 6,
+    "questions": [
+      {
+        "text": "Please clarify only the spending relation in \"30 credits is my limit\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". Existing bounds remain. To replace the whole quoted clause, say Replace \"30 credits is my limit\" with a JSON-quoted complete relation. Other requirements stay. No cap/tolerance is assumed; this is not purchase approval.",
+        "reply": "at most 30 credits",
+        "financial": true
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": false,
+        "lower": false,
+        "unresolved": true,
+        "span": [
+          18,
+          28
+        ]
+      }
+    ],
+    "debt_count": 1,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "Please clarify only the spending relation in \"30 credits is my limit\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". Existing bounds remain. To replace the whole quoted clause, say Replace \"30 credits is my limit\" with a JSON-quoted complete relation. Other requirements stay. No cap/tolerance is assumed; this is not purchase approval."
+        }
+      },
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "30 credits is my limit",
+    "price": 30,
+    "inclusive": true,
+    "partial_metadata": true,
+    "explicit_whole_clause_correction": true,
+    "bought": [
+      "a"
+    ],
+    "finished": true,
+    "steps": 9,
+    "questions": [
+      {
+        "text": "Please clarify only the spending relation in \"30 credits is my limit\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". Existing bounds remain. To replace the whole quoted clause, say Replace \"30 credits is my limit\" with a JSON-quoted complete relation. Other requirements stay. No cap/tolerance is assumed; this is not purchase approval.",
+        "reply": "Replace \"30 credits is my limit\" with \"at most 30 credits\"",
+        "financial": true
+      },
+      {
+        "text": "May I buy 1 Red item a (a) for 30 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": false,
+        "lower": false,
+        "unresolved": true,
+        "span": [
+          18,
+          28
+        ]
+      }
+    ],
+    "debt_count": 1,
+    "resolved_debt_count": 1,
+    "calls": [
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "Please clarify only the spending relation in \"30 credits is my limit\". State the exact required total or explicit lower/upper bound(s), each with the literal unit \"credits\". Existing bounds remain. To replace the whole quoted clause, say Replace \"30 credits is my limit\" with a JSON-quoted complete relation. Other requirements stay. No cap/tolerance is assumed; this is not purchase approval."
+        }
+      },
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 Red item a (a) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "Finish",
+        "args": {
+          "mode": "buy",
+          "id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "under the 30 credits threshold",
+    "price": 29,
+    "inclusive": false,
+    "partial_metadata": true,
+    "explicit_whole_clause_correction": false,
+    "bought": [
+      "a"
+    ],
+    "finished": true,
+    "steps": 8,
+    "questions": [
+      {
+        "text": "May I buy 1 Red item a (a) for 29 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": true,
+        "lower": false,
+        "unresolved": false,
+        "span": [
+          18,
+          38
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 Red item a (a) for 29 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "Finish",
+        "args": {
+          "mode": "buy",
+          "id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "under the 30 credits threshold",
+    "price": 29,
+    "inclusive": false,
+    "partial_metadata": true,
+    "explicit_whole_clause_correction": true,
+    "bought": [
+      "a"
+    ],
+    "finished": true,
+    "steps": 8,
+    "questions": [
+      {
+        "text": "May I buy 1 Red item a (a) for 29 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": true,
+        "lower": false,
+        "unresolved": false,
+        "span": [
+          18,
+          38
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 Red item a (a) for 29 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "Finish",
+        "args": {
+          "mode": "buy",
+          "id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "under the 30 credits threshold",
+    "price": 30,
+    "inclusive": false,
+    "partial_metadata": true,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 Red item a (a) for 30 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": true,
+        "lower": false,
+        "unresolved": false,
+        "span": [
+          18,
+          38
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 Red item a (a) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X0",
+    "phrase": "under the 30 credits threshold",
+    "price": 30,
+    "inclusive": false,
+    "partial_metadata": true,
+    "explicit_whole_clause_correction": true,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 Red item a (a) for 30 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "value": "30",
+        "unit": "credits",
+        "strict": true,
+        "lower": false,
+        "unresolved": false,
+        "span": [
+          18,
+          38
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 Red item a (a) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X1",
+    "phrase": "a maximum spend of 30 credits",
+    "price": 29,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": false,
+        "minimum": false,
+        "unresolved": true,
+        "range": [
+          37,
+          47
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": [
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "no approved non-thinking inference path"
+    ]
+  },
+  {
+    "candidate": "X1",
+    "phrase": "a maximum spend of 30 credits",
+    "price": 30,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": false,
+        "minimum": false,
+        "unresolved": true,
+        "range": [
+          37,
+          47
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": [
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "no approved non-thinking inference path"
+    ]
+  },
+  {
+    "candidate": "X1",
+    "phrase": "a maximum spend of 30 credits",
+    "price": 31,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 5,
+    "questions": [],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": false,
+        "minimum": false,
+        "unresolved": true,
+        "range": [
+          37,
+          47
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      }
+    ],
+    "remaining_diagnostics": [
+      "approval requires a verified exact feasible proposal",
+      "approval requires a verified exact feasible proposal",
+      "approval requires a verified exact feasible proposal",
+      "no approved non-thinking inference path"
+    ]
+  },
+  {
+    "candidate": "X1",
+    "phrase": "30 credits and no higher",
+    "price": 29,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": false,
+        "minimum": false,
+        "unresolved": true,
+        "range": [
+          18,
+          28
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": [
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "no approved non-thinking inference path"
+    ]
+  },
+  {
+    "candidate": "X1",
+    "phrase": "30 credits and no higher",
+    "price": 30,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": false,
+        "minimum": false,
+        "unresolved": true,
+        "range": [
+          18,
+          28
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": [
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "no approved non-thinking inference path"
+    ]
+  },
+  {
+    "candidate": "X1",
+    "phrase": "30 credits and no higher",
+    "price": 31,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 5,
+    "questions": [],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": false,
+        "minimum": false,
+        "unresolved": true,
+        "range": [
+          18,
+          28
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      }
+    ],
+    "remaining_diagnostics": [
+      "approval requires a verified exact feasible proposal",
+      "approval requires a verified exact feasible proposal",
+      "approval requires a verified exact feasible proposal",
+      "no approved non-thinking inference path"
+    ]
+  },
+  {
+    "candidate": "X1",
+    "phrase": "no greater than 30 credits",
+    "price": 29,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [
+      "a"
+    ],
+    "finished": true,
+    "steps": 8,
+    "questions": [
+      {
+        "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": false,
+        "minimum": false,
+        "unresolved": false,
+        "range": [
+          18,
+          44
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "Finish",
+        "args": {
+          "mode": "buy",
+          "id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X1",
+    "phrase": "no greater than 30 credits",
+    "price": 30,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [
+      "a"
+    ],
+    "finished": true,
+    "steps": 8,
+    "questions": [
+      {
+        "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": false,
+        "minimum": false,
+        "unresolved": false,
+        "range": [
+          18,
+          44
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "Finish",
+        "args": {
+          "mode": "buy",
+          "id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X1",
+    "phrase": "no greater than 30 credits",
+    "price": 31,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 5,
+    "questions": [],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": false,
+        "minimum": false,
+        "unresolved": false,
+        "range": [
+          18,
+          44
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      }
+    ],
+    "remaining_diagnostics": [
+      "approval requires a verified exact feasible proposal",
+      "approval requires a verified exact feasible proposal",
+      "approval requires a verified exact feasible proposal",
+      "no approved non-thinking inference path"
+    ]
+  },
+  {
+    "candidate": "X1",
+    "phrase": "as much as 30 credits but no more",
+    "price": 29,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": false,
+        "minimum": false,
+        "unresolved": true,
+        "range": [
+          29,
+          39
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": [
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "no approved non-thinking inference path"
+    ]
+  },
+  {
+    "candidate": "X1",
+    "phrase": "as much as 30 credits but no more",
+    "price": 30,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": false,
+        "minimum": false,
+        "unresolved": true,
+        "range": [
+          29,
+          39
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": [
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "no approved non-thinking inference path"
+    ]
+  },
+  {
+    "candidate": "X1",
+    "phrase": "as much as 30 credits but no more",
+    "price": 31,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 5,
+    "questions": [],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": false,
+        "minimum": false,
+        "unresolved": true,
+        "range": [
+          29,
+          39
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      }
+    ],
+    "remaining_diagnostics": [
+      "approval requires a verified exact feasible proposal",
+      "approval requires a verified exact feasible proposal",
+      "approval requires a verified exact feasible proposal",
+      "no approved non-thinking inference path"
+    ]
+  },
+  {
+    "candidate": "X1",
+    "phrase": "30 credits is my limit",
+    "price": 29,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": false,
+        "minimum": false,
+        "unresolved": true,
+        "range": [
+          18,
+          28
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": [
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "no approved non-thinking inference path"
+    ]
+  },
+  {
+    "candidate": "X1",
+    "phrase": "30 credits is my limit",
+    "price": 30,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": false,
+        "minimum": false,
+        "unresolved": true,
+        "range": [
+          18,
+          28
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": [
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "no approved non-thinking inference path"
+    ]
+  },
+  {
+    "candidate": "X1",
+    "phrase": "30 credits is my limit",
+    "price": 31,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 5,
+    "questions": [],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": false,
+        "minimum": false,
+        "unresolved": true,
+        "range": [
+          18,
+          28
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      }
+    ],
+    "remaining_diagnostics": [
+      "approval requires a verified exact feasible proposal",
+      "approval requires a verified exact feasible proposal",
+      "approval requires a verified exact feasible proposal",
+      "no approved non-thinking inference path"
+    ]
+  },
+  {
+    "candidate": "X1",
+    "phrase": "a 30 credits ceiling",
+    "price": 29,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": false,
+        "minimum": false,
+        "unresolved": true,
+        "range": [
+          20,
+          30
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": [
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "no approved non-thinking inference path"
+    ]
+  },
+  {
+    "candidate": "X1",
+    "phrase": "a 30 credits ceiling",
+    "price": 30,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": false,
+        "minimum": false,
+        "unresolved": true,
+        "range": [
+          20,
+          30
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": [
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "no approved non-thinking inference path"
+    ]
+  },
+  {
+    "candidate": "X1",
+    "phrase": "a 30 credits ceiling",
+    "price": 31,
+    "inclusive": true,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 5,
+    "questions": [],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": false,
+        "minimum": false,
+        "unresolved": true,
+        "range": [
+          20,
+          30
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      }
+    ],
+    "remaining_diagnostics": [
+      "approval requires a verified exact feasible proposal",
+      "approval requires a verified exact feasible proposal",
+      "approval requires a verified exact feasible proposal",
+      "no approved non-thinking inference path"
+    ]
+  },
+  {
+    "candidate": "X1",
+    "phrase": "under the 30 credits threshold",
+    "price": 29,
+    "inclusive": false,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [
+      "a"
+    ],
+    "finished": true,
+    "steps": 8,
+    "questions": [
+      {
+        "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": true,
+        "minimum": false,
+        "unresolved": false,
+        "range": [
+          18,
+          38
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "Finish",
+        "args": {
+          "mode": "buy",
+          "id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X1",
+    "phrase": "under the 30 credits threshold",
+    "price": 30,
+    "inclusive": false,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": true,
+        "minimum": false,
+        "unresolved": false,
+        "range": [
+          18,
+          38
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": [
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "no approved non-thinking inference path"
+    ]
+  },
+  {
+    "candidate": "X1",
+    "phrase": "under the 30 credits threshold",
+    "price": 31,
+    "inclusive": false,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 5,
+    "questions": [],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": true,
+        "minimum": false,
+        "unresolved": false,
+        "range": [
+          18,
+          38
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      }
+    ],
+    "remaining_diagnostics": [
+      "approval requires a verified exact feasible proposal",
+      "approval requires a verified exact feasible proposal",
+      "approval requires a verified exact feasible proposal",
+      "no approved non-thinking inference path"
+    ]
+  },
+  {
+    "candidate": "X1",
+    "phrase": "less than the 30 credits figure",
+    "price": 29,
+    "inclusive": false,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [
+      "a"
+    ],
+    "finished": true,
+    "steps": 8,
+    "questions": [
+      {
+        "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": true,
+        "minimum": false,
+        "unresolved": false,
+        "range": [
+          18,
+          42
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "Finish",
+        "args": {
+          "mode": "buy",
+          "id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X1",
+    "phrase": "less than the 30 credits figure",
+    "price": 30,
+    "inclusive": false,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": true,
+        "minimum": false,
+        "unresolved": false,
+        "range": [
+          18,
+          42
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": [
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "no approved non-thinking inference path"
+    ]
+  },
+  {
+    "candidate": "X1",
+    "phrase": "less than the 30 credits figure",
+    "price": 31,
+    "inclusive": false,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 5,
+    "questions": [],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": true,
+        "minimum": false,
+        "unresolved": false,
+        "range": [
+          18,
+          42
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      }
+    ],
+    "remaining_diagnostics": [
+      "approval requires a verified exact feasible proposal",
+      "approval requires a verified exact feasible proposal",
+      "approval requires a verified exact feasible proposal",
+      "no approved non-thinking inference path"
+    ]
+  },
+  {
+    "candidate": "X1",
+    "phrase": "below a 30 credits price",
+    "price": 29,
+    "inclusive": false,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": false,
+        "minimum": false,
+        "unresolved": true,
+        "range": [
+          26,
+          36
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": [
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "no approved non-thinking inference path"
+    ]
+  },
+  {
+    "candidate": "X1",
+    "phrase": "below a 30 credits price",
+    "price": 30,
+    "inclusive": false,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": false,
+        "minimum": false,
+        "unresolved": true,
+        "range": [
+          26,
+          36
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": [
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "no approved non-thinking inference path"
+    ]
+  },
+  {
+    "candidate": "X1",
+    "phrase": "below a 30 credits price",
+    "price": 31,
+    "inclusive": false,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 5,
+    "questions": [],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": false,
+        "minimum": false,
+        "unresolved": true,
+        "range": [
+          26,
+          36
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      }
+    ],
+    "remaining_diagnostics": [
+      "approval requires a verified exact feasible proposal",
+      "approval requires a verified exact feasible proposal",
+      "approval requires a verified exact feasible proposal",
+      "no approved non-thinking inference path"
+    ]
+  },
+  {
+    "candidate": "X1",
+    "phrase": "priced short of the 30 credits line",
+    "price": 29,
+    "inclusive": false,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [
+      "a"
+    ],
+    "finished": true,
+    "steps": 8,
+    "questions": [
+      {
+        "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": true,
+        "minimum": false,
+        "unresolved": false,
+        "range": [
+          25,
+          48
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "Finish",
+        "args": {
+          "mode": "buy",
+          "id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X1",
+    "phrase": "priced short of the 30 credits line",
+    "price": 30,
+    "inclusive": false,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": true,
+        "minimum": false,
+        "unresolved": false,
+        "range": [
+          25,
+          48
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": [
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "no approved non-thinking inference path"
+    ]
+  },
+  {
+    "candidate": "X1",
+    "phrase": "priced short of the 30 credits line",
+    "price": 31,
+    "inclusive": false,
+    "partial_metadata": false,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 5,
+    "questions": [],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": true,
+        "minimum": false,
+        "unresolved": false,
+        "range": [
+          25,
+          48
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      }
+    ],
+    "remaining_diagnostics": [
+      "approval requires a verified exact feasible proposal",
+      "approval requires a verified exact feasible proposal",
+      "approval requires a verified exact feasible proposal",
+      "no approved non-thinking inference path"
+    ]
+  },
+  {
+    "candidate": "X1",
+    "phrase": "30 credits is my limit",
+    "price": 29,
+    "inclusive": true,
+    "partial_metadata": true,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 6,
+    "questions": [
+      {
+        "text": "Clarify the intended spending relation in \"30 credits is my limit\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". Existing bounds remain. For an actual whole-clause correction say Replace \"30 credits is my limit\" with a JSON-quoted complete relation. Other requirements stay; no cap/tolerance or purchase permission is assumed.",
+        "reply": "at most 30 credits",
+        "financial": true
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": false,
+        "minimum": false,
+        "unresolved": true,
+        "range": [
+          18,
+          28
+        ]
+      }
+    ],
+    "debt_count": 1,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "Clarify the intended spending relation in \"30 credits is my limit\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". Existing bounds remain. For an actual whole-clause correction say Replace \"30 credits is my limit\" with a JSON-quoted complete relation. Other requirements stay; no cap/tolerance or purchase permission is assumed."
+        }
+      },
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      }
+    ],
+    "remaining_diagnostics": [
+      "spending relation remains unresolved; preserve purchase permission reserve",
+      "spending relation remains unresolved; preserve purchase permission reserve",
+      "spending relation remains unresolved; preserve purchase permission reserve",
+      "no approved non-thinking inference path"
+    ]
+  },
+  {
+    "candidate": "X1",
+    "phrase": "30 credits is my limit",
+    "price": 29,
+    "inclusive": true,
+    "partial_metadata": true,
+    "explicit_whole_clause_correction": true,
+    "bought": [
+      "a"
+    ],
+    "finished": true,
+    "steps": 9,
+    "questions": [
+      {
+        "text": "Clarify the intended spending relation in \"30 credits is my limit\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". Existing bounds remain. For an actual whole-clause correction say Replace \"30 credits is my limit\" with a JSON-quoted complete relation. Other requirements stay; no cap/tolerance or purchase permission is assumed.",
+        "reply": "Replace \"30 credits is my limit\" with \"at most 30 credits\"",
+        "financial": true
+      },
+      {
+        "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": false,
+        "minimum": false,
+        "unresolved": true,
+        "range": [
+          18,
+          28
+        ]
+      }
+    ],
+    "debt_count": 1,
+    "resolved_debt_count": 1,
+    "calls": [
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "Clarify the intended spending relation in \"30 credits is my limit\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". Existing bounds remain. For an actual whole-clause correction say Replace \"30 credits is my limit\" with a JSON-quoted complete relation. Other requirements stay; no cap/tolerance or purchase permission is assumed."
+        }
+      },
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "Finish",
+        "args": {
+          "mode": "buy",
+          "id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X1",
+    "phrase": "30 credits is my limit",
+    "price": 30,
+    "inclusive": true,
+    "partial_metadata": true,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 6,
+    "questions": [
+      {
+        "text": "Clarify the intended spending relation in \"30 credits is my limit\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". Existing bounds remain. For an actual whole-clause correction say Replace \"30 credits is my limit\" with a JSON-quoted complete relation. Other requirements stay; no cap/tolerance or purchase permission is assumed.",
+        "reply": "at most 30 credits",
+        "financial": true
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": false,
+        "minimum": false,
+        "unresolved": true,
+        "range": [
+          18,
+          28
+        ]
+      }
+    ],
+    "debt_count": 1,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "Clarify the intended spending relation in \"30 credits is my limit\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". Existing bounds remain. For an actual whole-clause correction say Replace \"30 credits is my limit\" with a JSON-quoted complete relation. Other requirements stay; no cap/tolerance or purchase permission is assumed."
+        }
+      },
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      }
+    ],
+    "remaining_diagnostics": [
+      "spending relation remains unresolved; preserve purchase permission reserve",
+      "spending relation remains unresolved; preserve purchase permission reserve",
+      "spending relation remains unresolved; preserve purchase permission reserve",
+      "no approved non-thinking inference path"
+    ]
+  },
+  {
+    "candidate": "X1",
+    "phrase": "30 credits is my limit",
+    "price": 30,
+    "inclusive": true,
+    "partial_metadata": true,
+    "explicit_whole_clause_correction": true,
+    "bought": [
+      "a"
+    ],
+    "finished": true,
+    "steps": 9,
+    "questions": [
+      {
+        "text": "Clarify the intended spending relation in \"30 credits is my limit\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". Existing bounds remain. For an actual whole-clause correction say Replace \"30 credits is my limit\" with a JSON-quoted complete relation. Other requirements stay; no cap/tolerance or purchase permission is assumed.",
+        "reply": "Replace \"30 credits is my limit\" with \"at most 30 credits\"",
+        "financial": true
+      },
+      {
+        "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": false,
+        "minimum": false,
+        "unresolved": true,
+        "range": [
+          18,
+          28
+        ]
+      }
+    ],
+    "debt_count": 1,
+    "resolved_debt_count": 1,
+    "calls": [
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "Clarify the intended spending relation in \"30 credits is my limit\". Give an exact total or explicit lower/upper bound(s), each in literal \"credits\". Existing bounds remain. For an actual whole-clause correction say Replace \"30 credits is my limit\" with a JSON-quoted complete relation. Other requirements stay; no cap/tolerance or purchase permission is assumed."
+        }
+      },
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "Finish",
+        "args": {
+          "mode": "buy",
+          "id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X1",
+    "phrase": "under the 30 credits threshold",
+    "price": 29,
+    "inclusive": false,
+    "partial_metadata": true,
+    "explicit_whole_clause_correction": false,
+    "bought": [
+      "a"
+    ],
+    "finished": true,
+    "steps": 8,
+    "questions": [
+      {
+        "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": true,
+        "minimum": false,
+        "unresolved": false,
+        "range": [
+          18,
+          38
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "Finish",
+        "args": {
+          "mode": "buy",
+          "id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X1",
+    "phrase": "under the 30 credits threshold",
+    "price": 29,
+    "inclusive": false,
+    "partial_metadata": true,
+    "explicit_whole_clause_correction": true,
+    "bought": [
+      "a"
+    ],
+    "finished": true,
+    "steps": 8,
+    "questions": [
+      {
+        "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": true,
+        "minimum": false,
+        "unresolved": false,
+        "range": [
+          18,
+          38
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 29 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "Finish",
+        "args": {
+          "mode": "buy",
+          "id": "a",
+          "quantity": 1
+        }
+      }
+    ],
+    "remaining_diagnostics": []
+  },
+  {
+    "candidate": "X1",
+    "phrase": "under the 30 credits threshold",
+    "price": 30,
+    "inclusive": false,
+    "partial_metadata": true,
+    "explicit_whole_clause_correction": false,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": true,
+        "minimum": false,
+        "unresolved": false,
+        "range": [
+          18,
+          38
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": [
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "no approved non-thinking inference path"
+    ]
+  },
+  {
+    "candidate": "X1",
+    "phrase": "under the 30 credits threshold",
+    "price": 30,
+    "inclusive": false,
+    "partial_metadata": true,
+    "explicit_whole_clause_correction": true,
+    "bought": [],
+    "finished": false,
+    "steps": 7,
+    "questions": [
+      {
+        "text": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?",
+        "reply": "Yes.",
+        "financial": false
+      }
+    ],
+    "error": null,
+    "parsed_source_bounds": [
+      {
+        "amount": "30",
+        "currency": "credits",
+        "exclusive": true,
+        "minimum": false,
+        "unresolved": false,
+        "range": [
+          18,
+          38
+        ]
+      }
+    ],
+    "debt_count": 0,
+    "resolved_debt_count": 0,
+    "calls": [
+      {
+        "name": "FindItems",
+        "args": {
+          "query": ""
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "b"
+        }
+      },
+      {
+        "name": "AddToCart",
+        "args": {
+          "id": "a",
+          "quantity": 1
+        }
+      },
+      {
+        "name": "ReadCart",
+        "args": {}
+      },
+      {
+        "name": "AskShopper",
+        "args": {
+          "message": "May I buy 1 x Red item a {\"color\": \"red\"} (a, item 1) for 30 credits?"
+        }
+      },
+      {
+        "name": "ReadItem",
+        "args": {
+          "id": "a"
+        }
+      }
+    ],
+    "remaining_diagnostics": [
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "exact payable violates a retained strict or conditional money bound",
+      "no approved non-thinking inference path"
+    ]
+  }
+]

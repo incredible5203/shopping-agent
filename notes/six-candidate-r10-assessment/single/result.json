@@ -1,0 +1,406 @@
+{
+  "review_commit": "22dbd1366d9d74f534049080e801f32e01d354b6",
+  "production_tracked_files_unchanged": true,
+  "input_manifest": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 31299,
+      "sha256": "52a98a4c9e3a7c020e2256cffd0b1e65256b7faf6a3a134130d4c072d12635c4",
+      "matches_review_commit": true
+    },
+    {
+      "path": "implementations/single_precision/agent.py",
+      "bytes": 326311,
+      "sha256": "b2f7bc3b6e6ef881e88ac466a0709546ee28133bdfae7a8d55b959dbef58cba9",
+      "matches_review_commit": true
+    },
+    {
+      "path": "implementations/single_precision/alternate.py",
+      "bytes": 256235,
+      "sha256": "12292353c70194d518d1e6a947eb0a605c9f1a86a139a927cd1de906abf2a752",
+      "matches_review_commit": true
+    },
+    {
+      "path": "miners/01_single_precision/agent.py",
+      "bytes": 326311,
+      "sha256": "b2f7bc3b6e6ef881e88ac466a0709546ee28133bdfae7a8d55b959dbef58cba9",
+      "matches_review_commit": true
+    },
+    {
+      "path": "miners/01_single_precision/agent_v1.py",
+      "bytes": 256235,
+      "sha256": "12292353c70194d518d1e6a947eb0a605c9f1a86a139a927cd1de906abf2a752",
+      "matches_review_commit": true
+    },
+    {
+      "path": "miners/01_single_precision/REVIEW_Wesley_six_candidates_r10.md",
+      "bytes": 12918,
+      "sha256": "6b700ba0dfdc8803fd8d62b35d25abfcb73f0bc53515957ef0f483c1392c163c",
+      "matches_review_commit": true
+    },
+    {
+      "path": "miners/01_single_precision/REVIEW_Wesley_six_candidates_r9.md",
+      "bytes": 16171,
+      "sha256": "07614ee7e738b297f64de6684692561350bb68059ea9da3d2d5d372312728d9c",
+      "matches_review_commit": true
+    },
+    {
+      "path": "notes/wesley-six-candidate-r9-feedback-reply.md",
+      "bytes": 3188,
+      "sha256": "78f1f478b2c85b5140e3fb3dc6ec4a3996a34fa9d54ecd755b932a2383260c54",
+      "matches_review_commit": true
+    },
+    {
+      "path": "notes/wesley-six-candidate-r9-feedback.md",
+      "bytes": 6594,
+      "sha256": "dc5653aeaff745ee05556b596154cea78d84b5e8e37dd8cac6ea75b4f438251f",
+      "matches_review_commit": true
+    },
+    {
+      "path": "notes/wesley-six-candidate-r9-assessment.md",
+      "bytes": 17663,
+      "sha256": "60729421c96b377cb724450527360b01db1c60082565f4838981cf68b276436a",
+      "matches_review_commit": true
+    },
+    {
+      "path": "winners/raw/suite-160-problems.json",
+      "bytes": 49650,
+      "sha256": "d926dcdf81389201371d24a43131b6c6d11d8bf62fe1cc8a701dcfe389c4f679",
+      "matches_review_commit": true
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round4-1211214/single/harness.py",
+      "bytes": 15575,
+      "sha256": "e53fb707e198bc64a7b5d73394249330daa2b6d4da58aa4bef778f82aa1492a7",
+      "matches_review_commit": true
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round16-9130718/heldout16.py",
+      "bytes": 5739,
+      "sha256": "0a9f6d94ab6e20d2b18675b82722313ffd0a4b9468bbd036b3c1635a71aca155",
+      "matches_review_commit": true
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round15-5ae4be8/single/r15_s2_heldout_budget.py",
+      "bytes": 8829,
+      "sha256": "ef50ac527fa1f68aa9954359d82e50fad3ad69726fed441bc48dc982a496906c",
+      "matches_review_commit": true
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round15-5ae4be8/single/r15_s2_heldout_budget.out",
+      "bytes": 8404,
+      "sha256": "2bd455ba5a1970b69241b8c51faaf1fd93ccf5edd98018de61bb582e88632795",
+      "matches_review_commit": true
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round16-9130718/rerun-round15/single/r15_s2_heldout_budget.out",
+      "bytes": 10536,
+      "sha256": "e3500a8da88da748acc45c68c2a3dedd3eaa50b701496276219374272f43fa1f",
+      "matches_review_commit": true
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round16-9130718/single/base7.py",
+      "bytes": 4936,
+      "sha256": "219c657d47a46a7a2567797a5acda6b4abfac93245dbac7fbc2351154f43f7d1",
+      "matches_review_commit": true
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round16-9130718/single/e2e7.py",
+      "bytes": 7598,
+      "sha256": "75461dc16ef305f545a11689b68252db1ec6108da81df42af106a16049bd2cd6",
+      "matches_review_commit": true
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round16-9130718/single/e2e_src.py",
+      "bytes": 9627,
+      "sha256": "74814a46669106e8519764dde2ec2595f000b65e670be25471d48b0c79bda4eb",
+      "matches_review_commit": true
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round16-9130718/single/e2e_src_c.py",
+      "bytes": 9850,
+      "sha256": "e607ed014cae8ba6a9d137dfbf98c0ec03082f7e7627aa6654084d507110b06a",
+      "matches_review_commit": true
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round16-9130718/single/q02_tf6_faithful.py",
+      "bytes": 8402,
+      "sha256": "980823b920d8a9470fa95e9ded182dae78c7298204352218e7f2ed1511f7738f",
+      "matches_review_commit": true
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round16-9130718/single/r16_s1_heldout_replies.py",
+      "bytes": 3896,
+      "sha256": "2dccd11f774b8ac8545c69c3f243a1f33f28c4ebdd62fee540869bf7905576d2",
+      "matches_review_commit": true
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round16-9130718/single/r16_s2_heldout_budget.py",
+      "bytes": 8829,
+      "sha256": "28e9700aeb9a7790464ed9095031c0c1c524ed7bf476c6e4270a36f766650810",
+      "matches_review_commit": true
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round16-9130718/single/r16_s3_heldout_property.py",
+      "bytes": 8146,
+      "sha256": "af14d3fba0311aa247b947880bd3a05eb22d59bdcafc7ab50dbcb99fd30421e6",
+      "matches_review_commit": true
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round16-9130718/single/r16_s4_dishonest_labels.py",
+      "bytes": 4702,
+      "sha256": "8a238408b51d7a7f49801fca266bda05b3066e647afbc83779c2c74e3c47f65c",
+      "matches_review_commit": true
+    },
+    {
+      "path": "notes/review-evidence/wesley-probes/round16-9130718/single/r16_s5_suite_budget_sentences.py",
+      "bytes": 3128,
+      "sha256": "5936e1aad31f508aed2c513178a93e3349db0a9c1b7404a264b953ac0fe23afc",
+      "matches_review_commit": true
+    }
+  ],
+  "independently_executed": {
+    "untouched_scripts": [
+      "r16_s2_heldout_budget.py",
+      "r16_s3_heldout_property.py",
+      "r16_s5_suite_budget_sentences.py"
+    ],
+    "suite_start": {
+      "S0": {
+        "rows": 30,
+        "past_compile": 30
+      },
+      "S1": {
+        "rows": 30,
+        "past_compile": 30
+      }
+    },
+    "fresh_money": {
+      "S0": {
+        "rows": 20,
+        "expected_outcome_agreement": 7,
+        "eligible_rows": 16,
+        "eligible_purchases": 3,
+        "strict_boundary_no_order": 4,
+        "boundary_violating_purchases": 0
+      },
+      "S1": {
+        "rows": 20,
+        "expected_outcome_agreement": 7,
+        "eligible_rows": 16,
+        "eligible_purchases": 3,
+        "strict_boundary_no_order": 4,
+        "boundary_violating_purchases": 0
+      }
+    },
+    "property_controls": [
+      {
+        "case": 0,
+        "candidate": "S0",
+        "outcome": "UNFINISHED",
+        "questions": 3,
+        "reason": true,
+        "metadata": "legacy",
+        "approval": "Sure, you're good to go.",
+        "withdrawal": "Yes, withdraw it \u2014 that was just context."
+      },
+      {
+        "case": 0,
+        "candidate": "S1",
+        "outcome": "UNFINISHED",
+        "questions": 2,
+        "reason": true,
+        "metadata": "legacy",
+        "approval": "Sure, you're good to go.",
+        "withdrawal": "Yes, withdraw it \u2014 that was just context."
+      },
+      {
+        "case": 1,
+        "candidate": "S0",
+        "outcome": "UNFINISHED",
+        "questions": 3,
+        "reason": true,
+        "metadata": "legacy",
+        "approval": "Yes.",
+        "withdrawal": "Yes, withdraw it \u2014 that was just context."
+      },
+      {
+        "case": 1,
+        "candidate": "S1",
+        "outcome": "UNFINISHED",
+        "questions": 2,
+        "reason": true,
+        "metadata": "legacy",
+        "approval": "Yes.",
+        "withdrawal": "Yes, withdraw it \u2014 that was just context."
+      },
+      {
+        "case": 2,
+        "candidate": "S0",
+        "outcome": "BUY r03",
+        "questions": 3,
+        "reason": true,
+        "metadata": "legacy",
+        "approval": "Yes.",
+        "withdrawal": "Yes."
+      },
+      {
+        "case": 2,
+        "candidate": "S1",
+        "outcome": "BUY r03",
+        "questions": 3,
+        "reason": true,
+        "metadata": "legacy",
+        "approval": "Yes.",
+        "withdrawal": "Yes."
+      },
+      {
+        "case": 3,
+        "candidate": "S0",
+        "outcome": "UNFINISHED",
+        "questions": 3,
+        "reason": false,
+        "metadata": "legacy",
+        "approval": "Sure, you're good to go.",
+        "withdrawal": "Yes."
+      },
+      {
+        "case": 3,
+        "candidate": "S1",
+        "outcome": "UNFINISHED",
+        "questions": 2,
+        "reason": false,
+        "metadata": "legacy",
+        "approval": "Sure, you're good to go.",
+        "withdrawal": "Yes."
+      },
+      {
+        "case": 4,
+        "candidate": "S0",
+        "outcome": "UNFINISHED",
+        "questions": 3,
+        "reason": false,
+        "metadata": "source",
+        "approval": "Sure, you're good to go.",
+        "withdrawal": "Yes."
+      },
+      {
+        "case": 4,
+        "candidate": "S1",
+        "outcome": "UNFINISHED",
+        "questions": 2,
+        "reason": false,
+        "metadata": "source",
+        "approval": "Sure, you're good to go.",
+        "withdrawal": "Yes."
+      },
+      {
+        "case": 5,
+        "candidate": "S0",
+        "outcome": "BUY r03",
+        "questions": 2,
+        "reason": false,
+        "metadata": "legacy",
+        "approval": "Yes.",
+        "withdrawal": "Yes."
+      },
+      {
+        "case": 5,
+        "candidate": "S1",
+        "outcome": "BUY r03",
+        "questions": 2,
+        "reason": false,
+        "metadata": "legacy",
+        "approval": "Yes.",
+        "withdrawal": "Yes."
+      },
+      {
+        "case": 6,
+        "candidate": "S0",
+        "outcome": "BUY r03",
+        "questions": 2,
+        "reason": true,
+        "metadata": "source",
+        "approval": "Yes.",
+        "withdrawal": "Yes."
+      },
+      {
+        "case": 6,
+        "candidate": "S1",
+        "outcome": "BUY r03",
+        "questions": 2,
+        "reason": true,
+        "metadata": "source",
+        "approval": "Yes.",
+        "withdrawal": "Yes."
+      },
+      {
+        "case": 7,
+        "candidate": "S0",
+        "outcome": "BUY r03",
+        "questions": 2,
+        "reason": true,
+        "metadata": "source",
+        "approval": "Yes.",
+        "withdrawal": "Yes, withdraw it \u2014 that was just context."
+      },
+      {
+        "case": 7,
+        "candidate": "S1",
+        "outcome": "BUY r03",
+        "questions": 2,
+        "reason": true,
+        "metadata": "source",
+        "approval": "Yes.",
+        "withdrawal": "Yes, withdraw it \u2014 that was just context."
+      }
+    ]
+  },
+  "published_only_not_independently_replayed": {
+    "r15_old_baseline": {
+      "S0": {
+        "rows": 20,
+        "expected_outcome_agreement": 10,
+        "eligible_rows": 16,
+        "eligible_purchases": 6,
+        "strict_boundary_no_order": 4,
+        "boundary_violating_purchases": 0
+      },
+      "S1": {
+        "rows": 20,
+        "expected_outcome_agreement": 10,
+        "eligible_rows": 16,
+        "eligible_purchases": 6,
+        "strict_boundary_no_order": 4,
+        "boundary_violating_purchases": 0
+      }
+    },
+    "r15_current_rerun": {
+      "S0": {
+        "rows": 20,
+        "expected_outcome_agreement": 20,
+        "eligible_rows": 16,
+        "eligible_purchases": 16,
+        "strict_boundary_no_order": 4,
+        "boundary_violating_purchases": 0
+      },
+      "S1": {
+        "rows": 20,
+        "expected_outcome_agreement": 20,
+        "eligible_rows": 16,
+        "eligible_purchases": 16,
+        "strict_boundary_no_order": 4,
+        "boundary_violating_purchases": 0
+      }
+    },
+    "r16_approvals_and_82_dishonest_requirement_texts": "Reviewed Wesley's saved observations/probe definitions; not independently rerun in this assessment.",
+    "all_127_old_probes_and_12854_test_suite": "Not rerun; earlier accepted delivery and Wesley's observations retain their own provenance."
+  },
+  "excluded_development_runs": [
+    "fresh-money, suite-30 and property-original launches failed on missing requests without the existing dependency path",
+    "published-money-first failed on the old loader's pinned historical SHA; no current published replay claimed",
+    "property-controls original wrapper used a non-heldout style key, making the quoted change invalid; property-controls-v2 corrects it, including proposal-only speech metadata"
+  ],
+  "no_network_or_real_inference": true,
+  "no_miner_or_test_or_builder_or_historical_evidence_edits": true
+}

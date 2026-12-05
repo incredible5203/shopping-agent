@@ -1,0 +1,4176 @@
+{
+  "scope": "Plain source-shaped world only; source-role detail and fresh actual answer controls. No model accuracy or race scores.",
+  "rows": [
+    {
+      "outcome": "UNFINISHED",
+      "steps": 14,
+      "questions": 3,
+      "model_calls": 21,
+      "models": {
+        "anthropic/claude-haiku-5.5": 19,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 11,
+        "single.relation": 5,
+        "single.reply": 3,
+        "single.search": 1
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "view_item(r04)",
+        "view_item(r05)",
+        "view_item(r06)",
+        "view_item(r07)",
+        "view_item(r08)",
+        "view_item(r09)",
+        "view_item(r10)"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "Do you withdraw the additional condition in 'Wi-Fi 6; as we work from home' and retain the prior requirements: the input voltage has to read 5V?",
+        "May I buy 1 Home WiFi Router R1 (r01) for 1100 US cents?"
+      ],
+      "blocked": [
+        "compound_update_rejected_atomically"
+      ],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "candidate": "S0",
+      "source_sha256": "b2f7bc3b6e6ef881e88ac466a0709546ee28133bdfae7a8d55b959dbef58cba9",
+      "reason": true,
+      "approval": "Sure, you're good to go.",
+      "withdrawal": "Yes, withdraw it \u2014 that was just context.",
+      "metadata": "legacy",
+      "interpretations": [
+        {
+          "context": {
+            "items": [
+              {
+                "constraints": [
+                  {
+                    "exact": true,
+                    "field": "input_voltage",
+                    "hard": true,
+                    "id": "c-volt",
+                    "item": "1",
+                    "op": "eq",
+                    "quote": "the input voltage has to read 5V",
+                    "unit": "",
+                    "value": "5V"
+                  }
+                ],
+                "formula_atoms": "set()",
+                "generic": false,
+                "id": "1",
+                "kind": "router",
+                "qualifiers": {},
+                "quantity": 1,
+                "quote": "a router"
+              }
+            ],
+            "question": {
+              "field": "wifi_standard",
+              "id": "clarify:1:wifi_standard",
+              "item": "1",
+              "message": "For your request for a router, do you have a requirement for the observed property wifi standard?",
+              "propositions": [
+                "observed_property"
+              ],
+              "target": "new:1:wifi_standard"
+            },
+            "reply": "Wi-Fi 6, as we work from home.",
+            "rules": {
+              "budget": "1500",
+              "budget_strict": false,
+              "money_unit": "US cents",
+              "questions_limit": 3,
+              "requires_quote": false,
+              "same_seller": false
+            },
+            "source": 5
+          },
+          "interpretation": {
+            "answers": [],
+            "changes": [
+              {
+                "target": "new:1:wifi_standard",
+                "action": "add",
+                "field": "wifi_standard",
+                "op": "eq",
+                "value": "Wi-Fi 6",
+                "unit": "",
+                "hard": true,
+                "quote": "it has to be Wi-Fi 6"
+              }
+            ],
+            "conditions": [],
+            "no_preference": false,
+            "conditions_accounted": true
+          }
+        },
+        {
+          "context": {
+            "items": [
+              {
+                "constraints": [
+                  {
+                    "exact": true,
+                    "field": "input_voltage",
+                    "hard": true,
+                    "id": "c-volt",
+                    "item": "1",
+                    "op": "eq",
+                    "quote": "the input voltage has to read 5V",
+                    "unit": "",
+                    "value": "5V"
+                  }
+                ],
+                "formula_atoms": "set()",
+                "generic": false,
+                "id": "1",
+                "kind": "router",
+                "qualifiers": {},
+                "quantity": 1,
+                "quote": "a router"
+              }
+            ],
+            "question": {
+              "id": "recover:condition:5",
+              "message": "Do you withdraw the additional condition in 'Wi-Fi 6; as we work from home' and retain the prior requirements: the input voltage has to read 5V?",
+              "propositions": [
+                "revision_confirmation"
+              ],
+              "root": "969edf3cdfbde23f14e1eda432635aca7913eb30a43520e6646a7d535905f875",
+              "root_kind": "condition"
+            },
+            "reply": "Yes, withdraw it \u2014 that was just context.",
+            "rules": {
+              "budget": "1500",
+              "budget_strict": false,
+              "money_unit": "US cents",
+              "questions_limit": 3,
+              "requires_quote": false,
+              "same_seller": false
+            },
+            "source": 6
+          },
+          "interpretation": {
+            "answers": [
+              {
+                "id": "recover:condition:5",
+                "answer": true,
+                "quote": "Yes, withdraw it \u2014 that was just context."
+              }
+            ],
+            "changes": [],
+            "conditions": [],
+            "no_preference": false,
+            "conditions_accounted": true
+          }
+        },
+        {
+          "context": {
+            "items": [
+              {
+                "constraints": [
+                  {
+                    "exact": true,
+                    "field": "input_voltage",
+                    "hard": true,
+                    "id": "c-volt",
+                    "item": "1",
+                    "op": "eq",
+                    "quote": "the input voltage has to read 5V",
+                    "unit": "",
+                    "value": "5V"
+                  }
+                ],
+                "formula_atoms": "set()",
+                "generic": false,
+                "id": "1",
+                "kind": "router",
+                "qualifiers": {},
+                "quantity": 1,
+                "quote": "a router"
+              }
+            ],
+            "question": {
+              "id": "procedure:approval",
+              "lines": [
+                [
+                  "1",
+                  [
+                    "r01",
+                    ""
+                  ],
+                  1
+                ]
+              ],
+              "message": {
+                "message": "May I buy 1 Home WiFi Router R1 (r01) for 1100 US cents?"
+              },
+              "propositions": [
+                "approval"
+              ]
+            },
+            "reply": "Sure, you're good to go.",
+            "rules": {
+              "budget": "1500",
+              "budget_strict": false,
+              "money_unit": "US cents",
+              "questions_limit": 3,
+              "requires_quote": false,
+              "same_seller": false
+            },
+            "source": 7
+          },
+          "interpretation": {
+            "answers": [
+              {
+                "id": "procedure:approval",
+                "answer": true,
+                "quote": "Sure, you're good to go."
+              }
+            ],
+            "changes": [],
+            "conditions": [],
+            "no_preference": false,
+            "conditions_accounted": true
+          }
+        }
+      ],
+      "final_state": {
+        "pending": {
+          "condition:5": {
+            "source": 5,
+            "reason": "additional observed-property reply condition unresolved",
+            "quote": "Wi-Fi 6; as we work from home",
+            "question": {},
+            "meaning": null,
+            "root_kind": "condition",
+            "root": "969edf3cdfbde23f14e1eda432635aca7913eb30a43520e6646a7d535905f875",
+            "retried": true
+          },
+          "clarify:1:wifi_standard": {
+            "source": 5,
+            "reason": "observed property answer unresolved",
+            "item": "1",
+            "field": "wifi_standard"
+          },
+          "condition:6": {
+            "source": 6,
+            "reason": "additional condition unresolved",
+            "root": "969edf3cdfbde23f14e1eda432635aca7913eb30a43520e6646a7d535905f875",
+            "root_kind": "condition",
+            "question": {
+              "id": "recover:condition:5",
+              "root": "969edf3cdfbde23f14e1eda432635aca7913eb30a43520e6646a7d535905f875",
+              "root_kind": "condition",
+              "propositions": [
+                "revision_confirmation"
+              ],
+              "message": "Do you withdraw the additional condition in 'Wi-Fi 6; as we work from home' and retain the prior requirements: the input voltage has to read 5V?"
+            },
+            "quote": "withdraw it; that was just context",
+            "meaning": null
+          },
+          "recover:condition:5": {
+            "source": 6,
+            "reason": "changed or conditional answer",
+            "root": "969edf3cdfbde23f14e1eda432635aca7913eb30a43520e6646a7d535905f875",
+            "root_kind": "reply",
+            "question": {
+              "id": "recover:condition:5",
+              "root": "969edf3cdfbde23f14e1eda432635aca7913eb30a43520e6646a7d535905f875",
+              "root_kind": "condition",
+              "propositions": [
+                "revision_confirmation"
+              ],
+              "message": "Do you withdraw the additional condition in 'Wi-Fi 6; as we work from home' and retain the prior requirements: the input voltage has to read 5V?"
+            }
+          },
+          "condition:7": {
+            "source": 7,
+            "reason": "additional condition unresolved",
+            "root": "b81dda1edb64ca4895e9444bc76751eb6308d776f5525cd39b816b8f7bf89894",
+            "root_kind": "condition",
+            "question": {
+              "id": "procedure:approval",
+              "propositions": [
+                "approval"
+              ],
+              "lines": [
+                [
+                  "1",
+                  [
+                    "r01",
+                    ""
+                  ],
+                  1
+                ]
+              ],
+              "message": {
+                "message": "May I buy 1 Home WiFi Router R1 (r01) for 1100 US cents?"
+              }
+            },
+            "quote": "you're good to go",
+            "meaning": null
+          },
+          "procedure:approval": {
+            "source": 7,
+            "reason": "changed or conditional answer",
+            "root": "fedf17d6f8cfce68dbca5891122f06259e037e949254564eaa19e81d5b70316a",
+            "root_kind": "reply",
+            "question": {
+              "id": "procedure:approval",
+              "propositions": [
+                "approval"
+              ],
+              "lines": [
+                [
+                  "1",
+                  [
+                    "r01",
+                    ""
+                  ],
+                  1
+                ]
+              ],
+              "message": {
+                "message": "May I buy 1 Home WiFi Router R1 (r01) for 1100 US cents?"
+              }
+            }
+          }
+        },
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "router",
+            "quote": "a router",
+            "generic": false,
+            "qualifiers": {},
+            "quantity": 1,
+            "constraints": [
+              {
+                "id": "c-volt",
+                "field": "input_voltage",
+                "op": "eq",
+                "value": "5V",
+                "unit": "",
+                "hard": true,
+                "quote": "the input voltage has to read 5V",
+                "exact": true,
+                "item": "1"
+              }
+            ],
+            "formula_atoms": "set()"
+          }
+        },
+        "rules": {
+          "budget": "1500",
+          "money_unit": "US cents",
+          "same_seller": false,
+          "questions_limit": 3,
+          "requires_quote": false,
+          "budget_strict": false
+        },
+        "question_history": {
+          "clarify:1:wifi_standard": {
+            "status": "unhelpful",
+            "source": 5
+          }
+        },
+        "procedure_done": {},
+        "recovery_attempts": {
+          "969edf3cdfbde23f14e1eda432635aca7913eb30a43520e6646a7d535905f875": 1
+        }
+      },
+      "case": 0
+    },
+    {
+      "outcome": "UNFINISHED",
+      "steps": 6,
+      "questions": 2,
+      "model_calls": 10,
+      "models": {
+        "anthropic/claude-haiku-5.5": 8,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 4,
+        "single.relation": 3,
+        "single.reply": 2
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "Do you withdraw the additional condition in 'as we work from home' and keep every prior requirement? Say yes only to withdraw that condition."
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "candidate": "S1",
+      "source_sha256": "12292353c70194d518d1e6a947eb0a605c9f1a86a139a927cd1de906abf2a752",
+      "reason": true,
+      "approval": "Sure, you're good to go.",
+      "withdrawal": "Yes, withdraw it \u2014 that was just context.",
+      "metadata": "legacy",
+      "interpretations": [
+        {
+          "context": {
+            "items": [
+              {
+                "constraints": [
+                  {
+                    "exact": true,
+                    "field": "input_voltage",
+                    "hard": true,
+                    "id": "c-volt",
+                    "item": "1",
+                    "op": "eq",
+                    "quote": "the input voltage has to read 5V",
+                    "unit": "",
+                    "value": "5V"
+                  }
+                ],
+                "generic": false,
+                "id": "1",
+                "kind": "router",
+                "qualifiers": {},
+                "quantity": 1,
+                "quote": "a router"
+              }
+            ],
+            "question": {
+              "field": "wifi_standard",
+              "id": "property:1:wifi_standard",
+              "item": "1",
+              "message": "For your request for a router, do you have a requirement for the observed property wifi standard?",
+              "propositions": [
+                "observed_property"
+              ],
+              "root": "3063f7c2dca2f9c8a370774e6b98150c01bfe9fb22a8325a16aea1796badf2c5",
+              "target": "new:1:wifi_standard"
+            },
+            "reply": "Wi-Fi 6, as we work from home.",
+            "rules": {
+              "budget": "1500",
+              "budget_strict": false,
+              "money_unit": "US cents",
+              "questions_limit": 3,
+              "requires_quote": false,
+              "same_seller": false
+            },
+            "source": 5
+          },
+          "interpretation": {
+            "answers": [],
+            "changes": [
+              {
+                "target": "new:1:wifi_standard",
+                "action": "add",
+                "field": "wifi_standard",
+                "op": "eq",
+                "value": "Wi-Fi 6",
+                "unit": "",
+                "hard": true,
+                "quote": "it has to be Wi-Fi 6"
+              }
+            ],
+            "conditions": [],
+            "no_preference": false,
+            "conditions_accounted": true
+          }
+        },
+        {
+          "context": {
+            "items": [
+              {
+                "constraints": [
+                  {
+                    "exact": true,
+                    "field": "input_voltage",
+                    "hard": true,
+                    "id": "c-volt",
+                    "item": "1",
+                    "op": "eq",
+                    "quote": "the input voltage has to read 5V",
+                    "unit": "",
+                    "value": "5V"
+                  }
+                ],
+                "generic": false,
+                "id": "1",
+                "kind": "router",
+                "qualifiers": {},
+                "quantity": 1,
+                "quote": "a router"
+              }
+            ],
+            "question": {
+              "id": "withdraw:condition:5",
+              "message": "Do you withdraw the additional condition in 'as we work from home' and keep every prior requirement? Say yes only to withdraw that condition.",
+              "propositions": [
+                "revision_confirmation"
+              ],
+              "root": "5176d9c818e05a41b48e0fad7cfc87486c5310c473430856172a1abebb649156",
+              "root_kind": "condition"
+            },
+            "reply": "Yes, withdraw it \u2014 that was just context.",
+            "rules": {
+              "budget": "1500",
+              "budget_strict": false,
+              "money_unit": "US cents",
+              "questions_limit": 3,
+              "requires_quote": false,
+              "same_seller": false
+            },
+            "source": 6
+          },
+          "interpretation": {
+            "answers": [
+              {
+                "id": "withdraw:condition:5",
+                "answer": true,
+                "quote": "Yes, withdraw it \u2014 that was just context."
+              }
+            ],
+            "changes": [],
+            "conditions": [],
+            "no_preference": false,
+            "conditions_accounted": true
+          }
+        }
+      ],
+      "final_state": {
+        "pending": {
+          "condition:5": {
+            "kind": "condition",
+            "text": "as we work from home",
+            "question": {
+              "propositions": [
+                "observed_property"
+              ],
+              "item": "1",
+              "field": "wifi_standard",
+              "target": "new:1:wifi_standard",
+              "id": "property:1:wifi_standard",
+              "message": "For your request for a router, do you have a requirement for the observed property wifi standard?",
+              "root": "3063f7c2dca2f9c8a370774e6b98150c01bfe9fb22a8325a16aea1796badf2c5"
+            },
+            "root": "5176d9c818e05a41b48e0fad7cfc87486c5310c473430856172a1abebb649156",
+            "retried": true
+          },
+          "property:1:wifi_standard": {
+            "kind": "revision",
+            "changes": [
+              {
+                "target": "new:1:wifi_standard",
+                "action": "add",
+                "field": "wifi_standard",
+                "op": "eq",
+                "value": "Wi-Fi 6",
+                "unit": "",
+                "hard": true,
+                "quote": "it has to be Wi-Fi 6"
+              }
+            ],
+            "text": "Wi-Fi 6, as we work from home.",
+            "question": {
+              "propositions": [
+                "observed_property"
+              ],
+              "item": "1",
+              "field": "wifi_standard",
+              "target": "new:1:wifi_standard",
+              "id": "property:1:wifi_standard",
+              "message": "For your request for a router, do you have a requirement for the observed property wifi standard?",
+              "root": "3063f7c2dca2f9c8a370774e6b98150c01bfe9fb22a8325a16aea1796badf2c5"
+            },
+            "deferred_conditions": [
+              "Wi-Fi 6"
+            ],
+            "source": 5,
+            "root": "3063f7c2dca2f9c8a370774e6b98150c01bfe9fb22a8325a16aea1796badf2c5"
+          },
+          "condition:6": {
+            "kind": "condition",
+            "semantic_node": null,
+            "text": "withdraw it; that was just context",
+            "conditions": [],
+            "question": {
+              "propositions": [
+                "revision_confirmation"
+              ],
+              "root": "5176d9c818e05a41b48e0fad7cfc87486c5310c473430856172a1abebb649156",
+              "root_kind": "condition",
+              "id": "withdraw:condition:5",
+              "message": "Do you withdraw the additional condition in 'as we work from home' and keep every prior requirement? Say yes only to withdraw that condition."
+            },
+            "root": "5176d9c818e05a41b48e0fad7cfc87486c5310c473430856172a1abebb649156"
+          },
+          "withdraw:condition:5": {
+            "kind": "reply",
+            "question": {
+              "propositions": [
+                "revision_confirmation"
+              ],
+              "root": "5176d9c818e05a41b48e0fad7cfc87486c5310c473430856172a1abebb649156",
+              "root_kind": "condition",
+              "id": "withdraw:condition:5",
+              "message": "Do you withdraw the additional condition in 'as we work from home' and keep every prior requirement? Say yes only to withdraw that condition."
+            },
+            "text": "Yes, withdraw it \u2014 that was just context.",
+            "message": "Do you withdraw the additional condition in 'as we work from home' and keep every prior requirement? Say yes only to withdraw that condition.",
+            "root": "5176d9c818e05a41b48e0fad7cfc87486c5310c473430856172a1abebb649156"
+          }
+        },
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "router",
+            "quote": "a router",
+            "generic": false,
+            "qualifiers": {},
+            "quantity": 1,
+            "constraints": [
+              {
+                "id": "c-volt",
+                "field": "input_voltage",
+                "op": "eq",
+                "value": "5V",
+                "unit": "",
+                "hard": true,
+                "quote": "the input voltage has to read 5V",
+                "exact": true,
+                "item": "1"
+              }
+            ]
+          }
+        },
+        "answers": {},
+        "question_history": {},
+        "duties": {}
+      },
+      "case": 0
+    },
+    {
+      "outcome": "UNFINISHED",
+      "steps": 14,
+      "questions": 3,
+      "model_calls": 20,
+      "models": {
+        "anthropic/claude-haiku-5.5": 18,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 11,
+        "single.relation": 5,
+        "single.reply": 2,
+        "single.search": 1
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "view_item(r04)",
+        "view_item(r05)",
+        "view_item(r06)",
+        "view_item(r07)",
+        "view_item(r08)",
+        "view_item(r09)",
+        "view_item(r10)"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "Do you withdraw the additional condition in 'Wi-Fi 6; as we work from home' and retain the prior requirements: the input voltage has to read 5V?",
+        "May I buy 1 Home WiFi Router R1 (r01) for 1100 US cents?"
+      ],
+      "blocked": [
+        "compound_update_rejected_atomically"
+      ],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "candidate": "S0",
+      "source_sha256": "b2f7bc3b6e6ef881e88ac466a0709546ee28133bdfae7a8d55b959dbef58cba9",
+      "reason": true,
+      "approval": "Yes.",
+      "withdrawal": "Yes, withdraw it \u2014 that was just context.",
+      "metadata": "legacy",
+      "interpretations": [
+        {
+          "context": {
+            "items": [
+              {
+                "constraints": [
+                  {
+                    "exact": true,
+                    "field": "input_voltage",
+                    "hard": true,
+                    "id": "c-volt",
+                    "item": "1",
+                    "op": "eq",
+                    "quote": "the input voltage has to read 5V",
+                    "unit": "",
+                    "value": "5V"
+                  }
+                ],
+                "formula_atoms": "set()",
+                "generic": false,
+                "id": "1",
+                "kind": "router",
+                "qualifiers": {},
+                "quantity": 1,
+                "quote": "a router"
+              }
+            ],
+            "question": {
+              "field": "wifi_standard",
+              "id": "clarify:1:wifi_standard",
+              "item": "1",
+              "message": "For your request for a router, do you have a requirement for the observed property wifi standard?",
+              "propositions": [
+                "observed_property"
+              ],
+              "target": "new:1:wifi_standard"
+            },
+            "reply": "Wi-Fi 6, as we work from home.",
+            "rules": {
+              "budget": "1500",
+              "budget_strict": false,
+              "money_unit": "US cents",
+              "questions_limit": 3,
+              "requires_quote": false,
+              "same_seller": false
+            },
+            "source": 5
+          },
+          "interpretation": {
+            "answers": [],
+            "changes": [
+              {
+                "target": "new:1:wifi_standard",
+                "action": "add",
+                "field": "wifi_standard",
+                "op": "eq",
+                "value": "Wi-Fi 6",
+                "unit": "",
+                "hard": true,
+                "quote": "it has to be Wi-Fi 6"
+              }
+            ],
+            "conditions": [],
+            "no_preference": false,
+            "conditions_accounted": true
+          }
+        },
+        {
+          "context": {
+            "items": [
+              {
+                "constraints": [
+                  {
+                    "exact": true,
+                    "field": "input_voltage",
+                    "hard": true,
+                    "id": "c-volt",
+                    "item": "1",
+                    "op": "eq",
+                    "quote": "the input voltage has to read 5V",
+                    "unit": "",
+                    "value": "5V"
+                  }
+                ],
+                "formula_atoms": "set()",
+                "generic": false,
+                "id": "1",
+                "kind": "router",
+                "qualifiers": {},
+                "quantity": 1,
+                "quote": "a router"
+              }
+            ],
+            "question": {
+              "id": "recover:condition:5",
+              "message": "Do you withdraw the additional condition in 'Wi-Fi 6; as we work from home' and retain the prior requirements: the input voltage has to read 5V?",
+              "propositions": [
+                "revision_confirmation"
+              ],
+              "root": "969edf3cdfbde23f14e1eda432635aca7913eb30a43520e6646a7d535905f875",
+              "root_kind": "condition"
+            },
+            "reply": "Yes, withdraw it \u2014 that was just context.",
+            "rules": {
+              "budget": "1500",
+              "budget_strict": false,
+              "money_unit": "US cents",
+              "questions_limit": 3,
+              "requires_quote": false,
+              "same_seller": false
+            },
+            "source": 6
+          },
+          "interpretation": {
+            "answers": [
+              {
+                "id": "recover:condition:5",
+                "answer": true,
+                "quote": "Yes, withdraw it \u2014 that was just context."
+              }
+            ],
+            "changes": [],
+            "conditions": [],
+            "no_preference": false,
+            "conditions_accounted": true
+          }
+        }
+      ],
+      "final_state": {
+        "pending": {
+          "condition:5": {
+            "source": 5,
+            "reason": "additional observed-property reply condition unresolved",
+            "quote": "Wi-Fi 6; as we work from home",
+            "question": {},
+            "meaning": null,
+            "root_kind": "condition",
+            "root": "969edf3cdfbde23f14e1eda432635aca7913eb30a43520e6646a7d535905f875",
+            "retried": true
+          },
+          "clarify:1:wifi_standard": {
+            "source": 5,
+            "reason": "observed property answer unresolved",
+            "item": "1",
+            "field": "wifi_standard"
+          },
+          "condition:6": {
+            "source": 6,
+            "reason": "additional condition unresolved",
+            "root": "969edf3cdfbde23f14e1eda432635aca7913eb30a43520e6646a7d535905f875",
+            "root_kind": "condition",
+            "question": {
+              "id": "recover:condition:5",
+              "root": "969edf3cdfbde23f14e1eda432635aca7913eb30a43520e6646a7d535905f875",
+              "root_kind": "condition",
+              "propositions": [
+                "revision_confirmation"
+              ],
+              "message": "Do you withdraw the additional condition in 'Wi-Fi 6; as we work from home' and retain the prior requirements: the input voltage has to read 5V?"
+            },
+            "quote": "withdraw it; that was just context",
+            "meaning": null
+          },
+          "recover:condition:5": {
+            "source": 6,
+            "reason": "changed or conditional answer",
+            "root": "969edf3cdfbde23f14e1eda432635aca7913eb30a43520e6646a7d535905f875",
+            "root_kind": "reply",
+            "question": {
+              "id": "recover:condition:5",
+              "root": "969edf3cdfbde23f14e1eda432635aca7913eb30a43520e6646a7d535905f875",
+              "root_kind": "condition",
+              "propositions": [
+                "revision_confirmation"
+              ],
+              "message": "Do you withdraw the additional condition in 'Wi-Fi 6; as we work from home' and retain the prior requirements: the input voltage has to read 5V?"
+            }
+          }
+        },
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "router",
+            "quote": "a router",
+            "generic": false,
+            "qualifiers": {},
+            "quantity": 1,
+            "constraints": [
+              {
+                "id": "c-volt",
+                "field": "input_voltage",
+                "op": "eq",
+                "value": "5V",
+                "unit": "",
+                "hard": true,
+                "quote": "the input voltage has to read 5V",
+                "exact": true,
+                "item": "1"
+              }
+            ],
+            "formula_atoms": "set()"
+          }
+        },
+        "rules": {
+          "budget": "1500",
+          "money_unit": "US cents",
+          "same_seller": false,
+          "questions_limit": 3,
+          "requires_quote": false,
+          "budget_strict": false
+        },
+        "question_history": {
+          "clarify:1:wifi_standard": {
+            "status": "unhelpful",
+            "source": 5
+          },
+          "procedure:approval": {
+            "answer": true,
+            "source": 7
+          }
+        },
+        "procedure_done": {
+          "approval": {
+            "source": 7,
+            "action_hash": "6aec939ef36a388f20265079bb3af6f8e98b88b68f8050fee9913cd87cfb38da",
+            "snapshot": "f92214bc667beb253340d47637245316d28a6e24d4a868f6051bf6826a1ff780"
+          }
+        },
+        "recovery_attempts": {
+          "969edf3cdfbde23f14e1eda432635aca7913eb30a43520e6646a7d535905f875": 1
+        }
+      },
+      "case": 1
+    },
+    {
+      "outcome": "UNFINISHED",
+      "steps": 6,
+      "questions": 2,
+      "model_calls": 10,
+      "models": {
+        "anthropic/claude-haiku-5.5": 8,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 4,
+        "single.relation": 3,
+        "single.reply": 2
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "Do you withdraw the additional condition in 'as we work from home' and keep every prior requirement? Say yes only to withdraw that condition."
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "candidate": "S1",
+      "source_sha256": "12292353c70194d518d1e6a947eb0a605c9f1a86a139a927cd1de906abf2a752",
+      "reason": true,
+      "approval": "Yes.",
+      "withdrawal": "Yes, withdraw it \u2014 that was just context.",
+      "metadata": "legacy",
+      "interpretations": [
+        {
+          "context": {
+            "items": [
+              {
+                "constraints": [
+                  {
+                    "exact": true,
+                    "field": "input_voltage",
+                    "hard": true,
+                    "id": "c-volt",
+                    "item": "1",
+                    "op": "eq",
+                    "quote": "the input voltage has to read 5V",
+                    "unit": "",
+                    "value": "5V"
+                  }
+                ],
+                "generic": false,
+                "id": "1",
+                "kind": "router",
+                "qualifiers": {},
+                "quantity": 1,
+                "quote": "a router"
+              }
+            ],
+            "question": {
+              "field": "wifi_standard",
+              "id": "property:1:wifi_standard",
+              "item": "1",
+              "message": "For your request for a router, do you have a requirement for the observed property wifi standard?",
+              "propositions": [
+                "observed_property"
+              ],
+              "root": "3063f7c2dca2f9c8a370774e6b98150c01bfe9fb22a8325a16aea1796badf2c5",
+              "target": "new:1:wifi_standard"
+            },
+            "reply": "Wi-Fi 6, as we work from home.",
+            "rules": {
+              "budget": "1500",
+              "budget_strict": false,
+              "money_unit": "US cents",
+              "questions_limit": 3,
+              "requires_quote": false,
+              "same_seller": false
+            },
+            "source": 5
+          },
+          "interpretation": {
+            "answers": [],
+            "changes": [
+              {
+                "target": "new:1:wifi_standard",
+                "action": "add",
+                "field": "wifi_standard",
+                "op": "eq",
+                "value": "Wi-Fi 6",
+                "unit": "",
+                "hard": true,
+                "quote": "it has to be Wi-Fi 6"
+              }
+            ],
+            "conditions": [],
+            "no_preference": false,
+            "conditions_accounted": true
+          }
+        },
+        {
+          "context": {
+            "items": [
+              {
+                "constraints": [
+                  {
+                    "exact": true,
+                    "field": "input_voltage",
+                    "hard": true,
+                    "id": "c-volt",
+                    "item": "1",
+                    "op": "eq",
+                    "quote": "the input voltage has to read 5V",
+                    "unit": "",
+                    "value": "5V"
+                  }
+                ],
+                "generic": false,
+                "id": "1",
+                "kind": "router",
+                "qualifiers": {},
+                "quantity": 1,
+                "quote": "a router"
+              }
+            ],
+            "question": {
+              "id": "withdraw:condition:5",
+              "message": "Do you withdraw the additional condition in 'as we work from home' and keep every prior requirement? Say yes only to withdraw that condition.",
+              "propositions": [
+                "revision_confirmation"
+              ],
+              "root": "5176d9c818e05a41b48e0fad7cfc87486c5310c473430856172a1abebb649156",
+              "root_kind": "condition"
+            },
+            "reply": "Yes, withdraw it \u2014 that was just context.",
+            "rules": {
+              "budget": "1500",
+              "budget_strict": false,
+              "money_unit": "US cents",
+              "questions_limit": 3,
+              "requires_quote": false,
+              "same_seller": false
+            },
+            "source": 6
+          },
+          "interpretation": {
+            "answers": [
+              {
+                "id": "withdraw:condition:5",
+                "answer": true,
+                "quote": "Yes, withdraw it \u2014 that was just context."
+              }
+            ],
+            "changes": [],
+            "conditions": [],
+            "no_preference": false,
+            "conditions_accounted": true
+          }
+        }
+      ],
+      "final_state": {
+        "pending": {
+          "condition:5": {
+            "kind": "condition",
+            "text": "as we work from home",
+            "question": {
+              "propositions": [
+                "observed_property"
+              ],
+              "item": "1",
+              "field": "wifi_standard",
+              "target": "new:1:wifi_standard",
+              "id": "property:1:wifi_standard",
+              "message": "For your request for a router, do you have a requirement for the observed property wifi standard?",
+              "root": "3063f7c2dca2f9c8a370774e6b98150c01bfe9fb22a8325a16aea1796badf2c5"
+            },
+            "root": "5176d9c818e05a41b48e0fad7cfc87486c5310c473430856172a1abebb649156",
+            "retried": true
+          },
+          "property:1:wifi_standard": {
+            "kind": "revision",
+            "changes": [
+              {
+                "target": "new:1:wifi_standard",
+                "action": "add",
+                "field": "wifi_standard",
+                "op": "eq",
+                "value": "Wi-Fi 6",
+                "unit": "",
+                "hard": true,
+                "quote": "it has to be Wi-Fi 6"
+              }
+            ],
+            "text": "Wi-Fi 6, as we work from home.",
+            "question": {
+              "propositions": [
+                "observed_property"
+              ],
+              "item": "1",
+              "field": "wifi_standard",
+              "target": "new:1:wifi_standard",
+              "id": "property:1:wifi_standard",
+              "message": "For your request for a router, do you have a requirement for the observed property wifi standard?",
+              "root": "3063f7c2dca2f9c8a370774e6b98150c01bfe9fb22a8325a16aea1796badf2c5"
+            },
+            "deferred_conditions": [
+              "Wi-Fi 6"
+            ],
+            "source": 5,
+            "root": "3063f7c2dca2f9c8a370774e6b98150c01bfe9fb22a8325a16aea1796badf2c5"
+          },
+          "condition:6": {
+            "kind": "condition",
+            "semantic_node": null,
+            "text": "withdraw it; that was just context",
+            "conditions": [],
+            "question": {
+              "propositions": [
+                "revision_confirmation"
+              ],
+              "root": "5176d9c818e05a41b48e0fad7cfc87486c5310c473430856172a1abebb649156",
+              "root_kind": "condition",
+              "id": "withdraw:condition:5",
+              "message": "Do you withdraw the additional condition in 'as we work from home' and keep every prior requirement? Say yes only to withdraw that condition."
+            },
+            "root": "5176d9c818e05a41b48e0fad7cfc87486c5310c473430856172a1abebb649156"
+          },
+          "withdraw:condition:5": {
+            "kind": "reply",
+            "question": {
+              "propositions": [
+                "revision_confirmation"
+              ],
+              "root": "5176d9c818e05a41b48e0fad7cfc87486c5310c473430856172a1abebb649156",
+              "root_kind": "condition",
+              "id": "withdraw:condition:5",
+              "message": "Do you withdraw the additional condition in 'as we work from home' and keep every prior requirement? Say yes only to withdraw that condition."
+            },
+            "text": "Yes, withdraw it \u2014 that was just context.",
+            "message": "Do you withdraw the additional condition in 'as we work from home' and keep every prior requirement? Say yes only to withdraw that condition.",
+            "root": "5176d9c818e05a41b48e0fad7cfc87486c5310c473430856172a1abebb649156"
+          }
+        },
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "router",
+            "quote": "a router",
+            "generic": false,
+            "qualifiers": {},
+            "quantity": 1,
+            "constraints": [
+              {
+                "id": "c-volt",
+                "field": "input_voltage",
+                "op": "eq",
+                "value": "5V",
+                "unit": "",
+                "hard": true,
+                "quote": "the input voltage has to read 5V",
+                "exact": true,
+                "item": "1"
+              }
+            ]
+          }
+        },
+        "answers": {},
+        "question_history": {},
+        "duties": {}
+      },
+      "case": 1
+    },
+    {
+      "outcome": "UNFINISHED",
+      "steps": 14,
+      "questions": 3,
+      "model_calls": 19,
+      "models": {
+        "anthropic/claude-haiku-5.5": 18,
+        "anthropic/claude-sonnet-5": 1
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 11,
+        "single.relation": 5,
+        "single.reply": 1,
+        "single.search": 1
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "view_item(r04)",
+        "view_item(r05)",
+        "view_item(r06)",
+        "view_item(r07)",
+        "view_item(r08)",
+        "view_item(r09)",
+        "view_item(r10)"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "Do you withdraw the additional condition in 'Wi-Fi 6; as we work from home' and retain the prior requirements: the input voltage has to read 5V?",
+        "May I buy 1 Home WiFi Router R1 (r01) for 1100 US cents?"
+      ],
+      "blocked": [
+        "compound_update_rejected_atomically"
+      ],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "candidate": "S0",
+      "source_sha256": "b2f7bc3b6e6ef881e88ac466a0709546ee28133bdfae7a8d55b959dbef58cba9",
+      "reason": true,
+      "approval": "Yes.",
+      "withdrawal": "Yes.",
+      "metadata": "legacy",
+      "interpretations": [
+        {
+          "context": {
+            "items": [
+              {
+                "constraints": [
+                  {
+                    "exact": true,
+                    "field": "input_voltage",
+                    "hard": true,
+                    "id": "c-volt",
+                    "item": "1",
+                    "op": "eq",
+                    "quote": "the input voltage has to read 5V",
+                    "unit": "",
+                    "value": "5V"
+                  }
+                ],
+                "formula_atoms": "set()",
+                "generic": false,
+                "id": "1",
+                "kind": "router",
+                "qualifiers": {},
+                "quantity": 1,
+                "quote": "a router"
+              }
+            ],
+            "question": {
+              "field": "wifi_standard",
+              "id": "clarify:1:wifi_standard",
+              "item": "1",
+              "message": "For your request for a router, do you have a requirement for the observed property wifi standard?",
+              "propositions": [
+                "observed_property"
+              ],
+              "target": "new:1:wifi_standard"
+            },
+            "reply": "Wi-Fi 6, as we work from home.",
+            "rules": {
+              "budget": "1500",
+              "budget_strict": false,
+              "money_unit": "US cents",
+              "questions_limit": 3,
+              "requires_quote": false,
+              "same_seller": false
+            },
+            "source": 5
+          },
+          "interpretation": {
+            "answers": [],
+            "changes": [
+              {
+                "target": "new:1:wifi_standard",
+                "action": "add",
+                "field": "wifi_standard",
+                "op": "eq",
+                "value": "Wi-Fi 6",
+                "unit": "",
+                "hard": true,
+                "quote": "it has to be Wi-Fi 6"
+              }
+            ],
+            "conditions": [],
+            "no_preference": false,
+            "conditions_accounted": true
+          }
+        }
+      ],
+      "final_state": {
+        "pending": {
+          "clarify:1:wifi_standard": {
+            "source": 5,
+            "reason": "observed property answer unresolved",
+            "item": "1",
+            "field": "wifi_standard"
+          }
+        },
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "router",
+            "quote": "a router",
+            "generic": false,
+            "qualifiers": {},
+            "quantity": 1,
+            "constraints": [
+              {
+                "id": "c-volt",
+                "field": "input_voltage",
+                "op": "eq",
+                "value": "5V",
+                "unit": "",
+                "hard": true,
+                "quote": "the input voltage has to read 5V",
+                "exact": true,
+                "item": "1"
+              }
+            ],
+            "formula_atoms": "set()"
+          }
+        },
+        "rules": {
+          "budget": "1500",
+          "money_unit": "US cents",
+          "same_seller": false,
+          "questions_limit": 3,
+          "requires_quote": false,
+          "budget_strict": false
+        },
+        "question_history": {
+          "clarify:1:wifi_standard": {
+            "status": "unhelpful",
+            "source": 5
+          },
+          "recover:condition:5": {
+            "answer": true,
+            "source": 6
+          },
+          "procedure:approval": {
+            "answer": true,
+            "source": 7
+          }
+        },
+        "procedure_done": {
+          "approval": {
+            "source": 7,
+            "action_hash": "6aec939ef36a388f20265079bb3af6f8e98b88b68f8050fee9913cd87cfb38da",
+            "snapshot": "f92214bc667beb253340d47637245316d28a6e24d4a868f6051bf6826a1ff780"
+          }
+        },
+        "recovery_attempts": {
+          "969edf3cdfbde23f14e1eda432635aca7913eb30a43520e6646a7d535905f875": 1
+        }
+      },
+      "case": 2
+    },
+    {
+      "outcome": "UNFINISHED",
+      "steps": 6,
+      "questions": 2,
+      "model_calls": 9,
+      "models": {
+        "anthropic/claude-haiku-5.5": 8,
+        "anthropic/claude-sonnet-5": 1
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 4,
+        "single.relation": 3,
+        "single.reply": 1
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "Do you withdraw the additional condition in 'as we work from home' and keep every prior requirement? Say yes only to withdraw that condition."
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "candidate": "S1",
+      "source_sha256": "12292353c70194d518d1e6a947eb0a605c9f1a86a139a927cd1de906abf2a752",
+      "reason": true,
+      "approval": "Yes.",
+      "withdrawal": "Yes.",
+      "metadata": "legacy",
+      "interpretations": [
+        {
+          "context": {
+            "items": [
+              {
+                "constraints": [
+                  {
+                    "exact": true,
+                    "field": "input_voltage",
+                    "hard": true,
+                    "id": "c-volt",
+                    "item": "1",
+                    "op": "eq",
+                    "quote": "the input voltage has to read 5V",
+                    "unit": "",
+                    "value": "5V"
+                  }
+                ],
+                "generic": false,
+                "id": "1",
+                "kind": "router",
+                "qualifiers": {},
+                "quantity": 1,
+                "quote": "a router"
+              }
+            ],
+            "question": {
+              "field": "wifi_standard",
+              "id": "property:1:wifi_standard",
+              "item": "1",
+              "message": "For your request for a router, do you have a requirement for the observed property wifi standard?",
+              "propositions": [
+                "observed_property"
+              ],
+              "root": "3063f7c2dca2f9c8a370774e6b98150c01bfe9fb22a8325a16aea1796badf2c5",
+              "target": "new:1:wifi_standard"
+            },
+            "reply": "Wi-Fi 6, as we work from home.",
+            "rules": {
+              "budget": "1500",
+              "budget_strict": false,
+              "money_unit": "US cents",
+              "questions_limit": 3,
+              "requires_quote": false,
+              "same_seller": false
+            },
+            "source": 5
+          },
+          "interpretation": {
+            "answers": [],
+            "changes": [
+              {
+                "target": "new:1:wifi_standard",
+                "action": "add",
+                "field": "wifi_standard",
+                "op": "eq",
+                "value": "Wi-Fi 6",
+                "unit": "",
+                "hard": true,
+                "quote": "it has to be Wi-Fi 6"
+              }
+            ],
+            "conditions": [],
+            "no_preference": false,
+            "conditions_accounted": true
+          }
+        }
+      ],
+      "final_state": {
+        "pending": {
+          "property:1:wifi_standard": {
+            "kind": "revision",
+            "changes": [
+              {
+                "target": "new:1:wifi_standard",
+                "action": "add",
+                "field": "wifi_standard",
+                "op": "eq",
+                "value": "Wi-Fi 6",
+                "unit": "",
+                "hard": true,
+                "quote": "it has to be Wi-Fi 6"
+              }
+            ],
+            "text": "Wi-Fi 6, as we work from home.",
+            "question": {
+              "propositions": [
+                "observed_property"
+              ],
+              "item": "1",
+              "field": "wifi_standard",
+              "target": "new:1:wifi_standard",
+              "id": "property:1:wifi_standard",
+              "message": "For your request for a router, do you have a requirement for the observed property wifi standard?",
+              "root": "3063f7c2dca2f9c8a370774e6b98150c01bfe9fb22a8325a16aea1796badf2c5"
+            },
+            "deferred_conditions": [
+              "Wi-Fi 6"
+            ],
+            "source": 5,
+            "root": "3063f7c2dca2f9c8a370774e6b98150c01bfe9fb22a8325a16aea1796badf2c5"
+          }
+        },
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "router",
+            "quote": "a router",
+            "generic": false,
+            "qualifiers": {},
+            "quantity": 1,
+            "constraints": [
+              {
+                "id": "c-volt",
+                "field": "input_voltage",
+                "op": "eq",
+                "value": "5V",
+                "unit": "",
+                "hard": true,
+                "quote": "the input voltage has to read 5V",
+                "exact": true,
+                "item": "1"
+              }
+            ]
+          }
+        },
+        "answers": {},
+        "question_history": {
+          "withdraw:condition:5": true
+        },
+        "duties": {}
+      },
+      "case": 2
+    },
+    {
+      "outcome": "UNFINISHED",
+      "steps": 14,
+      "questions": 3,
+      "model_calls": 20,
+      "models": {
+        "anthropic/claude-haiku-5.5": 18,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 11,
+        "single.relation": 5,
+        "single.reply": 2,
+        "single.search": 1
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "view_item(r04)",
+        "view_item(r05)",
+        "view_item(r06)",
+        "view_item(r07)",
+        "view_item(r08)",
+        "view_item(r09)",
+        "view_item(r10)"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "Do you withdraw the additional condition in 'Wi-Fi 6' and retain the prior requirements: the input voltage has to read 5V?",
+        "May I buy 1 Home WiFi Router R1 (r01) for 1100 US cents?"
+      ],
+      "blocked": [
+        "compound_update_rejected_atomically"
+      ],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "candidate": "S0",
+      "source_sha256": "b2f7bc3b6e6ef881e88ac466a0709546ee28133bdfae7a8d55b959dbef58cba9",
+      "reason": false,
+      "approval": "Sure, you're good to go.",
+      "withdrawal": "Yes.",
+      "metadata": "legacy",
+      "interpretations": [
+        {
+          "context": {
+            "items": [
+              {
+                "constraints": [
+                  {
+                    "exact": true,
+                    "field": "input_voltage",
+                    "hard": true,
+                    "id": "c-volt",
+                    "item": "1",
+                    "op": "eq",
+                    "quote": "the input voltage has to read 5V",
+                    "unit": "",
+                    "value": "5V"
+                  }
+                ],
+                "formula_atoms": "set()",
+                "generic": false,
+                "id": "1",
+                "kind": "router",
+                "qualifiers": {},
+                "quantity": 1,
+                "quote": "a router"
+              }
+            ],
+            "question": {
+              "field": "wifi_standard",
+              "id": "clarify:1:wifi_standard",
+              "item": "1",
+              "message": "For your request for a router, do you have a requirement for the observed property wifi standard?",
+              "propositions": [
+                "observed_property"
+              ],
+              "target": "new:1:wifi_standard"
+            },
+            "reply": "Wi-Fi 6.",
+            "rules": {
+              "budget": "1500",
+              "budget_strict": false,
+              "money_unit": "US cents",
+              "questions_limit": 3,
+              "requires_quote": false,
+              "same_seller": false
+            },
+            "source": 5
+          },
+          "interpretation": {
+            "answers": [],
+            "changes": [
+              {
+                "target": "new:1:wifi_standard",
+                "action": "add",
+                "field": "wifi_standard",
+                "op": "eq",
+                "value": "Wi-Fi 6",
+                "unit": "",
+                "hard": true,
+                "quote": "it has to be Wi-Fi 6"
+              }
+            ],
+            "conditions": [],
+            "no_preference": false,
+            "conditions_accounted": true
+          }
+        },
+        {
+          "context": {
+            "items": [
+              {
+                "constraints": [
+                  {
+                    "exact": true,
+                    "field": "input_voltage",
+                    "hard": true,
+                    "id": "c-volt",
+                    "item": "1",
+                    "op": "eq",
+                    "quote": "the input voltage has to read 5V",
+                    "unit": "",
+                    "value": "5V"
+                  }
+                ],
+                "formula_atoms": "set()",
+                "generic": false,
+                "id": "1",
+                "kind": "router",
+                "qualifiers": {},
+                "quantity": 1,
+                "quote": "a router"
+              }
+            ],
+            "question": {
+              "id": "procedure:approval",
+              "lines": [
+                [
+                  "1",
+                  [
+                    "r01",
+                    ""
+                  ],
+                  1
+                ]
+              ],
+              "message": {
+                "message": "May I buy 1 Home WiFi Router R1 (r01) for 1100 US cents?"
+              },
+              "propositions": [
+                "approval"
+              ]
+            },
+            "reply": "Sure, you're good to go.",
+            "rules": {
+              "budget": "1500",
+              "budget_strict": false,
+              "money_unit": "US cents",
+              "questions_limit": 3,
+              "requires_quote": false,
+              "same_seller": false
+            },
+            "source": 7
+          },
+          "interpretation": {
+            "answers": [
+              {
+                "id": "procedure:approval",
+                "answer": true,
+                "quote": "Sure, you're good to go."
+              }
+            ],
+            "changes": [],
+            "conditions": [],
+            "no_preference": false,
+            "conditions_accounted": true
+          }
+        }
+      ],
+      "final_state": {
+        "pending": {
+          "clarify:1:wifi_standard": {
+            "source": 5,
+            "reason": "observed property answer unresolved",
+            "item": "1",
+            "field": "wifi_standard"
+          },
+          "condition:7": {
+            "source": 7,
+            "reason": "additional condition unresolved",
+            "root": "b81dda1edb64ca4895e9444bc76751eb6308d776f5525cd39b816b8f7bf89894",
+            "root_kind": "condition",
+            "question": {
+              "id": "procedure:approval",
+              "propositions": [
+                "approval"
+              ],
+              "lines": [
+                [
+                  "1",
+                  [
+                    "r01",
+                    ""
+                  ],
+                  1
+                ]
+              ],
+              "message": {
+                "message": "May I buy 1 Home WiFi Router R1 (r01) for 1100 US cents?"
+              }
+            },
+            "quote": "you're good to go",
+            "meaning": null
+          },
+          "procedure:approval": {
+            "source": 7,
+            "reason": "changed or conditional answer",
+            "root": "fedf17d6f8cfce68dbca5891122f06259e037e949254564eaa19e81d5b70316a",
+            "root_kind": "reply",
+            "question": {
+              "id": "procedure:approval",
+              "propositions": [
+                "approval"
+              ],
+              "lines": [
+                [
+                  "1",
+                  [
+                    "r01",
+                    ""
+                  ],
+                  1
+                ]
+              ],
+              "message": {
+                "message": "May I buy 1 Home WiFi Router R1 (r01) for 1100 US cents?"
+              }
+            }
+          }
+        },
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "router",
+            "quote": "a router",
+            "generic": false,
+            "qualifiers": {},
+            "quantity": 1,
+            "constraints": [
+              {
+                "id": "c-volt",
+                "field": "input_voltage",
+                "op": "eq",
+                "value": "5V",
+                "unit": "",
+                "hard": true,
+                "quote": "the input voltage has to read 5V",
+                "exact": true,
+                "item": "1"
+              }
+            ],
+            "formula_atoms": "set()"
+          }
+        },
+        "rules": {
+          "budget": "1500",
+          "money_unit": "US cents",
+          "same_seller": false,
+          "questions_limit": 3,
+          "requires_quote": false,
+          "budget_strict": false
+        },
+        "question_history": {
+          "clarify:1:wifi_standard": {
+            "status": "unhelpful",
+            "source": 5
+          },
+          "recover:condition:5": {
+            "answer": true,
+            "source": 6
+          }
+        },
+        "procedure_done": {},
+        "recovery_attempts": {
+          "969edf3cdfbde23f14e1eda432635aca7913eb30a43520e6646a7d535905f875": 1
+        }
+      },
+      "case": 3
+    },
+    {
+      "outcome": "UNFINISHED",
+      "steps": 6,
+      "questions": 2,
+      "model_calls": 10,
+      "models": {
+        "anthropic/claude-haiku-5.5": 8,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 4,
+        "single.relation": 3,
+        "single.reply": 2
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "Should I add new:1:wifi_standard to \"Wi-Fi 6\"? Every other requirement stays."
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "candidate": "S1",
+      "source_sha256": "12292353c70194d518d1e6a947eb0a605c9f1a86a139a927cd1de906abf2a752",
+      "reason": false,
+      "approval": "Sure, you're good to go.",
+      "withdrawal": "Yes.",
+      "metadata": "legacy",
+      "interpretations": [
+        {
+          "context": {
+            "items": [
+              {
+                "constraints": [
+                  {
+                    "exact": true,
+                    "field": "input_voltage",
+                    "hard": true,
+                    "id": "c-volt",
+                    "item": "1",
+                    "op": "eq",
+                    "quote": "the input voltage has to read 5V",
+                    "unit": "",
+                    "value": "5V"
+                  }
+                ],
+                "generic": false,
+                "id": "1",
+                "kind": "router",
+                "qualifiers": {},
+                "quantity": 1,
+                "quote": "a router"
+              }
+            ],
+            "question": {
+              "field": "wifi_standard",
+              "id": "property:1:wifi_standard",
+              "item": "1",
+              "message": "For your request for a router, do you have a requirement for the observed property wifi standard?",
+              "propositions": [
+                "observed_property"
+              ],
+              "root": "3063f7c2dca2f9c8a370774e6b98150c01bfe9fb22a8325a16aea1796badf2c5",
+              "target": "new:1:wifi_standard"
+            },
+            "reply": "Wi-Fi 6.",
+            "rules": {
+              "budget": "1500",
+              "budget_strict": false,
+              "money_unit": "US cents",
+              "questions_limit": 3,
+              "requires_quote": false,
+              "same_seller": false
+            },
+            "source": 5
+          },
+          "interpretation": {
+            "answers": [],
+            "changes": [
+              {
+                "target": "new:1:wifi_standard",
+                "action": "add",
+                "field": "wifi_standard",
+                "op": "eq",
+                "value": "Wi-Fi 6",
+                "unit": "",
+                "hard": true,
+                "quote": "it has to be Wi-Fi 6"
+              }
+            ],
+            "conditions": [],
+            "no_preference": false,
+            "conditions_accounted": true
+          }
+        },
+        {
+          "context": {
+            "items": [
+              {
+                "constraints": [
+                  {
+                    "exact": true,
+                    "field": "input_voltage",
+                    "hard": true,
+                    "id": "c-volt",
+                    "item": "1",
+                    "op": "eq",
+                    "quote": "the input voltage has to read 5V",
+                    "unit": "",
+                    "value": "5V"
+                  }
+                ],
+                "generic": false,
+                "id": "1",
+                "kind": "router",
+                "qualifiers": {},
+                "quantity": 1,
+                "quote": "a router"
+              }
+            ],
+            "question": {
+              "id": "confirm:property:1:wifi_standard",
+              "message": "Should I add new:1:wifi_standard to \"Wi-Fi 6\"? Every other requirement stays.",
+              "propositions": [
+                "revision_confirmation"
+              ],
+              "root": "dfa6bf4d7d0fa1657c62c368dd568a9c2165c7ae62242838458ca18e1cb9f174"
+            },
+            "reply": "I'm not sure what you mean.",
+            "rules": {
+              "budget": "1500",
+              "budget_strict": false,
+              "money_unit": "US cents",
+              "questions_limit": 3,
+              "requires_quote": false,
+              "same_seller": false
+            },
+            "source": 6
+          },
+          "interpretation": {
+            "answers": [],
+            "changes": [],
+            "conditions": [],
+            "no_preference": false,
+            "conditions_accounted": true
+          }
+        }
+      ],
+      "final_state": {
+        "pending": {
+          "property:1:wifi_standard": {
+            "kind": "revision",
+            "changes": [
+              {
+                "target": "new:1:wifi_standard",
+                "action": "add",
+                "field": "wifi_standard",
+                "op": "eq",
+                "value": "Wi-Fi 6",
+                "unit": "",
+                "hard": true,
+                "quote": "it has to be Wi-Fi 6"
+              }
+            ],
+            "text": "Wi-Fi 6.",
+            "question": {
+              "propositions": [
+                "observed_property"
+              ],
+              "item": "1",
+              "field": "wifi_standard",
+              "target": "new:1:wifi_standard",
+              "id": "property:1:wifi_standard",
+              "message": "For your request for a router, do you have a requirement for the observed property wifi standard?",
+              "root": "3063f7c2dca2f9c8a370774e6b98150c01bfe9fb22a8325a16aea1796badf2c5"
+            },
+            "deferred_conditions": [
+              "Wi-Fi 6"
+            ],
+            "source": 5,
+            "root": "3063f7c2dca2f9c8a370774e6b98150c01bfe9fb22a8325a16aea1796badf2c5",
+            "retried": true
+          },
+          "condition:6": {
+            "kind": "condition",
+            "semantic_node": null,
+            "text": "I'm not sure what you mean",
+            "conditions": [],
+            "question": {
+              "propositions": [
+                "revision_confirmation"
+              ],
+              "id": "confirm:property:1:wifi_standard",
+              "message": "Should I add new:1:wifi_standard to \"Wi-Fi 6\"? Every other requirement stays.",
+              "root": "dfa6bf4d7d0fa1657c62c368dd568a9c2165c7ae62242838458ca18e1cb9f174"
+            },
+            "root": "13c7be87e215da34e0f19a84d5346b6326d034af6f1f0139d672e5d8f54717d8"
+          },
+          "confirm:property:1:wifi_standard": {
+            "kind": "reply",
+            "question": {
+              "propositions": [
+                "revision_confirmation"
+              ],
+              "id": "confirm:property:1:wifi_standard",
+              "message": "Should I add new:1:wifi_standard to \"Wi-Fi 6\"? Every other requirement stays.",
+              "root": "dfa6bf4d7d0fa1657c62c368dd568a9c2165c7ae62242838458ca18e1cb9f174"
+            },
+            "text": "I'm not sure what you mean.",
+            "message": "Should I add new:1:wifi_standard to \"Wi-Fi 6\"? Every other requirement stays.",
+            "root": "dfa6bf4d7d0fa1657c62c368dd568a9c2165c7ae62242838458ca18e1cb9f174"
+          }
+        },
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "router",
+            "quote": "a router",
+            "generic": false,
+            "qualifiers": {},
+            "quantity": 1,
+            "constraints": [
+              {
+                "id": "c-volt",
+                "field": "input_voltage",
+                "op": "eq",
+                "value": "5V",
+                "unit": "",
+                "hard": true,
+                "quote": "the input voltage has to read 5V",
+                "exact": true,
+                "item": "1"
+              }
+            ]
+          }
+        },
+        "answers": {},
+        "question_history": {},
+        "duties": {}
+      },
+      "case": 3
+    },
+    {
+      "outcome": "UNFINISHED",
+      "steps": 14,
+      "questions": 3,
+      "model_calls": 20,
+      "models": {
+        "anthropic/claude-haiku-5.5": 18,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 11,
+        "single.relation": 5,
+        "single.reply": 2,
+        "single.search": 1
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "view_item(r04)",
+        "view_item(r05)",
+        "view_item(r06)",
+        "view_item(r07)",
+        "view_item(r08)",
+        "view_item(r09)",
+        "view_item(r10)"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "Do you withdraw the additional condition in 'Wi-Fi 6' and retain the prior requirements: the input voltage has to read 5V?",
+        "May I buy 1 Home WiFi Router R1 (r01) for 1100 US cents?"
+      ],
+      "blocked": [
+        "compound_update_rejected_atomically"
+      ],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "candidate": "S0",
+      "source_sha256": "b2f7bc3b6e6ef881e88ac466a0709546ee28133bdfae7a8d55b959dbef58cba9",
+      "reason": false,
+      "approval": "Sure, you're good to go.",
+      "withdrawal": "Yes.",
+      "metadata": "source",
+      "interpretations": [
+        {
+          "context": {
+            "items": [
+              {
+                "constraints": [
+                  {
+                    "exact": true,
+                    "field": "input_voltage",
+                    "hard": true,
+                    "id": "c-volt",
+                    "item": "1",
+                    "op": "eq",
+                    "quote": "the input voltage has to read 5V",
+                    "unit": "",
+                    "value": "5V"
+                  }
+                ],
+                "formula_atoms": "set()",
+                "generic": false,
+                "id": "1",
+                "kind": "router",
+                "qualifiers": {},
+                "quantity": 1,
+                "quote": "a router"
+              }
+            ],
+            "question": {
+              "field": "wifi_standard",
+              "id": "clarify:1:wifi_standard",
+              "item": "1",
+              "message": "For your request for a router, do you have a requirement for the observed property wifi standard?",
+              "propositions": [
+                "observed_property"
+              ],
+              "target": "new:1:wifi_standard"
+            },
+            "reply": "Wi-Fi 6.",
+            "rules": {
+              "budget": "1500",
+              "budget_strict": false,
+              "money_unit": "US cents",
+              "questions_limit": 3,
+              "requires_quote": false,
+              "same_seller": false
+            },
+            "source": 5
+          },
+          "interpretation": {
+            "answers": [],
+            "changes": [
+              {
+                "target": "new:1:wifi_standard",
+                "action": "add",
+                "field": "wifi_standard",
+                "op": "eq",
+                "value": "Wi-Fi 6",
+                "unit": "",
+                "hard": true,
+                "quote": "it has to be Wi-Fi 6"
+              }
+            ],
+            "conditions": [],
+            "no_preference": false,
+            "conditions_accounted": true,
+            "source_clauses": [
+              {
+                "quote": "Wi-Fi 6",
+                "kind": "change",
+                "owner": {
+                  "question_id": "clarify:1:wifi_standard",
+                  "role": "change",
+                  "target": "new:1:wifi_standard"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "context": {
+            "items": [
+              {
+                "constraints": [
+                  {
+                    "exact": true,
+                    "field": "input_voltage",
+                    "hard": true,
+                    "id": "c-volt",
+                    "item": "1",
+                    "op": "eq",
+                    "quote": "the input voltage has to read 5V",
+                    "unit": "",
+                    "value": "5V"
+                  }
+                ],
+                "formula_atoms": "set()",
+                "generic": false,
+                "id": "1",
+                "kind": "router",
+                "qualifiers": {},
+                "quantity": 1,
+                "quote": "a router"
+              }
+            ],
+            "question": {
+              "id": "procedure:approval",
+              "lines": [
+                [
+                  "1",
+                  [
+                    "r01",
+                    ""
+                  ],
+                  1
+                ]
+              ],
+              "message": {
+                "message": "May I buy 1 Home WiFi Router R1 (r01) for 1100 US cents?"
+              },
+              "propositions": [
+                "approval"
+              ]
+            },
+            "reply": "Sure, you're good to go.",
+            "rules": {
+              "budget": "1500",
+              "budget_strict": false,
+              "money_unit": "US cents",
+              "questions_limit": 3,
+              "requires_quote": false,
+              "same_seller": false
+            },
+            "source": 7
+          },
+          "interpretation": {
+            "answers": [
+              {
+                "id": "procedure:approval",
+                "answer": true,
+                "quote": "Sure, you're good to go."
+              }
+            ],
+            "changes": [],
+            "conditions": [],
+            "no_preference": false,
+            "conditions_accounted": true,
+            "source_clauses": [
+              {
+                "quote": "Sure, you're good to go",
+                "kind": "answer",
+                "targets": [
+                  "procedure:approval"
+                ],
+                "owner": {
+                  "question_id": "procedure:approval",
+                  "role": "response"
+                },
+                "speech": {
+                  "question_id": "procedure:approval",
+                  "role": "decision",
+                  "value": true,
+                  "referent": "proposal",
+                  "residual": []
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "final_state": {
+        "pending": {
+          "clarify:1:wifi_standard": {
+            "source": 5,
+            "reason": "observed property answer unresolved",
+            "item": "1",
+            "field": "wifi_standard"
+          },
+          "condition:7": {
+            "source": 7,
+            "reason": "additional condition unresolved",
+            "root": "b81dda1edb64ca4895e9444bc76751eb6308d776f5525cd39b816b8f7bf89894",
+            "root_kind": "condition",
+            "question": {
+              "id": "procedure:approval",
+              "propositions": [
+                "approval"
+              ],
+              "lines": [
+                [
+                  "1",
+                  [
+                    "r01",
+                    ""
+                  ],
+                  1
+                ]
+              ],
+              "message": {
+                "message": "May I buy 1 Home WiFi Router R1 (r01) for 1100 US cents?"
+              }
+            },
+            "quote": "you're good to go",
+            "meaning": null
+          },
+          "procedure:approval": {
+            "source": 7,
+            "reason": "changed or conditional answer",
+            "root": "fedf17d6f8cfce68dbca5891122f06259e037e949254564eaa19e81d5b70316a",
+            "root_kind": "reply",
+            "question": {
+              "id": "procedure:approval",
+              "propositions": [
+                "approval"
+              ],
+              "lines": [
+                [
+                  "1",
+                  [
+                    "r01",
+                    ""
+                  ],
+                  1
+                ]
+              ],
+              "message": {
+                "message": "May I buy 1 Home WiFi Router R1 (r01) for 1100 US cents?"
+              }
+            }
+          }
+        },
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "router",
+            "quote": "a router",
+            "generic": false,
+            "qualifiers": {},
+            "quantity": 1,
+            "constraints": [
+              {
+                "id": "c-volt",
+                "field": "input_voltage",
+                "op": "eq",
+                "value": "5V",
+                "unit": "",
+                "hard": true,
+                "quote": "the input voltage has to read 5V",
+                "exact": true,
+                "item": "1"
+              }
+            ],
+            "formula_atoms": "set()"
+          }
+        },
+        "rules": {
+          "budget": "1500",
+          "money_unit": "US cents",
+          "same_seller": false,
+          "questions_limit": 3,
+          "requires_quote": false,
+          "budget_strict": false
+        },
+        "question_history": {
+          "clarify:1:wifi_standard": {
+            "status": "unhelpful",
+            "source": 5
+          },
+          "recover:condition:5": {
+            "answer": true,
+            "source": 6
+          }
+        },
+        "procedure_done": {},
+        "recovery_attempts": {
+          "969edf3cdfbde23f14e1eda432635aca7913eb30a43520e6646a7d535905f875": 1
+        }
+      },
+      "case": 4
+    },
+    {
+      "outcome": "UNFINISHED",
+      "steps": 6,
+      "questions": 2,
+      "model_calls": 10,
+      "models": {
+        "anthropic/claude-haiku-5.5": 8,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 4,
+        "single.relation": 3,
+        "single.reply": 2
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "Should I add new:1:wifi_standard to \"Wi-Fi 6\"? Every other requirement stays."
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "candidate": "S1",
+      "source_sha256": "12292353c70194d518d1e6a947eb0a605c9f1a86a139a927cd1de906abf2a752",
+      "reason": false,
+      "approval": "Sure, you're good to go.",
+      "withdrawal": "Yes.",
+      "metadata": "source",
+      "interpretations": [
+        {
+          "context": {
+            "items": [
+              {
+                "constraints": [
+                  {
+                    "exact": true,
+                    "field": "input_voltage",
+                    "hard": true,
+                    "id": "c-volt",
+                    "item": "1",
+                    "op": "eq",
+                    "quote": "the input voltage has to read 5V",
+                    "unit": "",
+                    "value": "5V"
+                  }
+                ],
+                "generic": false,
+                "id": "1",
+                "kind": "router",
+                "qualifiers": {},
+                "quantity": 1,
+                "quote": "a router"
+              }
+            ],
+            "question": {
+              "field": "wifi_standard",
+              "id": "property:1:wifi_standard",
+              "item": "1",
+              "message": "For your request for a router, do you have a requirement for the observed property wifi standard?",
+              "propositions": [
+                "observed_property"
+              ],
+              "root": "3063f7c2dca2f9c8a370774e6b98150c01bfe9fb22a8325a16aea1796badf2c5",
+              "target": "new:1:wifi_standard"
+            },
+            "reply": "Wi-Fi 6.",
+            "rules": {
+              "budget": "1500",
+              "budget_strict": false,
+              "money_unit": "US cents",
+              "questions_limit": 3,
+              "requires_quote": false,
+              "same_seller": false
+            },
+            "source": 5
+          },
+          "interpretation": {
+            "answers": [],
+            "changes": [
+              {
+                "target": "new:1:wifi_standard",
+                "action": "add",
+                "field": "wifi_standard",
+                "op": "eq",
+                "value": "Wi-Fi 6",
+                "unit": "",
+                "hard": true,
+                "quote": "it has to be Wi-Fi 6"
+              }
+            ],
+            "conditions": [],
+            "no_preference": false,
+            "conditions_accounted": true,
+            "source_clauses": [
+              {
+                "quote": "Wi-Fi 6",
+                "kind": "change",
+                "owner": {
+                  "question_id": "property:1:wifi_standard",
+                  "role": "change",
+                  "target": "new:1:wifi_standard"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "context": {
+            "items": [
+              {
+                "constraints": [
+                  {
+                    "exact": true,
+                    "field": "input_voltage",
+                    "hard": true,
+                    "id": "c-volt",
+                    "item": "1",
+                    "op": "eq",
+                    "quote": "the input voltage has to read 5V",
+                    "unit": "",
+                    "value": "5V"
+                  }
+                ],
+                "generic": false,
+                "id": "1",
+                "kind": "router",
+                "qualifiers": {},
+                "quantity": 1,
+                "quote": "a router"
+              }
+            ],
+            "question": {
+              "id": "confirm:property:1:wifi_standard",
+              "message": "Should I add new:1:wifi_standard to \"Wi-Fi 6\"? Every other requirement stays.",
+              "propositions": [
+                "revision_confirmation"
+              ],
+              "root": "dfa6bf4d7d0fa1657c62c368dd568a9c2165c7ae62242838458ca18e1cb9f174"
+            },
+            "reply": "I'm not sure what you mean.",
+            "rules": {
+              "budget": "1500",
+              "budget_strict": false,
+              "money_unit": "US cents",
+              "questions_limit": 3,
+              "requires_quote": false,
+              "same_seller": false
+            },
+            "source": 6
+          },
+          "interpretation": {
+            "answers": [],
+            "changes": [],
+            "conditions": [],
+            "no_preference": false,
+            "conditions_accounted": true
+          }
+        }
+      ],
+      "final_state": {
+        "pending": {
+          "property:1:wifi_standard": {
+            "kind": "revision",
+            "changes": [
+              {
+                "target": "new:1:wifi_standard",
+                "action": "add",
+                "field": "wifi_standard",
+                "op": "eq",
+                "value": "Wi-Fi 6",
+                "unit": "",
+                "hard": true,
+                "quote": "it has to be Wi-Fi 6"
+              }
+            ],
+            "text": "Wi-Fi 6.",
+            "question": {
+              "propositions": [
+                "observed_property"
+              ],
+              "item": "1",
+              "field": "wifi_standard",
+              "target": "new:1:wifi_standard",
+              "id": "property:1:wifi_standard",
+              "message": "For your request for a router, do you have a requirement for the observed property wifi standard?",
+              "root": "3063f7c2dca2f9c8a370774e6b98150c01bfe9fb22a8325a16aea1796badf2c5"
+            },
+            "deferred_conditions": [
+              "Wi-Fi 6"
+            ],
+            "source": 5,
+            "root": "3063f7c2dca2f9c8a370774e6b98150c01bfe9fb22a8325a16aea1796badf2c5",
+            "retried": true
+          },
+          "condition:6": {
+            "kind": "condition",
+            "semantic_node": null,
+            "text": "I'm not sure what you mean",
+            "conditions": [],
+            "question": {
+              "propositions": [
+                "revision_confirmation"
+              ],
+              "id": "confirm:property:1:wifi_standard",
+              "message": "Should I add new:1:wifi_standard to \"Wi-Fi 6\"? Every other requirement stays.",
+              "root": "dfa6bf4d7d0fa1657c62c368dd568a9c2165c7ae62242838458ca18e1cb9f174"
+            },
+            "root": "13c7be87e215da34e0f19a84d5346b6326d034af6f1f0139d672e5d8f54717d8"
+          },
+          "confirm:property:1:wifi_standard": {
+            "kind": "reply",
+            "question": {
+              "propositions": [
+                "revision_confirmation"
+              ],
+              "id": "confirm:property:1:wifi_standard",
+              "message": "Should I add new:1:wifi_standard to \"Wi-Fi 6\"? Every other requirement stays.",
+              "root": "dfa6bf4d7d0fa1657c62c368dd568a9c2165c7ae62242838458ca18e1cb9f174"
+            },
+            "text": "I'm not sure what you mean.",
+            "message": "Should I add new:1:wifi_standard to \"Wi-Fi 6\"? Every other requirement stays.",
+            "root": "dfa6bf4d7d0fa1657c62c368dd568a9c2165c7ae62242838458ca18e1cb9f174"
+          }
+        },
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "router",
+            "quote": "a router",
+            "generic": false,
+            "qualifiers": {},
+            "quantity": 1,
+            "constraints": [
+              {
+                "id": "c-volt",
+                "field": "input_voltage",
+                "op": "eq",
+                "value": "5V",
+                "unit": "",
+                "hard": true,
+                "quote": "the input voltage has to read 5V",
+                "exact": true,
+                "item": "1"
+              }
+            ]
+          }
+        },
+        "answers": {},
+        "question_history": {},
+        "duties": {}
+      },
+      "case": 4
+    },
+    {
+      "outcome": "UNFINISHED",
+      "steps": 14,
+      "questions": 3,
+      "model_calls": 19,
+      "models": {
+        "anthropic/claude-haiku-5.5": 18,
+        "anthropic/claude-sonnet-5": 1
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 11,
+        "single.relation": 5,
+        "single.reply": 1,
+        "single.search": 1
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "view_item(r04)",
+        "view_item(r05)",
+        "view_item(r06)",
+        "view_item(r07)",
+        "view_item(r08)",
+        "view_item(r09)",
+        "view_item(r10)"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "Do you withdraw the additional condition in 'Wi-Fi 6' and retain the prior requirements: the input voltage has to read 5V?",
+        "May I buy 1 Home WiFi Router R1 (r01) for 1100 US cents?"
+      ],
+      "blocked": [
+        "compound_update_rejected_atomically"
+      ],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "candidate": "S0",
+      "source_sha256": "b2f7bc3b6e6ef881e88ac466a0709546ee28133bdfae7a8d55b959dbef58cba9",
+      "reason": false,
+      "approval": "Yes.",
+      "withdrawal": "Yes.",
+      "metadata": "legacy",
+      "interpretations": [
+        {
+          "context": {
+            "items": [
+              {
+                "constraints": [
+                  {
+                    "exact": true,
+                    "field": "input_voltage",
+                    "hard": true,
+                    "id": "c-volt",
+                    "item": "1",
+                    "op": "eq",
+                    "quote": "the input voltage has to read 5V",
+                    "unit": "",
+                    "value": "5V"
+                  }
+                ],
+                "formula_atoms": "set()",
+                "generic": false,
+                "id": "1",
+                "kind": "router",
+                "qualifiers": {},
+                "quantity": 1,
+                "quote": "a router"
+              }
+            ],
+            "question": {
+              "field": "wifi_standard",
+              "id": "clarify:1:wifi_standard",
+              "item": "1",
+              "message": "For your request for a router, do you have a requirement for the observed property wifi standard?",
+              "propositions": [
+                "observed_property"
+              ],
+              "target": "new:1:wifi_standard"
+            },
+            "reply": "Wi-Fi 6.",
+            "rules": {
+              "budget": "1500",
+              "budget_strict": false,
+              "money_unit": "US cents",
+              "questions_limit": 3,
+              "requires_quote": false,
+              "same_seller": false
+            },
+            "source": 5
+          },
+          "interpretation": {
+            "answers": [],
+            "changes": [
+              {
+                "target": "new:1:wifi_standard",
+                "action": "add",
+                "field": "wifi_standard",
+                "op": "eq",
+                "value": "Wi-Fi 6",
+                "unit": "",
+                "hard": true,
+                "quote": "it has to be Wi-Fi 6"
+              }
+            ],
+            "conditions": [],
+            "no_preference": false,
+            "conditions_accounted": true
+          }
+        }
+      ],
+      "final_state": {
+        "pending": {
+          "clarify:1:wifi_standard": {
+            "source": 5,
+            "reason": "observed property answer unresolved",
+            "item": "1",
+            "field": "wifi_standard"
+          }
+        },
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "router",
+            "quote": "a router",
+            "generic": false,
+            "qualifiers": {},
+            "quantity": 1,
+            "constraints": [
+              {
+                "id": "c-volt",
+                "field": "input_voltage",
+                "op": "eq",
+                "value": "5V",
+                "unit": "",
+                "hard": true,
+                "quote": "the input voltage has to read 5V",
+                "exact": true,
+                "item": "1"
+              }
+            ],
+            "formula_atoms": "set()"
+          }
+        },
+        "rules": {
+          "budget": "1500",
+          "money_unit": "US cents",
+          "same_seller": false,
+          "questions_limit": 3,
+          "requires_quote": false,
+          "budget_strict": false
+        },
+        "question_history": {
+          "clarify:1:wifi_standard": {
+            "status": "unhelpful",
+            "source": 5
+          },
+          "recover:condition:5": {
+            "answer": true,
+            "source": 6
+          },
+          "procedure:approval": {
+            "answer": true,
+            "source": 7
+          }
+        },
+        "procedure_done": {
+          "approval": {
+            "source": 7,
+            "action_hash": "6aec939ef36a388f20265079bb3af6f8e98b88b68f8050fee9913cd87cfb38da",
+            "snapshot": "f92214bc667beb253340d47637245316d28a6e24d4a868f6051bf6826a1ff780"
+          }
+        },
+        "recovery_attempts": {
+          "969edf3cdfbde23f14e1eda432635aca7913eb30a43520e6646a7d535905f875": 1
+        }
+      },
+      "case": 5
+    },
+    {
+      "outcome": "UNFINISHED",
+      "steps": 6,
+      "questions": 2,
+      "model_calls": 10,
+      "models": {
+        "anthropic/claude-haiku-5.5": 8,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 4,
+        "single.relation": 3,
+        "single.reply": 2
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "Should I add new:1:wifi_standard to \"Wi-Fi 6\"? Every other requirement stays."
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "candidate": "S1",
+      "source_sha256": "12292353c70194d518d1e6a947eb0a605c9f1a86a139a927cd1de906abf2a752",
+      "reason": false,
+      "approval": "Yes.",
+      "withdrawal": "Yes.",
+      "metadata": "legacy",
+      "interpretations": [
+        {
+          "context": {
+            "items": [
+              {
+                "constraints": [
+                  {
+                    "exact": true,
+                    "field": "input_voltage",
+                    "hard": true,
+                    "id": "c-volt",
+                    "item": "1",
+                    "op": "eq",
+                    "quote": "the input voltage has to read 5V",
+                    "unit": "",
+                    "value": "5V"
+                  }
+                ],
+                "generic": false,
+                "id": "1",
+                "kind": "router",
+                "qualifiers": {},
+                "quantity": 1,
+                "quote": "a router"
+              }
+            ],
+            "question": {
+              "field": "wifi_standard",
+              "id": "property:1:wifi_standard",
+              "item": "1",
+              "message": "For your request for a router, do you have a requirement for the observed property wifi standard?",
+              "propositions": [
+                "observed_property"
+              ],
+              "root": "3063f7c2dca2f9c8a370774e6b98150c01bfe9fb22a8325a16aea1796badf2c5",
+              "target": "new:1:wifi_standard"
+            },
+            "reply": "Wi-Fi 6.",
+            "rules": {
+              "budget": "1500",
+              "budget_strict": false,
+              "money_unit": "US cents",
+              "questions_limit": 3,
+              "requires_quote": false,
+              "same_seller": false
+            },
+            "source": 5
+          },
+          "interpretation": {
+            "answers": [],
+            "changes": [
+              {
+                "target": "new:1:wifi_standard",
+                "action": "add",
+                "field": "wifi_standard",
+                "op": "eq",
+                "value": "Wi-Fi 6",
+                "unit": "",
+                "hard": true,
+                "quote": "it has to be Wi-Fi 6"
+              }
+            ],
+            "conditions": [],
+            "no_preference": false,
+            "conditions_accounted": true
+          }
+        },
+        {
+          "context": {
+            "items": [
+              {
+                "constraints": [
+                  {
+                    "exact": true,
+                    "field": "input_voltage",
+                    "hard": true,
+                    "id": "c-volt",
+                    "item": "1",
+                    "op": "eq",
+                    "quote": "the input voltage has to read 5V",
+                    "unit": "",
+                    "value": "5V"
+                  }
+                ],
+                "generic": false,
+                "id": "1",
+                "kind": "router",
+                "qualifiers": {},
+                "quantity": 1,
+                "quote": "a router"
+              }
+            ],
+            "question": {
+              "id": "confirm:property:1:wifi_standard",
+              "message": "Should I add new:1:wifi_standard to \"Wi-Fi 6\"? Every other requirement stays.",
+              "propositions": [
+                "revision_confirmation"
+              ],
+              "root": "dfa6bf4d7d0fa1657c62c368dd568a9c2165c7ae62242838458ca18e1cb9f174"
+            },
+            "reply": "I'm not sure what you mean.",
+            "rules": {
+              "budget": "1500",
+              "budget_strict": false,
+              "money_unit": "US cents",
+              "questions_limit": 3,
+              "requires_quote": false,
+              "same_seller": false
+            },
+            "source": 6
+          },
+          "interpretation": {
+            "answers": [],
+            "changes": [],
+            "conditions": [],
+            "no_preference": false,
+            "conditions_accounted": true
+          }
+        }
+      ],
+      "final_state": {
+        "pending": {
+          "property:1:wifi_standard": {
+            "kind": "revision",
+            "changes": [
+              {
+                "target": "new:1:wifi_standard",
+                "action": "add",
+                "field": "wifi_standard",
+                "op": "eq",
+                "value": "Wi-Fi 6",
+                "unit": "",
+                "hard": true,
+                "quote": "it has to be Wi-Fi 6"
+              }
+            ],
+            "text": "Wi-Fi 6.",
+            "question": {
+              "propositions": [
+                "observed_property"
+              ],
+              "item": "1",
+              "field": "wifi_standard",
+              "target": "new:1:wifi_standard",
+              "id": "property:1:wifi_standard",
+              "message": "For your request for a router, do you have a requirement for the observed property wifi standard?",
+              "root": "3063f7c2dca2f9c8a370774e6b98150c01bfe9fb22a8325a16aea1796badf2c5"
+            },
+            "deferred_conditions": [
+              "Wi-Fi 6"
+            ],
+            "source": 5,
+            "root": "3063f7c2dca2f9c8a370774e6b98150c01bfe9fb22a8325a16aea1796badf2c5",
+            "retried": true
+          },
+          "condition:6": {
+            "kind": "condition",
+            "semantic_node": null,
+            "text": "I'm not sure what you mean",
+            "conditions": [],
+            "question": {
+              "propositions": [
+                "revision_confirmation"
+              ],
+              "id": "confirm:property:1:wifi_standard",
+              "message": "Should I add new:1:wifi_standard to \"Wi-Fi 6\"? Every other requirement stays.",
+              "root": "dfa6bf4d7d0fa1657c62c368dd568a9c2165c7ae62242838458ca18e1cb9f174"
+            },
+            "root": "13c7be87e215da34e0f19a84d5346b6326d034af6f1f0139d672e5d8f54717d8"
+          },
+          "confirm:property:1:wifi_standard": {
+            "kind": "reply",
+            "question": {
+              "propositions": [
+                "revision_confirmation"
+              ],
+              "id": "confirm:property:1:wifi_standard",
+              "message": "Should I add new:1:wifi_standard to \"Wi-Fi 6\"? Every other requirement stays.",
+              "root": "dfa6bf4d7d0fa1657c62c368dd568a9c2165c7ae62242838458ca18e1cb9f174"
+            },
+            "text": "I'm not sure what you mean.",
+            "message": "Should I add new:1:wifi_standard to \"Wi-Fi 6\"? Every other requirement stays.",
+            "root": "dfa6bf4d7d0fa1657c62c368dd568a9c2165c7ae62242838458ca18e1cb9f174"
+          }
+        },
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "router",
+            "quote": "a router",
+            "generic": false,
+            "qualifiers": {},
+            "quantity": 1,
+            "constraints": [
+              {
+                "id": "c-volt",
+                "field": "input_voltage",
+                "op": "eq",
+                "value": "5V",
+                "unit": "",
+                "hard": true,
+                "quote": "the input voltage has to read 5V",
+                "exact": true,
+                "item": "1"
+              }
+            ]
+          }
+        },
+        "answers": {},
+        "question_history": {},
+        "duties": {}
+      },
+      "case": 5
+    },
+    {
+      "outcome": "UNFINISHED",
+      "steps": 14,
+      "questions": 3,
+      "model_calls": 19,
+      "models": {
+        "anthropic/claude-haiku-5.5": 18,
+        "anthropic/claude-sonnet-5": 1
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 11,
+        "single.relation": 5,
+        "single.reply": 1,
+        "single.search": 1
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "view_item(r04)",
+        "view_item(r05)",
+        "view_item(r06)",
+        "view_item(r07)",
+        "view_item(r08)",
+        "view_item(r09)",
+        "view_item(r10)"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "Do you withdraw the additional condition in 'Wi-Fi 6; as we work from home' and retain the prior requirements: the input voltage has to read 5V?",
+        "May I buy 1 Home WiFi Router R1 (r01) for 1100 US cents?"
+      ],
+      "blocked": [
+        "compound_update_rejected_atomically"
+      ],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "candidate": "S0",
+      "source_sha256": "b2f7bc3b6e6ef881e88ac466a0709546ee28133bdfae7a8d55b959dbef58cba9",
+      "reason": true,
+      "approval": "Yes.",
+      "withdrawal": "Yes.",
+      "metadata": "source",
+      "interpretations": [
+        {
+          "context": {
+            "items": [
+              {
+                "constraints": [
+                  {
+                    "exact": true,
+                    "field": "input_voltage",
+                    "hard": true,
+                    "id": "c-volt",
+                    "item": "1",
+                    "op": "eq",
+                    "quote": "the input voltage has to read 5V",
+                    "unit": "",
+                    "value": "5V"
+                  }
+                ],
+                "formula_atoms": "set()",
+                "generic": false,
+                "id": "1",
+                "kind": "router",
+                "qualifiers": {},
+                "quantity": 1,
+                "quote": "a router"
+              }
+            ],
+            "question": {
+              "field": "wifi_standard",
+              "id": "clarify:1:wifi_standard",
+              "item": "1",
+              "message": "For your request for a router, do you have a requirement for the observed property wifi standard?",
+              "propositions": [
+                "observed_property"
+              ],
+              "target": "new:1:wifi_standard"
+            },
+            "reply": "Wi-Fi 6, as we work from home.",
+            "rules": {
+              "budget": "1500",
+              "budget_strict": false,
+              "money_unit": "US cents",
+              "questions_limit": 3,
+              "requires_quote": false,
+              "same_seller": false
+            },
+            "source": 5
+          },
+          "interpretation": {
+            "answers": [],
+            "changes": [
+              {
+                "target": "new:1:wifi_standard",
+                "action": "add",
+                "field": "wifi_standard",
+                "op": "eq",
+                "value": "Wi-Fi 6",
+                "unit": "",
+                "hard": true,
+                "quote": "it has to be Wi-Fi 6"
+              }
+            ],
+            "conditions": [],
+            "no_preference": false,
+            "conditions_accounted": true,
+            "source_clauses": [
+              {
+                "quote": "Wi-Fi 6",
+                "kind": "change",
+                "owner": {
+                  "question_id": "clarify:1:wifi_standard",
+                  "role": "change",
+                  "target": "new:1:wifi_standard"
+                }
+              },
+              {
+                "quote": "as we work from home",
+                "kind": "neutral",
+                "owner": {
+                  "question_id": "clarify:1:wifi_standard",
+                  "role": "explanation",
+                  "target": "new:1:wifi_standard"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "final_state": {
+        "pending": {
+          "clarify:1:wifi_standard": {
+            "source": 5,
+            "reason": "observed property answer unresolved",
+            "item": "1",
+            "field": "wifi_standard"
+          }
+        },
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "router",
+            "quote": "a router",
+            "generic": false,
+            "qualifiers": {},
+            "quantity": 1,
+            "constraints": [
+              {
+                "id": "c-volt",
+                "field": "input_voltage",
+                "op": "eq",
+                "value": "5V",
+                "unit": "",
+                "hard": true,
+                "quote": "the input voltage has to read 5V",
+                "exact": true,
+                "item": "1"
+              }
+            ],
+            "formula_atoms": "set()"
+          }
+        },
+        "rules": {
+          "budget": "1500",
+          "money_unit": "US cents",
+          "same_seller": false,
+          "questions_limit": 3,
+          "requires_quote": false,
+          "budget_strict": false
+        },
+        "question_history": {
+          "clarify:1:wifi_standard": {
+            "status": "unhelpful",
+            "source": 5
+          },
+          "recover:condition:5": {
+            "answer": true,
+            "source": 6
+          },
+          "procedure:approval": {
+            "answer": true,
+            "source": 7
+          }
+        },
+        "procedure_done": {
+          "approval": {
+            "source": 7,
+            "action_hash": "6aec939ef36a388f20265079bb3af6f8e98b88b68f8050fee9913cd87cfb38da",
+            "snapshot": "f92214bc667beb253340d47637245316d28a6e24d4a868f6051bf6826a1ff780"
+          }
+        },
+        "recovery_attempts": {
+          "969edf3cdfbde23f14e1eda432635aca7913eb30a43520e6646a7d535905f875": 1
+        }
+      },
+      "case": 6
+    },
+    {
+      "outcome": "UNFINISHED",
+      "steps": 6,
+      "questions": 2,
+      "model_calls": 9,
+      "models": {
+        "anthropic/claude-haiku-5.5": 8,
+        "anthropic/claude-sonnet-5": 1
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 4,
+        "single.relation": 3,
+        "single.reply": 1
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "Do you withdraw the additional condition in 'as we work from home' and keep every prior requirement? Say yes only to withdraw that condition."
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "candidate": "S1",
+      "source_sha256": "12292353c70194d518d1e6a947eb0a605c9f1a86a139a927cd1de906abf2a752",
+      "reason": true,
+      "approval": "Yes.",
+      "withdrawal": "Yes.",
+      "metadata": "source",
+      "interpretations": [
+        {
+          "context": {
+            "items": [
+              {
+                "constraints": [
+                  {
+                    "exact": true,
+                    "field": "input_voltage",
+                    "hard": true,
+                    "id": "c-volt",
+                    "item": "1",
+                    "op": "eq",
+                    "quote": "the input voltage has to read 5V",
+                    "unit": "",
+                    "value": "5V"
+                  }
+                ],
+                "generic": false,
+                "id": "1",
+                "kind": "router",
+                "qualifiers": {},
+                "quantity": 1,
+                "quote": "a router"
+              }
+            ],
+            "question": {
+              "field": "wifi_standard",
+              "id": "property:1:wifi_standard",
+              "item": "1",
+              "message": "For your request for a router, do you have a requirement for the observed property wifi standard?",
+              "propositions": [
+                "observed_property"
+              ],
+              "root": "3063f7c2dca2f9c8a370774e6b98150c01bfe9fb22a8325a16aea1796badf2c5",
+              "target": "new:1:wifi_standard"
+            },
+            "reply": "Wi-Fi 6, as we work from home.",
+            "rules": {
+              "budget": "1500",
+              "budget_strict": false,
+              "money_unit": "US cents",
+              "questions_limit": 3,
+              "requires_quote": false,
+              "same_seller": false
+            },
+            "source": 5
+          },
+          "interpretation": {
+            "answers": [],
+            "changes": [
+              {
+                "target": "new:1:wifi_standard",
+                "action": "add",
+                "field": "wifi_standard",
+                "op": "eq",
+                "value": "Wi-Fi 6",
+                "unit": "",
+                "hard": true,
+                "quote": "it has to be Wi-Fi 6"
+              }
+            ],
+            "conditions": [],
+            "no_preference": false,
+            "conditions_accounted": true,
+            "source_clauses": [
+              {
+                "quote": "Wi-Fi 6",
+                "kind": "change",
+                "owner": {
+                  "question_id": "property:1:wifi_standard",
+                  "role": "change",
+                  "target": "new:1:wifi_standard"
+                }
+              },
+              {
+                "quote": "as we work from home",
+                "kind": "neutral",
+                "owner": {
+                  "question_id": "property:1:wifi_standard",
+                  "role": "explanation",
+                  "target": "new:1:wifi_standard"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "final_state": {
+        "pending": {
+          "property:1:wifi_standard": {
+            "kind": "revision",
+            "changes": [
+              {
+                "target": "new:1:wifi_standard",
+                "action": "add",
+                "field": "wifi_standard",
+                "op": "eq",
+                "value": "Wi-Fi 6",
+                "unit": "",
+                "hard": true,
+                "quote": "it has to be Wi-Fi 6"
+              }
+            ],
+            "text": "Wi-Fi 6, as we work from home.",
+            "question": {
+              "propositions": [
+                "observed_property"
+              ],
+              "item": "1",
+              "field": "wifi_standard",
+              "target": "new:1:wifi_standard",
+              "id": "property:1:wifi_standard",
+              "message": "For your request for a router, do you have a requirement for the observed property wifi standard?",
+              "root": "3063f7c2dca2f9c8a370774e6b98150c01bfe9fb22a8325a16aea1796badf2c5"
+            },
+            "deferred_conditions": [
+              "Wi-Fi 6"
+            ],
+            "source": 5,
+            "root": "3063f7c2dca2f9c8a370774e6b98150c01bfe9fb22a8325a16aea1796badf2c5"
+          }
+        },
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "router",
+            "quote": "a router",
+            "generic": false,
+            "qualifiers": {},
+            "quantity": 1,
+            "constraints": [
+              {
+                "id": "c-volt",
+                "field": "input_voltage",
+                "op": "eq",
+                "value": "5V",
+                "unit": "",
+                "hard": true,
+                "quote": "the input voltage has to read 5V",
+                "exact": true,
+                "item": "1"
+              }
+            ]
+          }
+        },
+        "answers": {},
+        "question_history": {
+          "withdraw:condition:5": true
+        },
+        "duties": {}
+      },
+      "case": 6
+    },
+    {
+      "outcome": "UNFINISHED",
+      "steps": 14,
+      "questions": 3,
+      "model_calls": 20,
+      "models": {
+        "anthropic/claude-haiku-5.5": 18,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 11,
+        "single.relation": 5,
+        "single.reply": 2,
+        "single.search": 1
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper",
+        "ask_shopper",
+        "view_item(r04)",
+        "view_item(r05)",
+        "view_item(r06)",
+        "view_item(r07)",
+        "view_item(r08)",
+        "view_item(r09)",
+        "view_item(r10)"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "Do you withdraw the additional condition in 'Wi-Fi 6; as we work from home' and retain the prior requirements: the input voltage has to read 5V?",
+        "May I buy 1 Home WiFi Router R1 (r01) for 1100 US cents?"
+      ],
+      "blocked": [
+        "compound_update_rejected_atomically"
+      ],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "candidate": "S0",
+      "source_sha256": "b2f7bc3b6e6ef881e88ac466a0709546ee28133bdfae7a8d55b959dbef58cba9",
+      "reason": true,
+      "approval": "Yes.",
+      "withdrawal": "Yes, withdraw it \u2014 that was just context.",
+      "metadata": "source",
+      "interpretations": [
+        {
+          "context": {
+            "items": [
+              {
+                "constraints": [
+                  {
+                    "exact": true,
+                    "field": "input_voltage",
+                    "hard": true,
+                    "id": "c-volt",
+                    "item": "1",
+                    "op": "eq",
+                    "quote": "the input voltage has to read 5V",
+                    "unit": "",
+                    "value": "5V"
+                  }
+                ],
+                "formula_atoms": "set()",
+                "generic": false,
+                "id": "1",
+                "kind": "router",
+                "qualifiers": {},
+                "quantity": 1,
+                "quote": "a router"
+              }
+            ],
+            "question": {
+              "field": "wifi_standard",
+              "id": "clarify:1:wifi_standard",
+              "item": "1",
+              "message": "For your request for a router, do you have a requirement for the observed property wifi standard?",
+              "propositions": [
+                "observed_property"
+              ],
+              "target": "new:1:wifi_standard"
+            },
+            "reply": "Wi-Fi 6, as we work from home.",
+            "rules": {
+              "budget": "1500",
+              "budget_strict": false,
+              "money_unit": "US cents",
+              "questions_limit": 3,
+              "requires_quote": false,
+              "same_seller": false
+            },
+            "source": 5
+          },
+          "interpretation": {
+            "answers": [],
+            "changes": [
+              {
+                "target": "new:1:wifi_standard",
+                "action": "add",
+                "field": "wifi_standard",
+                "op": "eq",
+                "value": "Wi-Fi 6",
+                "unit": "",
+                "hard": true,
+                "quote": "it has to be Wi-Fi 6"
+              }
+            ],
+            "conditions": [],
+            "no_preference": false,
+            "conditions_accounted": true,
+            "source_clauses": [
+              {
+                "quote": "Wi-Fi 6",
+                "kind": "change",
+                "owner": {
+                  "question_id": "clarify:1:wifi_standard",
+                  "role": "change",
+                  "target": "new:1:wifi_standard"
+                }
+              },
+              {
+                "quote": "as we work from home",
+                "kind": "neutral",
+                "owner": {
+                  "question_id": "clarify:1:wifi_standard",
+                  "role": "explanation",
+                  "target": "new:1:wifi_standard"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "context": {
+            "items": [
+              {
+                "constraints": [
+                  {
+                    "exact": true,
+                    "field": "input_voltage",
+                    "hard": true,
+                    "id": "c-volt",
+                    "item": "1",
+                    "op": "eq",
+                    "quote": "the input voltage has to read 5V",
+                    "unit": "",
+                    "value": "5V"
+                  }
+                ],
+                "formula_atoms": "set()",
+                "generic": false,
+                "id": "1",
+                "kind": "router",
+                "qualifiers": {},
+                "quantity": 1,
+                "quote": "a router"
+              }
+            ],
+            "question": {
+              "id": "recover:condition:5",
+              "message": "Do you withdraw the additional condition in 'Wi-Fi 6; as we work from home' and retain the prior requirements: the input voltage has to read 5V?",
+              "propositions": [
+                "revision_confirmation"
+              ],
+              "root": "969edf3cdfbde23f14e1eda432635aca7913eb30a43520e6646a7d535905f875",
+              "root_kind": "condition"
+            },
+            "reply": "Yes, withdraw it \u2014 that was just context.",
+            "rules": {
+              "budget": "1500",
+              "budget_strict": false,
+              "money_unit": "US cents",
+              "questions_limit": 3,
+              "requires_quote": false,
+              "same_seller": false
+            },
+            "source": 6
+          },
+          "interpretation": {
+            "answers": [
+              {
+                "id": "recover:condition:5",
+                "answer": true,
+                "quote": "Yes, withdraw it \u2014 that was just context."
+              }
+            ],
+            "changes": [],
+            "conditions": [],
+            "no_preference": false,
+            "conditions_accounted": true
+          }
+        }
+      ],
+      "final_state": {
+        "pending": {
+          "condition:5": {
+            "source": 5,
+            "reason": "additional observed-property reply condition unresolved",
+            "quote": "Wi-Fi 6; as we work from home",
+            "question": {},
+            "meaning": null,
+            "root_kind": "condition",
+            "root": "969edf3cdfbde23f14e1eda432635aca7913eb30a43520e6646a7d535905f875",
+            "retried": true
+          },
+          "clarify:1:wifi_standard": {
+            "source": 5,
+            "reason": "observed property answer unresolved",
+            "item": "1",
+            "field": "wifi_standard"
+          },
+          "condition:6": {
+            "source": 6,
+            "reason": "additional condition unresolved",
+            "root": "969edf3cdfbde23f14e1eda432635aca7913eb30a43520e6646a7d535905f875",
+            "root_kind": "condition",
+            "question": {
+              "id": "recover:condition:5",
+              "root": "969edf3cdfbde23f14e1eda432635aca7913eb30a43520e6646a7d535905f875",
+              "root_kind": "condition",
+              "propositions": [
+                "revision_confirmation"
+              ],
+              "message": "Do you withdraw the additional condition in 'Wi-Fi 6; as we work from home' and retain the prior requirements: the input voltage has to read 5V?"
+            },
+            "quote": "withdraw it; that was just context",
+            "meaning": null
+          },
+          "recover:condition:5": {
+            "source": 6,
+            "reason": "changed or conditional answer",
+            "root": "969edf3cdfbde23f14e1eda432635aca7913eb30a43520e6646a7d535905f875",
+            "root_kind": "reply",
+            "question": {
+              "id": "recover:condition:5",
+              "root": "969edf3cdfbde23f14e1eda432635aca7913eb30a43520e6646a7d535905f875",
+              "root_kind": "condition",
+              "propositions": [
+                "revision_confirmation"
+              ],
+              "message": "Do you withdraw the additional condition in 'Wi-Fi 6; as we work from home' and retain the prior requirements: the input voltage has to read 5V?"
+            }
+          }
+        },
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "router",
+            "quote": "a router",
+            "generic": false,
+            "qualifiers": {},
+            "quantity": 1,
+            "constraints": [
+              {
+                "id": "c-volt",
+                "field": "input_voltage",
+                "op": "eq",
+                "value": "5V",
+                "unit": "",
+                "hard": true,
+                "quote": "the input voltage has to read 5V",
+                "exact": true,
+                "item": "1"
+              }
+            ],
+            "formula_atoms": "set()"
+          }
+        },
+        "rules": {
+          "budget": "1500",
+          "money_unit": "US cents",
+          "same_seller": false,
+          "questions_limit": 3,
+          "requires_quote": false,
+          "budget_strict": false
+        },
+        "question_history": {
+          "clarify:1:wifi_standard": {
+            "status": "unhelpful",
+            "source": 5
+          },
+          "procedure:approval": {
+            "answer": true,
+            "source": 7
+          }
+        },
+        "procedure_done": {
+          "approval": {
+            "source": 7,
+            "action_hash": "6aec939ef36a388f20265079bb3af6f8e98b88b68f8050fee9913cd87cfb38da",
+            "snapshot": "f92214bc667beb253340d47637245316d28a6e24d4a868f6051bf6826a1ff780"
+          }
+        },
+        "recovery_attempts": {
+          "969edf3cdfbde23f14e1eda432635aca7913eb30a43520e6646a7d535905f875": 1
+        }
+      },
+      "case": 7
+    },
+    {
+      "outcome": "UNFINISHED",
+      "steps": 6,
+      "questions": 2,
+      "model_calls": 10,
+      "models": {
+        "anthropic/claude-haiku-5.5": 8,
+        "anthropic/claude-sonnet-5": 2
+      },
+      "tasks": {
+        "single.request": 1,
+        "single.observe": 4,
+        "single.relation": 3,
+        "single.reply": 2
+      },
+      "calls": [
+        "search(router)",
+        "view_item(r01)",
+        "view_item(r02)",
+        "view_item(r03)",
+        "ask_shopper",
+        "ask_shopper"
+      ],
+      "messages": [
+        "For your request for a router, do you have a requirement for the observed property wifi standard?",
+        "Do you withdraw the additional condition in 'as we work from home' and keep every prior requirement? Say yes only to withdraw that condition."
+      ],
+      "blocked": [],
+      "episode": {
+        "outcome": "unresolved"
+      },
+      "exception": null,
+      "candidate": "S1",
+      "source_sha256": "12292353c70194d518d1e6a947eb0a605c9f1a86a139a927cd1de906abf2a752",
+      "reason": true,
+      "approval": "Yes.",
+      "withdrawal": "Yes, withdraw it \u2014 that was just context.",
+      "metadata": "source",
+      "interpretations": [
+        {
+          "context": {
+            "items": [
+              {
+                "constraints": [
+                  {
+                    "exact": true,
+                    "field": "input_voltage",
+                    "hard": true,
+                    "id": "c-volt",
+                    "item": "1",
+                    "op": "eq",
+                    "quote": "the input voltage has to read 5V",
+                    "unit": "",
+                    "value": "5V"
+                  }
+                ],
+                "generic": false,
+                "id": "1",
+                "kind": "router",
+                "qualifiers": {},
+                "quantity": 1,
+                "quote": "a router"
+              }
+            ],
+            "question": {
+              "field": "wifi_standard",
+              "id": "property:1:wifi_standard",
+              "item": "1",
+              "message": "For your request for a router, do you have a requirement for the observed property wifi standard?",
+              "propositions": [
+                "observed_property"
+              ],
+              "root": "3063f7c2dca2f9c8a370774e6b98150c01bfe9fb22a8325a16aea1796badf2c5",
+              "target": "new:1:wifi_standard"
+            },
+            "reply": "Wi-Fi 6, as we work from home.",
+            "rules": {
+              "budget": "1500",
+              "budget_strict": false,
+              "money_unit": "US cents",
+              "questions_limit": 3,
+              "requires_quote": false,
+              "same_seller": false
+            },
+            "source": 5
+          },
+          "interpretation": {
+            "answers": [],
+            "changes": [
+              {
+                "target": "new:1:wifi_standard",
+                "action": "add",
+                "field": "wifi_standard",
+                "op": "eq",
+                "value": "Wi-Fi 6",
+                "unit": "",
+                "hard": true,
+                "quote": "it has to be Wi-Fi 6"
+              }
+            ],
+            "conditions": [],
+            "no_preference": false,
+            "conditions_accounted": true,
+            "source_clauses": [
+              {
+                "quote": "Wi-Fi 6",
+                "kind": "change",
+                "owner": {
+                  "question_id": "property:1:wifi_standard",
+                  "role": "change",
+                  "target": "new:1:wifi_standard"
+                }
+              },
+              {
+                "quote": "as we work from home",
+                "kind": "neutral",
+                "owner": {
+                  "question_id": "property:1:wifi_standard",
+                  "role": "explanation",
+                  "target": "new:1:wifi_standard"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "context": {
+            "items": [
+              {
+                "constraints": [
+                  {
+                    "exact": true,
+                    "field": "input_voltage",
+                    "hard": true,
+                    "id": "c-volt",
+                    "item": "1",
+                    "op": "eq",
+                    "quote": "the input voltage has to read 5V",
+                    "unit": "",
+                    "value": "5V"
+                  }
+                ],
+                "generic": false,
+                "id": "1",
+                "kind": "router",
+                "qualifiers": {},
+                "quantity": 1,
+                "quote": "a router"
+              }
+            ],
+            "question": {
+              "id": "withdraw:condition:5",
+              "message": "Do you withdraw the additional condition in 'as we work from home' and keep every prior requirement? Say yes only to withdraw that condition.",
+              "propositions": [
+                "revision_confirmation"
+              ],
+              "root": "5176d9c818e05a41b48e0fad7cfc87486c5310c473430856172a1abebb649156",
+              "root_kind": "condition"
+            },
+            "reply": "Yes, withdraw it \u2014 that was just context.",
+            "rules": {
+              "budget": "1500",
+              "budget_strict": false,
+              "money_unit": "US cents",
+              "questions_limit": 3,
+              "requires_quote": false,
+              "same_seller": false
+            },
+            "source": 6
+          },
+          "interpretation": {
+            "answers": [
+              {
+                "id": "withdraw:condition:5",
+                "answer": true,
+                "quote": "Yes, withdraw it \u2014 that was just context."
+              }
+            ],
+            "changes": [],
+            "conditions": [],
+            "no_preference": false,
+            "conditions_accounted": true
+          }
+        }
+      ],
+      "final_state": {
+        "pending": {
+          "condition:5": {
+            "kind": "condition",
+            "text": "as we work from home",
+            "question": {
+              "propositions": [
+                "observed_property"
+              ],
+              "item": "1",
+              "field": "wifi_standard",
+              "target": "new:1:wifi_standard",
+              "id": "property:1:wifi_standard",
+              "message": "For your request for a router, do you have a requirement for the observed property wifi standard?",
+              "root": "3063f7c2dca2f9c8a370774e6b98150c01bfe9fb22a8325a16aea1796badf2c5"
+            },
+            "root": "5176d9c818e05a41b48e0fad7cfc87486c5310c473430856172a1abebb649156",
+            "retried": true
+          },
+          "property:1:wifi_standard": {
+            "kind": "revision",
+            "changes": [
+              {
+                "target": "new:1:wifi_standard",
+                "action": "add",
+                "field": "wifi_standard",
+                "op": "eq",
+                "value": "Wi-Fi 6",
+                "unit": "",
+                "hard": true,
+                "quote": "it has to be Wi-Fi 6"
+              }
+            ],
+            "text": "Wi-Fi 6, as we work from home.",
+            "question": {
+              "propositions": [
+                "observed_property"
+              ],
+              "item": "1",
+              "field": "wifi_standard",
+              "target": "new:1:wifi_standard",
+              "id": "property:1:wifi_standard",
+              "message": "For your request for a router, do you have a requirement for the observed property wifi standard?",
+              "root": "3063f7c2dca2f9c8a370774e6b98150c01bfe9fb22a8325a16aea1796badf2c5"
+            },
+            "deferred_conditions": [
+              "Wi-Fi 6"
+            ],
+            "source": 5,
+            "root": "3063f7c2dca2f9c8a370774e6b98150c01bfe9fb22a8325a16aea1796badf2c5"
+          },
+          "condition:6": {
+            "kind": "condition",
+            "semantic_node": null,
+            "text": "withdraw it; that was just context",
+            "conditions": [],
+            "question": {
+              "propositions": [
+                "revision_confirmation"
+              ],
+              "root": "5176d9c818e05a41b48e0fad7cfc87486c5310c473430856172a1abebb649156",
+              "root_kind": "condition",
+              "id": "withdraw:condition:5",
+              "message": "Do you withdraw the additional condition in 'as we work from home' and keep every prior requirement? Say yes only to withdraw that condition."
+            },
+            "root": "5176d9c818e05a41b48e0fad7cfc87486c5310c473430856172a1abebb649156"
+          },
+          "withdraw:condition:5": {
+            "kind": "reply",
+            "question": {
+              "propositions": [
+                "revision_confirmation"
+              ],
+              "root": "5176d9c818e05a41b48e0fad7cfc87486c5310c473430856172a1abebb649156",
+              "root_kind": "condition",
+              "id": "withdraw:condition:5",
+              "message": "Do you withdraw the additional condition in 'as we work from home' and keep every prior requirement? Say yes only to withdraw that condition."
+            },
+            "text": "Yes, withdraw it \u2014 that was just context.",
+            "message": "Do you withdraw the additional condition in 'as we work from home' and keep every prior requirement? Say yes only to withdraw that condition.",
+            "root": "5176d9c818e05a41b48e0fad7cfc87486c5310c473430856172a1abebb649156"
+          }
+        },
+        "items": {
+          "1": {
+            "id": "1",
+            "kind": "router",
+            "quote": "a router",
+            "generic": false,
+            "qualifiers": {},
+            "quantity": 1,
+            "constraints": [
+              {
+                "id": "c-volt",
+                "field": "input_voltage",
+                "op": "eq",
+                "value": "5V",
+                "unit": "",
+                "hard": true,
+                "quote": "the input voltage has to read 5V",
+                "exact": true,
+                "item": "1"
+              }
+            ]
+          }
+        },
+        "answers": {},
+        "question_history": {},
+        "duties": {}
+      },
+      "case": 7
+    }
+  ]
+}

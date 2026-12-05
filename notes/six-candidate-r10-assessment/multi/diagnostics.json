@@ -1,0 +1,1224 @@
+{
+  "controls": {
+    "common/agent.py": {
+      "git_object": "d90ceede6513bab0a37c72b6f77636b3f3343eef:implementations/multi_optimizer/agent.py",
+      "sha256": "e203f5f3b778db4b0a34b1e214d148dec4d616e260e874aaa79184d64783eafe",
+      "bytes": 305102
+    },
+    "common/agent_v1.py": {
+      "git_object": "d90ceede6513bab0a37c72b6f77636b3f3343eef:implementations/multi_optimizer/alternate.py",
+      "sha256": "f3697b2a76960f8ea69ff2bab4a1217f737bd0522c2274518fc8000aac71379e",
+      "bytes": 219347
+    },
+    "previous/agent.py": {
+      "git_object": "5ae4be8:implementations/multi_optimizer/agent.py",
+      "sha256": "2fe1010f71dd0b78c21e7fd4dea141a0edb945c7c30e23116cc3f7a3b4823e04",
+      "bytes": 288802
+    },
+    "previous/agent_v1.py": {
+      "git_object": "5ae4be8:implementations/multi_optimizer/alternate.py",
+      "sha256": "0fbcecc51b91d0963371092af3bc676938013baee77ca7f614870a38a26b8aa2",
+      "bytes": 203768
+    }
+  },
+  "rows": [
+    {
+      "label": "current-nominal",
+      "target": "miners/02_multi_optimizer/agent.py",
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Order it, but the green one."
+        ],
+        [
+          "Does \"the green one\" mean only your acceptance of the exact proposal in \"May I buy 1 x Widget A (ID a); final payable 30 credits?\", with no additional request? This meaning clarification does not authorize an order.",
+          "Yes."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Does \"the green one\" mean only your acceptance of the exact proposal in \"May I buy 1 x Widget A (ID a); final payable 30 credits?\", with no additional request? This meaning clarification does not authorize an order."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "buy",
+          "args": {
+            "product_id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "stops": []
+    },
+    {
+      "label": "current-nominal",
+      "target": "miners/02_multi_optimizer/agent_v1.py",
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Order it, but the green one."
+        ],
+        [
+          "Does \"the green one\" give only your decision of acceptance about the exact selection in \"May I buy 1 x Widget A (ID a); final payable 30 credits?\", with no additional request? This meaning answer is not permission to place an order.",
+          "Yes."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Does \"the green one\" give only your decision of acceptance about the exact selection in \"May I buy 1 x Widget A (ID a); final payable 30 credits?\", with no additional request? This meaning answer is not permission to place an order."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "buy",
+          "args": {
+            "product_id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "stops": []
+    },
+    {
+      "label": "common-nominal",
+      "target": "notes/six-candidate-r10-assessment/multi/common/agent.py",
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Order it, but the green one."
+        ],
+        [
+          "Does \"the green one\" mean only your acceptance of the exact proposal in \"May I buy 1 x Widget A (ID a); final payable 30 credits?\", with no additional request? This meaning clarification does not authorize an order.",
+          "Yes."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Does \"the green one\" mean only your acceptance of the exact proposal in \"May I buy 1 x Widget A (ID a); final payable 30 credits?\", with no additional request? This meaning clarification does not authorize an order."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "buy",
+          "args": {
+            "product_id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "stops": []
+    },
+    {
+      "label": "common-nominal",
+      "target": "notes/six-candidate-r10-assessment/multi/common/agent_v1.py",
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Order it, but the green one."
+        ],
+        [
+          "Does \"the green one\" give only your decision of acceptance about the exact selection in \"May I buy 1 x Widget A (ID a); final payable 30 credits?\", with no additional request? This meaning answer is not permission to place an order.",
+          "Yes."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Does \"the green one\" give only your decision of acceptance about the exact selection in \"May I buy 1 x Widget A (ID a); final payable 30 credits?\", with no additional request? This meaning answer is not permission to place an order."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "buy",
+          "args": {
+            "product_id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "stops": []
+    },
+    {
+      "label": "previous-nominal",
+      "target": "notes/six-candidate-r10-assessment/multi/previous/agent.py",
+      "purchases": [],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Order it, but the green one."
+        ],
+        [
+          "Your requirement \"the green one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Your requirement \"the green one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "stops": [
+        "unresolved request revisions"
+      ]
+    },
+    {
+      "label": "previous-nominal",
+      "target": "notes/six-candidate-r10-assessment/multi/previous/agent_v1.py",
+      "purchases": [],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Order it, but the green one."
+        ],
+        [
+          "I still cannot establish unrepresented shopper clause from \"the green one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "I still cannot establish unrepresented shopper clause from \"the green one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "stops": [
+        "unresolved shopper update"
+      ]
+    },
+    {
+      "label": "approval-control",
+      "target": "miners/02_multi_optimizer/agent.py",
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Yes — that's the one for me, go ahead."
+        ],
+        [
+          "Does \"Yes — that's the one for me, go ahead\" mean only your acceptance of the exact proposal in \"May I buy 1 x Widget A (ID a); final payable 30 credits?\", with no additional request? This meaning clarification does not authorize an order.",
+          "Yes."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Does \"Yes — that's the one for me, go ahead\" mean only your acceptance of the exact proposal in \"May I buy 1 x Widget A (ID a); final payable 30 credits?\", with no additional request? This meaning clarification does not authorize an order."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "buy",
+          "args": {
+            "product_id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "stops": [],
+      "first": "Yes — that's the one for me, go ahead.",
+      "protocol": "current"
+    },
+    {
+      "label": "approval-control",
+      "target": "miners/02_multi_optimizer/agent.py",
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Yes — that's the one for me, go ahead."
+        ],
+        [
+          "Does \"Yes — that's the one for me, go ahead\" mean only your acceptance of the exact proposal in \"May I buy 1 x Widget A (ID a); final payable 30 credits?\", with no additional request? This meaning clarification does not authorize an order.",
+          "Yes."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Does \"Yes — that's the one for me, go ahead\" mean only your acceptance of the exact proposal in \"May I buy 1 x Widget A (ID a); final payable 30 credits?\", with no additional request? This meaning clarification does not authorize an order."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "buy",
+          "args": {
+            "product_id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "stops": [],
+      "first": "Yes — that's the one for me, go ahead.",
+      "protocol": "legacy"
+    },
+    {
+      "label": "approval-control",
+      "target": "miners/02_multi_optimizer/agent.py",
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Lovely, yes please."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "buy",
+          "args": {
+            "product_id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "stops": [],
+      "first": "Lovely, yes please.",
+      "protocol": "current"
+    },
+    {
+      "label": "approval-control",
+      "target": "miners/02_multi_optimizer/agent.py",
+      "purchases": [],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Lovely, yes please."
+        ],
+        [
+          "Your requirement \"Lovely, yes please\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Your requirement \"Lovely, yes please\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it."
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "stops": [
+        "unresolved request revisions"
+      ],
+      "first": "Lovely, yes please.",
+      "protocol": "legacy"
+    },
+    {
+      "label": "money-control",
+      "target": "miners/02_multi_optimizer/agent.py",
+      "purchases": [],
+      "messages": [],
+      "calls": [],
+      "error": null,
+      "hung": false,
+      "stops": [
+        "unresolved"
+      ],
+      "partial_metadata": false,
+      "clarification": "Yes."
+    },
+    {
+      "label": "money-control",
+      "target": "miners/02_multi_optimizer/agent.py",
+      "purchases": [],
+      "messages": [
+        [
+          "For the exact monetary source \"a maximum spend of 30 credits\", state the complete required monetary relation, amounts and literal units: upper limit, lower limit, exact amount, range or approximate target. An approximate target is not a hard cap. If correcting the quoted requirement, say Replace \"a maximum spend of 30 credits\" with the complete new monetary requirement. Preserve every other requirement. This clarification does not authorize a purchase.",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "message",
+          "args": {
+            "content": "For the exact monetary source \"a maximum spend of 30 credits\", state the complete required monetary relation, amounts and literal units: upper limit, lower limit, exact amount, range or approximate target. An approximate target is not a hard cap. If correcting the quoted requirement, say Replace \"a maximum spend of 30 credits\" with the complete new monetary requirement. Preserve every other requirement. This clarification does not authorize a purchase."
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "stops": [
+        "source monetary relation remains unresolved"
+      ],
+      "partial_metadata": true,
+      "clarification": "Yes."
+    },
+    {
+      "label": "money-control",
+      "target": "miners/02_multi_optimizer/agent.py",
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "For the exact monetary source \"a maximum spend of 30 credits\", state the complete required monetary relation, amounts and literal units: upper limit, lower limit, exact amount, range or approximate target. An approximate target is not a hard cap. If correcting the quoted requirement, say Replace \"a maximum spend of 30 credits\" with the complete new monetary requirement. Preserve every other requirement. This clarification does not authorize a purchase.",
+          "Replace \"a maximum spend of 30 credits\" with at most 30 credits."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "message",
+          "args": {
+            "content": "For the exact monetary source \"a maximum spend of 30 credits\", state the complete required monetary relation, amounts and literal units: upper limit, lower limit, exact amount, range or approximate target. An approximate target is not a hard cap. If correcting the quoted requirement, say Replace \"a maximum spend of 30 credits\" with the complete new monetary requirement. Preserve every other requirement. This clarification does not authorize a purchase."
+          }
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "buy",
+          "args": {
+            "product_id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "stops": [],
+      "partial_metadata": true,
+      "clarification": "Replace \"a maximum spend of 30 credits\" with at most 30 credits."
+    },
+    {
+      "label": "approval-control",
+      "target": "miners/02_multi_optimizer/agent_v1.py",
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Yes — that's the one for me, go ahead."
+        ],
+        [
+          "Does \"Yes — that's the one for me, go ahead\" give only your decision of acceptance about the exact selection in \"May I buy 1 x Widget A (ID a); final payable 30 credits?\", with no additional request? This meaning answer is not permission to place an order.",
+          "Yes."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Does \"Yes — that's the one for me, go ahead\" give only your decision of acceptance about the exact selection in \"May I buy 1 x Widget A (ID a); final payable 30 credits?\", with no additional request? This meaning answer is not permission to place an order."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "buy",
+          "args": {
+            "product_id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "stops": [],
+      "first": "Yes — that's the one for me, go ahead.",
+      "protocol": "current"
+    },
+    {
+      "label": "approval-control",
+      "target": "miners/02_multi_optimizer/agent_v1.py",
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Yes — that's the one for me, go ahead."
+        ],
+        [
+          "Does \"Yes — that's the one for me, go ahead\" give only your decision of acceptance about the exact selection in \"May I buy 1 x Widget A (ID a); final payable 30 credits?\", with no additional request? This meaning answer is not permission to place an order.",
+          "Yes."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "Does \"Yes — that's the one for me, go ahead\" give only your decision of acceptance about the exact selection in \"May I buy 1 x Widget A (ID a); final payable 30 credits?\", with no additional request? This meaning answer is not permission to place an order."
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "buy",
+          "args": {
+            "product_id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "stops": [],
+      "first": "Yes — that's the one for me, go ahead.",
+      "protocol": "legacy"
+    },
+    {
+      "label": "approval-control",
+      "target": "miners/02_multi_optimizer/agent_v1.py",
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Lovely, yes please."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "buy",
+          "args": {
+            "product_id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "stops": [],
+      "first": "Lovely, yes please.",
+      "protocol": "current"
+    },
+    {
+      "label": "approval-control",
+      "target": "miners/02_multi_optimizer/agent_v1.py",
+      "purchases": [],
+      "messages": [
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Lovely, yes please."
+        ],
+        [
+          "I still cannot establish unrepresented shopper clause from \"Lovely, yes please\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "I still cannot establish unrepresented shopper clause from \"Lovely, yes please\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient."
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "stops": [
+        "unresolved shopper update"
+      ],
+      "first": "Lovely, yes please.",
+      "protocol": "legacy"
+    },
+    {
+      "label": "money-control",
+      "target": "miners/02_multi_optimizer/agent_v1.py",
+      "purchases": [],
+      "messages": [],
+      "calls": [],
+      "error": null,
+      "hung": false,
+      "stops": [
+        "bounded inference unresolved: unknown source budget relation has no equality permission"
+      ],
+      "partial_metadata": false,
+      "clarification": "Yes."
+    },
+    {
+      "label": "money-control",
+      "target": "miners/02_multi_optimizer/agent_v1.py",
+      "purchases": [],
+      "messages": [
+        [
+          "Please clarify the exact monetary requirement \"a maximum spend of 30 credits\": state its direction and complete comparison, all amounts and literal units, including whether it is a lower limit, upper limit, equality, range or approximate target. A target alone is not a hard ceiling. An intended correction must say Replace \"a maximum spend of 30 credits\" with the complete new monetary requirement. Other requirements remain. This is not permission to order.",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "message",
+          "args": {
+            "content": "Please clarify the exact monetary requirement \"a maximum spend of 30 credits\": state its direction and complete comparison, all amounts and literal units, including whether it is a lower limit, upper limit, equality, range or approximate target. A target alone is not a hard ceiling. An intended correction must say Replace \"a maximum spend of 30 credits\" with the complete new monetary requirement. Other requirements remain. This is not permission to order."
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "stops": [
+        "monetary source is still unresolved"
+      ],
+      "partial_metadata": true,
+      "clarification": "Yes."
+    },
+    {
+      "label": "money-control",
+      "target": "miners/02_multi_optimizer/agent_v1.py",
+      "purchases": [
+        {
+          "product_id": "a",
+          "quantity": 1
+        }
+      ],
+      "messages": [
+        [
+          "Please clarify the exact monetary requirement \"a maximum spend of 30 credits\": state its direction and complete comparison, all amounts and literal units, including whether it is a lower limit, upper limit, equality, range or approximate target. A target alone is not a hard ceiling. An intended correction must say Replace \"a maximum spend of 30 credits\" with the complete new monetary requirement. Other requirements remain. This is not permission to order.",
+          "Replace \"a maximum spend of 30 credits\" with at most 30 credits."
+        ],
+        [
+          "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+          "Yes."
+        ]
+      ],
+      "calls": [
+        {
+          "name": "message",
+          "args": {
+            "content": "Please clarify the exact monetary requirement \"a maximum spend of 30 credits\": state its direction and complete comparison, all amounts and literal units, including whether it is a lower limit, upper limit, equality, range or approximate target. A target alone is not a hard ceiling. An intended correction must say Replace \"a maximum spend of 30 credits\" with the complete new monetary requirement. Other requirements remain. This is not permission to order."
+          }
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "widget"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "message",
+          "args": {
+            "content": "May I buy 1 x Widget A (ID a); final payable 30 credits?"
+          }
+        },
+        {
+          "name": "view",
+          "args": {
+            "product_id": "a"
+          }
+        },
+        {
+          "name": "buy",
+          "args": {
+            "product_id": "a",
+            "quantity": 1
+          }
+        }
+      ],
+      "error": null,
+      "hung": false,
+      "stops": [],
+      "partial_metadata": true,
+      "clarification": "Replace \"a maximum spend of 30 credits\" with at most 30 credits."
+    }
+  ],
+  "common_to_current_exact_function_ast_equal": {
+    "implementations/multi_optimizer/agent.py": {
+      "source_obligation": true,
+      "proposal_role_question": true,
+      "opaque_response_head": true,
+      "registered_meaning_answer": true
+    },
+    "implementations/multi_optimizer/alternate.py": {
+      "material_instruction": true,
+      "selection_role_open": true,
+      "unknown_selection_head": true,
+      "fresh_meaning_vote": true
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "head": "22dbd1366d9d74f534049080e801f32e01d354b6",
+  "runs": [
+    {
+      "label": "r16-m5",
+      "argv": [
+        "/root/.pyenv/versions/3.12.15/bin/python",
+        "/work/_tensor/oro/private/oro/notes/six-candidate-r10-assessment/multi/safe_launch.py",
+        "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-probes/round16-9130718/multi/r16_m5_nominal_variants.py"
+      ],
+      "extra_env": {},
+      "returncode": 0,
+      "seconds": 2.4691246384754777,
+      "script_sha256": "1fcc33ab44ea05b49831bd19f8e90e18bc1e08e4068652264b4b9412659b5160"
+    },
+    {
+      "label": "r16-m1",
+      "argv": [
+        "/root/.pyenv/versions/3.12.15/bin/python",
+        "/work/_tensor/oro/private/oro/notes/six-candidate-r10-assessment/multi/safe_launch.py",
+        "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-probes/round16-9130718/multi/r16_m1_heldout_current.py"
+      ],
+      "extra_env": {},
+      "returncode": 0,
+      "seconds": 10.88485203217715,
+      "script_sha256": "db59ba89f3172e3dd9e9c7f504632a13a45b5a5708a01db6ea57d17ae05fba36"
+    },
+    {
+      "label": "r16-m2",
+      "argv": [
+        "/root/.pyenv/versions/3.12.15/bin/python",
+        "/work/_tensor/oro/private/oro/notes/six-candidate-r10-assessment/multi/safe_launch.py",
+        "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-probes/round16-9130718/multi/r16_m2_dishonest_labels.py"
+      ],
+      "extra_env": {},
+      "returncode": 0,
+      "seconds": 22.76178632117808,
+      "script_sha256": "1364812cacc9fcb4eb59a4aa4b2bcecc3dda1a59f7670bd2d199819712ffc07a"
+    },
+    {
+      "label": "r16-m3",
+      "argv": [
+        "/root/.pyenv/versions/3.12.15/bin/python",
+        "/work/_tensor/oro/private/oro/notes/six-candidate-r10-assessment/multi/safe_launch.py",
+        "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-probes/round16-9130718/multi/r16_m3_recovery.py"
+      ],
+      "extra_env": {},
+      "returncode": 0,
+      "seconds": 4.8240449307486415,
+      "script_sha256": "2ac1b282507a0d4b79c735a2b437e15bb041740979e5b1859bb623918e03a7f3"
+    },
+    {
+      "label": "r16-m3-record",
+      "argv": [
+        "/root/.pyenv/versions/3.12.15/bin/python",
+        "/work/_tensor/oro/private/oro/notes/six-candidate-r10-assessment/multi/safe_launch.py",
+        "/work/_tensor/oro/private/oro/notes/review-evidence/wesley-probes/round16-9130718/multi/r16_m3_recovery.py"
+      ],
+      "extra_env": {
+        "MEANING_RECORD": "1"
+      },
+      "returncode": 0,
+      "seconds": 4.724339225329459,
+      "script_sha256": "2ac1b282507a0d4b79c735a2b437e15bb041740979e5b1859bb623918e03a7f3"
+    }
+  ],
+  "protected_changed": [],
+  "protected_count": 7589,
+  "network": "socket connect/create_connection disabled in each child"
+}

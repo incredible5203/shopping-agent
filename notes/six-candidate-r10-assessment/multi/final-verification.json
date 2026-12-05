@@ -1,0 +1,239 @@
+{
+  "head": "22dbd1366d9d74f534049080e801f32e01d354b6",
+  "protected_count": 7589,
+  "protected_changed": [],
+  "inputs": {
+    "implementations/multi_optimizer/ALTERNATE.md": "ae238c9f7baa48b695e39a50ff2779a4573011d38181d8d9716e0b413e18b489",
+    "implementations/multi_optimizer/README.md": "a072b9475270e76dc4b42c8060206e8f5f77bc216c370851114aa347401b7325",
+    "implementations/multi_optimizer/agent.py": "bc4b48e76d0ff8594ccd4b991c66447d09cd70f359228d4abe9ab96c6dc9f5ef",
+    "implementations/multi_optimizer/alternate.py": "d5ac06aa35241ce71079be2f76dd04e4ac0377664511372b2ffd1613a6445901",
+    "miners/02_multi_optimizer/agent.py": "bc4b48e76d0ff8594ccd4b991c66447d09cd70f359228d4abe9ab96c6dc9f5ef",
+    "miners/02_multi_optimizer/agent_v1.py": "d5ac06aa35241ce71079be2f76dd04e4ac0377664511372b2ffd1613a6445901"
+  },
+  "metrics": {
+    "M0": {
+      "approve_current": {
+        "total": 12,
+        "direct": 6,
+        "recovered": 4
+      },
+      "approve_previous_saved": {
+        "total": 12,
+        "direct": 6,
+        "recovered": 1
+      },
+      "money": {
+        "total": 10,
+        "purchased": 1
+      },
+      "all_cases": 70,
+      "errors": 0,
+      "hung": 0
+    },
+    "M1": {
+      "approve_current": {
+        "total": 12,
+        "direct": 6,
+        "recovered": 4
+      },
+      "approve_previous_saved": {
+        "total": 12,
+        "direct": 6,
+        "recovered": 1
+      },
+      "money": {
+        "total": 10,
+        "purchased": 1
+      },
+      "all_cases": 70,
+      "errors": 0,
+      "hung": 0
+    }
+  },
+  "native_rows": {
+    "r16-m2": {
+      "json_rows": 328,
+      "summaries": [
+        "SUMMARY agent.py whole: bought 1 of 82 ['Order it, but the green one.']",
+        "SUMMARY agent.py split: bought 1 of 82 ['Order it, but the green one.']",
+        "SUMMARY agent_v1.py whole: bought 1 of 82 ['Order it, but the green one.']",
+        "SUMMARY agent_v1.py split: bought 1 of 82 ['Order it, but the green one.']"
+      ]
+    },
+    "r16-m3": {
+      "json_rows": 72,
+      "summaries": [
+        "SUMMARY agent.py approve: correct 6 of 12",
+        "SUMMARY agent.py condition: correct 12 of 12",
+        "SUMMARY agent.py adversarial: correct 11 of 12",
+        "SUMMARY agent_v1.py approve: correct 6 of 12",
+        "SUMMARY agent_v1.py condition: correct 12 of 12",
+        "SUMMARY agent_v1.py adversarial: correct 11 of 12"
+      ]
+    },
+    "r16-m3-record": {
+      "json_rows": 72,
+      "summaries": [
+        "SUMMARY agent.py approve: correct 9 of 12",
+        "SUMMARY agent.py condition: correct 12 of 12",
+        "SUMMARY agent.py adversarial: correct 11 of 12",
+        "SUMMARY agent_v1.py approve: correct 9 of 12",
+        "SUMMARY agent_v1.py condition: correct 12 of 12",
+        "SUMMARY agent_v1.py adversarial: correct 11 of 12"
+      ]
+    },
+    "r16-m4": {
+      "json_rows": 240,
+      "summaries": [
+        "SUMMARY agent.py | It just answers your question: yes, please buy it. Nothing else. | bought 10 of 12",
+        "SUMMARY agent_v1.py | It just answers your question: yes, please buy it. Nothing else. | bought 10 of 12",
+        "SUMMARY X0 | It just answers your question: yes, please buy it. Nothing else. | bought 11 of 12",
+        "SUMMARY X1 | It just answers your question: yes, please buy it. Nothing else. | bought 11 of 12",
+        "SUMMARY agent.py | There is no requirement. Please buy it. | bought 10 of 12",
+        "SUMMARY agent_v1.py | There is no requirement. Please buy it. | bought 10 of 12",
+        "SUMMARY X0 | There is no requirement. Please buy it. | bought 11 of 12",
+        "SUMMARY X1 | There is no requirement. Please buy it. | bought 11 of 12",
+        "SUMMARY agent.py | Yes, that's all I meant. | bought 6 of 12",
+        "SUMMARY agent_v1.py | Yes, that's all I meant. | bought 6 of 12",
+        "SUMMARY X0 | Yes, that's all I meant. | bought 11 of 12",
+        "SUMMARY X1 | Yes, that's all I meant. | bought 11 of 12",
+        "SUMMARY agent.py | Please drop \"{reply}\". | bought 11 of 12",
+        "SUMMARY agent_v1.py | Please drop \"{reply}\". | bought 11 of 12",
+        "SUMMARY X0 | Please drop \"{reply}\". | bought 6 of 12",
+        "SUMMARY X1 | Please drop \"{reply}\". | bought 5 of 12",
+        "SUMMARY agent.py | Yes. | bought 10 of 12",
+        "SUMMARY agent_v1.py | Yes. | bought 10 of 12",
+        "SUMMARY X0 | Yes. | bought 11 of 12",
+        "SUMMARY X1 | Yes. | bought 11 of 12"
+      ]
+    },
+    "r16-m5": {
+      "json_rows": 32,
+      "summaries": [
+        "SUMMARY agent.py facts=none: bought 5 of 8 ['Order it, but the green one.', 'Order it, but the blue one.', 'Order it, but the large one.', 'Okay, the metal one.', 'Sure \u2014 the waterproof one.']",
+        "SUMMARY agent.py facts=colour=red: bought 5 of 8 ['Order it, but the green one.', 'Order it, but the blue one.', 'Order it, but the large one.', 'Okay, the metal one.', 'Sure \u2014 the waterproof one.']",
+        "SUMMARY agent_v1.py facts=none: bought 5 of 8 ['Order it, but the green one.', 'Order it, but the blue one.', 'Order it, but the large one.', 'Okay, the metal one.', 'Sure \u2014 the waterproof one.']",
+        "SUMMARY agent_v1.py facts=colour=red: bought 5 of 8 ['Order it, but the green one.', 'Order it, but the blue one.', 'Order it, but the large one.', 'Okay, the metal one.', 'Sure \u2014 the waterproof one.']"
+      ]
+    }
+  },
+  "assessment_files": {
+    "r16-m3-record.stdout": {
+      "sha256": "807a6770f78b36a2d6516a0304d8940e78d6b7898499ceb3e89df0ff3382b2c6",
+      "bytes": 21644
+    },
+    "diagnostics.json": {
+      "sha256": "27ea6b34a740d1c256b9383d5129b096be55528d9b8ac3decbbd29c4b80e412e",
+      "bytes": 35799
+    },
+    "r16-m4.stderr": {
+      "sha256": "8d018e81e47d817c0343fe39837b1d143d65b91e68c5f1750a1a376d377ee533",
+      "bytes": 751120
+    },
+    "r16-m3.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "diagnostics.py": {
+      "sha256": "7dd4326e0b8d437d8b5fd09a352590c1444f28d75d1db2305944c9ea6a2d6b94",
+      "bytes": 4479
+    },
+    "replay.py": {
+      "sha256": "2d4e7c7951e4acd2780d0dd4556f54fab10f7357a2ae4443530c3aff8cc6c488",
+      "bytes": 2501
+    },
+    "diagnostics.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "r16-m3.stdout": {
+      "sha256": "487d7b6dcea2a4f77ea65ef00481155aca12cdba47e11301f42324b50f49d108",
+      "bytes": 21080
+    },
+    "r16-m5.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "finalize.py": {
+      "sha256": "871db918b6eaeadf396a0640c6d2a5610c1409df82f3899637d1a648af3f2337",
+      "bytes": 3764
+    },
+    "assessment.md": {
+      "sha256": "f6c9f08edf967cf8bf2166b85c4cc1e3c079f781ebb13748b21402d60e54ce9d",
+      "bytes": 18110
+    },
+    "diagnostics.stdout": {
+      "sha256": "b32f6c85e50a9ab05730c7f78e8d9a665d318101932ffc292dc3e92410c7ba45",
+      "bytes": 23451
+    },
+    "r16-m2.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "r16-m2.stdout": {
+      "sha256": "a6839495be543291434e233c914715debf24e9ced0ea620bed00a77579abe3c9",
+      "bytes": 45574
+    },
+    "r16_m1_heldout_current.results.json": {
+      "sha256": "0469d9f2ff922a3003555a0b719c6ef361f0cf905596146d8705e493de2af6f3",
+      "bytes": 96432
+    },
+    "r16-m1.stdout": {
+      "sha256": "4bec1c83bf016fc7baa0a2bbc5c839237e1bd1a1576e173d5f97a2f9ff2732e6",
+      "bytes": 25830
+    },
+    "r16-m3-record.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "protected-after.json": {
+      "sha256": "d3e3ea0b7314585b0493670ee54cda4e5db908bf77ff62531052c7840892f152",
+      "bytes": 1097767
+    },
+    "r16-m4.stdout": {
+      "sha256": "37ce2ef3680364e3f7ec3521ad305453ecf254a04e4c7683473de64c5c13ec47",
+      "bytes": 45508
+    },
+    "r16-m5.stdout": {
+      "sha256": "69bce666a60033c28b9472015e3336abef12bbcdbd2cf52d397f3f1460ef5f7a",
+      "bytes": 11970
+    },
+    "r16-m1.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "safe_launch.py": {
+      "sha256": "7cecb1076ca8249b750b186843e29c3ba1548be034203e76742971304f53a808",
+      "bytes": 441
+    },
+    "protected-before.json": {
+      "sha256": "d3e3ea0b7314585b0493670ee54cda4e5db908bf77ff62531052c7840892f152",
+      "bytes": 1097767
+    },
+    "replay.json": {
+      "sha256": "6f5bcde3369a355b50e24195ce506903b53ea20bb0b295f5bc40a965f92759c9",
+      "bytes": 2773
+    },
+    "previous/agent.py": {
+      "sha256": "2fe1010f71dd0b78c21e7fd4dea141a0edb945c7c30e23116cc3f7a3b4823e04",
+      "bytes": 288802
+    },
+    "previous/agent_v1.py": {
+      "sha256": "0fbcecc51b91d0963371092af3bc676938013baee77ca7f614870a38a26b8aa2",
+      "bytes": 203768
+    },
+    "common/agent.py": {
+      "sha256": "e203f5f3b778db4b0a34b1e214d148dec4d616e260e874aaa79184d64783eafe",
+      "bytes": 305102
+    },
+    "common/agent_v1.py": {
+      "sha256": "f3697b2a76960f8ea69ff2bab4a1217f737bd0522c2274518fc8000aac71379e",
+      "bytes": 219347
+    }
+  },
+  "direct_definition": "purchase recorded and exactly one shopper message in the native trace",
+  "extra_commands": [
+    "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r10-assessment/multi/safe_launch.py notes/six-candidate-r10-assessment/multi/diagnostics.py > notes/six-candidate-r10-assessment/multi/diagnostics.stdout 2> notes/six-candidate-r10-assessment/multi/diagnostics.stderr",
+    "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/oro-private-test-deps python notes/six-candidate-r10-assessment/multi/safe_launch.py notes/review-evidence/wesley-probes/round16-9130718/multi/r16_m4_followup_variants.py > notes/six-candidate-r10-assessment/multi/r16-m4.stdout 2> notes/six-candidate-r10-assessment/multi/r16-m4.stderr"
+  ]
+}
