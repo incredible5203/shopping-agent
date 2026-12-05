@@ -20,6 +20,20 @@ def main():
     assert preflight["valid"] and len(preflight["candidates"]) == 6
     assert {row["path"]: (row["bytes"], row["sha256"]) for row in preflight["candidates"]} == {
         row["path"]: (row["bytes"], row["sha256"]) for row in frozen["sources"]}
+    gate = frozen["passing_source_gate"]
+    for key in ("invocation", "result"):
+        assert record(ROOT / gate[key]["path"]) == gate[key]
+    source_invocation = json.loads((ROOT / gate["invocation"]["path"]).read_bytes())
+    source_result = json.loads((ROOT / gate["result"]["path"]).read_bytes())
+    assert source_invocation["environment"]["ORO_PARITY_ARTIFACTS"] == "0"
+    assert source_result["exit_code"] == 0 and source_result["stable_inputs"]
+    assert source_result["totals"] == gate["totals"]
+    assert source_invocation["inputs_before"] == source_result["inputs_after"]
+    assert all(source_result["totals"][key] == 0 for key in ("failures", "errors", "skipped"))
+    for row in source_result["inputs_after"].values():
+        assert record(ROOT / row["path"]) == row
+    for key in ("stdout", "junit"):
+        assert record(ROOT / source_result[key]["path"]) == source_result[key]
     result = json.loads((OUT / "artifact-final-result.json").read_bytes())
     assert result["exit_code"] == 0 and result["stable_inputs"]
     assert result["totals"]["tests"] > 6968

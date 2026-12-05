@@ -1,8 +1,8 @@
 # Seventh six-candidate repair
 
-Status: source repair implemented and validated; final committed builds and
-complete generated-artifact acceptance are pending. The final delivery section
-will identify the actual build checkpoints and complete suite result.
+Status: implemented and verified offline. All six standalone candidates are
+rebuilt from committed inputs, and the complete generated-artifact suite passed
+9066 tests with zero failures, errors or skips.
 
 The authorized scope is [the independent seventh assessment](wesley-six-candidate-r7-assessment.md),
 with [prepared feedback](wesley-six-candidate-r7-feedback.md) explaining the
@@ -112,3 +112,75 @@ contracts and the strict UTF-8 size limit; the largest source is 459105 bytes.
 | `multi_optimizer.basket_frontier.v8` | 190352 | `73c4f035037334c343b1e7552c95cee6193e320ee2738a08778a2d80f23c399e` |
 | `mixed_adaptive.orchestrator.v10` | 459105 | `55422bf754ec5ee574c21456018d85d6867a6f5264393accba4cb1468288cbee` |
 | `mixed_adaptive.transaction_workflow.v8` | 183374 | `f668e647e063280fe64158d3068c9541603bf33178c89a9cbb5533d918a19971` |
+
+
+## Committed builds and artifact checks
+
+The source/test checkpoint is `1a7e2501fcee2dcfe7800b8991372a92462fc4ec`.
+The committed primary build-input checkpoint is
+`cf3974da24deac877e32eeead52f11b30daa8919`. The actual build wrapper invocations
+and [build checkpoints](six-candidate-r7-remediation/build-checkpoints.json) bind
+those Git objects, passing frozen sources, executed commands and raw stdout/stderr.
+The primary build was committed before the six-candidate builder ran.
+
+All six standalone artifacts equal their corresponding final source bytes and
+retain the unchanged frozen development-base identity. Each is readable UTF-8
+strictly below 900000 bytes. The current [six-candidate manifest](../miners/six-candidates.json)
+identifies all six filenames, hashes and source provenance. The committed-input
+six-candidate check, review-history preservation and strategy delivery verifier
+have passed; their new-path stdout/stderr and JSON are retained here.
+
+The [structural report](six-candidate-r7-remediation/structure.json) checks all 15
+pairs and reports six distinct normalized architectures. Maximum structural
+Jaccard is 0.051833 and maximum prompt-word Jaccard is 0.036671.
+Shared normalized helpers are disclosed in that report; no cosmetic transformation
+or threshold-targeted rewriting was performed. These local measures do not
+reproduce an unknown server detector or certify acceptance.
+
+The full [artifact invocation](six-candidate-r7-remediation/artifact-final-invocation.json)
+and [result](six-candidate-r7-remediation/artifact-final-result.json) bind the actual
+complete generated-artifact run with `ORO_PARITY_ARTIFACTS=1`. It passed **9066
+tests in 657.28 seconds**, with zero failures, errors or skips: 6968 preserved
+existing cases plus 582 SINGLE, 912 MULTI and 604 MIXED new R7 cases. All **80**
+source/test/artifact input records are identical before and after the run. The
+full generated-artifact gate is separate from the overlapping source gates.
+
+
+## Final preservation and remaining limits
+
+The final recorder authenticates all 5400 original paths against immutable
+starting Git blobs, allows only the enumerated current changes, and checks
+unchanged inference-policy ASTs. The sole existing-test edit changes the current
+MIXED alternate identity selector from v7 to v8; every earlier behavioral
+assertion remains unchanged. Frozen development bases, preserved controls,
+original reviews, probe scripts, saved raw outputs and winner sources are kept
+with their original bytes. The public reference remains clean and pinned at
+`cded183d1f67b74677a2e5600734a5b1064f9e90`.
+
+The final archive check passed for 181 downloaded versions and 232 race
+records. Its verifier writes the historical `winners/verification.json` as a
+side effect, which the first final-preservation invocation correctly rejected.
+The [new passing report](six-candidate-r7-remediation/archive-final-verification.json)
+is retained separately; the historical report was restored byte for byte from
+the authenticated starting Git object. The
+[restoration record](six-candidate-r7-remediation/archive-report-restoration.json)
+and first recorder stderr preserve that correction. No source, test or artifact
+changed, and the complete generated-artifact gate remains applicable.
+
+The final evidence index is
+`notes/six-candidate-r7-remediation/manifest.json`. Its recorder rechecks actual
+build invocation/output hashes, final artifact/structure-report hashes, source
+and generated test results, model-policy preservation and authored record links.
+The manifest excludes itself and is bound by the final Git commit. All new
+intermediate failures remain separately indexed; none substitutes for final
+acceptance or is silently overwritten.
+
+The repaired guards combine fallible model interpretation with bounded source,
+argument, polarity, dependency and freshness checks. They do not prove arbitrary
+natural-language meaning or correctness under every dishonest model output.
+Unfamiliar substantive acts may still need bounded clarification and can stop
+when the actual message/step reserve does not permit it. Known lexical meaning
+is auxiliary evidence, not an unrestricted adjective/adverb admission rule.
+Scripted success does not measure live inference accuracy, cost/latency, race
+ranking, improvement over frozen bases or server acceptance. No live evaluation,
+wallet operation, registration, submission, external message or push occurred.

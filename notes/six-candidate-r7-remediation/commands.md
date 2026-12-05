@@ -53,14 +53,34 @@ python3 prepare_six_miners.py --check
 python3 review_history.py --check
 python3 candidate_structure.py --output notes/six-candidate-r7-remediation/structure.json
 python3 verify_strategy_delivery.py --output notes/six-candidate-r7-remediation/strategy-delivery-validation.json
-python3 winners/verify_archive.py
-python3 notes/six-candidate-r7-remediation/record_delivery.py
 ```
 
 The first archive check ran while family documentation links were still
 unresolved; its failed stdout/stderr is retained as `archive-check.*`. It is
 not a corruption of the archive or a final passing check. The final archive
-check runs only after those documents exist and saves separate evidence.
+check ran after those documents existed:
+
+```bash
+python3 winners/verify_archive.py
+```
+
+It passed, with stdout/stderr in `archive-final.*`. The verifier also writes
+`winners/verification.json`; the first final-preservation invocation detected
+that unauthorized historical report change and stopped before writing a
+manifest. Its raw outputs are retained as `record-delivery-first.*`. The new
+passing report is preserved as `archive-final-verification.json`. The historical
+report was restored from the authenticated starting Git blob, as documented in
+`archive-report-restoration.json`. No source, test or submission bytes changed
+during this reporting correction. Do not rerun this verifier in place without
+preserving its new report and restoring the historical output.
+
+After restoration, the final recorder is run directly:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 notes/six-candidate-r7-remediation/record_delivery.py
+```
+
+Do not redirect its live output into the directory whose files it indexes.
 The final recorder authenticates every original Git blob and current path,
 compares the old model-policy ASTs, validates new records and binds the final
 manifest. Never rerun a writer over saved evidence; use a new label/path for a

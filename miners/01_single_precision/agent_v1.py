@@ -22,7 +22,7 @@ from decimal import Decimal, InvalidOperation
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = "single_precision"
-IMPLEMENTATION_ID = "single_precision.obligation_graph.v7"
+IMPLEMENTATION_ID = "single_precision.obligation_graph.v8"
 ABSENT = object()
 
 
@@ -1508,7 +1508,7 @@ class PrecisionProofs:
         # Parse operator tokens as a whole before creating a money node. The
         # longest suffix wins, so inclusive or negated operators cannot donate
         # an inner strict word to another predicate.
-        inclusive = ["less than or equal to", "lower than or equal to", "cheaper than or equal to", "at or below", "at or under", "at most", "no more than", "not more than", "no higher than", "not higher than", "no greater than", "not greater than", "not exceeding", "never exceeding", "does not exceed", "do not exceed", "not above", "not over", "up to and including", "up to", "a maximum of", "maximum of", "maximum", "within"]
+        inclusive = ["less than or equal to", "lower than or equal to", "cheaper than or equal to", "at or below", "at or under", "at most", "no more than", "not more than", "no higher than", "not higher than", "no greater than", "not greater than", "not exceeding", "never exceeding", "does not exceed", "do not exceed", "not above", "not over", "not going above", "not going over", "up to and including", "up to", "a maximum of", "maximum of", "maximum", "an upper limit of", "upper limit of", "a ceiling of", "ceiling of", "within a", "within"]
         exclusive = ["strictly below", "strictly under", "less than", "lower than", "cheaper than", "under", "below", "beneath", "not at least"]
         relations = [(phrase.split(), relation) for relation, phrases in ((False, inclusive), (True, exclusive)) for phrase in phrases]
         relations.sort(key=lambda row: len(row[0]), reverse=True)
@@ -1518,8 +1518,11 @@ class PrecisionProofs:
             tokens = list(re.finditer(r"[a-z]+", before.casefold()))
             words = [token.group() for token in tokens]
             found = next(((operator, relation) for operator, relation in relations if words[-len(operator):] == operator), None)
-            tail = re.match(r"\s+(?:or\s+(?:less|below|under)|max(?:imum)?)(?!\w)", statement[operand.end():], re.I)
-            if found is None and tail is None:
+            tail = re.match(r"\s+(?:or\s+(?:less|lower|cheaper|below|under)|at\s+most|max(?:imum)?|tops|inclusive|limit)(?!\w)", statement[operand.end():], re.I)
+            if re.match(r"\s+(?:or\s+(?:more|higher|greater)|at\s+least|min(?:imum)?)(?!\w)", statement[operand.end():], re.I):
+                continue
+            inclusion = tail is not None and tail.group().strip().casefold() == "inclusive"
+            if found is None and (tail is None or inclusion) or inclusion and found and found[1]:
                 continue
             width = len(found[0]) if found else 0
             exterior = words[:-width] if width else words
@@ -1536,6 +1539,8 @@ class PrecisionProofs:
             return False
         money_nodes = self.monetary_comparisons(statement)
         for operand in re.finditer(r"(?<![\w.+-])[0-9]+(?:\.[0-9]+)?\s+"+"(?-i:"+re.escape(currency)+")"+r"(?!\w)", statement, re.I):
+            if re.match(r"\s+(?:or\s+(?:more|higher|greater)|at\s+least|min(?:imum)?)(?!\w)", statement[operand.end():], re.I):
+                return True
             if any(start <= operand.start() and end >= operand.end() for _, _, (start,end) in money_nodes):
                 continue
             tokens = re.findall(r"[a-z]+", re.split(r"[;!?]|\.(?!\d)", statement[:operand.start()])[-1].lower())
@@ -1670,6 +1675,10 @@ class PrecisionProofs:
             action = action[:-2]
         if action[:2] == ["let", "s"]:
             action = action[2:]
+        if action[:1] == ["you"] and action[1:2] in [["can"], ["may"]]:
+            action = action[2:]
+            if not action or action[0] not in {"buy", "purchase", "order", "place"}:
+                return False
         if action[:1] == ["go"] and len(action) > 1:
             if action[1] in {"ahead", "on"}:
                 action = action[2:]
@@ -1698,12 +1707,133 @@ class PrecisionProofs:
         rows = [r for r in reading.get("answers", []) if isinstance(r, dict) and r.get("id") == proposition.get("id")]
         if "approval" not in proposition.get("propositions", []) or not rows or any(r.get("answer") is not False for r in rows):
             return False
+        words = re.findall(r"[a-z]+", clause.casefold())
+        if words[:2] == ["no", "thanks"]: words = words[2:]
+        elif words[:1] in [["no"], ["hmm"]]: words = words[1:]
+        if words[:2] == ["i", "think"]: words = words[2:]
+        if words[-1:] == ["please"]: words = words[:-1]
+        # The edge connects a refusal predicate only to this proposal. Its
+        # complement cannot contain a new property/value or requested object.
+        text = " ".join(words)
         item = r"(?:this one|that one|this|that|it)"
-        personal_act = r"I(?:'ll| will) (?:say no to |skip |pass on |decline |reject )"+item
-        continuation = r"I(?: would|'d) rather (?:continue|keep) (?:searching|looking)"
-        mismatch = r"(?:that|this)(?: is|'s) not what I(?: am|'m) after"
-        instruction = r"(?:reject|decline|skip|leave) "+item
-        return re.fullmatch("(?:"+"|".join([personal_act, continuation, mismatch, instruction])+")", clause, re.I) is not None
+        frames = [r"i (?:ll|will) (?:say no to |skip |pass on |decline |reject |leave )"+item,
+                  r"i (?:would|d) rather (?:continue|keep) (?:searching|looking)",
+                  r"(?:that|this) (?:is|s) not what i (?:am|m) after",
+                  r"(?:reject|decline|skip|leave) "+item,
+                  item+r" (?:isn t|is not) for (?:me|us)", r"i (?:ll|will) pass",
+                  r"let s not", r"i (?:would|d) rather not (?:buy|order|purchase) "+item,
+                  r"not (?:quite )?what (?:i (?:m|am)|we (?:re|are)) looking for", r"so no",
+                  r"not for (?:me|us)", r"not "+item,
+                  r"i (?:would|d) prefer not to (?:buy|order|purchase) "+item,
+                  item+r" (?:s|is) a no from (?:me|us)",
+                  item+r" (?:s|is|looks|seems) too [a-z]+(?: for (?:me|us))?",
+                  item+r" (?:s|is) more than (?:i|we) (?:wanted|want) to spend"]
+        return any(re.fullmatch(pattern, text) for pattern in frames)
+
+    def indifferent_field_edge(self, phrase, proposition):
+        """Project a preference predicate onto the exact optional field node.
+
+        Parse its operator and arguments separately; arbitrary reply words do
+        not need membership in a shared vocabulary. Generic alternatives are
+        placeholders for the asked property, not inferred product aliases.
+        """
+        if proposition.get("propositions") != ["observed_property"] or not proposition.get("field"):
+            return False
+        words = re.findall(r"[a-z]+", phrase.lower())
+        field = re.findall(r"[a-z]+", str(proposition["field"]).replace("_", " ").lower())
+        if words[:2] in [["i", "ve"], ["we", "ve"]]: words = [words[0], "have"]+words[2:]
+        index = 0
+        while index+1 < len(words):
+            if words[index:index+2] == ["doesn", "t"]:
+                words[index:index+2] = ["does", "not"]
+            index += 1
+        if "preference" in words or "feelings" in words:
+            split = next(i for i, word in enumerate(words) if word in {"preference", "feelings"})
+            subjects = [[], ["i", "have"], ["we", "have"], ["i", "got"], ["we", "got"], ["i", "have", "got"], ["we", "have", "got"]]
+            prefix, suffix = words[:split], words[split+1:]
+            if prefix[-1:] == ["strong"]: prefix = prefix[:-1]
+            if not any(prefix == subject+["no"] for subject in subjects):
+                return False
+            if suffix in [[], ["there"], ["at", "all"], ["either", "way"]]: return True
+            if suffix[:1] in [["on"], ["for"], ["about"], ["with"]]:
+                argument = suffix[1:]
+                if argument[:1] in [["the"], ["my"], ["our"]]: argument = argument[1:]
+                return argument == field or argument in [["it"], ["that"], ["this"]]
+            return False
+        # Matter is a relevance predicate; NOT belongs to this predicate only.
+        if "matter" in words:
+            index = words.index("matter")
+            prefix, suffix = words[:index], words[index+1:]
+            if prefix and prefix[-1] in {"really", "particularly", "especially", "greatly"}: prefix = prefix[:-1]
+            if prefix[-2:] != ["does", "not"]: return False
+            subject = prefix[:-2]
+            if subject[:1] in [["the"], ["my"], ["our"]]: subject = subject[1:]
+            if subject and subject != field and subject not in [["it"], ["this"], ["that"]]: return False
+            if suffix[:2] == ["at", "all"]: suffix = suffix[2:]
+            elif suffix[:1] == ["much"]: suffix = suffix[1:]
+            return suffix in [[], ["to", "me"], ["to", "us"]]
+        # A first-person indifference state has only the queried field as
+        # complement; the state adjective is not a product requirement.
+        personal = re.match(r"(?:i'm|i am|we're|we are) (?:indifferent|neutral|easy)(?: (?:on|about|for|with) (.+))?$", phrase.lower())
+        if personal:
+            complement = re.findall(r"[a-z]+", personal.group(1) or "")
+            if complement[:1] in [["the"], ["my"], ["our"]]: complement = complement[1:]
+            return complement == field or complement in [[], ["it"], ["this"], ["that"], ["there"]]
+        # Universal alternatives, not a particular requested property value.
+        choices = [["either"], ["either", "kind"], ["either", "type"], ["either", "one"], ["either"]+field,
+                   ["any", "kind"], ["any", "type"], ["any", "one"], ["any"]+field]
+        # Acceptance/relevance operators are not arbitrary product predicates.
+        acceptable = {"fine", "okay", "acceptable", "satisfactory"}
+        contented = {"happy", "content", "comfortable"}
+        for choice in choices:
+            if words[:len(choice)] == choice:
+                predicate = words[len(choice):]
+                if predicate == ["works"]: return True
+                if predicate in [["works", "for", "me"], ["works", "for", "us"], ["would", "suit", "me"], ["would", "suit", "us"], ["suits", "me"], ["suits", "us"]]: return True
+                if predicate[:1] == ["is"]: predicate = predicate[1:]
+                elif predicate[:2] == ["would", "be"]: predicate = predicate[2:]
+                else: continue
+                if predicate[-2:] in [["to", "me"], ["to", "us"], ["with", "me"], ["with", "us"], ["for", "me"], ["for", "us"]]: predicate = predicate[:-2]
+                if len(predicate) == 1 and predicate[0] in acceptable: return True
+            if words[:len(choice)] == choice:
+                predicate = words[len(choice):]
+                if predicate == ["works"]: return True
+                if predicate in [["works", "for", "me"], ["works", "for", "us"], ["would", "suit", "me"], ["would", "suit", "us"], ["suits", "me"], ["suits", "us"]]: return True
+            if words[-len(choice):] == choice:
+                subject = words[:-len(choice)]
+                if subject[-1:] == ["with"] and len(subject) >= 4 and subject[-2] in contented and subject[:-2] in [["i", "m"], ["i", "am"], ["we", "re"], ["we", "are"]]: return True
+        return False
+
+    def appraisal_edge(self, phrase):
+        # A satisfaction/evaluation node is about the proposed choice. Literal
+        # product predicates do not become appraisal heads from a model label.
+        terms = re.findall(r"[a-z]+", phrase.lower())
+        if not terms or terms[0] not in {"this", "that", "it"}: return False
+        terms = terms[1:]
+        if terms[:1] == ["one"]: terms = terms[1:]
+        if terms[:1] in [["s"], ["is"]]:
+            complement = terms[1:]
+            if complement[:2] == ["the", "one"]:
+                relative = complement[2:]
+                if not relative: return True
+                if relative[:1] in [["i"], ["we"]]:
+                    relative = relative[1:]
+                    if relative[:1] in [["d"], ["would"]]: relative = relative[1:]
+                    if relative[-1:] == ["too"]: relative = relative[:-1]
+                    if len(relative) == 1 and relative[0] in {"want", "need", "pick", "choose", "select"}: return True
+            if complement[:1] == ["a"]:
+                nominal = complement[1:]
+                if nominal[:1] == ["birthday"]: nominal = nominal[1:]
+                if len(nominal) == 4 and nominal[0] in {"gift", "present"} and nominal[1] == "for" and nominal[2] in {"my", "our"}: return True
+        if terms[:1] == ["works"]:
+            tail = terms[1:]
+            if tail[:1] in [["well"], ["fine"], ["perfectly"], ["wonderfully"]]: tail = tail[1:]
+            return tail in [[], ["for", "me"], ["for", "us"]]
+        if terms[:1] in [["s"], ["is"], ["looks"], ["sounds"], ["seems"]]: terms = terms[1:]
+        while terms and terms[0] in {"very", "quite", "really", "entirely", "fully", "just"}: terms = terms[1:]
+        if not terms or terms[0] not in {"perfect", "fine", "grand", "great", "good", "lovely", "excellent", "ideal", "suitable", "acceptable"}: return False
+        rest = terms[1:]
+        return rest in [[], ["for", "what", "i", "need"], ["for", "what", "we", "need"], ["for", "me"], ["for", "us"], ["by", "me"], ["by", "us"], ["to", "me"], ["to", "us"]]
 
     def semantic_reply_edge(self, phrase, source, position, question, reading):
         """Join an interpreted role to one source node and one live demand.
@@ -1736,7 +1866,7 @@ class PrecisionProofs:
                 role = edge.get("role")
                 if role not in {"response", "explanation", "change"} or edge.get("target") and (role == "response" or edge["target"] not in actual_updates):
                     return False
-            if node.get("kind") == "answer" and node.get("targets") and node["targets"] != [key]:
+            if node.get("kind") in {"answer", "no_preference"} and node.get("targets") and node["targets"] != [key]:
                 return False
             certificate = node.get("speech")
             if certificate is not None:
@@ -1778,12 +1908,16 @@ class PrecisionProofs:
             allowed_nodes = not nodes or any(n.get("kind") in {"no_preference", "answer", "neutral"} for n in nodes)
             if any(n.get("speech") and (n["speech"].get("role") != "indifference" or n["speech"].get("referent") != "asked_field" or n["speech"].get("value") is not None) for n in nodes):
                 return False
-            personal_state = re.fullmatch(r"(?:we are|we're|i am|i'm) not [a-z]+(?: (?:with|on|about) (?:that|this|it))?", text)
+            if allowed_nodes and self.indifferent_field_edge(phrase, question) and not self.directive_form(phrase):
+                return True
+            personal_state = re.fullmatch(r"(?:we are|we're|i am|i'm) not (?:picky|fussy|particular|choosy|bothered|fastidious)(?: (?:with|on|about) (?:that|this|it))?", text)
             if allowed_nodes and personal_state and not self.directive_form(phrase) and not {"conditional", "conditionally", "unless", "only", "need", "want", "unhappy", "displeased", "dissatisfied"}.intersection(terms):
                 return True
         if question.get("propositions") is None or "approval" not in question["propositions"] or len(votes) != 1:
             return None
         decision = next(iter(votes))
+        if decision and nodes and all(n.get("kind") in {"answer", "neutral"} for n in nodes) and self.appraisal_edge(phrase):
+            return True
         attached = []
         for node in nodes:
             edge = node.get("owner") or {}
@@ -1803,13 +1937,16 @@ class PrecisionProofs:
         # A role-bearing source still needs a grammatical participant/object.
         # Arbitrary bare nouns, product predications and additional noun objects
         # do not acquire a graph edge from a positive model vote.
-        frames = [r"(?:we are|we're|i am|i'm) [a-z]+(?: (?:about|with) (?:that|this|it))?",
-                  r"(?:we will|we'll|i will|i'll|we|i) [a-z]+ (?:that one|this one|that|this|it)",
-                  r"[a-z]+(?: [a-z]+)? (?:by|for|with|to) (?:us|me)",
-                  r"[a-z]+ (?:us|me) (?:on|in)",
-                  r"let's [a-z]+ (?:for|with) (?:that|this|it)",
+        frames = [r"(?:we are|we're|i am|i'm) (?:sold|convinced|delighted|pleased|satisfied|happy|ready|content|comfortable|fine|good)(?: (?:about|with) (?:that|this|it))?",
+                  r"(?:we will|we'll|i will|i'll|we|i) (?:select|choose|pick|take|accept|approve|buy|order|purchase) (?:that one|this one|that|this|it)",
+                  r"(?:(?:feels|sounds|looks) )?(?:fine|good|great|excellent|acceptable|suitable|perfect|okay|lovely) (?:by|for|with|to) (?:us|me)",
+                  r"works for (?:us|me)|count (?:us|me) in",
+                  r"let's (?:proceed|go) (?:for|with) (?:that|this|it)",
                   r"(?:purchase|order|buy) away"]
-        if any(re.fullmatch(frame, text) for frame in frames) and not self.directive_form(phrase):
+        # A local permission has only the live order as argument; a deictic
+        # assessment may describe that order without asserting a new property.
+        permission = re.fullmatch(r"i(?:'d| would) be (?:happy|content|comfortable|willing|ready) for you to (?:buy|purchase|order) (?:it|that|this)", text)
+        if (any(re.fullmatch(frame, text) for frame in frames) or permission) and not self.directive_form(phrase):
             return True
         if len(terms) == 1 and terms[0] in {"right", "indeed", "yes", "yep", "sure", "okay", "ok", "certainly", "absolutely"}:
             siblings = [part for part in self.source_parts(source) if part.lower() != text]
@@ -1880,8 +2017,40 @@ class PrecisionProofs:
             if self_evaluation and all(entry["answer"] is (self_evaluation.group(1).lower() not in {"uncomfortable", "dissatisfied", "unhappy"}) for entry in replies) or proposal_evaluation:
                 return True
         tokens = re.findall(r"[a-z]+", content.lower())
-        evaluative = re.match(r"(?:I|we)\s+(?:[a-z]+ly\s+)*(?:approve|agree|accept|trust|appreciate)\b|(?:it|that|this)(?:'s| is| one(?:'s| is))?\s+(?:works|looks|sounds|seems|a|an|the|fine|perfect|great|good|too|more|less)\b|(?:thanks|thank you)\b|(?:I|we|my|our)\b.*\b(?:was|were|had|kept|used|been|broke)\b|(?:because|since)\s+(?:I|we|my|our|it|they)\b", content, re.I)
-        deictic = bool(tokens and tokens[0] in {"i","we"} and any(tokens[index] in {"need","want"} and tokens[index+1:] in [["it"],["that"],["this"],["them"],["one"],["it","please"],["it","now"]] for index in range(1,len(tokens))))
+        # Stance edges consume a complete predicate with its deictic object;
+        # unknown manner, timing and independent action nodes remain unowned.
+        speaker = tokens[:1] in [["i"], ["we"]]
+        tail = tokens[1:] if speaker else []
+        while tail and tail[0] in {"fully", "entirely", "really", "certainly", "absolutely"}: tail = tail[1:]
+        stance = bool(tail and tail[0] in {"approve", "agree", "accept", "trust", "appreciate"})
+        if stance:
+            verb, arguments = tail[0], tail[1:]
+            if arguments[:1] == ["with"]: arguments = arguments[1:]
+            stance = arguments in [["it"], ["that"], ["this"]] or not arguments and verb in {"approve", "agree", "accept"}
+            if verb in {"trust", "appreciate"} and arguments in [["your", "pick"], ["your", "choice"], ["your", "selection"]]: stance = True
+            if verb == "appreciate" and arguments in [["the", "note"], ["the", "help"], ["the", "explanation"], ["the", "suggestion"]]: stance = True
+        prior = re.fullmatch(r"(?:I|we)\s+(?:was|were|had|kept|used|been|broke)\b.*|(?:my|our)\s+(?:old|previous|former|last)\s+[a-z]+(?:\s+[a-z]+)?\s+(?:was|were|had|kept|used|been|broke)\b.*", content, re.I)
+        possession_reason = False
+        reason_tokens = tokens[:]
+        if reading.get("_proof_changes") and reason_tokens[:1] in [["because"], ["since"]] and reason_tokens[1:2] in [["i"], ["we"]] and reason_tokens[2:3] in [["have"], ["had"], ["use"], ["used"], ["own"], ["owned"]]:
+            objects = reason_tokens[3:]
+            if objects[:3] == ["a", "lot", "of"]: objects = objects[3:]
+            elif objects[:1] in [["many"], ["several"], ["some"], ["the"], ["our"], ["my"]]: objects = objects[1:]
+            possession_reason = len(objects) in {1, 2}
+        # A past search has only the same deictic requested item as object.
+        past_tokens = tokens[:]
+        if past_tokens[:2] in [["i", "ve"], ["we", "ve"]]: past_tokens = [past_tokens[0], "have"]+past_tokens[2:]
+        past_search = False
+        if len(past_tokens) >= 6 and past_tokens[:1] in [["i"], ["we"]] and past_tokens[1:3] == ["have", "been"] and past_tokens[3] in {"looking", "searching", "waiting"} and past_tokens[4] == "for":
+            same_item = past_tokens[5:]
+            for duration in (["for", "ages"], ["for", "a", "while"], ["for", "some", "time"]):
+                if same_item[-len(duration):] == duration: same_item = same_item[:-len(duration)]; break
+            past_search = same_item in [["it"], ["this"], ["that"], ["them"], ["one", "of", "these"], ["one", "of", "those"]]
+        evaluative = self.appraisal_edge(content) or prior or stance or possession_reason or past_search
+        desire = tokens[1:] if speaker else []
+        if desire[:1] in [["do"], ["just"], ["really"], ["urgently"]]: desire = desire[1:]
+        if desire[-1:] in [["please"], ["now"]]: desire = desire[:-1]
+        deictic = len(desire) == 2 and desire[0] in {"need", "want"} and desire[1] in {"it", "that", "this", "them", "one"}
         if (evaluative or deictic) and (replies or reading.get("no_preference") is True or reading.get("changes")):
             return True
         if self.atomic_evidence(content, proposition) is not None:
@@ -1889,14 +2058,8 @@ class PrecisionProofs:
         for entry in reading.get("changes", []):
             if isinstance(entry, dict) and isinstance(entry.get("value"), str) and proposition.get("field") == entry.get("field") and re.match(re.escape(entry["value"])+r"(?:\s*,)?\s+(?:because|since)\b", content, re.I):
                 return True
-        if reading.get("no_preference") is True and proposition.get("field"):
-            literal = re.sub(r"\bdoesn't\b", "does not", re.sub(r"\bI'm\b", "I am", content, flags=re.I), flags=re.I)
-            terms = set(re.findall(r"[a-z]+", literal.lower()))
-            roles = {"i","we","have","am","is","are","it","that","this","does","do","not","no","any","either","one","ones","type","kind","works","fine","okay","acceptable","strong","preference","feelings","matter","indifferent","neutral","easy","on","for","about","to","me","us","our","the","of","those","these","way"}
-            roles.update(re.findall(r"[a-z]+", str(proposition["field"]).lower()))
-            relation = bool(terms & {"preference","feelings","matter","indifferent","neutral","easy"}) or "any" in terms and bool(terms & {"works","fine","okay","acceptable"})
-            if relation and terms <= roles:
-                return True
+        if reading.get("no_preference") is True and self.indifferent_field_edge(content, proposition):
+            return True
         if not replies:
             return False
         if re.fullmatch(r"(?:not|no)\s+(?:(?:a|any)\s+)?(?:problem|issue|objection|concern)", content, re.I):

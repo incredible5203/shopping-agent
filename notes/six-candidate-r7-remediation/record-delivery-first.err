@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r7-remediation/record_delivery.py", line 133, in <module>
+    main()
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r7-remediation/record_delivery.py", line 90, in main
+    preservation = preserve()
+                   ^^^^^^^^^^
+  File "/work/_tensor/oro/private/oro/notes/six-candidate-r7-remediation/integration.py", line 103, in preserve
+    assert row["path"] in ALLOWED, "Unauthorized historical edit: " + row["path"]
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Unauthorized historical edit: winners/verification.json
