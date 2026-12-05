@@ -1,7 +1,7 @@
 # Single-attribute precision
 
-Current implementation: **`single_precision.verification_fsm.v10`**, an independent verification state machine.
-The standalone submission candidate is [agent.py](agent.py): **293,813
+Current implementation: **`single_precision.verification_fsm.v11`**, an independent verification state machine.
+The standalone submission candidate is [agent.py](agent.py): **310,087
 UTF-8 bytes**, strictly below 900,000. Status: `development_candidate`.
 
 The designated development base remains **`single_precision.v1`**;

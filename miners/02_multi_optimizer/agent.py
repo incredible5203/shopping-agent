@@ -22,7 +22,7 @@ from typing import Any
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = 'multi_optimizer'
-IMPLEMENTATION_ID = 'multi_optimizer.constraint_table.v10'
+IMPLEMENTATION_ID = 'multi_optimizer.constraint_table.v11'
 ABSENT = object()
 
 
@@ -124,32 +124,84 @@ def positive_revision_asserted(text,quote,value,semantic=False):
     return found
 
 
-def bound_strictness(text,value,unit):
+
+def financial_unit_scope(text,unit,context):
+    """Inspect explicit financial predicates without a currency-name table."""
+    plan=context if isinstance(context,dict) else {}
+    for cue in re.finditer(r'\b(?:budget|total|spend|pay|costs?|price)\b',text,re.I):
+        tail=re.split(r'[.!?;\n,]',text[cue.end():],maxsplit=1)[0]
+        operand=re.search(r'(?<![\w.])(\d+(?:\.\d+)?)\s+',tail)
+        if not operand:continue
+        suffix=tail[operand.end():]
+        if re.match(re.escape(unit)+r'(?!\w)',suffix,re.I):continue
+        count=plan.get('question_limit') or {}
+        if number(count.get('value'))==number(operand[1]) and quoted(count.get('quote'),text) and re.match(r'(?:messages?|questions?)(?!\w)',suffix,re.I):continue
+        field_scope=tail[:operand.start()]
+        nonmoney=False
+        for rule in plan.get('predicates',[]):
+            field=str(rule.get('field','')).replace('_',' ');other_unit=rule.get('unit')
+            if field and not field.startswith('@') and field.casefold() not in {'budget','price','total','cost'} and isinstance(other_unit,str) and other_unit and number(rule.get('value'))==number(operand[1]) and quoted(rule.get('quote'),text) and re.search(r'(?<!\w)'+re.escape(field)+r'(?!\w)',field_scope,re.I) and re.match(re.escape(other_unit)+r'(?!\w)',suffix,re.I):nonmoney=True
+        if not nonmoney:raise ValueError('financial source operand has an unrepresented literal unit')
+
+
+def voucher_operand_role(before,after,source_quote=''):
+    """Prove this operand's discount/threshold role, never its applicability."""
+    if re.match(r'\s*(?:voucher|coupon|discount|off)(?!\w)',after,re.I):return 'discount'
+    if re.search(r'\b(?:voucher|coupon|discount)(?:\s+(?:worth|of|for|value|amount))?\s*[:=]?\s*$',before,re.I):return 'discount'
+    heads=list(re.finditer(r'\b(?:voucher|coupon|discount)\b',before,re.I))
+    threshold=r'\s*(?:(?:when|if|for|on)\s+(?:the\s+)?(?:subtotal|basket total|cart total|order total)\s+|applies to orders of\s+)?(?:above|over|at least|greater than|>=|≥)\s*$'
+    if heads and re.fullmatch(threshold,before[heads[-1].end():],re.I):return 'threshold'
+    if re.search(r'\b(?:voucher|coupon|discount)\b',source_quote,re.I) and re.fullmatch(r'\s*(?:when|if|for|on)\s+(?:the\s+)?(?:subtotal|basket total|cart total|order total)\s+(?:above|over|at least|greater than|>=|≥)\s*',before,re.I):return 'threshold'
+    return None
+
+
+def bound_strictness(text,value,unit,context=None,_atomic=False):
     """Interpret the complete comparison adjoining this exact money operand.
 
     Longest expressions own their operand before their strict subexpressions.
     A sourced lower bound or denied upper bound cannot compile as a cap.
     """
     if not isinstance(text,str) or not isinstance(unit,str) or not unit:return None
+    if not _atomic:financial_unit_scope(text,unit,context)
     operand=r'(?<![\w.])(\d+(?:\.\d+)?)\s+'+re.escape(unit)+r'(?!\w)'
-    comparisons=[]
+    comparisons=[];unresolved=False
     for term in re.finditer(operand,text,re.I):
-        if number(term[1])!=number(value):continue
+        if number(term[1])!=number(value):
+            if _atomic:continue
+            left=re.split(r'[.!?;\n,]|\b(?:and|but)\b',text[:term.start()],flags=re.I)[-1]
+            right=re.split(r'[.!?;\n,]|\b(?:and|but)\b',text[term.end():],maxsplit=1,flags=re.I)[0]
+            clause=left+term[0]+right;plan=context if isinstance(context,dict) else {};voucher=plan.get('voucher') or {}
+            nearest=re.split(r'\d+(?:\.\d+)?\s+'+re.escape(unit)+r'(?!\w)',left,flags=re.I)[-1]
+            explicit_budget=bool(re.search(r'\bbudget|\b(?:spend|pay|cap|ceiling|limit|total)\b',nearest,re.I))
+            local_role=voucher_operand_role(left,right,voucher.get('quote',''))
+            # Local source syntax establishes a nonbudget role independently
+            # of compiling/applying a voucher. An encompassing quote cannot.
+            owned=bool(not explicit_budget and local_role)
+            if not explicit_budget:
+                for rule in [*plan.get('predicates',[]),*plan.get('relations',[])]:
+                    reference=rule.get('reference',{});identifier=str(reference.get('id','')) if isinstance(reference,dict) else ''
+                    subject=r'(?:reference|benchmark)(?: item)?\s+'+re.escape(identifier)
+                    anchored=re.search(r'\b'+subject+r'\s+(?:costs?|is priced at|price is)\s*$',left,re.I) or re.search(r'\b(?:price|cost) of (?:the )?'+subject+r'\s+(?:is|:)\s*$',left,re.I)
+                    if identifier and reference.get('field')=='@price' and anchored:owned=True
+            if owned:continue
+            other=bound_strictness(clause,term[1],unit,context,True)
+            if other is None or number(value)>number(term[1]):raise ValueError('unowned differing monetary operand requires clarification')
+            continue
         before=text[:term.start()];after=text[term.end():]
         # Operators are a small comparison grammar, not substring keywords.
         match=re.search(r"(?P<neg>(?:(?:do not|don't|never|not)\s+(?:(?:spend|pay|go|going)\s+)?)?)"
-            r"(?P<op>(?:(?:<=|>=|[<>≤≥])|(?:strictly\s+)?(?:less|more|cheaper|higher|lower|greater)\s+than(?:\s+or\s+equal\s+to)?|"
-            r"(?:at\s+or\s+)?(?:strictly\s+)?(?:below|under|beneath|above|over)|"
-            r"up\s+to(?:\s+and\s+including)?|at\s+(?:most|least)|(?:no|not)\s+(?:more|higher|less|lower)\s+than|"
+            r"(?P<op>(?:(?:<=|>=|[<>≤≥])|(?:strictly\s+)?(?:less|more|cheaper|higher|lower|greater|pricier|dearer)\s+than(?:\s+or\s+equal\s+to)?|"
+            r"short\s+of|(?:at\s+or\s+)?(?:strictly\s+)?(?:below|under|beneath|above|over)(?:\s+the)?|"
+            r"up\s+to(?:\s+and\s+including)?|at\s+(?:most|least)|(?:no|not)\s+(?:more|higher|less|lower|pricier|dearer)\s+than|"
             r"(?:not\s+)?exceeding|within|(?:a\s+)?(?:maximum|minimum)\s+of|"
-            r"(?:an?\s+)?(?:upper|lower)\s+limit\s+of|(?:an?\s+)?(?:ceiling|floor)\s+of))\s*$",before,re.I)
+            r"(?:an?\s+)?(?:upper|lower)\s+limit\s+of|(?:an?\s+)?(?:ceiling|floor)\s+of|(?:a\s+)?hard\s+limit\s+of))\s*$",before,re.I)
         strict=None
         if match:
             if re.search(r"\b(?:not|never|don't|do not)\s+(?:(?:pay|spend|go|going)\s+)?$",before[:match.start()],re.I):raise ValueError('unaccounted nested source monetary negation')
             op=' '.join(match['op'].casefold().split());neg=bool(match['neg'])
-            lower=bool(re.search(r'\b(?:more|higher|greater) than|\b(?:above|over|least|minimum|floor)\b|lower limit',op))
+            lower=bool(re.search(r'\b(?:more|higher|greater|pricier|dearer) than|\b(?:above|over|least|minimum|floor)\b|lower limit',op))
             inclusive=bool(re.search(r'or equal to|at or|up to|most|least|maximum|minimum|within|including|limit of|ceiling|floor',op))
-            if re.match(r'(?:no|not) (?:more|higher) than|not exceeding',op):lower=False;inclusive=True
+            if re.match(r'(?:no|not) (?:more|higher|pricier|dearer) than|not exceeding',op):lower=False;inclusive=True
             elif re.match(r'(?:no|not) (?:less|lower) than',op):lower=True;inclusive=True
             if op=='exceeding':lower=True
             if op in {'<','<=','≤','>','>=','≥'}:lower=op in {'>','>=','≥'};inclusive=op in {'<=','≤','>=','≥'}
@@ -166,7 +218,11 @@ def bound_strictness(text,value,unit):
                 neg=bool(denial)
                 if lower is not neg:raise ValueError('source money suffix is not an upper bound')
                 strict=neg
+        if strict is None and re.match(r'\s*cap\b',after,re.I) and re.search(r'\b(?:not|never|no)(?:\s+a)?\s*$',before,re.I):raise ValueError('denied cap is not an upper bound')
+        if strict is None and (re.search(r'(?:\bbudget(?:\s+(?:of|is|to))?(?:\s+now)?\s*[:=]?|\b(?:can|may)\s+(?:spend|pay))\s*$',before,re.I) or re.match(r"\s*(?:cap\b|being the most I(?:'|’)ll pay\b)",after,re.I)):strict=False
         if strict is not None:comparisons.append(strict)
+        else:unresolved=True
+    if unresolved:return None
     if len(set(comparisons))>1:raise ValueError('conflicting source money-bound operators require clarification')
     return comparisons[0] if comparisons else None
 
@@ -191,6 +247,7 @@ def fact_span(value,proposed,actual,expected,operator,quote,question='',field=''
     first=re.split(r'[!?;\n]|\.(?=\s|$)|\b(?:and|but|also)\b',text,maxsplit=1,flags=re.I)[0].strip(' ,')
     phrase=normalized(first.replace('’',"'"))
     phrase=re.sub(r"\b(isn)'t\b",'is not',phrase)
+    phrase=re.sub(r"\bdoes(?: not|n't) count as\b",'is not',phrase)
     phrase=re.sub(r"\b(it|that|this)'s\b",r'\1 is',phrase)
     # Possessive-looking copulas are resolved only for the actual local value.
     phrase=re.sub(r'(?<!\w)'+re.escape(normalized(str(actual)))+r"'s\b",normalized(str(actual))+' is',phrase)
@@ -209,14 +266,17 @@ def fact_span(value,proposed,actual,expected,operator,quote,question='',field=''
     observed=normalized(str(actual))
     anchored=observed in normalized(question)
     local_short=bool(isinstance(actual,str) and len(actual.split())==2 and re.fullmatch('[A-Z][a-z]+',actual.split()[0]) and re.fullmatch('[a-z]+',actual.split()[1]) and subject==actual.split()[0].casefold() and len(re.findall(r'(?<!\w)'+re.escape(subject)+r'(?!\w)',question,re.I))==1)
-    if subject!=observed and not (anchored and (subject in {'it','that','this'} or local_short or field and subject in {'that '+normalized(field.replace('_',' ')),'this '+normalized(field.replace('_',' '))} and normalized(field.replace('_',' ')) in normalized(question))):return None
+    if subject!=observed and not (anchored and (subject in {'it','that','this','that one','this one'} or local_short or field and subject in {'that '+normalized(field.replace('_',' ')),'this '+normalized(field.replace('_',' '))} and normalized(field.replace('_',' ')) in normalized(question))):return None
     if '?' in text[:len(first)+1] or re.search(r"\b(?:if|unless|however|except|violat\w*|i said|i meant|not what|doesn.t satisfy|do not satisfy|unacceptable|acceptable|cannot tell|maybe|perhaps|must|need|require|should|want|avoid|buy|order|wrap|ship|send|ensure|make sure|go ahead|arriv\w*|deliver\w*)\b",body):return None
     # An appositive negation is part of this same proposition, not a new task.
     parts=[p.strip(' ,—–-') for p in re.split(r'[,—–]',predicate) if p.strip(' ,—–-')]
-    if len(parts)>2 or len(parts)==2 and not parts[1].startswith('not '):return None
+    if len(parts)==2 and re.fullmatch(r'just (?:a |an )?[a-z]+er kind',parts[1]):parts=parts[:1]
+    if len(parts)>2 or len(parts)==2 and not re.match(r'(?:so )?not ',parts[1]):return None
     expected_text=re.escape(normalized(str(expected)))
     polarity=[]
     for part in parts:
+        part=re.sub(r'^so ','',part)
+        if field:part=re.sub(r' '+re.escape(normalized(field.replace('_',' ')))+r'$','',part)
         relation=re.fullmatch(r'(?:quite\s+)?different from\s+'+expected_text,part)
         atom=re.fullmatch(r'(not\s+)?(?:(?:a|an|the)\s+)?(?:(?:type|kind)\s+of\s+)?'+expected_text+r'(?:\s+at all)?',part)
         if relation:polarity.append(True);continue
@@ -406,6 +466,63 @@ def bound_proposal_event(quote,vote,ledger,claims,values):
     return {'role':'source_owned_proposal_act','decision':vote,'target':deepcopy(target),'units':owned,'residual':residual,'ownership':deepcopy(witnesses)}
 
 
+
+def proposal_role_question(clause,ledger,claims):
+    """Detect a closed proposal argument whose speech role is still unknown.
+
+    This is question eligibility, not acceptance. It uses argument structure,
+    never an approval/adjective vocabulary. Physical predicates, open argument
+    slots and model-declared unknown instructions remain separate obligations.
+    """
+    if type(ledger.get('answer')) is not bool:return False
+    if any(isinstance(c,dict) and c.get('kind')=='unresolved' and quoted(c.get('quote'),ledger.get('text','')) and (clause in c['quote'] or c['quote'] in clause) for c in claims or []):return False
+    vote=ledger['answer']
+    closed=r"(?:(?:it|this|that)(?: one| choice| selection| order| proposal)?|(?:the|this|that) (?:one|choice|selection|order|proposal))"
+    for _,unit in proposal_source_units(clause):
+        if proposal_unit_role(unit,vote) is not None:continue
+        surface=normalized(unit.replace('’',"'")).strip(' .!;:-')
+        if re.search(r"[?\d]|\b(?:if|unless|though|when|until|before|after|provided|without|in|for|from|by|need|require|must|should|include|make|ensure|rather than)\b",surface) and not re.fullmatch(r"(?:yes |yep |okay |ok )?(?:[a-z]+ with "+closed+r"|.+ for me(?: please)?)",surface):return False
+        surface=re.sub(r'^(?:(?:yes|yep|yeah|ok|okay|alright|sure|right|then|ah|oh)\s+)+','',surface)
+        surface=re.sub(r"\b(that|this|it)'ll\b",r'\1 will',surface)
+        surface=re.sub(r"\byou've\b",'you have',surface)
+        surface=re.sub(r"\bi'd\b",'i would',surface)
+        surface=re.sub(r"\blet's\b",'let us',surface)
+        surface=re.sub(r'\s+please$','',surface)
+        # Modal/ellipsis variations preserve the arguments of an already known
+        # local construction; they do not supply a new physical predicate.
+        variants=[surface,re.sub(r'^(it|that|this) will (\w+)$',r'\1 \2s',surface),re.sub(r'^(it|that|this) will do$',r'\1 will do fine',surface),re.sub(r' away$','',surface)]
+        if re.fullmatch(r'[a-z]+ with '+closed,surface):
+            if proposal_orientation(surface.split()[0]) is not None:continue
+            return False
+        if surface in {'ah','oh'}:continue
+        if re.match(r'^\s*(?:ah|oh)\s*[,—–]',clause,re.I) and re.fullmatch('[a-z]+',surface):continue
+        if any(proposal_unit_role(v,vote) is not None for v in variants):continue
+        if re.fullmatch(r"i (?:[a-z]+|would [a-z]+|will [a-z]+)(?: of| on| about| to| with)? "+closed,surface):continue
+        if re.fullmatch(r'you (?:have |had )?[a-z]+(?:ed)? me',surface):continue
+        if re.fullmatch(r'you have my [a-z]+(?:-[a-z]+)*',surface):continue
+        if re.fullmatch(closed+r' [a-z]+ me(?: [a-z]+)?',surface) and not surface.endswith('ly'):continue
+        if re.fullmatch(r'(?:sounds|looks|seems|feels) [a-z]+ to me',surface):continue
+        if re.fullmatch(r"(?:that|this|it)(?: is|'s) (?:not )?(?:exactly )?(?:the )?one",surface):continue
+        if re.fullmatch(r'i would rather you (?:did not|didn.t) (?:buy|order|purchase) '+closed,surface):continue
+        if re.fullmatch(r'let us not (?:go with|buy|order|purchase) '+closed,surface):continue
+        # A leading interjection plus subjective experiencer can be questioned;
+        # an unanchored product adjective such as Blue cannot.
+        if re.match(r'^(?:ah|oh)\b',normalized(unit)) and re.fullmatch(r'[a-z]+',surface):continue
+        return False
+    return True
+
+
+def scope_correction_text(text):
+    """An explicit metalinguistic correction, not ordinary generic assent."""
+    if not isinstance(text,str) or re.search(r"\b(?:but|unless|if|provided|require\w*|need\w*)\b",re.sub(r'no (?:new |additional )?requirements?','',text,flags=re.I),re.I):return False
+    chunks=[x.strip(' .!,:;—–-') for x in re.split(r'[.!?;\n]|[,—–]',text) if x.strip(' .!,:;—–-')]
+    marker=False
+    for chunk in chunks:
+        if re.fullmatch(r"(?:there is |I have )?no (?:new |additional )?(?:requirement|condition)s?|nothing else|(?:it|that) (?:just|only) answers? your question(?::? yes)?|(?:yes[ ,]*)?only (?:permission|approval|acceptance|rejection) for (?:that|this|the) exact proposal(?: nothing else)?",chunk,re.I):marker=True;continue
+        if proposal_unit_role(chunk,True) is None and proposal_unit_role(chunk,False) is None:return False
+    return marker
+
+
 def local_stance(clause):
     """Legacy scope follow-up eligibility; typed events use their own binding."""
     return proposal_parts(clause) is not None
@@ -474,8 +591,9 @@ def represented_clause(clause,literals,field='',item=''):
         if label:text=re.sub(r'(?<!\w)'+re.escape(label)+r'(?!\w)',' SUBJECT ',text,flags=re.I)
     text=re.sub(r'^\s*(?:(?:actually|hmm)\s+)?(?:no|not that one)\s*[,—–:-]\s*','',text,flags=re.I)
     text=re.sub(r'\bnot a problem\b|\bI have to say\b','',text,flags=re.I)
-    if re.fullmatch(r"(?:I(?: would|'d) rather (?:have|choose|pick)|go for)\s+(?:the\s+)?VALUE(?:\s+one)?(?:\s+instead)?[ .!]*",text.strip(),re.I):return True
-    text=re.sub(r"\b(?:yes|no|please|thanks|thank you|sure|okay|ok|oh|actually|exactly|really|still|only|though|instead|new|a|an|the|my|your|our|I|we|it|its|this|that|one|SUBJECT|is|are|be|has|have|does|do|to|must|should|needs?|wants?|require[sd]?|would like|would prefer|would want|as long as|provided|assuming|make sure|if|unless|in|of|for|not|without|different from|rather than|from|at least|at most|less than|more than|no more than|no less than|under|below|up to|within|and|but|also|remains|stays|keep|prefer|optional|required|essential|drop|withdraw|remove|anymore|no longer|matter|change|replace|set|make|buy|order|budget|price|total|now|made|costs?|requirements?|say|buying|soft|hard|nonessential|alternative)\b",' ',text,flags=re.I)
+    if re.fullmatch(r"VALUE\s+is\s+what\s+I(?: am|'m)\s+after[ .!]*",text.strip(),re.I):return True
+    if re.fullmatch(r"(?:I(?: would|'d) rather (?:have|choose|pick)|go for|go with)\s+(?:the\s+)?VALUE(?:\s+one)?(?:\s+instead)?[ .!]*",text.strip(),re.I):return True
+    text=re.sub(r"\b(?:yes|no|please|thanks|thank you|sure|okay|ok|oh|actually|exactly|really|still|only|though|instead|new|a|an|the|my|your|our|I|we|it|its|this|that|one|SUBJECT|is|are|be|has|have|does|do|to|must|should|needs?|wants?|require[sd]?|would like|would prefer|would want|as long as|provided|assuming|make sure|if|unless|in|of|for|not|without|different from|rather than|from|at or|never|at least|at most|less than|more than|no more than|no less than|short of|mark|under|below|up to|within|and|but|also|remains|stays|keep|prefer|optional|required|essential|drop|withdraw|remove|anymore|no longer|matter|change|replace|set|make|buy|order|budget|price|total|now|made|costs?|requirements?|say|buying|soft|hard|nonessential|alternative)\b",' ',text,flags=re.I)
     return not re.sub(r'VALUE|[\s,.;!:\-—–]+','',text)
 
 
@@ -802,9 +920,9 @@ class CandidateTable:
             raise ValueError('budget needs a value, literal unit and request quote')
         if self.budget:
             if 'strict' in self.budget and type(self.budget['strict']) is not bool:raise ValueError('budget strictness must be boolean')
-            strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'])
-            if strict is None:strict=bound_strictness(self.budget['quote'],self.budget['value'],self.budget['unit'])
-            if strict is not None:self.budget['strict']=strict
+            strict=bound_strictness(self.query,self.budget['value'],self.budget['unit'],self.contract)
+            if strict is None:raise ValueError('unresolved source monetary relation cannot authorize equality')
+            self.budget['strict']=strict
         self.objective = deepcopy(c.get('objective') or {'mode':'none','scope':'item','criteria':[]})
         if self.objective.get('mode') not in {'none','lexicographic','pareto','frontier'} or self.objective.get('scope') not in {'item','basket'}:
             raise ValueError('unknown objective semantics')
@@ -2118,7 +2236,7 @@ class CandidateTable:
         text=reply_text(self.sources.get(source))
         if not text:return False
         if self.budget and self.budget.get('source')==source:
-            strict=bound_strictness(text,self.budget['value'],self.budget['unit'])
+            strict=bound_strictness(text,self.budget['value'],self.budget['unit'],self.contract)
             if strict is not None:self.budget['strict']=strict
         previous={row.get('detail'):row for row in self.pending if row.get('source')==source and row.get('source_residual')}
         self.pending=[row for row in self.pending if not (row.get('source')==source and row.get('source_residual'))]
@@ -2137,6 +2255,7 @@ class CandidateTable:
             expected='approve' if ledger.get('answer') is True else 'refuse' if ledger.get('answer') is False else None
             if ledger.get('question_kind') not in {'approval','combined'} or basis.get('question')!=ledger.get('question') or basis.get('scope')!='current_proposal' or basis.get('items')!=ledger.get('items') or basis.get('act')!=expected or expected is None:continue
             values=[str(v) for offer in self.offers.values() for f,v in offer.values.items() if not f.startswith('@') and isinstance(v,str)]
+            ledger['bound_direction']=ledger['answer']
             parts=bound_proposal_event(quote,ledger['answer'],ledger,accounting or [],values)
             if parts is None:
                 if 'ownership' in row:self.pending.append({'target':'semantic_response_ownership','detail':quote,'quote':quote,'source':source,'source_residual':True,'detail_only':True,'attempted':True})
@@ -2167,7 +2286,7 @@ class CandidateTable:
             if role in {'approval','combined'} and type(ledger.get('answer')) is bool and any(isinstance(row,dict) and row.get('kind')=='neutral' and quoted(row.get('quote'),text) and clause in row['quote'] for row in accounting or []):
                 local=proposal_unit_role(clause,ledger['answer'])
                 if local and local.get('role') in {'proposal_evaluation','proposal_stance','social_acknowledgement','selection_reference','proposal_appraisal'}:return True
-            if clause in ledger.get('scoped_stances',[]):return True
+            if clause in ledger.get('scoped_stances',[]) or clause in ledger.get('withdrawn_clauses',[]):return True
             for preference in ledger.get('no_preference',[]):
                 if self.source_item_scope(source,preference['item'],clause) and re.fullmatch(r"(?:I have |there is )?no preference(?: (?:for|about|on) (?:the )?"+re.escape(preference['field'].replace('_',' '))+r")?",clause,re.I):return True
                 if self.source_item_scope(source,preference['item'],clause):
@@ -2179,7 +2298,7 @@ class CandidateTable:
                 if clause.strip(' ,.!;')==witness.get('quote','').strip(' ,.!;'):return True
             stock_clause=conditional_tail(re.sub(r"\bit's\b",'it is',clause,flags=re.I)) or clause
             if re.fullmatch(r"(?:yes[ ,]*)?(?:it|they|the items?|the order)\s+(?:is|are|must be|remains?|stays?)\s+(?:still\s+)?(?:in stock|available)(?:,? of course)?",stock_clause,re.I):return True
-            money=re.search(r'\b(at or (?:below|under)|under|below|less than|up to|within|at most|no more than)\s+(\d+(?:\.\d+)?)\s+('+re.escape(self.budget['unit'])+r')(?!\w)',clause,re.I) if self.budget else None
+            money=re.search(r'\b(at or (?:below|under)|short of|under|below(?: the)?|less than|up to|within|at most|no more than)\s+(\d+(?:\.\d+)?)\s+('+re.escape(self.budget['unit'])+r')(?!\w)',clause,re.I) if self.budget else None
             if money and money[3]!=self.budget['unit']:
                 corrected=ledger.get('confirmed') and any(change.get('target')=='budget' and change.get('unit')==self.budget['unit'] and number(change.get('new'))==number(money[2]) for change in ledger.get('updates',[]))
                 return bool(corrected and represented_clause(clause,[money[2],money[3]],item='total'))
@@ -2241,7 +2360,7 @@ class CandidateTable:
             else:
                 detail=conditional_tail(clause) or clause
                 existing=previous.get(detail,{})
-                self.pending.append({'target':'unrepresented shopper clause','detail':detail,'clause':clause,'quote':text,'source':source,'detail_only':True,'source_residual':True,'reply_scope':ledger.get('question_kind') in {'approval','combined'} and not ledger.get('polarity_conflict') and local_stance(clause),'task_pace':bool(re.fullmatch(r'(?:please\s+)?be\s+(?:quick|brief|concise)',clause,re.I)),'attempted':existing.get('attempted',False)})
+                self.pending.append({'target':'unrepresented shopper clause','detail':detail,'clause':clause,'quote':text,'source':source,'detail_only':True,'source_residual':True,'reply_scope':ledger.get('question_kind') in {'approval','combined'} and not ledger.get('polarity_conflict') and (local_stance(clause) or proposal_role_question(clause,ledger,accounting)),'task_pace':bool(re.fullmatch(r'(?:please\s+)?be\s+(?:quick|brief|concise)',clause,re.I)),'attempted':existing.get('attempted',False)})
                 self.approved=None
         ledger['clauses']=validated
         return any(row.get('source')==source and row.get('source_residual') for row in self.pending)
@@ -2272,6 +2391,7 @@ class CandidateTable:
                     old=self.predicates.get(target.split(':',1)[1]) if target.startswith('predicate:') else None
                     scoped=bool(old and any(re.search(r'(?<!\w)'+re.escape(str(part))+r'(?!\w)',quote,re.I) for part in (old.get('field'),old.get('value'),old.get('quote')) if part not in (None,'')))
                     denied=bool(re.search(r"\b(?:do not|don't|never)\s+(?:drop|withdraw|remove|change|set|add|lower|soften)\b|\b(?:unless|maybe|perhaps|if)\b",quote,re.I))
+                    if target=='budget' and op=='replace' and isinstance(value,dict) and not denied and bound_strictness(text,value.get('value'),value.get('unit'),self.contract) is not None:asserted=True
                     if op=='replace' and old and isinstance(value,(str,int,float,bool)) and not denied:
                         literal=str(value)
                         asserted=positive_revision_asserted(text,quote,literal,semantic=not old.get('exact') and not old.get('field','').startswith('@')) if old.get('op')=='eq' else quoted(literal,quote) and asserted
@@ -2416,8 +2536,13 @@ class CandidateTable:
         if target=='budget':
             if not isinstance(value,dict) or number(value.get('value')) is None or not value.get('unit') or 'strict' in value and type(value['strict']) is not bool:
                 raise ValueError('revision needs value and literal unit')
-            strict=bound_strictness(reply_text(self.sources[source]),value['value'],value['unit'])
-            if strict is not None:value={**value,'strict':strict}
+            strict=bound_strictness(reply_text(self.sources[source]),value['value'],value['unit'],self.contract)
+            if strict is None:
+                registered=self.source_accounting.get(source,{})
+                staged=registered.get('staged_money',{})
+                if registered.get('question_kind')=='revision' and OptimizerEpisode.simple_answer(self.sources[source]) is True and staged.get('question')==registered.get('question') and staged.get('revision')==self.request_revision and number(staged.get('value'))==number(value['value']) and staged.get('unit')==value['unit'] and type(staged.get('strict')) is bool:strict=staged['strict']
+                else:raise ValueError('revised monetary relation is unresolved')
+            value={**value,'strict':strict}
             if self.budget and number(self.budget['value'])==number(value['value']) and normalized(self.budget['unit'])==normalized(value['unit']) and self.budget.get('strict',False)==value.get('strict',False):
                 return
             self.budget={**deepcopy(value),'quote':quote,'source':source,'tier':'interpreted'}
@@ -2474,7 +2599,7 @@ _RELATE += """ Optional availability:[{id,sku,source,quote,value:boolean|integer
 _COMPILE += """ Runtime recovers unique quote spans locally; repeated quotes require a correct span. Reserved clause targets include budget, objective, same_seller, question_limit plus represented item/predicate/duty IDs. Never label binding obligations as context to bypass coverage. Action current_records:{quote} declares full CURRENT record search only when the actual description guarantees it. reply_contract:{quote,path,metadata:[paths]} names the actual shopper reply and explicitly declared transport-only metadata. cart:{rows,id,sku,mode:variant_membership,quote} is a quantity-less exact-variant membership contract only with matching quantity-less add/order interfaces; it never implies add increments. Ordinary quantified carts remain quantified."""
 _INTERPRET += """ For a natural fact answer quote the complete actual reply, not just its yes/no prefix; retain contrary explanations and the exact actual/expected/operator/unit proposition. A clear assertion that a sourced requirement no longer matters may withdraw it; not essential may soften it. Keep the positive target and the scope of any negation separate: 'keep red, not blue' never authorizes blue. A request revision is not approval for the revised order."""
 _INTERPRET += """ Clause accounting uses minimal verbatim clauses, not a whole reply label. For a speech-act answer about the exact live proposal, attach basis:{question:the exact supplied question,scope:current_proposal,act:approve|refuse,items:[exact item keys]} to its clause. Personal stance and authorization about that proposal differ from facts about product properties. Every independent material instruction, new comparison, money term or imperative keeps its own unresolved/represented row; never label it harmless because the answer is yes. A short noun in an atomic fact answer may refer to the unique whole value named in this question; preserve component ambiguity, opposite votes, units and opaque identifiers."""
-_INTERPRET += """ Preserve every condition of consent, including 'as long as', 'only when', 'provided', and full negative explanations. A meaning question is an atomic comparison: its enclosing NOT is applied by the table. Do not interpret 'No, that violates my negative requirement' as a contrary atomic fact. Return a precise unresolved proposition rather than guessing missing Boolean scope or missing evidence."""
+_INTERPRET += """ A registered speech_scope question concerns only the quoted source's stated meaning and direction, not purchase authority. Preserve independent conditions and explicit unknowns. A fresh scoped Yes confirms that exact interpretation; natural metalinguistic correction is not a new product requirement. Preserve every condition of consent, including 'as long as', 'only when', 'provided', and full negative explanations. A meaning question is an atomic comparison: its enclosing NOT is applied by the table. Do not interpret 'No, that violates my negative requirement' as a contrary atomic fact. Return a precise unresolved proposition rather than guessing missing Boolean scope or missing evidence."""
 
 
 _INTERPRET += ''' Report local act arguments and independent obligations in separate minimal source rows. An authorization object is the exact current selection; an attribute, extra component, recipient, time, quantity, or conditional subordinate remains an independent requirement even when attached to a valid approval. Rationale about selecting this proposal and thanks for the completed search differ from a new physical condition. Preserve exact actor, predicate, object, polarity, argument spans and dependencies. A whole-reply or per-fragment complete claim cannot account for an unrepresented argument. Optional ownership on an answer clause is {target:the supplied response_target verbatim,span:[exact start,end],actor:shopper,object:current_proposal,decision:approve|refuse,dependencies:[],residual:[]}. Report substantive dependencies and residuals explicitly instead of claiming empty arrays. It certifies extraction scope only, not truth; never invent consent. Source accounting: clauses:[{quote,kind:neutral|answer|represented|unresolved,targets:[actual IDs]}] partitions the FULL actual reply into minimal propositions. Preserve additional conjuncts/sentences even when a value quote covers the whole reply. A neutral label cannot erase a requirement. Interpret in exact question scope; simple politeness, a represented restatement and an independent new requirement are distinct. Budget strict is true for under/below/less than and false for inclusive limits.'''
@@ -2799,12 +2924,23 @@ class OptimizerEpisode:
         if concrete is None:
             self.emit('question_blocked',reason='message schema cannot represent required proposition')
             return False
+        staged_money=None
+        if kind=='revision' and revision is not None:
+            for row in revision.get('proposed_rows') or [revision]:
+                value=row.get('new_value',row.get('proposed',row.get('value')))
+                original=revision.get('source') or row.get('source')
+                if row.get('target')=='budget' and isinstance(value,dict) and original in self.table.sources:
+                    try:relation=bound_strictness(reply_text(self.table.sources[original]),value.get('value'),value.get('unit'),self.table.contract)
+                    except ValueError:relation=None
+                    if relation is not None:staged_money={**deepcopy(value),'strict':relation,'origin':original,'question':text,'revision':self.table.request_revision}
         fingerprint=self.table.approval_key(lines) if lines else None
         result=self.call(action,concrete)
         source=str(self.step)
         context=self.table.source_accounting.setdefault(source,{'covered':[],'clauses':[]})
         context['question']=text
         context['question_kind']=kind
+        if staged_money is not None:context['staged_money']=staged_money
+        if kind=='speech_scope' and revision is not None:context['meaning_scope']=deepcopy(revision.get('meaning_scope'))
         if lines:
             context['payable'],context['unit']=self.table.payable(lines)
             context['proposal_witness']={'lines':deepcopy(lines),'basket':self.table.basket_key(lines),'approval':fingerprint,'revision':self.table.request_revision}
@@ -2909,7 +3045,13 @@ class OptimizerEpisode:
                 self.table.pending=[row for row in self.table.pending if row is not revision]
                 self.table.approved=None
                 self.proposal_replies={marker:value for marker,value in self.proposal_replies.items() if json.loads(marker)[0] not in {'approval','combined'}}
-        if kind=='speech_scope' and revision is not None and revision.get('reply_scope') and literal_answer is True:
+        if kind=='speech_scope' and revision is not None and revision.get('reply_scope') and (literal_answer is True or scope_correction_text(actual_text)) and revision.get('meaning_scope')==context.get('meaning_scope'):
+            registered=revision['meaning_scope']; prior=self.table.source_accounting.get(revision.get('source'),{}); event=prior.get('proposal_witness',{})
+            fresh=registered.get('question')==text and registered.get('source')==revision.get('source') and registered.get('clause')==revision.get('clause') and registered.get('answer') is prior.get('answer') and event.get('revision')==self.table.request_revision and event.get('approval')==self.table.approval_key(event.get('lines',[]))
+            if not fresh:return False
+            if scope_correction_text(actual_text):
+                self.table.source_accounting[source].setdefault('scoped_stances',[]).extend(part['clause'] for part in self.table.pending if part.get('source')==source and part.get('source_residual'))
+                self.table.retain_source_conditions(source,(interpreted or {}).get('clauses'),kind)
             origin=self.table.source_accounting.get(revision.get('source'),{})
             origin.setdefault('scoped_stances',[]).append(revision['clause'])
             self.table.pending=[row for row in self.table.pending if row is not revision]
@@ -2917,13 +3059,14 @@ class OptimizerEpisode:
             self.table.approved=None
             self.proposal_replies={marker:value for marker,value in self.proposal_replies.items() if json.loads(marker)[0] not in {'approval','combined'}}
             witness=origin.get('proposal_witness',{})
-            if (origin.get('overt_refusal') or origin.get('legacy_decision') and origin.get('answer') is False) and witness.get('revision')==self.table.request_revision and witness.get('lines') and witness.get('approval')==self.table.approval_key(witness['lines']):
+            if origin.get('answer') is False and (origin.get('bound_direction') is False or origin.get('overt_refusal') or origin.get('legacy_decision')) and witness.get('revision')==self.table.request_revision and witness.get('lines') and witness.get('approval')==self.table.approval_key(witness['lines']):
                 self.table.refused_selections.add(witness['basket'])
             answer=True
-        if kind=='need_detail' and revision is not None:
+        if revision is not None and (kind=='need_detail' or kind=='speech_scope' and explicit_detail_withdrawal(actual_text,revision.get('detail',revision.get('quote')))):
             answer=None
             if explicit_detail_withdrawal(actual_text,revision.get('detail',revision.get('quote'))):
                 self.table.source_accounting.setdefault(source,{'covered':[],'clauses':[]})['withdrawn_detail']=revision.get('detail',revision.get('quote'))
+                self.table.source_accounting.setdefault(revision['source'],{'covered':[],'clauses':[]}).setdefault('withdrawn_clauses',[]).append(revision.get('clause',revision.get('detail')))
                 self.table.pending=[row for row in self.table.pending if row is not revision and not (row.get('source')==source and row.get('source_residual'))]
                 self.table.request_revision+=1;self.table.approved=None;self.table.quotes.clear()
                 self.table.completed={k:v for k,v in self.table.completed.items() if not self.table.duties[k].get('repeat_on_change',True)}
@@ -3119,7 +3262,11 @@ class OptimizerEpisode:
             if revision.get('detail_only') or not all(row.get('op',row.get('action','replace'))=='withdraw' or row.get('new_value',row.get('proposed',row.get('value'))) is not None for row in rows):
                 revision['detail_only']=True
                 if revision.get('reply_scope'):
-                    return self.ask('Does '+canonical(revision['clause'])+' express only your acceptance or rejection of my exact proposal, with no additional request? This clarification does not authorize an order.','speech_scope',revision=revision)
+                    origin=self.table.source_accounting.get(revision['source'],{})
+                    direction='acceptance' if origin.get('answer') is True else 'rejection'
+                    prompt='Does '+canonical(revision['clause'])+' mean only your '+direction+' of the exact proposal in '+canonical(origin.get('question'))+', with no additional request? This meaning clarification does not authorize an order.'
+                    revision['meaning_scope']={'source':revision['source'],'clause':revision['clause'],'answer':origin.get('answer'),'proposal':deepcopy(origin.get('proposal_witness')),'question':prompt}
+                    return self.ask(prompt,'speech_scope',revision=revision)
                 if revision.get('task_pace'):
                     return self.ask('Does '+canonical(revision['detail'])+' refer only to how I carry out this task, with no product or delivery requirement? This answer does not authorize an order.','task_scope',revision=revision)
                 text='Your requirement '+canonical(revision.get('detail',revision.get('quote','')))+' is still unresolved. Please state the exact required property and value for '+str(revision.get('target','this item'))+', or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.'
