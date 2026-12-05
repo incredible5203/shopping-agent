@@ -1,7 +1,7 @@
 # Mixed adaptive strategy
 
-Current implementation: **`mixed_adaptive.orchestrator.v9`**, a separately versioned broad evidence and procedure orchestrator.
-The standalone submission candidate is [agent.py](agent.py): **448,769
+Current implementation: **`mixed_adaptive.orchestrator.v10`**, a separately versioned broad evidence and procedure orchestrator.
+The standalone submission candidate is [agent.py](agent.py): **459,105
 UTF-8 bytes**, strictly below 900,000. Status: `development_candidate`.
 
 The designated development base remains **`mixed_adaptive.v1`**;
@@ -48,6 +48,6 @@ acceptance. No live submission or automatic baseline promotion is implied.
 selected by the user; it is not the earlier reviewed v1 snapshot. That original
 is preserved under `controls/reviewed_agent_v1/` with Git witnesses.
 The [six-candidate manifest](../six-candidates.json) identifies the six current
-review targets across three families. See the [current repair and validation record](../../notes/six-candidate-r6-remediation.md).
+review targets across three families. See the [current repair and validation record](../../notes/six-candidate-r7-remediation.md).
 Build/check both slots with `python3 prepare_six_miners.py` after the active
 source/artifact inputs are committed. Neither slot is automatically registered.
