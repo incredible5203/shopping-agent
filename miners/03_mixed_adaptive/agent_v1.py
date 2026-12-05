@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.transaction_workflow.v10'
+IMPLEMENTATION_ID = 'mixed_adaptive.transaction_workflow.v11'
 
 import copy
 import itertools
@@ -366,6 +366,8 @@ def bounded_tree(value):
 INSTRUCTIONS += "\nThe current responses pieces are semantic decisions, not sentence templates. You may add meaning:{role,act,proposition,conditional,item,field,value,hard,unknown,residual_ranges} to a piece to identify the exact transaction or delivered property it owns. Scope yes/no to the runtime proposition and answer/optional to the actual question; rationale/discourse do not add eligibility facts or approval. Keep separate independent clauses, including bare noun phrases and opaque content. Preserve unknown:true or explicit residual_ranges whenever meaning is uncertain; a model's complete-record claim does not prove completeness. Interpret in this same call, retain all hard goals and literal units, and never enable thinking or extra routine inference."
 
 INSTRUCTIONS += "\nThe workflow journals source obligations separately from yes/no records. Each fresh object, quantity, predicate or duty needs its own genuine committed update with the correct target, polarity and hard/soft strength; otherwise it stays unresolved in later plans. Parent ranges and self-reported completeness cannot discharge siblings. Quoted monetary operators create lasting payable debts checked at checkout, never an approval by themselves. Use bounded semantic-detail recovery for uncertain acts, and obtain separate current purchase consent after meaning or requirement changes."
+
+INSTRUCTIONS += "\nKeep the ordinary next action. When several real actions are useful, you may also emit next_candidates:[action,...], at most four alternatives in this same response, with the same tool/args/question/lines/duty/optional schema as next. Supply only actual tool arguments grounded in delivered observations or the request. The runtime validates each alternative independently and chooses demonstrated transaction progress; ordering, a model priority claim, or optional:false does not prove a required duty. Include available initial product reads, actual unfinished prerequisites, cart/quote reconciliation, fresh exact consent and postapproval refresh as appropriate. These are alternatives, never an action batch. Missing or unusable alternatives retain ordinary next. No extra inference call or thinking is requested."
 
 class TransactionWorkflow:
     """A transaction reducer over source documents, rather than a planner engine."""
@@ -1202,6 +1204,132 @@ class TransactionWorkflow:
             if any(self.feasible(lines) is not False for lines in self.alternatives()):
                 raise ContractError('unknown or feasible basket cannot be declined')
         return interface
+
+    def progress(self, action, interface):
+        """Rank demonstrated debt reduction, never a model's priority label.
+
+        Called only on an isolated, safety-validated preview. Unknown facts
+        cannot establish failed stock, a completed duty or purchase consent.
+        Zero means that progress is unproved; legacy next wins such ties.
+        """
+        effect=interface['effect'];question=action.get('question',{})
+        duty=self.duty_binding(action,interface)
+        if duty and duty.get('required',True) and duty['id'] not in self.duties_done and not duty.get('approval'):
+            return 120,'unfinished_bound_duty'
+        if self.accepted_order:
+            return (110,'accepted_order_session_finish') if effect=='finish_only' else (0,'postorder_optional')
+        if self.unknown_order:
+            return (30,'unknown_order_observation') if effect in {'inspect','offer','cart_read'} else (0,'unknown_order_no_progress_proof')
+        key=None
+        if effect in {'inspect','offer','cart_remove'}:
+            identity=locate(action['args'],interface.get('slots',{}).get('id'))
+            sku=locate(action['args'],interface.get('slots',{}).get('sku'),'')
+            if identity is not None:key=(str(identity),str(sku or ''))
+        if effect=='inspect' and key in self.listings:
+            listing=self.listings[key]
+            approved_lines=self.actual_cart or next((document.get('action',{}).get('lines',[]) for document in self.documents.values() if self.approved and document.get('step')==self.approved['step']),[]) or action.get('lines',[])
+            if self.approved and any((line['id'],line.get('sku',''))==key for line in approved_lines) and listing['step']<=self.approved['step']:
+                return 105,'selected_sku_postapproval_refresh'
+            potential={candidate for candidate in self.listings if any(self.eligible(str(item),candidate) is not False for item in self.goals['items'])}
+            opened={candidate for candidate in potential if self.listings[candidate].get('opened')}
+            # Two is a small initial observation target, not a catalogue-size
+            # or product-kind rule. Real process/finish reserves still win.
+            if key in potential and not listing.get('opened') and len(opened)<min(2,len(potential)) and self.limit-self.step>self.reserve()['steps']:
+                return 100,'budgeted_initial_observation'
+        if effect=='cart_remove' and self.goals.get('requires_cart') and key is not None:
+            current=[line for line in self.actual_cart or [] if (line['id'],line.get('sku',''))==key]
+            stock=self.listings.get(key,{}).get('stock');usage=sum(line['quantity'] for line in current)
+            shortage=stock is False or type(stock) is int and stock<usage
+            failed=any(self.eligible(str(line['item']),key) is False for line in current)
+            if current and (shortage or failed):return 95,'known_failed_cart_line'
+        if effect=='cart_read' and self.goals.get('requires_cart') and (self.actual_cart is None or self.cart_stale):
+            return 90,'actual_cart_reconciliation'
+        if effect in {'offer','cart_read'}:
+            lines=self.actual_cart or action.get('lines',[])
+            if lines and self.goals.get('requires_quote') and self.payable(lines) is None:
+                return 85,'missing_current_payable_quote'
+        if effect=='purchase':return 80,'verified_commit'
+        if effect=='decline':return 80,'verified_no_fit'
+        if effect=='ask' and question.get('kind') in {'approval','membership_approval'} and any(row.get('approval') for row in self.goals.get('duties',[])):
+            if self.approved is None or self.approved['stamp']!=self.basket_stamp(action.get('lines',[])):
+                return 75,'fresh_exact_consent'
+        if effect=='ask' and question.get('kind') in {'membership','membership_batch','membership_approval'}:
+            item=str(question.get('item'));keys=question.get('keys') if question.get('kind')=='membership_batch' else [question.get('key')]
+            if item in self.goals['items'] and not self.goals['items'][item].get('generic') and keys and all(isinstance(key,list) and len(key)==2 and tuple(key) in self.listings for key in keys):
+                if any(not self.membership_current(item,tuple(key)) and self.eligible(item,tuple(key)) is None for key in keys):return 70,'required_item_membership'
+        if effect=='cart_insert' and self.goals.get('requires_cart') and not self.cart_stale:
+            lines=self.action_lines(action,interface)
+            current=self.actual_cart or []
+            if lines and not current and self.feasible(lines) is True:return 65,'verified_cart_population'
+        if effect in {'inspect','offer'} and key in self.listings and not self.listings[key].get('opened'):
+            return 20,'new_observed_candidate'
+        return 0,'progress_unproved'
+
+    def choose_action(self, proposal):
+        """Choose one native progress action from independently checked clones.
+
+        The model supplies semantics and possible actions. Runtime recovery
+        retains precedence, and only the dispatched action is checked live.
+        No preview performs an environment effect or registers extra debts.
+        """
+        legacy=copy.deepcopy(proposal.get('next'))
+        recovered=self.financial_question(self.response_recovery(copy.deepcopy(legacy)))
+        if encoded(recovered)!=encoded(legacy):
+            return recovered,{'owner':'runtime_recovery','proposal_owner':'model','reason':'source_bound_recovery','valid_candidates':0}
+        menu=proposal.get('next_candidates')
+        fallback={'owner':'model_next','proposal_owner':'model','reason':'legacy_next','valid_candidates':0}
+        if not isinstance(menu,list) or not 1<=len(menu)<=4 or any(not isinstance(row,dict) for row in menu):
+            return legacy,fallback
+        previews=[];seen=set();legacy_rank=None
+        required_progress={'unfinished_bound_duty','selected_sku_postapproval_refresh','actual_cart_reconciliation',
+            'missing_current_payable_quote','fresh_exact_consent','required_item_membership','unknown_order_observation'}
+        for index,candidate in enumerate([legacy,*menu]):
+            identity=encoded(candidate)
+            if identity in seen:continue
+            seen.add(identity)
+            preview=copy.deepcopy(self);action=copy.deepcopy(candidate)
+            try:
+                if index:
+                    declaration=preview.interface(action.get('tool'),action.get('args'))
+                    if declaration['effect'] in {'discover','inspect','offer','cart_read','ask'}:
+                        # Isolated proof pass: allow native message rendering
+                        # and exact duty validation before deciding whether
+                        # this action owns a required step. Unbound work is
+                        # rechecked with optional=True below, before selection.
+                        action['optional']=False
+                interface=preview.safety(action)
+                if index:
+                    slots=interface.get('slots',{})
+                    identity=locate(action['args'],slots.get('id'))
+                    key=(str(identity),str(locate(action['args'],slots.get('sku'),'') or ''))
+                    known=set(self.listings)|{(line['id'],line.get('sku','')) for line in self.actual_cart or []}
+                    if interface['effect']=='inspect' and identity is None and not preview.duty_binding(action,interface):continue
+                    if interface['effect'] in {'inspect','offer','cart_remove'} and identity is not None and key not in known:continue
+                    if any((str(line.get('id')),str(line.get('sku',''))) not in known for line in action.get('lines',[])):continue
+                # Outcome uncertainty permits observation, never selecting an
+                # additional mutation merely because the model listed it.
+                if self.unknown_order and interface['effect'] in {'cart_insert','cart_remove'}:continue
+                rank,reason=preview.progress(action,interface)
+                if index and interface['effect'] in {'discover','inspect','offer','cart_read','ask'} and reason not in required_progress:
+                    # A model's optional:false is not a sourced process debt.
+                    # Ordinary menu exploration must pass the real reserve
+                    # guard even when its proposal claimed to be mandatory.
+                    action['optional']=True
+                    preview.safety(action)
+            except (ContractError,ValueError,TypeError,KeyError,IndexError,AttributeError,ArithmeticError,RecursionError):
+                continue
+            previews.append((rank,index==0,encoded(action),action,reason))
+            if index==0:legacy_rank=rank
+        if not previews:return legacy,fallback
+        best=sorted(previews,key=lambda row:(-row[0],not row[1],row[2]))[0]
+        if best[0]<=0:
+            fallback.update(reason='no_proven_alternative_progress',valid_candidates=len(previews))
+            return legacy,fallback
+        if best[1]:
+            fallback.update(reason=best[4],valid_candidates=len(previews))
+            return legacy,fallback
+        return best[3],{'owner':'runtime_progress','proposal_owner':'model','reason':best[4],
+            'valid_candidates':len(previews),'selected_rank':best[0],'legacy_rank':legacy_rank}
 
     def reduce(self, update):
         self.protocol_shape({'updates':[update]})
@@ -2502,7 +2630,10 @@ def run_episode(problem_data, family=BUILD_FAMILY, *, telemetry=None):
                 if isinstance(error,dict) and error.get('status')==401:return history
                 proposal=models.receive(model,body,definite_rejection=bool(error and isinstance(error,dict) and error.get('status') in {400,401,403,404,429}))
                 workflow.install(proposal)
-                action=workflow.financial_question(workflow.response_recovery(proposal.get('next')))
+                action,decision=workflow.choose_action(proposal)
+                # Preview validation owns no effects. Recheck the selected
+                # action against the actual live state immediately before
+                # constructing its single environment dispatch.
                 interface=workflow.safety(action)
                 break
             except (ContractError,ValueError,TypeError,KeyError,IndexError,AttributeError,ArithmeticError,RecursionError,OSError) as exc:
@@ -2528,7 +2659,7 @@ def run_episode(problem_data, family=BUILD_FAMILY, *, telemetry=None):
         if delivered is None:return history
         history.append({'role':'assistant','content':'','tool_call':{'id':'transaction_'+str(workflow.step+1),'type':'function','function':{'name':action['tool'],'arguments':json.dumps(action['args'],ensure_ascii=False)}},'environment_result':delivered})
         workflow.observe(action,interface,delivered['observation'],delivered['finished'])
-        log.append({'event':'transaction','family':family,'step':workflow.step,'effect':interface['effect'],'inference_attempts':models.attempts,'thinking_requested':False})
+        log.append({'event':'transaction','family':family,'step':workflow.step,'effect':interface['effect'],'decision':decision,'inference_attempts':models.attempts,'thinking_requested':False})
         if delivered['finished']:break
     log.append({'event':'episode','family':family,'outcome':'finished' if history and history[-1]['environment_result']['finished'] else 'unresolved','steps':workflow.step,'inference_attempts':models.attempts,'reported_cost_usd':str(models.cost),'cost_unknown':models.unknown_cost})
     return history

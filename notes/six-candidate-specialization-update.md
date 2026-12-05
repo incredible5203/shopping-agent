@@ -1,6 +1,7 @@
 # Six-candidate specialization implementation
 
-Status: implementation in progress. This supplements the immutable
+Status: complete. All six specialized artifacts are built from committed
+inputs and the entire 12,854-test artifact suite passed. This supplements the immutable
 [approved plan](six-candidate-specialization-update-plan.md), the R9 assessment
 and all earlier reviews. The starting commit is
 `60a87941def714bf34c98b15005ea7e0083bbe3d`; the original-file inventory and
@@ -94,7 +95,8 @@ to the start; all sources must be readable UTF-8 below 900000 bytes. Local
 15-pair structural metrics are architecture evidence, not server acceptance.
 
 Final checkpoint identities, gate counts, native specialization decisions and
-remaining limitations will be appended after those checks finish.
+remaining limitations are recorded below, with a machine-readable
+[six-slot summary](six-candidate-specialization-update/specialization-summary.json).
 
 ## Corrections discovered before common acceptance
 
@@ -179,3 +181,125 @@ contains 576 executions: S0/S1/X0/X1 each complete 88/96, M0 86/96 and M1
 wording and capped-retrieval stops, plus three MULTI unelicited-hidden-need
 misses under tight allowances, remain disclosed limits; none is a measured
 official score. Optional specialization begins only after this checkpoint.
+
+## Implemented fixed policies
+
+The final sources are committed at `04568d9`. Primary build inputs were then
+committed at `92e6aa6`, and the six-candidate builder uses that exact full
+commit as its provenance. Current filenames and the three frozen development
+bases are unchanged. Each artifact equals its own readable standalone source.
+
+| Slot and current artifact | Final identity suffix | Bytes | Implemented optional specialization |
+| --- | --- | ---: | --- |
+| S0 `miners/01_single_precision/agent.py` | `verification_fsm.v13` | 326311 | Skip relation interpretation only after existing independent hard proof excludes an offer for every requested item. |
+| S1 `miners/01_single_precision/agent_v1.py` | `obligation_graph.v11` | 256235 | Resolve a live eligibility bottleneck before incidental optional questions, while preserving actual source-hinted refinement. |
+| M0 `miners/02_multi_optimizer/agent.py` | `constraint_table.v13` | 307255 | Acquire competitive coordinates and actual payable evidence before unrelated discovery for a real multi-coordinate lexicographic request. |
+| M1 `miners/02_multi_optimizer/agent_v1.py` | `basket_frontier.v11` | 223347 | Propagate forced joint support and reuse current relation proofs within one heap-frontier invocation, under the same work bound. |
+| X0 `miners/03_mixed_adaptive/agent.py` | `orchestrator.v13` | 492876 | Reassess unasked observed-field questions against current nonfailed exact-SKU domains and interacting needs. |
+| X1 `miners/03_mixed_adaptive/agent_v1.py` | `transaction_workflow.v11` | 221933 | Choose demonstrated transaction progress from at most four independently safety-checked same-call alternatives. |
+
+These are six fixed controllers, not six configurations of one general engine.
+Shared hard protections do not become optional simply because a task belongs
+to another niche. Known conditions, Boolean logic, required duties, stock,
+quantity, actual charges, source debts and exact current permission retain
+their native gates. Optional priorities can still lose an unelicited hidden
+need outside the target niche; those losses are explicit below.
+
+## Separate functional and specialization decisions
+
+The common functional checkpoint passed for every slot before specialization.
+The coordinated final-source gate subsequently passed **1,586 tests** on
+unchanged bound source/test/helper inputs. The separate final functional
+delivery gate passed **12,854 tests** against the rebuilt artifacts. Native
+specialization evidence does not substitute for either functional checkpoint.
+
+| Slot | Specialization evidence against its exact accepted C-common source | Decision and boundary |
+| --- | --- | --- |
+| S0 | Eleven paired native cases; ten correct completions retained, zero lost. Across jointly correct completed pairs, actual inference dispatches fall 102 to 94 with 76 tool calls on each side. | Direct-proof economy demonstrated locally. Unknown units/semantics and a different eligible item still require interpretation. No paid token saving is established. |
+| S1 | Thirty-one paired native cases; correct completions rise 12 to 17, zero lost. Two common orders unsupported by unit proof become zero. | Scarce-question bottleneck gains demonstrated locally. Unitless nonnumeric string/Boolean certificates cannot replace numeric conversion or reference proof. Actual physical relations in the unknown-unit twins remain unknown. |
+| M0 | At eleven steps, common cannot finish while the trial completes the explicit ordered choice; at twelve, jointly correct completion takes 12 versus 11 calls. Ample allowance retains all four discovery questions. | Explicit ordered acquisition demonstrated. A twelve-step unhinted hidden-need twin is a real outside-target loss: common buys the hidden-correct matte item, trial the explicit-best gloss item. |
+| M1 | Anchored relation chains use 32 versus 138, 200 versus 8258, and 266 versus 12354 charged proof-work units. At width 100, trial finishes in 308 units while common reaches 20000 and remains unknown; actual entrypoint completion also improves. | Forced-domain joint solving demonstrated. No broad wide-domain propagation or invented additive payable bound. Small shared-stock overhead grows 6 to 12; dense unforced domains retain heap limits. |
+| X0 | In the full two-field Cartesian interaction store, two renames at three/five messages yield 0/4 common versus 4/4 trial. Exact current cart, quote, consent and postapproval refresh remain required. | Reassessment and interacting-need choice demonstrated. Constant-hidden scarce twins lose: single-field 1/2 to 0/2 and interaction 1/2 to 0/2. Uniformity cannot prove irrelevance. No general hidden-need promotion. |
+| X1 | Ten recovery/menu-order cases retain correct completion with one fewer step; four renamed-field cases also save one step. Two initial-observation menu cases avoid two cart operations each. No-menu/oversized-menu traces remain unchanged. | Compact transaction selection demonstrated when a useful alternative is supplied. Real model menu quality and extra output-token cost are unmeasured. Runtime recovery and actual finish reserves retain precedence. |
+
+Full protocols, causal comparisons, failed intermediate trials, corrected
+adverse witnesses, native action traces and local stable-input gates are in
+[SINGLE](six-candidate-specialization-update/single-policy.md),
+[MULTI](six-candidate-specialization-update/multi-policy.md), and
+[MIXED](six-candidate-specialization-update/mixed-specialization.md).
+SINGLE has 42 paired cases / 84 entrypoint episodes; MULTI has 25 new policy
+tests including an actual coupled-chain entrypoint; MIXED has 68 entrypoint
+episodes plus four separately labelled native-state witnesses. These counts
+have different units and must not be added into one success-rate denominator.
+All semantic/model responses are scripted. The native controllers choose the
+measured actions, but real model knowledge, latency, billing and official
+competition scores remain unmeasured.
+
+The independent cross-family
+[read-only audit](six-candidate-specialization-update/final-readonly-audit.md)
+identified no additional blocker. Its MULTI portion is the implementer's
+self-check, not an independent replication. It records exact changed methods,
+unchanged guards and all frozen hashes. This review is supplementary evidence;
+it is not a replacement for the complete executable gate.
+
+## Matched final diagnostic
+
+The frozen 576-execution matrix was rerun on the final generated files, with no
+exceptions. Completion counts are unchanged: S0 88/96, S1 88/96, M0 86/96,
+M1 87/96, X0 88/96, X1 88/96. None of its 36 candidate/cohort cells gains or
+loses a completed task. The unchanged matrix does not exercise every native
+specialization mechanism; its MIXED actions remain conditioned by the adapter.
+It therefore cannot replace the native target/adverse comparisons above.
+
+[matrix-comparison.json](six-candidate-specialization-update/matrix-comparison.json)
+and its CSV retain every cell and jointly correct resource comparison.
+S0 saves interpretation dispatches while preserving tool traces. X0 uses more
+optional questions/steps in several conditioned cohorts while retaining their
+completion count; this is discovery cost, not universal economy. Synthetic
+token counters in the matrix are fixture bookkeeping and are not billed cost.
+The common monetary-wording and incomplete-retrieval stops, plus the three
+tight MULTI unelicited-hidden-need misses, remain present and disclosed.
+
+## Delivery checks and remaining scope
+
+[final-checkpoint.json](six-candidate-specialization-update/final-checkpoint.json)
+binds all six final source/artifact pairs, their full SHA-256 values and
+unchanged model-policy AST fingerprints. It checked the 6,908 original Git
+paths against the finite authorized-change list. Old reviews, probes, saved
+outputs, winner archives, frozen bases and controls remain unchanged. The
+only existing behavioral-test-file edit is its current X1 identity selector;
+all old behavioral assertions remain. Both builders changed only revision
+selectors.
+
+All six sources remain strictly below 900000 UTF-8 bytes; the largest is X0 at
+492876. Approved OpenRouter roles, non-thinking controls, actual two-Sonnet
+dispatch cap, explicit pins and unknown-billing suppression are unchanged.
+Public upstream remains clean at the pinned reference. Delivery validation,
+committed-input reproducibility, review-history preservation and all 15 local
+structural pair checks passed. Six normalized architectures are distinct;
+these local metrics do not reproduce the server detector or certify acceptance.
+
+The final [entire-suite record](six-candidate-specialization-update/final-artifact-suite-tests.json)
+reports success and unchanged bound inputs throughout the 450.27-second run.
+Its [exact execution proof](six-candidate-specialization-update/final-suite-shards/suite.json)
+has 12,854 collected and executed nodes: 4,284 + 4,285 + 4,285, with zero
+failures, errors or skips. All 642 `record_property`/JUnit-format warnings
+remain in the raw logs; they concern report formatting, not skipped assertions.
+The historical common run and all failed provisional runs remain unchanged.
+
+Current append-only guidance is authenticated separately in
+[final-guidance-authentication.json](six-candidate-specialization-update/final-guidance-authentication.json),
+because it was added after the source/artifact checkpoint. The subsequent
+[authentication check](six-candidate-specialization-update/final-authentication-check.json)
+rechecked all original paths and final artifact identities. The complete
+[record manifest](six-candidate-specialization-update/records-manifest.json)
+binds every new task record and authorized changed original; its containing
+Git commit supplies the manifest's own binding. A committed verification checks
+every sealed byte and the clean working tree.
+
+The six files are ready for Wesley's review. They remain development candidates,
+without automatic promotion of the frozen bases or a measured claim of
+overwhelming live scores. The measured specialization mechanisms are accepted
+within the disclosed offline scope; scarce-resource M0/X0 hidden-need losses,
+unforced M1 search limits, X1 model-menu dependence, existing common-language
+limits and all live-model/performance uncertainty remain explicit.

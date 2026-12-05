@@ -469,3 +469,39 @@ byte. Source gates precede committed-input builds and a new whole generated
 artifact suite. Preserve approved non-thinking model roles, actual dispatch
 caps, stock/cost/procedure gates, deadlines and strict UTF-8 size below 900000
 bytes. Do not inspect a future reviewer corpus before the next repaired freeze.
+
+
+## Six fixed specialization policies
+
+The authorized specialization update is recorded in
+`notes/six-candidate-specialization-update.md`, supplementing the immutable
+plan `notes/six-candidate-specialization-update-plan.md`. It follows accepted
+C-common sources at `d90ceede6513bab0a37c72b6f77636b3f3343eef` and the complete
+common artifact checkpoint at `3bdb471`. Current specialization primaries use
+v13 and independent alternatives v11. Keep exactly `agent.py` and `agent_v1.py`
+in each existing family; frozen v1 bases and historical controls remain unchanged.
+
+Preserve six distinct optional priorities: S0 direct decisive-proof economy;
+S1 live proof/question bottlenecks; M0 explicit multi-coordinate ordered
+acquisition; M1 forced joint-domain support; X0 interacting observed-field
+questions and dialogue dependencies; X1 compact transaction progress and
+scoped recovery. Do not turn them into one general scheduler or copy one
+family's engine into another. All hard, source, quantity, stock, payable,
+freshness, procedure and actual finishing/message protections remain required.
+
+Read the native positive and adverse evidence before changing priorities.
+M0 and X0 have disclosed scarce-resource unelicited-hidden-need losses;
+observed variation cannot establish a hidden answer or prove uniform fields
+irrelevant. X1's native menu choice requires useful grounded alternatives from
+the existing non-thinking interpretation response, checked independently on
+clones and again live. Model labels cannot establish required reserve ownership.
+M1 propagation and heap share the original work bound; unknown support stays
+unknown. S1 atomic semantic answers cannot replace numerical/unit proof.
+
+Keep common functional acceptance separate from native specialization evidence.
+The frozen six-way development matrix conditions MIXED actions; it is not a
+native strategy leaderboard. Preserve its adapter and scorer when comparing
+checkpoints. Scripted offline gains do not establish paid-cost savings, model
+accuracy, official scores, server acceptance or automatic baseline promotion.
+New reviews and future updates must preserve earlier evidence bytes and repeat
+source gates, committed-input builds and the entire rebuilt-artifact suite.
