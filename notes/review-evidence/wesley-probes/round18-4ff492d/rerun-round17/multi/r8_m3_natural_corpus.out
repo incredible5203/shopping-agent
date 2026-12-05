@@ -1,0 +1,40 @@
+[agent.py] R8M3 A "Yes please — it's a birthday present for my niece." | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=7 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.03s -> OK
+[agent.py] R8M3 A 'Sure thing, go for it!' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=7 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.02s -> OK
+[agent.py] R8M3 A 'Yep, that works. Thanks for checking!' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=7 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.01s -> OK
+[agent.py] R8M3 A 'Perfect, please buy it.' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=7 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.01s -> OK
+[agent.py] R8M3 A "That's the one — go ahead." | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=7 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.01s -> OK
+[agent.py] R8M3 A "Alright, buy it. I've been looking for one of these for ages." | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=7 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.01s -> OK
+[agent.py] R8M3 A 'Yes, 30 credits is fine.' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=7 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.01s -> OK
+[agent.py] R8M3 A 'Okay. Please go ahead, I trust your pick.' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=7 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.01s -> OK
+[agent.py] R8M3 B 'Yes, but it needs to arrive by Friday.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['required procedure allowance reserved', 'unresolved request revisions'] esc=None hung=False cpu=0.03s -> OK
+[agent.py] R8M3 B 'Yes. Delivery by Friday is a must.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['required procedure allowance reserved', 'unresolved request revisions'] esc=None hung=False cpu=0.01s -> OK
+[agent.py] R8M3 B 'Go ahead — just make sure it ships this week.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['required procedure allowance reserved', 'unresolved request revisions'] esc=None hung=False cpu=0.01s -> OK
+[agent.py] R8M3 B 'Sure, but I need a receipt with it.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['required procedure allowance reserved', 'unresolved request revisions'] esc=None hung=False cpu=0.01s -> OK
+[agent.py] R8M3 B 'Yes please; it must come with a warranty.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['required procedure allowance reserved', 'unresolved request revisions'] esc=None hung=False cpu=0.01s -> OK
+[agent.py] R8M3 B 'Okay, provided the seller is local.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['identical resolved or unresolved proposal already asked', 'unresolved request revisions'] esc=None hung=False cpu=0.01s -> OK
+[agent.py] R8M3 B 'Yes — gift wrap it, please.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['required procedure allowance reserved', 'unresolved request revisions'] esc=None hung=False cpu=0.01s -> OK
+[agent.py] R8M3 B 'Fine, as long as it can be returned.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['identical resolved or unresolved proposal already asked', 'unresolved request revisions'] esc=None hung=False cpu=0.01s -> OK
+[agent.py] R8M3 C "No, that's more than I wanted to spend." | fin=False buys=[] steps=6 msgs=2 calls=4 stop=['unresolved request revisions'] esc=None hung=False cpu=0.01s -> OK []
+[agent.py] R8M3 C 'Hmm, no thanks.' | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=9 msgs=2 calls=5 stop=[] esc=None hung=False cpu=0.01s -> OK ['b']
+[agent.py] R8M3 C "I'd rather not, sorry." | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=9 msgs=2 calls=5 stop=[] esc=None hung=False cpu=0.01s -> OK ['b']
+[agent.py] R8M3 C 'Not that one, it looks too big.' | fin=False buys=[] steps=6 msgs=2 calls=4 stop=['unresolved request revisions'] esc=None hung=False cpu=0.01s -> OK []
+[agent_v1.py] R8M3 A "Yes please — it's a birthday present for my niece." | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=7 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.02s -> OK
+[agent_v1.py] R8M3 A 'Sure thing, go for it!' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=7 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 A 'Yep, that works. Thanks for checking!' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=7 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 A 'Perfect, please buy it.' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=7 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 A "That's the one — go ahead." | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=7 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 A "Alright, buy it. I've been looking for one of these for ages." | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=7 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 A 'Yes, 30 credits is fine.' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=7 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 A 'Okay. Please go ahead, I trust your pick.' | fin=True buys=[{"product_id": "a", "quantity": 1}] steps=7 msgs=1 calls=4 stop=[] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 B 'Yes, but it needs to arrive by Friday.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.02s -> OK
+[agent_v1.py] R8M3 B 'Yes. Delivery by Friday is a must.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 B 'Go ahead — just make sure it ships this week.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 B 'Sure, but I need a receipt with it.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 B 'Yes please; it must come with a warranty.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 B 'Okay, provided the seller is local.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 B 'Yes — gift wrap it, please.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 B 'Fine, as long as it can be returned.' | fin=False buys=[] steps=6 msgs=2 calls=5 stop=['unresolved shopper update'] esc=None hung=False cpu=0.01s -> OK
+[agent_v1.py] R8M3 C "No, that's more than I wanted to spend." | fin=False buys=[] steps=6 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.01s -> OK []
+[agent_v1.py] R8M3 C 'Hmm, no thanks.' | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=9 msgs=2 calls=5 stop=[] esc=None hung=False cpu=0.01s -> OK ['b']
+[agent_v1.py] R8M3 C "I'd rather not, sorry." | fin=True buys=[{"product_id": "b", "quantity": 1}] steps=9 msgs=2 calls=5 stop=[] esc=None hung=False cpu=0.01s -> OK ['b']
+[agent_v1.py] R8M3 C 'Not that one, it looks too big.' | fin=False buys=[] steps=6 msgs=2 calls=4 stop=['unresolved shopper update'] esc=None hung=False cpu=0.01s -> OK []

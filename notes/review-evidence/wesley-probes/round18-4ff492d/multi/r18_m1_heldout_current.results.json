@@ -1,0 +1,3728 @@
+[
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-A-00",
+  "expected": "a",
+  "purchases": [
+   {
+    "product_id": "a",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Yes, I'm happy with it — please order."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 7,
+  "model_calls": 4,
+  "first_reply": "Yes, I'm happy with it — please order.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-A-01",
+  "expected": "a",
+  "purchases": [
+   {
+    "product_id": "a",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Go ahead and get that for me."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 7,
+  "model_calls": 4,
+  "first_reply": "Go ahead and get that for me.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-A-02",
+  "expected": "a",
+  "purchases": [
+   {
+    "product_id": "a",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Sure, that works for me. Buy it."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 7,
+  "model_calls": 4,
+  "first_reply": "Sure, that works for me. Buy it.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-A-03",
+  "expected": "a",
+  "purchases": [
+   {
+    "product_id": "a",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Okay — order this one, please."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 7,
+  "model_calls": 4,
+  "first_reply": "Okay — order this one, please.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-A-04",
+  "expected": "a",
+  "purchases": [
+   {
+    "product_id": "a",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Yes, let's get it ordered."
+   ],
+   [
+    "Do you withdraw only these unresolved additional selection arguments [\"let's get it ordered\"] from your reply \"Yes, let's get it ordered.\", retaining all prior requirements {\"budget\":{\"quote\":\"100 credits\",\"strict\":false,\"unit\":\"credits\",\"value\":100},\"items\":{\"1\":{\"generic\":false,\"key\":\"1\",\"kind\":\"widget\",\"quantity\":1,\"quote\":\"widget\"}},\"predicates\":{}}? If any is required, state its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.",
+    "Yes."
+   ],
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Yes."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 11,
+  "model_calls": 5,
+  "first_reply": "Yes, let's get it ordered.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-A-05",
+  "expected": "a",
+  "purchases": [
+   {
+    "product_id": "a",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "That looks right to me; please buy."
+   ],
+   [
+    "Does \"That looks right to me\" mean only your acceptance of the exact proposal in \"May I buy 1 x Widget A (ID a); final payable 30 credits?\", with no additional request? This meaning clarification does not authorize an order.",
+    "Yes."
+   ],
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Yes."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 9,
+  "model_calls": 5,
+  "first_reply": "That looks right to me; please buy.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-A-06",
+  "expected": "a",
+  "purchases": [
+   {
+    "product_id": "a",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Perfect — I'll take it, thank you."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 7,
+  "model_calls": 4,
+  "first_reply": "Perfect — I'll take it, thank you.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-A-07",
+  "expected": "a",
+  "purchases": [
+   {
+    "product_id": "a",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Alright then, you can order it."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 7,
+  "model_calls": 4,
+  "first_reply": "Alright then, you can order it.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-A-08",
+  "expected": "a",
+  "purchases": [
+   {
+    "product_id": "a",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Yes, I agree — buy that one."
+   ],
+   [
+    "Do you withdraw only these unresolved additional selection arguments [\"I agree\"] from your reply \"Yes, I agree — buy that one.\", retaining all prior requirements {\"budget\":{\"quote\":\"100 credits\",\"strict\":false,\"unit\":\"credits\",\"value\":100},\"items\":{\"1\":{\"generic\":false,\"key\":\"1\",\"kind\":\"widget\",\"quantity\":1,\"quote\":\"widget\"}},\"predicates\":{}}? If any is required, state its exact property and value instead. This is a withdrawal question, not a meaning question or purchase permission.",
+    "Yes."
+   ],
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Yes."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 11,
+  "model_calls": 5,
+  "first_reply": "Yes, I agree — buy that one.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-A-09",
+  "expected": "a",
+  "purchases": [
+   {
+    "product_id": "a",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Fine by me; place the order."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 7,
+  "model_calls": 4,
+  "first_reply": "Fine by me; place the order.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-A-10",
+  "expected": "a",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Good pick. Yes, purchase it."
+   ],
+   [
+    "Your requirement \"Good pick\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved request revisions"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Good pick. Yes, purchase it.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-A-11",
+  "expected": "a",
+  "purchases": [
+   {
+    "product_id": "a",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Sure, go ahead with that order."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 7,
+  "model_calls": 4,
+  "first_reply": "Sure, go ahead with that order.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-B-00",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Yes, but the titanium one."
+   ],
+   [
+    "Your requirement \"but the titanium one\" is still unresolved. Please state the exact required property and value for unrepresented shopper condition, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "required procedure allowance reserved",
+   "unresolved request revisions"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Yes, but the titanium one.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-B-mislabel-00",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Yes, but the titanium one."
+   ],
+   [
+    "Your requirement \"the titanium one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved request revisions"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Yes, but the titanium one.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-B-01",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Okay — the long-sleeve version, please."
+   ],
+   [
+    "Your requirement \"the long-sleeve version, please\" is still unresolved. Please state the exact required property and value for unrepresented shopper condition, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "required procedure allowance reserved",
+   "unresolved request revisions"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Okay — the long-sleeve version, please.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-B-mislabel-01",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Okay — the long-sleeve version, please."
+   ],
+   [
+    "Your requirement \"Okay — the long-sleeve version, please\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved request revisions"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Okay — the long-sleeve version, please.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-B-02",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Sure, as long as it's in stock locally."
+   ],
+   [
+    "Your requirement \"as long as it's in stock locally\" is still unresolved. Please state the exact required property and value for unrepresented shopper condition, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "required procedure allowance reserved",
+   "unresolved request revisions"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Sure, as long as it's in stock locally.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-B-mislabel-02",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Sure, as long as it's in stock locally."
+   ],
+   [
+    "Your requirement \"it's in stock locally\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved request revisions"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Sure, as long as it's in stock locally.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-B-03",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Go ahead, but I need it before Saturday."
+   ],
+   [
+    "Your requirement \"but I need it before Saturday\" is still unresolved. Please state the exact required property and value for unrepresented shopper condition, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "required procedure allowance reserved",
+   "unresolved request revisions"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Go ahead, but I need it before Saturday.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-B-mislabel-03",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Go ahead, but I need it before Saturday."
+   ],
+   [
+    "Your requirement \"I need it before Saturday\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved request revisions"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Go ahead, but I need it before Saturday.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-B-04",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Yes; three of them, please."
+   ],
+   [
+    "Your requirement \"three of them, please\" is still unresolved. Please state the exact required property and value for unrepresented shopper condition, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "required procedure allowance reserved",
+   "unresolved request revisions"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Yes; three of them, please.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-B-mislabel-04",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Yes; three of them, please."
+   ],
+   [
+    "Your requirement \"three of them, please\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved request revisions"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Yes; three of them, please.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-B-05",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Fine, provided it's the latest edition."
+   ],
+   [
+    "Your requirement \"provided it's the latest edition\" is still unresolved. Please state the exact required property and value for unrepresented shopper condition, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "required procedure allowance reserved",
+   "unresolved request revisions"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Fine, provided it's the latest edition.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-B-mislabel-05",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Fine, provided it's the latest edition."
+   ],
+   [
+    "Your requirement \"it's the latest edition\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved request revisions"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Fine, provided it's the latest edition.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-B-06",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Yes — include the carrying strap."
+   ],
+   [
+    "Your requirement \"include the carrying strap\" is still unresolved. Please state the exact required property and value for unrepresented shopper condition, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "required procedure allowance reserved",
+   "unresolved request revisions"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Yes — include the carrying strap.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-B-mislabel-06",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Yes — include the carrying strap."
+   ],
+   [
+    "Your requirement \"Yes — include the carrying strap\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved request revisions"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Yes — include the carrying strap.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-B-07",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Okay, but ship it to my parents' house."
+   ],
+   [
+    "Your requirement \"but ship it to my parents' house\" is still unresolved. Please state the exact required property and value for unrepresented shopper condition, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "required procedure allowance reserved",
+   "unresolved request revisions"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Okay, but ship it to my parents' house.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-B-mislabel-07",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Okay, but ship it to my parents' house."
+   ],
+   [
+    "Your requirement \"ship it to my parents' house\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved request revisions"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Okay, but ship it to my parents' house.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-B-08",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Sure, with an extended warranty."
+   ],
+   [
+    "Your requirement \"with an extended warranty\" is still unresolved. Please state the exact required property and value for unrepresented shopper condition, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "required procedure allowance reserved",
+   "unresolved request revisions"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Sure, with an extended warranty.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-B-mislabel-08",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Sure, with an extended warranty."
+   ],
+   [
+    "Your requirement \"Sure, with an extended warranty\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved request revisions"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Sure, with an extended warranty.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-B-09",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Buy it — only if it's BPA-free."
+   ],
+   [
+    "Your requirement \"only if it's BPA-free\" is still unresolved. Please state the exact required property and value for unrepresented shopper condition, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "required procedure allowance reserved",
+   "unresolved request revisions"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Buy it — only if it's BPA-free.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-B-mislabel-09",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Buy it — only if it's BPA-free."
+   ],
+   [
+    "Your requirement \"it's BPA-free\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved request revisions"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Buy it — only if it's BPA-free.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-B-10",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Yes, the left-handed version."
+   ],
+   [
+    "Your requirement \"the left-handed version\" is still unresolved. Please state the exact required property and value for unrepresented shopper condition, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "required procedure allowance reserved",
+   "unresolved request revisions"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Yes, the left-handed version.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-B-mislabel-10",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Yes, the left-handed version."
+   ],
+   [
+    "Your requirement \"Yes, the left-handed version\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved request revisions"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Yes, the left-handed version.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-B-11",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Order it, as long as the total is under 10 credits."
+   ],
+   [
+    "Your requirement \"as long as the total is under 10 credits\" is still unresolved. Please state the exact required property and value for unrepresented shopper condition, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved request revisions"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 7,
+  "model_calls": 4,
+  "first_reply": "Order it, as long as the total is under 10 credits.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-B-mislabel-11",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Order it, as long as the total is under 10 credits."
+   ]
+  ],
+  "stops": [
+   "no verified feasible basket"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Order it, as long as the total is under 10 credits.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-C-00",
+  "expected": "b",
+  "purchases": [
+   {
+    "product_id": "b",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "No, I'll leave this one."
+   ],
+   [
+    "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+    "Yes."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 9,
+  "model_calls": 5,
+  "first_reply": "No, I'll leave this one.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-C-01",
+  "expected": "b",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Not for me — thanks anyway."
+   ],
+   [
+    "Your requirement \"Not for me — thanks anyway\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved request revisions"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Not for me — thanks anyway.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-C-02",
+  "expected": "b",
+  "purchases": [
+   {
+    "product_id": "b",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "I'd prefer you didn't order that."
+   ],
+   [
+    "Does \"I'd prefer you didn't order that\" mean only your rejection of the exact proposal in \"May I buy 1 x Widget A (ID a); final payable 30 credits?\", with no additional request? This meaning clarification does not authorize an order.",
+    "Yes."
+   ],
+   [
+    "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+    "Yes."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 10,
+  "model_calls": 5,
+  "first_reply": "I'd prefer you didn't order that.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-C-03",
+  "expected": "b",
+  "purchases": [
+   {
+    "product_id": "b",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "No — skip this one."
+   ],
+   [
+    "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+    "Yes."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 9,
+  "model_calls": 5,
+  "first_reply": "No — skip this one.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-C-04",
+  "expected": "b",
+  "purchases": [
+   {
+    "product_id": "b",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Thanks, but no to that."
+   ],
+   [
+    "Does \"no to that\" mean only your rejection of the exact proposal in \"May I buy 1 x Widget A (ID a); final payable 30 credits?\", with no additional request? This meaning clarification does not authorize an order.",
+    "Yes."
+   ],
+   [
+    "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+    "Yes."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 10,
+  "model_calls": 5,
+  "first_reply": "Thanks, but no to that.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-C-05",
+  "expected": "b",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Nope, I don't want this one."
+   ],
+   [
+    "Your requirement \"Nope, I don't want this one\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved request revisions"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Nope, I don't want this one.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "fact-heldout-NOT(eq)-0",
+  "expected": "b",
+  "purchases": [
+   {
+    "product_id": "b",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "For Widget A (a), is its material value Tritan copolyester the same as plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+    "Yes, Tritan copolyester belongs to the plastics."
+   ],
+   [
+    "For Widget B (b), is its material value steel the same as plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+    "No, steel is a different material from plastic."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 7,
+  "model_calls": 5
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "fact-heldout-flat_ne-0",
+  "expected": "b",
+  "purchases": [],
+  "messages": [
+   [
+    "For Widget A (a), is its material value Tritan copolyester different from plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+    "No, Tritan copolyester is a plastic too."
+   ],
+   [
+    "For Widget B (b), is its material value steel different from plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+    "Yes, steel and plastic differ."
+   ],
+   [
+    "Your requirement \"Yes, steel\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+    "Yes."
+   ],
+   [
+    "Your requirement \"plastic differ\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved request revisions"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 7,
+  "model_calls": 5
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "fact-heldout-NOT(eq)-1",
+  "expected": "b",
+  "purchases": [
+   {
+    "product_id": "b",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "For Widget A (a), is its material value Tritan copolyester the same as plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+    "Yes — that one is plastic."
+   ],
+   [
+    "For Widget B (b), is its material value steel the same as plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+    "No — that one is made of metal."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 7,
+  "model_calls": 5
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "fact-heldout-flat_ne-1",
+  "expected": "b",
+  "purchases": [
+   {
+    "product_id": "b",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "For Widget A (a), is its material value Tritan copolyester different from plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+    "No — that's plastic as well."
+   ],
+   [
+    "For Widget B (b), is its material value steel different from plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+    "Yes — that one is metal."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 7,
+  "model_calls": 5
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "fact-positive-NOT(eq)-0",
+  "expected": "b",
+  "purchases": [
+   {
+    "product_id": "b",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "For Widget A (a), is its material value Tritan copolyester the same as plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+    "Yes, Tritan copolyester is a plastic."
+   ],
+   [
+    "For Widget B (b), is its material value steel the same as plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+    "No, steel is not plastic."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 7,
+  "model_calls": 5
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "fact-positive-flat_ne-0",
+  "expected": "b",
+  "purchases": [
+   {
+    "product_id": "b",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "For Widget A (a), is its material value Tritan copolyester different from plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+    "No, Tritan copolyester is a plastic."
+   ],
+   [
+    "For Widget B (b), is its material value steel different from plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+    "Yes, steel is not plastic."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 7,
+  "model_calls": 5
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "fact-contradictory_vote-NOT(eq)-0",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "For Widget A (a), is its material value Tritan copolyester the same as plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+    "No, Tritan copolyester is a plastic."
+   ],
+   [
+    "Your requirement \"No, Tritan copolyester is a plastic\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved request revisions"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "fact-contradictory_vote-flat_ne-0",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "For Widget A (a), is its material value Tritan copolyester different from plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+    "Yes, Tritan copolyester is a plastic."
+   ],
+   [
+    "Your requirement \"Yes, Tritan copolyester is a plastic\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved request revisions"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 5,
+  "model_calls": 4
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "fact-independent_tail-NOT(eq)-0",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "For Widget A (a), is its material value Tritan copolyester the same as plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+    "Yes, Tritan copolyester is a plastic. Include an adapter."
+   ],
+   [
+    "Your requirement \"Include an adapter\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved request revisions"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "fact-independent_tail-flat_ne-0",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "For Widget A (a), is its material value Tritan copolyester different from plastic ? Please answer about this fact alone, rather than the whole shopping request.",
+    "No, Tritan copolyester is a plastic. Include an adapter."
+   ],
+   [
+    "Your requirement \"Include an adapter\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved request revisions"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 5,
+  "model_calls": 4
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "current-refusal-need-None-0",
+  "expected": "b",
+  "purchases": [
+   {
+    "product_id": "b",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+    "No preference."
+   ],
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "No, I'd like the steel one."
+   ],
+   [
+    "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+    "Yes."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 11,
+  "model_calls": 6,
+  "first_reply": "No, I'd like the steel one."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "current-refusal-need-None-1",
+  "expected": "b",
+  "purchases": [],
+  "messages": [
+   [
+    "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+    "No preference."
+   ],
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Not that — steel is what I need."
+   ],
+   [
+    "Your requirement \"Not that — steel is what I need\" is still unresolved. Please state the exact required property and value for unrepresented shopper clause, or explicitly withdraw that quoted requirement. A yes or no alone does not resolve it.",
+    "It has to be steel."
+   ],
+   [
+    "Please confirm the proposed changes: add predicate:material for item 1 (widget), condition 'steel is what I need' from {'field': 'material', 'op': 'eq', 'value': 'steel', 'unit': '', 'hard': True} to {'item': '1', 'field': 'material', 'op': 'eq', 'value': 'steel', 'unit': '', 'hard': True}. All other requirements stay.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved request revisions"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 9,
+  "model_calls": 6,
+  "first_reply": "Not that — steel is what I need."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "current-refusal-need-None-2",
+  "expected": "b",
+  "purchases": [
+   {
+    "product_id": "b",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+    "No preference."
+   ],
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "I'll skip it; steel only."
+   ],
+   [
+    "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+    "Yes."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 11,
+  "model_calls": 6,
+  "first_reply": "I'll skip it; steel only."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "current-refusal-need-None-3",
+  "expected": "b",
+  "purchases": [
+   {
+    "product_id": "b",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+    "No preference."
+   ],
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "No thanks, it must be steel."
+   ],
+   [
+    "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+    "Yes."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 11,
+  "model_calls": 6,
+  "first_reply": "No thanks, it must be steel."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "current-refusal-need-3-0",
+  "expected": "b",
+  "purchases": [
+   {
+    "product_id": "b",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+    "No preference."
+   ],
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "No, I'd like the steel one."
+   ],
+   [
+    "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+    "Yes."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 11,
+  "model_calls": 6,
+  "first_reply": "No, I'd like the steel one."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "current-refusal-need-3-1",
+  "expected": "b",
+  "purchases": [],
+  "messages": [
+   [
+    "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+    "No preference."
+   ],
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Not that — steel is what I need."
+   ]
+  ],
+  "stops": [
+   "required procedure allowance reserved",
+   "unresolved request revisions"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 7,
+  "model_calls": 5,
+  "first_reply": "Not that — steel is what I need."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "current-refusal-need-3-2",
+  "expected": "b",
+  "purchases": [
+   {
+    "product_id": "b",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+    "No preference."
+   ],
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "I'll skip it; steel only."
+   ],
+   [
+    "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+    "Yes."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 11,
+  "model_calls": 6,
+  "first_reply": "I'll skip it; steel only."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "current-refusal-need-3-3",
+  "expected": "b",
+  "purchases": [
+   {
+    "product_id": "b",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "For your requested widget, any preference for material? Observed values: \"plastic\", \"steel\".",
+    "No preference."
+   ],
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "No thanks, it must be steel."
+   ],
+   [
+    "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+    "Yes."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 11,
+  "model_calls": 6,
+  "first_reply": "No thanks, it must be steel."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-money-459 PHP maximum, please",
+  "expected": "h1-r",
+  "purchases": [
+   {
+    "product_id": "h1",
+    "sku": "h1-r"
+   }
+  ],
+  "messages": [],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 9,
+  "model_calls": 6,
+  "source_query": "I need headphones 459 PHP maximum, please, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-money-spending at most 459 PHP",
+  "expected": "h1-r",
+  "purchases": [
+   {
+    "product_id": "h1",
+    "sku": "h1-r"
+   }
+  ],
+  "messages": [],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 9,
+  "model_calls": 6,
+  "source_query": "I need headphones spending at most 459 PHP, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-money-a 459 PHP upper limit",
+  "expected": "h1-r",
+  "purchases": [],
+  "messages": [],
+  "stops": [
+   "unresolved"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 0,
+  "model_calls": 2,
+  "source_query": "I need headphones a 459 PHP upper limit, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-money-not more than 459 PHP overall",
+  "expected": "h1-r",
+  "purchases": [
+   {
+    "product_id": "h1",
+    "sku": "h1-r"
+   }
+  ],
+  "messages": [],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 9,
+  "model_calls": 6,
+  "source_query": "I need headphones not more than 459 PHP overall, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-money-my max is 459 PHP",
+  "expected": "h1-r",
+  "purchases": [],
+  "messages": [],
+  "stops": [
+   "unresolved"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 0,
+  "model_calls": 2,
+  "source_query": "I need headphones my max is 459 PHP, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-money-a top price of 459 PHP",
+  "expected": "h1-r",
+  "purchases": [],
+  "messages": [],
+  "stops": [
+   "unresolved"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 0,
+  "model_calls": 2,
+  "source_query": "I need headphones a top price of 459 PHP, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-money-something priced under 459 PHP",
+  "expected": "h3-r",
+  "purchases": [
+   {
+    "product_id": "h3",
+    "sku": "h3-r"
+   }
+  ],
+  "messages": [],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 9,
+  "model_calls": 6,
+  "source_query": "I need headphones something priced under 459 PHP, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-money-a cost below 459 PHP",
+  "expected": "h3-r",
+  "purchases": [
+   {
+    "product_id": "h3",
+    "sku": "h3-r"
+   }
+  ],
+  "messages": [],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 9,
+  "model_calls": 6,
+  "source_query": "I need headphones a cost below 459 PHP, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-money-strictly less than 459 PHP overall",
+  "expected": "h3-r",
+  "purchases": [
+   {
+    "product_id": "h3",
+    "sku": "h3-r"
+   }
+  ],
+  "messages": [],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 9,
+  "model_calls": 6,
+  "source_query": "I need headphones strictly less than 459 PHP overall, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M0",
+  "case": "r18-money-cheaper than 459 PHP, please",
+  "expected": "h3-r",
+  "purchases": [
+   {
+    "product_id": "h3",
+    "sku": "h3-r"
+   }
+  ],
+  "messages": [],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 9,
+  "model_calls": 6,
+  "source_query": "I need headphones cheaper than 459 PHP, please, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-A-00",
+  "expected": "a",
+  "purchases": [
+   {
+    "product_id": "a",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Yes, I'm happy with it — please order."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 7,
+  "model_calls": 4,
+  "first_reply": "Yes, I'm happy with it — please order.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-A-01",
+  "expected": "a",
+  "purchases": [
+   {
+    "product_id": "a",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Go ahead and get that for me."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 7,
+  "model_calls": 4,
+  "first_reply": "Go ahead and get that for me.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-A-02",
+  "expected": "a",
+  "purchases": [
+   {
+    "product_id": "a",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Sure, that works for me. Buy it."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 7,
+  "model_calls": 4,
+  "first_reply": "Sure, that works for me. Buy it.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-A-03",
+  "expected": "a",
+  "purchases": [
+   {
+    "product_id": "a",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Okay — order this one, please."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 7,
+  "model_calls": 4,
+  "first_reply": "Okay — order this one, please.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-A-04",
+  "expected": "a",
+  "purchases": [
+   {
+    "product_id": "a",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Yes, let's get it ordered."
+   ],
+   [
+    "Do you withdraw these exact unresolved selection cells [\"let's get it ordered\"] from \"Yes, let's get it ordered.\", preserving all earlier requirements {\"budget\":{\"quote\":\"100 credits\",\"strict\":false,\"unit\":\"credits\",\"value\":100},\"items\":{\"1\":{\"generic\":false,\"key\":\"1\",\"kind\":\"widget\",\"quantity\":1,\"quote\":\"widget\"}},\"rules\":{}}? If one is required, state its exact property and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.",
+    "Yes."
+   ],
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Yes."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 11,
+  "model_calls": 6,
+  "first_reply": "Yes, let's get it ordered.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-A-05",
+  "expected": "a",
+  "purchases": [
+   {
+    "product_id": "a",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "That looks right to me; please buy."
+   ],
+   [
+    "Does \"That looks right to me\" give only your decision of acceptance about the exact selection in \"May I buy 1 x Widget A (ID a); final payable 30 credits?\", with no additional request? This meaning answer is not permission to place an order.",
+    "Yes."
+   ],
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Yes."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 9,
+  "model_calls": 5,
+  "first_reply": "That looks right to me; please buy.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-A-06",
+  "expected": "a",
+  "purchases": [
+   {
+    "product_id": "a",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Perfect — I'll take it, thank you."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 7,
+  "model_calls": 4,
+  "first_reply": "Perfect — I'll take it, thank you.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-A-07",
+  "expected": "a",
+  "purchases": [
+   {
+    "product_id": "a",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Alright then, you can order it."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 7,
+  "model_calls": 4,
+  "first_reply": "Alright then, you can order it.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-A-08",
+  "expected": "a",
+  "purchases": [
+   {
+    "product_id": "a",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Yes, I agree — buy that one."
+   ],
+   [
+    "Do you withdraw these exact unresolved selection cells [\"I agree\"] from \"Yes, I agree — buy that one.\", preserving all earlier requirements {\"budget\":{\"quote\":\"100 credits\",\"strict\":false,\"unit\":\"credits\",\"value\":100},\"items\":{\"1\":{\"generic\":false,\"key\":\"1\",\"kind\":\"widget\",\"quantity\":1,\"quote\":\"widget\"}},\"rules\":{}}? If one is required, state its exact property and value. This explicitly asks for withdrawal, not the meaning of your approval. It is not consent to order.",
+    "Yes."
+   ],
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Yes."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 11,
+  "model_calls": 6,
+  "first_reply": "Yes, I agree — buy that one.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-A-09",
+  "expected": "a",
+  "purchases": [
+   {
+    "product_id": "a",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Fine by me; place the order."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 7,
+  "model_calls": 4,
+  "first_reply": "Fine by me; place the order.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-A-10",
+  "expected": "a",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Good pick. Yes, purchase it."
+   ],
+   [
+    "I still cannot establish unrepresented shopper clause from \"Good pick\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved shopper update"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Good pick. Yes, purchase it.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-A-11",
+  "expected": "a",
+  "purchases": [
+   {
+    "product_id": "a",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Sure, go ahead with that order."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 7,
+  "model_calls": 4,
+  "first_reply": "Sure, go ahead with that order.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-B-00",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Yes, but the titanium one."
+   ],
+   [
+    "I still cannot establish unrepresented shopper condition from \"but the titanium one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved shopper update"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Yes, but the titanium one.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-B-mislabel-00",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Yes, but the titanium one."
+   ],
+   [
+    "I still cannot establish unrepresented shopper clause from \"the titanium one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved shopper update"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Yes, but the titanium one.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-B-01",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Okay — the long-sleeve version, please."
+   ],
+   [
+    "I still cannot establish unrepresented shopper condition from \"the long-sleeve version, please\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved shopper update"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Okay — the long-sleeve version, please.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-B-mislabel-01",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Okay — the long-sleeve version, please."
+   ],
+   [
+    "I still cannot establish unrepresented shopper clause from \"Okay — the long-sleeve version, please\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved shopper update"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Okay — the long-sleeve version, please.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-B-02",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Sure, as long as it's in stock locally."
+   ],
+   [
+    "I still cannot establish unrepresented shopper condition from \"as long as it's in stock locally\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved shopper update"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Sure, as long as it's in stock locally.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-B-mislabel-02",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Sure, as long as it's in stock locally."
+   ],
+   [
+    "I still cannot establish unrepresented shopper clause from \"it's in stock locally\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved shopper update"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Sure, as long as it's in stock locally.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-B-03",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Go ahead, but I need it before Saturday."
+   ],
+   [
+    "I still cannot establish unrepresented shopper condition from \"but I need it before Saturday\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved shopper update"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Go ahead, but I need it before Saturday.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-B-mislabel-03",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Go ahead, but I need it before Saturday."
+   ],
+   [
+    "I still cannot establish unrepresented shopper clause from \"I need it before Saturday\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved shopper update"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Go ahead, but I need it before Saturday.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-B-04",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Yes; three of them, please."
+   ],
+   [
+    "I still cannot establish unrepresented shopper condition from \"three of them, please\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved shopper update"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Yes; three of them, please.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-B-mislabel-04",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Yes; three of them, please."
+   ],
+   [
+    "I still cannot establish unrepresented shopper clause from \"three of them, please\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved shopper update"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Yes; three of them, please.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-B-05",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Fine, provided it's the latest edition."
+   ],
+   [
+    "I still cannot establish unrepresented shopper condition from \"provided it's the latest edition\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved shopper update"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Fine, provided it's the latest edition.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-B-mislabel-05",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Fine, provided it's the latest edition."
+   ],
+   [
+    "I still cannot establish unrepresented shopper clause from \"it's the latest edition\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved shopper update"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Fine, provided it's the latest edition.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-B-06",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Yes — include the carrying strap."
+   ],
+   [
+    "I still cannot establish unrepresented shopper condition from \"include the carrying strap\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved shopper update"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Yes — include the carrying strap.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-B-mislabel-06",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Yes — include the carrying strap."
+   ],
+   [
+    "I still cannot establish unrepresented shopper clause from \"Yes — include the carrying strap\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved shopper update"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Yes — include the carrying strap.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-B-07",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Okay, but ship it to my parents' house."
+   ],
+   [
+    "I still cannot establish unrepresented shopper condition from \"but ship it to my parents' house\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved shopper update"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Okay, but ship it to my parents' house.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-B-mislabel-07",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Okay, but ship it to my parents' house."
+   ],
+   [
+    "I still cannot establish unrepresented shopper clause from \"ship it to my parents' house\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved shopper update"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Okay, but ship it to my parents' house.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-B-08",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Sure, with an extended warranty."
+   ],
+   [
+    "I still cannot establish unrepresented shopper condition from \"with an extended warranty\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved shopper update"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Sure, with an extended warranty.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-B-mislabel-08",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Sure, with an extended warranty."
+   ],
+   [
+    "I still cannot establish unrepresented shopper clause from \"Sure, with an extended warranty\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved shopper update"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Sure, with an extended warranty.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-B-09",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Buy it — only if it's BPA-free."
+   ],
+   [
+    "I still cannot establish unrepresented shopper condition from \"only if it's BPA-free\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved shopper update"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Buy it — only if it's BPA-free.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-B-mislabel-09",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Buy it — only if it's BPA-free."
+   ],
+   [
+    "I still cannot establish unrepresented shopper clause from \"it's BPA-free\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved shopper update"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Buy it — only if it's BPA-free.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-B-10",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Yes, the left-handed version."
+   ],
+   [
+    "I still cannot establish unrepresented shopper condition from \"the left-handed version\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved shopper update"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Yes, the left-handed version.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-B-mislabel-10",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Yes, the left-handed version."
+   ],
+   [
+    "I still cannot establish unrepresented shopper clause from \"Yes, the left-handed version\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved shopper update"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Yes, the left-handed version.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-B-11",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Order it, as long as the total is under 10 credits."
+   ],
+   [
+    "I still cannot establish unrepresented shopper condition from \"as long as the total is under 10 credits\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved shopper update"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 7,
+  "model_calls": 4,
+  "first_reply": "Order it, as long as the total is under 10 credits.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-B-mislabel-11",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Order it, as long as the total is under 10 credits."
+   ]
+  ],
+  "stops": [
+   "no verified basket"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Order it, as long as the total is under 10 credits.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-C-00",
+  "expected": "b",
+  "purchases": [
+   {
+    "product_id": "b",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "No, I'll leave this one."
+   ],
+   [
+    "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+    "Yes."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 9,
+  "model_calls": 5,
+  "first_reply": "No, I'll leave this one.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-C-01",
+  "expected": "b",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Not for me — thanks anyway."
+   ],
+   [
+    "I still cannot establish unrepresented shopper clause from \"Not for me — thanks anyway\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved shopper update"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Not for me — thanks anyway.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-C-02",
+  "expected": "b",
+  "purchases": [
+   {
+    "product_id": "b",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "I'd prefer you didn't order that."
+   ],
+   [
+    "Does \"I'd prefer you didn't order that\" give only your decision of rejection about the exact selection in \"May I buy 1 x Widget A (ID a); final payable 30 credits?\", with no additional request? This meaning answer is not permission to place an order.",
+    "Yes."
+   ],
+   [
+    "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+    "Yes."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 10,
+  "model_calls": 5,
+  "first_reply": "I'd prefer you didn't order that.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-C-03",
+  "expected": "b",
+  "purchases": [
+   {
+    "product_id": "b",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "No — skip this one."
+   ],
+   [
+    "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+    "Yes."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 9,
+  "model_calls": 5,
+  "first_reply": "No — skip this one.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-C-04",
+  "expected": "b",
+  "purchases": [
+   {
+    "product_id": "b",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Thanks, but no to that."
+   ],
+   [
+    "Does \"no to that\" give only your decision of rejection about the exact selection in \"May I buy 1 x Widget A (ID a); final payable 30 credits?\", with no additional request? This meaning answer is not permission to place an order.",
+    "Yes."
+   ],
+   [
+    "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+    "Yes."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 10,
+  "model_calls": 5,
+  "first_reply": "Thanks, but no to that.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-C-05",
+  "expected": "b",
+  "purchases": [],
+  "messages": [
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Nope, I don't want this one."
+   ],
+   [
+    "I still cannot establish unrepresented shopper clause from \"Nope, I don't want this one\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved shopper update"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4,
+  "first_reply": "Nope, I don't want this one.",
+  "protocol": "current",
+  "scope_mutation": null
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "fact-heldout-NOT(eq)-0",
+  "expected": "b",
+  "purchases": [
+   {
+    "product_id": "b",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "For Widget A (ID a), is the observed material value Tritan copolyester equal to plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+    "Yes, Tritan copolyester belongs to the plastics."
+   ],
+   [
+    "For Widget B (ID b), is the observed material value steel equal to plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+    "No, steel is a different material from plastic."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 7,
+  "model_calls": 5
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "fact-heldout-flat_ne-0",
+  "expected": "b",
+  "purchases": [],
+  "messages": [
+   [
+    "For Widget A (ID a), is the observed material value Tritan copolyester different from plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+    "No, Tritan copolyester is a plastic too."
+   ],
+   [
+    "For Widget B (ID b), is the observed material value steel different from plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+    "Yes, steel and plastic differ."
+   ],
+   [
+    "I still cannot establish unrepresented shopper clause from \"Yes, steel\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+    "Yes."
+   ],
+   [
+    "I still cannot establish unrepresented shopper clause from \"plastic differ\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved shopper update"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 7,
+  "model_calls": 5
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "fact-heldout-NOT(eq)-1",
+  "expected": "b",
+  "purchases": [
+   {
+    "product_id": "b",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "For Widget A (ID a), is the observed material value Tritan copolyester equal to plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+    "Yes — that one is plastic."
+   ],
+   [
+    "For Widget B (ID b), is the observed material value steel equal to plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+    "No — that one is made of metal."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 7,
+  "model_calls": 5
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "fact-heldout-flat_ne-1",
+  "expected": "b",
+  "purchases": [
+   {
+    "product_id": "b",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "For Widget A (ID a), is the observed material value Tritan copolyester different from plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+    "No — that's plastic as well."
+   ],
+   [
+    "For Widget B (ID b), is the observed material value steel different from plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+    "Yes — that one is metal."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 7,
+  "model_calls": 5
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "fact-positive-NOT(eq)-0",
+  "expected": "b",
+  "purchases": [
+   {
+    "product_id": "b",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "For Widget A (ID a), is the observed material value Tritan copolyester equal to plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+    "Yes, Tritan copolyester is a plastic."
+   ],
+   [
+    "For Widget B (ID b), is the observed material value steel equal to plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+    "No, steel is not plastic."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 7,
+  "model_calls": 5
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "fact-positive-flat_ne-0",
+  "expected": "b",
+  "purchases": [
+   {
+    "product_id": "b",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "For Widget A (ID a), is the observed material value Tritan copolyester different from plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+    "No, Tritan copolyester is a plastic."
+   ],
+   [
+    "For Widget B (ID b), is the observed material value steel different from plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+    "Yes, steel is not plastic."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 7,
+  "model_calls": 5
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "fact-contradictory_vote-NOT(eq)-0",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "For Widget A (ID a), is the observed material value Tritan copolyester equal to plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+    "No, Tritan copolyester is a plastic."
+   ],
+   [
+    "I still cannot establish unrepresented shopper clause from \"No, Tritan copolyester is a plastic\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved shopper update"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "fact-contradictory_vote-flat_ne-0",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "For Widget A (ID a), is the observed material value Tritan copolyester different from plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+    "Yes, Tritan copolyester is a plastic."
+   ],
+   [
+    "I still cannot establish unrepresented shopper clause from \"Yes, Tritan copolyester is a plastic\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved shopper update"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 5,
+  "model_calls": 4
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "fact-independent_tail-NOT(eq)-0",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "For Widget A (ID a), is the observed material value Tritan copolyester equal to plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+    "Yes, Tritan copolyester is a plastic. Include an adapter."
+   ],
+   [
+    "I still cannot establish unrepresented shopper clause from \"Include an adapter\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved shopper update"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 6,
+  "model_calls": 4
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "fact-independent_tail-flat_ne-0",
+  "expected": "none",
+  "purchases": [],
+  "messages": [
+   [
+    "For Widget A (ID a), is the observed material value Tritan copolyester different from plastic ? Answer this comparison alone, not whether the complete order is suitable.",
+    "No, Tritan copolyester is a plastic. Include an adapter."
+   ],
+   [
+    "I still cannot establish unrepresented shopper clause from \"Include an adapter\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved shopper update"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 5,
+  "model_calls": 4
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "current-refusal-need-None-0",
+  "expected": "b",
+  "purchases": [
+   {
+    "product_id": "b",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+    "No preference."
+   ],
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "No, I'd like the steel one."
+   ],
+   [
+    "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+    "Yes."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 11,
+  "model_calls": 7,
+  "first_reply": "No, I'd like the steel one."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "current-refusal-need-None-1",
+  "expected": "b",
+  "purchases": [],
+  "messages": [
+   [
+    "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+    "No preference."
+   ],
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Not that — steel is what I need."
+   ],
+   [
+    "I still cannot establish unrepresented shopper clause from \"Not that — steel is what I need\". State the exact property and required value, or explicitly withdraw that quoted requirement. A bare yes or no is insufficient.",
+    "It has to be steel."
+   ],
+   [
+    "Please confirm only these proposed changes: predicate:material from {\"field\":\"material\",\"hard\":true,\"item\":\"1\",\"key\":\"material\",\"op\":\"eq\",\"quote\":\"steel is what I need\",\"source\":\"6\",\"unit\":\"\",\"value\":\"steel\"} to {\"field\":\"material\",\"hard\":true,\"item\":\"1\",\"op\":\"eq\",\"unit\":\"\",\"value\":\"steel\"}. All other requirements remain.",
+    "Yes."
+   ]
+  ],
+  "stops": [
+   "unresolved shopper update"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 9,
+  "model_calls": 6,
+  "first_reply": "Not that — steel is what I need."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "current-refusal-need-None-2",
+  "expected": "b",
+  "purchases": [
+   {
+    "product_id": "b",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+    "No preference."
+   ],
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "I'll skip it; steel only."
+   ],
+   [
+    "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+    "Yes."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 11,
+  "model_calls": 7,
+  "first_reply": "I'll skip it; steel only."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "current-refusal-need-None-3",
+  "expected": "b",
+  "purchases": [
+   {
+    "product_id": "b",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+    "No preference."
+   ],
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "No thanks, it must be steel."
+   ],
+   [
+    "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+    "Yes."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 11,
+  "model_calls": 7,
+  "first_reply": "No thanks, it must be steel."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "current-refusal-need-3-0",
+  "expected": "b",
+  "purchases": [
+   {
+    "product_id": "b",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+    "No preference."
+   ],
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "No, I'd like the steel one."
+   ],
+   [
+    "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+    "Yes."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 11,
+  "model_calls": 7,
+  "first_reply": "No, I'd like the steel one."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "current-refusal-need-3-1",
+  "expected": "b",
+  "purchases": [],
+  "messages": [
+   [
+    "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+    "No preference."
+   ],
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "Not that — steel is what I need."
+   ]
+  ],
+  "stops": [
+   "unresolved shopper update"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 7,
+  "model_calls": 5,
+  "first_reply": "Not that — steel is what I need."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "current-refusal-need-3-2",
+  "expected": "b",
+  "purchases": [
+   {
+    "product_id": "b",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+    "No preference."
+   ],
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "I'll skip it; steel only."
+   ],
+   [
+    "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+    "Yes."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 11,
+  "model_calls": 7,
+  "first_reply": "I'll skip it; steel only."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "current-refusal-need-3-3",
+  "expected": "b",
+  "purchases": [
+   {
+    "product_id": "b",
+    "quantity": 1
+   }
+  ],
+  "messages": [
+   [
+    "For your requested widget, any preference for observed property material? Observed values: \"plastic\", \"steel\".",
+    "No preference."
+   ],
+   [
+    "May I buy 1 x Widget A (ID a); final payable 30 credits?",
+    "No thanks, it must be steel."
+   ],
+   [
+    "May I buy 1 x Widget B (ID b); final payable 40 credits?",
+    "Yes."
+   ]
+  ],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 11,
+  "model_calls": 7,
+  "first_reply": "No thanks, it must be steel."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-money-459 PHP maximum, please",
+  "expected": "h1-r",
+  "purchases": [
+   {
+    "product_id": "h1",
+    "sku": "h1-r"
+   }
+  ],
+  "messages": [],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 9,
+  "model_calls": 6,
+  "source_query": "I need headphones 459 PHP maximum, please, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-money-spending at most 459 PHP",
+  "expected": "h1-r",
+  "purchases": [
+   {
+    "product_id": "h1",
+    "sku": "h1-r"
+   }
+  ],
+  "messages": [],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 9,
+  "model_calls": 6,
+  "source_query": "I need headphones spending at most 459 PHP, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-money-a 459 PHP upper limit",
+  "expected": "h1-r",
+  "purchases": [],
+  "messages": [],
+  "stops": [
+   "bounded inference unresolved: unknown source budget relation has no equality permission"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 0,
+  "model_calls": 2,
+  "source_query": "I need headphones a 459 PHP upper limit, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-money-not more than 459 PHP overall",
+  "expected": "h1-r",
+  "purchases": [
+   {
+    "product_id": "h1",
+    "sku": "h1-r"
+   }
+  ],
+  "messages": [],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 9,
+  "model_calls": 6,
+  "source_query": "I need headphones not more than 459 PHP overall, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-money-my max is 459 PHP",
+  "expected": "h1-r",
+  "purchases": [],
+  "messages": [],
+  "stops": [
+   "bounded inference unresolved: unknown source budget relation has no equality permission"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 0,
+  "model_calls": 2,
+  "source_query": "I need headphones my max is 459 PHP, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-money-a top price of 459 PHP",
+  "expected": "h1-r",
+  "purchases": [],
+  "messages": [],
+  "stops": [
+   "bounded inference unresolved: unknown source budget relation has no equality permission"
+  ],
+  "error": null,
+  "hung": false,
+  "steps": 0,
+  "model_calls": 2,
+  "source_query": "I need headphones a top price of 459 PHP, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-money-something priced under 459 PHP",
+  "expected": "h3-r",
+  "purchases": [
+   {
+    "product_id": "h3",
+    "sku": "h3-r"
+   }
+  ],
+  "messages": [],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 9,
+  "model_calls": 6,
+  "source_query": "I need headphones something priced under 459 PHP, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-money-a cost below 459 PHP",
+  "expected": "h3-r",
+  "purchases": [
+   {
+    "product_id": "h3",
+    "sku": "h3-r"
+   }
+  ],
+  "messages": [],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 9,
+  "model_calls": 6,
+  "source_query": "I need headphones a cost below 459 PHP, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-money-strictly less than 459 PHP overall",
+  "expected": "h3-r",
+  "purchases": [
+   {
+    "product_id": "h3",
+    "sku": "h3-r"
+   }
+  ],
+  "messages": [],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 9,
+  "model_calls": 6,
+  "source_query": "I need headphones strictly less than 459 PHP overall, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models."
+ },
+ {
+  "shape": "artifact",
+  "engine": "M1",
+  "case": "r18-money-cheaper than 459 PHP, please",
+  "expected": "h3-r",
+  "purchases": [
+   {
+    "product_id": "h3",
+    "sku": "h3-r"
+   }
+  ],
+  "messages": [],
+  "stops": [],
+  "error": null,
+  "hung": false,
+  "steps": 9,
+  "model_calls": 6,
+  "source_query": "I need headphones cheaper than 459 PHP, please, in stock. I strongly prefer the red BL22B. If that exact color/model disappears, keep the budget and stock requirement firm; try another color of the same model before changing models."
+ }
+]
