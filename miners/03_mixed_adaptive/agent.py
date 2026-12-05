@@ -3286,9 +3286,9 @@ class LivePlan:
         parts=record['parts'];votes=[part['kind']=='accept' for part in parts if part['kind'] in {'accept','reject'}]
         if any(isinstance(part.get('meaning'),dict) and (part['meaning'].get('unknown') is True or part['meaning'].get('conditional') is True or part['meaning'].get('residuals') or part['meaning'].get('residual_spans')) for part in parts):return
         if votes and len(set(votes))==1 and all(part['kind'] in {'accept','reject','neutral'} for part in parts):
-            self.retain_reply_arguments(source_id,text,votes[0])
             scope=self.sources[source_id].get('reply_scope')
             if not scope or record.get('proposition')!=scope:return
+            self.retain_reply_arguments(source_id,text,votes[0])
             if votes[0] and re.search(r"\b(?:not|never|cannot|refuse|reject|decline)\b|n't\b",text,re.I):return
             # Material diagnostics veto a binary role proposal. The existing
             # narrow deictic imperative ambiguity remains a recoverable case.
