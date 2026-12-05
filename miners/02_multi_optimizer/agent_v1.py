@@ -19,7 +19,7 @@ import time
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = 'multi_optimizer'
-IMPLEMENTATION_ID = 'multi_optimizer.basket_frontier.v11'
+IMPLEMENTATION_ID = 'multi_optimizer.basket_frontier.v12'
 MISSING = object()
 
 
@@ -400,6 +400,10 @@ def selection_cell(source,decision):
         return {'frame':'decline_selection','subject':'selection'} if not decision else None
     if re.fullmatch(r'(?:sounds|looks|seems|feels) like a (?:good )?(?:plan|deal)|(?:this|that|it)(?: one)? works (?:perfectly|nicely|well)',body):
         return {'frame':'subjective_appraisal','subject':'selection'} if decision else None
+    addressee=re.fullmatch(r"you(?: are|'re) ([a-z]+) to (?:go|proceed)",body)
+    if addressee and selection_sign(addressee[1]) is True:return {'frame':'addressee_authority','subject':'selection'} if decision else None
+    if re.fullmatch(r'i (?:will|would) go with (?:your|the|this|that) (?:pick|choice|selection|proposal)',body):return {'frame':'adopt_recommendation','subject':'selection'} if decision else None
+    if head in {'decline','reject'} and argument in objects:return {'frame':'reject_closed_selection','subject':'selection'} if not decision else None
     if head in commands and (not argument or argument in objects) or operation in {'place the order','place this order','place that order','order away'}:
         return {'frame':'purchase_permission','subject':'selection'} if decision else None
     movement=re.fullmatch(r'(?:go (?:ahead|on)(?: then)?|proceed)(?: (?:with )?(.+))?|go for (.+)',operation)
@@ -477,10 +481,18 @@ def material_instruction(part,event,claims,offers=()):
         surface=re.sub(r"\b(that|this|it)'s\b",r'\1 is',surface)
         # A copular identity modifier belongs to the closed deictic noun
         # phrase; it is not an unbound manner of carrying out a purchase.
-        if re.fullmatch(r'(?:this|that|it)(?: one)? is (?:[a-z]+ly )?(?:the )?one',surface):continue
+        if re.fullmatch(r'(?:this|that|it)(?: one)? is (?:[a-z]+ly )?(?:not )?(?:the )?one(?: for (?:me|us))?',surface):continue
+        # An identifying modifier is an independent selection cell; a vote
+        # cannot establish its field or erase it when observations lack it.
+        nominal=re.search(r'\b(?:the|my|our|this|that) +(?!(?:one|ones)\b)[^.!?;\n]+? +(?:one|ones)\b',surface)
+        if nominal:return True
+        if re.search(r'\b(?:the|this|that) +ones? +(?:that|which) +(?:is|are|has|have)\b',surface):return True
         if command_present and re.match(r'^(?:this|that|it)(?: one)? is [a-z]',surface):return True
         if re.search(r'\b[a-z]+ly\b',surface):return True
         if re.search(r'\b[a-z]+ing (?:this|that|it)(?: (?:one|selection|order|proposal))?\b',surface):return True
+    if frames and all(frame is not None for frame in frames):
+        seen=[literal for offer in offers for field,value in offer['fields'].items() if not field.startswith('@') for literal in (field.replace('_',' '),value if isinstance(value,str) else '')]
+        if not any(literal and re.search(r'(?<!\w)'+re.escape(literal)+r'(?!\w)',part,re.I) for literal in seen):return False
     argument_frame=re.sub(r'\bto (?:buy|order|purchase|acquire|obtain|get|take|pick|choose|select) (?:this|that|it)(?: one| selection| order| proposal)?\b','',form)
     imperative=re.match(r'^please ([a-z]+)\b',form)
     if imperative and imperative[1] not in {'buy','order','purchase','acquire','obtain','get','take','pick','choose','select','go','proceed'}:return True
@@ -605,6 +617,8 @@ def instruction_shape(part,coordinates,labels=()):
     if re.fullmatch(r'(?:the\s+)?COORD\s+(?:version|variant|option|one)\s+is\s+what\s+I\s+need[ .!]*|I\s+am\s+looking\s+for\s+COORD[ .!]*',residue.strip(),re.I):return True
     coordinate_choice=re.fullmatch(r"(?:go for|go with|I(?: would|'d) rather (?:have|pick|choose))\s+(?:the\s+)?COORD(?:\s+one)?(?:\s+instead)?[ .!]*",residue.strip(),re.I)
     if coordinate_choice:return True
+    recipient_choice=re.fullmatch(r'(?:get|find|choose|select|bring) +(me|us) +(?:the +)?COORD(?: +(?:one|version|variant|option))?[ .!]*',residue.strip(),re.I)
+    if recipient_choice:return True
     # These are grammatical arguments/operators around a witnessed coordinate,
     # not a permitted vocabulary for arbitrary unrepresented shopper clauses.
     residue=re.sub(r"\b(?:i|we|my|our|your|it|its|this|that|one|SUBJECT|yes|no|sure|okay|ok|oh|please|thanks|thank you|actually|exactly|really|still|only|though|instead|a|an|the|new|is|are|be|has|have|do|does|to|must|should|need|needs|want|wants|require|requires|required|would like|would prefer|would want|as long as|provided|assuming|make sure|unless|if|for|in|of|not|without|different from|rather than|from|at or|never|at least|at most|no less than|no more than|less than|more than|up to|short of|mark|under|below|within|and|but|also|remains|stays|keep|prefer|optional|essential|drop|withdraw|remove|anymore|no longer|matter|change|replace|set|make|buy|order|budget|total|price|now|made|cost|costs|requirement|requirements|say|buying|soft|hard|nonessential|alternative)\b",' ',residue,flags=re.I)
@@ -1841,7 +1855,9 @@ class BasketFrontierAgent:
                 if validator:validator(answer)
                 return answer
             except (ValueError,TypeError,KeyError,IndexError,AttributeError) as exc:
-                last=str(exc);messages[-1]={'role':'user','content':stable({**data,'repair':{'detail':last[:1200],'instruction':'Repair this sourced obligation without dropping uncertainty or a hard clause.'}})}
+                last=str(exc);repair={'detail':last[:1200],'instruction':'Repair this sourced obligation without dropping uncertainty or a hard clause.'}
+                if purpose=='compile' and hasattr(exc,'spending_diagnostic'):repair['spending_diagnostic']=exc.spending_diagnostic
+                messages[-1]={'role':'user','content':stable({**data,'repair':repair})}
             finally:self.emit('inference',purpose=purpose,model=model,thinking_requested=False,**self.policy.account(body,body is not None,explicit))
         raise ValueError('bounded inference unresolved: '+last)
 
@@ -2337,9 +2353,35 @@ class BasketFrontierAgent:
                 if concrete and marker not in self.searches:self.searches.add(marker);self.refinements+=1;self.call(action,concrete);return True
         return False
 
+    def validate_request(self, proposal):
+        """Diagnose only a validated monetary gap within the existing retry.
+
+        A probe ledger has no tool effects. The next compiler answer may add
+        exact monetary source structure, while all original cells stay fixed.
+        Repeated unsupported complete records still fail before discovery.
+        """
+        frozen=getattr(self,'compiled_money_cells',None)
+        if frozen is not None:
+            remainder={key:value for key,value in proposal.items() if key!='money_uncertainty'}
+            if remainder!=frozen:raise ValueError('money diagnostic cannot rewrite other request cells')
+            return FrontierLedger(self.request,self.tools,proposal,recover_money=True)
+        try:return FrontierLedger(self.request,self.tools,proposal,recover_money=True)
+        except ValueError as failure:
+            if not isinstance(proposal,dict) or proposal.get('money_uncertainty') is not None or not proposal.get('budget'):raise
+            probe=deepcopy(proposal);probe['money_uncertainty']={'quote':self.request}
+            try:ledger=FrontierLedger(self.request,self.tools,probe,recover_money=True)
+            except (ValueError,KeyError,TypeError,AttributeError):raise failure
+            if not any(cell.get('monetary_gap') for cell in ledger.pending):raise failure
+            self.compiled_money_cells=deepcopy(proposal)
+            error=ValueError('money operator needs a scoped source-debt repair; all other validated cells must remain')
+            error.spending_diagnostic={'request':self.request,'compiled_budget':deepcopy(proposal['budget']),
+                'retained_digest':hashlib.sha256(stable(proposal).encode()).hexdigest(),
+                'required':'Add only money_uncertainty with quote equal to the complete actual monetary source clause and every literal monetary operand. Never default an unknown relation to a ceiling. Preserve all original fields; bounded shopper clarification is still required.'}
+            raise error
+
     def run(self):
         self.emit('inference_policy',thinking_requested=False,reference_model_ignored=bool(getenv('SANDBOX_MODEL')),pin=bool(self.policy.pin))
-        contract=self.infer('compile',{'request':self.request,'tools':self.tools,'opening':self.view.get('opening')},validator=lambda c:FrontierLedger(self.request,self.tools,c,recover_money=True));self.state=FrontierLedger(self.request,self.tools,contract,recover_money=True)
+        contract=self.infer('compile',{'request':self.request,'tools':self.tools,'opening':self.view.get('opening')},validator=self.validate_request);self.state=FrontierLedger(self.request,self.tools,contract,recover_money=True)
         # Opening facts do not receive shopper authority from a model label.
         openings=[claim for claim in contract.get('opening_claims',[]) if in_source(claim.get('quote'),path_read(self.view.get('opening'),claim.get('path')))]
         progress=None;idle=0

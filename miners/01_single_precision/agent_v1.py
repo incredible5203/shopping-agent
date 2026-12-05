@@ -22,7 +22,7 @@ from decimal import Decimal, InvalidOperation
 from src.agent.proxy_client import ProxyClient
 
 BUILD_FAMILY = "single_precision"
-IMPLEMENTATION_ID = "single_precision.obligation_graph.v11"
+IMPLEMENTATION_ID = "single_precision.obligation_graph.v12"
 ABSENT = object()
 
 
@@ -512,7 +512,12 @@ class PrecisionProofs:
         supplied = raw.get("money_debts")
         self.monetary_nodes = debts if money_partial and isinstance(supplied, list) and bool(supplied) and len(supplied) == len(debts) and all(isinstance(row, dict) and row.get("quote") == node["source"] and decimal(row.get("amount")) == node["number"] and row.get("unit") == node["currency"] for row, node in zip(supplied, debts)) else []
         self.monetary_requirements = [copy.deepcopy(node["prior_edge"]) for node in self.monetary_nodes if node.get("prior_edge")]
-        if self.foreign_financial_operand(self.query) or self.unproved_money_relation(self.query) and not self.monetary_nodes or money_partial and not self.monetary_nodes:
+        if self.foreign_financial_operand(self.query):
+            raise ValueError("unrepresented_money_unit")
+        if self.unproved_money_relation(self.query) and not self.monetary_nodes:
+            self.compile_diagnostic = {"reason": "monetary_relation_verification", "money_debts": [{"quote": node["source"], "amount": str(node["number"]), "unit": node["currency"]} for node in debts], "instruction": "Only monetary verification failed after the other request gates. Use the existing validated money-only partial protocol if these exact source relations remain uncertain: complete:false, coverage_complete:true, partial_reason:monetary_relation, matching money_debts, complete source coverage and unresolved budget-only clauses. Preserve every independent operand, requirement and procedure; never guess inclusive strictness."}
+            raise ValueError("unrepresented_money_relation")
+        if money_partial and not self.monetary_nodes:
             raise ValueError("unrepresented_money_relation")
         source_edges = self.monetary_comparisons(self.query)
         if source_edges:
@@ -2200,6 +2205,15 @@ class PrecisionProofs:
                                 arguments = terms[verb_index+1:]
                                 if all(t in {"us", "me", "them", "it", "again", "often", "sometimes", "always"} or re.fullmatch(r"[a-z]+ly", t) for t in arguments):
                                     return True
+                    # An explicitly owned personal locative explains only the
+                    # property change already proved for this live question.
+                    # No noun object, number, future/modal or sibling predicate
+                    # can be consumed by this complete grammatical relation.
+                    if len(terms) >= 5 and terms[0] in {"as", "because", "since"} and terms[1] in {"i", "we"} and re.fullmatch(r"[a-z]+", terms[2]) and terms[3] in {"from", "at"}:
+                        location = terms[4:]
+                        if location[:1] in [["my"], ["our"], ["the"]]: location = location[1:]
+                        if 1 <= len(location) <= 2 and all(re.fullmatch(r"[a-z]+", term) for term in location) and not self.directive_form(content):
+                            return True
             if node.get("kind") == "answer" and node.get("targets") and proposition.get("id") not in node["targets"]:
                 return False
         replies = [entry for entry in reading.get("answers", []) if isinstance(entry, dict) and entry.get("id") == proposition.get("id") and type(entry.get("answer")) is bool and entry.get("quote") == source]
@@ -2589,6 +2603,7 @@ class PrecisionProofs:
             role_argument |= re.fullmatch(r"(?:this|that)(?:'s| is)\s+(?:exactly\s+)?the one", words, re.I) is not None
             role_argument |= re.fullmatch(r"(?:buy|purchase|order)\s+(?:away|on|ahead)", words, re.I) is not None and not tokens[-1].endswith("ly")
             role_argument |= re.fullmatch(r"sounds\s+[a-z]+\s+to\s+(?:me|us)", words, re.I) is not None
+            role_argument |= re.fullmatch(r"you(?:'re| are)\s+[a-z]+\s+to\s+(?:go|proceed)", words, re.I) is not None
             role_argument |= self.appraisal_edge(words) or self.proposed_action_owner(words, proposition) or self.rejection_edge(words, proposition, interpretation)
             if not role_argument and not context:
                 if re.search(r"\b(?:it|this|that|one|they)(?:\x27s| is| are| has| have| looks| seems)\s+",words,re.I):
@@ -2607,7 +2622,7 @@ class PrecisionProofs:
             if context:
                 if set(tokens)&{"insist","depends","depend","dependence","condition","requirement","obligation","expect","request","necessary","mandatory"}:
                     return None
-                if not re.match(r"(?:because\s+)?(?:I|we|my|our)\b",words,re.I) or re.search(r"\b(?:will|shall|with|without|in|by|before|after|including|includes?|contains?|supports?|requires?)\b|\d",words,re.I):
+                if not re.match(r"(?:(?:because|since|as)\s+)?(?:I|we|my|our)\b",words,re.I) or re.search(r"\b(?:will|shall|with|without|in|by|before|after|including|includes?|contains?|supports?|requires?)\b|\d",words,re.I):
                     return None
         return {"edge": "explanation" if context else "decision", "gaps": list(gaps), "source": self.step, "literal": source, "question": copy.deepcopy(proposition), "request": self.request_stamp(), "revision": self.revision, "selection": self.semantic_selection(proposition), "decision": next(iter(decisions)) if len(decisions)==1 else None, "updates": copy.deepcopy(updates)}
 
@@ -2655,6 +2670,19 @@ class PrecisionProofs:
             role_edges.extend(concepts)
         return bool(role_edges)
 
+    def withdrawal_response(self, text, proposition):
+        identifier = str(proposition.get("id", ""))
+        if proposition.get("propositions") != ["revision_confirmation"] or proposition.get("root_kind") != "condition" or not identifier.startswith("withdraw:condition:"):
+            return None
+        origin = self.pending.get(identifier[len("withdraw:"):], {})
+        root = proposition.get("root")
+        if not origin.get("retried") or origin.get("root") != root or self.followups["root:"+root] != 1 or not origin.get("text") or origin["text"] not in proposition.get("message", ""):
+            return None
+        fragments = [re.sub(r"^(?:yes|sure|okay|ok)\b[ ,:]*", "", phrase, flags=re.I).strip() for phrase in self.source_parts(text)]
+        withdrawal = r"(?:please\s+)?withdraw\s+(?:it|that|this|that condition|this condition)"
+        discourse = r"(?:it|that|this)\s+(?:was|is)\s+(?:(?:just|only|merely)\s+)?(?:context|background|an? explanation|an? aside)"
+        return True if sum(bool(re.fullmatch(withdrawal, phrase, re.I)) for phrase in fragments) == 1 and all(not phrase or re.fullmatch(withdrawal, phrase, re.I) or re.fullmatch(discourse, phrase, re.I) for phrase in fragments) else None
+
     def ask(self, key, message, question, on_yes=None, on_no=None):
         question = {**question, "id": key, "message": message}
         question.setdefault("root", digest((key, self.revision)))
@@ -2691,6 +2719,9 @@ class PrecisionProofs:
         property_question = "field" in question and "observed_property" in question.get("propositions", [])
         if simple in {"yes", "true", "no", "false"} and not property_question:
             answer = simple in {"yes", "true"}
+            interpretation = {"changes": [], "conditions": []}
+        elif self.withdrawal_response(text, question) is True:
+            answer = True
             interpretation = {"changes": [], "conditions": []}
         elif self.meaning_response_edge(text, question):
             answer = True

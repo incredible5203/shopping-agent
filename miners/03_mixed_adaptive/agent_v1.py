@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 BUILD_FAMILY = 'mixed_adaptive'
-IMPLEMENTATION_ID = 'mixed_adaptive.transaction_workflow.v11'
+IMPLEMENTATION_ID = 'mixed_adaptive.transaction_workflow.v12'
 
 import copy
 import itertools
@@ -405,6 +405,7 @@ class TransactionWorkflow:
         self.refused_baskets = set()
         self.response_commitments = {}
         self.transaction_debts = {}
+        self.selection_arguments = {}
         self.response_unknown = {}
         self.action_ambiguities = {}
         self.semantic_reasks = set()
@@ -475,6 +476,7 @@ class TransactionWorkflow:
             self.reduce(update)
         for disposition in proposal.get('dispositions',[]):self.disposition(disposition)
         self.register_financial_unknown(proposal.get('financial_unknown',[]))
+        self.retain_uncertified_limit()
         for label in proposal.get('profile',[]):
             key = next((key for key in self.listings if key[0] == str(label.get('id')) and (label.get('sku') is None or key[1]==str(label.get('sku')))),None)
             fields = label.get('fields')
@@ -1480,6 +1482,10 @@ class TransactionWorkflow:
             if not isinstance(value,str):
                 if self.source_decisions.get(source):self.pending.pop(source,None)
                 continue
+            if source in self.selection_arguments:
+                obligation=self.selection_arguments[source]
+                self.pending[source]={'kind':'source_arguments','material':True,'value':obligation['text'],'units':copy.deepcopy(obligation['units']),'reason':'An act meaning vote cannot discharge a separate selection argument.'}
+                continue
             local_update=source in self.transaction_debts and bool(self.source_decisions.get(source))
             if self.response_unknown.get(source)==value and not local_update:
                 self.pending[source]={'kind':'semantic_unknown','material':True,'value':value,'reason':'The scoped model retains unresolved meaning.'}
@@ -1608,11 +1614,11 @@ class TransactionWorkflow:
                     if before[:1] and before[0] in {'please','kindly'}:before=before[1:]
                     if before[:1] and before[0] in {'definitely','preferably','ideally'}:before=before[1:]
                     if before[-1:] in (['a'],['an']):before=before[:-1]
-                    if before[:1] in (["i'd"],):before=['i','would']+before[1:]
+                    if before[:1] in (["i'd"],["i'll"]):before=['i','will' if before[0]=="i'll" else 'would']+before[1:]
                     allowed_prefix=before in ([],['make','it'],['make','this'],['make','that'],['it','must','be'],['choose'],['pick'],['go','with'])
                     if before[:1]==['i']:
                         stance=before[1:]
-                        if stance[:1]==['would']:stance=stance[1:]
+                        if stance[:1] in (['would'],['will']):stance=stance[1:]
                         allowed_prefix=stance in (['choose'],['pick'],['want'],['need'],['require'],['like'],['prefer'],['go','with'])
                     allowed_suffix=set(after)<=set(re.findall(r'[a-z0-9]+',str(field).lower()))|{'one','type','kind'}
                     supported=allowed_prefix and allowed_suffix
@@ -1864,7 +1870,7 @@ class TransactionWorkflow:
         if property_field is not None:
             stripped=text
             for value in choices:stripped=re.sub(r'(?<!\w)'+re.escape(str(value).casefold())+r'(?!\w)','',stripped)
-            stripped=re.sub(r"\b(?:it must be|i (?:need|want|require)|make (?:it|this|that))\b",'',stripped)
+            stripped=re.sub(r"\b(?:it must be|i(?:(?:'ll| will|'d| would))? (?:need|want|require)|make (?:it|this|that))\b",'',stripped)
             if re.search(r'\b(?:must|needs?|required|require|should|ensure|assuming|unless|provided|except)\b',stripped):return False
         clauses=[value.strip(' ,:') for value in re.split(r'[.!?;](?!\d)|[—–]|,\s*',text) if value.strip(' ,:')]
         for clause in clauses:
@@ -1928,7 +1934,12 @@ class TransactionWorkflow:
             for clause in re.split(r'[.!?;](?!\d)|\s+\b(?:and|but)\b\s+',piece['text']):
                 clause=clause.strip(' ,:').casefold().replace('’',"'")
                 if not clause:continue
-                if any(re.search(r'(?<!\w)'+re.escape(str(value).casefold())+r'(?!\w)',clause) for value in values):continue
+                bound=next((hit for value in values if (hit:=re.search(r'(?<!\w)'+re.escape(str(value).casefold())+r'(?!\w)',clause))),None)
+                if bound:
+                    if not self.optional_property_response(source,clause.replace(',', ' ')):
+                        unowned=clause[:bound.start()]+' '+clause[bound.end():]
+                        if re.search(r'\d|\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten)\b|\b(?:at|from|before|after|until|by|in|to|for|with|without|under|over|above|below|between)\s+\S',unowned):return False
+                    continue
                 if re.search("\\b(?:i|we)(?:(?:'d| would)|(?:'m| am| are))?\\s+(?:(?:really|also|still)\\s+)?(?:want|need|require|like|prefer|expect|request|insist|after)\\b",clause,re.I):return False
                 if self.property_explanation(clause) or transaction_act(clause)=='context':continue
                 words=set(re.findall(r'[a-z0-9]+',clause))
@@ -1964,6 +1975,8 @@ class TransactionWorkflow:
                 self.response_unknown[source]=text
                 self.explicit_response_unknown.add(source)
                 continue
+            if document.get('response_proposition') and document['response_proposition'].get('kind')!='meaning':
+                self.remember_selection_units(source,text,claims[0] if claims and len(set(claims))==1 else None)
             if (document.get('response_proposition') or {}).get('kind')=='meaning':
                 self.reduce_meaning_answer(source,entry,text,claims)
                 continue
@@ -2022,7 +2035,8 @@ class TransactionWorkflow:
         if votes[0] and re.search(r"\b(?:not|never|cannot|no)\b|n't\b",normalized):return
         if votes[0]:
             self.response_unknown.pop(origin,None);self.action_ambiguities.pop(origin,None)
-            self.transaction_debts.pop(origin,None);self.pending.pop(origin,None);self.resolved_sources.add(origin)
+            self.transaction_debts.pop(origin,None)
+            if origin not in self.selection_arguments:self.pending.pop(origin,None);self.resolved_sources.add(origin)
             if transition['direction']=='reject':
                 self.refused_baskets.add(self.basket_stamp(self.documents[origin].get('action',{}).get('lines',[])));self.approved=None
         self.resolved_sources.add(source)
@@ -2061,6 +2075,47 @@ class TransactionWorkflow:
             self.actual_cart,self.cart_stale,self.goals.get('items'),self.goals.get('currency'),self.goals.get('duties'),
             self.unknown_order,self.accepted_order))
 
+    def remember_selection_units(self, source, text, direction):
+        """A proposed workflow edge does not own detached source arguments."""
+        document=self.documents[source];selected={str(row['item']) for row in document.get('action',{}).get('lines',[])}
+        def represented(words):
+            supported=set()
+            for identifier,test in self.goals.get('tests',{}).items():
+                item=str(test.get('item'));tree=self.goals.get('logic',{}).get(item)
+                if item not in selected or test.get('hard',True) is not True:continue
+                if tree and identifier in self.atoms(tree) and not self.required_positive(tree,identifier):continue
+                if any(identifier in tier['conditions'] for fallback in self.goals.get('fallbacks',[]) for tier in fallback['tiers']):continue
+                expected=str(test.get('value','')).casefold()
+                if test.get('op','eq')=='eq' and words==expected or test.get('op') in {'ne','not_contains'} and words=='not '+expected:supported.add(item)
+            return bool(selected) and supported==selected
+        units=[];fragments=list(re.finditer(r'[^.!?;,—–]+',text));previous_act=False
+        observed=set()
+        for listing in self.listings.values():
+            if listing.get('opened'):
+                for field,value in listing.get('attributes',{}).items():observed.update(re.findall(r"[^\W\d_]+",str(field).casefold())+re.findall(r"[^\W\d_]+",str(value).casefold()))
+        for position,fragment in enumerate(fragments):
+            literal=' '.join(fragment[0].casefold().replace('’',"'").strip().split())
+            if not literal:continue
+            act=transaction_act(literal)
+            if type(act) is bool and direction is None:
+                previous_act=True;continue
+            if type(act) is bool and direction is not None and act is not direction:
+                units.append({'range':list(fragment.span()),'text':fragment[0],'role':'opposed_direction','direction':act});continue
+            if self.transaction_obligations(source,literal,direction) is not None or represented(literal):
+                previous_act=previous_act or type(act) is bool
+                continue
+            if re.fullmatch(r'(?:h+m+|m{2,}h*)',literal):continue
+            remainder=re.sub(r'^(?:yes|yeah|yep|sure|okay|ok|no|nope|nah)\s+','',literal)
+            words=set(re.findall(r"[^\W\d_]+",remainder))
+            connected={'i','me','my','we','us','you','your','it','this','that','they','those','these','is','are','be','was','were','will','would','can','may','do','go','buy','order','purchase','proceed','approve','authorize','consent','permission','refuse','reject','decline','looks','sounds','look','sound'}
+            detached=bool(words and not words&connected and re.fullmatch(r"[\w\s'’/&()+:-]+",remainder))
+            subsequent=any(re.search(r'\b(?:buy|order|purchase|get|go|let|looks?|sounds?)\b.*\b(?:it|this|that|one)\b',part[0],re.I) for part in fragments[position+1:])
+            if detached and subsequent and not previous_act and not words&observed:continue
+            if detached:
+                units.append({'range':list(fragment.span()),'text':fragment[0],'role':'unmapped_selection','direction':None})
+        if units:self.selection_arguments[source]={'text':text,'units':units}
+        else:self.selection_arguments.pop(source,None)
+
     def offer_role_transition(self, source, entry, text):
         """Author a proposed workflow edge; it grants no transaction authority."""
         if source in self.explicit_response_unknown:return
@@ -2068,6 +2123,7 @@ class TransactionWorkflow:
         if any(isinstance(piece.get('meaning'),dict) and (piece['meaning'].get('unknown') is True or piece['meaning'].get('conditional') is True or piece['meaning'].get('residuals') or piece['meaning'].get('residual_ranges')) for piece in pieces):return
         document=self.documents[source];question=document.get('action',{}).get('question',{})
         if votes and len(set(votes))==1 and all(piece['type'] in {'yes','no','context'} for piece in pieces):
+            self.remember_selection_units(source,text,votes[0])
             if not document.get('response_proposition') or entry.get('proposition')!=document['response_proposition']:return
             if votes[0] and re.search(r"\b(?:not|never|cannot|refuse|reject|decline)\b|n't\b",text,re.I):return
             safe=self.semantic_piece_safe(source,text,votes[0])
@@ -2245,6 +2301,25 @@ class TransactionWorkflow:
             original=[{'amount':amount,'currency':currency,'exclusive':False,'minimum':minimum,'unresolved':False} for minimum in (False,True)] if equality else []
             self.financial_unknown.setdefault(identifier,{'source':source,'text':text,'quote':quote,'amount':amount,'currency':currency,'range':interval,
                 'original_rules':original,'approximate_target':bool(approximate)})
+
+    def retain_uncertified_limit(self):
+        """Route validated goals' unproved literal relation into bounded repair."""
+        amount=decimal_value(self.goals.get('budget'));currency=self.goals.get('currency')
+        source=str(self.goals.get('budget_source','query'));text=self.documents.get(source,{}).get('value')
+        if amount is None or not isinstance(currency,str) or not currency or not self.own(source) or not isinstance(text,str):return
+        financial=self.payable_document(text,currency)
+        if self.has_unrepresented_currency(financial,currency):return
+        segments=list(re.finditer(r'[^.!?;,]+(?:\.\d+[^.!?;,]*)*',text))
+        for rule in monetary_restrictions(financial,currency):
+            if not rule.get('unresolved') or decimal_value(rule['amount'])!=amount:continue
+            matching=[fragment for fragment in segments if fragment.start()<=rule['range'][0] and rule['range'][1]<=fragment.end()]
+            if len(matching)!=1:continue
+            quote=matching[0][0].strip()
+            if len(re.findall(r'(?<![\w.])\d+(?:\.\d+)?',quote))!=1:continue
+            if re.search(r'\b(?:buy|order|purchase|item|product|ask|approval|cart|deliver\w*|ship\w*|include|attach|require|needs?|unless|if)\b',quote,re.I):continue
+            earlier=set(self.financial_unknown)
+            self.register_financial_unknown([{'source':source,'quote':quote,'amount':rule['amount'],'currency':currency}])
+            for key in set(self.financial_unknown)-earlier:self.financial_unknown[key]['native_verification']=True
 
     def financial_rows(self, source, rules):
         result=[]
@@ -2515,12 +2590,14 @@ class TransactionWorkflow:
                 valid=registered and current and original not in self.explicit_response_unknown and not self.source_decisions.get(original)
                 if answer is True and valid:
                     self.response_unknown.pop(original,None);self.action_ambiguities.pop(original,None)
-                    self.transaction_debts.pop(original,None);self.pending.pop(original,None);self.resolved_sources.add(original)
+                    self.transaction_debts.pop(original,None)
+                    if original not in self.selection_arguments:self.pending.pop(original,None);self.resolved_sources.add(original)
                     if transition['direction']=='reject':
                         lines=self.documents[original].get('action',{}).get('lines',[])
                         self.refused_baskets.add(self.basket_stamp(lines));self.approved=None
                 if registered and answer is not None:self.resolved_sources.add(source)
             if question.get('kind')=='condition_withdrawal' and answer is True:
+                self.selection_arguments.pop(str(question['source']),None)
                 self.pending.pop(str(question['source']),None)
                 self.transaction_debts.pop(str(question['source']),None)
                 self.response_unknown.pop(str(question['source']),None)
